@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperienceGallery"></a>
 # **createWorldExperienceGallery**
-> WorldExperienceGalleryResponse createWorldExperienceGallery(experienceId)
+> WorldExperienceGalleryResponse createWorldExperienceGallery(experienceId, createWorldExperienceGalleryRequest)
 
 Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game&#39;s page once approved.
 
@@ -28,8 +28,9 @@ Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video ma
 
 val apiInstance = WorldsGalleryApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceGalleryRequest : CreateWorldExperienceGalleryRequest =  // CreateWorldExperienceGalleryRequest | 
 try {
-    val result : WorldExperienceGalleryResponse = apiInstance.createWorldExperienceGallery(experienceId)
+    val result : WorldExperienceGalleryResponse = apiInstance.createWorldExperienceGallery(experienceId, createWorldExperienceGalleryRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsGalleryApi#createWorldExperienceGallery")
@@ -45,6 +46,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceGalleryRequest** | **CreateWorldExperienceGalleryRequest**|  | [optional]
 
 ### Return type
 
@@ -58,12 +60,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceGalleryUploadUrl"></a>
 # **createWorldExperienceGalleryUploadUrl**
-> CreateWorldExperienceGalleryUploadUrlResponse createWorldExperienceGalleryUploadUrl(experienceId)
+> CreateWorldExperienceGalleryUploadUrlResponse createWorldExperienceGalleryUploadUrl(experienceId, createWorldExperienceGalleryUploadUrlRequest)
 
 A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
 
@@ -75,8 +77,9 @@ A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or vi
 
 val apiInstance = WorldsGalleryApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceGalleryUploadUrlRequest : CreateWorldExperienceGalleryUploadUrlRequest =  // CreateWorldExperienceGalleryUploadUrlRequest | 
 try {
-    val result : CreateWorldExperienceGalleryUploadUrlResponse = apiInstance.createWorldExperienceGalleryUploadUrl(experienceId)
+    val result : CreateWorldExperienceGalleryUploadUrlResponse = apiInstance.createWorldExperienceGalleryUploadUrl(experienceId, createWorldExperienceGalleryUploadUrlRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsGalleryApi#createWorldExperienceGalleryUploadUrl")
@@ -92,6 +95,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceGalleryUploadUrlRequest** | **CreateWorldExperienceGalleryUploadUrlRequest**|  | [optional]
 
 ### Return type
 
@@ -105,7 +109,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteWorldExperienceGallery"></a>
@@ -206,7 +210,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldExperienceGallery"></a>
 # **updateWorldExperienceGallery**
-> WorldExperienceGalleryResponse updateWorldExperienceGallery(experienceId, mediaId)
+> WorldExperienceGalleryResponse updateWorldExperienceGallery(experienceId, mediaId, updateWorldExperienceGalleryRequest)
 
 Change an item&#39;s caption (filtered; an approved item with a new caption goes back to review).
 
@@ -219,8 +223,9 @@ Change an item&#39;s caption (filtered; an approved item with a new caption goes
 val apiInstance = WorldsGalleryApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val mediaId : kotlin.String = mediaId_example // kotlin.String | 
+val updateWorldExperienceGalleryRequest : UpdateWorldExperienceGalleryRequest =  // UpdateWorldExperienceGalleryRequest | 
 try {
-    val result : WorldExperienceGalleryResponse = apiInstance.updateWorldExperienceGallery(experienceId, mediaId)
+    val result : WorldExperienceGalleryResponse = apiInstance.updateWorldExperienceGallery(experienceId, mediaId, updateWorldExperienceGalleryRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsGalleryApi#updateWorldExperienceGallery")
@@ -237,6 +242,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **mediaId** | **kotlin.String**|  |
+ **updateWorldExperienceGalleryRequest** | **UpdateWorldExperienceGalleryRequest**|  | [optional]
 
 ### Return type
 
@@ -250,12 +256,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceGalleryOrder"></a>
 # **updateWorldExperienceGalleryOrder**
-> UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryOrder(experienceId)
+> UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryOrder(experienceId, createSaleBulkDeleteRequest)
 
 Set the order on the game&#39;s page: the ids you list first, the rest after in their current order.
 
@@ -267,8 +273,9 @@ Set the order on the game&#39;s page: the ids you list first, the rest after in 
 
 val apiInstance = WorldsGalleryApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createSaleBulkDeleteRequest : CreateSaleBulkDeleteRequest =  // CreateSaleBulkDeleteRequest | 
 try {
-    val result : UpdateWorldExperienceGalleryRoleResponse = apiInstance.updateWorldExperienceGalleryOrder(experienceId)
+    val result : UpdateWorldExperienceGalleryRoleResponse = apiInstance.updateWorldExperienceGalleryOrder(experienceId, createSaleBulkDeleteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsGalleryApi#updateWorldExperienceGalleryOrder")
@@ -284,6 +291,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  | [optional]
 
 ### Return type
 
@@ -297,12 +305,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceGalleryRole"></a>
 # **updateWorldExperienceGalleryRole**
-> UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryRole(experienceId, mediaId)
+> UpdateWorldExperienceGalleryRoleResponse updateWorldExperienceGalleryRole(experienceId, mediaId, updateWorldExperienceGalleryRoleRequest)
 
 Make an item the game&#39;s icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
 
@@ -315,8 +323,9 @@ Make an item the game&#39;s icon or thumbnail (an image), its trailer (a video),
 val apiInstance = WorldsGalleryApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val mediaId : kotlin.String = mediaId_example // kotlin.String | 
+val updateWorldExperienceGalleryRoleRequest : UpdateWorldExperienceGalleryRoleRequest =  // UpdateWorldExperienceGalleryRoleRequest | 
 try {
-    val result : UpdateWorldExperienceGalleryRoleResponse = apiInstance.updateWorldExperienceGalleryRole(experienceId, mediaId)
+    val result : UpdateWorldExperienceGalleryRoleResponse = apiInstance.updateWorldExperienceGalleryRole(experienceId, mediaId, updateWorldExperienceGalleryRoleRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsGalleryApi#updateWorldExperienceGalleryRole")
@@ -333,6 +342,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **mediaId** | **kotlin.String**|  |
+ **updateWorldExperienceGalleryRoleRequest** | **UpdateWorldExperienceGalleryRoleRequest**|  | [optional]
 
 ### Return type
 
@@ -346,12 +356,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceGalleryTrailerUrl"></a>
 # **updateWorldExperienceGalleryTrailerUrl**
-> WorldExperienceGalleryResponse updateWorldExperienceGalleryTrailerUrl(experienceId)
+> WorldExperienceGalleryResponse updateWorldExperienceGalleryTrailerUrl(experienceId, updateWorldExperienceGalleryTrailerUrlRequest)
 
 Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
 
@@ -363,8 +373,9 @@ Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com,
 
 val apiInstance = WorldsGalleryApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val updateWorldExperienceGalleryTrailerUrlRequest : UpdateWorldExperienceGalleryTrailerUrlRequest =  // UpdateWorldExperienceGalleryTrailerUrlRequest | 
 try {
-    val result : WorldExperienceGalleryResponse = apiInstance.updateWorldExperienceGalleryTrailerUrl(experienceId)
+    val result : WorldExperienceGalleryResponse = apiInstance.updateWorldExperienceGalleryTrailerUrl(experienceId, updateWorldExperienceGalleryTrailerUrlRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsGalleryApi#updateWorldExperienceGalleryTrailerUrl")
@@ -380,6 +391,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **updateWorldExperienceGalleryTrailerUrlRequest** | **UpdateWorldExperienceGalleryTrailerUrlRequest**|  | [optional]
 
 ### Return type
 
@@ -393,6 +405,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

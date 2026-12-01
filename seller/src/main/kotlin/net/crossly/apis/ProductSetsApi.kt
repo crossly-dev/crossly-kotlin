@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,12 +22,16 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.product.CreateProductSetBulkRequest
 import net.crossly.models.product.CreateProductSetBulkResponse
+import net.crossly.models.product.CreateProductSetMemberRequest
+import net.crossly.models.product.CreateProductSetRequest
 import net.crossly.models.common.Error
 import net.crossly.models.product.ListProductSetMembersResponse
 import net.crossly.models.product.ListProductSetsItem
 import net.crossly.models.product.ListProductSetsResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.product.UpdateProductSetRequest
 
 import com.squareup.moshi.Json
 
@@ -55,6 +59,7 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     /**
     * Create a product set (filters, explicit picks, or both).
     * 
+    * @param createProductSetRequest  
     * @return ListProductSetsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -64,8 +69,8 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createProductSet() : ListProductSetsItem {
-        val localVarResponse = createProductSetWithHttpInfo()
+    fun createProductSet(createProductSetRequest: CreateProductSetRequest) : ListProductSetsItem {
+        val localVarResponse = createProductSetWithHttpInfo(createProductSetRequest = createProductSetRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListProductSetsItem
@@ -85,16 +90,17 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     /**
     * Create a product set (filters, explicit picks, or both).
     * 
+    * @param createProductSetRequest  
     * @return ApiResponse<ListProductSetsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createProductSetWithHttpInfo() : ApiResponse<ListProductSetsItem?> {
-        val localVariableConfig = createProductSetRequestConfig()
+    fun createProductSetWithHttpInfo(createProductSetRequest: CreateProductSetRequest) : ApiResponse<ListProductSetsItem?> {
+        val localVariableConfig = createProductSetRequestConfig(createProductSetRequest = createProductSetRequest)
 
-        return request<Unit, ListProductSetsItem>(
+        return request<CreateProductSetRequest, ListProductSetsItem>(
             localVariableConfig
         )
     }
@@ -102,12 +108,14 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     /**
     * To obtain the request config of the operation createProductSet
     *
+    * @param createProductSetRequest  
     * @return RequestConfig
     */
-    fun createProductSetRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createProductSetRequestConfig(createProductSetRequest: CreateProductSetRequest) : RequestConfig<CreateProductSetRequest> {
+        val localVariableBody = createProductSetRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -123,6 +131,7 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Run a bulk action (delist / relist / check-status) against the set&#39;s current members.
     * 
     * @param id  
+    * @param createProductSetBulkRequest  
     * @return CreateProductSetBulkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -132,8 +141,8 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createProductSetBulk(id: java.util.UUID) : CreateProductSetBulkResponse {
-        val localVarResponse = createProductSetBulkWithHttpInfo(id = id)
+    fun createProductSetBulk(id: java.util.UUID, createProductSetBulkRequest: CreateProductSetBulkRequest) : CreateProductSetBulkResponse {
+        val localVarResponse = createProductSetBulkWithHttpInfo(id = id, createProductSetBulkRequest = createProductSetBulkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateProductSetBulkResponse
@@ -154,16 +163,17 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Run a bulk action (delist / relist / check-status) against the set&#39;s current members.
     * 
     * @param id  
+    * @param createProductSetBulkRequest  
     * @return ApiResponse<CreateProductSetBulkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createProductSetBulkWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateProductSetBulkResponse?> {
-        val localVariableConfig = createProductSetBulkRequestConfig(id = id)
+    fun createProductSetBulkWithHttpInfo(id: java.util.UUID, createProductSetBulkRequest: CreateProductSetBulkRequest) : ApiResponse<CreateProductSetBulkResponse?> {
+        val localVariableConfig = createProductSetBulkRequestConfig(id = id, createProductSetBulkRequest = createProductSetBulkRequest)
 
-        return request<Unit, CreateProductSetBulkResponse>(
+        return request<CreateProductSetBulkRequest, CreateProductSetBulkResponse>(
             localVariableConfig
         )
     }
@@ -172,12 +182,14 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation createProductSetBulk
     *
     * @param id  
+    * @param createProductSetBulkRequest  
     * @return RequestConfig
     */
-    fun createProductSetBulkRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createProductSetBulkRequestConfig(id: java.util.UUID, createProductSetBulkRequest: CreateProductSetBulkRequest) : RequestConfig<CreateProductSetBulkRequest> {
+        val localVariableBody = createProductSetBulkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -193,6 +205,7 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Add / exclude / remove explicit picks for a set.
     * 
     * @param id  
+    * @param createProductSetMemberRequest  
     * @return ListProductSetsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -202,8 +215,8 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createProductSetMember(id: java.util.UUID) : ListProductSetsItem {
-        val localVarResponse = createProductSetMemberWithHttpInfo(id = id)
+    fun createProductSetMember(id: java.util.UUID, createProductSetMemberRequest: CreateProductSetMemberRequest) : ListProductSetsItem {
+        val localVarResponse = createProductSetMemberWithHttpInfo(id = id, createProductSetMemberRequest = createProductSetMemberRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListProductSetsItem
@@ -224,16 +237,17 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Add / exclude / remove explicit picks for a set.
     * 
     * @param id  
+    * @param createProductSetMemberRequest  
     * @return ApiResponse<ListProductSetsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createProductSetMemberWithHttpInfo(id: java.util.UUID) : ApiResponse<ListProductSetsItem?> {
-        val localVariableConfig = createProductSetMemberRequestConfig(id = id)
+    fun createProductSetMemberWithHttpInfo(id: java.util.UUID, createProductSetMemberRequest: CreateProductSetMemberRequest) : ApiResponse<ListProductSetsItem?> {
+        val localVariableConfig = createProductSetMemberRequestConfig(id = id, createProductSetMemberRequest = createProductSetMemberRequest)
 
-        return request<Unit, ListProductSetsItem>(
+        return request<CreateProductSetMemberRequest, ListProductSetsItem>(
             localVariableConfig
         )
     }
@@ -242,12 +256,14 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation createProductSetMember
     *
     * @param id  
+    * @param createProductSetMemberRequest  
     * @return RequestConfig
     */
-    fun createProductSetMemberRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createProductSetMemberRequestConfig(id: java.util.UUID, createProductSetMemberRequest: CreateProductSetMemberRequest) : RequestConfig<CreateProductSetMemberRequest> {
+        val localVariableBody = createProductSetMemberRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -414,7 +430,7 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listProductSetMembers(id: java.util.UUID, page: kotlin.Int?, limit: kotlin.Int?) : ListProductSetMembersResponse {
+    fun listProductSetMembers(id: java.util.UUID, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListProductSetMembersResponse {
         val localVarResponse = listProductSetMembersWithHttpInfo(id = id, page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -444,7 +460,7 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listProductSetMembersWithHttpInfo(id: java.util.UUID, page: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListProductSetMembersResponse?> {
+    fun listProductSetMembersWithHttpInfo(id: java.util.UUID, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListProductSetMembersResponse?> {
         val localVariableConfig = listProductSetMembersRequestConfig(id = id, page = page, limit = limit)
 
         return request<Unit, ListProductSetMembersResponse>(
@@ -460,7 +476,7 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listProductSetMembersRequestConfig(id: java.util.UUID, page: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listProductSetMembersRequestConfig(id: java.util.UUID, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -554,6 +570,7 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Update a set: rename, description, or replace its filters.
     * 
     * @param id  
+    * @param updateProductSetRequest  
     * @return ListProductSetsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -563,8 +580,8 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateProductSet(id: java.util.UUID) : ListProductSetsItem {
-        val localVarResponse = updateProductSetWithHttpInfo(id = id)
+    fun updateProductSet(id: java.util.UUID, updateProductSetRequest: UpdateProductSetRequest) : ListProductSetsItem {
+        val localVarResponse = updateProductSetWithHttpInfo(id = id, updateProductSetRequest = updateProductSetRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListProductSetsItem
@@ -585,16 +602,17 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Update a set: rename, description, or replace its filters.
     * 
     * @param id  
+    * @param updateProductSetRequest  
     * @return ApiResponse<ListProductSetsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateProductSetWithHttpInfo(id: java.util.UUID) : ApiResponse<ListProductSetsItem?> {
-        val localVariableConfig = updateProductSetRequestConfig(id = id)
+    fun updateProductSetWithHttpInfo(id: java.util.UUID, updateProductSetRequest: UpdateProductSetRequest) : ApiResponse<ListProductSetsItem?> {
+        val localVariableConfig = updateProductSetRequestConfig(id = id, updateProductSetRequest = updateProductSetRequest)
 
-        return request<Unit, ListProductSetsItem>(
+        return request<UpdateProductSetRequest, ListProductSetsItem>(
             localVariableConfig
         )
     }
@@ -603,12 +621,14 @@ class ProductSetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation updateProductSet
     *
     * @param id  
+    * @param updateProductSetRequest  
     * @return RequestConfig
     */
-    fun updateProductSetRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateProductSetRequestConfig(id: java.util.UUID, updateProductSetRequest: UpdateProductSetRequest) : RequestConfig<UpdateProductSetRequest> {
+        val localVariableBody = updateProductSetRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

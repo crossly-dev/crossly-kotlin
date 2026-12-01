@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,10 +22,12 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.saved.CreateSavedViewRequest
 import net.crossly.models.common.Error
-import net.crossly.models.common.ListSavedViewsItem
-import net.crossly.models.common.ListSavedViewsResponse
+import net.crossly.models.saved.ListSavedViewsItem
+import net.crossly.models.saved.ListSavedViewsResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.saved.UpdateSavedViewRequest
 
 import com.squareup.moshi.Json
 
@@ -51,8 +53,9 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
-    * Create a saved view preset.
+    * Create a saved view in the store (private or shared, optionally pinned).
     * 
+    * @param createSavedViewRequest  
     * @return ListSavedViewsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -62,8 +65,8 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSavedView() : ListSavedViewsItem {
-        val localVarResponse = createSavedViewWithHttpInfo()
+    fun createSavedView(createSavedViewRequest: CreateSavedViewRequest) : ListSavedViewsItem {
+        val localVarResponse = createSavedViewWithHttpInfo(createSavedViewRequest = createSavedViewRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListSavedViewsItem
@@ -81,18 +84,19 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
-    * Create a saved view preset.
+    * Create a saved view in the store (private or shared, optionally pinned).
     * 
+    * @param createSavedViewRequest  
     * @return ApiResponse<ListSavedViewsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSavedViewWithHttpInfo() : ApiResponse<ListSavedViewsItem?> {
-        val localVariableConfig = createSavedViewRequestConfig()
+    fun createSavedViewWithHttpInfo(createSavedViewRequest: CreateSavedViewRequest) : ApiResponse<ListSavedViewsItem?> {
+        val localVariableConfig = createSavedViewRequestConfig(createSavedViewRequest = createSavedViewRequest)
 
-        return request<Unit, ListSavedViewsItem>(
+        return request<CreateSavedViewRequest, ListSavedViewsItem>(
             localVariableConfig
         )
     }
@@ -100,12 +104,14 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createSavedView
     *
+    * @param createSavedViewRequest  
     * @return RequestConfig
     */
-    fun createSavedViewRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSavedViewRequestConfig(createSavedViewRequest: CreateSavedViewRequest) : RequestConfig<CreateSavedViewRequest> {
+        val localVariableBody = createSavedViewRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -118,7 +124,7 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
-    * Delete a saved view preset.
+    * Delete a saved view.
     * 
     * @param id  
     * @return OkResponse
@@ -149,7 +155,7 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
-    * Delete a saved view preset.
+    * Delete a saved view.
     * 
     * @param id  
     * @return ApiResponse<OkResponse?>
@@ -188,7 +194,7 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
-    * List the seller&#39;s saved view presets.
+    * List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
     * 
     * @param resource  (optional)
     * @return ListSavedViewsResponse
@@ -200,7 +206,7 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSavedViews(resource: kotlin.String?) : ListSavedViewsResponse {
+    fun listSavedViews(resource: kotlin.String? = null) : ListSavedViewsResponse {
         val localVarResponse = listSavedViewsWithHttpInfo(resource = resource)
 
         return when (localVarResponse.responseType) {
@@ -219,7 +225,7 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
-    * List the seller&#39;s saved view presets.
+    * List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
     * 
     * @param resource  (optional)
     * @return ApiResponse<ListSavedViewsResponse?>
@@ -228,7 +234,7 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSavedViewsWithHttpInfo(resource: kotlin.String?) : ApiResponse<ListSavedViewsResponse?> {
+    fun listSavedViewsWithHttpInfo(resource: kotlin.String? = null) : ApiResponse<ListSavedViewsResponse?> {
         val localVariableConfig = listSavedViewsRequestConfig(resource = resource)
 
         return request<Unit, ListSavedViewsResponse>(
@@ -242,7 +248,7 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @param resource  (optional)
     * @return RequestConfig
     */
-    fun listSavedViewsRequestConfig(resource: kotlin.String?) : RequestConfig<Unit> {
+    fun listSavedViewsRequestConfig(resource: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -263,9 +269,10 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
-    * Update a saved view preset.
+    * Update a saved view, or set it as your default.
     * 
     * @param id  
+    * @param updateSavedViewRequest  
     * @return ListSavedViewsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -275,8 +282,8 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateSavedView(id: java.util.UUID) : ListSavedViewsItem {
-        val localVarResponse = updateSavedViewWithHttpInfo(id = id)
+    fun updateSavedView(id: java.util.UUID, updateSavedViewRequest: UpdateSavedViewRequest) : ListSavedViewsItem {
+        val localVarResponse = updateSavedViewWithHttpInfo(id = id, updateSavedViewRequest = updateSavedViewRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListSavedViewsItem
@@ -294,19 +301,20 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
-    * Update a saved view preset.
+    * Update a saved view, or set it as your default.
     * 
     * @param id  
+    * @param updateSavedViewRequest  
     * @return ApiResponse<ListSavedViewsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateSavedViewWithHttpInfo(id: java.util.UUID) : ApiResponse<ListSavedViewsItem?> {
-        val localVariableConfig = updateSavedViewRequestConfig(id = id)
+    fun updateSavedViewWithHttpInfo(id: java.util.UUID, updateSavedViewRequest: UpdateSavedViewRequest) : ApiResponse<ListSavedViewsItem?> {
+        val localVariableConfig = updateSavedViewRequestConfig(id = id, updateSavedViewRequest = updateSavedViewRequest)
 
-        return request<Unit, ListSavedViewsItem>(
+        return request<UpdateSavedViewRequest, ListSavedViewsItem>(
             localVariableConfig
         )
     }
@@ -315,12 +323,14 @@ class SavedViewsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation updateSavedView
     *
     * @param id  
+    * @param updateSavedViewRequest  
     * @return RequestConfig
     */
-    fun updateSavedViewRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateSavedViewRequestConfig(id: java.util.UUID, updateSavedViewRequest: UpdateSavedViewRequest) : RequestConfig<UpdateSavedViewRequest> {
+        val localVariableBody = updateSavedViewRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

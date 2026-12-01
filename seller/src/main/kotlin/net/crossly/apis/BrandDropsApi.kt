@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,10 +23,13 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.common.BrandDropResponse
+import net.crossly.models.brand.CreateBrandDropRequest
 import net.crossly.models.common.Error
 import net.crossly.models.brand.GetBrandDropPartnerResponse
 import net.crossly.models.brand.ListBrandDropListingsResponse
 import net.crossly.models.brand.ListBrandDropsResponse
+import net.crossly.models.brand.UpdateBrandDropListingRequest
+import net.crossly.models.brand.UpdateBrandDropRequest
 
 import com.squareup.moshi.Json
 
@@ -54,6 +57,7 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
     * 
+    * @param createBrandDropRequest  
     * @return BrandDropResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +67,8 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBrandDrop() : BrandDropResponse {
-        val localVarResponse = createBrandDropWithHttpInfo()
+    fun createBrandDrop(createBrandDropRequest: CreateBrandDropRequest) : BrandDropResponse {
+        val localVarResponse = createBrandDropWithHttpInfo(createBrandDropRequest = createBrandDropRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BrandDropResponse
@@ -84,16 +88,17 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
     * 
+    * @param createBrandDropRequest  
     * @return ApiResponse<BrandDropResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBrandDropWithHttpInfo() : ApiResponse<BrandDropResponse?> {
-        val localVariableConfig = createBrandDropRequestConfig()
+    fun createBrandDropWithHttpInfo(createBrandDropRequest: CreateBrandDropRequest) : ApiResponse<BrandDropResponse?> {
+        val localVariableConfig = createBrandDropRequestConfig(createBrandDropRequest = createBrandDropRequest)
 
-        return request<Unit, BrandDropResponse>(
+        return request<CreateBrandDropRequest, BrandDropResponse>(
             localVariableConfig
         )
     }
@@ -101,12 +106,14 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createBrandDrop
     *
+    * @param createBrandDropRequest  
     * @return RequestConfig
     */
-    fun createBrandDropRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBrandDropRequestConfig(createBrandDropRequest: CreateBrandDropRequest) : RequestConfig<CreateBrandDropRequest> {
+        val localVariableBody = createBrandDropRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -326,8 +333,24 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listBrandDrops(val value: kotlin.String) {
+         @Json(name = "draft") DRAFT("draft"),
+         @Json(name = "live") LIVE("live"),
+         @Json(name = "cancelled") CANCELLED("cancelled"),
+         @Json(name = "scheduled") SCHEDULED("scheduled"),
+         @Json(name = "ended") ENDED("ended"),
+         @Json(name = "sold_out") SOLD_OUT("sold_out"),
+         @Json(name = "pending_review") PENDING_REVIEW("pending_review"),
+         ;
+     }
+
+    /**
     * Your brand drops, newest start time first. Filter with ?status&#x3D;draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
     * 
+    * @param status  (optional)
+    * @param limit  (optional)
     * @return ListBrandDropsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -337,8 +360,8 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBrandDrops() : ListBrandDropsResponse {
-        val localVarResponse = listBrandDropsWithHttpInfo()
+    fun listBrandDrops(status: Status_listBrandDrops? = null, limit: java.math.BigDecimal? = null) : ListBrandDropsResponse {
+        val localVarResponse = listBrandDropsWithHttpInfo(status = status, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListBrandDropsResponse
@@ -358,14 +381,16 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Your brand drops, newest start time first. Filter with ?status&#x3D;draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
     * 
+    * @param status  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListBrandDropsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBrandDropsWithHttpInfo() : ApiResponse<ListBrandDropsResponse?> {
-        val localVariableConfig = listBrandDropsRequestConfig()
+    fun listBrandDropsWithHttpInfo(status: Status_listBrandDrops? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListBrandDropsResponse?> {
+        val localVariableConfig = listBrandDropsRequestConfig(status = status, limit = limit)
 
         return request<Unit, ListBrandDropsResponse>(
             localVariableConfig
@@ -375,11 +400,21 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation listBrandDrops
     *
+    * @param status  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listBrandDropsRequestConfig() : RequestConfig<Unit> {
+    fun listBrandDropsRequestConfig(status: Status_listBrandDrops? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -396,6 +431,7 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
     * 
     * @param id  
+    * @param updateBrandDropRequest  (optional)
     * @return BrandDropResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -405,8 +441,8 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBrandDrop(id: java.util.UUID) : BrandDropResponse {
-        val localVarResponse = updateBrandDropWithHttpInfo(id = id)
+    fun updateBrandDrop(id: java.util.UUID, updateBrandDropRequest: UpdateBrandDropRequest? = null) : BrandDropResponse {
+        val localVarResponse = updateBrandDropWithHttpInfo(id = id, updateBrandDropRequest = updateBrandDropRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BrandDropResponse
@@ -427,16 +463,17 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
     * 
     * @param id  
+    * @param updateBrandDropRequest  (optional)
     * @return ApiResponse<BrandDropResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBrandDropWithHttpInfo(id: java.util.UUID) : ApiResponse<BrandDropResponse?> {
-        val localVariableConfig = updateBrandDropRequestConfig(id = id)
+    fun updateBrandDropWithHttpInfo(id: java.util.UUID, updateBrandDropRequest: UpdateBrandDropRequest? = null) : ApiResponse<BrandDropResponse?> {
+        val localVariableConfig = updateBrandDropRequestConfig(id = id, updateBrandDropRequest = updateBrandDropRequest)
 
-        return request<Unit, BrandDropResponse>(
+        return request<UpdateBrandDropRequest, BrandDropResponse>(
             localVariableConfig
         )
     }
@@ -445,12 +482,14 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation updateBrandDrop
     *
     * @param id  
+    * @param updateBrandDropRequest  (optional)
     * @return RequestConfig
     */
-    fun updateBrandDropRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBrandDropRequestConfig(id: java.util.UUID, updateBrandDropRequest: UpdateBrandDropRequest? = null) : RequestConfig<UpdateBrandDropRequest> {
+        val localVariableBody = updateBrandDropRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -466,6 +505,7 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
     * 
     * @param id  
+    * @param updateBrandDropListingRequest  
     * @return ListBrandDropListingsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -475,8 +515,8 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBrandDropListing(id: java.util.UUID) : ListBrandDropListingsResponse {
-        val localVarResponse = updateBrandDropListingWithHttpInfo(id = id)
+    fun updateBrandDropListing(id: java.util.UUID, updateBrandDropListingRequest: UpdateBrandDropListingRequest) : ListBrandDropListingsResponse {
+        val localVarResponse = updateBrandDropListingWithHttpInfo(id = id, updateBrandDropListingRequest = updateBrandDropListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListBrandDropListingsResponse
@@ -497,16 +537,17 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
     * 
     * @param id  
+    * @param updateBrandDropListingRequest  
     * @return ApiResponse<ListBrandDropListingsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBrandDropListingWithHttpInfo(id: java.util.UUID) : ApiResponse<ListBrandDropListingsResponse?> {
-        val localVariableConfig = updateBrandDropListingRequestConfig(id = id)
+    fun updateBrandDropListingWithHttpInfo(id: java.util.UUID, updateBrandDropListingRequest: UpdateBrandDropListingRequest) : ApiResponse<ListBrandDropListingsResponse?> {
+        val localVariableConfig = updateBrandDropListingRequestConfig(id = id, updateBrandDropListingRequest = updateBrandDropListingRequest)
 
-        return request<Unit, ListBrandDropListingsResponse>(
+        return request<UpdateBrandDropListingRequest, ListBrandDropListingsResponse>(
             localVariableConfig
         )
     }
@@ -515,12 +556,14 @@ class BrandDropsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation updateBrandDropListing
     *
     * @param id  
+    * @param updateBrandDropListingRequest  
     * @return RequestConfig
     */
-    fun updateBrandDropListingRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBrandDropListingRequestConfig(id: java.util.UUID, updateBrandDropListingRequest: UpdateBrandDropListingRequest) : RequestConfig<UpdateBrandDropListingRequest> {
+        val localVariableBody = updateBrandDropListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

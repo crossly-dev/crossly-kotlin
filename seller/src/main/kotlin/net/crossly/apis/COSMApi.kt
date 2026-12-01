@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,15 +22,22 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.cosm.CreateCosmAttestationAnchorRequest
 import net.crossly.models.cosm.CreateCosmAttestationAnchorResponse
+import net.crossly.models.cosm.CreateCosmAuctionRequest
 import net.crossly.models.cosm.CreateCosmAuctionResponse
+import net.crossly.models.cosm.CreateCosmCosmeticBuyCbxRequest
 import net.crossly.models.cosm.CreateCosmCosmeticBuyCbxResponse
 import net.crossly.models.cosm.CreateCosmCosmeticBuyResponse
 import net.crossly.models.cosm.CreateCosmCosmeticClaimResponse
 import net.crossly.models.cosm.CreateCosmFusionResponse
+import net.crossly.models.cosm.CreateCosmHandleRequest
 import net.crossly.models.cosm.CreateCosmHandleResponse
+import net.crossly.models.cosm.CreateCosmWithdrawalRequest
 import net.crossly.models.cosm.CreateCosmWithdrawalResponse
+import net.crossly.models.cosm.DeleteCosmHandleRequest
 import net.crossly.models.cosm.DeleteCosmHandleResponse
+import net.crossly.models.cosm.DeleteCosmPegRequest
 import net.crossly.models.cosm.DeleteCosmPegResponse
 import net.crossly.models.common.Error
 import net.crossly.models.cosm.GetCosmAttestationProofResponse
@@ -50,7 +57,10 @@ import net.crossly.models.cosm.ListCosmSupplyEpochsResponse
 import net.crossly.models.cosm.ListCosmSupplyScheduleResponse
 import net.crossly.models.cosm.ListCosmUnlocksResponse
 import net.crossly.models.cosm.ListCosmWithdrawalsResponse
+import net.crossly.models.common.SubjectIdRequest
+import net.crossly.models.cosm.UpdateCosmCosmeticUnlockRequest
 import net.crossly.models.cosm.UpdateCosmCosmeticUnlockResponse
+import net.crossly.models.cosm.UpdateCosmPegRequest
 import net.crossly.models.cosm.UpdateCosmPegResponse
 
 import com.squareup.moshi.Json
@@ -80,6 +90,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Record a signature for a commitment anchored BY HAND.
     * An ops tool, not a trust boundary. Automated anchoring needs an RPC and a dedicated key; until those are wired, &#x60;attestationMemo()&#x60; emits exactly the bytes to publish, and this records the resulting signature so the verifiable story is available before the automation is. IT VERIFIES NOTHING beyond the signature’s shape — there is no RPC here to confirm the transaction exists or that its memo matches. A wrong signature recorded here produces a commitment that LOOKS anchored and is not, which is worse than unanchored. Refuses to overwrite an existing anchor.
     * @param id  
+    * @param createCosmAttestationAnchorRequest  
     * @return CreateCosmAttestationAnchorResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -89,8 +100,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmAttestationAnchor(id: kotlin.String) : CreateCosmAttestationAnchorResponse {
-        val localVarResponse = createCosmAttestationAnchorWithHttpInfo(id = id)
+    fun createCosmAttestationAnchor(id: kotlin.String, createCosmAttestationAnchorRequest: CreateCosmAttestationAnchorRequest) : CreateCosmAttestationAnchorResponse {
+        val localVarResponse = createCosmAttestationAnchorWithHttpInfo(id = id, createCosmAttestationAnchorRequest = createCosmAttestationAnchorRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmAttestationAnchorResponse
@@ -111,16 +122,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Record a signature for a commitment anchored BY HAND.
     * An ops tool, not a trust boundary. Automated anchoring needs an RPC and a dedicated key; until those are wired, &#x60;attestationMemo()&#x60; emits exactly the bytes to publish, and this records the resulting signature so the verifiable story is available before the automation is. IT VERIFIES NOTHING beyond the signature’s shape — there is no RPC here to confirm the transaction exists or that its memo matches. A wrong signature recorded here produces a commitment that LOOKS anchored and is not, which is worse than unanchored. Refuses to overwrite an existing anchor.
     * @param id  
+    * @param createCosmAttestationAnchorRequest  
     * @return ApiResponse<CreateCosmAttestationAnchorResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmAttestationAnchorWithHttpInfo(id: kotlin.String) : ApiResponse<CreateCosmAttestationAnchorResponse?> {
-        val localVariableConfig = createCosmAttestationAnchorRequestConfig(id = id)
+    fun createCosmAttestationAnchorWithHttpInfo(id: kotlin.String, createCosmAttestationAnchorRequest: CreateCosmAttestationAnchorRequest) : ApiResponse<CreateCosmAttestationAnchorResponse?> {
+        val localVariableConfig = createCosmAttestationAnchorRequestConfig(id = id, createCosmAttestationAnchorRequest = createCosmAttestationAnchorRequest)
 
-        return request<Unit, CreateCosmAttestationAnchorResponse>(
+        return request<CreateCosmAttestationAnchorRequest, CreateCosmAttestationAnchorResponse>(
             localVariableConfig
         )
     }
@@ -129,12 +141,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCosmAttestationAnchor
     *
     * @param id  
+    * @param createCosmAttestationAnchorRequest  
     * @return RequestConfig
     */
-    fun createCosmAttestationAnchorRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCosmAttestationAnchorRequestConfig(id: kotlin.String, createCosmAttestationAnchorRequest: CreateCosmAttestationAnchorRequest) : RequestConfig<CreateCosmAttestationAnchorRequest> {
+        val localVariableBody = createCosmAttestationAnchorRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -149,6 +163,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * List an owned cosmetic for COSM.
     * Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item was acquired, so the refusal cannot be bypassed by writing a different flag. One open listing per item, enforced by a unique index — otherwise the same cosmetic could be listed twice and sold to two buyers. &#x60;askBaseUnits&#x60; is a STRING of base units and must exceed 1.
+    * @param createCosmAuctionRequest  
     * @return CreateCosmAuctionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -158,8 +173,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmAuction() : CreateCosmAuctionResponse {
-        val localVarResponse = createCosmAuctionWithHttpInfo()
+    fun createCosmAuction(createCosmAuctionRequest: CreateCosmAuctionRequest) : CreateCosmAuctionResponse {
+        val localVarResponse = createCosmAuctionWithHttpInfo(createCosmAuctionRequest = createCosmAuctionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmAuctionResponse
@@ -179,16 +194,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * List an owned cosmetic for COSM.
     * Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item was acquired, so the refusal cannot be bypassed by writing a different flag. One open listing per item, enforced by a unique index — otherwise the same cosmetic could be listed twice and sold to two buyers. &#x60;askBaseUnits&#x60; is a STRING of base units and must exceed 1.
+    * @param createCosmAuctionRequest  
     * @return ApiResponse<CreateCosmAuctionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmAuctionWithHttpInfo() : ApiResponse<CreateCosmAuctionResponse?> {
-        val localVariableConfig = createCosmAuctionRequestConfig()
+    fun createCosmAuctionWithHttpInfo(createCosmAuctionRequest: CreateCosmAuctionRequest) : ApiResponse<CreateCosmAuctionResponse?> {
+        val localVariableConfig = createCosmAuctionRequestConfig(createCosmAuctionRequest = createCosmAuctionRequest)
 
-        return request<Unit, CreateCosmAuctionResponse>(
+        return request<CreateCosmAuctionRequest, CreateCosmAuctionResponse>(
             localVariableConfig
         )
     }
@@ -196,12 +212,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCosmAuction
     *
+    * @param createCosmAuctionRequest  
     * @return RequestConfig
     */
-    fun createCosmAuctionRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCosmAuctionRequestConfig(createCosmAuctionRequest: CreateCosmAuctionRequest) : RequestConfig<CreateCosmAuctionRequest> {
+        val localVariableBody = createCosmAuctionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -217,6 +235,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Buy an open listing.
     * Three ledger rows: the buyer is debited the ask, the seller is credited it, and the fee burns against the seller. Net supply falls by exactly the fee. The listing is claimed out of &#x60;open&#x60; BEFORE any COSM moves, so the loser of a race is refused rather than debited. Buying your own listing is refused by a database CHECK: it would burn the fee for nothing and is the obvious way to fake a market price.
     * @param id  
+    * @param subjectIdRequest  
     * @return CreateCosmFusionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -226,8 +245,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmAuctionBuy(id: kotlin.String) : CreateCosmFusionResponse {
-        val localVarResponse = createCosmAuctionBuyWithHttpInfo(id = id)
+    fun createCosmAuctionBuy(id: kotlin.String, subjectIdRequest: SubjectIdRequest) : CreateCosmFusionResponse {
+        val localVarResponse = createCosmAuctionBuyWithHttpInfo(id = id, subjectIdRequest = subjectIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmFusionResponse
@@ -248,16 +267,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Buy an open listing.
     * Three ledger rows: the buyer is debited the ask, the seller is credited it, and the fee burns against the seller. Net supply falls by exactly the fee. The listing is claimed out of &#x60;open&#x60; BEFORE any COSM moves, so the loser of a race is refused rather than debited. Buying your own listing is refused by a database CHECK: it would burn the fee for nothing and is the obvious way to fake a market price.
     * @param id  
+    * @param subjectIdRequest  
     * @return ApiResponse<CreateCosmFusionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmAuctionBuyWithHttpInfo(id: kotlin.String) : ApiResponse<CreateCosmFusionResponse?> {
-        val localVariableConfig = createCosmAuctionBuyRequestConfig(id = id)
+    fun createCosmAuctionBuyWithHttpInfo(id: kotlin.String, subjectIdRequest: SubjectIdRequest) : ApiResponse<CreateCosmFusionResponse?> {
+        val localVariableConfig = createCosmAuctionBuyRequestConfig(id = id, subjectIdRequest = subjectIdRequest)
 
-        return request<Unit, CreateCosmFusionResponse>(
+        return request<SubjectIdRequest, CreateCosmFusionResponse>(
             localVariableConfig
         )
     }
@@ -266,12 +286,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCosmAuctionBuy
     *
     * @param id  
+    * @param subjectIdRequest  
     * @return RequestConfig
     */
-    fun createCosmAuctionBuyRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCosmAuctionBuyRequestConfig(id: kotlin.String, subjectIdRequest: SubjectIdRequest) : RequestConfig<SubjectIdRequest> {
+        val localVariableBody = subjectIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -287,6 +309,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Buy an earned-tier cosmetic. The COSM is DESTROYED.
     * Not credited to a treasury. Keeping it would make cosmetics a round trip rather than a sink, and the epoch backstop is computed FROM the burn — recycling would quietly uncouple emission from consumption. Refuses a premium or stake-exclusive SKU: those are not sold for COSM. Also counts toward any open community burn goal.
     * @param id  
+    * @param subjectIdRequest  
     * @return CreateCosmCosmeticBuyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -296,8 +319,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmCosmeticBuy(id: kotlin.String) : CreateCosmCosmeticBuyResponse {
-        val localVarResponse = createCosmCosmeticBuyWithHttpInfo(id = id)
+    fun createCosmCosmeticBuy(id: kotlin.String, subjectIdRequest: SubjectIdRequest) : CreateCosmCosmeticBuyResponse {
+        val localVarResponse = createCosmCosmeticBuyWithHttpInfo(id = id, subjectIdRequest = subjectIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmCosmeticBuyResponse
@@ -318,16 +341,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Buy an earned-tier cosmetic. The COSM is DESTROYED.
     * Not credited to a treasury. Keeping it would make cosmetics a round trip rather than a sink, and the epoch backstop is computed FROM the burn — recycling would quietly uncouple emission from consumption. Refuses a premium or stake-exclusive SKU: those are not sold for COSM. Also counts toward any open community burn goal.
     * @param id  
+    * @param subjectIdRequest  
     * @return ApiResponse<CreateCosmCosmeticBuyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmCosmeticBuyWithHttpInfo(id: kotlin.String) : ApiResponse<CreateCosmCosmeticBuyResponse?> {
-        val localVariableConfig = createCosmCosmeticBuyRequestConfig(id = id)
+    fun createCosmCosmeticBuyWithHttpInfo(id: kotlin.String, subjectIdRequest: SubjectIdRequest) : ApiResponse<CreateCosmCosmeticBuyResponse?> {
+        val localVariableConfig = createCosmCosmeticBuyRequestConfig(id = id, subjectIdRequest = subjectIdRequest)
 
-        return request<Unit, CreateCosmCosmeticBuyResponse>(
+        return request<SubjectIdRequest, CreateCosmCosmeticBuyResponse>(
             localVariableConfig
         )
     }
@@ -336,12 +360,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCosmCosmeticBuy
     *
     * @param id  
+    * @param subjectIdRequest  
     * @return RequestConfig
     */
-    fun createCosmCosmeticBuyRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCosmCosmeticBuyRequestConfig(id: kotlin.String, subjectIdRequest: SubjectIdRequest) : RequestConfig<SubjectIdRequest> {
+        val localVariableBody = subjectIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -357,6 +383,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Buy a dollar-priced cosmetic, paying in CBX.
     * The SKU&#39;s &#x60;priceCents&#x60; is paid from the subject&#39;s EARNED CBX at spot. &#x60;requestKey&#x60; (8-64 chars, one per purchase attempt) makes a retry the same purchase. If the grant fails after payment — sold out, already held — the CBX spend is reversed. Refuses an earned (COSM) or stake-exclusive SKU.
     * @param id  
+    * @param createCosmCosmeticBuyCbxRequest  
     * @return CreateCosmCosmeticBuyCbxResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -366,8 +393,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmCosmeticBuyCbx(id: kotlin.String) : CreateCosmCosmeticBuyCbxResponse {
-        val localVarResponse = createCosmCosmeticBuyCbxWithHttpInfo(id = id)
+    fun createCosmCosmeticBuyCbx(id: kotlin.String, createCosmCosmeticBuyCbxRequest: CreateCosmCosmeticBuyCbxRequest) : CreateCosmCosmeticBuyCbxResponse {
+        val localVarResponse = createCosmCosmeticBuyCbxWithHttpInfo(id = id, createCosmCosmeticBuyCbxRequest = createCosmCosmeticBuyCbxRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmCosmeticBuyCbxResponse
@@ -388,16 +415,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Buy a dollar-priced cosmetic, paying in CBX.
     * The SKU&#39;s &#x60;priceCents&#x60; is paid from the subject&#39;s EARNED CBX at spot. &#x60;requestKey&#x60; (8-64 chars, one per purchase attempt) makes a retry the same purchase. If the grant fails after payment — sold out, already held — the CBX spend is reversed. Refuses an earned (COSM) or stake-exclusive SKU.
     * @param id  
+    * @param createCosmCosmeticBuyCbxRequest  
     * @return ApiResponse<CreateCosmCosmeticBuyCbxResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmCosmeticBuyCbxWithHttpInfo(id: kotlin.String) : ApiResponse<CreateCosmCosmeticBuyCbxResponse?> {
-        val localVariableConfig = createCosmCosmeticBuyCbxRequestConfig(id = id)
+    fun createCosmCosmeticBuyCbxWithHttpInfo(id: kotlin.String, createCosmCosmeticBuyCbxRequest: CreateCosmCosmeticBuyCbxRequest) : ApiResponse<CreateCosmCosmeticBuyCbxResponse?> {
+        val localVariableConfig = createCosmCosmeticBuyCbxRequestConfig(id = id, createCosmCosmeticBuyCbxRequest = createCosmCosmeticBuyCbxRequest)
 
-        return request<Unit, CreateCosmCosmeticBuyCbxResponse>(
+        return request<CreateCosmCosmeticBuyCbxRequest, CreateCosmCosmeticBuyCbxResponse>(
             localVariableConfig
         )
     }
@@ -406,12 +434,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCosmCosmeticBuyCbx
     *
     * @param id  
+    * @param createCosmCosmeticBuyCbxRequest  
     * @return RequestConfig
     */
-    fun createCosmCosmeticBuyCbxRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCosmCosmeticBuyCbxRequestConfig(id: kotlin.String, createCosmCosmeticBuyCbxRequest: CreateCosmCosmeticBuyCbxRequest) : RequestConfig<CreateCosmCosmeticBuyCbxRequest> {
+        val localVariableBody = createCosmCosmeticBuyCbxRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -427,6 +457,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Claim a stake-exclusive cosmetic once tenure qualifies.
     * Bound forever, and purchasable by nobody at any price in any currency. What people buy in cosmetics is STATUS, and anything purchasable is by definition available to anyone with money — an item money cannot buy is strictly rarer than an expensive one. Tenure is the LONGEST CONTINUOUS active stake, not time since first staking: somebody who staked, unstaked and staked again has not held continuously, and that is the whole claim the item makes. A cooling stake does not count, because the commitment is already being withdrawn. Returns &#x60;granted: false&#x60; with the tenure and the requirement when it is short — that is the normal answer, not an error. Idempotent: claiming twice while the first copy is held is a no-op.
     * @param id  
+    * @param subjectIdRequest  
     * @return CreateCosmCosmeticClaimResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -436,8 +467,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmCosmeticClaim(id: kotlin.String) : CreateCosmCosmeticClaimResponse {
-        val localVarResponse = createCosmCosmeticClaimWithHttpInfo(id = id)
+    fun createCosmCosmeticClaim(id: kotlin.String, subjectIdRequest: SubjectIdRequest) : CreateCosmCosmeticClaimResponse {
+        val localVarResponse = createCosmCosmeticClaimWithHttpInfo(id = id, subjectIdRequest = subjectIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmCosmeticClaimResponse
@@ -458,16 +489,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Claim a stake-exclusive cosmetic once tenure qualifies.
     * Bound forever, and purchasable by nobody at any price in any currency. What people buy in cosmetics is STATUS, and anything purchasable is by definition available to anyone with money — an item money cannot buy is strictly rarer than an expensive one. Tenure is the LONGEST CONTINUOUS active stake, not time since first staking: somebody who staked, unstaked and staked again has not held continuously, and that is the whole claim the item makes. A cooling stake does not count, because the commitment is already being withdrawn. Returns &#x60;granted: false&#x60; with the tenure and the requirement when it is short — that is the normal answer, not an error. Idempotent: claiming twice while the first copy is held is a no-op.
     * @param id  
+    * @param subjectIdRequest  
     * @return ApiResponse<CreateCosmCosmeticClaimResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmCosmeticClaimWithHttpInfo(id: kotlin.String) : ApiResponse<CreateCosmCosmeticClaimResponse?> {
-        val localVariableConfig = createCosmCosmeticClaimRequestConfig(id = id)
+    fun createCosmCosmeticClaimWithHttpInfo(id: kotlin.String, subjectIdRequest: SubjectIdRequest) : ApiResponse<CreateCosmCosmeticClaimResponse?> {
+        val localVariableConfig = createCosmCosmeticClaimRequestConfig(id = id, subjectIdRequest = subjectIdRequest)
 
-        return request<Unit, CreateCosmCosmeticClaimResponse>(
+        return request<SubjectIdRequest, CreateCosmCosmeticClaimResponse>(
             localVariableConfig
         )
     }
@@ -476,12 +508,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCosmCosmeticClaim
     *
     * @param id  
+    * @param subjectIdRequest  
     * @return RequestConfig
     */
-    fun createCosmCosmeticClaimRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCosmCosmeticClaimRequestConfig(id: kotlin.String, subjectIdRequest: SubjectIdRequest) : RequestConfig<SubjectIdRequest> {
+        val localVariableBody = subjectIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -497,6 +531,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Fuse two cosmetics plus COSM into a rarer one.
     * The deepest sink available: it destroys on three axes at once — both input items AND the COSM cost — while producing something whose scarcity is real, because a recipe is the only route to it. Inputs must be owned, live, UNBOUND and flagged &#x60;fusable&#x60;. Stake-exclusive items can never be consumed: there is no way to reissue one without falsifying its scarcity, so the loss would be unrecoverable. An open listing on a consumed input is cancelled, since the owner has just chosen fusion over selling.
     * @param recipeId  
+    * @param subjectIdRequest  
     * @return CreateCosmFusionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -506,8 +541,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmFusion(recipeId: kotlin.String) : CreateCosmFusionResponse {
-        val localVarResponse = createCosmFusionWithHttpInfo(recipeId = recipeId)
+    fun createCosmFusion(recipeId: kotlin.String, subjectIdRequest: SubjectIdRequest) : CreateCosmFusionResponse {
+        val localVarResponse = createCosmFusionWithHttpInfo(recipeId = recipeId, subjectIdRequest = subjectIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmFusionResponse
@@ -528,16 +563,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Fuse two cosmetics plus COSM into a rarer one.
     * The deepest sink available: it destroys on three axes at once — both input items AND the COSM cost — while producing something whose scarcity is real, because a recipe is the only route to it. Inputs must be owned, live, UNBOUND and flagged &#x60;fusable&#x60;. Stake-exclusive items can never be consumed: there is no way to reissue one without falsifying its scarcity, so the loss would be unrecoverable. An open listing on a consumed input is cancelled, since the owner has just chosen fusion over selling.
     * @param recipeId  
+    * @param subjectIdRequest  
     * @return ApiResponse<CreateCosmFusionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmFusionWithHttpInfo(recipeId: kotlin.String) : ApiResponse<CreateCosmFusionResponse?> {
-        val localVariableConfig = createCosmFusionRequestConfig(recipeId = recipeId)
+    fun createCosmFusionWithHttpInfo(recipeId: kotlin.String, subjectIdRequest: SubjectIdRequest) : ApiResponse<CreateCosmFusionResponse?> {
+        val localVariableConfig = createCosmFusionRequestConfig(recipeId = recipeId, subjectIdRequest = subjectIdRequest)
 
-        return request<Unit, CreateCosmFusionResponse>(
+        return request<SubjectIdRequest, CreateCosmFusionResponse>(
             localVariableConfig
         )
     }
@@ -546,12 +582,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCosmFusion
     *
     * @param recipeId  
+    * @param subjectIdRequest  
     * @return RequestConfig
     */
-    fun createCosmFusionRequestConfig(recipeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCosmFusionRequestConfig(recipeId: kotlin.String, subjectIdRequest: SubjectIdRequest) : RequestConfig<SubjectIdRequest> {
+        val localVariableBody = subjectIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -566,6 +604,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Claim a vanity handle, burning COSM.
     * One live handle per subject, enforced by a unique index. Collecting handles is a land grab that makes the good names unavailable, not a sink. A handle is released rather than deleted when given up, so the record of who held it survives — a handle that silently changed owner is the same impersonation problem from the other direction. There is no refund on release: the COSM was burned, and refunding would mean minting.
+    * @param createCosmHandleRequest  
     * @return CreateCosmHandleResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -575,8 +614,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmHandle() : CreateCosmHandleResponse {
-        val localVarResponse = createCosmHandleWithHttpInfo()
+    fun createCosmHandle(createCosmHandleRequest: CreateCosmHandleRequest) : CreateCosmHandleResponse {
+        val localVarResponse = createCosmHandleWithHttpInfo(createCosmHandleRequest = createCosmHandleRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmHandleResponse
@@ -596,16 +635,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Claim a vanity handle, burning COSM.
     * One live handle per subject, enforced by a unique index. Collecting handles is a land grab that makes the good names unavailable, not a sink. A handle is released rather than deleted when given up, so the record of who held it survives — a handle that silently changed owner is the same impersonation problem from the other direction. There is no refund on release: the COSM was burned, and refunding would mean minting.
+    * @param createCosmHandleRequest  
     * @return ApiResponse<CreateCosmHandleResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmHandleWithHttpInfo() : ApiResponse<CreateCosmHandleResponse?> {
-        val localVariableConfig = createCosmHandleRequestConfig()
+    fun createCosmHandleWithHttpInfo(createCosmHandleRequest: CreateCosmHandleRequest) : ApiResponse<CreateCosmHandleResponse?> {
+        val localVariableConfig = createCosmHandleRequestConfig(createCosmHandleRequest = createCosmHandleRequest)
 
-        return request<Unit, CreateCosmHandleResponse>(
+        return request<CreateCosmHandleRequest, CreateCosmHandleResponse>(
             localVariableConfig
         )
     }
@@ -613,12 +653,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCosmHandle
     *
+    * @param createCosmHandleRequest  
     * @return RequestConfig
     */
-    fun createCosmHandleRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCosmHandleRequestConfig(createCosmHandleRequest: CreateCosmHandleRequest) : RequestConfig<CreateCosmHandleRequest> {
+        val localVariableBody = createCosmHandleRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -633,6 +675,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Request a withdrawal to your own proven wallet. REFUSES today.
     * Returns 409 with the outstanding preconditions until COSM is transferable. Built and switched off deliberately: a withdrawal rail written in a hurry the week it is cleared is the one that ships with mistakes. THE DESTINATION IS NOT A PARAMETER. It resolves to this subject’s own VERIFIED connected wallet, because a per-request destination is how a compromised session drains a balance to somebody else’s address. Idempotent on &#x60;externalId&#x60;. The debit lands before anything is minted, so a crash leaves a recoverable state rather than tokens in a wallet with no debit behind them.
+    * @param createCosmWithdrawalRequest  
     * @return CreateCosmWithdrawalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -642,8 +685,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmWithdrawal() : CreateCosmWithdrawalResponse {
-        val localVarResponse = createCosmWithdrawalWithHttpInfo()
+    fun createCosmWithdrawal(createCosmWithdrawalRequest: CreateCosmWithdrawalRequest) : CreateCosmWithdrawalResponse {
+        val localVarResponse = createCosmWithdrawalWithHttpInfo(createCosmWithdrawalRequest = createCosmWithdrawalRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmWithdrawalResponse
@@ -663,16 +706,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Request a withdrawal to your own proven wallet. REFUSES today.
     * Returns 409 with the outstanding preconditions until COSM is transferable. Built and switched off deliberately: a withdrawal rail written in a hurry the week it is cleared is the one that ships with mistakes. THE DESTINATION IS NOT A PARAMETER. It resolves to this subject’s own VERIFIED connected wallet, because a per-request destination is how a compromised session drains a balance to somebody else’s address. Idempotent on &#x60;externalId&#x60;. The debit lands before anything is minted, so a crash leaves a recoverable state rather than tokens in a wallet with no debit behind them.
+    * @param createCosmWithdrawalRequest  
     * @return ApiResponse<CreateCosmWithdrawalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmWithdrawalWithHttpInfo() : ApiResponse<CreateCosmWithdrawalResponse?> {
-        val localVariableConfig = createCosmWithdrawalRequestConfig()
+    fun createCosmWithdrawalWithHttpInfo(createCosmWithdrawalRequest: CreateCosmWithdrawalRequest) : ApiResponse<CreateCosmWithdrawalResponse?> {
+        val localVariableConfig = createCosmWithdrawalRequestConfig(createCosmWithdrawalRequest = createCosmWithdrawalRequest)
 
-        return request<Unit, CreateCosmWithdrawalResponse>(
+        return request<CreateCosmWithdrawalRequest, CreateCosmWithdrawalResponse>(
             localVariableConfig
         )
     }
@@ -680,12 +724,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCosmWithdrawal
     *
+    * @param createCosmWithdrawalRequest  
     * @return RequestConfig
     */
-    fun createCosmWithdrawalRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCosmWithdrawalRequestConfig(createCosmWithdrawalRequest: CreateCosmWithdrawalRequest) : RequestConfig<CreateCosmWithdrawalRequest> {
+        val localVariableBody = createCosmWithdrawalRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -700,6 +746,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Release a handle. NOTHING IS REFUNDED.
     * The COSM paid for a handle was BURNED, so there is nothing to give back — refunding would mean minting, which no support flow should be able to do. Say that in the UI before calling this; a user who expects a refund will read silence as a bug. The handle returns to the pool and can be claimed by anyone, including somebody else, so releasing is not a way to park one. Returns &#x60;released: false&#x60; when the subject held none.
+    * @param deleteCosmHandleRequest  (optional)
     * @return DeleteCosmHandleResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -709,8 +756,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteCosmHandle() : DeleteCosmHandleResponse {
-        val localVarResponse = deleteCosmHandleWithHttpInfo()
+    fun deleteCosmHandle(deleteCosmHandleRequest: DeleteCosmHandleRequest? = null) : DeleteCosmHandleResponse {
+        val localVarResponse = deleteCosmHandleWithHttpInfo(deleteCosmHandleRequest = deleteCosmHandleRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteCosmHandleResponse
@@ -730,16 +777,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Release a handle. NOTHING IS REFUNDED.
     * The COSM paid for a handle was BURNED, so there is nothing to give back — refunding would mean minting, which no support flow should be able to do. Say that in the UI before calling this; a user who expects a refund will read silence as a bug. The handle returns to the pool and can be claimed by anyone, including somebody else, so releasing is not a way to park one. Returns &#x60;released: false&#x60; when the subject held none.
+    * @param deleteCosmHandleRequest  (optional)
     * @return ApiResponse<DeleteCosmHandleResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteCosmHandleWithHttpInfo() : ApiResponse<DeleteCosmHandleResponse?> {
-        val localVariableConfig = deleteCosmHandleRequestConfig()
+    fun deleteCosmHandleWithHttpInfo(deleteCosmHandleRequest: DeleteCosmHandleRequest? = null) : ApiResponse<DeleteCosmHandleResponse?> {
+        val localVariableConfig = deleteCosmHandleRequestConfig(deleteCosmHandleRequest = deleteCosmHandleRequest)
 
-        return request<Unit, DeleteCosmHandleResponse>(
+        return request<DeleteCosmHandleRequest, DeleteCosmHandleResponse>(
             localVariableConfig
         )
     }
@@ -747,12 +795,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation deleteCosmHandle
     *
+    * @param deleteCosmHandleRequest  (optional)
     * @return RequestConfig
     */
-    fun deleteCosmHandleRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun deleteCosmHandleRequestConfig(deleteCosmHandleRequest: DeleteCosmHandleRequest? = null) : RequestConfig<DeleteCosmHandleRequest> {
+        val localVariableBody = deleteCosmHandleRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -768,6 +818,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Stop repricing. The current ask stays where it is.
     * Disabling means “stop moving it”, not “revert to something the buyer never saw”. The terms are kept, so re-enabling later does not mean re-entering them.
     * @param listingId  
+    * @param deleteCosmPegRequest  (optional)
     * @return DeleteCosmPegResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -777,8 +828,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteCosmPeg(listingId: kotlin.String) : DeleteCosmPegResponse {
-        val localVarResponse = deleteCosmPegWithHttpInfo(listingId = listingId)
+    fun deleteCosmPeg(listingId: kotlin.String, deleteCosmPegRequest: DeleteCosmPegRequest? = null) : DeleteCosmPegResponse {
+        val localVarResponse = deleteCosmPegWithHttpInfo(listingId = listingId, deleteCosmPegRequest = deleteCosmPegRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteCosmPegResponse
@@ -799,16 +850,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Stop repricing. The current ask stays where it is.
     * Disabling means “stop moving it”, not “revert to something the buyer never saw”. The terms are kept, so re-enabling later does not mean re-entering them.
     * @param listingId  
+    * @param deleteCosmPegRequest  (optional)
     * @return ApiResponse<DeleteCosmPegResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteCosmPegWithHttpInfo(listingId: kotlin.String) : ApiResponse<DeleteCosmPegResponse?> {
-        val localVariableConfig = deleteCosmPegRequestConfig(listingId = listingId)
+    fun deleteCosmPegWithHttpInfo(listingId: kotlin.String, deleteCosmPegRequest: DeleteCosmPegRequest? = null) : ApiResponse<DeleteCosmPegResponse?> {
+        val localVariableConfig = deleteCosmPegRequestConfig(listingId = listingId, deleteCosmPegRequest = deleteCosmPegRequest)
 
-        return request<Unit, DeleteCosmPegResponse>(
+        return request<DeleteCosmPegRequest, DeleteCosmPegResponse>(
             localVariableConfig
         )
     }
@@ -817,12 +869,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation deleteCosmPeg
     *
     * @param listingId  
+    * @param deleteCosmPegRequest  (optional)
     * @return RequestConfig
     */
-    fun deleteCosmPegRequestConfig(listingId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun deleteCosmPegRequestConfig(listingId: kotlin.String, deleteCosmPegRequest: DeleteCosmPegRequest? = null) : RequestConfig<DeleteCosmPegRequest> {
+        val localVariableBody = deleteCosmPegRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -838,6 +892,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * A Merkle inclusion proof for one subject, against a published root.
     * Returns &#x60;canonicalLeaf&#x60;, a &#x60;proof&#x60; of sibling hashes, and the &#x60;root&#x60;. VERIFY IT YOURSELF rather than trusting &#x60;verified&#x60;: hash the leaf with a 0x00 prefix, then fold each proof step with a 0x01 prefix, ordering the two hashes lexicographically at each step, and compare to the root. That is sixteen lines in any language and needs nothing from us. The prefixes are not decoration — without them an internal node is indistinguishable from a leaf and membership of uncommitted data can be forged. Returns 409 if the underlying data no longer reproduces the published root. That is a disclosure event, not a retryable error: the published root stands and a proof against a rebuilt one would be worthless.
     * @param id  
+    * @param subjectId  
     * @return GetCosmAttestationProofResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -847,8 +902,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getCosmAttestationProof(id: kotlin.String) : GetCosmAttestationProofResponse {
-        val localVarResponse = getCosmAttestationProofWithHttpInfo(id = id)
+    fun getCosmAttestationProof(id: kotlin.String, subjectId: kotlin.String) : GetCosmAttestationProofResponse {
+        val localVarResponse = getCosmAttestationProofWithHttpInfo(id = id, subjectId = subjectId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetCosmAttestationProofResponse
@@ -869,14 +924,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * A Merkle inclusion proof for one subject, against a published root.
     * Returns &#x60;canonicalLeaf&#x60;, a &#x60;proof&#x60; of sibling hashes, and the &#x60;root&#x60;. VERIFY IT YOURSELF rather than trusting &#x60;verified&#x60;: hash the leaf with a 0x00 prefix, then fold each proof step with a 0x01 prefix, ordering the two hashes lexicographically at each step, and compare to the root. That is sixteen lines in any language and needs nothing from us. The prefixes are not decoration — without them an internal node is indistinguishable from a leaf and membership of uncommitted data can be forged. Returns 409 if the underlying data no longer reproduces the published root. That is a disclosure event, not a retryable error: the published root stands and a proof against a rebuilt one would be worthless.
     * @param id  
+    * @param subjectId  
     * @return ApiResponse<GetCosmAttestationProofResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getCosmAttestationProofWithHttpInfo(id: kotlin.String) : ApiResponse<GetCosmAttestationProofResponse?> {
-        val localVariableConfig = getCosmAttestationProofRequestConfig(id = id)
+    fun getCosmAttestationProofWithHttpInfo(id: kotlin.String, subjectId: kotlin.String) : ApiResponse<GetCosmAttestationProofResponse?> {
+        val localVariableConfig = getCosmAttestationProofRequestConfig(id = id, subjectId = subjectId)
 
         return request<Unit, GetCosmAttestationProofResponse>(
             localVariableConfig
@@ -887,11 +943,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation getCosmAttestationProof
     *
     * @param id  
+    * @param subjectId  
     * @return RequestConfig
     */
-    fun getCosmAttestationProofRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+    fun getCosmAttestationProofRequestConfig(id: kotlin.String, subjectId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("subjectId", listOf(subjectId.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -974,6 +1034,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * A subject&#39;s COSM balance and the earn rate in force.
     * Balances are STRINGS of base units, and COSM has six decimals — divide by 1e6 to display. They are strings because a JSON number loses precision past 2^53, which is only about nine billion COSM: it would work in testing and corrupt balances at scale. &#x60;taper&#x60; is the emission step currently in force, which depends on lifetime supply rather than on anything about this subject — two sellers earning the same week always see the same taper.
+    * @param subjectId  
     * @return GetCosmBalanceResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -983,8 +1044,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getCosmBalance() : GetCosmBalanceResponse {
-        val localVarResponse = getCosmBalanceWithHttpInfo()
+    fun getCosmBalance(subjectId: kotlin.String) : GetCosmBalanceResponse {
+        val localVarResponse = getCosmBalanceWithHttpInfo(subjectId = subjectId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetCosmBalanceResponse
@@ -1004,14 +1065,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * A subject&#39;s COSM balance and the earn rate in force.
     * Balances are STRINGS of base units, and COSM has six decimals — divide by 1e6 to display. They are strings because a JSON number loses precision past 2^53, which is only about nine billion COSM: it would work in testing and corrupt balances at scale. &#x60;taper&#x60; is the emission step currently in force, which depends on lifetime supply rather than on anything about this subject — two sellers earning the same week always see the same taper.
+    * @param subjectId  
     * @return ApiResponse<GetCosmBalanceResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getCosmBalanceWithHttpInfo() : ApiResponse<GetCosmBalanceResponse?> {
-        val localVariableConfig = getCosmBalanceRequestConfig()
+    fun getCosmBalanceWithHttpInfo(subjectId: kotlin.String) : ApiResponse<GetCosmBalanceResponse?> {
+        val localVariableConfig = getCosmBalanceRequestConfig(subjectId = subjectId)
 
         return request<Unit, GetCosmBalanceResponse>(
             localVariableConfig
@@ -1021,11 +1083,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation getCosmBalance
     *
+    * @param subjectId  
     * @return RequestConfig
     */
-    fun getCosmBalanceRequestConfig() : RequestConfig<Unit> {
+    fun getCosmBalanceRequestConfig(subjectId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("subjectId", listOf(subjectId.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1041,6 +1107,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What one shop-employee conversation will cost, in COSM.
     * A quote, priced with the SAME functions the charge uses, so the figure shown is the figure taken. Half of the fee BURNS and half moves to the market pool as a tax; the two always sum to the total exactly, because the split is applied in cents and the remainder is handed to the pool rather than derived from the complementary basis points. A pure burn would make the employee a deflation lever and nothing else; a pure transfer would make it a tax with no sink. Reads nothing and charges nothing — safe to call on every keystroke.
+    * @param totalCents  
     * @return GetCosmEmployeeFeeQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1050,8 +1117,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getCosmEmployeeFeeQuote() : GetCosmEmployeeFeeQuoteResponse {
-        val localVarResponse = getCosmEmployeeFeeQuoteWithHttpInfo()
+    fun getCosmEmployeeFeeQuote(totalCents: java.math.BigDecimal) : GetCosmEmployeeFeeQuoteResponse {
+        val localVarResponse = getCosmEmployeeFeeQuoteWithHttpInfo(totalCents = totalCents)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetCosmEmployeeFeeQuoteResponse
@@ -1071,14 +1138,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What one shop-employee conversation will cost, in COSM.
     * A quote, priced with the SAME functions the charge uses, so the figure shown is the figure taken. Half of the fee BURNS and half moves to the market pool as a tax; the two always sum to the total exactly, because the split is applied in cents and the remainder is handed to the pool rather than derived from the complementary basis points. A pure burn would make the employee a deflation lever and nothing else; a pure transfer would make it a tax with no sink. Reads nothing and charges nothing — safe to call on every keystroke.
+    * @param totalCents  
     * @return ApiResponse<GetCosmEmployeeFeeQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getCosmEmployeeFeeQuoteWithHttpInfo() : ApiResponse<GetCosmEmployeeFeeQuoteResponse?> {
-        val localVariableConfig = getCosmEmployeeFeeQuoteRequestConfig()
+    fun getCosmEmployeeFeeQuoteWithHttpInfo(totalCents: java.math.BigDecimal) : ApiResponse<GetCosmEmployeeFeeQuoteResponse?> {
+        val localVariableConfig = getCosmEmployeeFeeQuoteRequestConfig(totalCents = totalCents)
 
         return request<Unit, GetCosmEmployeeFeeQuoteResponse>(
             localVariableConfig
@@ -1088,11 +1156,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation getCosmEmployeeFeeQuote
     *
+    * @param totalCents  
     * @return RequestConfig
     */
-    fun getCosmEmployeeFeeQuoteRequestConfig() : RequestConfig<Unit> {
+    fun getCosmEmployeeFeeQuoteRequestConfig(totalCents: java.math.BigDecimal) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("totalCents", listOf(totalCents.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1178,6 +1250,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * How long a subject has held a stake continuously, in days.
     * The figure every stake-exclusive grant is decided on, readable on its own so a UI can show progress rather than only reporting failure at claim time. LONGEST CONTINUOUS active stake — a gap resets it, and a cooling stake does not count.
+    * @param subjectId  
     * @return GetCosmStakeTenureResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1187,8 +1260,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getCosmStakeTenure() : GetCosmStakeTenureResponse {
-        val localVarResponse = getCosmStakeTenureWithHttpInfo()
+    fun getCosmStakeTenure(subjectId: kotlin.String) : GetCosmStakeTenureResponse {
+        val localVarResponse = getCosmStakeTenureWithHttpInfo(subjectId = subjectId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetCosmStakeTenureResponse
@@ -1208,14 +1281,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * How long a subject has held a stake continuously, in days.
     * The figure every stake-exclusive grant is decided on, readable on its own so a UI can show progress rather than only reporting failure at claim time. LONGEST CONTINUOUS active stake — a gap resets it, and a cooling stake does not count.
+    * @param subjectId  
     * @return ApiResponse<GetCosmStakeTenureResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getCosmStakeTenureWithHttpInfo() : ApiResponse<GetCosmStakeTenureResponse?> {
-        val localVariableConfig = getCosmStakeTenureRequestConfig()
+    fun getCosmStakeTenureWithHttpInfo(subjectId: kotlin.String) : ApiResponse<GetCosmStakeTenureResponse?> {
+        val localVariableConfig = getCosmStakeTenureRequestConfig(subjectId = subjectId)
 
         return request<Unit, GetCosmStakeTenureResponse>(
             localVariableConfig
@@ -1225,11 +1299,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation getCosmStakeTenure
     *
+    * @param subjectId  
     * @return RequestConfig
     */
-    fun getCosmStakeTenureRequestConfig() : RequestConfig<Unit> {
+    fun getCosmStakeTenureRequestConfig(subjectId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("subjectId", listOf(subjectId.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1310,8 +1388,19 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter kind
+     */
+     enum class Kind_listCosmAttestations(val value: kotlin.String) {
+         @Json(name = "cosm_emission") COSM_EMISSION("cosm_emission"),
+         @Json(name = "cbx_liability") CBX_LIABILITY("cbx_liability"),
+         ;
+     }
+
+    /**
     * Published Merkle commitments. What you can check instead of trusting us.
     * Two claims become verifiable here. &#x60;cosm_emission&#x60; commits an epoch’s activity claims, so anybody can confirm emission never exceeded the sum of committed real activity — and every input is in the leaf, so the payout arithmetic can be rechecked, not just membership. &#x60;cbx_liability&#x60; commits every balance, which is the half of proof-of-reserve usually hand-waved. READ &#x60;anchoredAt&#x60; BEFORE RELYING ON A ROOT. Null means the commitment is computed and stored but NOT yet on chain — which makes it a row we could edit, so it proves nothing to somebody who does not already trust us. &#x60;totalBaseUnits&#x60; lets you check the sum without rebuilding the tree.
+    * @param kind  (optional)
+    * @param limit  (optional)
     * @return ListCosmAttestationsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1321,8 +1410,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCosmAttestations() : ListCosmAttestationsResponse {
-        val localVarResponse = listCosmAttestationsWithHttpInfo()
+    fun listCosmAttestations(kind: Kind_listCosmAttestations? = null, limit: java.math.BigDecimal? = null) : ListCosmAttestationsResponse {
+        val localVarResponse = listCosmAttestationsWithHttpInfo(kind = kind, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCosmAttestationsResponse
@@ -1342,14 +1431,16 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Published Merkle commitments. What you can check instead of trusting us.
     * Two claims become verifiable here. &#x60;cosm_emission&#x60; commits an epoch’s activity claims, so anybody can confirm emission never exceeded the sum of committed real activity — and every input is in the leaf, so the payout arithmetic can be rechecked, not just membership. &#x60;cbx_liability&#x60; commits every balance, which is the half of proof-of-reserve usually hand-waved. READ &#x60;anchoredAt&#x60; BEFORE RELYING ON A ROOT. Null means the commitment is computed and stored but NOT yet on chain — which makes it a row we could edit, so it proves nothing to somebody who does not already trust us. &#x60;totalBaseUnits&#x60; lets you check the sum without rebuilding the tree.
+    * @param kind  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListCosmAttestationsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCosmAttestationsWithHttpInfo() : ApiResponse<ListCosmAttestationsResponse?> {
-        val localVariableConfig = listCosmAttestationsRequestConfig()
+    fun listCosmAttestationsWithHttpInfo(kind: Kind_listCosmAttestations? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListCosmAttestationsResponse?> {
+        val localVariableConfig = listCosmAttestationsRequestConfig(kind = kind, limit = limit)
 
         return request<Unit, ListCosmAttestationsResponse>(
             localVariableConfig
@@ -1359,11 +1450,21 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listCosmAttestations
     *
+    * @param kind  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listCosmAttestationsRequestConfig() : RequestConfig<Unit> {
+    fun listCosmAttestationsRequestConfig(kind: Kind_listCosmAttestations? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (kind != null) {
+                    put("kind", listOf(kind.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1379,6 +1480,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Open auction listings, priced in COSM.
     * A COSM-denominated peer market: buyers pay COSM, sellers receive COSM, and the 8% fee BURNS. It is not a cash market — a cash resale market for COSM-bought items would reintroduce the arbitrage between a fixed COSM price and a floating market price. &#x60;feeBaseUnits&#x60; was quoted when the listing was created and is held, because a fee recomputed at sale time is a quote nobody can rely on.
+    * @param cosmeticId  (optional)
     * @return ListCosmAuctionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1388,8 +1490,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCosmAuction() : ListCosmAuctionResponse {
-        val localVarResponse = listCosmAuctionWithHttpInfo()
+    fun listCosmAuction(cosmeticId: kotlin.String? = null) : ListCosmAuctionResponse {
+        val localVarResponse = listCosmAuctionWithHttpInfo(cosmeticId = cosmeticId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCosmAuctionResponse
@@ -1409,14 +1511,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Open auction listings, priced in COSM.
     * A COSM-denominated peer market: buyers pay COSM, sellers receive COSM, and the 8% fee BURNS. It is not a cash market — a cash resale market for COSM-bought items would reintroduce the arbitrage between a fixed COSM price and a floating market price. &#x60;feeBaseUnits&#x60; was quoted when the listing was created and is held, because a fee recomputed at sale time is a quote nobody can rely on.
+    * @param cosmeticId  (optional)
     * @return ApiResponse<ListCosmAuctionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCosmAuctionWithHttpInfo() : ApiResponse<ListCosmAuctionResponse?> {
-        val localVariableConfig = listCosmAuctionRequestConfig()
+    fun listCosmAuctionWithHttpInfo(cosmeticId: kotlin.String? = null) : ApiResponse<ListCosmAuctionResponse?> {
+        val localVariableConfig = listCosmAuctionRequestConfig(cosmeticId = cosmeticId)
 
         return request<Unit, ListCosmAuctionResponse>(
             localVariableConfig
@@ -1426,11 +1529,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listCosmAuction
     *
+    * @param cosmeticId  (optional)
     * @return RequestConfig
     */
-    fun listCosmAuctionRequestConfig() : RequestConfig<Unit> {
+    fun listCosmAuctionRequestConfig(cosmeticId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (cosmeticId != null) {
+                    put("cosmeticId", listOf(cosmeticId.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1444,8 +1553,20 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter tier
+     */
+     enum class Tier_listCosmCosmetics(val value: kotlin.String) {
+         @Json(name = "premium") PREMIUM("premium"),
+         @Json(name = "earned") EARNED("earned"),
+         @Json(name = "stake_exclusive") STAKE_EXCLUSIVE("stake_exclusive"),
+         ;
+     }
+
+    /**
     * The cosmetics catalogue.
     * Tiers are DISJOINT and no SKU carries two prices: &#x60;premium&#x60; is cash only, &#x60;earned&#x60; is COSM only, &#x60;stake_exclusive&#x60; cannot be bought at any price in any currency. That is not a presentation choice — pricing one SKU in both currencies would expose a fixed COSM price to a floating market price, which is free money in the gap and hands limited editions to whoever automates it. &#x60;priceCents&#x60; is set only on premium, &#x60;priceBaseUnits&#x60; only on earned.
+    * @param tier  (optional)
+    * @param slot  (optional)
     * @return ListCosmCosmeticsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1455,8 +1576,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCosmCosmetics() : ListCosmCosmeticsResponse {
-        val localVarResponse = listCosmCosmeticsWithHttpInfo()
+    fun listCosmCosmetics(tier: Tier_listCosmCosmetics? = null, slot: kotlin.String? = null) : ListCosmCosmeticsResponse {
+        val localVarResponse = listCosmCosmeticsWithHttpInfo(tier = tier, slot = slot)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCosmCosmeticsResponse
@@ -1476,14 +1597,16 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * The cosmetics catalogue.
     * Tiers are DISJOINT and no SKU carries two prices: &#x60;premium&#x60; is cash only, &#x60;earned&#x60; is COSM only, &#x60;stake_exclusive&#x60; cannot be bought at any price in any currency. That is not a presentation choice — pricing one SKU in both currencies would expose a fixed COSM price to a floating market price, which is free money in the gap and hands limited editions to whoever automates it. &#x60;priceCents&#x60; is set only on premium, &#x60;priceBaseUnits&#x60; only on earned.
+    * @param tier  (optional)
+    * @param slot  (optional)
     * @return ApiResponse<ListCosmCosmeticsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCosmCosmeticsWithHttpInfo() : ApiResponse<ListCosmCosmeticsResponse?> {
-        val localVariableConfig = listCosmCosmeticsRequestConfig()
+    fun listCosmCosmeticsWithHttpInfo(tier: Tier_listCosmCosmetics? = null, slot: kotlin.String? = null) : ApiResponse<ListCosmCosmeticsResponse?> {
+        val localVariableConfig = listCosmCosmeticsRequestConfig(tier = tier, slot = slot)
 
         return request<Unit, ListCosmCosmeticsResponse>(
             localVariableConfig
@@ -1493,11 +1616,21 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listCosmCosmetics
     *
+    * @param tier  (optional)
+    * @param slot  (optional)
     * @return RequestConfig
     */
-    fun listCosmCosmeticsRequestConfig() : RequestConfig<Unit> {
+    fun listCosmCosmeticsRequestConfig(tier: Tier_listCosmCosmetics? = null, slot: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (tier != null) {
+                    put("tier", listOf(tier.toString()))
+                }
+                if (slot != null) {
+                    put("slot", listOf(slot.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1580,6 +1713,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Cosmetics a subject holds.
     * &#x60;bound&#x60; is derived from how it was acquired and is enforced by a database CHECK, not set by hand: a stake-exclusive grant and a make-good are bound forever, everything else trades. Bound items cannot be listed on the auction house or used as a fusion input. &#x60;editionNumber&#x60; identifies the ITEM and travels with it through a sale, because a reissued #7 would falsify every scarcity claim a market has priced.
+    * @param subjectId  
     * @return ListCosmInventoryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1589,8 +1723,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCosmInventory() : ListCosmInventoryResponse {
-        val localVarResponse = listCosmInventoryWithHttpInfo()
+    fun listCosmInventory(subjectId: kotlin.String) : ListCosmInventoryResponse {
+        val localVarResponse = listCosmInventoryWithHttpInfo(subjectId = subjectId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCosmInventoryResponse
@@ -1610,14 +1744,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Cosmetics a subject holds.
     * &#x60;bound&#x60; is derived from how it was acquired and is enforced by a database CHECK, not set by hand: a stake-exclusive grant and a make-good are bound forever, everything else trades. Bound items cannot be listed on the auction house or used as a fusion input. &#x60;editionNumber&#x60; identifies the ITEM and travels with it through a sale, because a reissued #7 would falsify every scarcity claim a market has priced.
+    * @param subjectId  
     * @return ApiResponse<ListCosmInventoryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCosmInventoryWithHttpInfo() : ApiResponse<ListCosmInventoryResponse?> {
-        val localVariableConfig = listCosmInventoryRequestConfig()
+    fun listCosmInventoryWithHttpInfo(subjectId: kotlin.String) : ApiResponse<ListCosmInventoryResponse?> {
+        val localVariableConfig = listCosmInventoryRequestConfig(subjectId = subjectId)
 
         return request<Unit, ListCosmInventoryResponse>(
             localVariableConfig
@@ -1627,11 +1762,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listCosmInventory
     *
+    * @param subjectId  
     * @return RequestConfig
     */
-    fun listCosmInventoryRequestConfig() : RequestConfig<Unit> {
+    fun listCosmInventoryRequestConfig(subjectId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("subjectId", listOf(subjectId.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1647,6 +1786,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * CBX-pegged listings and why each last moved.
     * A peg holds a CBX ask at a dollar target. &#x60;lastReason&#x60; says what the last cycle did: repriced, no_rate, below_threshold, clamped_floor, clamped_ceiling or clamped_change. A seller asking why their price has not moved deserves an answer that is not “it should have”. The repricer reads a 24h MINIMUM rate, never spot — tracking spot would let somebody pump CBX, watch the ask drop, and pay with cheaply bought tokens.
+    * @param sellerUserId  
     * @return ListCosmPegsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1656,8 +1796,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCosmPegs() : ListCosmPegsResponse {
-        val localVarResponse = listCosmPegsWithHttpInfo()
+    fun listCosmPegs(sellerUserId: kotlin.String) : ListCosmPegsResponse {
+        val localVarResponse = listCosmPegsWithHttpInfo(sellerUserId = sellerUserId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCosmPegsResponse
@@ -1677,14 +1817,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * CBX-pegged listings and why each last moved.
     * A peg holds a CBX ask at a dollar target. &#x60;lastReason&#x60; says what the last cycle did: repriced, no_rate, below_threshold, clamped_floor, clamped_ceiling or clamped_change. A seller asking why their price has not moved deserves an answer that is not “it should have”. The repricer reads a 24h MINIMUM rate, never spot — tracking spot would let somebody pump CBX, watch the ask drop, and pay with cheaply bought tokens.
+    * @param sellerUserId  
     * @return ApiResponse<ListCosmPegsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCosmPegsWithHttpInfo() : ApiResponse<ListCosmPegsResponse?> {
-        val localVariableConfig = listCosmPegsRequestConfig()
+    fun listCosmPegsWithHttpInfo(sellerUserId: kotlin.String) : ApiResponse<ListCosmPegsResponse?> {
+        val localVariableConfig = listCosmPegsRequestConfig(sellerUserId = sellerUserId)
 
         return request<Unit, ListCosmPegsResponse>(
             localVariableConfig
@@ -1694,11 +1835,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listCosmPegs
     *
+    * @param sellerUserId  
     * @return RequestConfig
     */
-    fun listCosmPegsRequestConfig() : RequestConfig<Unit> {
+    fun listCosmPegsRequestConfig(sellerUserId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("sellerUserId", listOf(sellerUserId.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1848,6 +1993,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Which spatial cosmetic values this subject may apply.
     * Owning a cosmetic is what permits setting the room value it claims. Values no SKU claims — the stock walls, floors and themes — are free and are not listed here. Paint a picker from this rather than discovering a refusal on submit: the redecorate endpoint returns the locked items by name so a swatch can be greyed out instead.
+    * @param subjectId  
     * @return ListCosmUnlocksResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1857,8 +2003,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCosmUnlocks() : ListCosmUnlocksResponse {
-        val localVarResponse = listCosmUnlocksWithHttpInfo()
+    fun listCosmUnlocks(subjectId: kotlin.String) : ListCosmUnlocksResponse {
+        val localVarResponse = listCosmUnlocksWithHttpInfo(subjectId = subjectId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCosmUnlocksResponse
@@ -1878,14 +2024,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Which spatial cosmetic values this subject may apply.
     * Owning a cosmetic is what permits setting the room value it claims. Values no SKU claims — the stock walls, floors and themes — are free and are not listed here. Paint a picker from this rather than discovering a refusal on submit: the redecorate endpoint returns the locked items by name so a swatch can be greyed out instead.
+    * @param subjectId  
     * @return ApiResponse<ListCosmUnlocksResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCosmUnlocksWithHttpInfo() : ApiResponse<ListCosmUnlocksResponse?> {
-        val localVariableConfig = listCosmUnlocksRequestConfig()
+    fun listCosmUnlocksWithHttpInfo(subjectId: kotlin.String) : ApiResponse<ListCosmUnlocksResponse?> {
+        val localVariableConfig = listCosmUnlocksRequestConfig(subjectId = subjectId)
 
         return request<Unit, ListCosmUnlocksResponse>(
             localVariableConfig
@@ -1895,11 +2042,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listCosmUnlocks
     *
+    * @param subjectId  
     * @return RequestConfig
     */
-    fun listCosmUnlocksRequestConfig() : RequestConfig<Unit> {
+    fun listCosmUnlocksRequestConfig(subjectId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("subjectId", listOf(subjectId.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1915,6 +2066,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Withdrawal history, and whether withdrawals are open at all.
     * COSM does not leave the platform yet. &#x60;open&#x60; is false and &#x60;outstanding&#x60; lists the preconditions still to be met: an audited minter, a securities opinion, a money-transmission review, and the emission invariant proven under real volume. None of them has a date, so do not present one. The endpoint exists so a client can show that state honestly rather than hiding the feature and surprising somebody later.
+    * @param subjectId  
     * @return ListCosmWithdrawalsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1924,8 +2076,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCosmWithdrawals() : ListCosmWithdrawalsResponse {
-        val localVarResponse = listCosmWithdrawalsWithHttpInfo()
+    fun listCosmWithdrawals(subjectId: kotlin.String) : ListCosmWithdrawalsResponse {
+        val localVarResponse = listCosmWithdrawalsWithHttpInfo(subjectId = subjectId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCosmWithdrawalsResponse
@@ -1945,14 +2097,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Withdrawal history, and whether withdrawals are open at all.
     * COSM does not leave the platform yet. &#x60;open&#x60; is false and &#x60;outstanding&#x60; lists the preconditions still to be met: an audited minter, a securities opinion, a money-transmission review, and the emission invariant proven under real volume. None of them has a date, so do not present one. The endpoint exists so a client can show that state honestly rather than hiding the feature and surprising somebody later.
+    * @param subjectId  
     * @return ApiResponse<ListCosmWithdrawalsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCosmWithdrawalsWithHttpInfo() : ApiResponse<ListCosmWithdrawalsResponse?> {
-        val localVariableConfig = listCosmWithdrawalsRequestConfig()
+    fun listCosmWithdrawalsWithHttpInfo(subjectId: kotlin.String) : ApiResponse<ListCosmWithdrawalsResponse?> {
+        val localVariableConfig = listCosmWithdrawalsRequestConfig(subjectId = subjectId)
 
         return request<Unit, ListCosmWithdrawalsResponse>(
             localVariableConfig
@@ -1962,11 +2115,15 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listCosmWithdrawals
     *
+    * @param subjectId  
     * @return RequestConfig
     */
-    fun listCosmWithdrawalsRequestConfig() : RequestConfig<Unit> {
+    fun listCosmWithdrawalsRequestConfig(subjectId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("subjectId", listOf(subjectId.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1983,6 +2140,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Set (or clear) what a cosmetic unlocks spatially.
     * A cosmetic can gate a spatial control — a theme, a prop, a room feature — by naming a key/value pair the scene reads. Both or neither: a key with no value would claim EVERY value of that key and silently gate the whole control, so passing one without the other clears both. Pass two nulls to remove the gate entirely, which makes the control free for everyone. Treasury scope — this changes what every holder can reach, not one subject.
     * @param id  
+    * @param updateCosmCosmeticUnlockRequest  
     * @return UpdateCosmCosmeticUnlockResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1992,8 +2150,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateCosmCosmeticUnlock(id: kotlin.String) : UpdateCosmCosmeticUnlockResponse {
-        val localVarResponse = updateCosmCosmeticUnlockWithHttpInfo(id = id)
+    fun updateCosmCosmeticUnlock(id: kotlin.String, updateCosmCosmeticUnlockRequest: UpdateCosmCosmeticUnlockRequest) : UpdateCosmCosmeticUnlockResponse {
+        val localVarResponse = updateCosmCosmeticUnlockWithHttpInfo(id = id, updateCosmCosmeticUnlockRequest = updateCosmCosmeticUnlockRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateCosmCosmeticUnlockResponse
@@ -2014,16 +2172,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Set (or clear) what a cosmetic unlocks spatially.
     * A cosmetic can gate a spatial control — a theme, a prop, a room feature — by naming a key/value pair the scene reads. Both or neither: a key with no value would claim EVERY value of that key and silently gate the whole control, so passing one without the other clears both. Pass two nulls to remove the gate entirely, which makes the control free for everyone. Treasury scope — this changes what every holder can reach, not one subject.
     * @param id  
+    * @param updateCosmCosmeticUnlockRequest  
     * @return ApiResponse<UpdateCosmCosmeticUnlockResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateCosmCosmeticUnlockWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateCosmCosmeticUnlockResponse?> {
-        val localVariableConfig = updateCosmCosmeticUnlockRequestConfig(id = id)
+    fun updateCosmCosmeticUnlockWithHttpInfo(id: kotlin.String, updateCosmCosmeticUnlockRequest: UpdateCosmCosmeticUnlockRequest) : ApiResponse<UpdateCosmCosmeticUnlockResponse?> {
+        val localVariableConfig = updateCosmCosmeticUnlockRequestConfig(id = id, updateCosmCosmeticUnlockRequest = updateCosmCosmeticUnlockRequest)
 
-        return request<Unit, UpdateCosmCosmeticUnlockResponse>(
+        return request<UpdateCosmCosmeticUnlockRequest, UpdateCosmCosmeticUnlockResponse>(
             localVariableConfig
         )
     }
@@ -2032,12 +2191,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation updateCosmCosmeticUnlock
     *
     * @param id  
+    * @param updateCosmCosmeticUnlockRequest  
     * @return RequestConfig
     */
-    fun updateCosmCosmeticUnlockRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateCosmCosmeticUnlockRequestConfig(id: kotlin.String, updateCosmCosmeticUnlockRequest: UpdateCosmCosmeticUnlockRequest) : RequestConfig<UpdateCosmCosmeticUnlockRequest> {
+        val localVariableBody = updateCosmCosmeticUnlockRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2052,6 +2213,7 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Set or update a CBX price peg. OFF unless you turn it on.
     * Holds a CBX ask at a dollar target, repriced hourly against a 24h MINIMUM rate. Three bounds, each for a different failure: &#x60;maxChangeBps&#x60; stops one bad reading posting an absurd ask (it converges over cycles instead), &#x60;floorBaseUnits&#x60; and &#x60;ceilingBaseUnits&#x60; are YOUR limits so a sustained real move never posts a price you did not consider, and &#x60;minChangeBps&#x60; stops the ask being rewritten for a fraction of a percent. Accepting CBX means holding CBX. The peg protects the dollar value of the ASK; it cannot protect the value of tokens once you have them.
+    * @param updateCosmPegRequest  
     * @return UpdateCosmPegResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2061,8 +2223,8 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateCosmPeg() : UpdateCosmPegResponse {
-        val localVarResponse = updateCosmPegWithHttpInfo()
+    fun updateCosmPeg(updateCosmPegRequest: UpdateCosmPegRequest) : UpdateCosmPegResponse {
+        val localVarResponse = updateCosmPegWithHttpInfo(updateCosmPegRequest = updateCosmPegRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateCosmPegResponse
@@ -2082,16 +2244,17 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Set or update a CBX price peg. OFF unless you turn it on.
     * Holds a CBX ask at a dollar target, repriced hourly against a 24h MINIMUM rate. Three bounds, each for a different failure: &#x60;maxChangeBps&#x60; stops one bad reading posting an absurd ask (it converges over cycles instead), &#x60;floorBaseUnits&#x60; and &#x60;ceilingBaseUnits&#x60; are YOUR limits so a sustained real move never posts a price you did not consider, and &#x60;minChangeBps&#x60; stops the ask being rewritten for a fraction of a percent. Accepting CBX means holding CBX. The peg protects the dollar value of the ASK; it cannot protect the value of tokens once you have them.
+    * @param updateCosmPegRequest  
     * @return ApiResponse<UpdateCosmPegResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateCosmPegWithHttpInfo() : ApiResponse<UpdateCosmPegResponse?> {
-        val localVariableConfig = updateCosmPegRequestConfig()
+    fun updateCosmPegWithHttpInfo(updateCosmPegRequest: UpdateCosmPegRequest) : ApiResponse<UpdateCosmPegResponse?> {
+        val localVariableConfig = updateCosmPegRequestConfig(updateCosmPegRequest = updateCosmPegRequest)
 
-        return request<Unit, UpdateCosmPegResponse>(
+        return request<UpdateCosmPegRequest, UpdateCosmPegResponse>(
             localVariableConfig
         )
     }
@@ -2099,12 +2262,14 @@ class COSMApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation updateCosmPeg
     *
+    * @param updateCosmPegRequest  
     * @return RequestConfig
     */
-    fun updateCosmPegRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateCosmPegRequestConfig(updateCosmPegRequest: UpdateCosmPegRequest) : RequestConfig<UpdateCosmPegRequest> {
+        val localVariableBody = updateCosmPegRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

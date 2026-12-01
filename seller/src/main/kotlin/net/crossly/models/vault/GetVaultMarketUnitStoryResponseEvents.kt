@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -89,14 +89,14 @@ data class GetVaultMarketUnitStoryResponseEvents (
     /**
      * 
      *
-     * Values: SALE,RECEIPT,RECEIVED,RELEASED,EVIDENCE,GRADED,TRANSFER,PLEDGED,LENT,FORECLOSED,RECALLED,SENT_IN,VAULTED_FROM_GRADING,BOUGHT_IN,GRADING_SENT,GRADING_RETURNED,LOAN_RETURNED,HALL_ON_SHOW,HALL_ENDED,TOKEN_EXPORTED,TOKEN_REDEEMED,SHIPPED_OUT
+     * Values: SALE,RECEIPT,RECEIVED,EVIDENCE,RELEASED,GRADED,TRANSFER,PLEDGED,LENT,FORECLOSED,RECALLED,SENT_IN,VAULTED_FROM_GRADING,BOUGHT_IN,GRADING_SENT,GRADING_RETURNED,LOAN_RETURNED,HALL_ON_SHOW,HALL_ENDED,TOKEN_EXPORTED,TOKEN_REDEEMED,SHIPPED_OUT
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "sale") SALE("sale"),
         @Json(name = "receipt") RECEIPT("receipt"),
         @Json(name = "received") RECEIVED("received"),
-        @Json(name = "released") RELEASED("released"),
         @Json(name = "evidence") EVIDENCE("evidence"),
+        @Json(name = "released") RELEASED("released"),
         @Json(name = "graded") GRADED("graded"),
         @Json(name = "transfer") TRANSFER("transfer"),
         @Json(name = "pledged") PLEDGED("pledged"),
@@ -118,11 +118,11 @@ data class GetVaultMarketUnitStoryResponseEvents (
     /**
      * 
      *
-     * Values: GRADE,TOKEN,RECEIPT,OWNER,HALL,INTAKE,CUSTODY,LOAN
+     * Values: TOKEN,GRADE,RECEIPT,OWNER,HALL,INTAKE,CUSTODY,LOAN
      */
     enum class Group(val value: kotlin.String) {
-        @Json(name = "grade") GRADE("grade"),
         @Json(name = "token") TOKEN("token"),
+        @Json(name = "grade") GRADE("grade"),
         @Json(name = "receipt") RECEIPT("receipt"),
         @Json(name = "owner") OWNER("owner"),
         @Json(name = "hall") HALL("hall"),

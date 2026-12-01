@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -47,43 +47,43 @@ data class StorefrontResponse3DataDraftThemeFonts (
     /**
      * 
      *
-     * Values: INTER,PLAYFAIR,CORMORANT,SPACE_MINUS_GROTESK,ARCHIVO_MINUS_BLACK,DM_MINUS_SANS,MANROPE,POPPINS,MONTSERRAT,WORK_MINUS_SANS,FRAUNCES,LIBRE_MINUS_BASKERVILLE,BEBAS_MINUS_NEUE,JETBRAINS_MINUS_MONO
+     * Values: INTER,DM_MINUS_SANS,MANROPE,POPPINS,MONTSERRAT,WORK_MINUS_SANS,SPACE_MINUS_GROTESK,PLAYFAIR,CORMORANT,FRAUNCES,LIBRE_MINUS_BASKERVILLE,BEBAS_MINUS_NEUE,ARCHIVO_MINUS_BLACK,JETBRAINS_MINUS_MONO
      */
     enum class Heading(val value: kotlin.String) {
         @Json(name = "inter") INTER("inter"),
-        @Json(name = "playfair") PLAYFAIR("playfair"),
-        @Json(name = "cormorant") CORMORANT("cormorant"),
-        @Json(name = "space-grotesk") SPACE_MINUS_GROTESK("space-grotesk"),
-        @Json(name = "archivo-black") ARCHIVO_MINUS_BLACK("archivo-black"),
         @Json(name = "dm-sans") DM_MINUS_SANS("dm-sans"),
         @Json(name = "manrope") MANROPE("manrope"),
         @Json(name = "poppins") POPPINS("poppins"),
         @Json(name = "montserrat") MONTSERRAT("montserrat"),
         @Json(name = "work-sans") WORK_MINUS_SANS("work-sans"),
+        @Json(name = "space-grotesk") SPACE_MINUS_GROTESK("space-grotesk"),
+        @Json(name = "playfair") PLAYFAIR("playfair"),
+        @Json(name = "cormorant") CORMORANT("cormorant"),
         @Json(name = "fraunces") FRAUNCES("fraunces"),
         @Json(name = "libre-baskerville") LIBRE_MINUS_BASKERVILLE("libre-baskerville"),
         @Json(name = "bebas-neue") BEBAS_MINUS_NEUE("bebas-neue"),
+        @Json(name = "archivo-black") ARCHIVO_MINUS_BLACK("archivo-black"),
         @Json(name = "jetbrains-mono") JETBRAINS_MINUS_MONO("jetbrains-mono");
     }
     /**
      * 
      *
-     * Values: INTER,PLAYFAIR,CORMORANT,SPACE_MINUS_GROTESK,ARCHIVO_MINUS_BLACK,DM_MINUS_SANS,MANROPE,POPPINS,MONTSERRAT,WORK_MINUS_SANS,FRAUNCES,LIBRE_MINUS_BASKERVILLE,BEBAS_MINUS_NEUE,JETBRAINS_MINUS_MONO
+     * Values: INTER,DM_MINUS_SANS,MANROPE,POPPINS,MONTSERRAT,WORK_MINUS_SANS,SPACE_MINUS_GROTESK,PLAYFAIR,CORMORANT,FRAUNCES,LIBRE_MINUS_BASKERVILLE,BEBAS_MINUS_NEUE,ARCHIVO_MINUS_BLACK,JETBRAINS_MINUS_MONO
      */
     enum class Body(val value: kotlin.String) {
         @Json(name = "inter") INTER("inter"),
-        @Json(name = "playfair") PLAYFAIR("playfair"),
-        @Json(name = "cormorant") CORMORANT("cormorant"),
-        @Json(name = "space-grotesk") SPACE_MINUS_GROTESK("space-grotesk"),
-        @Json(name = "archivo-black") ARCHIVO_MINUS_BLACK("archivo-black"),
         @Json(name = "dm-sans") DM_MINUS_SANS("dm-sans"),
         @Json(name = "manrope") MANROPE("manrope"),
         @Json(name = "poppins") POPPINS("poppins"),
         @Json(name = "montserrat") MONTSERRAT("montserrat"),
         @Json(name = "work-sans") WORK_MINUS_SANS("work-sans"),
+        @Json(name = "space-grotesk") SPACE_MINUS_GROTESK("space-grotesk"),
+        @Json(name = "playfair") PLAYFAIR("playfair"),
+        @Json(name = "cormorant") CORMORANT("cormorant"),
         @Json(name = "fraunces") FRAUNCES("fraunces"),
         @Json(name = "libre-baskerville") LIBRE_MINUS_BASKERVILLE("libre-baskerville"),
         @Json(name = "bebas-neue") BEBAS_MINUS_NEUE("bebas-neue"),
+        @Json(name = "archivo-black") ARCHIVO_MINUS_BLACK("archivo-black"),
         @Json(name = "jetbrains-mono") JETBRAINS_MINUS_MONO("jetbrains-mono");
     }
 }

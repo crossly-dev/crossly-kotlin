@@ -105,13 +105,13 @@ data class CreateBuyerIdentifyResponse (
     /**
      * 
      *
-     * Values: NONE,IDENTIFIER,VISUAL,VISION
+     * Values: VISION,NONE,IDENTIFIER,VISUAL
      */
     enum class Tier(val value: kotlin.String) {
+        @Json(name = "vision") VISION("vision"),
         @Json(name = "none") NONE("none"),
         @Json(name = "identifier") IDENTIFIER("identifier"),
-        @Json(name = "visual") VISUAL("visual"),
-        @Json(name = "vision") VISION("vision");
+        @Json(name = "visual") VISUAL("visual");
     }
     /**
      * 

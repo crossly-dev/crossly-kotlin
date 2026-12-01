@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,20 +22,38 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.branding.CreateBrandingDropControlRequest
 import net.crossly.models.branding.CreateBrandingDropPublishResponse
+import net.crossly.models.branding.CreateBrandingDropReleaseRetryResponse
+import net.crossly.models.branding.CreateBrandingDropRequest
 import net.crossly.models.branding.CreateBrandingDropResponse
+import net.crossly.models.branding.CreateBrandingDropRestockRunRequest
+import net.crossly.models.branding.CreateBrandingDropRestockRunResponse
 import net.crossly.models.branding.CreateBrandingEventCancelResponse
+import net.crossly.models.branding.CreateBrandingEventCheckInRequest
 import net.crossly.models.branding.CreateBrandingEventCheckInResponse
+import net.crossly.models.branding.CreateBrandingEventMessageRequest
 import net.crossly.models.branding.CreateBrandingEventMessageResponse
 import net.crossly.models.branding.DeleteBrandingDropResponse
 import net.crossly.models.common.Error
 import net.crossly.models.branding.GetBrandingBrandResponse
+import net.crossly.models.branding.GetBrandingBrandTermResponse
 import net.crossly.models.branding.GetBrandingBusinessVerificationResponse
 import net.crossly.models.branding.GetBrandingDropResponse
 import net.crossly.models.branding.GetBrandingEventResponse
 import net.crossly.models.branding.GetBrandingSettingResponse
+import net.crossly.models.branding.ListBrandingBrandSellerSearchResponse
+import net.crossly.models.branding.ListBrandingBrandSellersResponse
+import net.crossly.models.branding.ListBrandingDropBuyersResponse
 import net.crossly.models.branding.ListBrandingDropsResponse
+import net.crossly.models.live.ListLiveStreamVaultFulfilmentResponse
+import net.crossly.models.common.ReasonRequest
+import net.crossly.models.branding.UpdateBrandingBrandSellerRequest
+import net.crossly.models.branding.UpdateBrandingBrandSellerResponse
+import net.crossly.models.branding.UpdateBrandingDropRequest
+import net.crossly.models.branding.UpdateBrandingEventSettingRequest
 import net.crossly.models.branding.UpdateBrandingEventSettingResponse
+import net.crossly.models.branding.UpdateBrandingSettingRequest
 
 import com.squareup.moshi.Json
 
@@ -61,8 +79,9 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
+    * Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
     * 
+    * @param createBrandingDropRequest  
     * @return CreateBrandingDropResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -72,8 +91,8 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBrandingDrop() : CreateBrandingDropResponse {
-        val localVarResponse = createBrandingDropWithHttpInfo()
+    fun createBrandingDrop(createBrandingDropRequest: CreateBrandingDropRequest) : CreateBrandingDropResponse {
+        val localVarResponse = createBrandingDropWithHttpInfo(createBrandingDropRequest = createBrandingDropRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBrandingDropResponse
@@ -91,18 +110,19 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment). Returns rule problems to fix before publishing.
+    * Create a drop as a draft. &#x60;config&#x60; is the full drop config (what, where: shop|world|live|storefront|featured, format, access, limits, pricing, schedule, promotion, fulfilment, release {platforms, crosslyLeadMinutes, endRule delist|keep|reprice, repriceCents}: drop everywhere). Returns rule problems to fix before publishing. The drop carries releasePlatforms; one drop read also carries releases (per-marketplace state).
     * 
+    * @param createBrandingDropRequest  
     * @return ApiResponse<CreateBrandingDropResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBrandingDropWithHttpInfo() : ApiResponse<CreateBrandingDropResponse?> {
-        val localVariableConfig = createBrandingDropRequestConfig()
+    fun createBrandingDropWithHttpInfo(createBrandingDropRequest: CreateBrandingDropRequest) : ApiResponse<CreateBrandingDropResponse?> {
+        val localVariableConfig = createBrandingDropRequestConfig(createBrandingDropRequest = createBrandingDropRequest)
 
-        return request<Unit, CreateBrandingDropResponse>(
+        return request<CreateBrandingDropRequest, CreateBrandingDropResponse>(
             localVariableConfig
         )
     }
@@ -110,12 +130,14 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createBrandingDrop
     *
+    * @param createBrandingDropRequest  
     * @return RequestConfig
     */
-    fun createBrandingDropRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBrandingDropRequestConfig(createBrandingDropRequest: CreateBrandingDropRequest) : RequestConfig<CreateBrandingDropRequest> {
+        val localVariableBody = createBrandingDropRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -132,6 +154,7 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * 
     * @param id  
     * @param control  
+    * @param createBrandingDropControlRequest  (optional)
     * @return GetBrandingDropResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -141,8 +164,8 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBrandingDropControl(id: kotlin.String, control: kotlin.String) : GetBrandingDropResponse {
-        val localVarResponse = createBrandingDropControlWithHttpInfo(id = id, control = control)
+    fun createBrandingDropControl(id: kotlin.String, control: kotlin.String, createBrandingDropControlRequest: CreateBrandingDropControlRequest? = null) : GetBrandingDropResponse {
+        val localVarResponse = createBrandingDropControlWithHttpInfo(id = id, control = control, createBrandingDropControlRequest = createBrandingDropControlRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetBrandingDropResponse
@@ -164,16 +187,17 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * 
     * @param id  
     * @param control  
+    * @param createBrandingDropControlRequest  (optional)
     * @return ApiResponse<GetBrandingDropResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBrandingDropControlWithHttpInfo(id: kotlin.String, control: kotlin.String) : ApiResponse<GetBrandingDropResponse?> {
-        val localVariableConfig = createBrandingDropControlRequestConfig(id = id, control = control)
+    fun createBrandingDropControlWithHttpInfo(id: kotlin.String, control: kotlin.String, createBrandingDropControlRequest: CreateBrandingDropControlRequest? = null) : ApiResponse<GetBrandingDropResponse?> {
+        val localVariableConfig = createBrandingDropControlRequestConfig(id = id, control = control, createBrandingDropControlRequest = createBrandingDropControlRequest)
 
-        return request<Unit, GetBrandingDropResponse>(
+        return request<CreateBrandingDropControlRequest, GetBrandingDropResponse>(
             localVariableConfig
         )
     }
@@ -183,12 +207,14 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     *
     * @param id  
     * @param control  
+    * @param createBrandingDropControlRequest  (optional)
     * @return RequestConfig
     */
-    fun createBrandingDropControlRequestConfig(id: kotlin.String, control: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBrandingDropControlRequestConfig(id: kotlin.String, control: kotlin.String, createBrandingDropControlRequest: CreateBrandingDropControlRequest? = null) : RequestConfig<CreateBrandingDropControlRequest> {
+        val localVariableBody = createBrandingDropControlRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -271,9 +297,157 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Drop everywhere: resend one marketplace&#39;s failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop&#39;s &#x60;releases&#x60; rows show each marketplace&#39;s state. 409 before the marketplaces&#39; turn or after the drop is over.
+    * 
+    * @param id  
+    * @param platform  
+    * @return CreateBrandingDropReleaseRetryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createBrandingDropReleaseRetry(id: java.util.UUID, platform: kotlin.String) : CreateBrandingDropReleaseRetryResponse {
+        val localVarResponse = createBrandingDropReleaseRetryWithHttpInfo(id = id, platform = platform)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBrandingDropReleaseRetryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Drop everywhere: resend one marketplace&#39;s failed publishes of a released drop (config.release.platforms). Only listings not already selling there are sent. The drop&#39;s &#x60;releases&#x60; rows show each marketplace&#39;s state. 409 before the marketplaces&#39; turn or after the drop is over.
+    * 
+    * @param id  
+    * @param platform  
+    * @return ApiResponse<CreateBrandingDropReleaseRetryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createBrandingDropReleaseRetryWithHttpInfo(id: java.util.UUID, platform: kotlin.String) : ApiResponse<CreateBrandingDropReleaseRetryResponse?> {
+        val localVariableConfig = createBrandingDropReleaseRetryRequestConfig(id = id, platform = platform)
+
+        return request<Unit, CreateBrandingDropReleaseRetryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createBrandingDropReleaseRetry
+    *
+    * @param id  
+    * @param platform  
+    * @return RequestConfig
+    */
+    fun createBrandingDropReleaseRetryRequestConfig(id: java.util.UUID, platform: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/branding/drops/{id}/releases/{platform}/retry".replace("{"+"id"+"}", "$id").replace("{"+"platform"+"}", "$platform"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
+    * 
+    * @param id  
+    * @param createBrandingDropRestockRunRequest  (optional)
+    * @return CreateBrandingDropRestockRunResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createBrandingDropRestockRun(id: java.util.UUID, createBrandingDropRestockRunRequest: CreateBrandingDropRestockRunRequest? = null) : CreateBrandingDropRestockRunResponse {
+        val localVarResponse = createBrandingDropRestockRunWithHttpInfo(id = id, createBrandingDropRestockRunRequest = createBrandingDropRestockRunRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBrandingDropRestockRunResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Restock run for a sold-out or ended drop: a link-only group buy on one of its restocked listings ({ platformListingId?, tiers, goalQty?, minQtyToProceed?, perBuyerMax?, days?, paymentMode?, priorityHours?, title?, description?, shareCopy? }). Waitlisted, raffle-losing and notify entrants of the drop are told and join first for priorityHours. One run per drop (409 after).
+    * 
+    * @param id  
+    * @param createBrandingDropRestockRunRequest  (optional)
+    * @return ApiResponse<CreateBrandingDropRestockRunResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createBrandingDropRestockRunWithHttpInfo(id: java.util.UUID, createBrandingDropRestockRunRequest: CreateBrandingDropRestockRunRequest? = null) : ApiResponse<CreateBrandingDropRestockRunResponse?> {
+        val localVariableConfig = createBrandingDropRestockRunRequestConfig(id = id, createBrandingDropRestockRunRequest = createBrandingDropRestockRunRequest)
+
+        return request<CreateBrandingDropRestockRunRequest, CreateBrandingDropRestockRunResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createBrandingDropRestockRun
+    *
+    * @param id  
+    * @param createBrandingDropRestockRunRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createBrandingDropRestockRunRequestConfig(id: java.util.UUID, createBrandingDropRestockRunRequest: CreateBrandingDropRestockRunRequest? = null) : RequestConfig<CreateBrandingDropRestockRunRequest> {
+        val localVariableBody = createBrandingDropRestockRunRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/branding/drops/{id}/restock-run".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Cancel a published event with the reason attendees see.
     * 
     * @param id  
+    * @param reasonRequest  
     * @return CreateBrandingEventCancelResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -283,8 +457,8 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBrandingEventCancel(id: java.util.UUID) : CreateBrandingEventCancelResponse {
-        val localVarResponse = createBrandingEventCancelWithHttpInfo(id = id)
+    fun createBrandingEventCancel(id: java.util.UUID, reasonRequest: ReasonRequest) : CreateBrandingEventCancelResponse {
+        val localVarResponse = createBrandingEventCancelWithHttpInfo(id = id, reasonRequest = reasonRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBrandingEventCancelResponse
@@ -305,16 +479,17 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Cancel a published event with the reason attendees see.
     * 
     * @param id  
+    * @param reasonRequest  
     * @return ApiResponse<CreateBrandingEventCancelResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBrandingEventCancelWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBrandingEventCancelResponse?> {
-        val localVariableConfig = createBrandingEventCancelRequestConfig(id = id)
+    fun createBrandingEventCancelWithHttpInfo(id: java.util.UUID, reasonRequest: ReasonRequest) : ApiResponse<CreateBrandingEventCancelResponse?> {
+        val localVariableConfig = createBrandingEventCancelRequestConfig(id = id, reasonRequest = reasonRequest)
 
-        return request<Unit, CreateBrandingEventCancelResponse>(
+        return request<ReasonRequest, CreateBrandingEventCancelResponse>(
             localVariableConfig
         )
     }
@@ -323,12 +498,14 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation createBrandingEventCancel
     *
     * @param id  
+    * @param reasonRequest  
     * @return RequestConfig
     */
-    fun createBrandingEventCancelRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBrandingEventCancelRequestConfig(id: java.util.UUID, reasonRequest: ReasonRequest) : RequestConfig<ReasonRequest> {
+        val localVariableBody = reasonRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -344,6 +521,7 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Check a ticket in at the door by its QR token.
     * 
     * @param id  
+    * @param createBrandingEventCheckInRequest  
     * @return CreateBrandingEventCheckInResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -353,8 +531,8 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBrandingEventCheckIn(id: java.util.UUID) : CreateBrandingEventCheckInResponse {
-        val localVarResponse = createBrandingEventCheckInWithHttpInfo(id = id)
+    fun createBrandingEventCheckIn(id: java.util.UUID, createBrandingEventCheckInRequest: CreateBrandingEventCheckInRequest) : CreateBrandingEventCheckInResponse {
+        val localVarResponse = createBrandingEventCheckInWithHttpInfo(id = id, createBrandingEventCheckInRequest = createBrandingEventCheckInRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBrandingEventCheckInResponse
@@ -375,16 +553,17 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Check a ticket in at the door by its QR token.
     * 
     * @param id  
+    * @param createBrandingEventCheckInRequest  
     * @return ApiResponse<CreateBrandingEventCheckInResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBrandingEventCheckInWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBrandingEventCheckInResponse?> {
-        val localVariableConfig = createBrandingEventCheckInRequestConfig(id = id)
+    fun createBrandingEventCheckInWithHttpInfo(id: java.util.UUID, createBrandingEventCheckInRequest: CreateBrandingEventCheckInRequest) : ApiResponse<CreateBrandingEventCheckInResponse?> {
+        val localVariableConfig = createBrandingEventCheckInRequestConfig(id = id, createBrandingEventCheckInRequest = createBrandingEventCheckInRequest)
 
-        return request<Unit, CreateBrandingEventCheckInResponse>(
+        return request<CreateBrandingEventCheckInRequest, CreateBrandingEventCheckInResponse>(
             localVariableConfig
         )
     }
@@ -393,12 +572,14 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation createBrandingEventCheckIn
     *
     * @param id  
+    * @param createBrandingEventCheckInRequest  
     * @return RequestConfig
     */
-    fun createBrandingEventCheckInRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBrandingEventCheckInRequestConfig(id: java.util.UUID, createBrandingEventCheckInRequest: CreateBrandingEventCheckInRequest) : RequestConfig<CreateBrandingEventCheckInRequest> {
+        val localVariableBody = createBrandingEventCheckInRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -414,6 +595,7 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Message the event&#39;s attendees: all, going, or ticketed.
     * 
     * @param id  
+    * @param createBrandingEventMessageRequest  
     * @return CreateBrandingEventMessageResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -423,8 +605,8 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBrandingEventMessage(id: java.util.UUID) : CreateBrandingEventMessageResponse {
-        val localVarResponse = createBrandingEventMessageWithHttpInfo(id = id)
+    fun createBrandingEventMessage(id: java.util.UUID, createBrandingEventMessageRequest: CreateBrandingEventMessageRequest) : CreateBrandingEventMessageResponse {
+        val localVarResponse = createBrandingEventMessageWithHttpInfo(id = id, createBrandingEventMessageRequest = createBrandingEventMessageRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBrandingEventMessageResponse
@@ -445,16 +627,17 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Message the event&#39;s attendees: all, going, or ticketed.
     * 
     * @param id  
+    * @param createBrandingEventMessageRequest  
     * @return ApiResponse<CreateBrandingEventMessageResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBrandingEventMessageWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBrandingEventMessageResponse?> {
-        val localVariableConfig = createBrandingEventMessageRequestConfig(id = id)
+    fun createBrandingEventMessageWithHttpInfo(id: java.util.UUID, createBrandingEventMessageRequest: CreateBrandingEventMessageRequest) : ApiResponse<CreateBrandingEventMessageResponse?> {
+        val localVariableConfig = createBrandingEventMessageRequestConfig(id = id, createBrandingEventMessageRequest = createBrandingEventMessageRequest)
 
-        return request<Unit, CreateBrandingEventMessageResponse>(
+        return request<CreateBrandingEventMessageRequest, CreateBrandingEventMessageResponse>(
             localVariableConfig
         )
     }
@@ -463,12 +646,14 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation createBrandingEventMessage
     *
     * @param id  
+    * @param createBrandingEventMessageRequest  
     * @return RequestConfig
     */
-    fun createBrandingEventMessageRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBrandingEventMessageRequestConfig(id: java.util.UUID, createBrandingEventMessageRequest: CreateBrandingEventMessageRequest) : RequestConfig<CreateBrandingEventMessageRequest> {
+        val localVariableBody = createBrandingEventMessageRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -618,6 +803,73 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month&#39;s drop usage and the terms history.
+    * 
+    * @return GetBrandingBrandTermResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getBrandingBrandTerm() : GetBrandingBrandTermResponse {
+        val localVarResponse = getBrandingBrandTermWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBrandingBrandTermResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your partner terms (fee, drops per month, units per drop, self-publish, pre-bids, promotion tier), this month&#39;s drop usage and the terms history.
+    * 
+    * @return ApiResponse<GetBrandingBrandTermResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getBrandingBrandTermWithHttpInfo() : ApiResponse<GetBrandingBrandTermResponse?> {
+        val localVariableConfig = getBrandingBrandTermRequestConfig()
+
+        return request<Unit, GetBrandingBrandTermResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getBrandingBrandTerm
+    *
+    * @return RequestConfig
+    */
+    fun getBrandingBrandTermRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/branding/brand/terms",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Whether your Stripe account is a verified business (company, EIN/tax id verified, payouts on), with reasons and the page to fix it.
     * 
     * @return GetBrandingBusinessVerificationResponse
@@ -755,8 +1007,18 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+     * enum for parameter scope
+     */
+     enum class Scope_getBrandingEvent(val value: kotlin.String) {
+         @Json(name = "upcoming") UPCOMING("upcoming"),
+         @Json(name = "past") PAST("past"),
+         ;
+     }
+
+    /**
     * Your events: upcoming grouped by date (today, this_week, later), or past.
     * 
+    * @param scope  (optional)
     * @return GetBrandingEventResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -766,8 +1028,8 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getBrandingEvent() : GetBrandingEventResponse {
-        val localVarResponse = getBrandingEventWithHttpInfo()
+    fun getBrandingEvent(scope: Scope_getBrandingEvent? = null) : GetBrandingEventResponse {
+        val localVarResponse = getBrandingEventWithHttpInfo(scope = scope)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetBrandingEventResponse
@@ -787,14 +1049,15 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Your events: upcoming grouped by date (today, this_week, later), or past.
     * 
+    * @param scope  (optional)
     * @return ApiResponse<GetBrandingEventResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getBrandingEventWithHttpInfo() : ApiResponse<GetBrandingEventResponse?> {
-        val localVariableConfig = getBrandingEventRequestConfig()
+    fun getBrandingEventWithHttpInfo(scope: Scope_getBrandingEvent? = null) : ApiResponse<GetBrandingEventResponse?> {
+        val localVariableConfig = getBrandingEventRequestConfig(scope = scope)
 
         return request<Unit, GetBrandingEventResponse>(
             localVariableConfig
@@ -804,11 +1067,17 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation getBrandingEvent
     *
+    * @param scope  (optional)
     * @return RequestConfig
     */
-    fun getBrandingEventRequestConfig() : RequestConfig<Unit> {
+    fun getBrandingEventRequestConfig(scope: Scope_getBrandingEvent? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (scope != null) {
+                    put("scope", listOf(scope.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -889,8 +1158,305 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Find a store to authorise by its name or slug (?q&#x3D;, at least 2 characters).
+    * 
+    * @param q  (optional)
+    * @return ListBrandingBrandSellerSearchResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listBrandingBrandSellerSearch(q: kotlin.String? = null) : ListBrandingBrandSellerSearchResponse {
+        val localVarResponse = listBrandingBrandSellerSearchWithHttpInfo(q = q)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListBrandingBrandSellerSearchResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Find a store to authorise by its name or slug (?q&#x3D;, at least 2 characters).
+    * 
+    * @param q  (optional)
+    * @return ApiResponse<ListBrandingBrandSellerSearchResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listBrandingBrandSellerSearchWithHttpInfo(q: kotlin.String? = null) : ApiResponse<ListBrandingBrandSellerSearchResponse?> {
+        val localVariableConfig = listBrandingBrandSellerSearchRequestConfig(q = q)
+
+        return request<Unit, ListBrandingBrandSellerSearchResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listBrandingBrandSellerSearch
+    *
+    * @param q  (optional)
+    * @return RequestConfig
+    */
+    fun listBrandingBrandSellerSearchRequestConfig(q: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/branding/brand/sellers/search",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your authorised sellers (approved brand partners), each with its store name and status.
+    * 
+    * @return ListBrandingBrandSellersResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listBrandingBrandSellers() : ListBrandingBrandSellersResponse {
+        val localVarResponse = listBrandingBrandSellersWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListBrandingBrandSellersResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your authorised sellers (approved brand partners), each with its store name and status.
+    * 
+    * @return ApiResponse<ListBrandingBrandSellersResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listBrandingBrandSellersWithHttpInfo() : ApiResponse<ListBrandingBrandSellersResponse?> {
+        val localVariableConfig = listBrandingBrandSellersRequestConfig()
+
+        return request<Unit, ListBrandingBrandSellersResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listBrandingBrandSellers
+    *
+    * @return RequestConfig
+    */
+    fun listBrandingBrandSellersRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/branding/brand/sellers",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A drop&#39;s buyers: public username, units claimed, order id and when, oldest first.
+    * 
+    * @param id  
+    * @return ListBrandingDropBuyersResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listBrandingDropBuyers(id: java.util.UUID) : ListBrandingDropBuyersResponse {
+        val localVarResponse = listBrandingDropBuyersWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListBrandingDropBuyersResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A drop&#39;s buyers: public username, units claimed, order id and when, oldest first.
+    * 
+    * @param id  
+    * @return ApiResponse<ListBrandingDropBuyersResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listBrandingDropBuyersWithHttpInfo(id: java.util.UUID) : ApiResponse<ListBrandingDropBuyersResponse?> {
+        val localVariableConfig = listBrandingDropBuyersRequestConfig(id = id)
+
+        return request<Unit, ListBrandingDropBuyersResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listBrandingDropBuyers
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun listBrandingDropBuyersRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/branding/drops/{id}/buyers".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A vault-held drop&#39;s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
+    * 
+    * @param id  
+    * @return ListLiveStreamVaultFulfilmentResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listBrandingDropVaultFulfilment(id: java.util.UUID) : ListLiveStreamVaultFulfilmentResponse {
+        val localVarResponse = listBrandingDropVaultFulfilmentWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListLiveStreamVaultFulfilmentResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A vault-held drop&#39;s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it (vault_ships), waits for its ship fee (awaiting_payment) or shipped it, with the tracking.
+    * 
+    * @param id  
+    * @return ApiResponse<ListLiveStreamVaultFulfilmentResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listBrandingDropVaultFulfilmentWithHttpInfo(id: java.util.UUID) : ApiResponse<ListLiveStreamVaultFulfilmentResponse?> {
+        val localVariableConfig = listBrandingDropVaultFulfilmentRequestConfig(id = id)
+
+        return request<Unit, ListLiveStreamVaultFulfilmentResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listBrandingDropVaultFulfilment
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun listBrandingDropVaultFulfilmentRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/branding/drops/{id}/vault-fulfilment".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter scope
+     */
+     enum class Scope_listBrandingDrops(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "live") LIVE("live"),
+         @Json(name = "upcoming") UPCOMING("upcoming"),
+         @Json(name = "past") PAST("past"),
+         @Json(name = "drafts") DRAFTS("drafts"),
+         ;
+     }
+
+    /**
     * Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
     * 
+    * @param scope  (optional)
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return ListBrandingDropsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -900,8 +1466,8 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBrandingDrops() : ListBrandingDropsResponse {
-        val localVarResponse = listBrandingDropsWithHttpInfo()
+    fun listBrandingDrops(scope: Scope_listBrandingDrops? = null, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : ListBrandingDropsResponse {
+        val localVarResponse = listBrandingDropsWithHttpInfo(scope = scope, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListBrandingDropsResponse
@@ -921,14 +1487,17 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Your drops, newest first, with config, waves, counts (entries, holding, sold, buyers) and phase. ?scope&#x3D;upcoming|live|past|drafts|all.
     * 
+    * @param scope  (optional)
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return ApiResponse<ListBrandingDropsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBrandingDropsWithHttpInfo() : ApiResponse<ListBrandingDropsResponse?> {
-        val localVariableConfig = listBrandingDropsRequestConfig()
+    fun listBrandingDropsWithHttpInfo(scope: Scope_listBrandingDrops? = null, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : ApiResponse<ListBrandingDropsResponse?> {
+        val localVariableConfig = listBrandingDropsRequestConfig(scope = scope, limit = limit, cursor = cursor)
 
         return request<Unit, ListBrandingDropsResponse>(
             localVariableConfig
@@ -938,11 +1507,25 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation listBrandingDrops
     *
+    * @param scope  (optional)
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return RequestConfig
     */
-    fun listBrandingDropsRequestConfig() : RequestConfig<Unit> {
+    fun listBrandingDropsRequestConfig(scope: Scope_listBrandingDrops? = null, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (scope != null) {
+                    put("scope", listOf(scope.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1023,9 +1606,81 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+    * 
+    * @param updateBrandingBrandSellerRequest  
+    * @return UpdateBrandingBrandSellerResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateBrandingBrandSeller(updateBrandingBrandSellerRequest: UpdateBrandingBrandSellerRequest) : UpdateBrandingBrandSellerResponse {
+        val localVarResponse = updateBrandingBrandSellerWithHttpInfo(updateBrandingBrandSellerRequest = updateBrandingBrandSellerRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateBrandingBrandSellerResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Authorise a seller to sell your brand, or revoke them: { sellerUserId, status: active|revoked, note? }.
+    * 
+    * @param updateBrandingBrandSellerRequest  
+    * @return ApiResponse<UpdateBrandingBrandSellerResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateBrandingBrandSellerWithHttpInfo(updateBrandingBrandSellerRequest: UpdateBrandingBrandSellerRequest) : ApiResponse<UpdateBrandingBrandSellerResponse?> {
+        val localVariableConfig = updateBrandingBrandSellerRequestConfig(updateBrandingBrandSellerRequest = updateBrandingBrandSellerRequest)
+
+        return request<UpdateBrandingBrandSellerRequest, UpdateBrandingBrandSellerResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateBrandingBrandSeller
+    *
+    * @param updateBrandingBrandSellerRequest  
+    * @return RequestConfig
+    */
+    fun updateBrandingBrandSellerRequestConfig(updateBrandingBrandSellerRequest: UpdateBrandingBrandSellerRequest) : RequestConfig<UpdateBrandingBrandSellerRequest> {
+        val localVariableBody = updateBrandingBrandSellerRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/branding/brand/sellers",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
     * 
     * @param id  
+    * @param updateBrandingDropRequest  
     * @return CreateBrandingDropResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1035,8 +1690,8 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBrandingDrop(id: java.util.UUID) : CreateBrandingDropResponse {
-        val localVarResponse = updateBrandingDropWithHttpInfo(id = id)
+    fun updateBrandingDrop(id: java.util.UUID, updateBrandingDropRequest: UpdateBrandingDropRequest) : CreateBrandingDropResponse {
+        val localVarResponse = updateBrandingDropWithHttpInfo(id = id, updateBrandingDropRequest = updateBrandingDropRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBrandingDropResponse
@@ -1057,16 +1712,17 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Edit a drop that is not live yet. A published drop refuses rule problems (400 drop_config_problems).
     * 
     * @param id  
+    * @param updateBrandingDropRequest  
     * @return ApiResponse<CreateBrandingDropResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBrandingDropWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBrandingDropResponse?> {
-        val localVariableConfig = updateBrandingDropRequestConfig(id = id)
+    fun updateBrandingDropWithHttpInfo(id: java.util.UUID, updateBrandingDropRequest: UpdateBrandingDropRequest) : ApiResponse<CreateBrandingDropResponse?> {
+        val localVariableConfig = updateBrandingDropRequestConfig(id = id, updateBrandingDropRequest = updateBrandingDropRequest)
 
-        return request<Unit, CreateBrandingDropResponse>(
+        return request<UpdateBrandingDropRequest, CreateBrandingDropResponse>(
             localVariableConfig
         )
     }
@@ -1075,12 +1731,14 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updateBrandingDrop
     *
     * @param id  
+    * @param updateBrandingDropRequest  
     * @return RequestConfig
     */
-    fun updateBrandingDropRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBrandingDropRequestConfig(id: java.util.UUID, updateBrandingDropRequest: UpdateBrandingDropRequest) : RequestConfig<UpdateBrandingDropRequest> {
+        val localVariableBody = updateBrandingDropRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1096,6 +1754,7 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Save an event&#39;s full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
     * 
     * @param id  
+    * @param updateBrandingEventSettingRequest  
     * @return UpdateBrandingEventSettingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1105,8 +1764,8 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBrandingEventSetting(id: java.util.UUID) : UpdateBrandingEventSettingResponse {
-        val localVarResponse = updateBrandingEventSettingWithHttpInfo(id = id)
+    fun updateBrandingEventSetting(id: java.util.UUID, updateBrandingEventSettingRequest: UpdateBrandingEventSettingRequest) : UpdateBrandingEventSettingResponse {
+        val localVarResponse = updateBrandingEventSettingWithHttpInfo(id = id, updateBrandingEventSettingRequest = updateBrandingEventSettingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateBrandingEventSettingResponse
@@ -1127,16 +1786,17 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Save an event&#39;s full settings (where, access, reminders, check-in, recording, linked drops) and ticket tiers.
     * 
     * @param id  
+    * @param updateBrandingEventSettingRequest  
     * @return ApiResponse<UpdateBrandingEventSettingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBrandingEventSettingWithHttpInfo(id: java.util.UUID) : ApiResponse<UpdateBrandingEventSettingResponse?> {
-        val localVariableConfig = updateBrandingEventSettingRequestConfig(id = id)
+    fun updateBrandingEventSettingWithHttpInfo(id: java.util.UUID, updateBrandingEventSettingRequest: UpdateBrandingEventSettingRequest) : ApiResponse<UpdateBrandingEventSettingResponse?> {
+        val localVariableConfig = updateBrandingEventSettingRequestConfig(id = id, updateBrandingEventSettingRequest = updateBrandingEventSettingRequest)
 
-        return request<Unit, UpdateBrandingEventSettingResponse>(
+        return request<UpdateBrandingEventSettingRequest, UpdateBrandingEventSettingResponse>(
             localVariableConfig
         )
     }
@@ -1145,12 +1805,14 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updateBrandingEventSetting
     *
     * @param id  
+    * @param updateBrandingEventSettingRequest  
     * @return RequestConfig
     */
-    fun updateBrandingEventSettingRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBrandingEventSettingRequestConfig(id: java.util.UUID, updateBrandingEventSettingRequest: UpdateBrandingEventSettingRequest) : RequestConfig<UpdateBrandingEventSettingRequest> {
+        val localVariableBody = updateBrandingEventSettingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1165,6 +1827,7 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Change the store’s Branding defaults (any subset of the fields).
     * 
+    * @param updateBrandingSettingRequest  (optional)
     * @return GetBrandingSettingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1174,8 +1837,8 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBrandingSetting() : GetBrandingSettingResponse {
-        val localVarResponse = updateBrandingSettingWithHttpInfo()
+    fun updateBrandingSetting(updateBrandingSettingRequest: UpdateBrandingSettingRequest? = null) : GetBrandingSettingResponse {
+        val localVarResponse = updateBrandingSettingWithHttpInfo(updateBrandingSettingRequest = updateBrandingSettingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetBrandingSettingResponse
@@ -1195,16 +1858,17 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Change the store’s Branding defaults (any subset of the fields).
     * 
+    * @param updateBrandingSettingRequest  (optional)
     * @return ApiResponse<GetBrandingSettingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBrandingSettingWithHttpInfo() : ApiResponse<GetBrandingSettingResponse?> {
-        val localVariableConfig = updateBrandingSettingRequestConfig()
+    fun updateBrandingSettingWithHttpInfo(updateBrandingSettingRequest: UpdateBrandingSettingRequest? = null) : ApiResponse<GetBrandingSettingResponse?> {
+        val localVariableConfig = updateBrandingSettingRequestConfig(updateBrandingSettingRequest = updateBrandingSettingRequest)
 
-        return request<Unit, GetBrandingSettingResponse>(
+        return request<UpdateBrandingSettingRequest, GetBrandingSettingResponse>(
             localVariableConfig
         )
     }
@@ -1212,12 +1876,14 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation updateBrandingSetting
     *
+    * @param updateBrandingSettingRequest  (optional)
     * @return RequestConfig
     */
-    fun updateBrandingSettingRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBrandingSettingRequestConfig(updateBrandingSettingRequest: UpdateBrandingSettingRequest? = null) : RequestConfig<UpdateBrandingSettingRequest> {
+        val localVariableBody = updateBrandingSettingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

@@ -24,7 +24,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperienceExperienceEvent"></a>
 # **createWorldExperienceExperienceEvent**
-> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEvent(experienceId)
+> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEvent(experienceId, createWorldExperienceExperienceEventRequest)
 
 Schedule an Experience Event shown on the game&#39;s card: title, description, start/end (5 min–14 days, ≤ 180 days ahead), thumbnail, place. With liveEventId it follows that live-ops event&#39;s schedule.
 
@@ -36,8 +36,9 @@ Schedule an Experience Event shown on the game&#39;s card: title, description, s
 
 val apiInstance = WorldsEngagementApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceExperienceEventRequest : CreateWorldExperienceExperienceEventRequest =  // CreateWorldExperienceExperienceEventRequest | 
 try {
-    val result : WorldExperienceExperienceEventResponse = apiInstance.createWorldExperienceExperienceEvent(experienceId)
+    val result : WorldExperienceExperienceEventResponse = apiInstance.createWorldExperienceExperienceEvent(experienceId, createWorldExperienceExperienceEventRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsEngagementApi#createWorldExperienceExperienceEvent")
@@ -53,6 +54,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceExperienceEventRequest** | **CreateWorldExperienceExperienceEventRequest**|  | [optional]
 
 ### Return type
 
@@ -66,7 +68,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceExperienceEventCancel"></a>
@@ -120,7 +122,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperienceExperienceEventRsvp"></a>
 # **createWorldExperienceExperienceEventRsvp**
-> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEventRsvp(experienceId, eventId)
+> WorldExperienceExperienceEventResponse createWorldExperienceExperienceEventRsvp(experienceId, eventId, createWorldExperienceExperienceEventRsvpRequest)
 
 RSVP (going: true) or take it back. remind: true also turns the experience&#39;s notifications on, so the 15-minute reminder can reach you.
 
@@ -133,8 +135,9 @@ RSVP (going: true) or take it back. remind: true also turns the experience&#39;s
 val apiInstance = WorldsEngagementApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val eventId : kotlin.String = eventId_example // kotlin.String | 
+val createWorldExperienceExperienceEventRsvpRequest : CreateWorldExperienceExperienceEventRsvpRequest =  // CreateWorldExperienceExperienceEventRsvpRequest | 
 try {
-    val result : WorldExperienceExperienceEventResponse = apiInstance.createWorldExperienceExperienceEventRsvp(experienceId, eventId)
+    val result : WorldExperienceExperienceEventResponse = apiInstance.createWorldExperienceExperienceEventRsvp(experienceId, eventId, createWorldExperienceExperienceEventRsvpRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsEngagementApi#createWorldExperienceExperienceEventRsvp")
@@ -151,6 +154,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **eventId** | **kotlin.String**|  |
+ **createWorldExperienceExperienceEventRsvpRequest** | **CreateWorldExperienceExperienceEventRsvpRequest**|  | [optional]
 
 ### Return type
 
@@ -164,12 +168,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceNotification"></a>
 # **createWorldExperienceNotification**
-> CreateWorldExperienceNotificationResponse createWorldExperienceNotification(experienceId)
+> CreateWorldExperienceNotificationResponse createWorldExperienceNotification(experienceId, createWorldExperienceNotificationRequest)
 
 Send an approved template to one player (sub) or up to 100 (subs). Only players who turned notifications on, 13+, not banned, at most 2 a day per player and outside their quiet hours receive it; every other send is logged as suppressed with its reason.
 
@@ -181,8 +185,9 @@ Send an approved template to one player (sub) or up to 100 (subs). Only players 
 
 val apiInstance = WorldsEngagementApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceNotificationRequest : CreateWorldExperienceNotificationRequest =  // CreateWorldExperienceNotificationRequest | 
 try {
-    val result : CreateWorldExperienceNotificationResponse = apiInstance.createWorldExperienceNotification(experienceId)
+    val result : CreateWorldExperienceNotificationResponse = apiInstance.createWorldExperienceNotification(experienceId, createWorldExperienceNotificationRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsEngagementApi#createWorldExperienceNotification")
@@ -198,6 +203,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceNotificationRequest** | **CreateWorldExperienceNotificationRequest**|  | [optional]
 
 ### Return type
 
@@ -211,7 +217,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceNotificationTemplateRetire"></a>
@@ -312,7 +318,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldExperienceNotificationReport"></a>
 # **getWorldExperienceNotificationReport**
-> GetWorldExperienceNotificationReportResponse getWorldExperienceNotificationReport(experienceId)
+> GetWorldExperienceNotificationReportResponse getWorldExperienceNotificationReport(experienceId, days)
 
 Sends over the last N days (default 7, max 90): delivered, suppressed by reason, per template, and how many players turned notifications on.
 
@@ -324,8 +330,9 @@ Sends over the last N days (default 7, max 90): delivered, suppressed by reason,
 
 val apiInstance = WorldsEngagementApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val days : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetWorldExperienceNotificationReportResponse = apiInstance.getWorldExperienceNotificationReport(experienceId)
+    val result : GetWorldExperienceNotificationReportResponse = apiInstance.getWorldExperienceNotificationReport(experienceId, days)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsEngagementApi#getWorldExperienceNotificationReport")
@@ -341,6 +348,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **days** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -359,7 +367,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperienceEventUpcoming"></a>
 # **listWorldExperienceEventUpcoming**
-> ListWorldExperienceEventUpcomingResponse listWorldExperienceEventUpcoming()
+> ListWorldExperienceEventUpcomingResponse listWorldExperienceEventUpcoming(limit)
 
 Events across public experiences in the next 7 days (and live now), soonest first — the Carnival Plaza&#39;s \&quot;Coming up\&quot; board.
 
@@ -370,8 +378,9 @@ Events across public experiences in the next 7 days (and live now), soonest firs
 //import net.crossly.models.*
 
 val apiInstance = WorldsEngagementApi()
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWorldExperienceEventUpcomingResponse = apiInstance.listWorldExperienceEventUpcoming()
+    val result : ListWorldExperienceEventUpcomingResponse = apiInstance.listWorldExperienceEventUpcoming(limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsEngagementApi#listWorldExperienceEventUpcoming")
@@ -383,7 +392,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -629,7 +641,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldExperienceExperienceEvent"></a>
 # **updateWorldExperienceExperienceEvent**
-> WorldExperienceExperienceEventResponse updateWorldExperienceExperienceEvent(experienceId, eventId)
+> WorldExperienceExperienceEventResponse updateWorldExperienceExperienceEvent(experienceId, eventId, updateWorldExperienceExperienceEventRequest)
 
 Change an event. A started event keeps its start; a new start time earns RSVPs a new reminder.
 
@@ -642,8 +654,9 @@ Change an event. A started event keeps its start; a new start time earns RSVPs a
 val apiInstance = WorldsEngagementApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val eventId : kotlin.String = eventId_example // kotlin.String | 
+val updateWorldExperienceExperienceEventRequest : UpdateWorldExperienceExperienceEventRequest =  // UpdateWorldExperienceExperienceEventRequest | 
 try {
-    val result : WorldExperienceExperienceEventResponse = apiInstance.updateWorldExperienceExperienceEvent(experienceId, eventId)
+    val result : WorldExperienceExperienceEventResponse = apiInstance.updateWorldExperienceExperienceEvent(experienceId, eventId, updateWorldExperienceExperienceEventRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsEngagementApi#updateWorldExperienceExperienceEvent")
@@ -660,6 +673,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **eventId** | **kotlin.String**|  |
+ **updateWorldExperienceExperienceEventRequest** | **UpdateWorldExperienceExperienceEventRequest**|  | [optional]
 
 ### Return type
 
@@ -673,12 +687,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceNotificationOptIn"></a>
 # **updateWorldExperienceNotificationOptIn**
-> GetWorldExperienceNotificationOptInResponse updateWorldExperienceNotificationOptIn(experienceId)
+> GetWorldExperienceNotificationOptInResponse updateWorldExperienceNotificationOptIn(experienceId, updateWorldExperienceNotificationOptInRequest)
 
 Turn this experience&#39;s notifications on or off for you. timeZone (IANA) keeps them out of your night.
 
@@ -690,8 +704,9 @@ Turn this experience&#39;s notifications on or off for you. timeZone (IANA) keep
 
 val apiInstance = WorldsEngagementApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val updateWorldExperienceNotificationOptInRequest : UpdateWorldExperienceNotificationOptInRequest =  // UpdateWorldExperienceNotificationOptInRequest | 
 try {
-    val result : GetWorldExperienceNotificationOptInResponse = apiInstance.updateWorldExperienceNotificationOptIn(experienceId)
+    val result : GetWorldExperienceNotificationOptInResponse = apiInstance.updateWorldExperienceNotificationOptIn(experienceId, updateWorldExperienceNotificationOptInRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsEngagementApi#updateWorldExperienceNotificationOptIn")
@@ -707,6 +722,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **updateWorldExperienceNotificationOptInRequest** | **UpdateWorldExperienceNotificationOptInRequest**|  | [optional]
 
 ### Return type
 
@@ -720,12 +736,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceNotificationTemplate"></a>
 # **updateWorldExperienceNotificationTemplate**
-> UpdateWorldExperienceNotificationTemplateResponse updateWorldExperienceNotificationTemplate(experienceId, key)
+> UpdateWorldExperienceNotificationTemplateResponse updateWorldExperienceNotificationTemplate(experienceId, key, createGroupBuyMessageRequest)
 
 Create or reword a template. Clean words with no link are approved at once; anything the text filter flags, or any link, waits for Crossly review (24 h). Rewording re-reviews.
 
@@ -738,8 +754,9 @@ Create or reword a template. Clean words with no link are approved at once; anyt
 val apiInstance = WorldsEngagementApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val key : kotlin.String = key_example // kotlin.String | 
+val createGroupBuyMessageRequest : CreateGroupBuyMessageRequest =  // CreateGroupBuyMessageRequest | 
 try {
-    val result : UpdateWorldExperienceNotificationTemplateResponse = apiInstance.updateWorldExperienceNotificationTemplate(experienceId, key)
+    val result : UpdateWorldExperienceNotificationTemplateResponse = apiInstance.updateWorldExperienceNotificationTemplate(experienceId, key, createGroupBuyMessageRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsEngagementApi#updateWorldExperienceNotificationTemplate")
@@ -756,6 +773,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **key** | **kotlin.String**|  |
+ **createGroupBuyMessageRequest** | **CreateGroupBuyMessageRequest**|  | [optional]
 
 ### Return type
 
@@ -769,6 +787,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

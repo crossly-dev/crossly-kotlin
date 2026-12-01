@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -76,12 +76,13 @@ data class GetVaultMarketTaxResponseSales (
     /**
      * 
      *
-     * Values: BUY,SELL,PACK,GIFT_IN,SWAP_IN,LOAN_RETURN,GRADING_IN,OTHER_IN,SWAP_OUT,LOAN_CASH,BUYBACK,GIFT_OUT,DONATE,LENT_OUT,OTHER_OUT
+     * Values: BUY,SELL,PACK,DONATE,GIFT_IN,SWAP_IN,LOAN_RETURN,GRADING_IN,OTHER_IN,SWAP_OUT,LOAN_CASH,BUYBACK,GIFT_OUT,LENT_OUT,OTHER_OUT
      */
     enum class How(val value: kotlin.String) {
         @Json(name = "buy") BUY("buy"),
         @Json(name = "sell") SELL("sell"),
         @Json(name = "pack") PACK("pack"),
+        @Json(name = "donate") DONATE("donate"),
         @Json(name = "gift_in") GIFT_IN("gift_in"),
         @Json(name = "swap_in") SWAP_IN("swap_in"),
         @Json(name = "loan_return") LOAN_RETURN("loan_return"),
@@ -91,7 +92,6 @@ data class GetVaultMarketTaxResponseSales (
         @Json(name = "loan_cash") LOAN_CASH("loan_cash"),
         @Json(name = "buyback") BUYBACK("buyback"),
         @Json(name = "gift_out") GIFT_OUT("gift_out"),
-        @Json(name = "donate") DONATE("donate"),
         @Json(name = "lent_out") LENT_OUT("lent_out"),
         @Json(name = "other_out") OTHER_OUT("other_out");
     }

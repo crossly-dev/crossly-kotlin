@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -35,14 +35,15 @@ import com.squareup.moshi.Json
  * @param detectedAt 
  * @param detailsPending 
  * @param appShare 
+ * @param currency 
+ * @param storefrontId 
+ * @param variantId 
  * @param netProfit 
  * @param shippingCost 
  * @param shippingCharged 
  * @param inventoryItemId 
- * @param currency 
  * @param listingId 
  * @param platformListingId 
- * @param storefrontId 
  * @param platformOrderId 
  * @param costOfGoods 
  * @param cancelledAt 
@@ -55,7 +56,6 @@ import com.squareup.moshi.Json
  * @param documents 
  * @param refundedAmount 
  * @param variantSku 
- * @param variantId 
  */
 
 data class ListSalesItem (
@@ -81,6 +81,15 @@ data class ListSalesItem (
     @Json(name = "appShare")
     val appShare: GetOrderResponseAppShare? = null,
 
+    @Json(name = "currency")
+    val currency: kotlin.String? = null,
+
+    @Json(name = "storefrontId")
+    val storefrontId: kotlin.String? = null,
+
+    @Json(name = "variantId")
+    val variantId: kotlin.String? = null,
+
     @Json(name = "netProfit")
     val netProfit: kotlin.String? = null,
 
@@ -93,17 +102,11 @@ data class ListSalesItem (
     @Json(name = "inventoryItemId")
     val inventoryItemId: kotlin.String? = null,
 
-    @Json(name = "currency")
-    val currency: kotlin.String? = null,
-
     @Json(name = "listingId")
     val listingId: kotlin.String? = null,
 
     @Json(name = "platformListingId")
     val platformListingId: kotlin.String? = null,
-
-    @Json(name = "storefrontId")
-    val storefrontId: kotlin.String? = null,
 
     @Json(name = "platformOrderId")
     val platformOrderId: kotlin.String? = null,
@@ -139,10 +142,7 @@ data class ListSalesItem (
     val refundedAmount: kotlin.String? = null,
 
     @Json(name = "variantSku")
-    val variantSku: kotlin.String? = null,
-
-    @Json(name = "variantId")
-    val variantId: kotlin.String? = null
+    val variantSku: kotlin.String? = null
 
 )
 

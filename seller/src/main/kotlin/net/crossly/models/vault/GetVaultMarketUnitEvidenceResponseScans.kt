@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -91,11 +91,11 @@ data class GetVaultMarketUnitEvidenceResponseScans (
     /**
      * 
      *
-     * Values: DEPOSIT,OWNER,OPS,GRADE_TO_VAULT,VAULT_GRADING,GRADING_RETURN
+     * Values: OWNER,DEPOSIT,OPS,GRADE_TO_VAULT,VAULT_GRADING,GRADING_RETURN
      */
     enum class Source(val value: kotlin.String) {
-        @Json(name = "deposit") DEPOSIT("deposit"),
         @Json(name = "owner") OWNER("owner"),
+        @Json(name = "deposit") DEPOSIT("deposit"),
         @Json(name = "ops") OPS("ops"),
         @Json(name = "grade_to_vault") GRADE_TO_VAULT("grade_to_vault"),
         @Json(name = "vault_grading") VAULT_GRADING("vault_grading"),

@@ -116,6 +116,7 @@ Method | HTTP request | Description
 [**listWeb3Search**](Web3Api.md#listWeb3Search) | **GET** /v1/web3/search | Find collections by contract address (every chain) or by name.
 [**listWeb3SearchTokens**](Web3Api.md#listWeb3SearchTokens) | **GET** /v1/web3/search/tokens | Find tokens by collection name and number: &#39;pudgy 42&#39;, &#39;Bored Ape #1234&#39;.
 [**listWeb3StoreWalletBalances**](Web3Api.md#listWeb3StoreWalletBalances) | **GET** /v1/web3/store-wallets/balances | The native-coin balance (SOL, ETH, POL, …) of each of the store&#39;s selling wallets, read on chain.
+[**listWeb3StoreWalletMarketplaces**](Web3Api.md#listWeb3StoreWalletMarketplaces) | **GET** /v1/web3/store-wallets/marketplaces | Each NFT marketplace&#39;s status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. &#x60;keyMode&#x60; is &#x60;crossly&#x60; (Crossly&#39;s key, nothing to set up) or &#x60;own_key&#x60; (connect your own key).
 [**listWeb3StoreWallets**](Web3Api.md#listWeb3StoreWallets) | **GET** /v1/web3/store-wallets | List the store&#39;s selling wallets (X-Storefront-Id; default store when omitted).
 [**listWeb3Wallets**](Web3Api.md#listWeb3Wallets) | **GET** /v1/web3/wallets | List your verified, linked wallets (EVM and Solana).
 [**listWeb3Watchlist**](Web3Api.md#listWeb3Watchlist) | **GET** /v1/web3/watchlist | Your favourited NFTs, with the cheapest open Crossly listing and the last sale of each.
@@ -126,12 +127,13 @@ Method | HTTP request | Description
 [**updateWeb3MarketplaceKey**](Web3Api.md#updateWeb3MarketplaceKey) | **PUT** /v1/web3/marketplace-keys/{marketplace} | Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
 [**updateWeb3StoreWallet**](Web3Api.md#updateWeb3StoreWallet) | **PATCH** /v1/web3/store-wallets/{walletId} | Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
 [**updateWeb3StoreWalletDefault**](Web3Api.md#updateWeb3StoreWalletDefault) | **PUT** /v1/web3/store-wallets/{walletId}/default | Make a linked wallet the store&#39;s default selling wallet on its network (EVM or Solana).
+[**updateWeb3StoreWalletMarketplace**](Web3Api.md#updateWeb3StoreWalletMarketplace) | **PUT** /v1/web3/store-wallets/{walletId}/marketplaces/{marketplace} | Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: &#x60;{ enabled }&#x60;.
 [**updateWeb3Wallet**](Web3Api.md#updateWeb3Wallet) | **PATCH** /v1/web3/wallets/{id} | Change a linked wallet: &#x60;autoImport&#x60; (a sync adds new NFTs to inventory; off, it only refreshes the ones there) and &#x60;label&#x60;.
 
 
 <a name="createWeb3Alert"></a>
 # **createWeb3Alert**
-> IdResponse createWeb3Alert()
+> IdResponse createWeb3Alert(createWeb3AlertRequest)
 
 Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below &#x60;price&#x60; (the chain&#39;s native coin). Setting it again moves the price.
 
@@ -142,8 +144,9 @@ Set a price alert on a token, or on a whole collection without tokenId: you are 
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3AlertRequest : CreateWeb3AlertRequest =  // CreateWeb3AlertRequest | 
 try {
-    val result : IdResponse = apiInstance.createWeb3Alert()
+    val result : IdResponse = apiInstance.createWeb3Alert(createWeb3AlertRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3Alert")
@@ -155,7 +158,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3AlertRequest** | **CreateWeb3AlertRequest**|  |
 
 ### Return type
 
@@ -169,12 +175,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3Auction"></a>
 # **createWeb3Auction**
-> CreateWeb3AuctionResponse createWeb3Auction()
+> CreateWeb3AuctionResponse createWeb3Auction(createWeb3AuctionRequest)
 
 Start an English auction on a token in your linked wallet: &#x60;reserve&#x60; is the opening bid in the chain&#39;s native coin, &#x60;hours&#x60; its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
 
@@ -185,8 +191,9 @@ Start an English auction on a token in your linked wallet: &#x60;reserve&#x60; i
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3AuctionRequest : CreateWeb3AuctionRequest =  // CreateWeb3AuctionRequest | 
 try {
-    val result : CreateWeb3AuctionResponse = apiInstance.createWeb3Auction()
+    val result : CreateWeb3AuctionResponse = apiInstance.createWeb3Auction(createWeb3AuctionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3Auction")
@@ -198,7 +205,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3AuctionRequest** | **CreateWeb3AuctionRequest**|  |
 
 ### Return type
 
@@ -212,7 +222,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3AuctionCancel"></a>
@@ -264,7 +274,7 @@ Configure PersonalAccessToken:
 
 <a name="createWeb3CreatorClaim"></a>
 # **createWeb3CreatorClaim**
-> CreateWeb3CreatorClaimResponse createWeb3CreatorClaim()
+> CreateWeb3CreatorClaimResponse createWeb3CreatorClaim(createWeb3CreatorClaimRequest)
 
 Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns &#x60;{ chain, contract }&#x60;.
 
@@ -275,8 +285,9 @@ Claim an EVM collection as its creator: its owner() must be one of your verified
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3CreatorClaimRequest : CreateWeb3CreatorClaimRequest =  // CreateWeb3CreatorClaimRequest | 
 try {
-    val result : CreateWeb3CreatorClaimResponse = apiInstance.createWeb3CreatorClaim()
+    val result : CreateWeb3CreatorClaimResponse = apiInstance.createWeb3CreatorClaim(createWeb3CreatorClaimRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3CreatorClaim")
@@ -288,7 +299,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3CreatorClaimRequest** | **CreateWeb3CreatorClaimRequest**|  |
 
 ### Return type
 
@@ -302,12 +316,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3Crosslist"></a>
 # **createWeb3Crosslist**
-> CreateWeb3CrosslistResponse createWeb3Crosslist()
+> CreateWeb3CrosslistResponse createWeb3Crosslist(createWeb3CrosslistRequest)
 
 Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
 
@@ -318,8 +332,9 @@ Submit signed Seaport listings for several marketplaces at once (crossly, opense
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3CrosslistRequest : CreateWeb3CrosslistRequest =  // CreateWeb3CrosslistRequest | 
 try {
-    val result : CreateWeb3CrosslistResponse = apiInstance.createWeb3Crosslist()
+    val result : CreateWeb3CrosslistResponse = apiInstance.createWeb3Crosslist(createWeb3CrosslistRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3Crosslist")
@@ -331,7 +346,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3CrosslistRequest** | **CreateWeb3CrosslistRequest**|  |
 
 ### Return type
 
@@ -345,7 +363,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3DropRemind"></a>
@@ -397,7 +415,7 @@ Configure PersonalAccessToken:
 
 <a name="createWeb3Favorite"></a>
 # **createWeb3Favorite**
-> CreateWeb3FavoriteResponse createWeb3Favorite()
+> CreateWeb3FavoriteResponse createWeb3Favorite(createWeb3FavoriteRequest)
 
 Favourite an NFT, or unfavourite it if it already is. Returns &#x60;{ favorited }&#x60;.
 
@@ -408,8 +426,9 @@ Favourite an NFT, or unfavourite it if it already is. Returns &#x60;{ favorited 
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3FavoriteRequest : CreateWeb3FavoriteRequest =  // CreateWeb3FavoriteRequest | 
 try {
-    val result : CreateWeb3FavoriteResponse = apiInstance.createWeb3Favorite()
+    val result : CreateWeb3FavoriteResponse = apiInstance.createWeb3Favorite(createWeb3FavoriteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3Favorite")
@@ -421,7 +440,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3FavoriteRequest** | **CreateWeb3FavoriteRequest**|  |
 
 ### Return type
 
@@ -435,12 +457,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3Launch"></a>
 # **createWeb3Launch**
-> ListWeb3LaunchesItem createWeb3Launch()
+> ListWeb3LaunchesItem createWeb3Launch(createWeb3LaunchRequest)
 
 Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
 
@@ -451,8 +473,9 @@ Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3LaunchRequest : CreateWeb3LaunchRequest =  // CreateWeb3LaunchRequest | 
 try {
-    val result : ListWeb3LaunchesItem = apiInstance.createWeb3Launch()
+    val result : ListWeb3LaunchesItem = apiInstance.createWeb3Launch(createWeb3LaunchRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3Launch")
@@ -464,7 +487,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3LaunchRequest** | **CreateWeb3LaunchRequest**|  |
 
 ### Return type
 
@@ -478,7 +504,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3LaunchAirdrop"></a>
@@ -718,7 +744,7 @@ Configure PersonalAccessToken:
 
 <a name="createWeb3Order"></a>
 # **createWeb3Order**
-> CreateWeb3OrderResponse createWeb3Order()
+> CreateWeb3OrderResponse createWeb3Order(createWeb3OrderRequest)
 
 Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
 
@@ -729,8 +755,9 @@ Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Cro
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3OrderRequest : CreateWeb3OrderRequest =  // CreateWeb3OrderRequest | 
 try {
-    val result : CreateWeb3OrderResponse = apiInstance.createWeb3Order()
+    val result : CreateWeb3OrderResponse = apiInstance.createWeb3Order(createWeb3OrderRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3Order")
@@ -742,7 +769,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3OrderRequest** | **CreateWeb3OrderRequest**|  |
 
 ### Return type
 
@@ -756,7 +786,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3OrderCancel"></a>
@@ -810,7 +840,7 @@ Configure PersonalAccessToken:
 
 <a name="createWeb3OrderFulfillmentBatch"></a>
 # **createWeb3OrderFulfillmentBatch**
-> CreateWeb3OrderFulfillmentBatchResponse createWeb3OrderFulfillmentBatch()
+> CreateWeb3OrderFulfillmentBatchResponse createWeb3OrderFulfillmentBatch(createWeb3OrderFulfillmentBatchRequest)
 
 Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
 
@@ -821,8 +851,9 @@ Fulfilments for sweeping several listings in one Seaport transaction; unfillable
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3OrderFulfillmentBatchRequest : CreateWeb3OrderFulfillmentBatchRequest =  // CreateWeb3OrderFulfillmentBatchRequest | 
 try {
-    val result : CreateWeb3OrderFulfillmentBatchResponse = apiInstance.createWeb3OrderFulfillmentBatch()
+    val result : CreateWeb3OrderFulfillmentBatchResponse = apiInstance.createWeb3OrderFulfillmentBatch(createWeb3OrderFulfillmentBatchRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3OrderFulfillmentBatch")
@@ -834,7 +865,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3OrderFulfillmentBatchRequest** | **CreateWeb3OrderFulfillmentBatchRequest**|  |
 
 ### Return type
 
@@ -848,12 +882,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3Phygital"></a>
 # **createWeb3Phygital**
-> CreateWeb3PhygitalResponse createWeb3Phygital()
+> CreateWeb3PhygitalResponse createWeb3Phygital(createWeb3PhygitalRequest)
 
 Make an NFT you hold redeemable for one of your physical inventory items.
 
@@ -864,8 +898,9 @@ Make an NFT you hold redeemable for one of your physical inventory items.
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3PhygitalRequest : CreateWeb3PhygitalRequest =  // CreateWeb3PhygitalRequest | 
 try {
-    val result : CreateWeb3PhygitalResponse = apiInstance.createWeb3Phygital()
+    val result : CreateWeb3PhygitalResponse = apiInstance.createWeb3Phygital(createWeb3PhygitalRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3Phygital")
@@ -877,7 +912,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3PhygitalRequest** | **CreateWeb3PhygitalRequest**|  |
 
 ### Return type
 
@@ -891,12 +929,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3PhygitalRedeem"></a>
 # **createWeb3PhygitalRedeem**
-> CreateWeb3PhygitalRedeemResponse createWeb3PhygitalRedeem(id)
+> CreateWeb3PhygitalRedeemResponse createWeb3PhygitalRedeem(id, createWeb3PhygitalRedeemRequest)
 
 Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
 
@@ -908,8 +946,9 @@ Redeem a phygital you hold (checked on-chain) for its physical item, with a ship
 
 val apiInstance = Web3Api()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWeb3PhygitalRedeemRequest : CreateWeb3PhygitalRedeemRequest =  // CreateWeb3PhygitalRedeemRequest | 
 try {
-    val result : CreateWeb3PhygitalRedeemResponse = apiInstance.createWeb3PhygitalRedeem(id)
+    val result : CreateWeb3PhygitalRedeemResponse = apiInstance.createWeb3PhygitalRedeem(id, createWeb3PhygitalRedeemRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3PhygitalRedeem")
@@ -925,6 +964,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWeb3PhygitalRedeemRequest** | **CreateWeb3PhygitalRedeemRequest**|  |
 
 ### Return type
 
@@ -938,12 +978,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3PhygitalRedemptionShip"></a>
 # **createWeb3PhygitalRedemptionShip**
-> OkResponse createWeb3PhygitalRedemptionShip(id)
+> OkResponse createWeb3PhygitalRedemptionShip(id, createWeb3PhygitalRedemptionShipRequest)
 
 Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
 
@@ -955,8 +995,9 @@ Mark a redemption shipped with its carrier and tracking number; the redeemer is 
 
 val apiInstance = Web3Api()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWeb3PhygitalRedemptionShipRequest : CreateWeb3PhygitalRedemptionShipRequest =  // CreateWeb3PhygitalRedemptionShipRequest | 
 try {
-    val result : OkResponse = apiInstance.createWeb3PhygitalRedemptionShip(id)
+    val result : OkResponse = apiInstance.createWeb3PhygitalRedemptionShip(id, createWeb3PhygitalRedemptionShipRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3PhygitalRedemptionShip")
@@ -972,6 +1013,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWeb3PhygitalRedemptionShipRequest** | **CreateWeb3PhygitalRedemptionShipRequest**|  |
 
 ### Return type
 
@@ -985,12 +1027,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3RaribleDraft"></a>
 # **createWeb3RaribleDraft**
-> CreateWeb3RaribleDraftResponse createWeb3RaribleDraft()
+> CreateWeb3RaribleDraftResponse createWeb3RaribleDraft(createWeb3RaribleDraftRequest)
 
 Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible&#39;s transfer proxy is approved.
 
@@ -1001,8 +1043,9 @@ Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order t
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3RaribleDraftRequest : CreateWeb3RaribleDraftRequest =  // CreateWeb3RaribleDraftRequest | 
 try {
-    val result : CreateWeb3RaribleDraftResponse = apiInstance.createWeb3RaribleDraft()
+    val result : CreateWeb3RaribleDraftResponse = apiInstance.createWeb3RaribleDraft(createWeb3RaribleDraftRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3RaribleDraft")
@@ -1014,7 +1057,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3RaribleDraftRequest** | **CreateWeb3RaribleDraftRequest**|  |
 
 ### Return type
 
@@ -1028,12 +1074,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3RaribleListing"></a>
 # **createWeb3RaribleListing**
-> OrderHashResponse createWeb3RaribleListing()
+> OrderHashResponse createWeb3RaribleListing(createWeb3RaribleListingRequest)
 
 Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
 
@@ -1044,8 +1090,9 @@ Submit a signed Rarible V2 listing: the signature is verified, then the order is
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3RaribleListingRequest : CreateWeb3RaribleListingRequest =  // CreateWeb3RaribleListingRequest | 
 try {
-    val result : OrderHashResponse = apiInstance.createWeb3RaribleListing()
+    val result : OrderHashResponse = apiInstance.createWeb3RaribleListing(createWeb3RaribleListingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3RaribleListing")
@@ -1057,7 +1104,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3RaribleListingRequest** | **CreateWeb3RaribleListingRequest**|  |
 
 ### Return type
 
@@ -1071,12 +1121,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3SolanaListTx"></a>
 # **createWeb3SolanaListTx**
-> CreateWeb3SolanaListTxResponse createWeb3SolanaListTx(marketplace)
+> CreateWeb3SolanaListTxResponse createWeb3SolanaListTx(marketplace, createWeb3SolanaListTxRequest)
 
 Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
 
@@ -1088,8 +1138,9 @@ Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden 
 
 val apiInstance = Web3Api()
 val marketplace : kotlin.String = marketplace_example // kotlin.String | 
+val createWeb3SolanaListTxRequest : CreateWeb3SolanaListTxRequest =  // CreateWeb3SolanaListTxRequest | 
 try {
-    val result : CreateWeb3SolanaListTxResponse = apiInstance.createWeb3SolanaListTx(marketplace)
+    val result : CreateWeb3SolanaListTxResponse = apiInstance.createWeb3SolanaListTx(marketplace, createWeb3SolanaListTxRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3SolanaListTx")
@@ -1105,6 +1156,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **marketplace** | **kotlin.String**|  | [enum: crossly, tensor, magic_eden]
+ **createWeb3SolanaListTxRequest** | **CreateWeb3SolanaListTxRequest**|  |
 
 ### Return type
 
@@ -1118,12 +1170,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3SolanaListing"></a>
 # **createWeb3SolanaListing**
-> OrderHashResponse createWeb3SolanaListing(marketplace)
+> OrderHashResponse createWeb3SolanaListing(marketplace, createWeb3SolanaListingRequest)
 
 Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
 
@@ -1135,8 +1187,9 @@ Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back 
 
 val apiInstance = Web3Api()
 val marketplace : kotlin.String = marketplace_example // kotlin.String | 
+val createWeb3SolanaListingRequest : CreateWeb3SolanaListingRequest =  // CreateWeb3SolanaListingRequest | 
 try {
-    val result : OrderHashResponse = apiInstance.createWeb3SolanaListing(marketplace)
+    val result : OrderHashResponse = apiInstance.createWeb3SolanaListing(marketplace, createWeb3SolanaListingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3SolanaListing")
@@ -1152,6 +1205,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **marketplace** | **kotlin.String**|  | [enum: crossly, tensor, magic_eden]
+ **createWeb3SolanaListingRequest** | **CreateWeb3SolanaListingRequest**|  |
 
 ### Return type
 
@@ -1165,12 +1219,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3SolanaOffer"></a>
 # **createWeb3SolanaOffer**
-> OrderHashResponse createWeb3SolanaOffer()
+> OrderHashResponse createWeb3SolanaOffer(createWeb3SolanaOfferRequest)
 
 Record a sent bid; it is recorded only once its trade state exists on chain.
 
@@ -1181,8 +1235,9 @@ Record a sent bid; it is recorded only once its trade state exists on chain.
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3SolanaOfferRequest : CreateWeb3SolanaOfferRequest =  // CreateWeb3SolanaOfferRequest | 
 try {
-    val result : OrderHashResponse = apiInstance.createWeb3SolanaOffer()
+    val result : OrderHashResponse = apiInstance.createWeb3SolanaOffer(createWeb3SolanaOfferRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3SolanaOffer")
@@ -1194,7 +1249,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3SolanaOfferRequest** | **CreateWeb3SolanaOfferRequest**|  |
 
 ### Return type
 
@@ -1208,12 +1266,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3SolanaOfferAcceptTx"></a>
 # **createWeb3SolanaOfferAcceptTx**
-> CreateWeb3SolanaListTxResponse createWeb3SolanaOfferAcceptTx(hash)
+> CreateWeb3SolanaListTxResponse createWeb3SolanaOfferAcceptTx(hash, createWeb3SolanaOfferAcceptTxRequest)
 
 Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
 
@@ -1225,8 +1283,9 @@ Build the sale into a bid from your linked wallet that holds the NFT (sell + exe
 
 val apiInstance = Web3Api()
 val hash : kotlin.String = hash_example // kotlin.String | 
+val createWeb3SolanaOfferAcceptTxRequest : CreateWeb3SolanaOfferAcceptTxRequest =  // CreateWeb3SolanaOfferAcceptTxRequest | 
 try {
-    val result : CreateWeb3SolanaListTxResponse = apiInstance.createWeb3SolanaOfferAcceptTx(hash)
+    val result : CreateWeb3SolanaListTxResponse = apiInstance.createWeb3SolanaOfferAcceptTx(hash, createWeb3SolanaOfferAcceptTxRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3SolanaOfferAcceptTx")
@@ -1242,6 +1301,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **kotlin.String**|  |
+ **createWeb3SolanaOfferAcceptTxRequest** | **CreateWeb3SolanaOfferAcceptTxRequest**|  |
 
 ### Return type
 
@@ -1255,12 +1315,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3SolanaOfferCancelTx"></a>
 # **createWeb3SolanaOfferCancelTx**
-> CreateWeb3SolanaListTxResponse createWeb3SolanaOfferCancelTx(hash)
+> CreateWeb3SolanaListTxResponse createWeb3SolanaOfferCancelTx(hash, createWeb3SolanaOfferCancelTxRequest)
 
 Build the cancel of your bid: the SOL your other bids do not need comes back.
 
@@ -1272,8 +1332,9 @@ Build the cancel of your bid: the SOL your other bids do not need comes back.
 
 val apiInstance = Web3Api()
 val hash : kotlin.String = hash_example // kotlin.String | 
+val createWeb3SolanaOfferCancelTxRequest : CreateWeb3SolanaOfferCancelTxRequest =  // CreateWeb3SolanaOfferCancelTxRequest | 
 try {
-    val result : CreateWeb3SolanaListTxResponse = apiInstance.createWeb3SolanaOfferCancelTx(hash)
+    val result : CreateWeb3SolanaListTxResponse = apiInstance.createWeb3SolanaOfferCancelTx(hash, createWeb3SolanaOfferCancelTxRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3SolanaOfferCancelTx")
@@ -1289,6 +1350,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **kotlin.String**|  |
+ **createWeb3SolanaOfferCancelTxRequest** | **CreateWeb3SolanaOfferCancelTxRequest**|  |
 
 ### Return type
 
@@ -1302,12 +1364,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3SolanaOfferConfirm"></a>
 # **createWeb3SolanaOfferConfirm**
-> CreateWeb3SolanaOfferConfirmResponse createWeb3SolanaOfferConfirm(hash)
+> CreateWeb3SolanaOfferConfirmResponse createWeb3SolanaOfferConfirm(hash, createWeb3SolanaOfferConfirmRequest)
 
 Apply a sent accept or cancel once the chain shows the bid closed.
 
@@ -1319,8 +1381,9 @@ Apply a sent accept or cancel once the chain shows the bid closed.
 
 val apiInstance = Web3Api()
 val hash : kotlin.String = hash_example // kotlin.String | 
+val createWeb3SolanaOfferConfirmRequest : CreateWeb3SolanaOfferConfirmRequest =  // CreateWeb3SolanaOfferConfirmRequest | 
 try {
-    val result : CreateWeb3SolanaOfferConfirmResponse = apiInstance.createWeb3SolanaOfferConfirm(hash)
+    val result : CreateWeb3SolanaOfferConfirmResponse = apiInstance.createWeb3SolanaOfferConfirm(hash, createWeb3SolanaOfferConfirmRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3SolanaOfferConfirm")
@@ -1336,6 +1399,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **kotlin.String**|  |
+ **createWeb3SolanaOfferConfirmRequest** | **CreateWeb3SolanaOfferConfirmRequest**|  |
 
 ### Return type
 
@@ -1349,12 +1413,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3SolanaOfferTx"></a>
 # **createWeb3SolanaOfferTx**
-> CreateWeb3SolanaOfferTxResponse createWeb3SolanaOfferTx()
+> CreateWeb3SolanaOfferTxResponse createWeb3SolanaOfferTx(createWeb3SolanaOfferTxRequest)
 
 Build a bid on a Solana NFT on Crossly&#39;s book for your linked wallet to sign; the SOL goes into your Auction House escrow.
 
@@ -1365,8 +1429,9 @@ Build a bid on a Solana NFT on Crossly&#39;s book for your linked wallet to sign
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3SolanaOfferTxRequest : CreateWeb3SolanaOfferTxRequest =  // CreateWeb3SolanaOfferTxRequest | 
 try {
-    val result : CreateWeb3SolanaOfferTxResponse = apiInstance.createWeb3SolanaOfferTx()
+    val result : CreateWeb3SolanaOfferTxResponse = apiInstance.createWeb3SolanaOfferTx(createWeb3SolanaOfferTxRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3SolanaOfferTx")
@@ -1378,7 +1443,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3SolanaOfferTxRequest** | **CreateWeb3SolanaOfferTxRequest**|  |
 
 ### Return type
 
@@ -1392,12 +1460,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3SolanaOrderBuyTx"></a>
 # **createWeb3SolanaOrderBuyTx**
-> CreateWeb3SolanaOrderBuyTxResponse createWeb3SolanaOrderBuyTx(hash)
+> CreateWeb3SolanaOrderBuyTxResponse createWeb3SolanaOrderBuyTx(hash, createWeb3SolanaOrderBuyTxRequest)
 
 Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
 
@@ -1409,8 +1477,9 @@ Build the unsigned transaction that buys a Solana listing (price capped at the l
 
 val apiInstance = Web3Api()
 val hash : kotlin.String = hash_example // kotlin.String | 
+val createWeb3SolanaOrderBuyTxRequest : CreateWeb3SolanaOrderBuyTxRequest =  // CreateWeb3SolanaOrderBuyTxRequest | 
 try {
-    val result : CreateWeb3SolanaOrderBuyTxResponse = apiInstance.createWeb3SolanaOrderBuyTx(hash)
+    val result : CreateWeb3SolanaOrderBuyTxResponse = apiInstance.createWeb3SolanaOrderBuyTx(hash, createWeb3SolanaOrderBuyTxRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3SolanaOrderBuyTx")
@@ -1426,6 +1495,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **kotlin.String**|  |
+ **createWeb3SolanaOrderBuyTxRequest** | **CreateWeb3SolanaOrderBuyTxRequest**|  |
 
 ### Return type
 
@@ -1439,12 +1509,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3SolanaOrderConfirm"></a>
 # **createWeb3SolanaOrderConfirm**
-> CreateWeb3SolanaOfferConfirmResponse createWeb3SolanaOrderConfirm(hash)
+> CreateWeb3SolanaOfferConfirmResponse createWeb3SolanaOrderConfirm(hash, createWeb3SolanaOrderConfirmRequest)
 
 Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
 
@@ -1456,8 +1526,9 @@ Apply a sent Solana buy or delist to the book (the transaction is read back from
 
 val apiInstance = Web3Api()
 val hash : kotlin.String = hash_example // kotlin.String | 
+val createWeb3SolanaOrderConfirmRequest : CreateWeb3SolanaOrderConfirmRequest =  // CreateWeb3SolanaOrderConfirmRequest | 
 try {
-    val result : CreateWeb3SolanaOfferConfirmResponse = apiInstance.createWeb3SolanaOrderConfirm(hash)
+    val result : CreateWeb3SolanaOfferConfirmResponse = apiInstance.createWeb3SolanaOrderConfirm(hash, createWeb3SolanaOrderConfirmRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3SolanaOrderConfirm")
@@ -1473,6 +1544,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **kotlin.String**|  |
+ **createWeb3SolanaOrderConfirmRequest** | **CreateWeb3SolanaOrderConfirmRequest**|  |
 
 ### Return type
 
@@ -1486,12 +1558,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3SolanaOrderDelistTx"></a>
 # **createWeb3SolanaOrderDelistTx**
-> CreateWeb3SolanaListTxResponse createWeb3SolanaOrderDelistTx(hash)
+> CreateWeb3SolanaListTxResponse createWeb3SolanaOrderDelistTx(hash, createWeb3SolanaOfferCancelTxRequest)
 
 Build the unsigned transaction that takes your Solana listing down.
 
@@ -1503,8 +1575,9 @@ Build the unsigned transaction that takes your Solana listing down.
 
 val apiInstance = Web3Api()
 val hash : kotlin.String = hash_example // kotlin.String | 
+val createWeb3SolanaOfferCancelTxRequest : CreateWeb3SolanaOfferCancelTxRequest =  // CreateWeb3SolanaOfferCancelTxRequest | 
 try {
-    val result : CreateWeb3SolanaListTxResponse = apiInstance.createWeb3SolanaOrderDelistTx(hash)
+    val result : CreateWeb3SolanaListTxResponse = apiInstance.createWeb3SolanaOrderDelistTx(hash, createWeb3SolanaOfferCancelTxRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3SolanaOrderDelistTx")
@@ -1520,6 +1593,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **hash** | **kotlin.String**|  |
+ **createWeb3SolanaOfferCancelTxRequest** | **CreateWeb3SolanaOfferCancelTxRequest**|  |
 
 ### Return type
 
@@ -1533,7 +1607,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3SolanaTensorBidAcceptTx"></a>
@@ -1796,7 +1870,7 @@ Configure PersonalAccessToken:
 
 <a name="createWeb3StoreWallet"></a>
 # **createWeb3StoreWallet**
-> CreateWeb3StoreWalletResponse createWeb3StoreWallet()
+> CreateWeb3StoreWalletResponse createWeb3StoreWallet(createWeb3StoreWalletRequest)
 
 Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
 
@@ -1807,8 +1881,9 @@ Link one of your verified wallets to the store so it sells NFTs from it and is p
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3StoreWalletRequest : CreateWeb3StoreWalletRequest =  // CreateWeb3StoreWalletRequest | 
 try {
-    val result : CreateWeb3StoreWalletResponse = apiInstance.createWeb3StoreWallet()
+    val result : CreateWeb3StoreWalletResponse = apiInstance.createWeb3StoreWallet(createWeb3StoreWalletRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3StoreWallet")
@@ -1820,7 +1895,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3StoreWalletRequest** | **CreateWeb3StoreWalletRequest**|  |
 
 ### Return type
 
@@ -1834,12 +1912,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3StoreWalletChallenge"></a>
 # **createWeb3StoreWalletChallenge**
-> CreateWeb3WalletChallengeResponse createWeb3StoreWalletChallenge()
+> CreateWeb3WalletChallengeResponse createWeb3StoreWalletChallenge(createWeb3WalletChallengeRequest)
 
 Start adding a selling wallet to the store: the message the wallet signs.
 
@@ -1850,8 +1928,9 @@ Start adding a selling wallet to the store: the message the wallet signs.
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3WalletChallengeRequest : CreateWeb3WalletChallengeRequest =  // CreateWeb3WalletChallengeRequest | 
 try {
-    val result : CreateWeb3WalletChallengeResponse = apiInstance.createWeb3StoreWalletChallenge()
+    val result : CreateWeb3WalletChallengeResponse = apiInstance.createWeb3StoreWalletChallenge(createWeb3WalletChallengeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3StoreWalletChallenge")
@@ -1863,7 +1942,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3WalletChallengeRequest** | **CreateWeb3WalletChallengeRequest**|  |
 
 ### Return type
 
@@ -1877,12 +1959,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3StoreWalletImport"></a>
 # **createWeb3StoreWalletImport**
-> CreateWeb3WalletImportResponse createWeb3StoreWalletImport(walletId)
+> CreateWeb3WalletImportResponse createWeb3StoreWalletImport(walletId, createWeb3StoreWalletImportRequest)
 
 Add picked NFTs (&#x60;tokens: [{ chain, contract, tokenId }]&#x60;) from a store wallet to inventory.
 
@@ -1894,8 +1976,9 @@ Add picked NFTs (&#x60;tokens: [{ chain, contract, tokenId }]&#x60;) from a stor
 
 val apiInstance = Web3Api()
 val walletId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createWeb3StoreWalletImportRequest : CreateWeb3StoreWalletImportRequest =  // CreateWeb3StoreWalletImportRequest | 
 try {
-    val result : CreateWeb3WalletImportResponse = apiInstance.createWeb3StoreWalletImport(walletId)
+    val result : CreateWeb3WalletImportResponse = apiInstance.createWeb3StoreWalletImport(walletId, createWeb3StoreWalletImportRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3StoreWalletImport")
@@ -1911,6 +1994,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **walletId** | **java.util.UUID**|  |
+ **createWeb3StoreWalletImportRequest** | **CreateWeb3StoreWalletImportRequest**|  |
 
 ### Return type
 
@@ -1924,7 +2008,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3StoreWalletSync"></a>
@@ -1976,7 +2060,7 @@ Configure PersonalAccessToken:
 
 <a name="createWeb3StoreWalletVerify"></a>
 # **createWeb3StoreWalletVerify**
-> CreateWeb3StoreWalletResponse createWeb3StoreWalletVerify()
+> CreateWeb3StoreWalletResponse createWeb3StoreWalletVerify(createWeb3StoreWalletVerifyRequest)
 
 Finish adding a selling wallet: verify its signature and link it to the store.
 
@@ -1987,8 +2071,9 @@ Finish adding a selling wallet: verify its signature and link it to the store.
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3StoreWalletVerifyRequest : CreateWeb3StoreWalletVerifyRequest =  // CreateWeb3StoreWalletVerifyRequest | 
 try {
-    val result : CreateWeb3StoreWalletResponse = apiInstance.createWeb3StoreWalletVerify()
+    val result : CreateWeb3StoreWalletResponse = apiInstance.createWeb3StoreWalletVerify(createWeb3StoreWalletVerifyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3StoreWalletVerify")
@@ -2000,7 +2085,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3StoreWalletVerifyRequest** | **CreateWeb3StoreWalletVerifyRequest**|  |
 
 ### Return type
 
@@ -2014,7 +2102,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3TokenRefresh"></a>
@@ -2070,7 +2158,7 @@ Configure PersonalAccessToken:
 
 <a name="createWeb3Transaction"></a>
 # **createWeb3Transaction**
-> CreateWeb3TransactionResponse createWeb3Transaction()
+> CreateWeb3TransactionResponse createWeb3Transaction(createWeb3TransactionRequest)
 
 Apply a Seaport transaction&#39;s fills and cancels to the Crossly book (read from the receipt).
 
@@ -2081,8 +2169,9 @@ Apply a Seaport transaction&#39;s fills and cancels to the Crossly book (read fr
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3TransactionRequest : CreateWeb3TransactionRequest =  // CreateWeb3TransactionRequest | 
 try {
-    val result : CreateWeb3TransactionResponse = apiInstance.createWeb3Transaction()
+    val result : CreateWeb3TransactionResponse = apiInstance.createWeb3Transaction(createWeb3TransactionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3Transaction")
@@ -2094,7 +2183,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3TransactionRequest** | **CreateWeb3TransactionRequest**|  |
 
 ### Return type
 
@@ -2108,12 +2200,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3WalletChallenge"></a>
 # **createWeb3WalletChallenge**
-> CreateWeb3WalletChallengeResponse createWeb3WalletChallenge()
+> CreateWeb3WalletChallengeResponse createWeb3WalletChallenge(createWeb3WalletChallengeRequest)
 
 Start linking a wallet: returns the message the wallet must sign.
 
@@ -2124,8 +2216,9 @@ Start linking a wallet: returns the message the wallet must sign.
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3WalletChallengeRequest : CreateWeb3WalletChallengeRequest =  // CreateWeb3WalletChallengeRequest | 
 try {
-    val result : CreateWeb3WalletChallengeResponse = apiInstance.createWeb3WalletChallenge()
+    val result : CreateWeb3WalletChallengeResponse = apiInstance.createWeb3WalletChallenge(createWeb3WalletChallengeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3WalletChallenge")
@@ -2137,7 +2230,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3WalletChallengeRequest** | **CreateWeb3WalletChallengeRequest**|  |
 
 ### Return type
 
@@ -2151,7 +2247,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWeb3WalletImport"></a>
@@ -2250,7 +2346,7 @@ Configure PersonalAccessToken:
 
 <a name="createWeb3WalletVerify"></a>
 # **createWeb3WalletVerify**
-> CreateWeb3WalletVerifyResponse createWeb3WalletVerify()
+> CreateWeb3WalletVerifyResponse createWeb3WalletVerify(createWeb3WalletVerifyRequest)
 
 Finish linking a wallet with its signature over the challenge message.
 
@@ -2261,8 +2357,9 @@ Finish linking a wallet with its signature over the challenge message.
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val createWeb3WalletVerifyRequest : CreateWeb3WalletVerifyRequest =  // CreateWeb3WalletVerifyRequest | 
 try {
-    val result : CreateWeb3WalletVerifyResponse = apiInstance.createWeb3WalletVerify()
+    val result : CreateWeb3WalletVerifyResponse = apiInstance.createWeb3WalletVerify(createWeb3WalletVerifyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#createWeb3WalletVerify")
@@ -2274,7 +2371,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWeb3WalletVerifyRequest** | **CreateWeb3WalletVerifyRequest**|  |
 
 ### Return type
 
@@ -2288,7 +2388,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteWeb3Alert"></a>
@@ -2763,7 +2863,7 @@ Configure PersonalAccessToken:
 
 <a name="getWeb3Browse"></a>
 # **getWeb3Browse**
-> GetWeb3BrowseResponse getWeb3Browse()
+> GetWeb3BrowseResponse getWeb3Browse(chain, category)
 
 The Web3 directory&#39;s categories and chains, with how many collections each holds.
 
@@ -2774,8 +2874,10 @@ The Web3 directory&#39;s categories and chains, with how many collections each h
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val chain : kotlin.String = chain_example // kotlin.String | 
+val category : kotlin.String = category_example // kotlin.String | 
 try {
-    val result : GetWeb3BrowseResponse = apiInstance.getWeb3Browse()
+    val result : GetWeb3BrowseResponse = apiInstance.getWeb3Browse(chain, category)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#getWeb3Browse")
@@ -2787,7 +2889,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **kotlin.String**|  | [optional] [enum: ethereum, base, polygon, arbitrum, optimism, solana]
+ **category** | **kotlin.String**|  | [optional] [enum: pfps, art, gaming, memberships, music, photography, sports-collectibles, physical-collectibles, virtual-worlds, domains]
 
 ### Return type
 
@@ -2953,7 +3059,7 @@ Configure PersonalAccessToken:
 
 <a name="getWeb3CollectionItem"></a>
 # **getWeb3CollectionItem**
-> GetWeb3CollectionItemResponse getWeb3CollectionItem(chain, contract)
+> GetWeb3CollectionItemResponse getWeb3CollectionItem(chain, contract, offset, limit, q, sort, trait, listed, pageKey)
 
 A collection&#39;s NFTs: filter by traits (repeat trait&#x3D;Type:Value; OR within a type, AND across), search by name or token id, sort by id, rarity or Crossly price. Whole-collection once indexed.
 
@@ -2966,8 +3072,15 @@ A collection&#39;s NFTs: filter by traits (repeat trait&#x3D;Type:Value; OR with
 val apiInstance = Web3Api()
 val chain : kotlin.String = chain_example // kotlin.String | 
 val contract : kotlin.String = contract_example // kotlin.String | 
+val offset : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val q : kotlin.String = q_example // kotlin.String | 
+val sort : kotlin.String = sort_example // kotlin.String | 
+val trait : kotlin.String = trait_example // kotlin.String | 
+val listed : kotlin.Boolean = true // kotlin.Boolean | 
+val pageKey : kotlin.String = pageKey_example // kotlin.String | 
 try {
-    val result : GetWeb3CollectionItemResponse = apiInstance.getWeb3CollectionItem(chain, contract)
+    val result : GetWeb3CollectionItemResponse = apiInstance.getWeb3CollectionItem(chain, contract, offset, limit, q, sort, trait, listed, pageKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#getWeb3CollectionItem")
@@ -2984,6 +3097,13 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **kotlin.String**|  |
  **contract** | **kotlin.String**|  |
+ **offset** | **java.math.BigDecimal**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **q** | **kotlin.String**|  | [optional]
+ **sort** | **kotlin.String**|  | [optional] [enum: id, price, rarity]
+ **trait** | **kotlin.String**|  | [optional]
+ **listed** | **kotlin.Boolean**|  | [optional]
+ **pageKey** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -3051,7 +3171,7 @@ Configure PersonalAccessToken:
 
 <a name="getWeb3CollectionTraitToken"></a>
 # **getWeb3CollectionTraitToken**
-> GetWeb3CollectionTraitTokenResponse getWeb3CollectionTraitToken(chain, contract)
+> GetWeb3CollectionTraitTokenResponse getWeb3CollectionTraitToken(chain, contract, type, `value`)
 
 Token ids in a collection with one trait — what a trait offer commits to.
 
@@ -3064,8 +3184,10 @@ Token ids in a collection with one trait — what a trait offer commits to.
 val apiInstance = Web3Api()
 val chain : kotlin.String = chain_example // kotlin.String | 
 val contract : kotlin.String = contract_example // kotlin.String | 
+val type : kotlin.String = type_example // kotlin.String | 
+val `value` : kotlin.String = `value`_example // kotlin.String | 
 try {
-    val result : GetWeb3CollectionTraitTokenResponse = apiInstance.getWeb3CollectionTraitToken(chain, contract)
+    val result : GetWeb3CollectionTraitTokenResponse = apiInstance.getWeb3CollectionTraitToken(chain, contract, type, `value`)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#getWeb3CollectionTraitToken")
@@ -3082,6 +3204,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **kotlin.String**|  |
  **contract** | **kotlin.String**|  |
+ **type** | **kotlin.String**|  |
+ **&#x60;value&#x60;** | **kotlin.String**|  |
 
 ### Return type
 
@@ -3192,7 +3316,7 @@ Configure PersonalAccessToken:
 
 <a name="getWeb3CrosslistQuote"></a>
 # **getWeb3CrosslistQuote**
-> GetWeb3CrosslistQuoteResponse getWeb3CrosslistQuote()
+> GetWeb3CrosslistQuoteResponse getWeb3CrosslistQuote(chain, contract, tokenId)
 
 Each marketplace&#39;s terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
 
@@ -3203,8 +3327,11 @@ Each marketplace&#39;s terms for listing a token: Crossly fee, OpenSea required 
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val chain : kotlin.String = chain_example // kotlin.String | 
+val contract : kotlin.String = contract_example // kotlin.String | 
+val tokenId : kotlin.String = tokenId_example // kotlin.String | 
 try {
-    val result : GetWeb3CrosslistQuoteResponse = apiInstance.getWeb3CrosslistQuote()
+    val result : GetWeb3CrosslistQuoteResponse = apiInstance.getWeb3CrosslistQuote(chain, contract, tokenId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#getWeb3CrosslistQuote")
@@ -3216,7 +3343,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **kotlin.String**|  | [enum: ethereum, base, polygon, arbitrum, optimism, solana]
+ **contract** | **kotlin.String**|  |
+ **tokenId** | **kotlin.String**|  |
 
 ### Return type
 
@@ -3513,7 +3645,7 @@ Configure PersonalAccessToken:
 
 <a name="getWeb3OrderFulfillment"></a>
 # **getWeb3OrderFulfillment**
-> GetWeb3OrderFulfillmentResponse getWeb3OrderFulfillment(chain, hash)
+> GetWeb3OrderFulfillmentResponse getWeb3OrderFulfillment(chain, hash, tokenId)
 
 The signed order a taker passes to Seaport, after re-checking it can still fill.
 
@@ -3526,8 +3658,9 @@ The signed order a taker passes to Seaport, after re-checking it can still fill.
 val apiInstance = Web3Api()
 val chain : kotlin.String = chain_example // kotlin.String | 
 val hash : kotlin.String = hash_example // kotlin.String | 
+val tokenId : kotlin.String = tokenId_example // kotlin.String | 
 try {
-    val result : GetWeb3OrderFulfillmentResponse = apiInstance.getWeb3OrderFulfillment(chain, hash)
+    val result : GetWeb3OrderFulfillmentResponse = apiInstance.getWeb3OrderFulfillment(chain, hash, tokenId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#getWeb3OrderFulfillment")
@@ -3544,6 +3677,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **kotlin.String**|  |
  **hash** | **kotlin.String**|  |
+ **tokenId** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -3699,7 +3833,7 @@ Configure PersonalAccessToken:
 
 <a name="getWeb3PortfolioTax"></a>
 # **getWeb3PortfolioTax**
-> GetWeb3PortfolioTaxResponse getWeb3PortfolioTax()
+> GetWeb3PortfolioTaxResponse getWeb3PortfolioTax(year)
 
 One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
 
@@ -3710,8 +3844,9 @@ One calendar year of NFT disposals from your linked wallets as CSV text: acquire
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val year : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetWeb3PortfolioTaxResponse = apiInstance.getWeb3PortfolioTax()
+    val result : GetWeb3PortfolioTaxResponse = apiInstance.getWeb3PortfolioTax(year)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#getWeb3PortfolioTax")
@@ -3723,7 +3858,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **year** | **java.math.BigDecimal**|  |
 
 ### Return type
 
@@ -4118,7 +4256,7 @@ Configure PersonalAccessToken:
 
 <a name="listWeb3Activity"></a>
 # **listWeb3Activity**
-> ListWeb3ActivityResponse listWeb3Activity()
+> ListWeb3ActivityResponse listWeb3Activity(chain, contract, tokenId, limit)
 
 Listings, offers, sales and cancels in the Crossly book, newest first.
 
@@ -4129,8 +4267,12 @@ Listings, offers, sales and cancels in the Crossly book, newest first.
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val chain : kotlin.String = chain_example // kotlin.String | 
+val contract : kotlin.String = contract_example // kotlin.String | 
+val tokenId : kotlin.String = tokenId_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWeb3ActivityResponse = apiInstance.listWeb3Activity()
+    val result : ListWeb3ActivityResponse = apiInstance.listWeb3Activity(chain, contract, tokenId, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#listWeb3Activity")
@@ -4142,7 +4284,13 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **kotlin.String**|  | [optional] [enum: ethereum, base, polygon, arbitrum, optimism, solana]
+ **contract** | **kotlin.String**|  | [optional]
+ **tokenId** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -4247,7 +4395,7 @@ Configure PersonalAccessToken:
 
 <a name="listWeb3Auctions"></a>
 # **listWeb3Auctions**
-> ListWeb3AuctionsResponse listWeb3Auctions()
+> ListWeb3AuctionsResponse listWeb3Auctions(chain, limit)
 
 Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
 
@@ -4258,8 +4406,10 @@ Live English auctions on the Crossly book, ending soonest first, each with its t
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val chain : kotlin.String = chain_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWeb3AuctionsResponse = apiInstance.listWeb3Auctions()
+    val result : ListWeb3AuctionsResponse = apiInstance.listWeb3Auctions(chain, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#listWeb3Auctions")
@@ -4271,7 +4421,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **kotlin.String**|  | [optional] [enum: ethereum, base, polygon, arbitrum, optimism, solana]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -4290,7 +4444,7 @@ Configure PersonalAccessToken:
 
 <a name="listWeb3BrowseCollections"></a>
 # **listWeb3BrowseCollections**
-> ListWeb3BrowseCollectionsResponse listWeb3BrowseCollections()
+> ListWeb3BrowseCollectionsResponse listWeb3BrowseCollections(chain, category, q, sort, listed, verified, floorMin, floorMax, limit, offset)
 
 Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
 
@@ -4301,8 +4455,18 @@ Browse NFT collections by chain, category and name; sort hot (Crossly sales, lis
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val chain : kotlin.String = chain_example // kotlin.String | 
+val category : kotlin.String = category_example // kotlin.String | 
+val q : kotlin.String = q_example // kotlin.String | 
+val sort : kotlin.String = sort_example // kotlin.String | 
+val listed : kotlin.Boolean = true // kotlin.Boolean | 
+val verified : kotlin.Boolean = true // kotlin.Boolean | 
+val floorMin : kotlin.String = floorMin_example // kotlin.String | Floor range in the chosen chain's native coin, e.g. 0.5 (ETH); ignored without a chain.
+val floorMax : kotlin.String = floorMax_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val offset : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWeb3BrowseCollectionsResponse = apiInstance.listWeb3BrowseCollections()
+    val result : ListWeb3BrowseCollectionsResponse = apiInstance.listWeb3BrowseCollections(chain, category, q, sort, listed, verified, floorMin, floorMax, limit, offset)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#listWeb3BrowseCollections")
@@ -4314,7 +4478,19 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **kotlin.String**|  | [optional] [enum: ethereum, base, polygon, arbitrum, optimism, solana]
+ **category** | **kotlin.String**|  | [optional] [enum: pfps, art, gaming, memberships, music, photography, sports-collectibles, physical-collectibles, virtual-worlds, domains]
+ **q** | **kotlin.String**|  | [optional]
+ **sort** | **kotlin.String**|  | [optional] [enum: name, new, hot, floor, volume]
+ **listed** | **kotlin.Boolean**|  | [optional]
+ **verified** | **kotlin.Boolean**|  | [optional]
+ **floorMin** | **kotlin.String**| Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. | [optional]
+ **floorMax** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **offset** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -4333,7 +4509,7 @@ Configure PersonalAccessToken:
 
 <a name="listWeb3BrowseTokens"></a>
 # **listWeb3BrowseTokens**
-> ListWeb3BrowseTokensResponse listWeb3BrowseTokens()
+> ListWeb3BrowseTokensResponse listWeb3BrowseTokens(chain, category, limit)
 
 Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
 
@@ -4344,8 +4520,11 @@ Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collec
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val chain : kotlin.String = chain_example // kotlin.String | 
+val category : kotlin.String = category_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWeb3BrowseTokensResponse = apiInstance.listWeb3BrowseTokens()
+    val result : ListWeb3BrowseTokensResponse = apiInstance.listWeb3BrowseTokens(chain, category, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#listWeb3BrowseTokens")
@@ -4357,7 +4536,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **kotlin.String**|  | [optional] [enum: ethereum, base, polygon, arbitrum, optimism, solana]
+ **category** | **kotlin.String**|  | [optional] [enum: pfps, art, gaming, memberships, music, photography, sports-collectibles, physical-collectibles, virtual-worlds, domains]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -4376,7 +4560,7 @@ Configure PersonalAccessToken:
 
 <a name="listWeb3Bundles"></a>
 # **listWeb3Bundles**
-> ListWeb3BundlesResponse listWeb3Bundles()
+> ListWeb3BundlesResponse listWeb3Bundles(chain, contract, limit)
 
 Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
 
@@ -4387,8 +4571,11 @@ Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val chain : kotlin.String = chain_example // kotlin.String | 
+val contract : kotlin.String = contract_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWeb3BundlesResponse = apiInstance.listWeb3Bundles()
+    val result : ListWeb3BundlesResponse = apiInstance.listWeb3Bundles(chain, contract, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#listWeb3Bundles")
@@ -4400,7 +4587,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **kotlin.String**|  | [optional] [enum: ethereum, base, polygon, arbitrum, optimism, solana]
+ **contract** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -4419,7 +4611,7 @@ Configure PersonalAccessToken:
 
 <a name="listWeb3CollectionHistory"></a>
 # **listWeb3CollectionHistory**
-> ListWeb3CollectionHistoryResponse listWeb3CollectionHistory(chain, contract)
+> ListWeb3CollectionHistoryResponse listWeb3CollectionHistory(chain, contract, days)
 
 Daily floor, sales, volume, holders and listed count for a collection, oldest first (up to 365 days).
 
@@ -4432,8 +4624,9 @@ Daily floor, sales, volume, holders and listed count for a collection, oldest fi
 val apiInstance = Web3Api()
 val chain : kotlin.String = chain_example // kotlin.String | 
 val contract : kotlin.String = contract_example // kotlin.String | 
+val days : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWeb3CollectionHistoryResponse = apiInstance.listWeb3CollectionHistory(chain, contract)
+    val result : ListWeb3CollectionHistoryResponse = apiInstance.listWeb3CollectionHistory(chain, contract, days)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#listWeb3CollectionHistory")
@@ -4450,6 +4643,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chain** | **kotlin.String**|  |
  **contract** | **kotlin.String**|  |
+ **days** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -4468,7 +4662,7 @@ Configure PersonalAccessToken:
 
 <a name="listWeb3Collections"></a>
 # **listWeb3Collections**
-> ListWeb3CollectionsResponse listWeb3Collections()
+> ListWeb3CollectionsResponse listWeb3Collections(chain, limit)
 
 Collections ranked by 30-day Crossly volume, with floor and listed count.
 
@@ -4479,8 +4673,10 @@ Collections ranked by 30-day Crossly volume, with floor and listed count.
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val chain : kotlin.String = chain_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWeb3CollectionsResponse = apiInstance.listWeb3Collections()
+    val result : ListWeb3CollectionsResponse = apiInstance.listWeb3Collections(chain, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#listWeb3Collections")
@@ -4492,7 +4688,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **kotlin.String**|  | [optional] [enum: ethereum, base, polygon, arbitrum, optimism, solana]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -4730,7 +4930,7 @@ Configure PersonalAccessToken:
 
 <a name="listWeb3Listings"></a>
 # **listWeb3Listings**
-> ListWeb3ListingsResponse listWeb3Listings()
+> ListWeb3ListingsResponse listWeb3Listings(page, limit, chain, contract, sort)
 
 Open NFT listings in the Crossly book — the cheapest per token.
 
@@ -4741,8 +4941,13 @@ Open NFT listings in the Crossly book — the cheapest per token.
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val page : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val chain : kotlin.String = chain_example // kotlin.String | 
+val contract : kotlin.String = contract_example // kotlin.String | 
+val sort : kotlin.String = sort_example // kotlin.String | 
 try {
-    val result : ListWeb3ListingsResponse = apiInstance.listWeb3Listings()
+    val result : ListWeb3ListingsResponse = apiInstance.listWeb3Listings(page, limit, chain, contract, sort)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#listWeb3Listings")
@@ -4754,7 +4959,14 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **java.math.BigDecimal**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **chain** | **kotlin.String**|  | [optional] [enum: ethereum, base, polygon, arbitrum, optimism, solana]
+ **contract** | **kotlin.String**|  | [optional]
+ **sort** | **kotlin.String**|  | [optional] [enum: price_asc, price_desc, recent]
 
 ### Return type
 
@@ -4955,7 +5167,7 @@ Configure PersonalAccessToken:
 
 <a name="listWeb3Rankings"></a>
 # **listWeb3Rankings**
-> ListWeb3RankingsResponse listWeb3Rankings()
+> ListWeb3RankingsResponse listWeb3Rankings(window, chain, category, limit)
 
 Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
 
@@ -4966,8 +5178,12 @@ Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains tog
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val window : kotlin.String = window_example // kotlin.String | 
+val chain : kotlin.String = chain_example // kotlin.String | 
+val category : kotlin.String = category_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWeb3RankingsResponse = apiInstance.listWeb3Rankings()
+    val result : ListWeb3RankingsResponse = apiInstance.listWeb3Rankings(window, chain, category, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#listWeb3Rankings")
@@ -4979,7 +5195,13 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **window** | **kotlin.String**|  | [optional] [enum: 24h, 7d, 30d]
+ **chain** | **kotlin.String**|  | [optional] [enum: ethereum, base, polygon, arbitrum, optimism, solana]
+ **category** | **kotlin.String**|  | [optional] [enum: pfps, art, gaming, memberships, music, photography, sports-collectibles, physical-collectibles, virtual-worlds, domains]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -5041,7 +5263,7 @@ Configure PersonalAccessToken:
 
 <a name="listWeb3Sales"></a>
 # **listWeb3Sales**
-> ListWeb3SalesResponse listWeb3Sales()
+> ListWeb3SalesResponse listWeb3Sales(chain, category, limit, before)
 
 The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with &#x60;before&#x60;.
 
@@ -5052,8 +5274,12 @@ The latest NFT sales across the directory, from the chain (Seaport and Blur) and
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val chain : kotlin.String = chain_example // kotlin.String | 
+val category : kotlin.String = category_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val before : kotlin.String = before_example // kotlin.String | 
 try {
-    val result : ListWeb3SalesResponse = apiInstance.listWeb3Sales()
+    val result : ListWeb3SalesResponse = apiInstance.listWeb3Sales(chain, category, limit, before)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#listWeb3Sales")
@@ -5065,7 +5291,13 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chain** | **kotlin.String**|  | [optional] [enum: ethereum, base, polygon, arbitrum, optimism, solana]
+ **category** | **kotlin.String**|  | [optional] [enum: pfps, art, gaming, memberships, music, photography, sports-collectibles, physical-collectibles, virtual-worlds, domains]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **before** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -5084,7 +5316,7 @@ Configure PersonalAccessToken:
 
 <a name="listWeb3Search"></a>
 # **listWeb3Search**
-> ListWeb3SearchResponse listWeb3Search()
+> ListWeb3SearchResponse listWeb3Search(q)
 
 Find collections by contract address (every chain) or by name.
 
@@ -5095,8 +5327,9 @@ Find collections by contract address (every chain) or by name.
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val q : kotlin.String = q_example // kotlin.String | 
 try {
-    val result : ListWeb3SearchResponse = apiInstance.listWeb3Search()
+    val result : ListWeb3SearchResponse = apiInstance.listWeb3Search(q)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#listWeb3Search")
@@ -5108,7 +5341,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **kotlin.String**|  |
 
 ### Return type
 
@@ -5127,7 +5363,7 @@ Configure PersonalAccessToken:
 
 <a name="listWeb3SearchTokens"></a>
 # **listWeb3SearchTokens**
-> ListWeb3SearchTokensResponse listWeb3SearchTokens()
+> ListWeb3SearchTokensResponse listWeb3SearchTokens(q)
 
 Find tokens by collection name and number: &#39;pudgy 42&#39;, &#39;Bored Ape #1234&#39;.
 
@@ -5138,8 +5374,9 @@ Find tokens by collection name and number: &#39;pudgy 42&#39;, &#39;Bored Ape #1
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val q : kotlin.String = q_example // kotlin.String | 
 try {
-    val result : ListWeb3SearchTokensResponse = apiInstance.listWeb3SearchTokens()
+    val result : ListWeb3SearchTokensResponse = apiInstance.listWeb3SearchTokens(q)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#listWeb3SearchTokens")
@@ -5151,7 +5388,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **kotlin.String**|  |
 
 ### Return type
 
@@ -5199,6 +5439,49 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListWeb3StoreWalletBalancesResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listWeb3StoreWalletMarketplaces"></a>
+# **listWeb3StoreWalletMarketplaces**
+> ListWeb3StoreWalletMarketplacesResponse listWeb3StoreWalletMarketplaces()
+
+Each NFT marketplace&#39;s status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. &#x60;keyMode&#x60; is &#x60;crossly&#x60; (Crossly&#39;s key, nothing to set up) or &#x60;own_key&#x60; (connect your own key).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = Web3Api()
+try {
+    val result : ListWeb3StoreWalletMarketplacesResponse = apiInstance.listWeb3StoreWalletMarketplaces()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling Web3Api#listWeb3StoreWalletMarketplaces")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling Web3Api#listWeb3StoreWalletMarketplaces")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListWeb3StoreWalletMarketplacesResponse**
 
 ### Authorization
 
@@ -5342,7 +5625,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWeb3HolderPerk"></a>
 # **updateWeb3HolderPerk**
-> UpdateWeb3HolderPerkResponse updateWeb3HolderPerk()
+> UpdateWeb3HolderPerkResponse updateWeb3HolderPerk(updateWeb3HolderPerkRequest)
 
 DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
 
@@ -5353,8 +5636,9 @@ DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) 
 //import net.crossly.models.*
 
 val apiInstance = Web3Api()
+val updateWeb3HolderPerkRequest : UpdateWeb3HolderPerkRequest =  // UpdateWeb3HolderPerkRequest | 
 try {
-    val result : UpdateWeb3HolderPerkResponse = apiInstance.updateWeb3HolderPerk()
+    val result : UpdateWeb3HolderPerkResponse = apiInstance.updateWeb3HolderPerk(updateWeb3HolderPerkRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#updateWeb3HolderPerk")
@@ -5366,7 +5650,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWeb3HolderPerkRequest** | **UpdateWeb3HolderPerkRequest**|  |
 
 ### Return type
 
@@ -5380,7 +5667,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWeb3Launch"></a>
@@ -5526,7 +5813,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWeb3MarketplaceKey"></a>
 # **updateWeb3MarketplaceKey**
-> ListWeb3MarketplaceKeysItem updateWeb3MarketplaceKey(marketplace)
+> ListWeb3MarketplaceKeysItem updateWeb3MarketplaceKey(marketplace, updateWeb3MarketplaceKeyRequest)
 
 Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
 
@@ -5538,8 +5825,9 @@ Save your own API key for a marketplace (checked against the marketplace first w
 
 val apiInstance = Web3Api()
 val marketplace : kotlin.String = marketplace_example // kotlin.String | 
+val updateWeb3MarketplaceKeyRequest : UpdateWeb3MarketplaceKeyRequest =  // UpdateWeb3MarketplaceKeyRequest | 
 try {
-    val result : ListWeb3MarketplaceKeysItem = apiInstance.updateWeb3MarketplaceKey(marketplace)
+    val result : ListWeb3MarketplaceKeysItem = apiInstance.updateWeb3MarketplaceKey(marketplace, updateWeb3MarketplaceKeyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#updateWeb3MarketplaceKey")
@@ -5555,6 +5843,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **marketplace** | **kotlin.String**|  | [enum: opensea, tensor, magic_eden, rarible]
+ **updateWeb3MarketplaceKeyRequest** | **UpdateWeb3MarketplaceKeyRequest**|  |
 
 ### Return type
 
@@ -5568,12 +5857,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWeb3StoreWallet"></a>
 # **updateWeb3StoreWallet**
-> UpdateWeb3StoreWalletResponse updateWeb3StoreWallet(walletId)
+> UpdateWeb3StoreWalletResponse updateWeb3StoreWallet(walletId, updateWeb3StoreWalletRequest)
 
 Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
 
@@ -5585,8 +5874,9 @@ Turn on or off whether syncing this store wallet adds new NFTs to the store’s 
 
 val apiInstance = Web3Api()
 val walletId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateWeb3StoreWalletRequest : UpdateWeb3StoreWalletRequest =  // UpdateWeb3StoreWalletRequest | 
 try {
-    val result : UpdateWeb3StoreWalletResponse = apiInstance.updateWeb3StoreWallet(walletId)
+    val result : UpdateWeb3StoreWalletResponse = apiInstance.updateWeb3StoreWallet(walletId, updateWeb3StoreWalletRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling Web3Api#updateWeb3StoreWallet")
@@ -5602,6 +5892,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **walletId** | **java.util.UUID**|  |
+ **updateWeb3StoreWalletRequest** | **UpdateWeb3StoreWalletRequest**|  |
 
 ### Return type
 
@@ -5615,7 +5906,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWeb3StoreWalletDefault"></a>
@@ -5663,6 +5954,57 @@ Configure PersonalAccessToken:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="updateWeb3StoreWalletMarketplace"></a>
+# **updateWeb3StoreWalletMarketplace**
+> UpdateWeb3StoreWalletResponse updateWeb3StoreWalletMarketplace(walletId, marketplace, enabledRequest)
+
+Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: &#x60;{ enabled }&#x60;.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = Web3Api()
+val walletId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val marketplace : kotlin.String = marketplace_example // kotlin.String | 
+val enabledRequest : EnabledRequest =  // EnabledRequest | 
+try {
+    val result : UpdateWeb3StoreWalletResponse = apiInstance.updateWeb3StoreWalletMarketplace(walletId, marketplace, enabledRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling Web3Api#updateWeb3StoreWalletMarketplace")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling Web3Api#updateWeb3StoreWalletMarketplace")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **walletId** | **java.util.UUID**|  |
+ **marketplace** | **kotlin.String**|  | [enum: opensea, rarible, magic_eden, tensor]
+ **enabledRequest** | **EnabledRequest**|  |
+
+### Return type
+
+**UpdateWeb3StoreWalletResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWeb3Wallet"></a>

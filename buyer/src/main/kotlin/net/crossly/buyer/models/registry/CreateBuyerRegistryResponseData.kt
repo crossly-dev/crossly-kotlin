@@ -31,8 +31,8 @@ import com.squareup.moshi.Json
  * @param updatedAt 
  * @param ownerUserId 
  * @param kind 
- * @param wishlistId 
  * @param token 
+ * @param wishlistId 
  * @param message 
  * @param eventDate 
  * @param shipAddressId 
@@ -55,11 +55,11 @@ data class CreateBuyerRegistryResponseData (
     @Json(name = "kind")
     val kind: kotlin.String,
 
-    @Json(name = "wishlistId")
-    val wishlistId: kotlin.String,
-
     @Json(name = "token")
     val token: kotlin.String,
+
+    @Json(name = "wishlistId")
+    val wishlistId: kotlin.String,
 
     @Json(name = "message")
     val message: kotlin.String? = null,

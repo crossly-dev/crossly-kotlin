@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,15 +31,22 @@ import com.squareup.moshi.Json
  * @param userId 
  * @param source 
  * @param orderId 
+ * @param weightOz 
  * @param carrier 
  * @param service 
  * @param trackingNumber 
- * @param labelCostCents 
+ * @param lengthIn 
+ * @param widthIn 
+ * @param heightIn 
  * @param labelUrl 
  * @param labelQrUrl 
+ * @param labelCostCents 
  * @param shippoShipmentId 
  * @param trackingRegisteredAt 
  * @param voidedAt 
+ * @param presetId 
+ * @param labelPrintedAt 
+ * @param labelPrintJobId 
  */
 
 data class GetOrderShipmentResponseData (
@@ -59,6 +66,9 @@ data class GetOrderShipmentResponseData (
     @Json(name = "orderId")
     val orderId: kotlin.String,
 
+    @Json(name = "weightOz")
+    val weightOz: kotlin.String? = null,
+
     @Json(name = "carrier")
     val carrier: kotlin.String? = null,
 
@@ -68,14 +78,23 @@ data class GetOrderShipmentResponseData (
     @Json(name = "trackingNumber")
     val trackingNumber: kotlin.String? = null,
 
-    @Json(name = "labelCostCents")
-    val labelCostCents: java.math.BigDecimal? = null,
+    @Json(name = "lengthIn")
+    val lengthIn: kotlin.String? = null,
+
+    @Json(name = "widthIn")
+    val widthIn: kotlin.String? = null,
+
+    @Json(name = "heightIn")
+    val heightIn: kotlin.String? = null,
 
     @Json(name = "labelUrl")
     val labelUrl: kotlin.String? = null,
 
     @Json(name = "labelQrUrl")
     val labelQrUrl: kotlin.String? = null,
+
+    @Json(name = "labelCostCents")
+    val labelCostCents: java.math.BigDecimal? = null,
 
     @Json(name = "shippoShipmentId")
     val shippoShipmentId: kotlin.String? = null,
@@ -84,7 +103,16 @@ data class GetOrderShipmentResponseData (
     val trackingRegisteredAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "voidedAt")
-    val voidedAt: java.time.OffsetDateTime? = null
+    val voidedAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "presetId")
+    val presetId: kotlin.String? = null,
+
+    @Json(name = "labelPrintedAt")
+    val labelPrintedAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "labelPrintJobId")
+    val labelPrintJobId: kotlin.String? = null
 
 )
 

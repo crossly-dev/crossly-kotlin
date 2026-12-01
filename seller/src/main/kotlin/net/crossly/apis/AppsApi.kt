@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -122,7 +122,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Your OAuth app&#39;s revenue-share earnings: summary + ledger. Owner only.
+    * Your store&#39;s OAuth app&#39;s revenue-share earnings: summary (with the store they pay out to) + ledger. The app&#39;s store owner, or a teammate with apps:read on it.
     * 
     * @param id  
     * @return GetAppEarningResponse
@@ -153,7 +153,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Your OAuth app&#39;s revenue-share earnings: summary + ledger. Owner only.
+    * Your store&#39;s OAuth app&#39;s revenue-share earnings: summary (with the store they pay out to) + ledger. The app&#39;s store owner, or a teammate with apps:read on it.
     * 
     * @param id  
     * @return ApiResponse<GetAppEarningResponse?>
@@ -309,7 +309,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listApps(directory: Directory_listApps?, sort: Sort_listApps?, featured: Featured_listApps?, category: kotlin.String?, q: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : ListAppsResponse {
+    fun listApps(directory: Directory_listApps? = null, sort: Sort_listApps? = null, featured: Featured_listApps? = null, category: kotlin.String? = null, q: kotlin.String? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ListAppsResponse {
         val localVarResponse = listAppsWithHttpInfo(directory = directory, sort = sort, featured = featured, category = category, q = q, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
@@ -343,7 +343,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listAppsWithHttpInfo(directory: Directory_listApps?, sort: Sort_listApps?, featured: Featured_listApps?, category: kotlin.String?, q: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : ApiResponse<ListAppsResponse?> {
+    fun listAppsWithHttpInfo(directory: Directory_listApps? = null, sort: Sort_listApps? = null, featured: Featured_listApps? = null, category: kotlin.String? = null, q: kotlin.String? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : ApiResponse<ListAppsResponse?> {
         val localVariableConfig = listAppsRequestConfig(directory = directory, sort = sort, featured = featured, category = category, q = q, limit = limit, cursor = cursor)
 
         return request<Unit, ListAppsResponse>(
@@ -363,7 +363,7 @@ class AppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * @param cursor  (optional)
     * @return RequestConfig
     */
-    fun listAppsRequestConfig(directory: Directory_listApps?, sort: Sort_listApps?, featured: Featured_listApps?, category: kotlin.String?, q: kotlin.String?, limit: kotlin.Int?, cursor: kotlin.String?) : RequestConfig<Unit> {
+    fun listAppsRequestConfig(directory: Directory_listApps? = null, sort: Sort_listApps? = null, featured: Featured_listApps? = null, category: kotlin.String? = null, q: kotlin.String? = null, limit: kotlin.Int? = null, cursor: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {

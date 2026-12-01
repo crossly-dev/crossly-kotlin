@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,8 +31,12 @@ import com.squareup.moshi.Json
  * @param userId 
  * @param type 
  * @param platform 
+ * @param actorUserId 
  * @param inventoryItemId 
  * @param orderId 
+ * @param costCents 
+ * @param note 
+ * @param reason 
  * @param delta 
  * @param quantityBefore 
  * @param quantityAfter 
@@ -56,11 +60,23 @@ data class ListInventoryActivityItem (
     @Json(name = "platform")
     val platform: kotlin.String? = null,
 
+    @Json(name = "actorUserId")
+    val actorUserId: kotlin.String? = null,
+
     @Json(name = "inventoryItemId")
     val inventoryItemId: kotlin.String? = null,
 
     @Json(name = "orderId")
     val orderId: kotlin.String? = null,
+
+    @Json(name = "costCents")
+    val costCents: java.math.BigDecimal? = null,
+
+    @Json(name = "note")
+    val note: kotlin.String? = null,
+
+    @Json(name = "reason")
+    val reason: kotlin.String? = null,
 
     @Json(name = "delta")
     val delta: java.math.BigDecimal? = null,

@@ -4,6 +4,7 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createDeveloperApp**](DeveloperAppsApi.md#createDeveloperApp) | **POST** /v1/developer/apps | Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
 [**createDeveloperAppCertificationSubmit**](DeveloperAppsApi.md#createDeveloperAppCertificationSubmit) | **POST** /v1/developer/apps/{appId}/certification/submit | Send the application to Crossly review. Needs a passing conformance run on this client version and report-menu evidence.
 [**createDeveloperAppCertificationWithdraw**](DeveloperAppsApi.md#createDeveloperAppCertificationWithdraw) | **POST** /v1/developer/apps/{appId}/certification/withdraw | Take the application out of review to edit it.
 [**createDeveloperAppClientVersion**](DeveloperAppsApi.md#createDeveloperAppClientVersion) | **POST** /v1/developer/apps/{appId}/client-versions | Register a new release of your certified client and start its conformance run. A pass on the same major version carries the certification automatically; a new major version goes to Crossly review; a failure keeps your previous certified version.
@@ -13,6 +14,7 @@ Method | HTTP request | Description
 [**createDeveloperAppVerificationCheckDomain**](DeveloperAppsApi.md#createDeveloperAppVerificationCheckDomain) | **POST** /v1/developer/apps/{appId}/verification/check-domain | Look up the DNS TXT record crossly-app-verification&#x3D;&lt;token&gt; on your domain (or _crossly.&lt;domain&gt;) now.
 [**createDeveloperAppVerificationSubmit**](DeveloperAppsApi.md#createDeveloperAppVerificationSubmit) | **POST** /v1/developer/apps/{appId}/verification/submit | Send the verification to Crossly review (each scope is decided separately).
 [**createDeveloperAppVerificationWithdraw**](DeveloperAppsApi.md#createDeveloperAppVerificationWithdraw) | **POST** /v1/developer/apps/{appId}/verification/withdraw | Take the verification out of review to edit it.
+[**getDeveloperApp**](DeveloperAppsApi.md#getDeveloperApp) | **GET** /v1/developer/apps/{appId} | One of your OAuth apps, with the store that owns it.
 [**getDeveloperAppCertification**](DeveloperAppsApi.md#getDeveloperAppCertification) | **GET** /v1/developer/apps/{appId}/certification | The Crossly Carnival client certification application (null until you create it): status, client, evidence, the passing run and what still blocks submission.
 [**getDeveloperAppClientVersion**](DeveloperAppsApi.md#getDeveloperAppClientVersion) | **GET** /v1/developer/apps/{appId}/client-versions/{versionId} | One client release and its re-certification.
 [**getDeveloperAppConformanceRun**](DeveloperAppsApi.md#getDeveloperAppConformanceRun) | **GET** /v1/developer/apps/{appId}/conformance-runs/{runId} | A run&#39;s step, instruction and every check with its verdict.
@@ -22,11 +24,61 @@ Method | HTTP request | Description
 [**getDeveloperAppVerification**](DeveloperAppsApi.md#getDeveloperAppVerification) | **GET** /v1/developer/apps/{appId}/verification | The app verification for worlds:publish / worlds:monetize (null until created): domain proof, policies, justifications and per-scope decisions.
 [**listDeveloperAppClientVersions**](DeveloperAppsApi.md#listDeveloperAppClientVersions) | **GET** /v1/developer/apps/{appId}/client-versions | Releases of your certified client, newest first: the re-certification status (awaiting_run, running, carried, ops_review, approved, rejected, failed, superseded), the rule that decided it and its checks.
 [**listDeveloperAppConformanceRuns**](DeveloperAppsApi.md#listDeveloperAppConformanceRuns) | **GET** /v1/developer/apps/{appId}/conformance-runs | Your app&#39;s conformance runs, newest first.
+[**listDeveloperApps**](DeveloperAppsApi.md#listDeveloperApps) | **GET** /v1/developer/apps | Your stores&#39; OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+[**updateDeveloperApp**](DeveloperAppsApi.md#updateDeveloperApp) | **PATCH** /v1/developer/apps/{appId} | Edit an app&#39;s name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
 [**updateDeveloperAppCertification**](DeveloperAppsApi.md#updateDeveloperAppCertification) | **PUT** /v1/developer/apps/{appId}/certification | Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run.
 [**updateDeveloperAppListing**](DeveloperAppsApi.md#updateDeveloperAppListing) | **PUT** /v1/developer/apps/{appId}/listing | Turn \&quot;Listed publicly\&quot; on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
 [**updateDeveloperAppProfile**](DeveloperAppsApi.md#updateDeveloperAppProfile) | **PATCH** /v1/developer/apps/{appId}/profile | Edit your app&#39;s directory profile: name, slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly&#39;s CDN are copied onto it. Renaming a listed app or changing its audience sends it back to review.
+[**updateDeveloperAppStore**](DeveloperAppsApi.md#updateDeveloperAppStore) | **PUT** /v1/developer/apps/{appId}/store | Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don&#39;t change.
 [**updateDeveloperAppVerification**](DeveloperAppsApi.md#updateDeveloperAppVerification) | **PUT** /v1/developer/apps/{appId}/verification | Create or edit the verification: domain, requested scopes with a justification each, privacy policy, terms, support email, demo.
 
+
+<a name="createDeveloperApp"></a>
+# **createDeveloperApp**
+> CreateDeveloperAppResponse createDeveloperApp(createDeveloperAppRequest)
+
+Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = DeveloperAppsApi()
+val createDeveloperAppRequest : CreateDeveloperAppRequest =  // CreateDeveloperAppRequest | 
+try {
+    val result : CreateDeveloperAppResponse = apiInstance.createDeveloperApp(createDeveloperAppRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling DeveloperAppsApi#createDeveloperApp")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling DeveloperAppsApi#createDeveloperApp")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createDeveloperAppRequest** | **CreateDeveloperAppRequest**|  |
+
+### Return type
+
+**CreateDeveloperAppResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
 
 <a name="createDeveloperAppCertificationSubmit"></a>
 # **createDeveloperAppCertificationSubmit**
@@ -443,6 +495,53 @@ Name | Type | Description  | Notes
 ### Return type
 
 **DeveloperAppVerificationResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getDeveloperApp"></a>
+# **getDeveloperApp**
+> GetDeveloperAppResponse getDeveloperApp(appId)
+
+One of your OAuth apps, with the store that owns it.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = DeveloperAppsApi()
+val appId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+try {
+    val result : GetDeveloperAppResponse = apiInstance.getDeveloperApp(appId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling DeveloperAppsApi#getDeveloperApp")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling DeveloperAppsApi#getDeveloperApp")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **java.util.UUID**|  |
+
+### Return type
+
+**GetDeveloperAppResponse**
 
 ### Authorization
 
@@ -882,6 +981,110 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="listDeveloperApps"></a>
+# **listDeveloperApps**
+> ListDeveloperAppsResponse listDeveloperApps(storefrontId, q, status, page, pageSize)
+
+Your stores&#39; OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = DeveloperAppsApi()
+val storefrontId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val q : kotlin.String = q_example // kotlin.String | 
+val status : kotlin.String = status_example // kotlin.String | 
+val page : kotlin.Int = 56 // kotlin.Int | 
+val pageSize : kotlin.Int = 56 // kotlin.Int | 
+try {
+    val result : ListDeveloperAppsResponse = apiInstance.listDeveloperApps(storefrontId, q, status, page, pageSize)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling DeveloperAppsApi#listDeveloperApps")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling DeveloperAppsApi#listDeveloperApps")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefrontId** | **java.util.UUID**|  | [optional]
+ **q** | **kotlin.String**|  | [optional]
+ **status** | **kotlin.String**|  | [optional] [enum: live, in_review, listed, needs_store, revoked, all]
+ **page** | **kotlin.Int**|  | [optional]
+ **pageSize** | **kotlin.Int**|  | [optional]
+
+### Return type
+
+**ListDeveloperAppsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="updateDeveloperApp"></a>
+# **updateDeveloperApp**
+> UpdateDeveloperAppResponse updateDeveloperApp(appId, updateDeveloperAppRequest)
+
+Edit an app&#39;s name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = DeveloperAppsApi()
+val appId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateDeveloperAppRequest : UpdateDeveloperAppRequest =  // UpdateDeveloperAppRequest | 
+try {
+    val result : UpdateDeveloperAppResponse = apiInstance.updateDeveloperApp(appId, updateDeveloperAppRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling DeveloperAppsApi#updateDeveloperApp")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling DeveloperAppsApi#updateDeveloperApp")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **java.util.UUID**|  |
+ **updateDeveloperAppRequest** | **UpdateDeveloperAppRequest**|  |
+
+### Return type
+
+**UpdateDeveloperAppResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
 <a name="updateDeveloperAppCertification"></a>
 # **updateDeveloperAppCertification**
 > DeveloperAppCertificationResponse updateDeveloperAppCertification(appId)
@@ -931,7 +1134,7 @@ Configure PersonalAccessToken:
 
 <a name="updateDeveloperAppListing"></a>
 # **updateDeveloperAppListing**
-> UpdateDeveloperAppListingResponse updateDeveloperAppListing(appId)
+> UpdateDeveloperAppListingResponse updateDeveloperAppListing(appId, updateDeveloperAppListingRequest)
 
 Turn \&quot;Listed publicly\&quot; on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
 
@@ -943,8 +1146,9 @@ Turn \&quot;Listed publicly\&quot; on or off. On: an app Crossly approved whose 
 
 val apiInstance = DeveloperAppsApi()
 val appId : kotlin.String = appId_example // kotlin.String | 
+val updateDeveloperAppListingRequest : UpdateDeveloperAppListingRequest =  // UpdateDeveloperAppListingRequest | 
 try {
-    val result : UpdateDeveloperAppListingResponse = apiInstance.updateDeveloperAppListing(appId)
+    val result : UpdateDeveloperAppListingResponse = apiInstance.updateDeveloperAppListing(appId, updateDeveloperAppListingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DeveloperAppsApi#updateDeveloperAppListing")
@@ -960,6 +1164,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **appId** | **kotlin.String**|  |
+ **updateDeveloperAppListingRequest** | **UpdateDeveloperAppListingRequest**|  | [optional]
 
 ### Return type
 
@@ -973,7 +1178,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateDeveloperAppProfile"></a>
@@ -1021,6 +1226,55 @@ Configure PersonalAccessToken:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="updateDeveloperAppStore"></a>
+# **updateDeveloperAppStore**
+> UpdateDeveloperAppStoreResponse updateDeveloperAppStore(appId, updateDeveloperAppStoreRequest)
+
+Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don&#39;t change.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = DeveloperAppsApi()
+val appId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateDeveloperAppStoreRequest : UpdateDeveloperAppStoreRequest =  // UpdateDeveloperAppStoreRequest | 
+try {
+    val result : UpdateDeveloperAppStoreResponse = apiInstance.updateDeveloperAppStore(appId, updateDeveloperAppStoreRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling DeveloperAppsApi#updateDeveloperAppStore")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling DeveloperAppsApi#updateDeveloperAppStore")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **appId** | **java.util.UUID**|  |
+ **updateDeveloperAppStoreRequest** | **UpdateDeveloperAppStoreRequest**|  |
+
+### Return type
+
+**UpdateDeveloperAppStoreResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateDeveloperAppVerification"></a>

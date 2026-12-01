@@ -311,7 +311,7 @@ Configure PersonalAccessToken:
 
 <a name="listCategorySearch"></a>
 # **listCategorySearch**
-> ListCategorySearchResponse listCategorySearch(q, path, limit)
+> ListCategorySearchResponse listCategorySearch(q, nodePath, limit)
 
 Search or browse Crossly&#39;s canonical categories (the ids listings take as categoryId).
 
@@ -325,10 +325,10 @@ Search or browse Crossly&#39;s canonical categories (the ids listings take as ca
 
 val apiInstance = TaxonomyApi()
 val q : kotlin.String = q_example // kotlin.String | 
-val path : kotlin.String = path_example // kotlin.String | 
+val nodePath : kotlin.String = nodePath_example // kotlin.String | 
 val limit : kotlin.Int = 56 // kotlin.Int | 
 try {
-    val result : ListCategorySearchResponse = apiInstance.listCategorySearch(q, path, limit)
+    val result : ListCategorySearchResponse = apiInstance.listCategorySearch(q, nodePath, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TaxonomyApi#listCategorySearch")
@@ -344,7 +344,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **kotlin.String**|  | [optional]
- **path** | **kotlin.String**|  | [optional]
+ **nodePath** | **kotlin.String**|  | [optional]
  **limit** | **kotlin.Int**|  | [optional] [default to 25]
 
 ### Return type

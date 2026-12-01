@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,12 +29,12 @@ import com.squareup.moshi.Json
  * @param id 
  * @param createdAt 
  * @param status 
- * @param priceCents 
  * @param sellerUserId 
+ * @param priceCents 
  * @param deedId 
  * @param storefrontId 
- * @param buyerUserId 
  * @param closedAt 
+ * @param buyerUserId 
  */
 
 data class CreateSpatialPropertyDeedListResponseData (
@@ -48,11 +48,11 @@ data class CreateSpatialPropertyDeedListResponseData (
     @Json(name = "status")
     val status: kotlin.String,
 
-    @Json(name = "priceCents")
-    val priceCents: java.math.BigDecimal,
-
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String,
+
+    @Json(name = "priceCents")
+    val priceCents: java.math.BigDecimal,
 
     @Json(name = "deedId")
     val deedId: kotlin.String,
@@ -60,11 +60,11 @@ data class CreateSpatialPropertyDeedListResponseData (
     @Json(name = "storefrontId")
     val storefrontId: kotlin.String? = null,
 
-    @Json(name = "buyerUserId")
-    val buyerUserId: kotlin.String? = null,
-
     @Json(name = "closedAt")
-    val closedAt: java.time.OffsetDateTime? = null
+    val closedAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "buyerUserId")
+    val buyerUserId: kotlin.String? = null
 
 )
 

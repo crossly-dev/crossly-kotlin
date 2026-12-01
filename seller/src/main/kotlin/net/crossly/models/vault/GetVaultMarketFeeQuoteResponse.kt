@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,24 +28,21 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param paidOnTop 
- * @param programs 
+ * @param bookKey 
  * @param side 
  * @param priceCents 
  * @param quantity 
  * @param maker 
  * @param taker 
  * @param floorBps 
- * @param bookKey 
+ * @param paidOnTop True for a buyer: the fee is added to the price. A seller's comes out of the proceeds.
+ * @param programs 
  */
 
 data class GetVaultMarketFeeQuoteResponse (
 
-    @Json(name = "paidOnTop")
-    val paidOnTop: kotlin.Boolean,
-
-    @Json(name = "programs")
-    val programs: GetVaultMarketFeeQuoteResponsePrograms,
+    @Json(name = "bookKey")
+    val bookKey: kotlin.String,
 
     @Json(name = "side")
     val side: GetVaultMarketFeeQuoteResponse.Side,
@@ -65,8 +62,12 @@ data class GetVaultMarketFeeQuoteResponse (
     @Json(name = "floorBps")
     val floorBps: java.math.BigDecimal,
 
-    @Json(name = "bookKey")
-    val bookKey: kotlin.String
+    /* True for a buyer: the fee is added to the price. A seller's comes out of the proceeds. */
+    @Json(name = "paidOnTop")
+    val paidOnTop: kotlin.Boolean,
+
+    @Json(name = "programs")
+    val programs: GetVaultMarketFeeQuoteResponsePrograms
 
 ) {
 

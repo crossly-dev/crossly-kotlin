@@ -38,7 +38,7 @@ Method | HTTP request | Description
 
 <a name="createCosmAttestationAnchor"></a>
 # **createCosmAttestationAnchor**
-> CreateCosmAttestationAnchorResponse createCosmAttestationAnchor(id)
+> CreateCosmAttestationAnchorResponse createCosmAttestationAnchor(id, createCosmAttestationAnchorRequest)
 
 Record a signature for a commitment anchored BY HAND.
 
@@ -52,8 +52,9 @@ An ops tool, not a trust boundary. Automated anchoring needs an RPC and a dedica
 
 val apiInstance = COSMApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createCosmAttestationAnchorRequest : CreateCosmAttestationAnchorRequest =  // CreateCosmAttestationAnchorRequest | 
 try {
-    val result : CreateCosmAttestationAnchorResponse = apiInstance.createCosmAttestationAnchor(id)
+    val result : CreateCosmAttestationAnchorResponse = apiInstance.createCosmAttestationAnchor(id, createCosmAttestationAnchorRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#createCosmAttestationAnchor")
@@ -69,6 +70,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createCosmAttestationAnchorRequest** | **CreateCosmAttestationAnchorRequest**|  |
 
 ### Return type
 
@@ -82,12 +84,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCosmAuction"></a>
 # **createCosmAuction**
-> CreateCosmAuctionResponse createCosmAuction()
+> CreateCosmAuctionResponse createCosmAuction(createCosmAuctionRequest)
 
 List an owned cosmetic for COSM.
 
@@ -100,8 +102,9 @@ Refuses a BOUND item with 403. The bound flag is CHECK-derived from how the item
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val createCosmAuctionRequest : CreateCosmAuctionRequest =  // CreateCosmAuctionRequest | 
 try {
-    val result : CreateCosmAuctionResponse = apiInstance.createCosmAuction()
+    val result : CreateCosmAuctionResponse = apiInstance.createCosmAuction(createCosmAuctionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#createCosmAuction")
@@ -113,7 +116,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmAuctionRequest** | **CreateCosmAuctionRequest**|  |
 
 ### Return type
 
@@ -127,12 +133,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCosmAuctionBuy"></a>
 # **createCosmAuctionBuy**
-> CreateCosmFusionResponse createCosmAuctionBuy(id)
+> CreateCosmFusionResponse createCosmAuctionBuy(id, subjectIdRequest)
 
 Buy an open listing.
 
@@ -146,8 +152,9 @@ Three ledger rows: the buyer is debited the ask, the seller is credited it, and 
 
 val apiInstance = COSMApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val subjectIdRequest : SubjectIdRequest =  // SubjectIdRequest | 
 try {
-    val result : CreateCosmFusionResponse = apiInstance.createCosmAuctionBuy(id)
+    val result : CreateCosmFusionResponse = apiInstance.createCosmAuctionBuy(id, subjectIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#createCosmAuctionBuy")
@@ -163,6 +170,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **subjectIdRequest** | **SubjectIdRequest**|  |
 
 ### Return type
 
@@ -176,12 +184,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCosmCosmeticBuy"></a>
 # **createCosmCosmeticBuy**
-> CreateCosmCosmeticBuyResponse createCosmCosmeticBuy(id)
+> CreateCosmCosmeticBuyResponse createCosmCosmeticBuy(id, subjectIdRequest)
 
 Buy an earned-tier cosmetic. The COSM is DESTROYED.
 
@@ -195,8 +203,9 @@ Not credited to a treasury. Keeping it would make cosmetics a round trip rather 
 
 val apiInstance = COSMApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val subjectIdRequest : SubjectIdRequest =  // SubjectIdRequest | 
 try {
-    val result : CreateCosmCosmeticBuyResponse = apiInstance.createCosmCosmeticBuy(id)
+    val result : CreateCosmCosmeticBuyResponse = apiInstance.createCosmCosmeticBuy(id, subjectIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#createCosmCosmeticBuy")
@@ -212,6 +221,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **subjectIdRequest** | **SubjectIdRequest**|  |
 
 ### Return type
 
@@ -225,12 +235,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCosmCosmeticBuyCbx"></a>
 # **createCosmCosmeticBuyCbx**
-> CreateCosmCosmeticBuyCbxResponse createCosmCosmeticBuyCbx(id)
+> CreateCosmCosmeticBuyCbxResponse createCosmCosmeticBuyCbx(id, createCosmCosmeticBuyCbxRequest)
 
 Buy a dollar-priced cosmetic, paying in CBX.
 
@@ -244,8 +254,9 @@ The SKU&#39;s &#x60;priceCents&#x60; is paid from the subject&#39;s EARNED CBX a
 
 val apiInstance = COSMApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createCosmCosmeticBuyCbxRequest : CreateCosmCosmeticBuyCbxRequest =  // CreateCosmCosmeticBuyCbxRequest | 
 try {
-    val result : CreateCosmCosmeticBuyCbxResponse = apiInstance.createCosmCosmeticBuyCbx(id)
+    val result : CreateCosmCosmeticBuyCbxResponse = apiInstance.createCosmCosmeticBuyCbx(id, createCosmCosmeticBuyCbxRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#createCosmCosmeticBuyCbx")
@@ -261,6 +272,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createCosmCosmeticBuyCbxRequest** | **CreateCosmCosmeticBuyCbxRequest**|  |
 
 ### Return type
 
@@ -274,12 +286,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCosmCosmeticClaim"></a>
 # **createCosmCosmeticClaim**
-> CreateCosmCosmeticClaimResponse createCosmCosmeticClaim(id)
+> CreateCosmCosmeticClaimResponse createCosmCosmeticClaim(id, subjectIdRequest)
 
 Claim a stake-exclusive cosmetic once tenure qualifies.
 
@@ -293,8 +305,9 @@ Bound forever, and purchasable by nobody at any price in any currency. What peop
 
 val apiInstance = COSMApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val subjectIdRequest : SubjectIdRequest =  // SubjectIdRequest | 
 try {
-    val result : CreateCosmCosmeticClaimResponse = apiInstance.createCosmCosmeticClaim(id)
+    val result : CreateCosmCosmeticClaimResponse = apiInstance.createCosmCosmeticClaim(id, subjectIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#createCosmCosmeticClaim")
@@ -310,6 +323,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **subjectIdRequest** | **SubjectIdRequest**|  |
 
 ### Return type
 
@@ -323,12 +337,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCosmFusion"></a>
 # **createCosmFusion**
-> CreateCosmFusionResponse createCosmFusion(recipeId)
+> CreateCosmFusionResponse createCosmFusion(recipeId, subjectIdRequest)
 
 Fuse two cosmetics plus COSM into a rarer one.
 
@@ -342,8 +356,9 @@ The deepest sink available: it destroys on three axes at once — both input ite
 
 val apiInstance = COSMApi()
 val recipeId : kotlin.String = recipeId_example // kotlin.String | 
+val subjectIdRequest : SubjectIdRequest =  // SubjectIdRequest | 
 try {
-    val result : CreateCosmFusionResponse = apiInstance.createCosmFusion(recipeId)
+    val result : CreateCosmFusionResponse = apiInstance.createCosmFusion(recipeId, subjectIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#createCosmFusion")
@@ -359,6 +374,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **recipeId** | **kotlin.String**|  |
+ **subjectIdRequest** | **SubjectIdRequest**|  |
 
 ### Return type
 
@@ -372,12 +388,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCosmHandle"></a>
 # **createCosmHandle**
-> CreateCosmHandleResponse createCosmHandle()
+> CreateCosmHandleResponse createCosmHandle(createCosmHandleRequest)
 
 Claim a vanity handle, burning COSM.
 
@@ -390,8 +406,9 @@ One live handle per subject, enforced by a unique index. Collecting handles is a
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val createCosmHandleRequest : CreateCosmHandleRequest =  // CreateCosmHandleRequest | 
 try {
-    val result : CreateCosmHandleResponse = apiInstance.createCosmHandle()
+    val result : CreateCosmHandleResponse = apiInstance.createCosmHandle(createCosmHandleRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#createCosmHandle")
@@ -403,7 +420,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmHandleRequest** | **CreateCosmHandleRequest**|  |
 
 ### Return type
 
@@ -417,12 +437,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCosmWithdrawal"></a>
 # **createCosmWithdrawal**
-> CreateCosmWithdrawalResponse createCosmWithdrawal()
+> CreateCosmWithdrawalResponse createCosmWithdrawal(createCosmWithdrawalRequest)
 
 Request a withdrawal to your own proven wallet. REFUSES today.
 
@@ -435,8 +455,9 @@ Returns 409 with the outstanding preconditions until COSM is transferable. Built
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val createCosmWithdrawalRequest : CreateCosmWithdrawalRequest =  // CreateCosmWithdrawalRequest | 
 try {
-    val result : CreateCosmWithdrawalResponse = apiInstance.createCosmWithdrawal()
+    val result : CreateCosmWithdrawalResponse = apiInstance.createCosmWithdrawal(createCosmWithdrawalRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#createCosmWithdrawal")
@@ -448,7 +469,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCosmWithdrawalRequest** | **CreateCosmWithdrawalRequest**|  |
 
 ### Return type
 
@@ -462,12 +486,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteCosmHandle"></a>
 # **deleteCosmHandle**
-> DeleteCosmHandleResponse deleteCosmHandle()
+> DeleteCosmHandleResponse deleteCosmHandle(deleteCosmHandleRequest)
 
 Release a handle. NOTHING IS REFUNDED.
 
@@ -480,8 +504,9 @@ The COSM paid for a handle was BURNED, so there is nothing to give back — refu
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val deleteCosmHandleRequest : DeleteCosmHandleRequest =  // DeleteCosmHandleRequest | 
 try {
-    val result : DeleteCosmHandleResponse = apiInstance.deleteCosmHandle()
+    val result : DeleteCosmHandleResponse = apiInstance.deleteCosmHandle(deleteCosmHandleRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#deleteCosmHandle")
@@ -493,7 +518,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **deleteCosmHandleRequest** | **DeleteCosmHandleRequest**|  | [optional]
 
 ### Return type
 
@@ -507,12 +535,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteCosmPeg"></a>
 # **deleteCosmPeg**
-> DeleteCosmPegResponse deleteCosmPeg(listingId)
+> DeleteCosmPegResponse deleteCosmPeg(listingId, deleteCosmPegRequest)
 
 Stop repricing. The current ask stays where it is.
 
@@ -526,8 +554,9 @@ Disabling means “stop moving it”, not “revert to something the buyer never
 
 val apiInstance = COSMApi()
 val listingId : kotlin.String = listingId_example // kotlin.String | 
+val deleteCosmPegRequest : DeleteCosmPegRequest =  // DeleteCosmPegRequest | 
 try {
-    val result : DeleteCosmPegResponse = apiInstance.deleteCosmPeg(listingId)
+    val result : DeleteCosmPegResponse = apiInstance.deleteCosmPeg(listingId, deleteCosmPegRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#deleteCosmPeg")
@@ -543,6 +572,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **listingId** | **kotlin.String**|  |
+ **deleteCosmPegRequest** | **DeleteCosmPegRequest**|  | [optional]
 
 ### Return type
 
@@ -556,12 +586,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getCosmAttestationProof"></a>
 # **getCosmAttestationProof**
-> GetCosmAttestationProofResponse getCosmAttestationProof(id)
+> GetCosmAttestationProofResponse getCosmAttestationProof(id, subjectId)
 
 A Merkle inclusion proof for one subject, against a published root.
 
@@ -575,8 +605,9 @@ Returns &#x60;canonicalLeaf&#x60;, a &#x60;proof&#x60; of sibling hashes, and th
 
 val apiInstance = COSMApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val subjectId : kotlin.String = subjectId_example // kotlin.String | 
 try {
-    val result : GetCosmAttestationProofResponse = apiInstance.getCosmAttestationProof(id)
+    val result : GetCosmAttestationProofResponse = apiInstance.getCosmAttestationProof(id, subjectId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#getCosmAttestationProof")
@@ -592,6 +623,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **subjectId** | **kotlin.String**|  |
 
 ### Return type
 
@@ -655,7 +687,7 @@ Configure PersonalAccessToken:
 
 <a name="getCosmBalance"></a>
 # **getCosmBalance**
-> GetCosmBalanceResponse getCosmBalance()
+> GetCosmBalanceResponse getCosmBalance(subjectId)
 
 A subject&#39;s COSM balance and the earn rate in force.
 
@@ -668,8 +700,9 @@ Balances are STRINGS of base units, and COSM has six decimals — divide by 1e6 
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val subjectId : kotlin.String = subjectId_example // kotlin.String | 
 try {
-    val result : GetCosmBalanceResponse = apiInstance.getCosmBalance()
+    val result : GetCosmBalanceResponse = apiInstance.getCosmBalance(subjectId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#getCosmBalance")
@@ -681,7 +714,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **kotlin.String**|  |
 
 ### Return type
 
@@ -700,7 +736,7 @@ Configure PersonalAccessToken:
 
 <a name="getCosmEmployeeFeeQuote"></a>
 # **getCosmEmployeeFeeQuote**
-> GetCosmEmployeeFeeQuoteResponse getCosmEmployeeFeeQuote()
+> GetCosmEmployeeFeeQuoteResponse getCosmEmployeeFeeQuote(totalCents)
 
 What one shop-employee conversation will cost, in COSM.
 
@@ -713,8 +749,9 @@ A quote, priced with the SAME functions the charge uses, so the figure shown is 
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val totalCents : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetCosmEmployeeFeeQuoteResponse = apiInstance.getCosmEmployeeFeeQuote()
+    val result : GetCosmEmployeeFeeQuoteResponse = apiInstance.getCosmEmployeeFeeQuote(totalCents)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#getCosmEmployeeFeeQuote")
@@ -726,7 +763,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **totalCents** | **java.math.BigDecimal**|  |
 
 ### Return type
 
@@ -794,7 +834,7 @@ Configure PersonalAccessToken:
 
 <a name="getCosmStakeTenure"></a>
 # **getCosmStakeTenure**
-> GetCosmStakeTenureResponse getCosmStakeTenure()
+> GetCosmStakeTenureResponse getCosmStakeTenure(subjectId)
 
 How long a subject has held a stake continuously, in days.
 
@@ -807,8 +847,9 @@ The figure every stake-exclusive grant is decided on, readable on its own so a U
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val subjectId : kotlin.String = subjectId_example // kotlin.String | 
 try {
-    val result : GetCosmStakeTenureResponse = apiInstance.getCosmStakeTenure()
+    val result : GetCosmStakeTenureResponse = apiInstance.getCosmStakeTenure(subjectId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#getCosmStakeTenure")
@@ -820,7 +861,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **kotlin.String**|  |
 
 ### Return type
 
@@ -884,7 +928,7 @@ Configure PersonalAccessToken:
 
 <a name="listCosmAttestations"></a>
 # **listCosmAttestations**
-> ListCosmAttestationsResponse listCosmAttestations()
+> ListCosmAttestationsResponse listCosmAttestations(kind, limit)
 
 Published Merkle commitments. What you can check instead of trusting us.
 
@@ -897,8 +941,10 @@ Two claims become verifiable here. &#x60;cosm_emission&#x60; commits an epoch’
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val kind : kotlin.String = kind_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListCosmAttestationsResponse = apiInstance.listCosmAttestations()
+    val result : ListCosmAttestationsResponse = apiInstance.listCosmAttestations(kind, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#listCosmAttestations")
@@ -910,7 +956,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **kotlin.String**|  | [optional] [enum: cosm_emission, cbx_liability]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -929,7 +979,7 @@ Configure PersonalAccessToken:
 
 <a name="listCosmAuction"></a>
 # **listCosmAuction**
-> ListCosmAuctionResponse listCosmAuction()
+> ListCosmAuctionResponse listCosmAuction(cosmeticId)
 
 Open auction listings, priced in COSM.
 
@@ -942,8 +992,9 @@ A COSM-denominated peer market: buyers pay COSM, sellers receive COSM, and the 8
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val cosmeticId : kotlin.String = cosmeticId_example // kotlin.String | 
 try {
-    val result : ListCosmAuctionResponse = apiInstance.listCosmAuction()
+    val result : ListCosmAuctionResponse = apiInstance.listCosmAuction(cosmeticId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#listCosmAuction")
@@ -955,7 +1006,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cosmeticId** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -974,7 +1028,7 @@ Configure PersonalAccessToken:
 
 <a name="listCosmCosmetics"></a>
 # **listCosmCosmetics**
-> ListCosmCosmeticsResponse listCosmCosmetics()
+> ListCosmCosmeticsResponse listCosmCosmetics(tier, slot)
 
 The cosmetics catalogue.
 
@@ -987,8 +1041,10 @@ Tiers are DISJOINT and no SKU carries two prices: &#x60;premium&#x60; is cash on
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val tier : kotlin.String = tier_example // kotlin.String | 
+val slot : kotlin.String = slot_example // kotlin.String | 
 try {
-    val result : ListCosmCosmeticsResponse = apiInstance.listCosmCosmetics()
+    val result : ListCosmCosmeticsResponse = apiInstance.listCosmCosmetics(tier, slot)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#listCosmCosmetics")
@@ -1000,7 +1056,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tier** | **kotlin.String**|  | [optional] [enum: premium, earned, stake_exclusive]
+ **slot** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -1064,7 +1124,7 @@ Configure PersonalAccessToken:
 
 <a name="listCosmInventory"></a>
 # **listCosmInventory**
-> ListCosmInventoryResponse listCosmInventory()
+> ListCosmInventoryResponse listCosmInventory(subjectId)
 
 Cosmetics a subject holds.
 
@@ -1077,8 +1137,9 @@ Cosmetics a subject holds.
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val subjectId : kotlin.String = subjectId_example // kotlin.String | 
 try {
-    val result : ListCosmInventoryResponse = apiInstance.listCosmInventory()
+    val result : ListCosmInventoryResponse = apiInstance.listCosmInventory(subjectId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#listCosmInventory")
@@ -1090,7 +1151,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **kotlin.String**|  |
 
 ### Return type
 
@@ -1109,7 +1173,7 @@ Configure PersonalAccessToken:
 
 <a name="listCosmPegs"></a>
 # **listCosmPegs**
-> ListCosmPegsResponse listCosmPegs()
+> ListCosmPegsResponse listCosmPegs(sellerUserId)
 
 CBX-pegged listings and why each last moved.
 
@@ -1122,8 +1186,9 @@ A peg holds a CBX ask at a dollar target. &#x60;lastReason&#x60; says what the l
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val sellerUserId : kotlin.String = sellerUserId_example // kotlin.String | 
 try {
-    val result : ListCosmPegsResponse = apiInstance.listCosmPegs()
+    val result : ListCosmPegsResponse = apiInstance.listCosmPegs(sellerUserId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#listCosmPegs")
@@ -1135,7 +1200,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **sellerUserId** | **kotlin.String**|  |
 
 ### Return type
 
@@ -1244,7 +1312,7 @@ Configure PersonalAccessToken:
 
 <a name="listCosmUnlocks"></a>
 # **listCosmUnlocks**
-> ListCosmUnlocksResponse listCosmUnlocks()
+> ListCosmUnlocksResponse listCosmUnlocks(subjectId)
 
 Which spatial cosmetic values this subject may apply.
 
@@ -1257,8 +1325,9 @@ Owning a cosmetic is what permits setting the room value it claims. Values no SK
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val subjectId : kotlin.String = subjectId_example // kotlin.String | 
 try {
-    val result : ListCosmUnlocksResponse = apiInstance.listCosmUnlocks()
+    val result : ListCosmUnlocksResponse = apiInstance.listCosmUnlocks(subjectId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#listCosmUnlocks")
@@ -1270,7 +1339,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **kotlin.String**|  |
 
 ### Return type
 
@@ -1289,7 +1361,7 @@ Configure PersonalAccessToken:
 
 <a name="listCosmWithdrawals"></a>
 # **listCosmWithdrawals**
-> ListCosmWithdrawalsResponse listCosmWithdrawals()
+> ListCosmWithdrawalsResponse listCosmWithdrawals(subjectId)
 
 Withdrawal history, and whether withdrawals are open at all.
 
@@ -1302,8 +1374,9 @@ COSM does not leave the platform yet. &#x60;open&#x60; is false and &#x60;outsta
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val subjectId : kotlin.String = subjectId_example // kotlin.String | 
 try {
-    val result : ListCosmWithdrawalsResponse = apiInstance.listCosmWithdrawals()
+    val result : ListCosmWithdrawalsResponse = apiInstance.listCosmWithdrawals(subjectId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#listCosmWithdrawals")
@@ -1315,7 +1388,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **kotlin.String**|  |
 
 ### Return type
 
@@ -1334,7 +1410,7 @@ Configure PersonalAccessToken:
 
 <a name="updateCosmCosmeticUnlock"></a>
 # **updateCosmCosmeticUnlock**
-> UpdateCosmCosmeticUnlockResponse updateCosmCosmeticUnlock(id)
+> UpdateCosmCosmeticUnlockResponse updateCosmCosmeticUnlock(id, updateCosmCosmeticUnlockRequest)
 
 Set (or clear) what a cosmetic unlocks spatially.
 
@@ -1348,8 +1424,9 @@ A cosmetic can gate a spatial control — a theme, a prop, a room feature — by
 
 val apiInstance = COSMApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateCosmCosmeticUnlockRequest : UpdateCosmCosmeticUnlockRequest =  // UpdateCosmCosmeticUnlockRequest | 
 try {
-    val result : UpdateCosmCosmeticUnlockResponse = apiInstance.updateCosmCosmeticUnlock(id)
+    val result : UpdateCosmCosmeticUnlockResponse = apiInstance.updateCosmCosmeticUnlock(id, updateCosmCosmeticUnlockRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#updateCosmCosmeticUnlock")
@@ -1365,6 +1442,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateCosmCosmeticUnlockRequest** | **UpdateCosmCosmeticUnlockRequest**|  |
 
 ### Return type
 
@@ -1378,12 +1456,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateCosmPeg"></a>
 # **updateCosmPeg**
-> UpdateCosmPegResponse updateCosmPeg()
+> UpdateCosmPegResponse updateCosmPeg(updateCosmPegRequest)
 
 Set or update a CBX price peg. OFF unless you turn it on.
 
@@ -1396,8 +1474,9 @@ Holds a CBX ask at a dollar target, repriced hourly against a 24h MINIMUM rate. 
 //import net.crossly.models.*
 
 val apiInstance = COSMApi()
+val updateCosmPegRequest : UpdateCosmPegRequest =  // UpdateCosmPegRequest | 
 try {
-    val result : UpdateCosmPegResponse = apiInstance.updateCosmPeg()
+    val result : UpdateCosmPegResponse = apiInstance.updateCosmPeg(updateCosmPegRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling COSMApi#updateCosmPeg")
@@ -1409,7 +1488,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateCosmPegRequest** | **UpdateCosmPegRequest**|  |
 
 ### Return type
 
@@ -1423,6 +1505,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

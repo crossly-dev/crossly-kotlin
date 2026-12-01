@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,6 +21,7 @@
 package net.crossly.models.inbox
 
 import net.crossly.models.inbox.GetInboxCountResponseNeedsReply
+import net.crossly.models.inbox.GetInboxCountResponseTriage
 import net.crossly.models.inbox.GetInboxCountResponseUnread
 
 import com.squareup.moshi.Json
@@ -31,6 +32,7 @@ import com.squareup.moshi.Json
  * @param unread 
  * @param needsReply 
  * @param openOffers Live offers (open, not past their deadline).
+ * @param triage 
  */
 
 data class GetInboxCountResponse (
@@ -43,7 +45,10 @@ data class GetInboxCountResponse (
 
     /* Live offers (open, not past their deadline). */
     @Json(name = "openOffers")
-    val openOffers: java.math.BigDecimal
+    val openOffers: java.math.BigDecimal,
+
+    @Json(name = "triage")
+    val triage: GetInboxCountResponseTriage
 
 )
 

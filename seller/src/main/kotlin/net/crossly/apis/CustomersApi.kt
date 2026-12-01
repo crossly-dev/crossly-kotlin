@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,26 +22,47 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.customer.CreateCustomerBulkDeleteRequest
 import net.crossly.models.customer.CreateCustomerBulkDeleteResponse
 import net.crossly.models.customer.CreateCustomerRefreshProfileResponse
+import net.crossly.models.customer.CreateCustomerSendCouponRequest
+import net.crossly.models.customer.CreateCustomerSendCouponResponse
 import net.crossly.models.loyalty.CreateLoyaltyAirdropPrepareResponse
+import net.crossly.models.loyalty.CreateLoyaltyAirdropSubmitRequest
+import net.crossly.models.loyalty.CreateLoyaltyProgramInviteRequest
 import net.crossly.models.loyalty.CreateLoyaltyProgramInviteResponse
+import net.crossly.models.loyalty.CreateLoyaltyProgramMemberOverrideRequest
+import net.crossly.models.loyalty.CreateLoyaltyProgramMemberPointRequest
+import net.crossly.models.loyalty.CreateLoyaltyProgramMemberPointResponse
 import net.crossly.models.loyalty.CreateLoyaltyTierResponse
+import net.crossly.models.store.CreateStoreCreditResponse
+import net.crossly.models.live.DeleteLiveClipResponse
 import net.crossly.models.common.Error
 import net.crossly.models.customer.GetCustomerNoteResponse
+import net.crossly.models.customer.GetCustomerResolveResponse
 import net.crossly.models.customer.GetCustomerResponse
 import net.crossly.models.loyalty.GetLoyaltyClubResponse
 import net.crossly.models.loyalty.GetLoyaltyProgramMemberResponse
 import net.crossly.models.loyalty.GetLoyaltyProgramResponse
+import net.crossly.models.store.GetStoreCreditAccountResponse
+import net.crossly.models.store.GetStoreCreditCustomerByHandleResponse
+import net.crossly.models.store.GetStoreCreditCustomerResponse
+import net.crossly.models.store.GetStoreCreditPolicyResponse
 import net.crossly.models.customer.ListCustomersResponse
 import net.crossly.models.loyalty.ListLoyaltyAirdropsResponse
 import net.crossly.models.loyalty.ListLoyaltyMembersResponse
 import net.crossly.models.loyalty.ListLoyaltyProgramInviteCandidatesResponse
+import net.crossly.models.loyalty.ListLoyaltyProgramMemberPointsResponse
 import net.crossly.models.loyalty.ListLoyaltyProgramMembersResponse
+import net.crossly.models.loyalty.ListLoyaltyRewardsResponse
+import net.crossly.models.store.ListStoreCreditResponse
 import net.crossly.models.common.LoyaltyAirdropResponse
+import net.crossly.models.customer.UpdateCustomerFlagRequest
 import net.crossly.models.customer.UpdateCustomerNoteRequest
-import net.crossly.models.group.UpdateGroupBuyResponse
+import net.crossly.models.loyalty.UpdateLoyaltyClubRequest
 import net.crossly.models.loyalty.UpdateLoyaltyProgramResponse
+import net.crossly.models.loyalty.UpdateLoyaltyRewardByRewardIdResponse
+import net.crossly.models.loyalty.UpdateLoyaltyRewardRequest
 
 import com.squareup.moshi.Json
 
@@ -69,6 +90,7 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Bulk blocklist customer handles.
     * 
+    * @param createCustomerBulkDeleteRequest  
     * @return CreateCustomerBulkDeleteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -78,8 +100,8 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCustomerBulkDelete() : CreateCustomerBulkDeleteResponse {
-        val localVarResponse = createCustomerBulkDeleteWithHttpInfo()
+    fun createCustomerBulkDelete(createCustomerBulkDeleteRequest: CreateCustomerBulkDeleteRequest) : CreateCustomerBulkDeleteResponse {
+        val localVarResponse = createCustomerBulkDeleteWithHttpInfo(createCustomerBulkDeleteRequest = createCustomerBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCustomerBulkDeleteResponse
@@ -99,16 +121,17 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Bulk blocklist customer handles.
     * 
+    * @param createCustomerBulkDeleteRequest  
     * @return ApiResponse<CreateCustomerBulkDeleteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCustomerBulkDeleteWithHttpInfo() : ApiResponse<CreateCustomerBulkDeleteResponse?> {
-        val localVariableConfig = createCustomerBulkDeleteRequestConfig()
+    fun createCustomerBulkDeleteWithHttpInfo(createCustomerBulkDeleteRequest: CreateCustomerBulkDeleteRequest) : ApiResponse<CreateCustomerBulkDeleteResponse?> {
+        val localVariableConfig = createCustomerBulkDeleteRequestConfig(createCustomerBulkDeleteRequest = createCustomerBulkDeleteRequest)
 
-        return request<Unit, CreateCustomerBulkDeleteResponse>(
+        return request<CreateCustomerBulkDeleteRequest, CreateCustomerBulkDeleteResponse>(
             localVariableConfig
         )
     }
@@ -116,12 +139,14 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createCustomerBulkDelete
     *
+    * @param createCustomerBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun createCustomerBulkDeleteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCustomerBulkDeleteRequestConfig(createCustomerBulkDeleteRequest: CreateCustomerBulkDeleteRequest) : RequestConfig<CreateCustomerBulkDeleteRequest> {
+        val localVariableBody = createCustomerBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -136,6 +161,7 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Bulk export aggregated customers as CSV.
     * 
+    * @param createCustomerBulkDeleteRequest  
     * @return kotlin.String
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -145,8 +171,8 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCustomerBulkExport() : kotlin.String {
-        val localVarResponse = createCustomerBulkExportWithHttpInfo()
+    fun createCustomerBulkExport(createCustomerBulkDeleteRequest: CreateCustomerBulkDeleteRequest) : kotlin.String {
+        val localVarResponse = createCustomerBulkExportWithHttpInfo(createCustomerBulkDeleteRequest = createCustomerBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.String
@@ -166,16 +192,17 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Bulk export aggregated customers as CSV.
     * 
+    * @param createCustomerBulkDeleteRequest  
     * @return ApiResponse<kotlin.String?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCustomerBulkExportWithHttpInfo() : ApiResponse<kotlin.String?> {
-        val localVariableConfig = createCustomerBulkExportRequestConfig()
+    fun createCustomerBulkExportWithHttpInfo(createCustomerBulkDeleteRequest: CreateCustomerBulkDeleteRequest) : ApiResponse<kotlin.String?> {
+        val localVariableConfig = createCustomerBulkExportRequestConfig(createCustomerBulkDeleteRequest = createCustomerBulkDeleteRequest)
 
-        return request<Unit, kotlin.String>(
+        return request<CreateCustomerBulkDeleteRequest, kotlin.String>(
             localVariableConfig
         )
     }
@@ -183,12 +210,14 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createCustomerBulkExport
     *
+    * @param createCustomerBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun createCustomerBulkExportRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCustomerBulkExportRequestConfig(createCustomerBulkDeleteRequest: CreateCustomerBulkDeleteRequest) : RequestConfig<CreateCustomerBulkDeleteRequest> {
+        val localVariableBody = createCustomerBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -264,6 +293,80 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/customers/{handle}/refresh-profile".replace("{"+"handle"+"}", "$handle"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Make a single-use coupon for a customer (a quick % off, or a copy of one of your codes) and send it in the buyer&#39;s thread.
+    * 
+    * @param handle  
+    * @param createCustomerSendCouponRequest  
+    * @return CreateCustomerSendCouponResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createCustomerSendCoupon(handle: kotlin.String, createCustomerSendCouponRequest: CreateCustomerSendCouponRequest) : CreateCustomerSendCouponResponse {
+        val localVarResponse = createCustomerSendCouponWithHttpInfo(handle = handle, createCustomerSendCouponRequest = createCustomerSendCouponRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCustomerSendCouponResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Make a single-use coupon for a customer (a quick % off, or a copy of one of your codes) and send it in the buyer&#39;s thread.
+    * 
+    * @param handle  
+    * @param createCustomerSendCouponRequest  
+    * @return ApiResponse<CreateCustomerSendCouponResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createCustomerSendCouponWithHttpInfo(handle: kotlin.String, createCustomerSendCouponRequest: CreateCustomerSendCouponRequest) : ApiResponse<CreateCustomerSendCouponResponse?> {
+        val localVariableConfig = createCustomerSendCouponRequestConfig(handle = handle, createCustomerSendCouponRequest = createCustomerSendCouponRequest)
+
+        return request<CreateCustomerSendCouponRequest, CreateCustomerSendCouponResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createCustomerSendCoupon
+    *
+    * @param handle  
+    * @param createCustomerSendCouponRequest  
+    * @return RequestConfig
+    */
+    fun createCustomerSendCouponRequestConfig(handle: kotlin.String, createCustomerSendCouponRequest: CreateCustomerSendCouponRequest) : RequestConfig<CreateCustomerSendCouponRequest> {
+        val localVariableBody = createCustomerSendCouponRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/customers/{handle}/send-coupon".replace("{"+"handle"+"}", "$handle"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -484,6 +587,7 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
     * 
     * @param id  
+    * @param createLoyaltyAirdropSubmitRequest  
     * @return LoyaltyAirdropResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -493,8 +597,8 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createLoyaltyAirdropSubmit(id: kotlin.String) : LoyaltyAirdropResponse {
-        val localVarResponse = createLoyaltyAirdropSubmitWithHttpInfo(id = id)
+    fun createLoyaltyAirdropSubmit(id: kotlin.String, createLoyaltyAirdropSubmitRequest: CreateLoyaltyAirdropSubmitRequest) : LoyaltyAirdropResponse {
+        val localVarResponse = createLoyaltyAirdropSubmitWithHttpInfo(id = id, createLoyaltyAirdropSubmitRequest = createLoyaltyAirdropSubmitRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as LoyaltyAirdropResponse
@@ -515,16 +619,17 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Record the hash your wallet broadcast; Crossly reads the receipt (now, then on a schedule) and marks it sent or failed.
     * 
     * @param id  
+    * @param createLoyaltyAirdropSubmitRequest  
     * @return ApiResponse<LoyaltyAirdropResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createLoyaltyAirdropSubmitWithHttpInfo(id: kotlin.String) : ApiResponse<LoyaltyAirdropResponse?> {
-        val localVariableConfig = createLoyaltyAirdropSubmitRequestConfig(id = id)
+    fun createLoyaltyAirdropSubmitWithHttpInfo(id: kotlin.String, createLoyaltyAirdropSubmitRequest: CreateLoyaltyAirdropSubmitRequest) : ApiResponse<LoyaltyAirdropResponse?> {
+        val localVariableConfig = createLoyaltyAirdropSubmitRequestConfig(id = id, createLoyaltyAirdropSubmitRequest = createLoyaltyAirdropSubmitRequest)
 
-        return request<Unit, LoyaltyAirdropResponse>(
+        return request<CreateLoyaltyAirdropSubmitRequest, LoyaltyAirdropResponse>(
             localVariableConfig
         )
     }
@@ -533,12 +638,14 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createLoyaltyAirdropSubmit
     *
     * @param id  
+    * @param createLoyaltyAirdropSubmitRequest  
     * @return RequestConfig
     */
-    fun createLoyaltyAirdropSubmitRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createLoyaltyAirdropSubmitRequestConfig(id: kotlin.String, createLoyaltyAirdropSubmitRequest: CreateLoyaltyAirdropSubmitRequest) : RequestConfig<CreateLoyaltyAirdropSubmitRequest> {
+        val localVariableBody = createLoyaltyAirdropSubmitRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -553,6 +660,7 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
     * 
+    * @param createLoyaltyProgramInviteRequest  
     * @return CreateLoyaltyProgramInviteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -562,8 +670,8 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createLoyaltyProgramInvite() : CreateLoyaltyProgramInviteResponse {
-        val localVarResponse = createLoyaltyProgramInviteWithHttpInfo()
+    fun createLoyaltyProgramInvite(createLoyaltyProgramInviteRequest: CreateLoyaltyProgramInviteRequest) : CreateLoyaltyProgramInviteResponse {
+        val localVarResponse = createLoyaltyProgramInviteWithHttpInfo(createLoyaltyProgramInviteRequest = createLoyaltyProgramInviteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateLoyaltyProgramInviteResponse
@@ -583,16 +691,17 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Invite Crossly buyers to your loyalty program by user id (up to 500); returns how many were newly invited.
     * 
+    * @param createLoyaltyProgramInviteRequest  
     * @return ApiResponse<CreateLoyaltyProgramInviteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createLoyaltyProgramInviteWithHttpInfo() : ApiResponse<CreateLoyaltyProgramInviteResponse?> {
-        val localVariableConfig = createLoyaltyProgramInviteRequestConfig()
+    fun createLoyaltyProgramInviteWithHttpInfo(createLoyaltyProgramInviteRequest: CreateLoyaltyProgramInviteRequest) : ApiResponse<CreateLoyaltyProgramInviteResponse?> {
+        val localVariableConfig = createLoyaltyProgramInviteRequestConfig(createLoyaltyProgramInviteRequest = createLoyaltyProgramInviteRequest)
 
-        return request<Unit, CreateLoyaltyProgramInviteResponse>(
+        return request<CreateLoyaltyProgramInviteRequest, CreateLoyaltyProgramInviteResponse>(
             localVariableConfig
         )
     }
@@ -600,12 +709,14 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createLoyaltyProgramInvite
     *
+    * @param createLoyaltyProgramInviteRequest  
     * @return RequestConfig
     */
-    fun createLoyaltyProgramInviteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createLoyaltyProgramInviteRequestConfig(createLoyaltyProgramInviteRequest: CreateLoyaltyProgramInviteRequest) : RequestConfig<CreateLoyaltyProgramInviteRequest> {
+        val localVariableBody = createLoyaltyProgramInviteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -621,6 +732,7 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Pin a member to a tier (tierId null clears the pin), with a reason.
     * 
     * @param id  
+    * @param createLoyaltyProgramMemberOverrideRequest  
     * @return GetLoyaltyProgramMemberResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -630,8 +742,8 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createLoyaltyProgramMemberOverride(id: kotlin.String) : GetLoyaltyProgramMemberResponse {
-        val localVarResponse = createLoyaltyProgramMemberOverrideWithHttpInfo(id = id)
+    fun createLoyaltyProgramMemberOverride(id: kotlin.String, createLoyaltyProgramMemberOverrideRequest: CreateLoyaltyProgramMemberOverrideRequest) : GetLoyaltyProgramMemberResponse {
+        val localVarResponse = createLoyaltyProgramMemberOverrideWithHttpInfo(id = id, createLoyaltyProgramMemberOverrideRequest = createLoyaltyProgramMemberOverrideRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetLoyaltyProgramMemberResponse
@@ -652,16 +764,17 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Pin a member to a tier (tierId null clears the pin), with a reason.
     * 
     * @param id  
+    * @param createLoyaltyProgramMemberOverrideRequest  
     * @return ApiResponse<GetLoyaltyProgramMemberResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createLoyaltyProgramMemberOverrideWithHttpInfo(id: kotlin.String) : ApiResponse<GetLoyaltyProgramMemberResponse?> {
-        val localVariableConfig = createLoyaltyProgramMemberOverrideRequestConfig(id = id)
+    fun createLoyaltyProgramMemberOverrideWithHttpInfo(id: kotlin.String, createLoyaltyProgramMemberOverrideRequest: CreateLoyaltyProgramMemberOverrideRequest) : ApiResponse<GetLoyaltyProgramMemberResponse?> {
+        val localVariableConfig = createLoyaltyProgramMemberOverrideRequestConfig(id = id, createLoyaltyProgramMemberOverrideRequest = createLoyaltyProgramMemberOverrideRequest)
 
-        return request<Unit, GetLoyaltyProgramMemberResponse>(
+        return request<CreateLoyaltyProgramMemberOverrideRequest, GetLoyaltyProgramMemberResponse>(
             localVariableConfig
         )
     }
@@ -670,17 +783,93 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createLoyaltyProgramMemberOverride
     *
     * @param id  
+    * @param createLoyaltyProgramMemberOverrideRequest  
     * @return RequestConfig
     */
-    fun createLoyaltyProgramMemberOverrideRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createLoyaltyProgramMemberOverrideRequestConfig(id: kotlin.String, createLoyaltyProgramMemberOverrideRequest: CreateLoyaltyProgramMemberOverrideRequest) : RequestConfig<CreateLoyaltyProgramMemberOverrideRequest> {
+        val localVariableBody = createLoyaltyProgramMemberOverrideRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/loyalty/program/members/{id}/override".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+    * 
+    * @param id  
+    * @param createLoyaltyProgramMemberPointRequest  
+    * @return CreateLoyaltyProgramMemberPointResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createLoyaltyProgramMemberPoint(id: kotlin.String, createLoyaltyProgramMemberPointRequest: CreateLoyaltyProgramMemberPointRequest) : CreateLoyaltyProgramMemberPointResponse {
+        val localVarResponse = createLoyaltyProgramMemberPointWithHttpInfo(id = id, createLoyaltyProgramMemberPointRequest = createLoyaltyProgramMemberPointRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateLoyaltyProgramMemberPointResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Give a member points by hand (Idempotency-Key required: the same key awards once). Fires loyalty.points_awarded.
+    * 
+    * @param id  
+    * @param createLoyaltyProgramMemberPointRequest  
+    * @return ApiResponse<CreateLoyaltyProgramMemberPointResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createLoyaltyProgramMemberPointWithHttpInfo(id: kotlin.String, createLoyaltyProgramMemberPointRequest: CreateLoyaltyProgramMemberPointRequest) : ApiResponse<CreateLoyaltyProgramMemberPointResponse?> {
+        val localVariableConfig = createLoyaltyProgramMemberPointRequestConfig(id = id, createLoyaltyProgramMemberPointRequest = createLoyaltyProgramMemberPointRequest)
+
+        return request<CreateLoyaltyProgramMemberPointRequest, CreateLoyaltyProgramMemberPointResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createLoyaltyProgramMemberPoint
+    *
+    * @param id  
+    * @param createLoyaltyProgramMemberPointRequest  
+    * @return RequestConfig
+    */
+    fun createLoyaltyProgramMemberPointRequestConfig(id: kotlin.String, createLoyaltyProgramMemberPointRequest: CreateLoyaltyProgramMemberPointRequest) : RequestConfig<CreateLoyaltyProgramMemberPointRequest> {
+        val localVariableBody = createLoyaltyProgramMemberPointRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/loyalty/program/members/{id}/points".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -755,10 +944,9 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
-    * Delete a tier; its members are re-evaluated.
+    * Issue store credit to a buyer who has bought from you: amountCents, reason (goodwill, return, loyalty_reward, gift_card), an optional note and expiry (else the store policy). Idempotency-Key makes a retry issue once.
     * 
-    * @param id  
-    * @return UpdateGroupBuyResponse
+    * @return CreateStoreCreditResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -767,11 +955,219 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteLoyaltyTier(id: kotlin.String) : UpdateGroupBuyResponse {
+    fun createStoreCredit() : CreateStoreCreditResponse {
+        val localVarResponse = createStoreCreditWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStoreCreditResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Issue store credit to a buyer who has bought from you: amountCents, reason (goodwill, return, loyalty_reward, gift_card), an optional note and expiry (else the store policy). Idempotency-Key makes a retry issue once.
+    * 
+    * @return ApiResponse<CreateStoreCreditResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStoreCreditWithHttpInfo() : ApiResponse<CreateStoreCreditResponse?> {
+        val localVariableConfig = createStoreCreditRequestConfig()
+
+        return request<Unit, CreateStoreCreditResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStoreCredit
+    *
+    * @return RequestConfig
+    */
+    fun createStoreCreditRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/store-credit",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Adjust a store credit balance up or down (deltaCents, never below 0) with a note. Idempotency-Key makes a retry apply once.
+    * 
+    * @param id  
+    * @return CreateStoreCreditResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStoreCreditAccountAdjust(id: kotlin.String) : CreateStoreCreditResponse {
+        val localVarResponse = createStoreCreditAccountAdjustWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStoreCreditResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Adjust a store credit balance up or down (deltaCents, never below 0) with a note. Idempotency-Key makes a retry apply once.
+    * 
+    * @param id  
+    * @return ApiResponse<CreateStoreCreditResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStoreCreditAccountAdjustWithHttpInfo(id: kotlin.String) : ApiResponse<CreateStoreCreditResponse?> {
+        val localVariableConfig = createStoreCreditAccountAdjustRequestConfig(id = id)
+
+        return request<Unit, CreateStoreCreditResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStoreCreditAccountAdjust
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createStoreCreditAccountAdjustRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/store-credit/accounts/{id}/adjust".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Take a reward off the shelf. Perks already redeemed stay with their buyers.
+    * 
+    * @param rewardId  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteLoyaltyReward(rewardId: kotlin.String) : DeleteLiveClipResponse {
+        val localVarResponse = deleteLoyaltyRewardWithHttpInfo(rewardId = rewardId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Take a reward off the shelf. Perks already redeemed stay with their buyers.
+    * 
+    * @param rewardId  
+    * @return ApiResponse<DeleteLiveClipResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteLoyaltyRewardWithHttpInfo(rewardId: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = deleteLoyaltyRewardRequestConfig(rewardId = rewardId)
+
+        return request<Unit, DeleteLiveClipResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteLoyaltyReward
+    *
+    * @param rewardId  
+    * @return RequestConfig
+    */
+    fun deleteLoyaltyRewardRequestConfig(rewardId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/loyalty/rewards/{rewardId}".replace("{"+"rewardId"+"}", "$rewardId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Delete a tier; its members are re-evaluated.
+    * 
+    * @param id  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteLoyaltyTier(id: kotlin.String) : DeleteLiveClipResponse {
         val localVarResponse = deleteLoyaltyTierWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -789,16 +1185,16 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Delete a tier; its members are re-evaluated.
     * 
     * @param id  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteLoyaltyTierWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
+    fun deleteLoyaltyTierWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
         val localVariableConfig = deleteLoyaltyTierRequestConfig(id = id)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<Unit, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -958,6 +1354,85 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/customers/{handle}/notes".replace("{"+"handle"+"}", "$handle"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The buyer panel for one buyer handle: lifetime orders and spend across platforms, returns, disputes, last order, loyalty tier and points, open offers, notes and VIP / Problem flags.
+    * 
+    * @param handle  
+    * @param platform The platform the buyer is on in this thread / order. (optional)
+    * @return GetCustomerResolveResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getCustomerResolve(handle: kotlin.String, platform: kotlin.String? = null) : GetCustomerResolveResponse {
+        val localVarResponse = getCustomerResolveWithHttpInfo(handle = handle, platform = platform)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetCustomerResolveResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The buyer panel for one buyer handle: lifetime orders and spend across platforms, returns, disputes, last order, loyalty tier and points, open offers, notes and VIP / Problem flags.
+    * 
+    * @param handle  
+    * @param platform The platform the buyer is on in this thread / order. (optional)
+    * @return ApiResponse<GetCustomerResolveResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getCustomerResolveWithHttpInfo(handle: kotlin.String, platform: kotlin.String? = null) : ApiResponse<GetCustomerResolveResponse?> {
+        val localVariableConfig = getCustomerResolveRequestConfig(handle = handle, platform = platform)
+
+        return request<Unit, GetCustomerResolveResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getCustomerResolve
+    *
+    * @param handle  
+    * @param platform The platform the buyer is on in this thread / order. (optional)
+    * @return RequestConfig
+    */
+    fun getCustomerResolveRequestConfig(handle: kotlin.String, platform: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("handle", listOf(handle.toString()))
+                if (platform != null) {
+                    put("platform", listOf(platform.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/customers/resolve",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1239,8 +1714,288 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * One buyer’s store credit account with its entry history: issued, spent at checkout, returned on refunds, expired and adjusted.
+    * 
+    * @param id  
+    * @return GetStoreCreditAccountResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStoreCreditAccount(id: kotlin.String) : GetStoreCreditAccountResponse {
+        val localVarResponse = getStoreCreditAccountWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStoreCreditAccountResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One buyer’s store credit account with its entry history: issued, spent at checkout, returned on refunds, expired and adjusted.
+    * 
+    * @param id  
+    * @return ApiResponse<GetStoreCreditAccountResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStoreCreditAccountWithHttpInfo(id: kotlin.String) : ApiResponse<GetStoreCreditAccountResponse?> {
+        val localVariableConfig = getStoreCreditAccountRequestConfig(id = id)
+
+        return request<Unit, GetStoreCreditAccountResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStoreCreditAccount
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getStoreCreditAccountRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/store-credit/accounts/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A customer’s store credit account at your store, or null when they hold none.
+    * 
+    * @param buyerId  
+    * @return GetStoreCreditCustomerResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStoreCreditCustomer(buyerId: kotlin.String) : GetStoreCreditCustomerResponse {
+        val localVarResponse = getStoreCreditCustomerWithHttpInfo(buyerId = buyerId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStoreCreditCustomerResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A customer’s store credit account at your store, or null when they hold none.
+    * 
+    * @param buyerId  
+    * @return ApiResponse<GetStoreCreditCustomerResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStoreCreditCustomerWithHttpInfo(buyerId: kotlin.String) : ApiResponse<GetStoreCreditCustomerResponse?> {
+        val localVariableConfig = getStoreCreditCustomerRequestConfig(buyerId = buyerId)
+
+        return request<Unit, GetStoreCreditCustomerResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStoreCreditCustomer
+    *
+    * @param buyerId  
+    * @return RequestConfig
+    */
+    fun getStoreCreditCustomerRequestConfig(buyerId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/store-credit/customers/{buyerId}".replace("{"+"buyerId"+"}", "$buyerId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The Crossly buyer behind a customer handle (from your Crossly orders under it) and their store credit account; nulls when the handle has no single Crossly buyer.
+    * 
+    * @param handle  
+    * @return GetStoreCreditCustomerByHandleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStoreCreditCustomerByHandle(handle: kotlin.String) : GetStoreCreditCustomerByHandleResponse {
+        val localVarResponse = getStoreCreditCustomerByHandleWithHttpInfo(handle = handle)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStoreCreditCustomerByHandleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The Crossly buyer behind a customer handle (from your Crossly orders under it) and their store credit account; nulls when the handle has no single Crossly buyer.
+    * 
+    * @param handle  
+    * @return ApiResponse<GetStoreCreditCustomerByHandleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStoreCreditCustomerByHandleWithHttpInfo(handle: kotlin.String) : ApiResponse<GetStoreCreditCustomerByHandleResponse?> {
+        val localVariableConfig = getStoreCreditCustomerByHandleRequestConfig(handle = handle)
+
+        return request<Unit, GetStoreCreditCustomerByHandleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStoreCreditCustomerByHandle
+    *
+    * @param handle  
+    * @return RequestConfig
+    */
+    fun getStoreCreditCustomerByHandleRequestConfig(handle: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/store-credit/customers/by-handle/{handle}".replace("{"+"handle"+"}", "$handle"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your store credit policy: how many days newly issued credit lasts (null &#x3D; never expires) and the bonus on returns refunded as credit (basis points).
+    * 
+    * @return GetStoreCreditPolicyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStoreCreditPolicy() : GetStoreCreditPolicyResponse {
+        val localVarResponse = getStoreCreditPolicyWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStoreCreditPolicyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your store credit policy: how many days newly issued credit lasts (null &#x3D; never expires) and the bonus on returns refunded as credit (basis points).
+    * 
+    * @return ApiResponse<GetStoreCreditPolicyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStoreCreditPolicyWithHttpInfo() : ApiResponse<GetStoreCreditPolicyResponse?> {
+        val localVariableConfig = getStoreCreditPolicyRequestConfig()
+
+        return request<Unit, GetStoreCreditPolicyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStoreCreditPolicy
+    *
+    * @return RequestConfig
+    */
+    fun getStoreCreditPolicyRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/store-credit/policy",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * List aggregated customers (group-by lower(buyer_username)), each with its best avatar, display name and star rating.
     * 
+    * @param search Match on the buyer handle. (optional)
+    * @param page  (optional, default to 1)
+    * @param limit Page size; values above 100 are clamped to 100. (optional, default to 25)
     * @return ListCustomersResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1250,8 +2005,8 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCustomers() : ListCustomersResponse {
-        val localVarResponse = listCustomersWithHttpInfo()
+    fun listCustomers(search: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListCustomersResponse {
+        val localVarResponse = listCustomersWithHttpInfo(search = search, page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCustomersResponse
@@ -1271,14 +2026,17 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * List aggregated customers (group-by lower(buyer_username)), each with its best avatar, display name and star rating.
     * 
+    * @param search Match on the buyer handle. (optional)
+    * @param page  (optional, default to 1)
+    * @param limit Page size; values above 100 are clamped to 100. (optional, default to 25)
     * @return ApiResponse<ListCustomersResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCustomersWithHttpInfo() : ApiResponse<ListCustomersResponse?> {
-        val localVariableConfig = listCustomersRequestConfig()
+    fun listCustomersWithHttpInfo(search: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListCustomersResponse?> {
+        val localVariableConfig = listCustomersRequestConfig(search = search, page = page, limit = limit)
 
         return request<Unit, ListCustomersResponse>(
             localVariableConfig
@@ -1288,11 +2046,25 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation listCustomers
     *
+    * @param search Match on the buyer handle. (optional)
+    * @param page  (optional, default to 1)
+    * @param limit Page size; values above 100 are clamped to 100. (optional, default to 25)
     * @return RequestConfig
     */
-    fun listCustomersRequestConfig() : RequestConfig<Unit> {
+    fun listCustomersRequestConfig(search: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (search != null) {
+                    put("search", listOf(search.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1306,8 +2078,25 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listLoyaltyAirdrops(val value: kotlin.String) {
+         @Json(name = "cancelled") CANCELLED("cancelled"),
+         @Json(name = "sent") SENT("sent"),
+         @Json(name = "failed") FAILED("failed"),
+         @Json(name = "queued") QUEUED("queued"),
+         @Json(name = "submitted") SUBMITTED("submitted"),
+         ;
+     }
+
+    /**
     * NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
     * 
+    * @param status  (optional)
+    * @param limit  (optional)
+    * @param q  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
     * @return ListLoyaltyAirdropsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1317,8 +2106,8 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listLoyaltyAirdrops() : ListLoyaltyAirdropsResponse {
-        val localVarResponse = listLoyaltyAirdropsWithHttpInfo()
+    fun listLoyaltyAirdrops(status: Status_listLoyaltyAirdrops? = null, limit: java.math.BigDecimal? = null, q: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListLoyaltyAirdropsResponse {
+        val localVarResponse = listLoyaltyAirdropsWithHttpInfo(status = status, limit = limit, q = q, page = page, pageSize = pageSize)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListLoyaltyAirdropsResponse
@@ -1338,14 +2127,19 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * NFT airdrops your loyalty tiers earned members: queued to send, submitted (waiting on the receipt), sent, failed (with why) or cancelled.
     * 
+    * @param status  (optional)
+    * @param limit  (optional)
+    * @param q  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
     * @return ApiResponse<ListLoyaltyAirdropsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listLoyaltyAirdropsWithHttpInfo() : ApiResponse<ListLoyaltyAirdropsResponse?> {
-        val localVariableConfig = listLoyaltyAirdropsRequestConfig()
+    fun listLoyaltyAirdropsWithHttpInfo(status: Status_listLoyaltyAirdrops? = null, limit: java.math.BigDecimal? = null, q: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListLoyaltyAirdropsResponse?> {
+        val localVariableConfig = listLoyaltyAirdropsRequestConfig(status = status, limit = limit, q = q, page = page, pageSize = pageSize)
 
         return request<Unit, ListLoyaltyAirdropsResponse>(
             localVariableConfig
@@ -1355,11 +2149,33 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation listLoyaltyAirdrops
     *
+    * @param status  (optional)
+    * @param limit  (optional)
+    * @param q  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
     * @return RequestConfig
     */
-    fun listLoyaltyAirdropsRequestConfig() : RequestConfig<Unit> {
+    fun listLoyaltyAirdropsRequestConfig(status: Status_listLoyaltyAirdrops? = null, limit: java.math.BigDecimal? = null, q: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1507,6 +2323,76 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+    * 
+    * @param id  
+    * @return ListLoyaltyProgramMemberPointsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listLoyaltyProgramMemberPoints(id: kotlin.String) : ListLoyaltyProgramMemberPointsResponse {
+        val localVarResponse = listLoyaltyProgramMemberPointsWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListLoyaltyProgramMemberPointsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A member’s points history: purchases, hunts, event check-ins, photo reviews, group buys, manual grants and redeemed rewards.
+    * 
+    * @param id  
+    * @return ApiResponse<ListLoyaltyProgramMemberPointsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listLoyaltyProgramMemberPointsWithHttpInfo(id: kotlin.String) : ApiResponse<ListLoyaltyProgramMemberPointsResponse?> {
+        val localVariableConfig = listLoyaltyProgramMemberPointsRequestConfig(id = id)
+
+        return request<Unit, ListLoyaltyProgramMemberPointsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listLoyaltyProgramMemberPoints
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun listLoyaltyProgramMemberPointsRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/loyalty/program/members/{id}/points".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Your loyalty members with tier, standing, grace and overrides; search, tier, status and sort filters.
     * 
     * @return ListLoyaltyProgramMembersResponse
@@ -1567,6 +2453,234 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/loyalty/program/members",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+    * 
+    * @return ListLoyaltyRewardsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listLoyaltyRewards() : ListLoyaltyRewardsResponse {
+        val localVarResponse = listLoyaltyRewardsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListLoyaltyRewardsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your loyalty rewards shelf: typed perks members buy with points, each with its cost, stock left, per-member limit and how many were redeemed.
+    * 
+    * @return ApiResponse<ListLoyaltyRewardsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listLoyaltyRewardsWithHttpInfo() : ApiResponse<ListLoyaltyRewardsResponse?> {
+        val localVariableConfig = listLoyaltyRewardsRequestConfig()
+
+        return request<Unit, ListLoyaltyRewardsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listLoyaltyRewards
+    *
+    * @return RequestConfig
+    */
+    fun listLoyaltyRewardsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/loyalty/rewards",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your store’s buyers with store credit: balance, the soonest expiry, newest movement; biggest balance first. &#x60;meta.totalCents&#x60; is the credit outstanding.
+    * 
+    * @param q  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
+    * @return ListStoreCreditResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listStoreCredit(q: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ListStoreCreditResponse {
+        val localVarResponse = listStoreCreditWithHttpInfo(q = q, limit = limit, offset = offset)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListStoreCreditResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your store’s buyers with store credit: balance, the soonest expiry, newest movement; biggest balance first. &#x60;meta.totalCents&#x60; is the credit outstanding.
+    * 
+    * @param q  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
+    * @return ApiResponse<ListStoreCreditResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listStoreCreditWithHttpInfo(q: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ApiResponse<ListStoreCreditResponse?> {
+        val localVariableConfig = listStoreCreditRequestConfig(q = q, limit = limit, offset = offset)
+
+        return request<Unit, ListStoreCreditResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listStoreCredit
+    *
+    * @param q  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
+    * @return RequestConfig
+    */
+    fun listStoreCreditRequestConfig(q: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (offset != null) {
+                    put("offset", listOf(offset.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/store-credit",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Flag a customer VIP and/or Problem buyer (one flag covers them on every marketplace).
+    * 
+    * @param handle  
+    * @param updateCustomerFlagRequest  
+    * @return UpdateCustomerFlagRequest
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateCustomerFlag(handle: kotlin.String, updateCustomerFlagRequest: UpdateCustomerFlagRequest) : UpdateCustomerFlagRequest {
+        val localVarResponse = updateCustomerFlagWithHttpInfo(handle = handle, updateCustomerFlagRequest = updateCustomerFlagRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateCustomerFlagRequest
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Flag a customer VIP and/or Problem buyer (one flag covers them on every marketplace).
+    * 
+    * @param handle  
+    * @param updateCustomerFlagRequest  
+    * @return ApiResponse<UpdateCustomerFlagRequest?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateCustomerFlagWithHttpInfo(handle: kotlin.String, updateCustomerFlagRequest: UpdateCustomerFlagRequest) : ApiResponse<UpdateCustomerFlagRequest?> {
+        val localVariableConfig = updateCustomerFlagRequestConfig(handle = handle, updateCustomerFlagRequest = updateCustomerFlagRequest)
+
+        return request<UpdateCustomerFlagRequest, UpdateCustomerFlagRequest>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateCustomerFlag
+    *
+    * @param handle  
+    * @param updateCustomerFlagRequest  
+    * @return RequestConfig
+    */
+    fun updateCustomerFlagRequestConfig(handle: kotlin.String, updateCustomerFlagRequest: UpdateCustomerFlagRequest) : RequestConfig<UpdateCustomerFlagRequest> {
+        val localVariableBody = updateCustomerFlagRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/customers/{handle}/flags".replace("{"+"handle"+"}", "$handle"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1650,6 +2764,7 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
     * 
+    * @param updateLoyaltyClubRequest  
     * @return GetLoyaltyClubResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1659,8 +2774,8 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateLoyaltyClub() : GetLoyaltyClubResponse {
-        val localVarResponse = updateLoyaltyClubWithHttpInfo()
+    fun updateLoyaltyClub(updateLoyaltyClubRequest: UpdateLoyaltyClubRequest) : GetLoyaltyClubResponse {
+        val localVarResponse = updateLoyaltyClubWithHttpInfo(updateLoyaltyClubRequest = updateLoyaltyClubRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetLoyaltyClubResponse
@@ -1680,16 +2795,17 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create or update your loyalty club: name, on/off, and up to 6 spend tiers each with a discount (≤ 30%) and perks.
     * 
+    * @param updateLoyaltyClubRequest  
     * @return ApiResponse<GetLoyaltyClubResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateLoyaltyClubWithHttpInfo() : ApiResponse<GetLoyaltyClubResponse?> {
-        val localVariableConfig = updateLoyaltyClubRequestConfig()
+    fun updateLoyaltyClubWithHttpInfo(updateLoyaltyClubRequest: UpdateLoyaltyClubRequest) : ApiResponse<GetLoyaltyClubResponse?> {
+        val localVariableConfig = updateLoyaltyClubRequestConfig(updateLoyaltyClubRequest = updateLoyaltyClubRequest)
 
-        return request<Unit, GetLoyaltyClubResponse>(
+        return request<UpdateLoyaltyClubRequest, GetLoyaltyClubResponse>(
             localVariableConfig
         )
     }
@@ -1697,12 +2813,14 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation updateLoyaltyClub
     *
+    * @param updateLoyaltyClubRequest  
     * @return RequestConfig
     */
-    fun updateLoyaltyClubRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateLoyaltyClubRequestConfig(updateLoyaltyClubRequest: UpdateLoyaltyClubRequest) : RequestConfig<UpdateLoyaltyClubRequest> {
+        val localVariableBody = updateLoyaltyClubRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1782,6 +2900,147 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+    * 
+    * @param updateLoyaltyRewardRequest  
+    * @return ListLoyaltyRewardsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateLoyaltyReward(updateLoyaltyRewardRequest: UpdateLoyaltyRewardRequest) : ListLoyaltyRewardsResponse {
+        val localVarResponse = updateLoyaltyRewardWithHttpInfo(updateLoyaltyRewardRequest = updateLoyaltyRewardRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListLoyaltyRewardsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Replace the rewards shelf (up to 50 rewards). A price perk (% off, $ off, free shipping) is redeemed as a single-use code.
+    * 
+    * @param updateLoyaltyRewardRequest  
+    * @return ApiResponse<ListLoyaltyRewardsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateLoyaltyRewardWithHttpInfo(updateLoyaltyRewardRequest: UpdateLoyaltyRewardRequest) : ApiResponse<ListLoyaltyRewardsResponse?> {
+        val localVariableConfig = updateLoyaltyRewardRequestConfig(updateLoyaltyRewardRequest = updateLoyaltyRewardRequest)
+
+        return request<UpdateLoyaltyRewardRequest, ListLoyaltyRewardsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateLoyaltyReward
+    *
+    * @param updateLoyaltyRewardRequest  
+    * @return RequestConfig
+    */
+    fun updateLoyaltyRewardRequestConfig(updateLoyaltyRewardRequest: UpdateLoyaltyRewardRequest) : RequestConfig<UpdateLoyaltyRewardRequest> {
+        val localVariableBody = updateLoyaltyRewardRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/loyalty/rewards",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Add a reward to the shelf, or replace the one with this id.
+    * 
+    * @param rewardId  
+    * @return UpdateLoyaltyRewardByRewardIdResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateLoyaltyRewardByRewardId(rewardId: kotlin.String) : UpdateLoyaltyRewardByRewardIdResponse {
+        val localVarResponse = updateLoyaltyRewardByRewardIdWithHttpInfo(rewardId = rewardId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateLoyaltyRewardByRewardIdResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Add a reward to the shelf, or replace the one with this id.
+    * 
+    * @param rewardId  
+    * @return ApiResponse<UpdateLoyaltyRewardByRewardIdResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateLoyaltyRewardByRewardIdWithHttpInfo(rewardId: kotlin.String) : ApiResponse<UpdateLoyaltyRewardByRewardIdResponse?> {
+        val localVariableConfig = updateLoyaltyRewardByRewardIdRequestConfig(rewardId = rewardId)
+
+        return request<Unit, UpdateLoyaltyRewardByRewardIdResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateLoyaltyRewardByRewardId
+    *
+    * @param rewardId  
+    * @return RequestConfig
+    */
+    fun updateLoyaltyRewardByRewardIdRequestConfig(rewardId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/loyalty/rewards/{rewardId}".replace("{"+"rewardId"+"}", "$rewardId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Replace a tier. Members holding it get the edited perks.
     * 
     * @param id  
@@ -1845,6 +3104,73 @@ class CustomersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         return RequestConfig(
             method = RequestMethod.PUT,
             path = "/v1/loyalty/tiers/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Replace the store credit policy: expiryDays (1-3650 or null) and returnBonusBps (0-5000). Applies to credit issued from now on.
+    * 
+    * @return GetStoreCreditPolicyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateStoreCreditPolicy() : GetStoreCreditPolicyResponse {
+        val localVarResponse = updateStoreCreditPolicyWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStoreCreditPolicyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Replace the store credit policy: expiryDays (1-3650 or null) and returnBonusBps (0-5000). Applies to credit issued from now on.
+    * 
+    * @return ApiResponse<GetStoreCreditPolicyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateStoreCreditPolicyWithHttpInfo() : ApiResponse<GetStoreCreditPolicyResponse?> {
+        val localVariableConfig = updateStoreCreditPolicyRequestConfig()
+
+        return request<Unit, GetStoreCreditPolicyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateStoreCreditPolicy
+    *
+    * @return RequestConfig
+    */
+    fun updateStoreCreditPolicyRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/store-credit/policy",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

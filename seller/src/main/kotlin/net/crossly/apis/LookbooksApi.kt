@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,9 +23,14 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.lookbook.CreateLookbookCampaignPreviewResponse
+import net.crossly.models.lookbook.CreateLookbookCampaignRequest
+import net.crossly.models.lookbook.CreateLookbookRequest
 import net.crossly.models.lookbook.CreateLookbookResponse
+import net.crossly.models.lookbook.CreateLookbookShareLinkRequest
 import net.crossly.models.lookbook.CreateLookbookShareLinkResponse
+import net.crossly.models.print.CreatePrintMailJobConfirmRequest
 import net.crossly.models.print.CreatePrintMailJobConfirmResponse
+import net.crossly.models.print.CreatePrintMailJobRequest
 import net.crossly.models.print.CreatePrintMailJobResponse
 import net.crossly.models.common.Error
 import net.crossly.models.lookbook.GetLookbookDesignResponse
@@ -35,6 +40,9 @@ import net.crossly.models.lookbook.ListLookbookCampaignsResponse
 import net.crossly.models.lookbook.ListLookbooksResponse
 import net.crossly.models.print.ListPrintMailJobsResponse
 import net.crossly.models.common.LookbookCampaignResponse
+import net.crossly.models.email.UpdateEmailProviderUsRequest
+import net.crossly.models.email.UpdateEmailProviderUsResponse
+import net.crossly.models.lookbook.UpdateLookbookDesignRequest
 import net.crossly.models.lookbook.UpdateLookbookDesignResponse
 
 import com.squareup.moshi.Json
@@ -63,6 +71,7 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
     * 
+    * @param createLookbookRequest  (optional)
     * @return CreateLookbookResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -72,8 +81,8 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createLookbook() : CreateLookbookResponse {
-        val localVarResponse = createLookbookWithHttpInfo()
+    fun createLookbook(createLookbookRequest: CreateLookbookRequest? = null) : CreateLookbookResponse {
+        val localVarResponse = createLookbookWithHttpInfo(createLookbookRequest = createLookbookRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateLookbookResponse
@@ -93,16 +102,17 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
     * 
+    * @param createLookbookRequest  (optional)
     * @return ApiResponse<CreateLookbookResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createLookbookWithHttpInfo() : ApiResponse<CreateLookbookResponse?> {
-        val localVariableConfig = createLookbookRequestConfig()
+    fun createLookbookWithHttpInfo(createLookbookRequest: CreateLookbookRequest? = null) : ApiResponse<CreateLookbookResponse?> {
+        val localVariableConfig = createLookbookRequestConfig(createLookbookRequest = createLookbookRequest)
 
-        return request<Unit, CreateLookbookResponse>(
+        return request<CreateLookbookRequest, CreateLookbookResponse>(
             localVariableConfig
         )
     }
@@ -110,12 +120,14 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createLookbook
     *
+    * @param createLookbookRequest  (optional)
     * @return RequestConfig
     */
-    fun createLookbookRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createLookbookRequestConfig(createLookbookRequest: CreateLookbookRequest? = null) : RequestConfig<CreateLookbookRequest> {
+        val localVariableBody = createLookbookRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -130,6 +142,7 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
     * 
+    * @param createLookbookCampaignRequest  (optional)
     * @return LookbookCampaignResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -139,8 +152,8 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createLookbookCampaign() : LookbookCampaignResponse {
-        val localVarResponse = createLookbookCampaignWithHttpInfo()
+    fun createLookbookCampaign(createLookbookCampaignRequest: CreateLookbookCampaignRequest? = null) : LookbookCampaignResponse {
+        val localVarResponse = createLookbookCampaignWithHttpInfo(createLookbookCampaignRequest = createLookbookCampaignRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as LookbookCampaignResponse
@@ -160,16 +173,17 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
     * 
+    * @param createLookbookCampaignRequest  (optional)
     * @return ApiResponse<LookbookCampaignResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createLookbookCampaignWithHttpInfo() : ApiResponse<LookbookCampaignResponse?> {
-        val localVariableConfig = createLookbookCampaignRequestConfig()
+    fun createLookbookCampaignWithHttpInfo(createLookbookCampaignRequest: CreateLookbookCampaignRequest? = null) : ApiResponse<LookbookCampaignResponse?> {
+        val localVariableConfig = createLookbookCampaignRequestConfig(createLookbookCampaignRequest = createLookbookCampaignRequest)
 
-        return request<Unit, LookbookCampaignResponse>(
+        return request<CreateLookbookCampaignRequest, LookbookCampaignResponse>(
             localVariableConfig
         )
     }
@@ -177,12 +191,14 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createLookbookCampaign
     *
+    * @param createLookbookCampaignRequest  (optional)
     * @return RequestConfig
     */
-    fun createLookbookCampaignRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createLookbookCampaignRequestConfig(createLookbookCampaignRequest: CreateLookbookCampaignRequest? = null) : RequestConfig<CreateLookbookCampaignRequest> {
+        val localVariableBody = createLookbookCampaignRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -267,6 +283,7 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
     * 
+    * @param createLookbookCampaignRequest  (optional)
     * @return CreateLookbookCampaignPreviewResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -276,8 +293,8 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createLookbookCampaignPreview() : CreateLookbookCampaignPreviewResponse {
-        val localVarResponse = createLookbookCampaignPreviewWithHttpInfo()
+    fun createLookbookCampaignPreview(createLookbookCampaignRequest: CreateLookbookCampaignRequest? = null) : CreateLookbookCampaignPreviewResponse {
+        val localVarResponse = createLookbookCampaignPreviewWithHttpInfo(createLookbookCampaignRequest = createLookbookCampaignRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateLookbookCampaignPreviewResponse
@@ -297,16 +314,17 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
     * 
+    * @param createLookbookCampaignRequest  (optional)
     * @return ApiResponse<CreateLookbookCampaignPreviewResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createLookbookCampaignPreviewWithHttpInfo() : ApiResponse<CreateLookbookCampaignPreviewResponse?> {
-        val localVariableConfig = createLookbookCampaignPreviewRequestConfig()
+    fun createLookbookCampaignPreviewWithHttpInfo(createLookbookCampaignRequest: CreateLookbookCampaignRequest? = null) : ApiResponse<CreateLookbookCampaignPreviewResponse?> {
+        val localVariableConfig = createLookbookCampaignPreviewRequestConfig(createLookbookCampaignRequest = createLookbookCampaignRequest)
 
-        return request<Unit, CreateLookbookCampaignPreviewResponse>(
+        return request<CreateLookbookCampaignRequest, CreateLookbookCampaignPreviewResponse>(
             localVariableConfig
         )
     }
@@ -314,12 +332,14 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createLookbookCampaignPreview
     *
+    * @param createLookbookCampaignRequest  (optional)
     * @return RequestConfig
     */
-    fun createLookbookCampaignPreviewRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createLookbookCampaignPreviewRequestConfig(createLookbookCampaignRequest: CreateLookbookCampaignRequest? = null) : RequestConfig<CreateLookbookCampaignRequest> {
+        val localVariableBody = createLookbookCampaignRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -335,6 +355,7 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
     * 
     * @param id  
+    * @param createLookbookShareLinkRequest  (optional)
     * @return CreateLookbookShareLinkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -344,8 +365,8 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createLookbookShareLink(id: kotlin.String) : CreateLookbookShareLinkResponse {
-        val localVarResponse = createLookbookShareLinkWithHttpInfo(id = id)
+    fun createLookbookShareLink(id: kotlin.String, createLookbookShareLinkRequest: CreateLookbookShareLinkRequest? = null) : CreateLookbookShareLinkResponse {
+        val localVarResponse = createLookbookShareLinkWithHttpInfo(id = id, createLookbookShareLinkRequest = createLookbookShareLinkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateLookbookShareLinkResponse
@@ -366,16 +387,17 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
     * 
     * @param id  
+    * @param createLookbookShareLinkRequest  (optional)
     * @return ApiResponse<CreateLookbookShareLinkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createLookbookShareLinkWithHttpInfo(id: kotlin.String) : ApiResponse<CreateLookbookShareLinkResponse?> {
-        val localVariableConfig = createLookbookShareLinkRequestConfig(id = id)
+    fun createLookbookShareLinkWithHttpInfo(id: kotlin.String, createLookbookShareLinkRequest: CreateLookbookShareLinkRequest? = null) : ApiResponse<CreateLookbookShareLinkResponse?> {
+        val localVariableConfig = createLookbookShareLinkRequestConfig(id = id, createLookbookShareLinkRequest = createLookbookShareLinkRequest)
 
-        return request<Unit, CreateLookbookShareLinkResponse>(
+        return request<CreateLookbookShareLinkRequest, CreateLookbookShareLinkResponse>(
             localVariableConfig
         )
     }
@@ -384,12 +406,14 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createLookbookShareLink
     *
     * @param id  
+    * @param createLookbookShareLinkRequest  (optional)
     * @return RequestConfig
     */
-    fun createLookbookShareLinkRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createLookbookShareLinkRequestConfig(id: kotlin.String, createLookbookShareLinkRequest: CreateLookbookShareLinkRequest? = null) : RequestConfig<CreateLookbookShareLinkRequest> {
+        val localVariableBody = createLookbookShareLinkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -404,6 +428,7 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
     * 
+    * @param createPrintMailJobRequest  (optional)
     * @return CreatePrintMailJobResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -413,8 +438,8 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createPrintMailJob() : CreatePrintMailJobResponse {
-        val localVarResponse = createPrintMailJobWithHttpInfo()
+    fun createPrintMailJob(createPrintMailJobRequest: CreatePrintMailJobRequest? = null) : CreatePrintMailJobResponse {
+        val localVarResponse = createPrintMailJobWithHttpInfo(createPrintMailJobRequest = createPrintMailJobRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatePrintMailJobResponse
@@ -434,16 +459,17 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
     * 
+    * @param createPrintMailJobRequest  (optional)
     * @return ApiResponse<CreatePrintMailJobResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createPrintMailJobWithHttpInfo() : ApiResponse<CreatePrintMailJobResponse?> {
-        val localVariableConfig = createPrintMailJobRequestConfig()
+    fun createPrintMailJobWithHttpInfo(createPrintMailJobRequest: CreatePrintMailJobRequest? = null) : ApiResponse<CreatePrintMailJobResponse?> {
+        val localVariableConfig = createPrintMailJobRequestConfig(createPrintMailJobRequest = createPrintMailJobRequest)
 
-        return request<Unit, CreatePrintMailJobResponse>(
+        return request<CreatePrintMailJobRequest, CreatePrintMailJobResponse>(
             localVariableConfig
         )
     }
@@ -451,12 +477,14 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createPrintMailJob
     *
+    * @param createPrintMailJobRequest  (optional)
     * @return RequestConfig
     */
-    fun createPrintMailJobRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createPrintMailJobRequestConfig(createPrintMailJobRequest: CreatePrintMailJobRequest? = null) : RequestConfig<CreatePrintMailJobRequest> {
+        val localVariableBody = createPrintMailJobRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -472,6 +500,7 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job&#39;s piece count. Your Lob or PostGrid account is billed.
     * 
     * @param id  
+    * @param createPrintMailJobConfirmRequest  (optional)
     * @return CreatePrintMailJobConfirmResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -481,8 +510,8 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createPrintMailJobConfirm(id: kotlin.String) : CreatePrintMailJobConfirmResponse {
-        val localVarResponse = createPrintMailJobConfirmWithHttpInfo(id = id)
+    fun createPrintMailJobConfirm(id: kotlin.String, createPrintMailJobConfirmRequest: CreatePrintMailJobConfirmRequest? = null) : CreatePrintMailJobConfirmResponse {
+        val localVarResponse = createPrintMailJobConfirmWithHttpInfo(id = id, createPrintMailJobConfirmRequest = createPrintMailJobConfirmRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatePrintMailJobConfirmResponse
@@ -503,16 +532,17 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job&#39;s piece count. Your Lob or PostGrid account is billed.
     * 
     * @param id  
+    * @param createPrintMailJobConfirmRequest  (optional)
     * @return ApiResponse<CreatePrintMailJobConfirmResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createPrintMailJobConfirmWithHttpInfo(id: kotlin.String) : ApiResponse<CreatePrintMailJobConfirmResponse?> {
-        val localVariableConfig = createPrintMailJobConfirmRequestConfig(id = id)
+    fun createPrintMailJobConfirmWithHttpInfo(id: kotlin.String, createPrintMailJobConfirmRequest: CreatePrintMailJobConfirmRequest? = null) : ApiResponse<CreatePrintMailJobConfirmResponse?> {
+        val localVariableConfig = createPrintMailJobConfirmRequestConfig(id = id, createPrintMailJobConfirmRequest = createPrintMailJobConfirmRequest)
 
-        return request<Unit, CreatePrintMailJobConfirmResponse>(
+        return request<CreatePrintMailJobConfirmRequest, CreatePrintMailJobConfirmResponse>(
             localVariableConfig
         )
     }
@@ -521,12 +551,14 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createPrintMailJobConfirm
     *
     * @param id  
+    * @param createPrintMailJobConfirmRequest  (optional)
     * @return RequestConfig
     */
-    fun createPrintMailJobConfirmRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createPrintMailJobConfirmRequestConfig(id: kotlin.String, createPrintMailJobConfirmRequest: CreatePrintMailJobConfirmRequest? = null) : RequestConfig<CreatePrintMailJobConfirmRequest> {
+        val localVariableBody = createPrintMailJobConfirmRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -746,9 +778,23 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listLookbookCampaignRecipients(val value: kotlin.String) {
+         @Json(name = "skipped") SKIPPED("skipped"),
+         @Json(name = "sent") SENT("sent"),
+         @Json(name = "failed") FAILED("failed"),
+         @Json(name = "queued") QUEUED("queued"),
+         ;
+     }
+
+    /**
     * Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
     * 
     * @param id  
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @param status  (optional)
     * @return ListLookbookCampaignRecipientsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -758,8 +804,8 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listLookbookCampaignRecipients(id: kotlin.String) : ListLookbookCampaignRecipientsResponse {
-        val localVarResponse = listLookbookCampaignRecipientsWithHttpInfo(id = id)
+    fun listLookbookCampaignRecipients(id: kotlin.String, page: java.math.BigDecimal? = null, limit: java.math.BigDecimal? = null, status: Status_listLookbookCampaignRecipients? = null) : ListLookbookCampaignRecipientsResponse {
+        val localVarResponse = listLookbookCampaignRecipientsWithHttpInfo(id = id, page = page, limit = limit, status = status)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListLookbookCampaignRecipientsResponse
@@ -780,14 +826,17 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
     * 
     * @param id  
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @param status  (optional)
     * @return ApiResponse<ListLookbookCampaignRecipientsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listLookbookCampaignRecipientsWithHttpInfo(id: kotlin.String) : ApiResponse<ListLookbookCampaignRecipientsResponse?> {
-        val localVariableConfig = listLookbookCampaignRecipientsRequestConfig(id = id)
+    fun listLookbookCampaignRecipientsWithHttpInfo(id: kotlin.String, page: java.math.BigDecimal? = null, limit: java.math.BigDecimal? = null, status: Status_listLookbookCampaignRecipients? = null) : ApiResponse<ListLookbookCampaignRecipientsResponse?> {
+        val localVariableConfig = listLookbookCampaignRecipientsRequestConfig(id = id, page = page, limit = limit, status = status)
 
         return request<Unit, ListLookbookCampaignRecipientsResponse>(
             localVariableConfig
@@ -798,11 +847,25 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation listLookbookCampaignRecipients
     *
     * @param id  
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @param status  (optional)
     * @return RequestConfig
     */
-    fun listLookbookCampaignRecipientsRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+    fun listLookbookCampaignRecipientsRequestConfig(id: kotlin.String, page: java.math.BigDecimal? = null, limit: java.math.BigDecimal? = null, status: Status_listLookbookCampaignRecipients? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -818,6 +881,7 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
     * 
+    * @param collectionId  (optional)
     * @return ListLookbookCampaignsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -827,8 +891,8 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listLookbookCampaigns() : ListLookbookCampaignsResponse {
-        val localVarResponse = listLookbookCampaignsWithHttpInfo()
+    fun listLookbookCampaigns(collectionId: kotlin.String? = null) : ListLookbookCampaignsResponse {
+        val localVarResponse = listLookbookCampaignsWithHttpInfo(collectionId = collectionId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListLookbookCampaignsResponse
@@ -848,14 +912,15 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
     * 
+    * @param collectionId  (optional)
     * @return ApiResponse<ListLookbookCampaignsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listLookbookCampaignsWithHttpInfo() : ApiResponse<ListLookbookCampaignsResponse?> {
-        val localVariableConfig = listLookbookCampaignsRequestConfig()
+    fun listLookbookCampaignsWithHttpInfo(collectionId: kotlin.String? = null) : ApiResponse<ListLookbookCampaignsResponse?> {
+        val localVariableConfig = listLookbookCampaignsRequestConfig(collectionId = collectionId)
 
         return request<Unit, ListLookbookCampaignsResponse>(
             localVariableConfig
@@ -865,11 +930,17 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation listLookbookCampaigns
     *
+    * @param collectionId  (optional)
     * @return RequestConfig
     */
-    fun listLookbookCampaignsRequestConfig() : RequestConfig<Unit> {
+    fun listLookbookCampaignsRequestConfig(collectionId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (collectionId != null) {
+                    put("collectionId", listOf(collectionId.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1017,9 +1088,84 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
+    * 
+    * @param id  
+    * @param updateEmailProviderUsRequest  (optional)
+    * @return UpdateEmailProviderUsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateEmailProviderUs(id: java.util.UUID, updateEmailProviderUsRequest: UpdateEmailProviderUsRequest? = null) : UpdateEmailProviderUsResponse {
+        val localVarResponse = updateEmailProviderUsWithHttpInfo(id = id, updateEmailProviderUsRequest = updateEmailProviderUsRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateEmailProviderUsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
+    * 
+    * @param id  
+    * @param updateEmailProviderUsRequest  (optional)
+    * @return ApiResponse<UpdateEmailProviderUsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateEmailProviderUsWithHttpInfo(id: java.util.UUID, updateEmailProviderUsRequest: UpdateEmailProviderUsRequest? = null) : ApiResponse<UpdateEmailProviderUsResponse?> {
+        val localVariableConfig = updateEmailProviderUsRequestConfig(id = id, updateEmailProviderUsRequest = updateEmailProviderUsRequest)
+
+        return request<UpdateEmailProviderUsRequest, UpdateEmailProviderUsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateEmailProviderUs
+    *
+    * @param id  
+    * @param updateEmailProviderUsRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateEmailProviderUsRequestConfig(id: java.util.UUID, updateEmailProviderUsRequest: UpdateEmailProviderUsRequest? = null) : RequestConfig<UpdateEmailProviderUsRequest> {
+        val localVariableBody = updateEmailProviderUsRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/email-providers/{id}/uses".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
     * 
     * @param id  
+    * @param updateLookbookDesignRequest  (optional)
     * @return UpdateLookbookDesignResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1029,8 +1175,8 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateLookbookDesign(id: kotlin.String) : UpdateLookbookDesignResponse {
-        val localVarResponse = updateLookbookDesignWithHttpInfo(id = id)
+    fun updateLookbookDesign(id: kotlin.String, updateLookbookDesignRequest: UpdateLookbookDesignRequest? = null) : UpdateLookbookDesignResponse {
+        val localVarResponse = updateLookbookDesignWithHttpInfo(id = id, updateLookbookDesignRequest = updateLookbookDesignRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateLookbookDesignResponse
@@ -1051,16 +1197,17 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
     * 
     * @param id  
+    * @param updateLookbookDesignRequest  (optional)
     * @return ApiResponse<UpdateLookbookDesignResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateLookbookDesignWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateLookbookDesignResponse?> {
-        val localVariableConfig = updateLookbookDesignRequestConfig(id = id)
+    fun updateLookbookDesignWithHttpInfo(id: kotlin.String, updateLookbookDesignRequest: UpdateLookbookDesignRequest? = null) : ApiResponse<UpdateLookbookDesignResponse?> {
+        val localVariableConfig = updateLookbookDesignRequestConfig(id = id, updateLookbookDesignRequest = updateLookbookDesignRequest)
 
-        return request<Unit, UpdateLookbookDesignResponse>(
+        return request<UpdateLookbookDesignRequest, UpdateLookbookDesignResponse>(
             localVariableConfig
         )
     }
@@ -1069,12 +1216,14 @@ class LookbooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateLookbookDesign
     *
     * @param id  
+    * @param updateLookbookDesignRequest  (optional)
     * @return RequestConfig
     */
-    fun updateLookbookDesignRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateLookbookDesignRequestConfig(id: kotlin.String, updateLookbookDesignRequest: UpdateLookbookDesignRequest? = null) : RequestConfig<UpdateLookbookDesignRequest> {
+        val localVariableBody = updateLookbookDesignRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

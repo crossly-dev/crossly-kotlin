@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -144,20 +144,20 @@ data class GetVaultMarketOptionChainResponseRowsCall (
     /**
      * 
      *
-     * Values: MONTHLY,WEEKLY
+     * Values: WEEKLY,MONTHLY
      */
     enum class Cycle(val value: kotlin.String) {
-        @Json(name = "monthly") MONTHLY("monthly"),
-        @Json(name = "weekly") WEEKLY("weekly");
+        @Json(name = "weekly") WEEKLY("weekly"),
+        @Json(name = "monthly") MONTHLY("monthly");
     }
     /**
      * 
      *
-     * Values: OPEN,EXPIRED,DELISTED,SETTLED,FROZEN
+     * Values: EXPIRED,OPEN,DELISTED,SETTLED,FROZEN
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "open") OPEN("open"),
         @Json(name = "expired") EXPIRED("expired"),
+        @Json(name = "open") OPEN("open"),
         @Json(name = "delisted") DELISTED("delisted"),
         @Json(name = "settled") SETTLED("settled"),
         @Json(name = "frozen") FROZEN("frozen");

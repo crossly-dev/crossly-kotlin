@@ -67,7 +67,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperienceRewardDefinition"></a>
 # **createWorldExperienceRewardDefinition**
-> CreateWorldExperienceRewardDefinitionResponse createWorldExperienceRewardDefinition(experienceId)
+> CreateWorldExperienceRewardDefinitionResponse createWorldExperienceRewardDefinition(experienceId, createWorldExperienceRewardDefinitionRequest)
 
 Add a reward scripts can grant: pin, emote, decor, item (your own COSM design), cosm or cbx (with an amount).
 
@@ -79,8 +79,9 @@ Add a reward scripts can grant: pin, emote, decor, item (your own COSM design), 
 
 val apiInstance = WorldsRewardsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceRewardDefinitionRequest : CreateWorldExperienceRewardDefinitionRequest =  // CreateWorldExperienceRewardDefinitionRequest | 
 try {
-    val result : CreateWorldExperienceRewardDefinitionResponse = apiInstance.createWorldExperienceRewardDefinition(experienceId)
+    val result : CreateWorldExperienceRewardDefinitionResponse = apiInstance.createWorldExperienceRewardDefinition(experienceId, createWorldExperienceRewardDefinitionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsRewardsApi#createWorldExperienceRewardDefinition")
@@ -96,6 +97,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceRewardDefinitionRequest** | **CreateWorldExperienceRewardDefinitionRequest**|  | [optional]
 
 ### Return type
 
@@ -109,12 +111,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceRewardDeposit"></a>
 # **createWorldExperienceRewardDeposit**
-> CreateWorldExperienceRewardDepositResponse createWorldExperienceRewardDeposit(experienceId)
+> CreateWorldExperienceRewardDepositResponse createWorldExperienceRewardDeposit(experienceId, createWorldExperienceRewardDepositRequest)
 
 Move available Crossly Carnival earnings into the pool ($1-$10,000). Owner only; idempotent on idempotencyKey.
 
@@ -126,8 +128,9 @@ Move available Crossly Carnival earnings into the pool ($1-$10,000). Owner only;
 
 val apiInstance = WorldsRewardsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceRewardDepositRequest : CreateWorldExperienceRewardDepositRequest =  // CreateWorldExperienceRewardDepositRequest | 
 try {
-    val result : CreateWorldExperienceRewardDepositResponse = apiInstance.createWorldExperienceRewardDeposit(experienceId)
+    val result : CreateWorldExperienceRewardDepositResponse = apiInstance.createWorldExperienceRewardDeposit(experienceId, createWorldExperienceRewardDepositRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsRewardsApi#createWorldExperienceRewardDeposit")
@@ -143,6 +146,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceRewardDepositRequest** | **CreateWorldExperienceRewardDepositRequest**|  | [optional]
 
 ### Return type
 
@@ -156,12 +160,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceRewardTopup"></a>
 # **createWorldExperienceRewardTopup**
-> CreateWorldExperienceRewardTopupResponse createWorldExperienceRewardTopup(experienceId)
+> CreateWorldExperienceRewardTopupResponse createWorldExperienceRewardTopup(experienceId, createFundingDrawQuoteRequest)
 
 Open a card top-up ($5-$10,000 into the pool; the 2.9% + 30¢ card fee is added on top). Returns checkoutUrl, where the owner pays with Crossly checkout; the pool is credited once when the payment lands. Owner only.
 
@@ -173,8 +177,9 @@ Open a card top-up ($5-$10,000 into the pool; the 2.9% + 30¢ card fee is added 
 
 val apiInstance = WorldsRewardsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createFundingDrawQuoteRequest : CreateFundingDrawQuoteRequest =  // CreateFundingDrawQuoteRequest | 
 try {
-    val result : CreateWorldExperienceRewardTopupResponse = apiInstance.createWorldExperienceRewardTopup(experienceId)
+    val result : CreateWorldExperienceRewardTopupResponse = apiInstance.createWorldExperienceRewardTopup(experienceId, createFundingDrawQuoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsRewardsApi#createWorldExperienceRewardTopup")
@@ -190,6 +195,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createFundingDrawQuoteRequest** | **CreateFundingDrawQuoteRequest**|  | [optional]
 
 ### Return type
 
@@ -203,7 +209,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldRewardTopupCancel"></a>
@@ -349,7 +355,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperienceRewardGrants"></a>
 # **listWorldExperienceRewardGrants**
-> ListWorldExperienceRewardGrantsResponse listWorldExperienceRewardGrants(experienceId)
+> ListWorldExperienceRewardGrantsResponse listWorldExperienceRewardGrants(experienceId, cursor, limit, sub)
 
 Every grant, newest first: reward, player sub, amount, cost, status. Cursor-paged; ?sub&#x3D; for one player.
 
@@ -361,8 +367,11 @@ Every grant, newest first: reward, player sub, amount, cost, status. Cursor-page
 
 val apiInstance = WorldsRewardsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val cursor : kotlin.String = cursor_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val sub : kotlin.String = sub_example // kotlin.String | 
 try {
-    val result : ListWorldExperienceRewardGrantsResponse = apiInstance.listWorldExperienceRewardGrants(experienceId)
+    val result : ListWorldExperienceRewardGrantsResponse = apiInstance.listWorldExperienceRewardGrants(experienceId, cursor, limit, sub)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsRewardsApi#listWorldExperienceRewardGrants")
@@ -378,6 +387,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **cursor** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **sub** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -396,7 +408,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperienceRewardLedger"></a>
 # **listWorldExperienceRewardLedger**
-> ListWorldExperienceRewardLedgerResponse listWorldExperienceRewardLedger(experienceId)
+> ListWorldExperienceRewardLedgerResponse listWorldExperienceRewardLedger(experienceId, cursor, limit)
 
 The pool&#39;s own ledger: deposits, grant draw-downs, refunds. Cursor-paged.
 
@@ -408,8 +420,10 @@ The pool&#39;s own ledger: deposits, grant draw-downs, refunds. Cursor-paged.
 
 val apiInstance = WorldsRewardsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val cursor : kotlin.String = cursor_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWorldExperienceRewardLedgerResponse = apiInstance.listWorldExperienceRewardLedger(experienceId)
+    val result : ListWorldExperienceRewardLedgerResponse = apiInstance.listWorldExperienceRewardLedger(experienceId, cursor, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsRewardsApi#listWorldExperienceRewardLedger")
@@ -425,6 +439,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **cursor** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -490,7 +506,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldExperienceRewardDefinition"></a>
 # **updateWorldExperienceRewardDefinition**
-> CreateWorldExperienceRewardDefinitionResponse updateWorldExperienceRewardDefinition(experienceId, rewardId)
+> CreateWorldExperienceRewardDefinitionResponse updateWorldExperienceRewardDefinition(experienceId, rewardId, updateWorldExperienceRewardDefinitionRequest)
 
 Edit a reward: name, description, image, amount, per-player daily cap, on/off. Key and kind never change.
 
@@ -503,8 +519,9 @@ Edit a reward: name, description, image, amount, per-player daily cap, on/off. K
 val apiInstance = WorldsRewardsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val rewardId : kotlin.String = rewardId_example // kotlin.String | 
+val updateWorldExperienceRewardDefinitionRequest : UpdateWorldExperienceRewardDefinitionRequest =  // UpdateWorldExperienceRewardDefinitionRequest | 
 try {
-    val result : CreateWorldExperienceRewardDefinitionResponse = apiInstance.updateWorldExperienceRewardDefinition(experienceId, rewardId)
+    val result : CreateWorldExperienceRewardDefinitionResponse = apiInstance.updateWorldExperienceRewardDefinition(experienceId, rewardId, updateWorldExperienceRewardDefinitionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsRewardsApi#updateWorldExperienceRewardDefinition")
@@ -521,6 +538,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **rewardId** | **kotlin.String**|  |
+ **updateWorldExperienceRewardDefinitionRequest** | **UpdateWorldExperienceRewardDefinitionRequest**|  | [optional]
 
 ### Return type
 
@@ -534,12 +552,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceRewardPool"></a>
 # **updateWorldExperienceRewardPool**
-> UpdateWorldExperienceRewardPoolResponse updateWorldExperienceRewardPool(experienceId)
+> UpdateWorldExperienceRewardPoolResponse updateWorldExperienceRewardPool(experienceId, updateWorldExperienceRewardPoolRequest)
 
 Set the pool&#39;s daily caps: total value per day, value and grant count per player per day.
 
@@ -551,8 +569,9 @@ Set the pool&#39;s daily caps: total value per day, value and grant count per pl
 
 val apiInstance = WorldsRewardsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val updateWorldExperienceRewardPoolRequest : UpdateWorldExperienceRewardPoolRequest =  // UpdateWorldExperienceRewardPoolRequest | 
 try {
-    val result : UpdateWorldExperienceRewardPoolResponse = apiInstance.updateWorldExperienceRewardPool(experienceId)
+    val result : UpdateWorldExperienceRewardPoolResponse = apiInstance.updateWorldExperienceRewardPool(experienceId, updateWorldExperienceRewardPoolRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsRewardsApi#updateWorldExperienceRewardPool")
@@ -568,6 +587,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **updateWorldExperienceRewardPoolRequest** | **UpdateWorldExperienceRewardPoolRequest**|  | [optional]
 
 ### Return type
 
@@ -581,6 +601,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

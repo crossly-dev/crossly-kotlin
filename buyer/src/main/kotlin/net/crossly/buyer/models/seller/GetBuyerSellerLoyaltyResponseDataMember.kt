@@ -39,6 +39,7 @@ import com.squareup.moshi.Json
  * @param tier 
  * @param next 
  * @param graceUntil 
+ * @param id 
  */
 
 data class GetBuyerSellerLoyaltyResponseDataMember (
@@ -65,7 +66,10 @@ data class GetBuyerSellerLoyaltyResponseDataMember (
     val next: GetBuyerSellerLoyaltyResponseDataMemberNext? = null,
 
     @Json(name = "graceUntil")
-    val graceUntil: kotlin.String? = null
+    val graceUntil: kotlin.String? = null,
+
+    @Json(name = "id")
+    val id: kotlin.String? = null
 
 )
 

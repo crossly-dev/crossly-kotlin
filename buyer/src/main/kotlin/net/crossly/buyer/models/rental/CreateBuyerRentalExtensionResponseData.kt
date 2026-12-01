@@ -29,7 +29,9 @@ import com.squareup.moshi.Json
  * @param extensionId 
  * @param status 
  * @param cents 
+ * @param freeDays 
  * @param clientSecret 
+ * @param note 
  */
 
 data class CreateBuyerRentalExtensionResponseData (
@@ -43,8 +45,14 @@ data class CreateBuyerRentalExtensionResponseData (
     @Json(name = "cents")
     val cents: java.math.BigDecimal,
 
+    @Json(name = "freeDays")
+    val freeDays: java.math.BigDecimal,
+
     @Json(name = "clientSecret")
-    val clientSecret: kotlin.Any? = null
+    val clientSecret: kotlin.Any? = null,
+
+    @Json(name = "note")
+    val note: kotlin.String? = null
 
 )
 

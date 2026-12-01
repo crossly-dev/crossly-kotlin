@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,14 +23,20 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.dao.CreateDaoProposalFinaliseResponse
+import net.crossly.models.dao.CreateDaoProposalOpenRequest
 import net.crossly.models.dao.CreateDaoProposalOpenResponse
+import net.crossly.models.dao.CreateDaoProposalRequest
 import net.crossly.models.dao.CreateDaoProposalResponse
+import net.crossly.models.dao.CreateDaoProposalVetoRequest
 import net.crossly.models.dao.CreateDaoProposalVetoResponse
+import net.crossly.models.dao.CreateDaoProposalVoteRequest
 import net.crossly.models.dao.CreateDaoProposalVoteResponse
 import net.crossly.models.dao.DeleteDaoProposalResponse
 import net.crossly.models.common.Error
 import net.crossly.models.dao.GetDaoProposalTallyResponse
+import net.crossly.models.dao.GetDaoSubjectParticipationResponse
 import net.crossly.models.dao.ListDaoProposalsResponse
+import net.crossly.models.common.SubjectIdRequest
 
 import com.squareup.moshi.Json
 
@@ -58,6 +64,7 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Raise a proposal. Starts as a draft.
     * Requires staked CBX above &#x60;minProposeWeight&#x60;, and one in-flight proposal at a time. The limits bound a denial of ATTENTION rather than of service — attention is the resource a DAO actually runs on. &#x60;beneficiaryKind&#x60; is a CLOSED set and there is deliberately no stakers, holders, airdrop or distribution option. A proposal whose beneficiaries are the voters would be a self-payment, and a distribution decided by its own recipients is a dividend whatever it is called. The DAO decides WHAT to fund, never WHO gets paid. A &#x60;policy&#x60; proposal requests no funds and must omit the amount; every other kind must supply one. proposalKind (default spend) raises a Crossly Funding pool proposal instead: pool_allocation (beneficiary funding_pool, an amount), pool_parameter, spend_category or supplier_allowlist (beneficiary policy, with params). A passed pool proposal is applied by the operator; it never pays the voters.
+    * @param createDaoProposalRequest  
     * @return CreateDaoProposalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -67,8 +74,8 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createDaoProposal() : CreateDaoProposalResponse {
-        val localVarResponse = createDaoProposalWithHttpInfo()
+    fun createDaoProposal(createDaoProposalRequest: CreateDaoProposalRequest) : CreateDaoProposalResponse {
+        val localVarResponse = createDaoProposalWithHttpInfo(createDaoProposalRequest = createDaoProposalRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDaoProposalResponse
@@ -88,16 +95,17 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Raise a proposal. Starts as a draft.
     * Requires staked CBX above &#x60;minProposeWeight&#x60;, and one in-flight proposal at a time. The limits bound a denial of ATTENTION rather than of service — attention is the resource a DAO actually runs on. &#x60;beneficiaryKind&#x60; is a CLOSED set and there is deliberately no stakers, holders, airdrop or distribution option. A proposal whose beneficiaries are the voters would be a self-payment, and a distribution decided by its own recipients is a dividend whatever it is called. The DAO decides WHAT to fund, never WHO gets paid. A &#x60;policy&#x60; proposal requests no funds and must omit the amount; every other kind must supply one. proposalKind (default spend) raises a Crossly Funding pool proposal instead: pool_allocation (beneficiary funding_pool, an amount), pool_parameter, spend_category or supplier_allowlist (beneficiary policy, with params). A passed pool proposal is applied by the operator; it never pays the voters.
+    * @param createDaoProposalRequest  
     * @return ApiResponse<CreateDaoProposalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createDaoProposalWithHttpInfo() : ApiResponse<CreateDaoProposalResponse?> {
-        val localVariableConfig = createDaoProposalRequestConfig()
+    fun createDaoProposalWithHttpInfo(createDaoProposalRequest: CreateDaoProposalRequest) : ApiResponse<CreateDaoProposalResponse?> {
+        val localVariableConfig = createDaoProposalRequestConfig(createDaoProposalRequest = createDaoProposalRequest)
 
-        return request<Unit, CreateDaoProposalResponse>(
+        return request<CreateDaoProposalRequest, CreateDaoProposalResponse>(
             localVariableConfig
         )
     }
@@ -105,12 +113,14 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createDaoProposal
     *
+    * @param createDaoProposalRequest  
     * @return RequestConfig
     */
-    fun createDaoProposalRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createDaoProposalRequestConfig(createDaoProposalRequest: CreateDaoProposalRequest) : RequestConfig<CreateDaoProposalRequest> {
+        val localVariableBody = createDaoProposalRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -196,6 +206,7 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Put your draft to a vote. Snapshots voting power.
     * ONLY THE PROPOSER may open their own draft. Opening puts something to a binding vote in somebody&#39;s name, and authorship and that decision both belong to them. Opening writes a per-subject voting-power snapshot and freezes the quorum denominator. Nothing recomputes either afterwards, which is what stops acquire-vote-sell. Refuses when nobody holds enough staked CBX to vote — opening then would guarantee a failed quorum, waste a week and read as the feature being broken.
     * @param id  
+    * @param createDaoProposalOpenRequest  
     * @return CreateDaoProposalOpenResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -205,8 +216,8 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createDaoProposalOpen(id: kotlin.String) : CreateDaoProposalOpenResponse {
-        val localVarResponse = createDaoProposalOpenWithHttpInfo(id = id)
+    fun createDaoProposalOpen(id: kotlin.String, createDaoProposalOpenRequest: CreateDaoProposalOpenRequest) : CreateDaoProposalOpenResponse {
+        val localVarResponse = createDaoProposalOpenWithHttpInfo(id = id, createDaoProposalOpenRequest = createDaoProposalOpenRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDaoProposalOpenResponse
@@ -227,16 +238,17 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Put your draft to a vote. Snapshots voting power.
     * ONLY THE PROPOSER may open their own draft. Opening puts something to a binding vote in somebody&#39;s name, and authorship and that decision both belong to them. Opening writes a per-subject voting-power snapshot and freezes the quorum denominator. Nothing recomputes either afterwards, which is what stops acquire-vote-sell. Refuses when nobody holds enough staked CBX to vote — opening then would guarantee a failed quorum, waste a week and read as the feature being broken.
     * @param id  
+    * @param createDaoProposalOpenRequest  
     * @return ApiResponse<CreateDaoProposalOpenResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createDaoProposalOpenWithHttpInfo(id: kotlin.String) : ApiResponse<CreateDaoProposalOpenResponse?> {
-        val localVariableConfig = createDaoProposalOpenRequestConfig(id = id)
+    fun createDaoProposalOpenWithHttpInfo(id: kotlin.String, createDaoProposalOpenRequest: CreateDaoProposalOpenRequest) : ApiResponse<CreateDaoProposalOpenResponse?> {
+        val localVariableConfig = createDaoProposalOpenRequestConfig(id = id, createDaoProposalOpenRequest = createDaoProposalOpenRequest)
 
-        return request<Unit, CreateDaoProposalOpenResponse>(
+        return request<CreateDaoProposalOpenRequest, CreateDaoProposalOpenResponse>(
             localVariableConfig
         )
     }
@@ -245,12 +257,14 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createDaoProposalOpen
     *
     * @param id  
+    * @param createDaoProposalOpenRequest  
     * @return RequestConfig
     */
-    fun createDaoProposalOpenRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createDaoProposalOpenRequestConfig(id: kotlin.String, createDaoProposalOpenRequest: CreateDaoProposalOpenRequest) : RequestConfig<CreateDaoProposalOpenRequest> {
+        val localVariableBody = createDaoProposalOpenRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -266,6 +280,7 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Operator block. There is no matching power to PASS.
     * DELIBERATELY ASYMMETRIC. A veto exists for the illegal and the ruinous — funding something unlawful, or emptying the pool in a week. A power to pass would make every vote advisory theatre, because the outcome would always be whatever the operator preferred. An operator who can only say no cannot manufacture an outcome. The reason is MANDATORY and stored: an unexplained veto is indistinguishable from disliking the result, which is exactly what would destroy confidence in the mechanism. Expect it to be read.
     * @param id  
+    * @param createDaoProposalVetoRequest  
     * @return CreateDaoProposalVetoResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -275,8 +290,8 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createDaoProposalVeto(id: kotlin.String) : CreateDaoProposalVetoResponse {
-        val localVarResponse = createDaoProposalVetoWithHttpInfo(id = id)
+    fun createDaoProposalVeto(id: kotlin.String, createDaoProposalVetoRequest: CreateDaoProposalVetoRequest) : CreateDaoProposalVetoResponse {
+        val localVarResponse = createDaoProposalVetoWithHttpInfo(id = id, createDaoProposalVetoRequest = createDaoProposalVetoRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDaoProposalVetoResponse
@@ -297,16 +312,17 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Operator block. There is no matching power to PASS.
     * DELIBERATELY ASYMMETRIC. A veto exists for the illegal and the ruinous — funding something unlawful, or emptying the pool in a week. A power to pass would make every vote advisory theatre, because the outcome would always be whatever the operator preferred. An operator who can only say no cannot manufacture an outcome. The reason is MANDATORY and stored: an unexplained veto is indistinguishable from disliking the result, which is exactly what would destroy confidence in the mechanism. Expect it to be read.
     * @param id  
+    * @param createDaoProposalVetoRequest  
     * @return ApiResponse<CreateDaoProposalVetoResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createDaoProposalVetoWithHttpInfo(id: kotlin.String) : ApiResponse<CreateDaoProposalVetoResponse?> {
-        val localVariableConfig = createDaoProposalVetoRequestConfig(id = id)
+    fun createDaoProposalVetoWithHttpInfo(id: kotlin.String, createDaoProposalVetoRequest: CreateDaoProposalVetoRequest) : ApiResponse<CreateDaoProposalVetoResponse?> {
+        val localVariableConfig = createDaoProposalVetoRequestConfig(id = id, createDaoProposalVetoRequest = createDaoProposalVetoRequest)
 
-        return request<Unit, CreateDaoProposalVetoResponse>(
+        return request<CreateDaoProposalVetoRequest, CreateDaoProposalVetoResponse>(
             localVariableConfig
         )
     }
@@ -315,12 +331,14 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createDaoProposalVeto
     *
     * @param id  
+    * @param createDaoProposalVetoRequest  
     * @return RequestConfig
     */
-    fun createDaoProposalVetoRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createDaoProposalVetoRequestConfig(id: kotlin.String, createDaoProposalVetoRequest: CreateDaoProposalVetoRequest) : RequestConfig<CreateDaoProposalVetoRequest> {
+        val localVariableBody = createDaoProposalVetoRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -336,6 +354,7 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Cast or change a vote while the window is open.
     * Weight comes from the snapshot taken when the proposal opened, so staking afterwards grants no vote on it. Changing your mind is an UPDATE, not a second vote — a unique index makes double-counting impossible even if this logic were wrong. ABSTAIN counts toward turnout and not toward approval, which is the whole reason to offer it: it lets you help a proposal clear quorum without taking a side.
     * @param id  
+    * @param createDaoProposalVoteRequest  
     * @return CreateDaoProposalVoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -345,8 +364,8 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createDaoProposalVote(id: kotlin.String) : CreateDaoProposalVoteResponse {
-        val localVarResponse = createDaoProposalVoteWithHttpInfo(id = id)
+    fun createDaoProposalVote(id: kotlin.String, createDaoProposalVoteRequest: CreateDaoProposalVoteRequest) : CreateDaoProposalVoteResponse {
+        val localVarResponse = createDaoProposalVoteWithHttpInfo(id = id, createDaoProposalVoteRequest = createDaoProposalVoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDaoProposalVoteResponse
@@ -367,16 +386,17 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Cast or change a vote while the window is open.
     * Weight comes from the snapshot taken when the proposal opened, so staking afterwards grants no vote on it. Changing your mind is an UPDATE, not a second vote — a unique index makes double-counting impossible even if this logic were wrong. ABSTAIN counts toward turnout and not toward approval, which is the whole reason to offer it: it lets you help a proposal clear quorum without taking a side.
     * @param id  
+    * @param createDaoProposalVoteRequest  
     * @return ApiResponse<CreateDaoProposalVoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createDaoProposalVoteWithHttpInfo(id: kotlin.String) : ApiResponse<CreateDaoProposalVoteResponse?> {
-        val localVariableConfig = createDaoProposalVoteRequestConfig(id = id)
+    fun createDaoProposalVoteWithHttpInfo(id: kotlin.String, createDaoProposalVoteRequest: CreateDaoProposalVoteRequest) : ApiResponse<CreateDaoProposalVoteResponse?> {
+        val localVariableConfig = createDaoProposalVoteRequestConfig(id = id, createDaoProposalVoteRequest = createDaoProposalVoteRequest)
 
-        return request<Unit, CreateDaoProposalVoteResponse>(
+        return request<CreateDaoProposalVoteRequest, CreateDaoProposalVoteResponse>(
             localVariableConfig
         )
     }
@@ -385,12 +405,14 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createDaoProposalVote
     *
     * @param id  
+    * @param createDaoProposalVoteRequest  
     * @return RequestConfig
     */
-    fun createDaoProposalVoteRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createDaoProposalVoteRequestConfig(id: kotlin.String, createDaoProposalVoteRequest: CreateDaoProposalVoteRequest) : RequestConfig<CreateDaoProposalVoteRequest> {
+        val localVariableBody = createDaoProposalVoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -406,6 +428,7 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Withdraw your own DRAFT.
     * Drafts only. Withdrawing an OPEN proposal would discard votes already cast, which is the proposer overruling the electorate — the thing the whole mechanism exists to prevent. An open proposal runs its window and gets a result. This exists so the one-in-flight limit is not a trap: without it a typo would lock somebody out of governance until the draft expired.
     * @param id  
+    * @param subjectIdRequest  (optional)
     * @return DeleteDaoProposalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -415,8 +438,8 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteDaoProposal(id: kotlin.String) : DeleteDaoProposalResponse {
-        val localVarResponse = deleteDaoProposalWithHttpInfo(id = id)
+    fun deleteDaoProposal(id: kotlin.String, subjectIdRequest: SubjectIdRequest? = null) : DeleteDaoProposalResponse {
+        val localVarResponse = deleteDaoProposalWithHttpInfo(id = id, subjectIdRequest = subjectIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteDaoProposalResponse
@@ -437,16 +460,17 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Withdraw your own DRAFT.
     * Drafts only. Withdrawing an OPEN proposal would discard votes already cast, which is the proposer overruling the electorate — the thing the whole mechanism exists to prevent. An open proposal runs its window and gets a result. This exists so the one-in-flight limit is not a trap: without it a typo would lock somebody out of governance until the draft expired.
     * @param id  
+    * @param subjectIdRequest  (optional)
     * @return ApiResponse<DeleteDaoProposalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteDaoProposalWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteDaoProposalResponse?> {
-        val localVariableConfig = deleteDaoProposalRequestConfig(id = id)
+    fun deleteDaoProposalWithHttpInfo(id: kotlin.String, subjectIdRequest: SubjectIdRequest? = null) : ApiResponse<DeleteDaoProposalResponse?> {
+        val localVariableConfig = deleteDaoProposalRequestConfig(id = id, subjectIdRequest = subjectIdRequest)
 
-        return request<Unit, DeleteDaoProposalResponse>(
+        return request<SubjectIdRequest, DeleteDaoProposalResponse>(
             localVariableConfig
         )
     }
@@ -455,12 +479,14 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation deleteDaoProposal
     *
     * @param id  
+    * @param subjectIdRequest  (optional)
     * @return RequestConfig
     */
-    fun deleteDaoProposalRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun deleteDaoProposalRequestConfig(id: kotlin.String, subjectIdRequest: SubjectIdRequest? = null) : RequestConfig<SubjectIdRequest> {
+        val localVariableBody = subjectIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -543,8 +569,94 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+    * One holder&#39;s participation: votes, voting power over time, share.
+    * Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
+    * @param subjectId  
+    * @return GetDaoSubjectParticipationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getDaoSubjectParticipation(subjectId: kotlin.String) : GetDaoSubjectParticipationResponse {
+        val localVarResponse = getDaoSubjectParticipationWithHttpInfo(subjectId = subjectId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDaoSubjectParticipationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One holder&#39;s participation: votes, voting power over time, share.
+    * Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
+    * @param subjectId  
+    * @return ApiResponse<GetDaoSubjectParticipationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getDaoSubjectParticipationWithHttpInfo(subjectId: kotlin.String) : ApiResponse<GetDaoSubjectParticipationResponse?> {
+        val localVariableConfig = getDaoSubjectParticipationRequestConfig(subjectId = subjectId)
+
+        return request<Unit, GetDaoSubjectParticipationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getDaoSubjectParticipation
+    *
+    * @param subjectId  
+    * @return RequestConfig
+    */
+    fun getDaoSubjectParticipationRequestConfig(subjectId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/dao/subjects/{subjectId}/participation".replace("{"+"subjectId"+"}", "$subjectId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listDaoProposals(val value: kotlin.String) {
+         @Json(name = "expired") EXPIRED("expired"),
+         @Json(name = "draft") DRAFT("draft"),
+         @Json(name = "open") OPEN("open"),
+         @Json(name = "rejected") REJECTED("rejected"),
+         @Json(name = "passed") PASSED("passed"),
+         @Json(name = "vetoed") VETOED("vetoed"),
+         @Json(name = "executed") EXECUTED("executed"),
+         ;
+     }
+
+    /**
     * The proposal queue.
     * Staked CBX decides what the events pool funds. Voting power is size x tenure — the same weighting the earn multiplier uses — and it is SNAPSHOTTED when a proposal opens, so staking after seeing one grants no vote on it. &#x60;totalVotingPower&#x60; is the frozen quorum denominator; recomputing it would let somebody move the bar after votes were cast. Amounts are strings of base units.
+    * @param status  (optional)
+    * @param limit  (optional)
     * @return ListDaoProposalsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -554,8 +666,8 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listDaoProposals() : ListDaoProposalsResponse {
-        val localVarResponse = listDaoProposalsWithHttpInfo()
+    fun listDaoProposals(status: Status_listDaoProposals? = null, limit: java.math.BigDecimal? = null) : ListDaoProposalsResponse {
+        val localVarResponse = listDaoProposalsWithHttpInfo(status = status, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListDaoProposalsResponse
@@ -575,14 +687,16 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * The proposal queue.
     * Staked CBX decides what the events pool funds. Voting power is size x tenure — the same weighting the earn multiplier uses — and it is SNAPSHOTTED when a proposal opens, so staking after seeing one grants no vote on it. &#x60;totalVotingPower&#x60; is the frozen quorum denominator; recomputing it would let somebody move the bar after votes were cast. Amounts are strings of base units.
+    * @param status  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListDaoProposalsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listDaoProposalsWithHttpInfo() : ApiResponse<ListDaoProposalsResponse?> {
-        val localVariableConfig = listDaoProposalsRequestConfig()
+    fun listDaoProposalsWithHttpInfo(status: Status_listDaoProposals? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListDaoProposalsResponse?> {
+        val localVariableConfig = listDaoProposalsRequestConfig(status = status, limit = limit)
 
         return request<Unit, ListDaoProposalsResponse>(
             localVariableConfig
@@ -592,11 +706,21 @@ class DAOApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listDaoProposals
     *
+    * @param status  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listDaoProposalsRequestConfig() : RequestConfig<Unit> {
+    fun listDaoProposalsRequestConfig(status: Status_listDaoProposals? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 

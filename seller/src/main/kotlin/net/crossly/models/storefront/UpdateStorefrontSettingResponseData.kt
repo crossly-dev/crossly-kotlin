@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,8 +31,8 @@ import com.squareup.moshi.Json
  *
  * @param storePolicies 
  * @param updatedAt 
- * @param published 
  * @param storefrontId 
+ * @param published 
  * @param bundleDiscountBps 
  * @param acceptsCustomOrders 
  * @param matchOwnPrices 
@@ -56,15 +56,12 @@ import com.squareup.moshi.Json
  * @param bio 
  * @param tagline 
  * @param bannerImageUrl 
- * @param returnPresetId 
- * @param shippingPresetId 
- * @param paymentPresetId 
- * @param customDomain 
+ * @param shipFromZip 
  * @param featuredListingIds 
  * @param shipFromCity 
  * @param shipFromState 
- * @param shipFromZip 
  * @param shipFromCountry 
+ * @param customDomain 
  * @param customDomainVerifiedAt 
  * @param logoImageUrl 
  * @param seoTitle 
@@ -80,6 +77,9 @@ import com.squareup.moshi.Json
  * @param returnCountry 
  * @param shipFromAddressId 
  * @param returnAddressId 
+ * @param shippingPresetId 
+ * @param returnPresetId 
+ * @param paymentPresetId 
  * @param sitePublishedAt 
  * @param siteDraftUpdatedAt 
  * @param tradeSitePublishedAt 
@@ -94,11 +94,11 @@ data class UpdateStorefrontSettingResponseData (
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
 
-    @Json(name = "published")
-    val published: kotlin.Boolean,
-
     @Json(name = "storefrontId")
     val storefrontId: kotlin.String,
+
+    @Json(name = "published")
+    val published: kotlin.Boolean,
 
     @Json(name = "bundleDiscountBps")
     val bundleDiscountBps: java.math.BigDecimal,
@@ -169,17 +169,8 @@ data class UpdateStorefrontSettingResponseData (
     @Json(name = "bannerImageUrl")
     val bannerImageUrl: kotlin.String? = null,
 
-    @Json(name = "returnPresetId")
-    val returnPresetId: kotlin.String? = null,
-
-    @Json(name = "shippingPresetId")
-    val shippingPresetId: kotlin.String? = null,
-
-    @Json(name = "paymentPresetId")
-    val paymentPresetId: kotlin.String? = null,
-
-    @Json(name = "customDomain")
-    val customDomain: kotlin.String? = null,
+    @Json(name = "shipFromZip")
+    val shipFromZip: kotlin.String? = null,
 
     @Json(name = "featuredListingIds")
     val featuredListingIds: kotlin.collections.List<kotlin.String>? = null,
@@ -190,11 +181,11 @@ data class UpdateStorefrontSettingResponseData (
     @Json(name = "shipFromState")
     val shipFromState: kotlin.String? = null,
 
-    @Json(name = "shipFromZip")
-    val shipFromZip: kotlin.String? = null,
-
     @Json(name = "shipFromCountry")
     val shipFromCountry: kotlin.String? = null,
+
+    @Json(name = "customDomain")
+    val customDomain: kotlin.String? = null,
 
     @Json(name = "customDomainVerifiedAt")
     val customDomainVerifiedAt: java.time.OffsetDateTime? = null,
@@ -240,6 +231,15 @@ data class UpdateStorefrontSettingResponseData (
 
     @Json(name = "returnAddressId")
     val returnAddressId: kotlin.String? = null,
+
+    @Json(name = "shippingPresetId")
+    val shippingPresetId: kotlin.String? = null,
+
+    @Json(name = "returnPresetId")
+    val returnPresetId: kotlin.String? = null,
+
+    @Json(name = "paymentPresetId")
+    val paymentPresetId: kotlin.String? = null,
 
     @Json(name = "sitePublishedAt")
     val sitePublishedAt: java.time.OffsetDateTime? = null,

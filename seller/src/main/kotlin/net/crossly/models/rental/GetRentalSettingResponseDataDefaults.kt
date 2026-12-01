@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,6 +28,7 @@ import net.crossly.models.rental.GetRentalSettingResponseDataDefaultsExtensions
 import net.crossly.models.rental.GetRentalSettingResponseDataDefaultsLastMinute
 import net.crossly.models.rental.GetRentalSettingResponseDataDefaultsLateEscalation
 import net.crossly.models.rental.GetRentalSettingResponseDataDefaultsLengthDiscounts
+import net.crossly.models.rental.GetRentalSettingResponseDataDefaultsPhotosBack
 import net.crossly.models.rental.GetRentalSettingResponseDataDefaultsPhotosOut
 import net.crossly.models.rental.GetRentalSettingResponseDataDefaultsPickup
 import net.crossly.models.rental.GetRentalSettingResponseDataDefaultsSeasonal
@@ -75,6 +76,7 @@ import com.squareup.moshi.Json
  * @param photosOut 
  * @param photosArrival 
  * @param photosReturn 
+ * @param photosBack 
  * @param checklist A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\").
  * @param extensions 
  * @param buyout 
@@ -210,6 +212,9 @@ data class GetRentalSettingResponseDataDefaults (
     @Json(name = "photosReturn")
     val photosReturn: kotlin.Boolean? = null,
 
+    @Json(name = "photosBack")
+    val photosBack: GetRentalSettingResponseDataDefaultsPhotosBack? = null,
+
     /* A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\"). */
     @Json(name = "checklist")
     val checklist: kotlin.collections.List<kotlin.String>? = null,
@@ -262,11 +267,11 @@ data class GetRentalSettingResponseDataDefaults (
     /**
      * 
      *
-     * Values: APPROVAL,INSTANT
+     * Values: INSTANT,APPROVAL
      */
     enum class Approval(val value: kotlin.String) {
-        @Json(name = "approval") APPROVAL("approval"),
-        @Json(name = "instant") INSTANT("instant");
+        @Json(name = "instant") INSTANT("instant"),
+        @Json(name = "approval") APPROVAL("approval");
     }
 }
 

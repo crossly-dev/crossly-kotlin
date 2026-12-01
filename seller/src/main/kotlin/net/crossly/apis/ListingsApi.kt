@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,76 +23,205 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.ai.CreateAiDetectionDisputeResponse
+import net.crossly.models.ai.CreateAiExtractReceiptResponse
+import net.crossly.models.event.CreateEventRequest
+import net.crossly.models.inventory.CreateInventoryCsvExportRequest
+import net.crossly.models.listing.CreateListingBulkAttachShowResponse
+import net.crossly.models.listing.CreateListingBulkAutomationResponse
+import net.crossly.models.listing.CreateListingBulkCrosspostPreflightRequest
+import net.crossly.models.listing.CreateListingBulkCrosspostPreflightResponse
+import net.crossly.models.listing.CreateListingBulkCrosspostRequest
+import net.crossly.models.listing.CreateListingBulkCrosspostResponse
+import net.crossly.models.listing.CreateListingBulkDeleteRequest
 import net.crossly.models.listing.CreateListingBulkDeleteResponse
 import net.crossly.models.listing.CreateListingBulkDelistPreviewResponse
+import net.crossly.models.listing.CreateListingBulkDuplicateRequest
+import net.crossly.models.listing.CreateListingBulkDuplicateResponse
 import net.crossly.models.listing.CreateListingBulkHardDeleteResponse
+import net.crossly.models.listing.CreateListingBulkRelistRequest
+import net.crossly.models.listing.CreateListingBulkRequest
 import net.crossly.models.listing.CreateListingBulkResponse
+import net.crossly.models.listing.CreateListingBulkUpdatePreviewRequest
+import net.crossly.models.listing.CreateListingBulkUpdatePreviewResponse
+import net.crossly.models.listing.CreateListingBulkUpdateRequest
 import net.crossly.models.listing.CreateListingBulkUpdateResponse
+import net.crossly.models.listing.CreateListingByIdRequest
 import net.crossly.models.listing.CreateListingByIdResponse
+import net.crossly.models.listing.CreateListingChangeSetRevertResponse
+import net.crossly.models.listing.CreateListingCheckDuplicateRequest
 import net.crossly.models.listing.CreateListingCheckDuplicateResponse
 import net.crossly.models.listing.CreateListingCombineResponse
+import net.crossly.models.listing.CreateListingCsvImportCommitRequest
+import net.crossly.models.listing.CreateListingCsvImportCommitResponse
+import net.crossly.models.listing.CreateListingCsvImportValidateResponse
+import net.crossly.models.listing.CreateListingDelistOutcomeRetryRequest
+import net.crossly.models.listing.CreateListingDelistOutcomeRetryResponse
+import net.crossly.models.listing.CreateListingDiscrepancyResolveRequest
 import net.crossly.models.listing.CreateListingDiscrepancyResolveResponse
+import net.crossly.models.listing.CreateListingDuplicateRequest
+import net.crossly.models.listing.CreateListingDuplicateResponse
+import net.crossly.models.listing.CreateListingImportByUrlRequest
 import net.crossly.models.listing.CreateListingImportByUrlResponse
+import net.crossly.models.listing.CreateListingIssueDismissRequest
+import net.crossly.models.listing.CreateListingIssueDismissResponse
+import net.crossly.models.listing.CreateListingIssueFixResponse
+import net.crossly.models.listing.CreateListingMagicFillRequest
 import net.crossly.models.listing.CreateListingMagicFillResponse
+import net.crossly.models.listing.CreateListingMarketplaceFitRequest
+import net.crossly.models.listing.CreateListingMarketplaceFitResponse
+import net.crossly.models.listing.CreateListingMergeRequest
 import net.crossly.models.listing.CreateListingMergeResponse
+import net.crossly.models.listing.CreateListingPhotoCleanupRequest
+import net.crossly.models.listing.CreateListingPhotoCleanupResponse
+import net.crossly.models.listing.CreateListingPhotoVariantRevertResponse
+import net.crossly.models.listing.CreateListingProposalApplyRequest
+import net.crossly.models.listing.CreateListingProposalApplyResponse
+import net.crossly.models.listing.CreateListingProposalRegenerateRequest
+import net.crossly.models.listing.CreateListingProposalRequest
+import net.crossly.models.listing.CreateListingPublishTaskDiscardResponse
+import net.crossly.models.listing.CreateListingPublishTaskRetryRequest
+import net.crossly.models.listing.CreateListingPublishTaskRetryResponse
+import net.crossly.models.listing.CreateListingRequest
 import net.crossly.models.listing.CreateListingResponse
+import net.crossly.models.listing.CreateListingScheduleRequest
+import net.crossly.models.listing.CreateListingScheduleResponse
+import net.crossly.models.listing.CreateListingSearchParseRequest
+import net.crossly.models.listing.CreateListingSearchParseResponse
+import net.crossly.models.listing.CreateListingTagBulkRequest
 import net.crossly.models.listing.CreateListingTagBulkResponse
+import net.crossly.models.listing.CreateListingTagRenameRequest
 import net.crossly.models.listing.CreateListingTagRenameResponse
+import net.crossly.models.listing.CreateListingUnscheduleRequest
+import net.crossly.models.listing.CreateListingUnscheduleResponse
+import net.crossly.models.listing.CreateListingWordCheckResponse
+import net.crossly.models.listing.CreateListingWordRuleResponse
+import net.crossly.models.live.CreateLiveDestinationRequest
+import net.crossly.models.live.CreateLiveStreamClipRequest
+import net.crossly.models.live.CreateLiveStreamClipResponse
 import net.crossly.models.live.CreateLiveStreamConnectionResponse
+import net.crossly.models.live.CreateLiveStreamNextLineupRequest
+import net.crossly.models.live.CreateLiveStreamNextLineupResponse
+import net.crossly.models.live.CreateLiveStreamRequest
 import net.crossly.models.passport.CreatePassportDraftCaptureLinkResponse
+import net.crossly.models.passport.CreatePassportDraftRequest
+import net.crossly.models.passport.CreatePassportPrintRequest
 import net.crossly.models.passport.CreatePassportPrintResponse
+import net.crossly.models.passport.CreatePassportRequest
+import net.crossly.models.passport.CreatePassportTagRequest
+import net.crossly.models.rental.CreateRentalBulkRentableRequest
 import net.crossly.models.rental.CreateRentalBulkRentableResponse
 import net.crossly.models.shop.CreateShopLimitRequestRequest
 import net.crossly.models.shop.CreateShopLimitRequestResponse
-import net.crossly.models.common.CreateStoryResponse
+import net.crossly.models.story.CreateStoryRequest
+import net.crossly.models.story.CreateStoryResponse
+import net.crossly.models.variation.CreateVariationGroupGenerateMatrixRequest
 import net.crossly.models.variation.CreateVariationGroupGenerateMatrixResponse
+import net.crossly.models.variation.CreateVariationGroupGenerateRequest
 import net.crossly.models.variation.CreateVariationGroupGenerateResponse
+import net.crossly.models.variation.CreateVariationGroupPublishRequest
 import net.crossly.models.variation.CreateVariationGroupPublishResponse
+import net.crossly.models.variation.CreateVariationGroupRequest
 import net.crossly.models.variation.CreateVariationGroupResponse
+import net.crossly.models.video.CreateVideoStudioFinalizeRequest
 import net.crossly.models.video.CreateVideoStudioFinalizeResponse
 import net.crossly.models.video.CreateVideoStudioUploadUrlResponse
 import net.crossly.models.event.DeleteEventResponse
 import net.crossly.models.listing.DeleteListingResponse
-import net.crossly.models.common.DeleteStoryResponse
+import net.crossly.models.listing.DeleteListingWordRuleResponse
+import net.crossly.models.live.DeleteLiveClipResponse
+import net.crossly.models.story.DeleteStoryResponse
+import net.crossly.models.common.EnabledRequest
 import net.crossly.models.common.Error
 import net.crossly.models.common.EventResponse
 import net.crossly.models.event.GetEventAnalyticResponse
+import net.crossly.models.listing.GetListingChangeSetResponse
+import net.crossly.models.listing.GetListingCsvColumnResponse
+import net.crossly.models.listing.GetListingDefaultResponse
 import net.crossly.models.listing.GetListingFacetResponse
+import net.crossly.models.listing.GetListingPhotoCleanupResponse
+import net.crossly.models.listing.GetListingReadinessResponse
 import net.crossly.models.listing.GetListingResponse
 import net.crossly.models.listing.GetListingSkuExistResponse
+import net.crossly.models.listing.GetListingWordRuleResponse
+import net.crossly.models.live.GetLiveDestinationResponse
+import net.crossly.models.live.GetLiveSettingResponse
+import net.crossly.models.live.GetLiveShowUpcomingResponse
+import net.crossly.models.live.GetLiveStreamAnalyticResponse
+import net.crossly.models.live.GetLiveStreamDestinationResponse
+import net.crossly.models.live.GetLiveStreamPromoteResponse
+import net.crossly.models.live.GetLiveStreamPromoteSettingResponse
 import net.crossly.models.live.GetLiveStreamRecapResponse
 import net.crossly.models.passport.GetPassportPrintResponse
 import net.crossly.models.passport.GetPassportResponse
 import net.crossly.models.common.GetPricingSettingResponse
 import net.crossly.models.common.GetPricingSoldCompResponse
+import net.crossly.models.rental.GetRentalPolicyResponse
 import net.crossly.models.rental.GetRentalSettingResponse
 import net.crossly.models.shop.GetShopLimitResponse
+import net.crossly.models.stockx.GetStockxCatalogResponse
+import net.crossly.models.stockx.GetStockxCatalogVariantMarketDataResponse
+import net.crossly.models.story.GetStoryAnalyticResponse
+import net.crossly.models.common.ListCalendarResponse
 import net.crossly.models.event.ListEventAttendeesResponse
 import net.crossly.models.event.ListEventsResponse
 import net.crossly.models.listing.ListListingAiDetectionsResponse
+import net.crossly.models.listing.ListListingChangeSetsResponse
+import net.crossly.models.listing.ListListingDelistOutcomesResponse
 import net.crossly.models.listing.ListListingDiscrepanciesResponse
 import net.crossly.models.listing.ListListingIdsResponse
+import net.crossly.models.listing.ListListingIssuesResponse
+import net.crossly.models.listing.ListListingProposalsResponse
+import net.crossly.models.listing.ListListingPublishTasksResponse
+import net.crossly.models.listing.ListListingRevisionsResponse
+import net.crossly.models.listing.ListListingScheduledResponse
 import net.crossly.models.listing.ListListingTagSuggestResponse
 import net.crossly.models.listing.ListListingTagsResponse
 import net.crossly.models.listing.ListListingsResponse
+import net.crossly.models.live.ListLiveStreamClipsResponse
 import net.crossly.models.live.ListLiveStreamsResponse
 import net.crossly.models.passport.ListPassportEventsResponse
 import net.crossly.models.passport.ListPassportPrintTargetsResponse
 import net.crossly.models.passport.ListPassportsResponse
 import net.crossly.models.rental.ListRentalOffersResponse
+import net.crossly.models.stockx.ListStockxCatalogVariantsResponse
 import net.crossly.models.common.ListStoriesResponse
+import net.crossly.models.story.ListStoryAutoResponse
+import net.crossly.models.common.ListingProposalResponse
+import net.crossly.models.common.LiveDestinationResponse
 import net.crossly.models.common.LiveStreamResponse
 import net.crossly.models.common.OkResponse
 import net.crossly.models.common.PassportDraftResponse
 import net.crossly.models.common.PassportResponse
-import net.crossly.models.group.UpdateGroupBuyResponse
+import net.crossly.models.event.UpdateEventRequest
+import net.crossly.models.common.UpdateHotspotRequest
 import net.crossly.models.common.UpdateHotspotResponse
+import net.crossly.models.listing.UpdateListingCsvPresetResponse
+import net.crossly.models.listing.UpdateListingCustomRequest
 import net.crossly.models.listing.UpdateListingCustomResponse
+import net.crossly.models.listing.UpdateListingDefaultResponse
+import net.crossly.models.listing.UpdateListingPlatformListingRequest
 import net.crossly.models.listing.UpdateListingPlatformListingResponse
+import net.crossly.models.listing.UpdateListingRequest
 import net.crossly.models.listing.UpdateListingResponse
+import net.crossly.models.live.UpdateLiveDestinationRequest
+import net.crossly.models.live.UpdateLiveSettingRequest
+import net.crossly.models.live.UpdateLiveStreamDestinationRequest
+import net.crossly.models.live.UpdateLiveStreamLineupRequest
 import net.crossly.models.live.UpdateLiveStreamLineupResponse
+import net.crossly.models.live.UpdateLiveStreamPromoteRequest
+import net.crossly.models.live.UpdateLiveStreamPromoteSettingRequest
+import net.crossly.models.live.UpdateLiveStreamRequest
+import net.crossly.models.order.UpdateOrderAssigneeByIdResponse
+import net.crossly.models.order.UpdateOrderAssigneeResponse
+import net.crossly.models.passport.UpdatePassportDraftRequest
+import net.crossly.models.passport.UpdatePassportRequest
 import net.crossly.models.passport.UpdatePassportResponse
+import net.crossly.models.common.UpdatePricingSettingRequest
+import net.crossly.models.rental.UpdateRentalOfferRequest
 import net.crossly.models.rental.UpdateRentalOfferResponse
+import net.crossly.models.rental.UpdateRentalSettingRequest
+import net.crossly.models.story.UpdateStoryAutoResponse
+import net.crossly.models.variation.UpdateVariationGroupRequest
 import net.crossly.models.common.UpdatedResponse
 
 import com.squareup.moshi.Json
@@ -191,6 +320,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Create an event. A draft unless publish:true. Linked listings, the live show, the drop and the discount code must all be yours.
     * 
+    * @param createEventRequest  
     * @return EventResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -200,8 +330,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createEvent() : EventResponse {
-        val localVarResponse = createEventWithHttpInfo()
+    fun createEvent(createEventRequest: CreateEventRequest) : EventResponse {
+        val localVarResponse = createEventWithHttpInfo(createEventRequest = createEventRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EventResponse
@@ -221,16 +351,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Create an event. A draft unless publish:true. Linked listings, the live show, the drop and the discount code must all be yours.
     * 
+    * @param createEventRequest  
     * @return ApiResponse<EventResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createEventWithHttpInfo() : ApiResponse<EventResponse?> {
-        val localVariableConfig = createEventRequestConfig()
+    fun createEventWithHttpInfo(createEventRequest: CreateEventRequest) : ApiResponse<EventResponse?> {
+        val localVariableConfig = createEventRequestConfig(createEventRequest = createEventRequest)
 
-        return request<Unit, EventResponse>(
+        return request<CreateEventRequest, EventResponse>(
             localVariableConfig
         )
     }
@@ -238,12 +369,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createEvent
     *
+    * @param createEventRequest  
     * @return RequestConfig
     */
-    fun createEventRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createEventRequestConfig(createEventRequest: CreateEventRequest) : RequestConfig<CreateEventRequest> {
+        val localVariableBody = createEventRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -328,6 +461,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Create a listing and fan out crosspost jobs across platforms.
     * Listing fields go in &#x60;data&#x60;. Channel apps can also send &#x60;categoryId&#x60; (GET /v1/categories/search), &#x60;itemSpecifics&#x60; (validated against GET /v1/categories/:id/aspects; &#x60;warnings&#x60; lists soft problems), &#x60;condition&#x60;, &#x60;brand&#x60;, per-marketplace &#x60;overrides&#x60; and &#x60;policies&#x60; (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks.
+    * @param createListingRequest  
     * @return CreateListingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -337,8 +471,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListing() : CreateListingResponse {
-        val localVarResponse = createListingWithHttpInfo()
+    fun createListing(createListingRequest: CreateListingRequest) : CreateListingResponse {
+        val localVarResponse = createListingWithHttpInfo(createListingRequest = createListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingResponse
@@ -358,16 +492,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Create a listing and fan out crosspost jobs across platforms.
     * Listing fields go in &#x60;data&#x60;. Channel apps can also send &#x60;categoryId&#x60; (GET /v1/categories/search), &#x60;itemSpecifics&#x60; (validated against GET /v1/categories/:id/aspects; &#x60;warnings&#x60; lists soft problems), &#x60;condition&#x60;, &#x60;brand&#x60;, per-marketplace &#x60;overrides&#x60; and &#x60;policies&#x60; (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks.
+    * @param createListingRequest  
     * @return ApiResponse<CreateListingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingWithHttpInfo() : ApiResponse<CreateListingResponse?> {
-        val localVariableConfig = createListingRequestConfig()
+    fun createListingWithHttpInfo(createListingRequest: CreateListingRequest) : ApiResponse<CreateListingResponse?> {
+        val localVariableConfig = createListingRequestConfig(createListingRequest = createListingRequest)
 
-        return request<Unit, CreateListingResponse>(
+        return request<CreateListingRequest, CreateListingResponse>(
             localVariableConfig
         )
     }
@@ -375,12 +510,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListing
     *
+    * @param createListingRequest  
     * @return RequestConfig
     */
-    fun createListingRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingRequestConfig(createListingRequest: CreateListingRequest) : RequestConfig<CreateListingRequest> {
+        val localVariableBody = createListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -395,6 +532,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Create up to 50 listings in one call, with a result per item.
     * Each item is a POST /v1/listings body plus a required &#x60;clientReferenceId&#x60; (your id for it). Items run in order and independently: &#x60;data[i].status&#x60; is &#x60;created&#x60;, &#x60;existing&#x60; (that reference was already used — the listing is returned, nothing is created) or &#x60;error&#x60; with the code the single route would give. &#x60;error&#x60; means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is &#x60;created&#x60;, with that platform in &#x60;skipped&#x60; (reason, code, details). &#x60;meta&#x60; counts each. Retrying a batch only creates what is missing.
+    * @param createListingBulkRequest  
     * @return CreateListingBulkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -404,8 +542,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingBulk() : CreateListingBulkResponse {
-        val localVarResponse = createListingBulkWithHttpInfo()
+    fun createListingBulk(createListingBulkRequest: CreateListingBulkRequest) : CreateListingBulkResponse {
+        val localVarResponse = createListingBulkWithHttpInfo(createListingBulkRequest = createListingBulkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkResponse
@@ -425,16 +563,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Create up to 50 listings in one call, with a result per item.
     * Each item is a POST /v1/listings body plus a required &#x60;clientReferenceId&#x60; (your id for it). Items run in order and independently: &#x60;data[i].status&#x60; is &#x60;created&#x60;, &#x60;existing&#x60; (that reference was already used — the listing is returned, nothing is created) or &#x60;error&#x60; with the code the single route would give. &#x60;error&#x60; means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is &#x60;created&#x60;, with that platform in &#x60;skipped&#x60; (reason, code, details). &#x60;meta&#x60; counts each. Retrying a batch only creates what is missing.
+    * @param createListingBulkRequest  
     * @return ApiResponse<CreateListingBulkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingBulkWithHttpInfo() : ApiResponse<CreateListingBulkResponse?> {
-        val localVariableConfig = createListingBulkRequestConfig()
+    fun createListingBulkWithHttpInfo(createListingBulkRequest: CreateListingBulkRequest) : ApiResponse<CreateListingBulkResponse?> {
+        val localVariableConfig = createListingBulkRequestConfig(createListingBulkRequest = createListingBulkRequest)
 
-        return request<Unit, CreateListingBulkResponse>(
+        return request<CreateListingBulkRequest, CreateListingBulkResponse>(
             localVariableConfig
         )
     }
@@ -442,12 +581,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingBulk
     *
+    * @param createListingBulkRequest  
     * @return RequestConfig
     */
-    fun createListingBulkRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingBulkRequestConfig(createListingBulkRequest: CreateListingBulkRequest) : RequestConfig<CreateListingBulkRequest> {
+        val localVariableBody = createListingBulkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -460,8 +601,210 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+    * 
+    * @return CreateListingBulkAttachShowResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingBulkAttachShow() : CreateListingBulkAttachShowResponse {
+        val localVarResponse = createListingBulkAttachShowWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkAttachShowResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Add listings to a show. source crossly: each listing’s Crossly copy joins the show’s lineup (mode lineup). source whatnot: the listing’s Whatnot tab records the show (mode lineup, reserved_for_live or flash_sale with flash.percent).
+    * 
+    * @return ApiResponse<CreateListingBulkAttachShowResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingBulkAttachShowWithHttpInfo() : ApiResponse<CreateListingBulkAttachShowResponse?> {
+        val localVariableConfig = createListingBulkAttachShowRequestConfig()
+
+        return request<Unit, CreateListingBulkAttachShowResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingBulkAttachShow
+    *
+    * @return RequestConfig
+    */
+    fun createListingBulkAttachShowRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/bulk-attach-show",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+    * Body &#x60;{ verb, listingIds, params, filters? }&#x60;. &#x60;verb&#x60;: &#x60;offer_likers&#x60; (params &#x60;{ percent | amountCents, base?: \&quot;current\&quot; | \&quot;original\&quot;, shippingDiscount?, message?, platforms? }&#x60;: a private offer to likers, and to eBay watchers; each marketplace&#39;s minimum discount, cooldown and per-listing count apply, and no offer goes below the seller&#39;s offer floor or break-even), &#x60;share&#x60; (&#x60;{ platforms? }&#x60;), &#x60;relist&#x60; (&#x60;{ platforms?, minAgeDays? }&#x60;) or &#x60;price_drop&#x60; (&#x60;{ percent | amountCents, floorCents?, platforms? }&#x60;). Up to 500 listings. Each listing comes back with &#x60;eligible&#x60;, the &#x60;platforms&#x60; it runs on and why any copy was &#x60;skipped&#x60;; &#x60;skippedWhy&#x60; counts the reasons. Starts one workflow run per kind of step (listed in &#x60;runs&#x60;, visible in the seller&#39;s Automation run history); the automation guardrails and plan limits apply to every step.
+    * @return CreateListingBulkAutomationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingBulkAutomation() : CreateListingBulkAutomationResponse {
+        val localVarResponse = createListingBulkAutomationWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkAutomationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Run a one-click bulk automation (offers, share, relist, price drop) on a selection.
+    * Body &#x60;{ verb, listingIds, params, filters? }&#x60;. &#x60;verb&#x60;: &#x60;offer_likers&#x60; (params &#x60;{ percent | amountCents, base?: \&quot;current\&quot; | \&quot;original\&quot;, shippingDiscount?, message?, platforms? }&#x60;: a private offer to likers, and to eBay watchers; each marketplace&#39;s minimum discount, cooldown and per-listing count apply, and no offer goes below the seller&#39;s offer floor or break-even), &#x60;share&#x60; (&#x60;{ platforms? }&#x60;), &#x60;relist&#x60; (&#x60;{ platforms?, minAgeDays? }&#x60;) or &#x60;price_drop&#x60; (&#x60;{ percent | amountCents, floorCents?, platforms? }&#x60;). Up to 500 listings. Each listing comes back with &#x60;eligible&#x60;, the &#x60;platforms&#x60; it runs on and why any copy was &#x60;skipped&#x60;; &#x60;skippedWhy&#x60; counts the reasons. Starts one workflow run per kind of step (listed in &#x60;runs&#x60;, visible in the seller&#39;s Automation run history); the automation guardrails and plan limits apply to every step.
+    * @return ApiResponse<CreateListingBulkAutomationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingBulkAutomationWithHttpInfo() : ApiResponse<CreateListingBulkAutomationResponse?> {
+        val localVariableConfig = createListingBulkAutomationRequestConfig()
+
+        return request<Unit, CreateListingBulkAutomationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingBulkAutomation
+    *
+    * @return RequestConfig
+    */
+    fun createListingBulkAutomationRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/bulk-automation",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
+    * Body &#x60;{ verb, listingIds, params, filters? }&#x60;. &#x60;verb&#x60;: &#x60;offer_likers&#x60; (params &#x60;{ percent | amountCents, base?: \&quot;current\&quot; | \&quot;original\&quot;, shippingDiscount?, message?, platforms? }&#x60;: a private offer to likers, and to eBay watchers; each marketplace&#39;s minimum discount, cooldown and per-listing count apply, and no offer goes below the seller&#39;s offer floor or break-even), &#x60;share&#x60; (&#x60;{ platforms? }&#x60;), &#x60;relist&#x60; (&#x60;{ platforms?, minAgeDays? }&#x60;) or &#x60;price_drop&#x60; (&#x60;{ percent | amountCents, floorCents?, platforms? }&#x60;). Up to 500 listings. Each listing comes back with &#x60;eligible&#x60;, the &#x60;platforms&#x60; it runs on and why any copy was &#x60;skipped&#x60;; &#x60;skippedWhy&#x60; counts the reasons. Changes nothing.
+    * @return CreateAiExtractReceiptResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingBulkAutomationPreview() : CreateAiExtractReceiptResponse {
+        val localVarResponse = createListingBulkAutomationPreviewWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiExtractReceiptResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Preview a one-click bulk automation: which listings are eligible and why the others are skipped.
+    * Body &#x60;{ verb, listingIds, params, filters? }&#x60;. &#x60;verb&#x60;: &#x60;offer_likers&#x60; (params &#x60;{ percent | amountCents, base?: \&quot;current\&quot; | \&quot;original\&quot;, shippingDiscount?, message?, platforms? }&#x60;: a private offer to likers, and to eBay watchers; each marketplace&#39;s minimum discount, cooldown and per-listing count apply, and no offer goes below the seller&#39;s offer floor or break-even), &#x60;share&#x60; (&#x60;{ platforms? }&#x60;), &#x60;relist&#x60; (&#x60;{ platforms?, minAgeDays? }&#x60;) or &#x60;price_drop&#x60; (&#x60;{ percent | amountCents, floorCents?, platforms? }&#x60;). Up to 500 listings. Each listing comes back with &#x60;eligible&#x60;, the &#x60;platforms&#x60; it runs on and why any copy was &#x60;skipped&#x60;; &#x60;skippedWhy&#x60; counts the reasons. Changes nothing.
+    * @return ApiResponse<CreateAiExtractReceiptResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingBulkAutomationPreviewWithHttpInfo() : ApiResponse<CreateAiExtractReceiptResponse?> {
+        val localVariableConfig = createListingBulkAutomationPreviewRequestConfig()
+
+        return request<Unit, CreateAiExtractReceiptResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingBulkAutomationPreview
+    *
+    * @return RequestConfig
+    */
+    fun createListingBulkAutomationPreviewRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/bulk-automation/preview",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Check listing status on platforms
     * 
+    * @param createListingBulkDeleteRequest  
     * @return CreateListingBulkDeleteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -471,8 +814,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingBulkCheckStatus() : CreateListingBulkDeleteResponse {
-        val localVarResponse = createListingBulkCheckStatusWithHttpInfo()
+    fun createListingBulkCheckStatus(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : CreateListingBulkDeleteResponse {
+        val localVarResponse = createListingBulkCheckStatusWithHttpInfo(createListingBulkDeleteRequest = createListingBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkDeleteResponse
@@ -492,16 +835,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Check listing status on platforms
     * 
+    * @param createListingBulkDeleteRequest  
     * @return ApiResponse<CreateListingBulkDeleteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingBulkCheckStatusWithHttpInfo() : ApiResponse<CreateListingBulkDeleteResponse?> {
-        val localVariableConfig = createListingBulkCheckStatusRequestConfig()
+    fun createListingBulkCheckStatusWithHttpInfo(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : ApiResponse<CreateListingBulkDeleteResponse?> {
+        val localVariableConfig = createListingBulkCheckStatusRequestConfig(createListingBulkDeleteRequest = createListingBulkDeleteRequest)
 
-        return request<Unit, CreateListingBulkDeleteResponse>(
+        return request<CreateListingBulkDeleteRequest, CreateListingBulkDeleteResponse>(
             localVariableConfig
         )
     }
@@ -509,12 +853,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingBulkCheckStatus
     *
+    * @param createListingBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun createListingBulkCheckStatusRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingBulkCheckStatusRequestConfig(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : RequestConfig<CreateListingBulkDeleteRequest> {
+        val localVariableBody = createListingBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -529,7 +875,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Bulk crosspost (no delist phase)
     * 
-    * @return CreateListingBulkDeleteResponse
+    * @param createListingBulkCrosspostRequest  
+    * @return CreateListingBulkCrosspostResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -538,11 +885,11 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingBulkCrosspost() : CreateListingBulkDeleteResponse {
-        val localVarResponse = createListingBulkCrosspostWithHttpInfo()
+    fun createListingBulkCrosspost(createListingBulkCrosspostRequest: CreateListingBulkCrosspostRequest) : CreateListingBulkCrosspostResponse {
+        val localVarResponse = createListingBulkCrosspostWithHttpInfo(createListingBulkCrosspostRequest = createListingBulkCrosspostRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkDeleteResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkCrosspostResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -559,16 +906,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Bulk crosspost (no delist phase)
     * 
-    * @return ApiResponse<CreateListingBulkDeleteResponse?>
+    * @param createListingBulkCrosspostRequest  
+    * @return ApiResponse<CreateListingBulkCrosspostResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingBulkCrosspostWithHttpInfo() : ApiResponse<CreateListingBulkDeleteResponse?> {
-        val localVariableConfig = createListingBulkCrosspostRequestConfig()
+    fun createListingBulkCrosspostWithHttpInfo(createListingBulkCrosspostRequest: CreateListingBulkCrosspostRequest) : ApiResponse<CreateListingBulkCrosspostResponse?> {
+        val localVariableConfig = createListingBulkCrosspostRequestConfig(createListingBulkCrosspostRequest = createListingBulkCrosspostRequest)
 
-        return request<Unit, CreateListingBulkDeleteResponse>(
+        return request<CreateListingBulkCrosspostRequest, CreateListingBulkCrosspostResponse>(
             localVariableConfig
         )
     }
@@ -576,12 +924,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingBulkCrosspost
     *
+    * @param createListingBulkCrosspostRequest  
     * @return RequestConfig
     */
-    fun createListingBulkCrosspostRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingBulkCrosspostRequestConfig(createListingBulkCrosspostRequest: CreateListingBulkCrosspostRequest) : RequestConfig<CreateListingBulkCrosspostRequest> {
+        val localVariableBody = createListingBulkCrosspostRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -594,8 +944,80 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Preflight a bulk crosspost: which marketplaces can take the selection
+    * 
+    * @param createListingBulkCrosspostPreflightRequest  
+    * @return CreateListingBulkCrosspostPreflightResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingBulkCrosspostPreflight(createListingBulkCrosspostPreflightRequest: CreateListingBulkCrosspostPreflightRequest) : CreateListingBulkCrosspostPreflightResponse {
+        val localVarResponse = createListingBulkCrosspostPreflightWithHttpInfo(createListingBulkCrosspostPreflightRequest = createListingBulkCrosspostPreflightRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkCrosspostPreflightResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Preflight a bulk crosspost: which marketplaces can take the selection
+    * 
+    * @param createListingBulkCrosspostPreflightRequest  
+    * @return ApiResponse<CreateListingBulkCrosspostPreflightResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingBulkCrosspostPreflightWithHttpInfo(createListingBulkCrosspostPreflightRequest: CreateListingBulkCrosspostPreflightRequest) : ApiResponse<CreateListingBulkCrosspostPreflightResponse?> {
+        val localVariableConfig = createListingBulkCrosspostPreflightRequestConfig(createListingBulkCrosspostPreflightRequest = createListingBulkCrosspostPreflightRequest)
+
+        return request<CreateListingBulkCrosspostPreflightRequest, CreateListingBulkCrosspostPreflightResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingBulkCrosspostPreflight
+    *
+    * @param createListingBulkCrosspostPreflightRequest  
+    * @return RequestConfig
+    */
+    fun createListingBulkCrosspostPreflightRequestConfig(createListingBulkCrosspostPreflightRequest: CreateListingBulkCrosspostPreflightRequest) : RequestConfig<CreateListingBulkCrosspostPreflightRequest> {
+        val localVariableBody = createListingBulkCrosspostPreflightRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/bulk-crosspost/preflight",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Bulk archive + delist
     * 
+    * @param createListingBulkDeleteRequest  
     * @return CreateListingBulkDeleteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -605,8 +1027,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingBulkDelete() : CreateListingBulkDeleteResponse {
-        val localVarResponse = createListingBulkDeleteWithHttpInfo()
+    fun createListingBulkDelete(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : CreateListingBulkDeleteResponse {
+        val localVarResponse = createListingBulkDeleteWithHttpInfo(createListingBulkDeleteRequest = createListingBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkDeleteResponse
@@ -626,16 +1048,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Bulk archive + delist
     * 
+    * @param createListingBulkDeleteRequest  
     * @return ApiResponse<CreateListingBulkDeleteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingBulkDeleteWithHttpInfo() : ApiResponse<CreateListingBulkDeleteResponse?> {
-        val localVariableConfig = createListingBulkDeleteRequestConfig()
+    fun createListingBulkDeleteWithHttpInfo(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : ApiResponse<CreateListingBulkDeleteResponse?> {
+        val localVariableConfig = createListingBulkDeleteRequestConfig(createListingBulkDeleteRequest = createListingBulkDeleteRequest)
 
-        return request<Unit, CreateListingBulkDeleteResponse>(
+        return request<CreateListingBulkDeleteRequest, CreateListingBulkDeleteResponse>(
             localVariableConfig
         )
     }
@@ -643,12 +1066,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingBulkDelete
     *
+    * @param createListingBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun createListingBulkDeleteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingBulkDeleteRequestConfig(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : RequestConfig<CreateListingBulkDeleteRequest> {
+        val localVariableBody = createListingBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -663,6 +1088,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Bulk delist from platforms
     * 
+    * @param createListingBulkDeleteRequest  
     * @return CreateListingBulkDeleteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -672,8 +1098,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingBulkDelist() : CreateListingBulkDeleteResponse {
-        val localVarResponse = createListingBulkDelistWithHttpInfo()
+    fun createListingBulkDelist(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : CreateListingBulkDeleteResponse {
+        val localVarResponse = createListingBulkDelistWithHttpInfo(createListingBulkDeleteRequest = createListingBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkDeleteResponse
@@ -693,16 +1119,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Bulk delist from platforms
     * 
+    * @param createListingBulkDeleteRequest  
     * @return ApiResponse<CreateListingBulkDeleteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingBulkDelistWithHttpInfo() : ApiResponse<CreateListingBulkDeleteResponse?> {
-        val localVariableConfig = createListingBulkDelistRequestConfig()
+    fun createListingBulkDelistWithHttpInfo(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : ApiResponse<CreateListingBulkDeleteResponse?> {
+        val localVariableConfig = createListingBulkDelistRequestConfig(createListingBulkDeleteRequest = createListingBulkDeleteRequest)
 
-        return request<Unit, CreateListingBulkDeleteResponse>(
+        return request<CreateListingBulkDeleteRequest, CreateListingBulkDeleteResponse>(
             localVariableConfig
         )
     }
@@ -710,12 +1137,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingBulkDelist
     *
+    * @param createListingBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun createListingBulkDelistRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingBulkDelistRequestConfig(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : RequestConfig<CreateListingBulkDeleteRequest> {
+        val localVariableBody = createListingBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -730,6 +1159,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Preview which marketplaces a delist would touch
     * 
+    * @param createListingBulkDeleteRequest  
     * @return CreateListingBulkDelistPreviewResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -739,8 +1169,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingBulkDelistPreview() : CreateListingBulkDelistPreviewResponse {
-        val localVarResponse = createListingBulkDelistPreviewWithHttpInfo()
+    fun createListingBulkDelistPreview(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : CreateListingBulkDelistPreviewResponse {
+        val localVarResponse = createListingBulkDelistPreviewWithHttpInfo(createListingBulkDeleteRequest = createListingBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkDelistPreviewResponse
@@ -760,16 +1190,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Preview which marketplaces a delist would touch
     * 
+    * @param createListingBulkDeleteRequest  
     * @return ApiResponse<CreateListingBulkDelistPreviewResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingBulkDelistPreviewWithHttpInfo() : ApiResponse<CreateListingBulkDelistPreviewResponse?> {
-        val localVariableConfig = createListingBulkDelistPreviewRequestConfig()
+    fun createListingBulkDelistPreviewWithHttpInfo(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : ApiResponse<CreateListingBulkDelistPreviewResponse?> {
+        val localVariableConfig = createListingBulkDelistPreviewRequestConfig(createListingBulkDeleteRequest = createListingBulkDeleteRequest)
 
-        return request<Unit, CreateListingBulkDelistPreviewResponse>(
+        return request<CreateListingBulkDeleteRequest, CreateListingBulkDelistPreviewResponse>(
             localVariableConfig
         )
     }
@@ -777,12 +1208,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingBulkDelistPreview
     *
+    * @param createListingBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun createListingBulkDelistPreviewRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingBulkDelistPreviewRequestConfig(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : RequestConfig<CreateListingBulkDeleteRequest> {
+        val localVariableBody = createListingBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -795,8 +1228,80 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
+    * 
+    * @param createListingBulkDuplicateRequest  
+    * @return CreateListingBulkDuplicateResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingBulkDuplicate(createListingBulkDuplicateRequest: CreateListingBulkDuplicateRequest) : CreateListingBulkDuplicateResponse {
+        val localVarResponse = createListingBulkDuplicateWithHttpInfo(createListingBulkDuplicateRequest = createListingBulkDuplicateRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkDuplicateResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One draft copy of each listing (1-100), titled like the original. A listing that cannot be copied is reported on its row; after a plan-limit refusal the rest are reported refused.
+    * 
+    * @param createListingBulkDuplicateRequest  
+    * @return ApiResponse<CreateListingBulkDuplicateResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingBulkDuplicateWithHttpInfo(createListingBulkDuplicateRequest: CreateListingBulkDuplicateRequest) : ApiResponse<CreateListingBulkDuplicateResponse?> {
+        val localVariableConfig = createListingBulkDuplicateRequestConfig(createListingBulkDuplicateRequest = createListingBulkDuplicateRequest)
+
+        return request<CreateListingBulkDuplicateRequest, CreateListingBulkDuplicateResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingBulkDuplicate
+    *
+    * @param createListingBulkDuplicateRequest  
+    * @return RequestConfig
+    */
+    fun createListingBulkDuplicateRequestConfig(createListingBulkDuplicateRequest: CreateListingBulkDuplicateRequest) : RequestConfig<CreateListingBulkDuplicateRequest> {
+        val localVariableBody = createListingBulkDuplicateRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/bulk-duplicate",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Permanently delete listings (live ones need allowLive)
     * 
+    * @param createListingBulkDeleteRequest  
     * @return CreateListingBulkHardDeleteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -806,8 +1311,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingBulkHardDelete() : CreateListingBulkHardDeleteResponse {
-        val localVarResponse = createListingBulkHardDeleteWithHttpInfo()
+    fun createListingBulkHardDelete(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : CreateListingBulkHardDeleteResponse {
+        val localVarResponse = createListingBulkHardDeleteWithHttpInfo(createListingBulkDeleteRequest = createListingBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkHardDeleteResponse
@@ -827,16 +1332,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Permanently delete listings (live ones need allowLive)
     * 
+    * @param createListingBulkDeleteRequest  
     * @return ApiResponse<CreateListingBulkHardDeleteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingBulkHardDeleteWithHttpInfo() : ApiResponse<CreateListingBulkHardDeleteResponse?> {
-        val localVariableConfig = createListingBulkHardDeleteRequestConfig()
+    fun createListingBulkHardDeleteWithHttpInfo(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : ApiResponse<CreateListingBulkHardDeleteResponse?> {
+        val localVariableConfig = createListingBulkHardDeleteRequestConfig(createListingBulkDeleteRequest = createListingBulkDeleteRequest)
 
-        return request<Unit, CreateListingBulkHardDeleteResponse>(
+        return request<CreateListingBulkDeleteRequest, CreateListingBulkHardDeleteResponse>(
             localVariableConfig
         )
     }
@@ -844,12 +1350,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingBulkHardDelete
     *
+    * @param createListingBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun createListingBulkHardDeleteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingBulkHardDeleteRequestConfig(createListingBulkDeleteRequest: CreateListingBulkDeleteRequest) : RequestConfig<CreateListingBulkDeleteRequest> {
+        val localVariableBody = createListingBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -864,6 +1372,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Bulk relist across platforms
     * 
+    * @param createListingBulkRelistRequest  
     * @return CreateListingBulkDeleteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -873,8 +1382,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingBulkRelist() : CreateListingBulkDeleteResponse {
-        val localVarResponse = createListingBulkRelistWithHttpInfo()
+    fun createListingBulkRelist(createListingBulkRelistRequest: CreateListingBulkRelistRequest) : CreateListingBulkDeleteResponse {
+        val localVarResponse = createListingBulkRelistWithHttpInfo(createListingBulkRelistRequest = createListingBulkRelistRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkDeleteResponse
@@ -894,16 +1403,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Bulk relist across platforms
     * 
+    * @param createListingBulkRelistRequest  
     * @return ApiResponse<CreateListingBulkDeleteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingBulkRelistWithHttpInfo() : ApiResponse<CreateListingBulkDeleteResponse?> {
-        val localVariableConfig = createListingBulkRelistRequestConfig()
+    fun createListingBulkRelistWithHttpInfo(createListingBulkRelistRequest: CreateListingBulkRelistRequest) : ApiResponse<CreateListingBulkDeleteResponse?> {
+        val localVariableConfig = createListingBulkRelistRequestConfig(createListingBulkRelistRequest = createListingBulkRelistRequest)
 
-        return request<Unit, CreateListingBulkDeleteResponse>(
+        return request<CreateListingBulkRelistRequest, CreateListingBulkDeleteResponse>(
             localVariableConfig
         )
     }
@@ -911,12 +1421,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingBulkRelist
     *
+    * @param createListingBulkRelistRequest  
     * @return RequestConfig
     */
-    fun createListingBulkRelistRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingBulkRelistRequestConfig(createListingBulkRelistRequest: CreateListingBulkRelistRequest) : RequestConfig<CreateListingBulkRelistRequest> {
+        val localVariableBody = createListingBulkRelistRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -931,6 +1443,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Bulk update listing fields
     * 
+    * @param createListingBulkUpdateRequest  
     * @return CreateListingBulkUpdateResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -940,8 +1453,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingBulkUpdate() : CreateListingBulkUpdateResponse {
-        val localVarResponse = createListingBulkUpdateWithHttpInfo()
+    fun createListingBulkUpdate(createListingBulkUpdateRequest: CreateListingBulkUpdateRequest) : CreateListingBulkUpdateResponse {
+        val localVarResponse = createListingBulkUpdateWithHttpInfo(createListingBulkUpdateRequest = createListingBulkUpdateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkUpdateResponse
@@ -961,16 +1474,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Bulk update listing fields
     * 
+    * @param createListingBulkUpdateRequest  
     * @return ApiResponse<CreateListingBulkUpdateResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingBulkUpdateWithHttpInfo() : ApiResponse<CreateListingBulkUpdateResponse?> {
-        val localVariableConfig = createListingBulkUpdateRequestConfig()
+    fun createListingBulkUpdateWithHttpInfo(createListingBulkUpdateRequest: CreateListingBulkUpdateRequest) : ApiResponse<CreateListingBulkUpdateResponse?> {
+        val localVariableConfig = createListingBulkUpdateRequestConfig(createListingBulkUpdateRequest = createListingBulkUpdateRequest)
 
-        return request<Unit, CreateListingBulkUpdateResponse>(
+        return request<CreateListingBulkUpdateRequest, CreateListingBulkUpdateResponse>(
             localVariableConfig
         )
     }
@@ -978,12 +1492,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingBulkUpdate
     *
+    * @param createListingBulkUpdateRequest  
     * @return RequestConfig
     */
-    fun createListingBulkUpdateRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingBulkUpdateRequestConfig(createListingBulkUpdateRequest: CreateListingBulkUpdateRequest) : RequestConfig<CreateListingBulkUpdateRequest> {
+        val localVariableBody = createListingBulkUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -996,8 +1512,80 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Preview a bulk listing field update
+    * 
+    * @param createListingBulkUpdatePreviewRequest  
+    * @return CreateListingBulkUpdatePreviewResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingBulkUpdatePreview(createListingBulkUpdatePreviewRequest: CreateListingBulkUpdatePreviewRequest) : CreateListingBulkUpdatePreviewResponse {
+        val localVarResponse = createListingBulkUpdatePreviewWithHttpInfo(createListingBulkUpdatePreviewRequest = createListingBulkUpdatePreviewRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkUpdatePreviewResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Preview a bulk listing field update
+    * 
+    * @param createListingBulkUpdatePreviewRequest  
+    * @return ApiResponse<CreateListingBulkUpdatePreviewResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingBulkUpdatePreviewWithHttpInfo(createListingBulkUpdatePreviewRequest: CreateListingBulkUpdatePreviewRequest) : ApiResponse<CreateListingBulkUpdatePreviewResponse?> {
+        val localVariableConfig = createListingBulkUpdatePreviewRequestConfig(createListingBulkUpdatePreviewRequest = createListingBulkUpdatePreviewRequest)
+
+        return request<CreateListingBulkUpdatePreviewRequest, CreateListingBulkUpdatePreviewResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingBulkUpdatePreview
+    *
+    * @param createListingBulkUpdatePreviewRequest  
+    * @return RequestConfig
+    */
+    fun createListingBulkUpdatePreviewRequestConfig(createListingBulkUpdatePreviewRequest: CreateListingBulkUpdatePreviewRequest) : RequestConfig<CreateListingBulkUpdatePreviewRequest> {
+        val localVariableBody = createListingBulkUpdatePreviewRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/bulk-update/preview",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Fetch hydrated listings by ID
     * 
+    * @param createListingByIdRequest  
     * @return CreateListingByIdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1007,8 +1595,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingById() : CreateListingByIdResponse {
-        val localVarResponse = createListingByIdWithHttpInfo()
+    fun createListingById(createListingByIdRequest: CreateListingByIdRequest) : CreateListingByIdResponse {
+        val localVarResponse = createListingByIdWithHttpInfo(createListingByIdRequest = createListingByIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingByIdResponse
@@ -1028,16 +1616,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Fetch hydrated listings by ID
     * 
+    * @param createListingByIdRequest  
     * @return ApiResponse<CreateListingByIdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingByIdWithHttpInfo() : ApiResponse<CreateListingByIdResponse?> {
-        val localVariableConfig = createListingByIdRequestConfig()
+    fun createListingByIdWithHttpInfo(createListingByIdRequest: CreateListingByIdRequest) : ApiResponse<CreateListingByIdResponse?> {
+        val localVariableConfig = createListingByIdRequestConfig(createListingByIdRequest = createListingByIdRequest)
 
-        return request<Unit, CreateListingByIdResponse>(
+        return request<CreateListingByIdRequest, CreateListingByIdResponse>(
             localVariableConfig
         )
     }
@@ -1045,12 +1634,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingById
     *
+    * @param createListingByIdRequest  
     * @return RequestConfig
     */
-    fun createListingByIdRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingByIdRequestConfig(createListingByIdRequest: CreateListingByIdRequest) : RequestConfig<CreateListingByIdRequest> {
+        val localVariableBody = createListingByIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1063,8 +1654,79 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Undo a change set.
+    * Puts every listing of the change set back to its old values and pushes them to the marketplaces. Returns &#x60;changeSetId&#x60; (the undo, itself undoable), &#x60;reverted&#x60;, &#x60;skipped&#x60; ([{ listingId, field }]) and &#x60;bulkJobId&#x60;. 409 &#x60;change_set_already_reverted&#x60; when it was undone already; 400 &#x60;change_set_nothing_to_revert&#x60; when every field was edited again since, &#x60;change_set_revert_too_large&#x60; over 100 listings for fields other than title / description / price.
+    * @param id  
+    * @return CreateListingChangeSetRevertResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingChangeSetRevert(id: kotlin.String) : CreateListingChangeSetRevertResponse {
+        val localVarResponse = createListingChangeSetRevertWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingChangeSetRevertResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Undo a change set.
+    * Puts every listing of the change set back to its old values and pushes them to the marketplaces. Returns &#x60;changeSetId&#x60; (the undo, itself undoable), &#x60;reverted&#x60;, &#x60;skipped&#x60; ([{ listingId, field }]) and &#x60;bulkJobId&#x60;. 409 &#x60;change_set_already_reverted&#x60; when it was undone already; 400 &#x60;change_set_nothing_to_revert&#x60; when every field was edited again since, &#x60;change_set_revert_too_large&#x60; over 100 listings for fields other than title / description / price.
+    * @param id  
+    * @return ApiResponse<CreateListingChangeSetRevertResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingChangeSetRevertWithHttpInfo(id: kotlin.String) : ApiResponse<CreateListingChangeSetRevertResponse?> {
+        val localVariableConfig = createListingChangeSetRevertRequestConfig(id = id)
+
+        return request<Unit, CreateListingChangeSetRevertResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingChangeSetRevert
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createListingChangeSetRevertRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/change-sets/{id}/revert".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Check whether the seller already owns something matching this title/photo, and what to do about it.
     * 
+    * @param createListingCheckDuplicateRequest  (optional)
     * @return CreateListingCheckDuplicateResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1074,8 +1736,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingCheckDuplicate() : CreateListingCheckDuplicateResponse {
-        val localVarResponse = createListingCheckDuplicateWithHttpInfo()
+    fun createListingCheckDuplicate(createListingCheckDuplicateRequest: CreateListingCheckDuplicateRequest? = null) : CreateListingCheckDuplicateResponse {
+        val localVarResponse = createListingCheckDuplicateWithHttpInfo(createListingCheckDuplicateRequest = createListingCheckDuplicateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingCheckDuplicateResponse
@@ -1095,16 +1757,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Check whether the seller already owns something matching this title/photo, and what to do about it.
     * 
+    * @param createListingCheckDuplicateRequest  (optional)
     * @return ApiResponse<CreateListingCheckDuplicateResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingCheckDuplicateWithHttpInfo() : ApiResponse<CreateListingCheckDuplicateResponse?> {
-        val localVariableConfig = createListingCheckDuplicateRequestConfig()
+    fun createListingCheckDuplicateWithHttpInfo(createListingCheckDuplicateRequest: CreateListingCheckDuplicateRequest? = null) : ApiResponse<CreateListingCheckDuplicateResponse?> {
+        val localVariableConfig = createListingCheckDuplicateRequestConfig(createListingCheckDuplicateRequest = createListingCheckDuplicateRequest)
 
-        return request<Unit, CreateListingCheckDuplicateResponse>(
+        return request<CreateListingCheckDuplicateRequest, CreateListingCheckDuplicateResponse>(
             localVariableConfig
         )
     }
@@ -1112,12 +1775,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingCheckDuplicate
     *
+    * @param createListingCheckDuplicateRequest  (optional)
     * @return RequestConfig
     */
-    fun createListingCheckDuplicateRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingCheckDuplicateRequestConfig(createListingCheckDuplicateRequest: CreateListingCheckDuplicateRequest? = null) : RequestConfig<CreateListingCheckDuplicateRequest> {
+        val localVariableBody = createListingCheckDuplicateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1132,6 +1797,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Combine duplicate listings into one: sums their stock, delists and archives the rest.
     * 
+    * @param createListingMergeRequest  
     * @return CreateListingCombineResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1141,8 +1807,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingCombine() : CreateListingCombineResponse {
-        val localVarResponse = createListingCombineWithHttpInfo()
+    fun createListingCombine(createListingMergeRequest: CreateListingMergeRequest) : CreateListingCombineResponse {
+        val localVarResponse = createListingCombineWithHttpInfo(createListingMergeRequest = createListingMergeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingCombineResponse
@@ -1162,16 +1828,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Combine duplicate listings into one: sums their stock, delists and archives the rest.
     * 
+    * @param createListingMergeRequest  
     * @return ApiResponse<CreateListingCombineResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingCombineWithHttpInfo() : ApiResponse<CreateListingCombineResponse?> {
-        val localVariableConfig = createListingCombineRequestConfig()
+    fun createListingCombineWithHttpInfo(createListingMergeRequest: CreateListingMergeRequest) : ApiResponse<CreateListingCombineResponse?> {
+        val localVariableConfig = createListingCombineRequestConfig(createListingMergeRequest = createListingMergeRequest)
 
-        return request<Unit, CreateListingCombineResponse>(
+        return request<CreateListingMergeRequest, CreateListingCombineResponse>(
             localVariableConfig
         )
     }
@@ -1179,12 +1846,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingCombine
     *
+    * @param createListingMergeRequest  
     * @return RequestConfig
     */
-    fun createListingCombineRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingCombineRequestConfig(createListingMergeRequest: CreateListingMergeRequest) : RequestConfig<CreateListingMergeRequest> {
+        val localVariableBody = createListingMergeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1197,10 +1866,294 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Export listings as CSV: the listings list query as &#x60;filter&#x60;, or &#x60;listingIds&#x60;, with &#x60;columns&#x60; [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+    * 
+    * @return kotlin.String
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingCsvExport() : kotlin.String {
+        val localVarResponse = createListingCsvExportWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.String
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Export listings as CSV: the listings list query as &#x60;filter&#x60;, or &#x60;listingIds&#x60;, with &#x60;columns&#x60; [{ key, header }] (default: every column). Round-trips through csv/import (keep the Id column to update instead of adding).
+    * 
+    * @return ApiResponse<kotlin.String?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingCsvExportWithHttpInfo() : ApiResponse<kotlin.String?> {
+        val localVariableConfig = createListingCsvExportRequestConfig()
+
+        return request<Unit, kotlin.String>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingCsvExport
+    *
+    * @return RequestConfig
+    */
+    fun createListingCsvExportRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/csv/export",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+    * 
+    * @param createListingCsvImportCommitRequest  
+    * @return CreateListingCsvImportCommitResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingCsvImportCommit(createListingCsvImportCommitRequest: CreateListingCsvImportCommitRequest) : CreateListingCsvImportCommitResponse {
+        val localVarResponse = createListingCsvImportCommitWithHttpInfo(createListingCsvImportCommitRequest = createListingCsvImportCommitRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingCsvImportCommitResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Import a listings CSV, all or nothing: rows without an Id become drafts, rows with one update only the cells that changed (blank cells are left alone). Any row problem is a 400 and nothing is written.
+    * 
+    * @param createListingCsvImportCommitRequest  
+    * @return ApiResponse<CreateListingCsvImportCommitResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingCsvImportCommitWithHttpInfo(createListingCsvImportCommitRequest: CreateListingCsvImportCommitRequest) : ApiResponse<CreateListingCsvImportCommitResponse?> {
+        val localVariableConfig = createListingCsvImportCommitRequestConfig(createListingCsvImportCommitRequest = createListingCsvImportCommitRequest)
+
+        return request<CreateListingCsvImportCommitRequest, CreateListingCsvImportCommitResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingCsvImportCommit
+    *
+    * @param createListingCsvImportCommitRequest  
+    * @return RequestConfig
+    */
+    fun createListingCsvImportCommitRequestConfig(createListingCsvImportCommitRequest: CreateListingCsvImportCommitRequest) : RequestConfig<CreateListingCsvImportCommitRequest> {
+        val localVariableBody = createListingCsvImportCommitRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/csv/import/commit",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+    * 
+    * @param createListingCsvImportCommitRequest  
+    * @return CreateListingCsvImportValidateResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingCsvImportValidate(createListingCsvImportCommitRequest: CreateListingCsvImportCommitRequest) : CreateListingCsvImportValidateResponse {
+        val localVarResponse = createListingCsvImportValidateWithHttpInfo(createListingCsvImportCommitRequest = createListingCsvImportCommitRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingCsvImportValidateResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Check a listings CSV (at most 1000 rows) without writing: drafts it adds, listings it changes, row problems.
+    * 
+    * @param createListingCsvImportCommitRequest  
+    * @return ApiResponse<CreateListingCsvImportValidateResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingCsvImportValidateWithHttpInfo(createListingCsvImportCommitRequest: CreateListingCsvImportCommitRequest) : ApiResponse<CreateListingCsvImportValidateResponse?> {
+        val localVariableConfig = createListingCsvImportValidateRequestConfig(createListingCsvImportCommitRequest = createListingCsvImportCommitRequest)
+
+        return request<CreateListingCsvImportCommitRequest, CreateListingCsvImportValidateResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingCsvImportValidate
+    *
+    * @param createListingCsvImportCommitRequest  
+    * @return RequestConfig
+    */
+    fun createListingCsvImportValidateRequestConfig(createListingCsvImportCommitRequest: CreateListingCsvImportCommitRequest) : RequestConfig<CreateListingCsvImportCommitRequest> {
+        val localVariableBody = createListingCsvImportCommitRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/csv/import/validate",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Retry a sale&#39;s failed delist on one marketplace.
+    * Returns { saleId, platform, code, message }: &#x60;pending&#x60; when the delist was sent again, &#x60;already_delisted&#x60; when the listing is no longer live there. 404 &#x60;not_found&#x60; without that outcome; 409 &#x60;conflict&#x60; when it did not fail.
+    * @param id  
+    * @param createListingDelistOutcomeRetryRequest  
+    * @return CreateListingDelistOutcomeRetryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingDelistOutcomeRetry(id: java.util.UUID, createListingDelistOutcomeRetryRequest: CreateListingDelistOutcomeRetryRequest) : CreateListingDelistOutcomeRetryResponse {
+        val localVarResponse = createListingDelistOutcomeRetryWithHttpInfo(id = id, createListingDelistOutcomeRetryRequest = createListingDelistOutcomeRetryRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingDelistOutcomeRetryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Retry a sale&#39;s failed delist on one marketplace.
+    * Returns { saleId, platform, code, message }: &#x60;pending&#x60; when the delist was sent again, &#x60;already_delisted&#x60; when the listing is no longer live there. 404 &#x60;not_found&#x60; without that outcome; 409 &#x60;conflict&#x60; when it did not fail.
+    * @param id  
+    * @param createListingDelistOutcomeRetryRequest  
+    * @return ApiResponse<CreateListingDelistOutcomeRetryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingDelistOutcomeRetryWithHttpInfo(id: java.util.UUID, createListingDelistOutcomeRetryRequest: CreateListingDelistOutcomeRetryRequest) : ApiResponse<CreateListingDelistOutcomeRetryResponse?> {
+        val localVariableConfig = createListingDelistOutcomeRetryRequestConfig(id = id, createListingDelistOutcomeRetryRequest = createListingDelistOutcomeRetryRequest)
+
+        return request<CreateListingDelistOutcomeRetryRequest, CreateListingDelistOutcomeRetryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingDelistOutcomeRetry
+    *
+    * @param id  
+    * @param createListingDelistOutcomeRetryRequest  
+    * @return RequestConfig
+    */
+    fun createListingDelistOutcomeRetryRequestConfig(id: java.util.UUID, createListingDelistOutcomeRetryRequest: CreateListingDelistOutcomeRetryRequest) : RequestConfig<CreateListingDelistOutcomeRetryRequest> {
+        val localVariableBody = createListingDelistOutcomeRetryRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/delist-outcomes/{id}/retry".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Resolve a detected marketplace-drift discrepancy: accept the platform value, push ours back, relist to apply it, or dismiss.
     * 
     * @param id  
     * @param discrepancyId  
+    * @param createListingDiscrepancyResolveRequest  
     * @return CreateListingDiscrepancyResolveResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1210,8 +2163,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingDiscrepancyResolve(id: java.util.UUID, discrepancyId: java.util.UUID) : CreateListingDiscrepancyResolveResponse {
-        val localVarResponse = createListingDiscrepancyResolveWithHttpInfo(id = id, discrepancyId = discrepancyId)
+    fun createListingDiscrepancyResolve(id: java.util.UUID, discrepancyId: java.util.UUID, createListingDiscrepancyResolveRequest: CreateListingDiscrepancyResolveRequest) : CreateListingDiscrepancyResolveResponse {
+        val localVarResponse = createListingDiscrepancyResolveWithHttpInfo(id = id, discrepancyId = discrepancyId, createListingDiscrepancyResolveRequest = createListingDiscrepancyResolveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingDiscrepancyResolveResponse
@@ -1233,16 +2186,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * 
     * @param id  
     * @param discrepancyId  
+    * @param createListingDiscrepancyResolveRequest  
     * @return ApiResponse<CreateListingDiscrepancyResolveResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingDiscrepancyResolveWithHttpInfo(id: java.util.UUID, discrepancyId: java.util.UUID) : ApiResponse<CreateListingDiscrepancyResolveResponse?> {
-        val localVariableConfig = createListingDiscrepancyResolveRequestConfig(id = id, discrepancyId = discrepancyId)
+    fun createListingDiscrepancyResolveWithHttpInfo(id: java.util.UUID, discrepancyId: java.util.UUID, createListingDiscrepancyResolveRequest: CreateListingDiscrepancyResolveRequest) : ApiResponse<CreateListingDiscrepancyResolveResponse?> {
+        val localVariableConfig = createListingDiscrepancyResolveRequestConfig(id = id, discrepancyId = discrepancyId, createListingDiscrepancyResolveRequest = createListingDiscrepancyResolveRequest)
 
-        return request<Unit, CreateListingDiscrepancyResolveResponse>(
+        return request<CreateListingDiscrepancyResolveRequest, CreateListingDiscrepancyResolveResponse>(
             localVariableConfig
         )
     }
@@ -1252,12 +2206,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     *
     * @param id  
     * @param discrepancyId  
+    * @param createListingDiscrepancyResolveRequest  
     * @return RequestConfig
     */
-    fun createListingDiscrepancyResolveRequestConfig(id: java.util.UUID, discrepancyId: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingDiscrepancyResolveRequestConfig(id: java.util.UUID, discrepancyId: java.util.UUID, createListingDiscrepancyResolveRequest: CreateListingDiscrepancyResolveRequest) : RequestConfig<CreateListingDiscrepancyResolveRequest> {
+        val localVariableBody = createListingDiscrepancyResolveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1270,9 +2226,84 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Copy a listing into 1-50 new drafts titled like the original (no \&quot;[COPY]\&quot; suffix; &#x60;duplicatedFromId&#x60; links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
+    * 
+    * @param id  
+    * @param createListingDuplicateRequest  
+    * @return CreateListingDuplicateResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingDuplicate(id: java.util.UUID, createListingDuplicateRequest: CreateListingDuplicateRequest) : CreateListingDuplicateResponse {
+        val localVarResponse = createListingDuplicateWithHttpInfo(id = id, createListingDuplicateRequest = createListingDuplicateRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingDuplicateResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Copy a listing into 1-50 new drafts titled like the original (no \&quot;[COPY]\&quot; suffix; &#x60;duplicatedFromId&#x60; links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
+    * 
+    * @param id  
+    * @param createListingDuplicateRequest  
+    * @return ApiResponse<CreateListingDuplicateResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingDuplicateWithHttpInfo(id: java.util.UUID, createListingDuplicateRequest: CreateListingDuplicateRequest) : ApiResponse<CreateListingDuplicateResponse?> {
+        val localVariableConfig = createListingDuplicateRequestConfig(id = id, createListingDuplicateRequest = createListingDuplicateRequest)
+
+        return request<CreateListingDuplicateRequest, CreateListingDuplicateResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingDuplicate
+    *
+    * @param id  
+    * @param createListingDuplicateRequest  
+    * @return RequestConfig
+    */
+    fun createListingDuplicateRequestConfig(id: java.util.UUID, createListingDuplicateRequest: CreateListingDuplicateRequest) : RequestConfig<CreateListingDuplicateRequest> {
+        val localVariableBody = createListingDuplicateRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/{id}/duplicate".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Attach a real platform listing to this listing by pasting its live URL.
     * 
     * @param id  
+    * @param createListingImportByUrlRequest  
     * @return CreateListingImportByUrlResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1282,8 +2313,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingImportByUrl(id: java.util.UUID) : CreateListingImportByUrlResponse {
-        val localVarResponse = createListingImportByUrlWithHttpInfo(id = id)
+    fun createListingImportByUrl(id: java.util.UUID, createListingImportByUrlRequest: CreateListingImportByUrlRequest) : CreateListingImportByUrlResponse {
+        val localVarResponse = createListingImportByUrlWithHttpInfo(id = id, createListingImportByUrlRequest = createListingImportByUrlRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingImportByUrlResponse
@@ -1304,16 +2335,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Attach a real platform listing to this listing by pasting its live URL.
     * 
     * @param id  
+    * @param createListingImportByUrlRequest  
     * @return ApiResponse<CreateListingImportByUrlResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingImportByUrlWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateListingImportByUrlResponse?> {
-        val localVariableConfig = createListingImportByUrlRequestConfig(id = id)
+    fun createListingImportByUrlWithHttpInfo(id: java.util.UUID, createListingImportByUrlRequest: CreateListingImportByUrlRequest) : ApiResponse<CreateListingImportByUrlResponse?> {
+        val localVariableConfig = createListingImportByUrlRequestConfig(id = id, createListingImportByUrlRequest = createListingImportByUrlRequest)
 
-        return request<Unit, CreateListingImportByUrlResponse>(
+        return request<CreateListingImportByUrlRequest, CreateListingImportByUrlResponse>(
             localVariableConfig
         )
     }
@@ -1322,12 +2354,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation createListingImportByUrl
     *
     * @param id  
+    * @param createListingImportByUrlRequest  
     * @return RequestConfig
     */
-    fun createListingImportByUrlRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingImportByUrlRequestConfig(id: java.util.UUID, createListingImportByUrlRequest: CreateListingImportByUrlRequest) : RequestConfig<CreateListingImportByUrlRequest> {
+        val localVariableBody = createListingImportByUrlRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1340,9 +2374,154 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Dismiss a listing issue for 7 or 30 days, or for good.
+    * Returns { key, until } (until null &#x3D; for good). The issue leaves the queue while it lasts.
+    * @param key The issue key (from GET /api/v1/listings/issues). 
+    * @param createListingIssueDismissRequest  
+    * @return CreateListingIssueDismissResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingIssueDismiss(key: kotlin.String, createListingIssueDismissRequest: CreateListingIssueDismissRequest) : CreateListingIssueDismissResponse {
+        val localVarResponse = createListingIssueDismissWithHttpInfo(key = key, createListingIssueDismissRequest = createListingIssueDismissRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingIssueDismissResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Dismiss a listing issue for 7 or 30 days, or for good.
+    * Returns { key, until } (until null &#x3D; for good). The issue leaves the queue while it lasts.
+    * @param key The issue key (from GET /api/v1/listings/issues). 
+    * @param createListingIssueDismissRequest  
+    * @return ApiResponse<CreateListingIssueDismissResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingIssueDismissWithHttpInfo(key: kotlin.String, createListingIssueDismissRequest: CreateListingIssueDismissRequest) : ApiResponse<CreateListingIssueDismissResponse?> {
+        val localVariableConfig = createListingIssueDismissRequestConfig(key = key, createListingIssueDismissRequest = createListingIssueDismissRequest)
+
+        return request<CreateListingIssueDismissRequest, CreateListingIssueDismissResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingIssueDismiss
+    *
+    * @param key The issue key (from GET /api/v1/listings/issues). 
+    * @param createListingIssueDismissRequest  
+    * @return RequestConfig
+    */
+    fun createListingIssueDismissRequestConfig(key: kotlin.String, createListingIssueDismissRequest: CreateListingIssueDismissRequest) : RequestConfig<CreateListingIssueDismissRequest> {
+        val localVariableBody = createListingIssueDismissRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/issues/{key}/dismiss".replace("{"+"key"+"}", "$key"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Run a listing issue&#39;s one-click fix.
+    * delist (sold_but_live, partially_delisted), push_quantity, apply_price (the suggested price), retry_publish, check_status or link_inventory. Returns { key, verb, status, message, bulkJobId }: status &#x60;queued&#x60; (sent to the marketplace), &#x60;done&#x60; or &#x60;cleared&#x60; (nothing left to fix). 400 &#x60;manual_fix&#x60; for add_sku.
+    * @param key The issue key (from GET /api/v1/listings/issues). 
+    * @return CreateListingIssueFixResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingIssueFix(key: kotlin.String) : CreateListingIssueFixResponse {
+        val localVarResponse = createListingIssueFixWithHttpInfo(key = key)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingIssueFixResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Run a listing issue&#39;s one-click fix.
+    * delist (sold_but_live, partially_delisted), push_quantity, apply_price (the suggested price), retry_publish, check_status or link_inventory. Returns { key, verb, status, message, bulkJobId }: status &#x60;queued&#x60; (sent to the marketplace), &#x60;done&#x60; or &#x60;cleared&#x60; (nothing left to fix). 400 &#x60;manual_fix&#x60; for add_sku.
+    * @param key The issue key (from GET /api/v1/listings/issues). 
+    * @return ApiResponse<CreateListingIssueFixResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingIssueFixWithHttpInfo(key: kotlin.String) : ApiResponse<CreateListingIssueFixResponse?> {
+        val localVariableConfig = createListingIssueFixRequestConfig(key = key)
+
+        return request<Unit, CreateListingIssueFixResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingIssueFix
+    *
+    * @param key The issue key (from GET /api/v1/listings/issues). 
+    * @return RequestConfig
+    */
+    fun createListingIssueFixRequestConfig(key: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/issues/{key}/fix".replace("{"+"key"+"}", "$key"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Auto-fill empty fields on one platform tab from the master listing + AI/deterministic taxonomy resolution.
     * 
     * @param id  
+    * @param createListingMagicFillRequest  
     * @return CreateListingMagicFillResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1352,8 +2531,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingMagicFill(id: java.util.UUID) : CreateListingMagicFillResponse {
-        val localVarResponse = createListingMagicFillWithHttpInfo(id = id)
+    fun createListingMagicFill(id: java.util.UUID, createListingMagicFillRequest: CreateListingMagicFillRequest) : CreateListingMagicFillResponse {
+        val localVarResponse = createListingMagicFillWithHttpInfo(id = id, createListingMagicFillRequest = createListingMagicFillRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingMagicFillResponse
@@ -1374,16 +2553,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Auto-fill empty fields on one platform tab from the master listing + AI/deterministic taxonomy resolution.
     * 
     * @param id  
+    * @param createListingMagicFillRequest  
     * @return ApiResponse<CreateListingMagicFillResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingMagicFillWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateListingMagicFillResponse?> {
-        val localVariableConfig = createListingMagicFillRequestConfig(id = id)
+    fun createListingMagicFillWithHttpInfo(id: java.util.UUID, createListingMagicFillRequest: CreateListingMagicFillRequest) : ApiResponse<CreateListingMagicFillResponse?> {
+        val localVariableConfig = createListingMagicFillRequestConfig(id = id, createListingMagicFillRequest = createListingMagicFillRequest)
 
-        return request<Unit, CreateListingMagicFillResponse>(
+        return request<CreateListingMagicFillRequest, CreateListingMagicFillResponse>(
             localVariableConfig
         )
     }
@@ -1392,12 +2572,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation createListingMagicFill
     *
     * @param id  
+    * @param createListingMagicFillRequest  
     * @return RequestConfig
     */
-    fun createListingMagicFillRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingMagicFillRequestConfig(id: java.util.UUID, createListingMagicFillRequest: CreateListingMagicFillRequest) : RequestConfig<CreateListingMagicFillRequest> {
+        val localVariableBody = createListingMagicFillRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1410,8 +2592,80 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
+    * Pass &#x60;listingIds&#x60; (up to 200), or describe the item with &#x60;categoryId&#x60; (master category), &#x60;brand&#x60; and &#x60;price&#x60; (major units); &#x60;platforms&#x60; narrows the marketplaces (default: every one you are connected to). Each row: &#x60;listPriceCents&#x60; (per-platform override, else your price rules), &#x60;feeCents&#x60; and &#x60;feeSource&#x60; (schedule | history | flat), &#x60;estNetCents&#x60;, your &#x60;medianDaysToSell&#x60; and 30-day &#x60;sellThrough&#x60; there over the last 365 days for that category/brand, &#x60;sampleSize&#x60;, &#x60;estimated&#x60; (the segment had fewer than 5 sales there, so your overall figures were used), &#x60;score&#x60;, &#x60;recommended&#x60; (top 3) and a plain-words &#x60;reason&#x60;. Best first. A listingIds set with none of yours is a 404.
+    * @param createListingMarketplaceFitRequest  
+    * @return CreateListingMarketplaceFitResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingMarketplaceFit(createListingMarketplaceFitRequest: CreateListingMarketplaceFitRequest) : CreateListingMarketplaceFitResponse {
+        val localVarResponse = createListingMarketplaceFitWithHttpInfo(createListingMarketplaceFitRequest = createListingMarketplaceFitRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingMarketplaceFitResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
+    * Pass &#x60;listingIds&#x60; (up to 200), or describe the item with &#x60;categoryId&#x60; (master category), &#x60;brand&#x60; and &#x60;price&#x60; (major units); &#x60;platforms&#x60; narrows the marketplaces (default: every one you are connected to). Each row: &#x60;listPriceCents&#x60; (per-platform override, else your price rules), &#x60;feeCents&#x60; and &#x60;feeSource&#x60; (schedule | history | flat), &#x60;estNetCents&#x60;, your &#x60;medianDaysToSell&#x60; and 30-day &#x60;sellThrough&#x60; there over the last 365 days for that category/brand, &#x60;sampleSize&#x60;, &#x60;estimated&#x60; (the segment had fewer than 5 sales there, so your overall figures were used), &#x60;score&#x60;, &#x60;recommended&#x60; (top 3) and a plain-words &#x60;reason&#x60;. Best first. A listingIds set with none of yours is a 404.
+    * @param createListingMarketplaceFitRequest  
+    * @return ApiResponse<CreateListingMarketplaceFitResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingMarketplaceFitWithHttpInfo(createListingMarketplaceFitRequest: CreateListingMarketplaceFitRequest) : ApiResponse<CreateListingMarketplaceFitResponse?> {
+        val localVariableConfig = createListingMarketplaceFitRequestConfig(createListingMarketplaceFitRequest = createListingMarketplaceFitRequest)
+
+        return request<CreateListingMarketplaceFitRequest, CreateListingMarketplaceFitResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingMarketplaceFit
+    *
+    * @param createListingMarketplaceFitRequest  
+    * @return RequestConfig
+    */
+    fun createListingMarketplaceFitRequestConfig(createListingMarketplaceFitRequest: CreateListingMarketplaceFitRequest) : RequestConfig<CreateListingMarketplaceFitRequest> {
+        val localVariableBody = createListingMarketplaceFitRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/marketplace-fit",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Merge the same item listed on different marketplaces into one listing; all stay live.
     * 
+    * @param createListingMergeRequest  
     * @return CreateListingMergeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1421,8 +2675,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingMerge() : CreateListingMergeResponse {
-        val localVarResponse = createListingMergeWithHttpInfo()
+    fun createListingMerge(createListingMergeRequest: CreateListingMergeRequest) : CreateListingMergeResponse {
+        val localVarResponse = createListingMergeWithHttpInfo(createListingMergeRequest = createListingMergeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingMergeResponse
@@ -1442,16 +2696,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Merge the same item listed on different marketplaces into one listing; all stay live.
     * 
+    * @param createListingMergeRequest  
     * @return ApiResponse<CreateListingMergeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingMergeWithHttpInfo() : ApiResponse<CreateListingMergeResponse?> {
-        val localVariableConfig = createListingMergeRequestConfig()
+    fun createListingMergeWithHttpInfo(createListingMergeRequest: CreateListingMergeRequest) : ApiResponse<CreateListingMergeResponse?> {
+        val localVariableConfig = createListingMergeRequestConfig(createListingMergeRequest = createListingMergeRequest)
 
-        return request<Unit, CreateListingMergeResponse>(
+        return request<CreateListingMergeRequest, CreateListingMergeResponse>(
             localVariableConfig
         )
     }
@@ -1459,12 +2714,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingMerge
     *
+    * @param createListingMergeRequest  
     * @return RequestConfig
     */
-    fun createListingMergeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingMergeRequestConfig(createListingMergeRequest: CreateListingMergeRequest) : RequestConfig<CreateListingMergeRequest> {
+        val localVariableBody = createListingMergeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1477,8 +2734,799 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan&#39;s monthly photo edits (failed photos are free). Returns a jobId to poll.
+    * 
+    * @param createListingPhotoCleanupRequest  
+    * @return CreateListingPhotoCleanupResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingPhotoCleanup(createListingPhotoCleanupRequest: CreateListingPhotoCleanupRequest) : CreateListingPhotoCleanupResponse {
+        val localVarResponse = createListingPhotoCleanupWithHttpInfo(createListingPhotoCleanupRequest = createListingPhotoCleanupRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingPhotoCleanupResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Clean up listing photos in bulk: remove the background, white or colour background, auto-crop, square, shadow. Each edited photo becomes a new photo; the one it replaced is kept and can be put back. Metered against the plan&#39;s monthly photo edits (failed photos are free). Returns a jobId to poll.
+    * 
+    * @param createListingPhotoCleanupRequest  
+    * @return ApiResponse<CreateListingPhotoCleanupResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingPhotoCleanupWithHttpInfo(createListingPhotoCleanupRequest: CreateListingPhotoCleanupRequest) : ApiResponse<CreateListingPhotoCleanupResponse?> {
+        val localVariableConfig = createListingPhotoCleanupRequestConfig(createListingPhotoCleanupRequest = createListingPhotoCleanupRequest)
+
+        return request<CreateListingPhotoCleanupRequest, CreateListingPhotoCleanupResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingPhotoCleanup
+    *
+    * @param createListingPhotoCleanupRequest  
+    * @return RequestConfig
+    */
+    fun createListingPhotoCleanupRequestConfig(createListingPhotoCleanupRequest: CreateListingPhotoCleanupRequest) : RequestConfig<CreateListingPhotoCleanupRequest> {
+        val localVariableBody = createListingPhotoCleanupRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/photos/cleanup",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+    * 
+    * @param variantId  
+    * @return CreateListingPhotoVariantRevertResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingPhotoVariantRevert(variantId: java.util.UUID) : CreateListingPhotoVariantRevertResponse {
+        val localVarResponse = createListingPhotoVariantRevertWithHttpInfo(variantId = variantId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingPhotoVariantRevertResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Put back the photo a cleanup replaced (409 when the edited photo is no longer on the listing).
+    * 
+    * @param variantId  
+    * @return ApiResponse<CreateListingPhotoVariantRevertResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingPhotoVariantRevertWithHttpInfo(variantId: java.util.UUID) : ApiResponse<CreateListingPhotoVariantRevertResponse?> {
+        val localVariableConfig = createListingPhotoVariantRevertRequestConfig(variantId = variantId)
+
+        return request<Unit, CreateListingPhotoVariantRevertResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingPhotoVariantRevert
+    *
+    * @param variantId  
+    * @return RequestConfig
+    */
+    fun createListingPhotoVariantRevertRequestConfig(variantId: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/photos/variants/{variantId}/revert".replace("{"+"variantId"+"}", "$variantId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Propose listing changes for review.
+    * Exactly one of: &#x60;{ listingIds, generate: { fields: [title, description, specifics, tags], instructions? } }&#x60; (the AI writes each listing in the background: 202 with &#x60;status: generating&#x60;, poll GET /:id), &#x60;{ items: [{ listingId, field, after }] }&#x60; (fields: title, description, price, condition, brand, size, colors, tags) or &#x60;{ rows }&#x60; (a bulk-update rows body with \&quot;set\&quot; ops only). Values equal to the listing&#39;s are dropped; ones the store&#39;s automation guardrails stop are &#x60;blocked&#x60; with a &#x60;reason&#x60;. 400 &#x60;ai_key_required&#x60; without a usable AI key, &#x60;proposal_not_stageable&#x60; for an op that is not a \&quot;set\&quot;.
+    * @param createListingProposalRequest  (optional)
+    * @return ListingProposalResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingProposal(createListingProposalRequest: CreateListingProposalRequest? = null) : ListingProposalResponse {
+        val localVarResponse = createListingProposalWithHttpInfo(createListingProposalRequest = createListingProposalRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListingProposalResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Propose listing changes for review.
+    * Exactly one of: &#x60;{ listingIds, generate: { fields: [title, description, specifics, tags], instructions? } }&#x60; (the AI writes each listing in the background: 202 with &#x60;status: generating&#x60;, poll GET /:id), &#x60;{ items: [{ listingId, field, after }] }&#x60; (fields: title, description, price, condition, brand, size, colors, tags) or &#x60;{ rows }&#x60; (a bulk-update rows body with \&quot;set\&quot; ops only). Values equal to the listing&#39;s are dropped; ones the store&#39;s automation guardrails stop are &#x60;blocked&#x60; with a &#x60;reason&#x60;. 400 &#x60;ai_key_required&#x60; without a usable AI key, &#x60;proposal_not_stageable&#x60; for an op that is not a \&quot;set\&quot;.
+    * @param createListingProposalRequest  (optional)
+    * @return ApiResponse<ListingProposalResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingProposalWithHttpInfo(createListingProposalRequest: CreateListingProposalRequest? = null) : ApiResponse<ListingProposalResponse?> {
+        val localVariableConfig = createListingProposalRequestConfig(createListingProposalRequest = createListingProposalRequest)
+
+        return request<CreateListingProposalRequest, ListingProposalResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingProposal
+    *
+    * @param createListingProposalRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createListingProposalRequestConfig(createListingProposalRequest: CreateListingProposalRequest? = null) : RequestConfig<CreateListingProposalRequest> {
+        val localVariableBody = createListingProposalRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/proposals",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Approve proposed changes.
+    * Writes the chosen pending items (&#x60;itemIds&#x60;, or &#x60;all: true&#x60;) to the listings and pushes them to the marketplaces. An item whose listing changed since it was proposed, or that the guardrails stop, is &#x60;blocked&#x60; instead. Returns &#x60;proposal&#x60;, &#x60;applied&#x60;, &#x60;blocked&#x60;, &#x60;failed&#x60; and &#x60;changeSetId&#x60; (undo it with POST /v1/listings/change-sets/:id/revert). 409 &#x60;proposal_not_ready&#x60; while the AI is still writing it; 400 &#x60;proposal_nothing_pending&#x60; when none of the items sent is still pending.
+    * @param id  
+    * @param createListingProposalApplyRequest  (optional)
+    * @return CreateListingProposalApplyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingProposalApply(id: kotlin.String, createListingProposalApplyRequest: CreateListingProposalApplyRequest? = null) : CreateListingProposalApplyResponse {
+        val localVarResponse = createListingProposalApplyWithHttpInfo(id = id, createListingProposalApplyRequest = createListingProposalApplyRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingProposalApplyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Approve proposed changes.
+    * Writes the chosen pending items (&#x60;itemIds&#x60;, or &#x60;all: true&#x60;) to the listings and pushes them to the marketplaces. An item whose listing changed since it was proposed, or that the guardrails stop, is &#x60;blocked&#x60; instead. Returns &#x60;proposal&#x60;, &#x60;applied&#x60;, &#x60;blocked&#x60;, &#x60;failed&#x60; and &#x60;changeSetId&#x60; (undo it with POST /v1/listings/change-sets/:id/revert). 409 &#x60;proposal_not_ready&#x60; while the AI is still writing it; 400 &#x60;proposal_nothing_pending&#x60; when none of the items sent is still pending.
+    * @param id  
+    * @param createListingProposalApplyRequest  (optional)
+    * @return ApiResponse<CreateListingProposalApplyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingProposalApplyWithHttpInfo(id: kotlin.String, createListingProposalApplyRequest: CreateListingProposalApplyRequest? = null) : ApiResponse<CreateListingProposalApplyResponse?> {
+        val localVariableConfig = createListingProposalApplyRequestConfig(id = id, createListingProposalApplyRequest = createListingProposalApplyRequest)
+
+        return request<CreateListingProposalApplyRequest, CreateListingProposalApplyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingProposalApply
+    *
+    * @param id  
+    * @param createListingProposalApplyRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createListingProposalApplyRequestConfig(id: kotlin.String, createListingProposalApplyRequest: CreateListingProposalApplyRequest? = null) : RequestConfig<CreateListingProposalApplyRequest> {
+        val localVariableBody = createListingProposalApplyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/proposals/{id}/apply".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Rewrite proposed changes with a new instruction.
+    * The AI writes the chosen pending items (&#x60;itemIds&#x60;; none &#x3D; every pending one, at most 25 listings) again following &#x60;instructions&#x60;. Each counts as one AI enhancement. 409 &#x60;proposal_not_ready&#x60; while the AI is still writing it; 400 &#x60;proposal_nothing_pending&#x60; when none of the items sent is still pending.
+    * @param id  
+    * @param createListingProposalRegenerateRequest  (optional)
+    * @return ListingProposalResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingProposalRegenerate(id: kotlin.String, createListingProposalRegenerateRequest: CreateListingProposalRegenerateRequest? = null) : ListingProposalResponse {
+        val localVarResponse = createListingProposalRegenerateWithHttpInfo(id = id, createListingProposalRegenerateRequest = createListingProposalRegenerateRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListingProposalResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Rewrite proposed changes with a new instruction.
+    * The AI writes the chosen pending items (&#x60;itemIds&#x60;; none &#x3D; every pending one, at most 25 listings) again following &#x60;instructions&#x60;. Each counts as one AI enhancement. 409 &#x60;proposal_not_ready&#x60; while the AI is still writing it; 400 &#x60;proposal_nothing_pending&#x60; when none of the items sent is still pending.
+    * @param id  
+    * @param createListingProposalRegenerateRequest  (optional)
+    * @return ApiResponse<ListingProposalResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingProposalRegenerateWithHttpInfo(id: kotlin.String, createListingProposalRegenerateRequest: CreateListingProposalRegenerateRequest? = null) : ApiResponse<ListingProposalResponse?> {
+        val localVariableConfig = createListingProposalRegenerateRequestConfig(id = id, createListingProposalRegenerateRequest = createListingProposalRegenerateRequest)
+
+        return request<CreateListingProposalRegenerateRequest, ListingProposalResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingProposalRegenerate
+    *
+    * @param id  
+    * @param createListingProposalRegenerateRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createListingProposalRegenerateRequestConfig(id: kotlin.String, createListingProposalRegenerateRequest: CreateListingProposalRegenerateRequest? = null) : RequestConfig<CreateListingProposalRegenerateRequest> {
+        val localVariableBody = createListingProposalRegenerateRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/proposals/{id}/regenerate".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Reject proposed changes.
+    * Rejects the chosen pending items (&#x60;itemIds&#x60;; none &#x3D; every pending item). Nothing is written. 409 &#x60;proposal_not_ready&#x60; while the AI is still writing it; 400 &#x60;proposal_nothing_pending&#x60; when none of the items sent is still pending.
+    * @param id  
+    * @param createInventoryCsvExportRequest  (optional)
+    * @return ListingProposalResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingProposalReject(id: kotlin.String, createInventoryCsvExportRequest: CreateInventoryCsvExportRequest? = null) : ListingProposalResponse {
+        val localVarResponse = createListingProposalRejectWithHttpInfo(id = id, createInventoryCsvExportRequest = createInventoryCsvExportRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListingProposalResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Reject proposed changes.
+    * Rejects the chosen pending items (&#x60;itemIds&#x60;; none &#x3D; every pending item). Nothing is written. 409 &#x60;proposal_not_ready&#x60; while the AI is still writing it; 400 &#x60;proposal_nothing_pending&#x60; when none of the items sent is still pending.
+    * @param id  
+    * @param createInventoryCsvExportRequest  (optional)
+    * @return ApiResponse<ListingProposalResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingProposalRejectWithHttpInfo(id: kotlin.String, createInventoryCsvExportRequest: CreateInventoryCsvExportRequest? = null) : ApiResponse<ListingProposalResponse?> {
+        val localVariableConfig = createListingProposalRejectRequestConfig(id = id, createInventoryCsvExportRequest = createInventoryCsvExportRequest)
+
+        return request<CreateInventoryCsvExportRequest, ListingProposalResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingProposalReject
+    *
+    * @param id  
+    * @param createInventoryCsvExportRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createListingProposalRejectRequestConfig(id: kotlin.String, createInventoryCsvExportRequest: CreateInventoryCsvExportRequest? = null) : RequestConfig<CreateInventoryCsvExportRequest> {
+        val localVariableBody = createInventoryCsvExportRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/proposals/{id}/reject".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Discard a failed publish task.
+    * Moves a failed task to &#x60;done&#x60; as &#x60;discarded&#x60;; nothing is sent to the marketplace. 404 for a task that is not yours; 409 for one that is not failed or was already retried or discarded.
+    * @param id  
+    * @return CreateListingPublishTaskDiscardResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingPublishTaskDiscard(id: kotlin.String) : CreateListingPublishTaskDiscardResponse {
+        val localVarResponse = createListingPublishTaskDiscardWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingPublishTaskDiscardResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Discard a failed publish task.
+    * Moves a failed task to &#x60;done&#x60; as &#x60;discarded&#x60;; nothing is sent to the marketplace. 404 for a task that is not yours; 409 for one that is not failed or was already retried or discarded.
+    * @param id  
+    * @return ApiResponse<CreateListingPublishTaskDiscardResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingPublishTaskDiscardWithHttpInfo(id: kotlin.String) : ApiResponse<CreateListingPublishTaskDiscardResponse?> {
+        val localVariableConfig = createListingPublishTaskDiscardRequestConfig(id = id)
+
+        return request<Unit, CreateListingPublishTaskDiscardResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingPublishTaskDiscard
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createListingPublishTaskDiscardRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/publish-tasks/{id}/discard".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Retry failed publish tasks.
+    * Body &#x60;{ taskIds: uuid[] (1-200), confirmOverFreeQuota? }&#x60;. Returns &#x60;{ retried: [{ taskId, bulkJobId }], skipped: [{ taskId, reason }] }&#x60;: a task that is not failed, already live on the marketplace, or refused by a plan or marketplace limit is skipped with the reason, never an error for the whole call.
+    * @param createListingPublishTaskRetryRequest  
+    * @return CreateListingPublishTaskRetryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingPublishTaskRetry(createListingPublishTaskRetryRequest: CreateListingPublishTaskRetryRequest) : CreateListingPublishTaskRetryResponse {
+        val localVarResponse = createListingPublishTaskRetryWithHttpInfo(createListingPublishTaskRetryRequest = createListingPublishTaskRetryRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingPublishTaskRetryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Retry failed publish tasks.
+    * Body &#x60;{ taskIds: uuid[] (1-200), confirmOverFreeQuota? }&#x60;. Returns &#x60;{ retried: [{ taskId, bulkJobId }], skipped: [{ taskId, reason }] }&#x60;: a task that is not failed, already live on the marketplace, or refused by a plan or marketplace limit is skipped with the reason, never an error for the whole call.
+    * @param createListingPublishTaskRetryRequest  
+    * @return ApiResponse<CreateListingPublishTaskRetryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingPublishTaskRetryWithHttpInfo(createListingPublishTaskRetryRequest: CreateListingPublishTaskRetryRequest) : ApiResponse<CreateListingPublishTaskRetryResponse?> {
+        val localVariableConfig = createListingPublishTaskRetryRequestConfig(createListingPublishTaskRetryRequest = createListingPublishTaskRetryRequest)
+
+        return request<CreateListingPublishTaskRetryRequest, CreateListingPublishTaskRetryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingPublishTaskRetry
+    *
+    * @param createListingPublishTaskRetryRequest  
+    * @return RequestConfig
+    */
+    fun createListingPublishTaskRetryRequestConfig(createListingPublishTaskRetryRequest: CreateListingPublishTaskRetryRequest) : RequestConfig<CreateListingPublishTaskRetryRequest> {
+        val localVariableBody = createListingPublishTaskRetryRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/publish-tasks/retry",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Restore a listing to an earlier version.
+    * Puts the listing back to how it was before that revision: every field it or a later revision changed. 400 &#x60;revision_nothing_to_restore&#x60; when the listing already matches.
+    * @param id  
+    * @param revisionId  
+    * @return CreateListingChangeSetRevertResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingRevisionRestore(id: kotlin.String, revisionId: kotlin.String) : CreateListingChangeSetRevertResponse {
+        val localVarResponse = createListingRevisionRestoreWithHttpInfo(id = id, revisionId = revisionId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingChangeSetRevertResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Restore a listing to an earlier version.
+    * Puts the listing back to how it was before that revision: every field it or a later revision changed. 400 &#x60;revision_nothing_to_restore&#x60; when the listing already matches.
+    * @param id  
+    * @param revisionId  
+    * @return ApiResponse<CreateListingChangeSetRevertResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingRevisionRestoreWithHttpInfo(id: kotlin.String, revisionId: kotlin.String) : ApiResponse<CreateListingChangeSetRevertResponse?> {
+        val localVariableConfig = createListingRevisionRestoreRequestConfig(id = id, revisionId = revisionId)
+
+        return request<Unit, CreateListingChangeSetRevertResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingRevisionRestore
+    *
+    * @param id  
+    * @param revisionId  
+    * @return RequestConfig
+    */
+    fun createListingRevisionRestoreRequestConfig(id: kotlin.String, revisionId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/{id}/revisions/{revisionId}/restore".replace("{"+"id"+"}", "$id").replace("{"+"revisionId"+"}", "$revisionId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+    * &#x60;verb&#x60; publish (default), delist or relist. mode &#x60;at&#x60;: every listing at &#x60;at&#x60;. mode &#x60;drip&#x60;: &#x60;perDay&#x60; a day from &#x60;startAt&#x60;, or spread across &#x60;times&#x60; (\&quot;HH:MM\&quot; in &#x60;tz&#x60;) each day. publish: &#x60;platforms&#x60; &#x3D; where to publish (omitted &#x3D; keep the ones booked); new marketplaces pass the plan, the monthly crosspost cap and the fee check (&#x60;confirmOverFreeQuota&#x60;). delist / relist: &#x60;platforms&#x60; omitted &#x3D; every marketplace it is live on. Booking a listing again moves it. Returns { verb, scheduled, skipped[], firstAt, lastAt, days, message }.
+    * @param createListingScheduleRequest  
+    * @return CreateListingScheduleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingSchedule(createListingScheduleRequest: CreateListingScheduleRequest) : CreateListingScheduleResponse {
+        val localVarResponse = createListingScheduleWithHttpInfo(createListingScheduleRequest = createListingScheduleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingScheduleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Schedule a publish, delist or relist of listings for a time, or on a drip over days.
+    * &#x60;verb&#x60; publish (default), delist or relist. mode &#x60;at&#x60;: every listing at &#x60;at&#x60;. mode &#x60;drip&#x60;: &#x60;perDay&#x60; a day from &#x60;startAt&#x60;, or spread across &#x60;times&#x60; (\&quot;HH:MM\&quot; in &#x60;tz&#x60;) each day. publish: &#x60;platforms&#x60; &#x3D; where to publish (omitted &#x3D; keep the ones booked); new marketplaces pass the plan, the monthly crosspost cap and the fee check (&#x60;confirmOverFreeQuota&#x60;). delist / relist: &#x60;platforms&#x60; omitted &#x3D; every marketplace it is live on. Booking a listing again moves it. Returns { verb, scheduled, skipped[], firstAt, lastAt, days, message }.
+    * @param createListingScheduleRequest  
+    * @return ApiResponse<CreateListingScheduleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingScheduleWithHttpInfo(createListingScheduleRequest: CreateListingScheduleRequest) : ApiResponse<CreateListingScheduleResponse?> {
+        val localVariableConfig = createListingScheduleRequestConfig(createListingScheduleRequest = createListingScheduleRequest)
+
+        return request<CreateListingScheduleRequest, CreateListingScheduleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingSchedule
+    *
+    * @param createListingScheduleRequest  
+    * @return RequestConfig
+    */
+    fun createListingScheduleRequestConfig(createListingScheduleRequest: CreateListingScheduleRequest) : RequestConfig<CreateListingScheduleRequest> {
+        val localVariableBody = createListingScheduleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/schedule",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Turn a request in words (\&quot;sold Nike over $50 this month\&quot;) into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in &#x60;dropped&#x60;.
+    * 
+    * @param createListingSearchParseRequest  
+    * @return CreateListingSearchParseResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingSearchParse(createListingSearchParseRequest: CreateListingSearchParseRequest) : CreateListingSearchParseResponse {
+        val localVarResponse = createListingSearchParseWithHttpInfo(createListingSearchParseRequest = createListingSearchParseRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingSearchParseResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Turn a request in words (\&quot;sold Nike over $50 this month\&quot;) into listings filters, a summary and a suggested saved-view name, on your AI key. Invalid filter keys are dropped and named in &#x60;dropped&#x60;.
+    * 
+    * @param createListingSearchParseRequest  
+    * @return ApiResponse<CreateListingSearchParseResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingSearchParseWithHttpInfo(createListingSearchParseRequest: CreateListingSearchParseRequest) : ApiResponse<CreateListingSearchParseResponse?> {
+        val localVariableConfig = createListingSearchParseRequestConfig(createListingSearchParseRequest = createListingSearchParseRequest)
+
+        return request<CreateListingSearchParseRequest, CreateListingSearchParseResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingSearchParse
+    *
+    * @param createListingSearchParseRequest  
+    * @return RequestConfig
+    */
+    fun createListingSearchParseRequestConfig(createListingSearchParseRequest: CreateListingSearchParseRequest) : RequestConfig<CreateListingSearchParseRequest> {
+        val localVariableBody = createListingSearchParseRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/search/parse",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Add and/or remove tags on many listings (yours only; max 30 tags a listing, 40 chars a tag). &#x60;dryRun&#x60; reports what would change.
     * 
+    * @param createListingTagBulkRequest  
     * @return CreateListingTagBulkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1488,8 +3536,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingTagBulk() : CreateListingTagBulkResponse {
-        val localVarResponse = createListingTagBulkWithHttpInfo()
+    fun createListingTagBulk(createListingTagBulkRequest: CreateListingTagBulkRequest) : CreateListingTagBulkResponse {
+        val localVarResponse = createListingTagBulkWithHttpInfo(createListingTagBulkRequest = createListingTagBulkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingTagBulkResponse
@@ -1509,16 +3557,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Add and/or remove tags on many listings (yours only; max 30 tags a listing, 40 chars a tag). &#x60;dryRun&#x60; reports what would change.
     * 
+    * @param createListingTagBulkRequest  
     * @return ApiResponse<CreateListingTagBulkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingTagBulkWithHttpInfo() : ApiResponse<CreateListingTagBulkResponse?> {
-        val localVariableConfig = createListingTagBulkRequestConfig()
+    fun createListingTagBulkWithHttpInfo(createListingTagBulkRequest: CreateListingTagBulkRequest) : ApiResponse<CreateListingTagBulkResponse?> {
+        val localVariableConfig = createListingTagBulkRequestConfig(createListingTagBulkRequest = createListingTagBulkRequest)
 
-        return request<Unit, CreateListingTagBulkResponse>(
+        return request<CreateListingTagBulkRequest, CreateListingTagBulkResponse>(
             localVariableConfig
         )
     }
@@ -1526,12 +3575,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingTagBulk
     *
+    * @param createListingTagBulkRequest  
     * @return RequestConfig
     */
-    fun createListingTagBulkRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingTagBulkRequestConfig(createListingTagBulkRequest: CreateListingTagBulkRequest) : RequestConfig<CreateListingTagBulkRequest> {
+        val localVariableBody = createListingTagBulkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1546,6 +3597,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Rename a tag on every listing; merges into &#x60;to&#x60; when it already exists.
     * 
+    * @param createListingTagRenameRequest  
     * @return CreateListingTagRenameResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1555,8 +3607,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingTagRename() : CreateListingTagRenameResponse {
-        val localVarResponse = createListingTagRenameWithHttpInfo()
+    fun createListingTagRename(createListingTagRenameRequest: CreateListingTagRenameRequest) : CreateListingTagRenameResponse {
+        val localVarResponse = createListingTagRenameWithHttpInfo(createListingTagRenameRequest = createListingTagRenameRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingTagRenameResponse
@@ -1576,16 +3628,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Rename a tag on every listing; merges into &#x60;to&#x60; when it already exists.
     * 
+    * @param createListingTagRenameRequest  
     * @return ApiResponse<CreateListingTagRenameResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingTagRenameWithHttpInfo() : ApiResponse<CreateListingTagRenameResponse?> {
-        val localVariableConfig = createListingTagRenameRequestConfig()
+    fun createListingTagRenameWithHttpInfo(createListingTagRenameRequest: CreateListingTagRenameRequest) : ApiResponse<CreateListingTagRenameResponse?> {
+        val localVariableConfig = createListingTagRenameRequestConfig(createListingTagRenameRequest = createListingTagRenameRequest)
 
-        return request<Unit, CreateListingTagRenameResponse>(
+        return request<CreateListingTagRenameRequest, CreateListingTagRenameResponse>(
             localVariableConfig
         )
     }
@@ -1593,12 +3646,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createListingTagRename
     *
+    * @param createListingTagRenameRequest  
     * @return RequestConfig
     */
-    fun createListingTagRenameRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingTagRenameRequestConfig(createListingTagRenameRequest: CreateListingTagRenameRequest) : RequestConfig<CreateListingTagRenameRequest> {
+        val localVariableBody = createListingTagRenameRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1611,8 +3666,358 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+    * Take a listing off the scheduled queue.
+    * Clears its scheduled publish (a draft stays a draft) and cancels its pending delist / relist. &#x60;verb&#x60; or &#x60;actionId&#x60; clears only that booking. Returns { listingId, cleared, message }.
+    * @param id  
+    * @param createListingUnscheduleRequest  
+    * @return CreateListingUnscheduleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingUnschedule(id: java.util.UUID, createListingUnscheduleRequest: CreateListingUnscheduleRequest) : CreateListingUnscheduleResponse {
+        val localVarResponse = createListingUnscheduleWithHttpInfo(id = id, createListingUnscheduleRequest = createListingUnscheduleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingUnscheduleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Take a listing off the scheduled queue.
+    * Clears its scheduled publish (a draft stays a draft) and cancels its pending delist / relist. &#x60;verb&#x60; or &#x60;actionId&#x60; clears only that booking. Returns { listingId, cleared, message }.
+    * @param id  
+    * @param createListingUnscheduleRequest  
+    * @return ApiResponse<CreateListingUnscheduleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingUnscheduleWithHttpInfo(id: java.util.UUID, createListingUnscheduleRequest: CreateListingUnscheduleRequest) : ApiResponse<CreateListingUnscheduleResponse?> {
+        val localVariableConfig = createListingUnscheduleRequestConfig(id = id, createListingUnscheduleRequest = createListingUnscheduleRequest)
+
+        return request<CreateListingUnscheduleRequest, CreateListingUnscheduleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingUnschedule
+    *
+    * @param id  
+    * @param createListingUnscheduleRequest  
+    * @return RequestConfig
+    */
+    fun createListingUnscheduleRequestConfig(id: java.util.UUID, createListingUnscheduleRequest: CreateListingUnscheduleRequest) : RequestConfig<CreateListingUnscheduleRequest> {
+        val localVariableBody = createListingUnscheduleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/{id}/unschedule".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Check a listing&#39;s words against the store&#39;s word alerts.
+    * Body: { title?, description?, tags?, brand?, platforms? (marketplace ids; omitted &#x3D; only the rules that apply everywhere, reported as \&quot;all\&quot;), overrides? ({ &lt;platform&gt;: { title?, description?, tags?, brand? } }, checked instead for that marketplace) }. Returns &#x60;blocked&#x60; (marketplaces a block hit stops) and &#x60;results&#x60; [{ platform, blocked, reason, hits: [{ ruleId, pattern, match, field, tagIndex?, start, end, severity, note }] }]. Nothing is saved.
+    * @return CreateListingWordCheckResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingWordCheck() : CreateListingWordCheckResponse {
+        val localVarResponse = createListingWordCheckWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingWordCheckResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Check a listing&#39;s words against the store&#39;s word alerts.
+    * Body: { title?, description?, tags?, brand?, platforms? (marketplace ids; omitted &#x3D; only the rules that apply everywhere, reported as \&quot;all\&quot;), overrides? ({ &lt;platform&gt;: { title?, description?, tags?, brand? } }, checked instead for that marketplace) }. Returns &#x60;blocked&#x60; (marketplaces a block hit stops) and &#x60;results&#x60; [{ platform, blocked, reason, hits: [{ ruleId, pattern, match, field, tagIndex?, start, end, severity, note }] }]. Nothing is saved.
+    * @return ApiResponse<CreateListingWordCheckResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingWordCheckWithHttpInfo() : ApiResponse<CreateListingWordCheckResponse?> {
+        val localVariableConfig = createListingWordCheckRequestConfig()
+
+        return request<Unit, CreateListingWordCheckResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingWordCheck
+    *
+    * @return RequestConfig
+    */
+    fun createListingWordCheckRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/word-check",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Add a word alert to the store.
+    * Body: { platform? (a marketplace id or \&quot;all\&quot;, default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] &#x3D; all), severity? (warn | block: a block hit stops that marketplace&#39;s publish), note?, enabled? }. A regex that matches empty text or nests repeats is a 400. Returns the rule.
+    * @return CreateListingWordRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingWordRule() : CreateListingWordRuleResponse {
+        val localVarResponse = createListingWordRuleWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingWordRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Add a word alert to the store.
+    * Body: { platform? (a marketplace id or \&quot;all\&quot;, default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] &#x3D; all), severity? (warn | block: a block hit stops that marketplace&#39;s publish), note?, enabled? }. A regex that matches empty text or nests repeats is a 400. Returns the rule.
+    * @return ApiResponse<CreateListingWordRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingWordRuleWithHttpInfo() : ApiResponse<CreateListingWordRuleResponse?> {
+        val localVariableConfig = createListingWordRuleRequestConfig()
+
+        return request<Unit, CreateListingWordRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingWordRule
+    *
+    * @return RequestConfig
+    */
+    fun createListingWordRuleRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listing-word-rules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
     * 
+    * @param createLiveDestinationRequest  (optional)
+    * @return LiveDestinationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createLiveDestination(createLiveDestinationRequest: CreateLiveDestinationRequest? = null) : LiveDestinationResponse {
+        val localVarResponse = createLiveDestinationWithHttpInfo(createLiveDestinationRequest = createLiveDestinationRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as LiveDestinationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Add a simulcast destination: platform (youtube | facebook | tiktok | instagram | custom), streamKey, optional label, rtmpUrl (rtmp:// or rtmps://; YouTube, Facebook and Instagram default to their standard server) and enabled (on for new shows, default true). The key is stored encrypted and never returned.
+    * 
+    * @param createLiveDestinationRequest  (optional)
+    * @return ApiResponse<LiveDestinationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createLiveDestinationWithHttpInfo(createLiveDestinationRequest: CreateLiveDestinationRequest? = null) : ApiResponse<LiveDestinationResponse?> {
+        val localVariableConfig = createLiveDestinationRequestConfig(createLiveDestinationRequest = createLiveDestinationRequest)
+
+        return request<CreateLiveDestinationRequest, LiveDestinationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createLiveDestination
+    *
+    * @param createLiveDestinationRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createLiveDestinationRequestConfig(createLiveDestinationRequest: CreateLiveDestinationRequest? = null) : RequestConfig<CreateLiveDestinationRequest> {
+        val localVariableBody = createLiveDestinationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/live/destinations",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+    * 
+    * @param id  
+    * @return LiveDestinationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createLiveDestinationTest(id: kotlin.String) : LiveDestinationResponse {
+        val localVarResponse = createLiveDestinationTestWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as LiveDestinationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Test a simulcast destination: connects to its server (TLS for rtmps) and saves the result as lastTestOk / lastTestError. Does not send the stream key or any video.
+    * 
+    * @param id  
+    * @return ApiResponse<LiveDestinationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createLiveDestinationTestWithHttpInfo(id: kotlin.String) : ApiResponse<LiveDestinationResponse?> {
+        val localVariableConfig = createLiveDestinationTestRequestConfig(id = id)
+
+        return request<Unit, LiveDestinationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createLiveDestinationTest
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createLiveDestinationTestRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/live/destinations/{id}/test".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); &#x60;fromVault&#x60; names those that ship from your Crossly vault.
+    * 
+    * @param createLiveStreamRequest  
     * @return LiveStreamResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1622,8 +4027,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createLiveStream() : LiveStreamResponse {
-        val localVarResponse = createLiveStreamWithHttpInfo()
+    fun createLiveStream(createLiveStreamRequest: CreateLiveStreamRequest) : LiveStreamResponse {
+        val localVarResponse = createLiveStreamWithHttpInfo(createLiveStreamRequest = createLiveStreamRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as LiveStreamResponse
@@ -1641,18 +4046,19 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order).
+    * Schedule a live show: title, start time, optional cover, category and the listings to feature (becomes the lineup, in order); &#x60;fromVault&#x60; names those that ship from your Crossly vault.
     * 
+    * @param createLiveStreamRequest  
     * @return ApiResponse<LiveStreamResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createLiveStreamWithHttpInfo() : ApiResponse<LiveStreamResponse?> {
-        val localVariableConfig = createLiveStreamRequestConfig()
+    fun createLiveStreamWithHttpInfo(createLiveStreamRequest: CreateLiveStreamRequest) : ApiResponse<LiveStreamResponse?> {
+        val localVariableConfig = createLiveStreamRequestConfig(createLiveStreamRequest = createLiveStreamRequest)
 
-        return request<Unit, LiveStreamResponse>(
+        return request<CreateLiveStreamRequest, LiveStreamResponse>(
             localVariableConfig
         )
     }
@@ -1660,17 +4066,93 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createLiveStream
     *
+    * @param createLiveStreamRequest  
     * @return RequestConfig
     */
-    fun createLiveStreamRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createLiveStreamRequestConfig(createLiveStreamRequest: CreateLiveStreamRequest) : RequestConfig<CreateLiveStreamRequest> {
+        val localVariableBody = createLiveStreamRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/live-streams",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
+    * 
+    * @param id  
+    * @param createLiveStreamClipRequest  (optional)
+    * @return CreateLiveStreamClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createLiveStreamClip(id: kotlin.String, createLiveStreamClipRequest: CreateLiveStreamClipRequest? = null) : CreateLiveStreamClipResponse {
+        val localVarResponse = createLiveStreamClipWithHttpInfo(id = id, createLiveStreamClipRequest = createLiveStreamClipRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateLiveStreamClipResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Cut a shoppable clip from an ended show’s replay: startSec / endSec (at most 180 s apart), optional title and up to 12 of your listing ids it sells. Needs a Cloudflare Stream replay; the clip shows in the store profile’s Clips block.
+    * 
+    * @param id  
+    * @param createLiveStreamClipRequest  (optional)
+    * @return ApiResponse<CreateLiveStreamClipResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createLiveStreamClipWithHttpInfo(id: kotlin.String, createLiveStreamClipRequest: CreateLiveStreamClipRequest? = null) : ApiResponse<CreateLiveStreamClipResponse?> {
+        val localVariableConfig = createLiveStreamClipRequestConfig(id = id, createLiveStreamClipRequest = createLiveStreamClipRequest)
+
+        return request<CreateLiveStreamClipRequest, CreateLiveStreamClipResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createLiveStreamClip
+    *
+    * @param id  
+    * @param createLiveStreamClipRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createLiveStreamClipRequestConfig(id: kotlin.String, createLiveStreamClipRequest: CreateLiveStreamClipRequest? = null) : RequestConfig<CreateLiveStreamClipRequest> {
+        val localVariableBody = createLiveStreamClipRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/live-streams/{id}/clips".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1888,6 +4370,77 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
+    * 
+    * @param createLiveStreamNextLineupRequest  
+    * @return CreateLiveStreamNextLineupResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createLiveStreamNextLineup(createLiveStreamNextLineupRequest: CreateLiveStreamNextLineupRequest) : CreateLiveStreamNextLineupResponse {
+        val localVarResponse = createLiveStreamNextLineupWithHttpInfo(createLiveStreamNextLineupRequest = createLiveStreamNextLineupRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateLiveStreamNextLineupResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Put a vaulted unit on the block: its Crossly listing joins the end of your next scheduled show, shipping from the vault when it sells. The unit must be one you sent in, on the shelf, with its item live on Crossly.
+    * 
+    * @param createLiveStreamNextLineupRequest  
+    * @return ApiResponse<CreateLiveStreamNextLineupResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createLiveStreamNextLineupWithHttpInfo(createLiveStreamNextLineupRequest: CreateLiveStreamNextLineupRequest) : ApiResponse<CreateLiveStreamNextLineupResponse?> {
+        val localVariableConfig = createLiveStreamNextLineupRequestConfig(createLiveStreamNextLineupRequest = createLiveStreamNextLineupRequest)
+
+        return request<CreateLiveStreamNextLineupRequest, CreateLiveStreamNextLineupResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createLiveStreamNextLineup
+    *
+    * @param createLiveStreamNextLineupRequest  
+    * @return RequestConfig
+    */
+    fun createLiveStreamNextLineupRequestConfig(createLiveStreamNextLineupRequest: CreateLiveStreamNextLineupRequest) : RequestConfig<CreateLiveStreamNextLineupRequest> {
+        val localVariableBody = createLiveStreamNextLineupRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/live-streams/next/lineup",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Pin one of your live NFT launches on your live show; viewers mint it from the stream. Returns &#x60;{ ok }&#x60;.
     * 
     * @param id  
@@ -2030,6 +4583,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Register a product passport for a Crossly listing or an inventory item you sell, optionally bound to an NFC tag UID (hex). Active at once. Returns the URL to write to the NFC tag or print as a QR; ownership then follows the item’s sales. For several items with photos and labels, use the drafts flow (POST /passports/drafts).
     * 
+    * @param createPassportRequest  
     * @return PassportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2039,8 +4593,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createPassport() : PassportResponse {
-        val localVarResponse = createPassportWithHttpInfo()
+    fun createPassport(createPassportRequest: CreatePassportRequest) : PassportResponse {
+        val localVarResponse = createPassportWithHttpInfo(createPassportRequest = createPassportRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as PassportResponse
@@ -2060,16 +4614,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Register a product passport for a Crossly listing or an inventory item you sell, optionally bound to an NFC tag UID (hex). Active at once. Returns the URL to write to the NFC tag or print as a QR; ownership then follows the item’s sales. For several items with photos and labels, use the drafts flow (POST /passports/drafts).
     * 
+    * @param createPassportRequest  
     * @return ApiResponse<PassportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createPassportWithHttpInfo() : ApiResponse<PassportResponse?> {
-        val localVariableConfig = createPassportRequestConfig()
+    fun createPassportWithHttpInfo(createPassportRequest: CreatePassportRequest) : ApiResponse<PassportResponse?> {
+        val localVariableConfig = createPassportRequestConfig(createPassportRequest = createPassportRequest)
 
-        return request<Unit, PassportResponse>(
+        return request<CreatePassportRequest, PassportResponse>(
             localVariableConfig
         )
     }
@@ -2077,12 +4632,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createPassport
     *
+    * @param createPassportRequest  
     * @return RequestConfig
     */
-    fun createPassportRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createPassportRequestConfig(createPassportRequest: CreatePassportRequest) : RequestConfig<CreatePassportRequest> {
+        val localVariableBody = createPassportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2097,6 +4654,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Start a passport draft for up to 100 inventory items (or Crossly listings): one draft passport per item with its code reserved. Items whose every unit already has a passport come back in skipped.
     * 
+    * @param createPassportDraftRequest  (optional)
     * @return PassportDraftResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2106,8 +4664,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createPassportDraft() : PassportDraftResponse {
-        val localVarResponse = createPassportDraftWithHttpInfo()
+    fun createPassportDraft(createPassportDraftRequest: CreatePassportDraftRequest? = null) : PassportDraftResponse {
+        val localVarResponse = createPassportDraftWithHttpInfo(createPassportDraftRequest = createPassportDraftRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as PassportDraftResponse
@@ -2127,16 +4685,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Start a passport draft for up to 100 inventory items (or Crossly listings): one draft passport per item with its code reserved. Items whose every unit already has a passport come back in skipped.
     * 
+    * @param createPassportDraftRequest  (optional)
     * @return ApiResponse<PassportDraftResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createPassportDraftWithHttpInfo() : ApiResponse<PassportDraftResponse?> {
-        val localVariableConfig = createPassportDraftRequestConfig()
+    fun createPassportDraftWithHttpInfo(createPassportDraftRequest: CreatePassportDraftRequest? = null) : ApiResponse<PassportDraftResponse?> {
+        val localVariableConfig = createPassportDraftRequestConfig(createPassportDraftRequest = createPassportDraftRequest)
 
-        return request<Unit, PassportDraftResponse>(
+        return request<CreatePassportDraftRequest, PassportDraftResponse>(
             localVariableConfig
         )
     }
@@ -2144,12 +4703,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createPassportDraft
     *
+    * @param createPassportDraftRequest  (optional)
     * @return RequestConfig
     */
-    fun createPassportDraftRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createPassportDraftRequestConfig(createPassportDraftRequest: CreatePassportDraftRequest? = null) : RequestConfig<CreatePassportDraftRequest> {
+        val localVariableBody = createPassportDraftRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2304,6 +4865,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Print passport labels: sent to your printer agent (the Crossly desktop app includes one) when it is online and prints the template, else a signed PDF link with the reason. Templates: sticker-2in, sticker-1in, label-4x6, hang-tag, sheet-letter, sheet-a4, transfer-card.
     * 
+    * @param createPassportPrintRequest  (optional)
     * @return CreatePassportPrintResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2313,8 +4875,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createPassportPrint() : CreatePassportPrintResponse {
-        val localVarResponse = createPassportPrintWithHttpInfo()
+    fun createPassportPrint(createPassportPrintRequest: CreatePassportPrintRequest? = null) : CreatePassportPrintResponse {
+        val localVarResponse = createPassportPrintWithHttpInfo(createPassportPrintRequest = createPassportPrintRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatePassportPrintResponse
@@ -2334,16 +4896,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Print passport labels: sent to your printer agent (the Crossly desktop app includes one) when it is online and prints the template, else a signed PDF link with the reason. Templates: sticker-2in, sticker-1in, label-4x6, hang-tag, sheet-letter, sheet-a4, transfer-card.
     * 
+    * @param createPassportPrintRequest  (optional)
     * @return ApiResponse<CreatePassportPrintResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createPassportPrintWithHttpInfo() : ApiResponse<CreatePassportPrintResponse?> {
-        val localVariableConfig = createPassportPrintRequestConfig()
+    fun createPassportPrintWithHttpInfo(createPassportPrintRequest: CreatePassportPrintRequest? = null) : ApiResponse<CreatePassportPrintResponse?> {
+        val localVariableConfig = createPassportPrintRequestConfig(createPassportPrintRequest = createPassportPrintRequest)
 
-        return request<Unit, CreatePassportPrintResponse>(
+        return request<CreatePassportPrintRequest, CreatePassportPrintResponse>(
             localVariableConfig
         )
     }
@@ -2351,12 +4914,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createPassportPrint
     *
+    * @param createPassportPrintRequest  (optional)
     * @return RequestConfig
     */
-    fun createPassportPrintRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createPassportPrintRequestConfig(createPassportPrintRequest: CreatePassportPrintRequest? = null) : RequestConfig<CreatePassportPrintRequest> {
+        val localVariableBody = createPassportPrintRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2442,6 +5007,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Bind (or re-bind) a passport to the NFC tag you wrote its nfcUrl to: the tag UID (hex), and whether you locked the tag read-only. Refused once the item has sold, for a locked tag, or a tag already on another item.
     * 
     * @param id  
+    * @param createPassportTagRequest  
     * @return PassportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2451,8 +5017,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createPassportTag(id: kotlin.String) : PassportResponse {
-        val localVarResponse = createPassportTagWithHttpInfo(id = id)
+    fun createPassportTag(id: kotlin.String, createPassportTagRequest: CreatePassportTagRequest) : PassportResponse {
+        val localVarResponse = createPassportTagWithHttpInfo(id = id, createPassportTagRequest = createPassportTagRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as PassportResponse
@@ -2473,16 +5039,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Bind (or re-bind) a passport to the NFC tag you wrote its nfcUrl to: the tag UID (hex), and whether you locked the tag read-only. Refused once the item has sold, for a locked tag, or a tag already on another item.
     * 
     * @param id  
+    * @param createPassportTagRequest  
     * @return ApiResponse<PassportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createPassportTagWithHttpInfo(id: kotlin.String) : ApiResponse<PassportResponse?> {
-        val localVariableConfig = createPassportTagRequestConfig(id = id)
+    fun createPassportTagWithHttpInfo(id: kotlin.String, createPassportTagRequest: CreatePassportTagRequest) : ApiResponse<PassportResponse?> {
+        val localVariableConfig = createPassportTagRequestConfig(id = id, createPassportTagRequest = createPassportTagRequest)
 
-        return request<Unit, PassportResponse>(
+        return request<CreatePassportTagRequest, PassportResponse>(
             localVariableConfig
         )
     }
@@ -2491,12 +5058,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation createPassportTag
     *
     * @param id  
+    * @param createPassportTagRequest  
     * @return RequestConfig
     */
-    fun createPassportTagRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createPassportTagRequestConfig(id: kotlin.String, createPassportTagRequest: CreatePassportTagRequest) : RequestConfig<CreatePassportTagRequest> {
+        val localVariableBody = createPassportTagRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2511,6 +5080,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Make up to 200 Crossly listings rentable with the same options (a day rate, or a share of each price).
     * 
+    * @param createRentalBulkRentableRequest  
     * @return CreateRentalBulkRentableResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2520,8 +5090,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createRentalBulkRentable() : CreateRentalBulkRentableResponse {
-        val localVarResponse = createRentalBulkRentableWithHttpInfo()
+    fun createRentalBulkRentable(createRentalBulkRentableRequest: CreateRentalBulkRentableRequest) : CreateRentalBulkRentableResponse {
+        val localVarResponse = createRentalBulkRentableWithHttpInfo(createRentalBulkRentableRequest = createRentalBulkRentableRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateRentalBulkRentableResponse
@@ -2541,16 +5111,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Make up to 200 Crossly listings rentable with the same options (a day rate, or a share of each price).
     * 
+    * @param createRentalBulkRentableRequest  
     * @return ApiResponse<CreateRentalBulkRentableResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createRentalBulkRentableWithHttpInfo() : ApiResponse<CreateRentalBulkRentableResponse?> {
-        val localVariableConfig = createRentalBulkRentableRequestConfig()
+    fun createRentalBulkRentableWithHttpInfo(createRentalBulkRentableRequest: CreateRentalBulkRentableRequest) : ApiResponse<CreateRentalBulkRentableResponse?> {
+        val localVariableConfig = createRentalBulkRentableRequestConfig(createRentalBulkRentableRequest = createRentalBulkRentableRequest)
 
-        return request<Unit, CreateRentalBulkRentableResponse>(
+        return request<CreateRentalBulkRentableRequest, CreateRentalBulkRentableResponse>(
             localVariableConfig
         )
     }
@@ -2558,12 +5129,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createRentalBulkRentable
     *
+    * @param createRentalBulkRentableRequest  
     * @return RequestConfig
     */
-    fun createRentalBulkRentableRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createRentalBulkRentableRequestConfig(createRentalBulkRentableRequest: CreateRentalBulkRentableRequest) : RequestConfig<CreateRentalBulkRentableRequest> {
+        val localVariableBody = createRentalBulkRentableRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2647,8 +5220,9 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+    * Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
     * 
+    * @param createStoryRequest  
     * @return CreateStoryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2658,8 +5232,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createStory() : CreateStoryResponse {
-        val localVarResponse = createStoryWithHttpInfo()
+    fun createStory(createStoryRequest: CreateStoryRequest) : CreateStoryResponse {
+        val localVarResponse = createStoryWithHttpInfo(createStoryRequest = createStoryRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStoryResponse
@@ -2677,18 +5251,19 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48.
+    * Share a story: 1–10 slides played in order. Each slide is a photo or video plus optional overlays (positions are fractions of the 9:16 frame). Listing stickers must be your own Crossly listings and also tag the slide; @mentions must be real shops. audience: everyone | followers; expiresInHours: 6, 12, 24 or 48; publishAt (ISO, up to 30 days ahead) schedules it: buyers see it from then, and it expires its hours after.
     * 
+    * @param createStoryRequest  
     * @return ApiResponse<CreateStoryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createStoryWithHttpInfo() : ApiResponse<CreateStoryResponse?> {
-        val localVariableConfig = createStoryRequestConfig()
+    fun createStoryWithHttpInfo(createStoryRequest: CreateStoryRequest) : ApiResponse<CreateStoryResponse?> {
+        val localVariableConfig = createStoryRequestConfig(createStoryRequest = createStoryRequest)
 
-        return request<Unit, CreateStoryResponse>(
+        return request<CreateStoryRequest, CreateStoryResponse>(
             localVariableConfig
         )
     }
@@ -2696,12 +5271,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createStory
     *
+    * @param createStoryRequest  
     * @return RequestConfig
     */
-    fun createStoryRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createStoryRequestConfig(createStoryRequest: CreateStoryRequest) : RequestConfig<CreateStoryRequest> {
+        val localVariableBody = createStoryRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2716,6 +5293,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Group listings you already have: a variation (one product, an axis such as Size) or a purchase-rule group (\&quot;buy any 3\&quot;).
     * 
+    * @param createVariationGroupRequest  
     * @return CreateVariationGroupResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2725,8 +5303,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVariationGroup() : CreateVariationGroupResponse {
-        val localVarResponse = createVariationGroupWithHttpInfo()
+    fun createVariationGroup(createVariationGroupRequest: CreateVariationGroupRequest) : CreateVariationGroupResponse {
+        val localVarResponse = createVariationGroupWithHttpInfo(createVariationGroupRequest = createVariationGroupRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVariationGroupResponse
@@ -2746,16 +5324,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Group listings you already have: a variation (one product, an axis such as Size) or a purchase-rule group (\&quot;buy any 3\&quot;).
     * 
+    * @param createVariationGroupRequest  
     * @return ApiResponse<CreateVariationGroupResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVariationGroupWithHttpInfo() : ApiResponse<CreateVariationGroupResponse?> {
-        val localVariableConfig = createVariationGroupRequestConfig()
+    fun createVariationGroupWithHttpInfo(createVariationGroupRequest: CreateVariationGroupRequest) : ApiResponse<CreateVariationGroupResponse?> {
+        val localVariableConfig = createVariationGroupRequestConfig(createVariationGroupRequest = createVariationGroupRequest)
 
-        return request<Unit, CreateVariationGroupResponse>(
+        return request<CreateVariationGroupRequest, CreateVariationGroupResponse>(
             localVariableConfig
         )
     }
@@ -2763,12 +5342,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createVariationGroup
     *
+    * @param createVariationGroupRequest  
     * @return RequestConfig
     */
-    fun createVariationGroupRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVariationGroupRequestConfig(createVariationGroupRequest: CreateVariationGroupRequest) : RequestConfig<CreateVariationGroupRequest> {
+        val localVariableBody = createVariationGroupRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2783,6 +5364,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Turn one listing into a variation group: each new value becomes its own listing (a copy, with its own price, quantity and SKU) and all of them one group.
     * 
+    * @param createVariationGroupGenerateRequest  
     * @return CreateVariationGroupGenerateResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2792,8 +5374,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVariationGroupGenerate() : CreateVariationGroupGenerateResponse {
-        val localVarResponse = createVariationGroupGenerateWithHttpInfo()
+    fun createVariationGroupGenerate(createVariationGroupGenerateRequest: CreateVariationGroupGenerateRequest) : CreateVariationGroupGenerateResponse {
+        val localVarResponse = createVariationGroupGenerateWithHttpInfo(createVariationGroupGenerateRequest = createVariationGroupGenerateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVariationGroupGenerateResponse
@@ -2813,16 +5395,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Turn one listing into a variation group: each new value becomes its own listing (a copy, with its own price, quantity and SKU) and all of them one group.
     * 
+    * @param createVariationGroupGenerateRequest  
     * @return ApiResponse<CreateVariationGroupGenerateResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVariationGroupGenerateWithHttpInfo() : ApiResponse<CreateVariationGroupGenerateResponse?> {
-        val localVariableConfig = createVariationGroupGenerateRequestConfig()
+    fun createVariationGroupGenerateWithHttpInfo(createVariationGroupGenerateRequest: CreateVariationGroupGenerateRequest) : ApiResponse<CreateVariationGroupGenerateResponse?> {
+        val localVariableConfig = createVariationGroupGenerateRequestConfig(createVariationGroupGenerateRequest = createVariationGroupGenerateRequest)
 
-        return request<Unit, CreateVariationGroupGenerateResponse>(
+        return request<CreateVariationGroupGenerateRequest, CreateVariationGroupGenerateResponse>(
             localVariableConfig
         )
     }
@@ -2830,12 +5413,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createVariationGroupGenerate
     *
+    * @param createVariationGroupGenerateRequest  
     * @return RequestConfig
     */
-    fun createVariationGroupGenerateRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVariationGroupGenerateRequestConfig(createVariationGroupGenerateRequest: CreateVariationGroupGenerateRequest) : RequestConfig<CreateVariationGroupGenerateRequest> {
+        val localVariableBody = createVariationGroupGenerateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2850,6 +5435,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Turn one listing into a variation group over up to three axes (Size × Color): each other cell is a listing you already have (listingId) or a new copy of this one with its own price, quantity and SKU.
     * 
+    * @param createVariationGroupGenerateMatrixRequest  
     * @return CreateVariationGroupGenerateMatrixResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2859,8 +5445,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVariationGroupGenerateMatrix() : CreateVariationGroupGenerateMatrixResponse {
-        val localVarResponse = createVariationGroupGenerateMatrixWithHttpInfo()
+    fun createVariationGroupGenerateMatrix(createVariationGroupGenerateMatrixRequest: CreateVariationGroupGenerateMatrixRequest) : CreateVariationGroupGenerateMatrixResponse {
+        val localVarResponse = createVariationGroupGenerateMatrixWithHttpInfo(createVariationGroupGenerateMatrixRequest = createVariationGroupGenerateMatrixRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVariationGroupGenerateMatrixResponse
@@ -2880,16 +5466,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Turn one listing into a variation group over up to three axes (Size × Color): each other cell is a listing you already have (listingId) or a new copy of this one with its own price, quantity and SKU.
     * 
+    * @param createVariationGroupGenerateMatrixRequest  
     * @return ApiResponse<CreateVariationGroupGenerateMatrixResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVariationGroupGenerateMatrixWithHttpInfo() : ApiResponse<CreateVariationGroupGenerateMatrixResponse?> {
-        val localVariableConfig = createVariationGroupGenerateMatrixRequestConfig()
+    fun createVariationGroupGenerateMatrixWithHttpInfo(createVariationGroupGenerateMatrixRequest: CreateVariationGroupGenerateMatrixRequest) : ApiResponse<CreateVariationGroupGenerateMatrixResponse?> {
+        val localVariableConfig = createVariationGroupGenerateMatrixRequestConfig(createVariationGroupGenerateMatrixRequest = createVariationGroupGenerateMatrixRequest)
 
-        return request<Unit, CreateVariationGroupGenerateMatrixResponse>(
+        return request<CreateVariationGroupGenerateMatrixRequest, CreateVariationGroupGenerateMatrixResponse>(
             localVariableConfig
         )
     }
@@ -2897,12 +5484,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createVariationGroupGenerateMatrix
     *
+    * @param createVariationGroupGenerateMatrixRequest  
     * @return RequestConfig
     */
-    fun createVariationGroupGenerateMatrixRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVariationGroupGenerateMatrixRequestConfig(createVariationGroupGenerateMatrixRequest: CreateVariationGroupGenerateMatrixRequest) : RequestConfig<CreateVariationGroupGenerateMatrixRequest> {
+        val localVariableBody = createVariationGroupGenerateMatrixRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2918,6 +5507,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Publish a variation group per platform: one listing with a variation picker where the platform supports it (eBay, Shopify, Etsy), one per option elsewhere. Each platform reports its own outcome.
     * 
     * @param id  
+    * @param createVariationGroupPublishRequest  
     * @return CreateVariationGroupPublishResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2927,8 +5517,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVariationGroupPublish(id: kotlin.String) : CreateVariationGroupPublishResponse {
-        val localVarResponse = createVariationGroupPublishWithHttpInfo(id = id)
+    fun createVariationGroupPublish(id: kotlin.String, createVariationGroupPublishRequest: CreateVariationGroupPublishRequest) : CreateVariationGroupPublishResponse {
+        val localVarResponse = createVariationGroupPublishWithHttpInfo(id = id, createVariationGroupPublishRequest = createVariationGroupPublishRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVariationGroupPublishResponse
@@ -2949,16 +5539,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Publish a variation group per platform: one listing with a variation picker where the platform supports it (eBay, Shopify, Etsy), one per option elsewhere. Each platform reports its own outcome.
     * 
     * @param id  
+    * @param createVariationGroupPublishRequest  
     * @return ApiResponse<CreateVariationGroupPublishResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVariationGroupPublishWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVariationGroupPublishResponse?> {
-        val localVariableConfig = createVariationGroupPublishRequestConfig(id = id)
+    fun createVariationGroupPublishWithHttpInfo(id: kotlin.String, createVariationGroupPublishRequest: CreateVariationGroupPublishRequest) : ApiResponse<CreateVariationGroupPublishResponse?> {
+        val localVariableConfig = createVariationGroupPublishRequestConfig(id = id, createVariationGroupPublishRequest = createVariationGroupPublishRequest)
 
-        return request<Unit, CreateVariationGroupPublishResponse>(
+        return request<CreateVariationGroupPublishRequest, CreateVariationGroupPublishResponse>(
             localVariableConfig
         )
     }
@@ -2967,12 +5558,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation createVariationGroupPublish
     *
     * @param id  
+    * @param createVariationGroupPublishRequest  
     * @return RequestConfig
     */
-    fun createVariationGroupPublishRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVariationGroupPublishRequestConfig(id: kotlin.String, createVariationGroupPublishRequest: CreateVariationGroupPublishRequest) : RequestConfig<CreateVariationGroupPublishRequest> {
+        val localVariableBody = createVariationGroupPublishRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2987,6 +5580,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Check an uploaded listing video (exists, MP4, size) and, with listingId, set it as that listing&#39;s video.
     * 
+    * @param createVideoStudioFinalizeRequest  (optional)
     * @return CreateVideoStudioFinalizeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2996,8 +5590,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVideoStudioFinalize() : CreateVideoStudioFinalizeResponse {
-        val localVarResponse = createVideoStudioFinalizeWithHttpInfo()
+    fun createVideoStudioFinalize(createVideoStudioFinalizeRequest: CreateVideoStudioFinalizeRequest? = null) : CreateVideoStudioFinalizeResponse {
+        val localVarResponse = createVideoStudioFinalizeWithHttpInfo(createVideoStudioFinalizeRequest = createVideoStudioFinalizeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVideoStudioFinalizeResponse
@@ -3017,16 +5611,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Check an uploaded listing video (exists, MP4, size) and, with listingId, set it as that listing&#39;s video.
     * 
+    * @param createVideoStudioFinalizeRequest  (optional)
     * @return ApiResponse<CreateVideoStudioFinalizeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVideoStudioFinalizeWithHttpInfo() : ApiResponse<CreateVideoStudioFinalizeResponse?> {
-        val localVariableConfig = createVideoStudioFinalizeRequestConfig()
+    fun createVideoStudioFinalizeWithHttpInfo(createVideoStudioFinalizeRequest: CreateVideoStudioFinalizeRequest? = null) : ApiResponse<CreateVideoStudioFinalizeResponse?> {
+        val localVariableConfig = createVideoStudioFinalizeRequestConfig(createVideoStudioFinalizeRequest = createVideoStudioFinalizeRequest)
 
-        return request<Unit, CreateVideoStudioFinalizeResponse>(
+        return request<CreateVideoStudioFinalizeRequest, CreateVideoStudioFinalizeResponse>(
             localVariableConfig
         )
     }
@@ -3034,12 +5629,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createVideoStudioFinalize
     *
+    * @param createVideoStudioFinalizeRequest  (optional)
     * @return RequestConfig
     */
-    fun createVideoStudioFinalizeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVideoStudioFinalizeRequestConfig(createVideoStudioFinalizeRequest: CreateVideoStudioFinalizeRequest? = null) : RequestConfig<CreateVideoStudioFinalizeRequest> {
+        val localVariableBody = createVideoStudioFinalizeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3203,7 +5800,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteListing(id: java.util.UUID, platforms: kotlin.String?, platformListingIds: kotlin.String?) : DeleteListingResponse {
+    fun deleteListing(id: java.util.UUID, platforms: kotlin.String? = null, platformListingIds: kotlin.String? = null) : DeleteListingResponse {
         val localVarResponse = deleteListingWithHttpInfo(id = id, platforms = platforms, platformListingIds = platformListingIds)
 
         return when (localVarResponse.responseType) {
@@ -3233,7 +5830,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteListingWithHttpInfo(id: java.util.UUID, platforms: kotlin.String?, platformListingIds: kotlin.String?) : ApiResponse<DeleteListingResponse?> {
+    fun deleteListingWithHttpInfo(id: java.util.UUID, platforms: kotlin.String? = null, platformListingIds: kotlin.String? = null) : ApiResponse<DeleteListingResponse?> {
         val localVariableConfig = deleteListingRequestConfig(id = id, platforms = platforms, platformListingIds = platformListingIds)
 
         return request<Unit, DeleteListingResponse>(
@@ -3249,7 +5846,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param platformListingIds Comma-separated platform listing ids — end only those copies (e.g. one eBay site&#39;s copy). (optional)
     * @return RequestConfig
     */
-    fun deleteListingRequestConfig(id: java.util.UUID, platforms: kotlin.String?, platformListingIds: kotlin.String?) : RequestConfig<Unit> {
+    fun deleteListingRequestConfig(id: java.util.UUID, platforms: kotlin.String? = null, platformListingIds: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -3343,6 +5940,216 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Remove a word alert.
+    * Removes the store&#39;s own rule (&#x60;deleted: true&#x60;). For a built-in it removes the store&#39;s changes, so Crossly&#39;s version applies again (&#x60;deleted: false&#x60;, &#x60;rule&#x60;).
+    * @param id  
+    * @return DeleteListingWordRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteListingWordRule(id: kotlin.String) : DeleteListingWordRuleResponse {
+        val localVarResponse = deleteListingWordRuleWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteListingWordRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Remove a word alert.
+    * Removes the store&#39;s own rule (&#x60;deleted: true&#x60;). For a built-in it removes the store&#39;s changes, so Crossly&#39;s version applies again (&#x60;deleted: false&#x60;, &#x60;rule&#x60;).
+    * @param id  
+    * @return ApiResponse<DeleteListingWordRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteListingWordRuleWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteListingWordRuleResponse?> {
+        val localVariableConfig = deleteListingWordRuleRequestConfig(id = id)
+
+        return request<Unit, DeleteListingWordRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteListingWordRule
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteListingWordRuleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/listing-word-rules/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Take a clip down.
+    * 
+    * @param clipId  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteLiveClip(clipId: kotlin.String) : DeleteLiveClipResponse {
+        val localVarResponse = deleteLiveClipWithHttpInfo(clipId = clipId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Take a clip down.
+    * 
+    * @param clipId  
+    * @return ApiResponse<DeleteLiveClipResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteLiveClipWithHttpInfo(clipId: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = deleteLiveClipRequestConfig(clipId = clipId)
+
+        return request<Unit, DeleteLiveClipResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteLiveClip
+    *
+    * @param clipId  
+    * @return RequestConfig
+    */
+    fun deleteLiveClipRequestConfig(clipId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/live-clips/{clipId}".replace("{"+"clipId"+"}", "$clipId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Remove a simulcast destination. Refused while a live show is sending to it.
+    * 
+    * @param id  
+    * @return DeleteStoryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteLiveDestination(id: kotlin.String) : DeleteStoryResponse {
+        val localVarResponse = deleteLiveDestinationWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteStoryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Remove a simulcast destination. Refused while a live show is sending to it.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteStoryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteLiveDestinationWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteStoryResponse?> {
+        val localVariableConfig = deleteLiveDestinationRequestConfig(id = id)
+
+        return request<Unit, DeleteStoryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteLiveDestination
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteLiveDestinationRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/live/destinations/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Unpin the launch from your live show. Returns &#x60;{ ok }&#x60;.
     * 
     * @param id  
@@ -3416,7 +6223,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Stop offering a listing for rent (existing bookings stand).
     * 
     * @param platformListingId  
-    * @return UpdateGroupBuyResponse
+    * @return DeleteLiveClipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -3425,11 +6232,11 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteRentalOffer(platformListingId: kotlin.String) : UpdateGroupBuyResponse {
+    fun deleteRentalOffer(platformListingId: kotlin.String) : DeleteLiveClipResponse {
         val localVarResponse = deleteRentalOfferWithHttpInfo(platformListingId = platformListingId)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -3447,16 +6254,16 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Stop offering a listing for rent (existing bookings stand).
     * 
     * @param platformListingId  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteRentalOfferWithHttpInfo(platformListingId: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
+    fun deleteRentalOfferWithHttpInfo(platformListingId: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
         val localVariableConfig = deleteRentalOfferRequestConfig(platformListingId = platformListingId)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<Unit, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -3556,7 +6363,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Dissolve a group. Its options stay as ordinary listings.
     * 
     * @param id  
-    * @return UpdateGroupBuyResponse
+    * @return DeleteLiveClipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -3565,11 +6372,11 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteVariationGroup(id: kotlin.String) : UpdateGroupBuyResponse {
+    fun deleteVariationGroup(id: kotlin.String) : DeleteLiveClipResponse {
         val localVarResponse = deleteVariationGroupWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -3587,16 +6394,16 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Dissolve a group. Its options stay as ordinary listings.
     * 
     * @param id  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteVariationGroupWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
+    fun deleteVariationGroupWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
         val localVariableConfig = deleteVariationGroupRequestConfig(id = id)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<Unit, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -3833,6 +6640,210 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Get a change set with its revisions.
+    * The change set and up to 200 of its revisions, each with its field &#x60;diff&#x60; ({ field: { from, to } }).
+    * @param id  
+    * @return GetListingChangeSetResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getListingChangeSet(id: kotlin.String) : GetListingChangeSetResponse {
+        val localVarResponse = getListingChangeSetWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetListingChangeSetResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get a change set with its revisions.
+    * The change set and up to 200 of its revisions, each with its field &#x60;diff&#x60; ({ field: { from, to } }).
+    * @param id  
+    * @return ApiResponse<GetListingChangeSetResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getListingChangeSetWithHttpInfo(id: kotlin.String) : ApiResponse<GetListingChangeSetResponse?> {
+        val localVariableConfig = getListingChangeSetRequestConfig(id = id)
+
+        return request<Unit, GetListingChangeSetResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getListingChangeSet
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getListingChangeSetRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/change-sets/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+    * 
+    * @return GetListingCsvColumnResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getListingCsvColumn() : GetListingCsvColumnResponse {
+        val localVarResponse = getListingCsvColumnWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetListingCsvColumnResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
+    * 
+    * @return ApiResponse<GetListingCsvColumnResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getListingCsvColumnWithHttpInfo() : ApiResponse<GetListingCsvColumnResponse?> {
+        val localVariableConfig = getListingCsvColumnRequestConfig()
+
+        return request<Unit, GetListingCsvColumnResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getListingCsvColumn
+    *
+    * @return RequestConfig
+    */
+    fun getListingCsvColumnRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/csv/columns",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Get the store&#39;s listing defaults.
+    * &#x60;ai&#x60; ({ tone: neutral | friendly | professional | humorous, length: standard | concise, &#x60;fillOptionalFields&#x60;, &#x60;instructions&#x60; { title, description, condition }, &#x60;templates&#x60; [{ id, name, prompt }] }), &#x60;descriptionFooter&#x60; (appended to every published description), &#x60;marketplaceFooters&#x60; (a marketplace&#39;s own footer, instead of the store&#39;s), &#x60;defaultMarketplaces&#x60; (where a new listing starts; [] &#x3D; every listable one), &#x60;photoFit&#x60; (marketplace id → crop | pad_white | pad_black: how its photos are fitted to its frame on publish; absent &#x3D; as uploaded), &#x60;staleAfterDays&#x60;, &#x60;requireSku&#x60; and &#x60;version&#x60;.
+    * @return GetListingDefaultResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getListingDefault() : GetListingDefaultResponse {
+        val localVarResponse = getListingDefaultWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetListingDefaultResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get the store&#39;s listing defaults.
+    * &#x60;ai&#x60; ({ tone: neutral | friendly | professional | humorous, length: standard | concise, &#x60;fillOptionalFields&#x60;, &#x60;instructions&#x60; { title, description, condition }, &#x60;templates&#x60; [{ id, name, prompt }] }), &#x60;descriptionFooter&#x60; (appended to every published description), &#x60;marketplaceFooters&#x60; (a marketplace&#39;s own footer, instead of the store&#39;s), &#x60;defaultMarketplaces&#x60; (where a new listing starts; [] &#x3D; every listable one), &#x60;photoFit&#x60; (marketplace id → crop | pad_white | pad_black: how its photos are fitted to its frame on publish; absent &#x3D; as uploaded), &#x60;staleAfterDays&#x60;, &#x60;requireSku&#x60; and &#x60;version&#x60;.
+    * @return ApiResponse<GetListingDefaultResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getListingDefaultWithHttpInfo() : ApiResponse<GetListingDefaultResponse?> {
+        val localVariableConfig = getListingDefaultRequestConfig()
+
+        return request<Unit, GetListingDefaultResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getListingDefault
+    *
+    * @return RequestConfig
+    */
+    fun getListingDefaultRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listing-defaults",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Distinct brands + categories across listings + inventory.
     * 
     * @return GetListingFacetResponse
@@ -3893,6 +6904,224 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/listings/facets",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A photo cleanup&#39;s progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+    * 
+    * @param jobId  
+    * @return GetListingPhotoCleanupResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getListingPhotoCleanup(jobId: java.util.UUID) : GetListingPhotoCleanupResponse {
+        val localVarResponse = getListingPhotoCleanupWithHttpInfo(jobId = jobId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetListingPhotoCleanupResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A photo cleanup&#39;s progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
+    * 
+    * @param jobId  
+    * @return ApiResponse<GetListingPhotoCleanupResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getListingPhotoCleanupWithHttpInfo(jobId: java.util.UUID) : ApiResponse<GetListingPhotoCleanupResponse?> {
+        val localVariableConfig = getListingPhotoCleanupRequestConfig(jobId = jobId)
+
+        return request<Unit, GetListingPhotoCleanupResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getListingPhotoCleanup
+    *
+    * @param jobId  
+    * @return RequestConfig
+    */
+    fun getListingPhotoCleanupRequestConfig(jobId: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/photos/cleanup/{jobId}".replace("{"+"jobId"+"}", "$jobId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Get a proposal with its items.
+    * Every item: the listing, the &#x60;field&#x60;, &#x60;before&#x60; (its value when proposed) and &#x60;after&#x60; (the proposed value), &#x60;status&#x60; and, when blocked or failed, the &#x60;reason&#x60;. Poll it while &#x60;status&#x60; is &#x60;generating&#x60;.
+    * @param id  
+    * @return ListingProposalResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getListingProposal(id: kotlin.String) : ListingProposalResponse {
+        val localVarResponse = getListingProposalWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListingProposalResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get a proposal with its items.
+    * Every item: the listing, the &#x60;field&#x60;, &#x60;before&#x60; (its value when proposed) and &#x60;after&#x60; (the proposed value), &#x60;status&#x60; and, when blocked or failed, the &#x60;reason&#x60;. Poll it while &#x60;status&#x60; is &#x60;generating&#x60;.
+    * @param id  
+    * @return ApiResponse<ListingProposalResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getListingProposalWithHttpInfo(id: kotlin.String) : ApiResponse<ListingProposalResponse?> {
+        val localVariableConfig = getListingProposalRequestConfig(id = id)
+
+        return request<Unit, ListingProposalResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getListingProposal
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getListingProposalRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/proposals/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Check whether a listing has everything each marketplace requires before publishing.
+    * 
+    * @param id  
+    * @param platforms Comma-separated platform ids. (optional)
+    * @return GetListingReadinessResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getListingReadiness(id: java.util.UUID, platforms: kotlin.String? = null) : GetListingReadinessResponse {
+        val localVarResponse = getListingReadinessWithHttpInfo(id = id, platforms = platforms)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetListingReadinessResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Check whether a listing has everything each marketplace requires before publishing.
+    * 
+    * @param id  
+    * @param platforms Comma-separated platform ids. (optional)
+    * @return ApiResponse<GetListingReadinessResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getListingReadinessWithHttpInfo(id: java.util.UUID, platforms: kotlin.String? = null) : ApiResponse<GetListingReadinessResponse?> {
+        val localVariableConfig = getListingReadinessRequestConfig(id = id, platforms = platforms)
+
+        return request<Unit, GetListingReadinessResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getListingReadiness
+    *
+    * @param id  
+    * @param platforms Comma-separated platform ids. (optional)
+    * @return RequestConfig
+    */
+    fun getListingReadinessRequestConfig(id: java.util.UUID, platforms: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (platforms != null) {
+                    put("platforms", listOf(platforms.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/{id}/readiness".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -3966,6 +7195,559 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/listings/sku-exists",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List the store&#39;s word alerts.
+    * &#x60;rules&#x60;: [{ id, platform (a marketplace id or \&quot;all\&quot;), pattern, match (word | regex), fields ([] &#x3D; title, description, tags and brand), severity (warn | block), note, enabled, builtIn }]. Crossly&#39;s built-ins come first with id &#x60;default:&lt;key&gt;&#x60;; a block-severity hit stops that marketplace&#39;s publish.
+    * @return GetListingWordRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getListingWordRule() : GetListingWordRuleResponse {
+        val localVarResponse = getListingWordRuleWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetListingWordRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List the store&#39;s word alerts.
+    * &#x60;rules&#x60;: [{ id, platform (a marketplace id or \&quot;all\&quot;), pattern, match (word | regex), fields ([] &#x3D; title, description, tags and brand), severity (warn | block), note, enabled, builtIn }]. Crossly&#39;s built-ins come first with id &#x60;default:&lt;key&gt;&#x60;; a block-severity hit stops that marketplace&#39;s publish.
+    * @return ApiResponse<GetListingWordRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getListingWordRuleWithHttpInfo() : ApiResponse<GetListingWordRuleResponse?> {
+        val localVariableConfig = getListingWordRuleRequestConfig()
+
+        return request<Unit, GetListingWordRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getListingWordRule
+    *
+    * @return RequestConfig
+    */
+    fun getListingWordRuleRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listing-word-rules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The store&#39;s simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported&#x3D;false when this deployment&#39;s video provider cannot re-broadcast.
+    * 
+    * @return GetLiveDestinationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getLiveDestination() : GetLiveDestinationResponse {
+        val localVarResponse = getLiveDestinationWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetLiveDestinationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s simulcast destinations: your YouTube, Facebook, TikTok, Instagram or other RTMP channels a live show is re-broadcast to. Each has its server URL, the last four characters of its stream key, whether new shows use it, and its last test. supported&#x3D;false when this deployment&#39;s video provider cannot re-broadcast.
+    * 
+    * @return ApiResponse<GetLiveDestinationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getLiveDestinationWithHttpInfo() : ApiResponse<GetLiveDestinationResponse?> {
+        val localVariableConfig = getLiveDestinationRequestConfig()
+
+        return request<Unit, GetLiveDestinationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getLiveDestination
+    *
+    * @return RequestConfig
+    */
+    fun getLiveDestinationRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/live/destinations",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The store&#39;s live-show defaults: the control room&#39;s preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool&#39;s starting entry rule (follow | comment + keyword | tip) and winner count.
+    * 
+    * @return GetLiveSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getLiveSetting() : GetLiveSettingResponse {
+        val localVarResponse = getLiveSettingWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetLiveSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s live-show defaults: the control room&#39;s preselected auction length (seconds), the blocked chat words every new show starts with, and the giveaway tool&#39;s starting entry rule (follow | comment + keyword | tip) and winner count.
+    * 
+    * @return ApiResponse<GetLiveSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getLiveSettingWithHttpInfo() : ApiResponse<GetLiveSettingResponse?> {
+        val localVariableConfig = getLiveSettingRequestConfig()
+
+        return request<Unit, GetLiveSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getLiveSetting
+    *
+    * @return RequestConfig
+    */
+    fun getLiveSettingRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/live-settings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your shows that can still take listings (scheduled or live), soonest first. include&#x3D;whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+    * 
+    * @param include  (optional)
+    * @return GetLiveShowUpcomingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getLiveShowUpcoming(include: kotlin.String? = null) : GetLiveShowUpcomingResponse {
+        val localVarResponse = getLiveShowUpcomingWithHttpInfo(include = include)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetLiveShowUpcomingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your shows that can still take listings (scheduled or live), soonest first. include&#x3D;whatnot also says whether Whatnot shows can be listed (not yet: Whatnot has no show list wire).
+    * 
+    * @param include  (optional)
+    * @return ApiResponse<GetLiveShowUpcomingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getLiveShowUpcomingWithHttpInfo(include: kotlin.String? = null) : ApiResponse<GetLiveShowUpcomingResponse?> {
+        val localVariableConfig = getLiveShowUpcomingRequestConfig(include = include)
+
+        return request<Unit, GetLiveShowUpcomingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getLiveShowUpcoming
+    *
+    * @param include  (optional)
+    * @return RequestConfig
+    */
+    fun getLiveShowUpcomingRequestConfig(include: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (include != null) {
+                    put("include", listOf(include.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/live/shows/upcoming",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+    * 
+    * @param id  
+    * @return GetLiveStreamAnalyticResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getLiveStreamAnalytic(id: kotlin.String) : GetLiveStreamAnalyticResponse {
+        val localVarResponse = getLiveStreamAnalyticWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetLiveStreamAnalyticResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A show’s analytics: viewers and sales per minute (points), peak and average viewers, watch minutes, gross and net sales (cents), items sold, tips, new followers, chat messages, giveaway entries, a row per pinned / auctioned / sold item (pinned time, auctions, sold, gross, viewers while shown, conversion 0-1) and a timeline of pins, auctions and sales.
+    * 
+    * @param id  
+    * @return ApiResponse<GetLiveStreamAnalyticResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getLiveStreamAnalyticWithHttpInfo(id: kotlin.String) : ApiResponse<GetLiveStreamAnalyticResponse?> {
+        val localVariableConfig = getLiveStreamAnalyticRequestConfig(id = id)
+
+        return request<Unit, GetLiveStreamAnalyticResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getLiveStreamAnalytic
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getLiveStreamAnalyticRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/live-streams/{id}/analytics".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly&#39;s chat and checkout.
+    * 
+    * @param id  
+    * @return GetLiveStreamDestinationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getLiveStreamDestination(id: kotlin.String) : GetLiveStreamDestinationResponse {
+        val localVarResponse = getLiveStreamDestinationWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetLiveStreamDestinationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Where the show is re-broadcast: every destination of its store with on (sent there), status (off | pending | live | waiting | error | ended | unsupported) and error, plus the show page URL and the overlay line pointing viewers elsewhere back to Crossly&#39;s chat and checkout.
+    * 
+    * @param id  
+    * @return ApiResponse<GetLiveStreamDestinationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getLiveStreamDestinationWithHttpInfo(id: kotlin.String) : ApiResponse<GetLiveStreamDestinationResponse?> {
+        val localVariableConfig = getLiveStreamDestinationRequestConfig(id = id)
+
+        return request<Unit, GetLiveStreamDestinationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getLiveStreamDestination
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getLiveStreamDestinationRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/live-streams/{id}/destinations".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+    * 
+    * @param id  
+    * @return GetLiveStreamPromoteResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getLiveStreamPromote(id: kotlin.String) : GetLiveStreamPromoteResponse {
+        val localVarResponse = getLiveStreamPromoteWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetLiveStreamPromoteResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A show’s promo state: its own toggles (overrides), the store defaults, the effective toggles, when the 15-minute reminder is due and what was already sent (stories, pushes, email).
+    * 
+    * @param id  
+    * @return ApiResponse<GetLiveStreamPromoteResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getLiveStreamPromoteWithHttpInfo(id: kotlin.String) : ApiResponse<GetLiveStreamPromoteResponse?> {
+        val localVariableConfig = getLiveStreamPromoteRequestConfig(id = id)
+
+        return request<Unit, GetLiveStreamPromoteResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getLiveStreamPromote
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getLiveStreamPromoteRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/live-streams/{id}/promote".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
+    * 
+    * @return GetLiveStreamPromoteSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getLiveStreamPromoteSetting() : GetLiveStreamPromoteSettingResponse {
+        val localVarResponse = getLiveStreamPromoteSettingWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetLiveStreamPromoteSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your store’s live show promo defaults: story, push, email and shareCard toggles, the lookbook the subscriber email features and its postal footer (emailReady says whether email can send).
+    * 
+    * @return ApiResponse<GetLiveStreamPromoteSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getLiveStreamPromoteSettingWithHttpInfo() : ApiResponse<GetLiveStreamPromoteSettingResponse?> {
+        val localVariableConfig = getLiveStreamPromoteSettingRequestConfig()
+
+        return request<Unit, GetLiveStreamPromoteSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getLiveStreamPromoteSetting
+    *
+    * @return RequestConfig
+    */
+    fun getLiveStreamPromoteSettingRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/live-streams/promote-settings",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -4322,6 +8104,9 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * What one catalog product (market_sku_id, in one condition) actually sold for across Crossly in the last 180 days: median, p25/p75, p10/p90 (null under 10 sales), sale count, last sold, and days from listing to sale (median, p25, p75). Pass marketSkuId (+ optional condition) or one of your listingIds. comps is null until there are 3+ sales from 2+ sellers; holdCode says why there is nothing (no_market_sku, mixed_inventory, below_privacy_floor) — the same reasons a sold_median reprice rule holds.
     * 
+    * @param marketSkuId  (optional)
+    * @param condition  (optional)
+    * @param listingId  (optional)
     * @return GetPricingSoldCompResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4331,8 +8116,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getPricingSoldComp() : GetPricingSoldCompResponse {
-        val localVarResponse = getPricingSoldCompWithHttpInfo()
+    fun getPricingSoldComp(marketSkuId: kotlin.String? = null, condition: kotlin.String? = null, listingId: kotlin.String? = null) : GetPricingSoldCompResponse {
+        val localVarResponse = getPricingSoldCompWithHttpInfo(marketSkuId = marketSkuId, condition = condition, listingId = listingId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetPricingSoldCompResponse
@@ -4352,14 +8137,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * What one catalog product (market_sku_id, in one condition) actually sold for across Crossly in the last 180 days: median, p25/p75, p10/p90 (null under 10 sales), sale count, last sold, and days from listing to sale (median, p25, p75). Pass marketSkuId (+ optional condition) or one of your listingIds. comps is null until there are 3+ sales from 2+ sellers; holdCode says why there is nothing (no_market_sku, mixed_inventory, below_privacy_floor) — the same reasons a sold_median reprice rule holds.
     * 
+    * @param marketSkuId  (optional)
+    * @param condition  (optional)
+    * @param listingId  (optional)
     * @return ApiResponse<GetPricingSoldCompResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getPricingSoldCompWithHttpInfo() : ApiResponse<GetPricingSoldCompResponse?> {
-        val localVariableConfig = getPricingSoldCompRequestConfig()
+    fun getPricingSoldCompWithHttpInfo(marketSkuId: kotlin.String? = null, condition: kotlin.String? = null, listingId: kotlin.String? = null) : ApiResponse<GetPricingSoldCompResponse?> {
+        val localVariableConfig = getPricingSoldCompRequestConfig(marketSkuId = marketSkuId, condition = condition, listingId = listingId)
 
         return request<Unit, GetPricingSoldCompResponse>(
             localVariableConfig
@@ -4369,17 +8157,106 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation getPricingSoldComp
     *
+    * @param marketSkuId  (optional)
+    * @param condition  (optional)
+    * @param listingId  (optional)
     * @return RequestConfig
     */
-    fun getPricingSoldCompRequestConfig() : RequestConfig<Unit> {
+    fun getPricingSoldCompRequestConfig(marketSkuId: kotlin.String? = null, condition: kotlin.String? = null, listingId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (marketSkuId != null) {
+                    put("marketSkuId", listOf(marketSkuId.toString()))
+                }
+                if (condition != null) {
+                    put("condition", listOf(condition.toString()))
+                }
+                if (listingId != null) {
+                    put("listingId", listOf(listingId.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/pricing/sold-comps",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The return and payment policies a rental inherits from Settings › Policies, resolved for the store (or for one listing with ?listingId): preset ids and names, the level each came from, the return line, protections, arrival photos, the deposit claim window in days, a required deposit in basis points, accepted methods, and editPath.
+    * 
+    * @param listingId  (optional)
+    * @return GetRentalPolicyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getRentalPolicy(listingId: kotlin.String? = null) : GetRentalPolicyResponse {
+        val localVarResponse = getRentalPolicyWithHttpInfo(listingId = listingId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetRentalPolicyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The return and payment policies a rental inherits from Settings › Policies, resolved for the store (or for one listing with ?listingId): preset ids and names, the level each came from, the return line, protections, arrival photos, the deposit claim window in days, a required deposit in basis points, accepted methods, and editPath.
+    * 
+    * @param listingId  (optional)
+    * @return ApiResponse<GetRentalPolicyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getRentalPolicyWithHttpInfo(listingId: kotlin.String? = null) : ApiResponse<GetRentalPolicyResponse?> {
+        val localVariableConfig = getRentalPolicyRequestConfig(listingId = listingId)
+
+        return request<Unit, GetRentalPolicyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getRentalPolicy
+    *
+    * @param listingId  (optional)
+    * @return RequestConfig
+    */
+    fun getRentalPolicyRequestConfig(listingId: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (listingId != null) {
+                    put("listingId", listOf(listingId.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/rentals/policy",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -4514,6 +8391,329 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/shop-limits",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Search the StockX catalog (style code, SKU or words) to pick the product a StockX ask is on.
+    * 
+    * @param q  
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return GetStockxCatalogResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStockxCatalog(q: kotlin.String, page: kotlin.Int? = null, pageSize: kotlin.Int? = null) : GetStockxCatalogResponse {
+        val localVarResponse = getStockxCatalogWithHttpInfo(q = q, page = page, pageSize = pageSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStockxCatalogResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Search the StockX catalog (style code, SKU or words) to pick the product a StockX ask is on.
+    * 
+    * @param q  
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ApiResponse<GetStockxCatalogResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStockxCatalogWithHttpInfo(q: kotlin.String, page: kotlin.Int? = null, pageSize: kotlin.Int? = null) : ApiResponse<GetStockxCatalogResponse?> {
+        val localVariableConfig = getStockxCatalogRequestConfig(q = q, page = page, pageSize = pageSize)
+
+        return request<Unit, GetStockxCatalogResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStockxCatalog
+    *
+    * @param q  
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return RequestConfig
+    */
+    fun getStockxCatalogRequestConfig(q: kotlin.String, page: kotlin.Int? = null, pageSize: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("q", listOf(q.toString()))
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/stockx/catalog",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Lowest ask, highest bid and suggested prices for one StockX size.
+    * 
+    * @param productId  
+    * @param variantId  
+    * @param currency  (optional)
+    * @return GetStockxCatalogVariantMarketDataResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStockxCatalogVariantMarketData(productId: kotlin.String, variantId: kotlin.String, currency: kotlin.String? = null) : GetStockxCatalogVariantMarketDataResponse {
+        val localVarResponse = getStockxCatalogVariantMarketDataWithHttpInfo(productId = productId, variantId = variantId, currency = currency)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStockxCatalogVariantMarketDataResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Lowest ask, highest bid and suggested prices for one StockX size.
+    * 
+    * @param productId  
+    * @param variantId  
+    * @param currency  (optional)
+    * @return ApiResponse<GetStockxCatalogVariantMarketDataResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStockxCatalogVariantMarketDataWithHttpInfo(productId: kotlin.String, variantId: kotlin.String, currency: kotlin.String? = null) : ApiResponse<GetStockxCatalogVariantMarketDataResponse?> {
+        val localVariableConfig = getStockxCatalogVariantMarketDataRequestConfig(productId = productId, variantId = variantId, currency = currency)
+
+        return request<Unit, GetStockxCatalogVariantMarketDataResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStockxCatalogVariantMarketData
+    *
+    * @param productId  
+    * @param variantId  
+    * @param currency  (optional)
+    * @return RequestConfig
+    */
+    fun getStockxCatalogVariantMarketDataRequestConfig(productId: kotlin.String, variantId: kotlin.String, currency: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (currency != null) {
+                    put("currency", listOf(currency.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/stockx/catalog/{productId}/variants/{variantId}/market-data".replace("{"+"productId"+"}", "$productId").replace("{"+"variantId"+"}", "$variantId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+    * 
+    * @param id  
+    * @return GetStoryAnalyticResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStoryAnalytic(id: kotlin.String) : GetStoryAnalyticResponse {
+        val localVarResponse = getStoryAnalyticWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStoryAnalyticResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One story run’s numbers (the run the slide id belongs to, live or expired): views (distinct buyers on the first slide), completionPct (reached the last slide), stickerClicks / stickerClickers, addToCarts, attributedSales (Crossly purchases from you by a sticker tapper within 24 h of the tap: count, grossCents) and per slide viewers, reachedPct and dropOffPct. status: scheduled | live | expired.
+    * 
+    * @param id  
+    * @return ApiResponse<GetStoryAnalyticResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStoryAnalyticWithHttpInfo(id: kotlin.String) : ApiResponse<GetStoryAnalyticResponse?> {
+        val localVariableConfig = getStoryAnalyticRequestConfig(id = id)
+
+        return request<Unit, GetStoryAnalyticResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStoryAnalytic
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getStoryAnalyticRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/stories/{id}/analytics".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
+    * Soonest first. Each entry: &#x60;kind&#x60;, &#x60;source&#x60; (the exact feature, e.g. brand_drop or auction), &#x60;title&#x60;, &#x60;startsAt&#x60; / &#x60;endsAt&#x60; (ISO 8601; an all-day entry runs 00:00Z to 00:00Z the day after its last), &#x60;href&#x60; (the dashboard page that manages it) and &#x60;conflict&#x60; with &#x60;conflicts[]&#x60; ({ id, reason }) when it clashes with another entry: a drop during a live show, a timed sale while you are on vacation. Default window: a week back to 60 days ahead; at most 186 days. &#x60;meta.partial&#x60; is true when a source could not be read.
+    * @param from Start: YYYY-MM-DD or an ISO 8601 date-time. (optional)
+    * @param to End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. (optional)
+    * @param kinds Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. (optional)
+    * @return ListCalendarResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listCalendar(from: kotlin.String? = null, to: kotlin.String? = null, kinds: kotlin.String? = null) : ListCalendarResponse {
+        val localVarResponse = listCalendarWithHttpInfo(from = from, to = to, kinds = kinds)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListCalendarResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your store calendar: scheduled listings, drops, live shows, sales, events, rentals, workflow runs, vacation, tax deadlines and goal period ends.
+    * Soonest first. Each entry: &#x60;kind&#x60;, &#x60;source&#x60; (the exact feature, e.g. brand_drop or auction), &#x60;title&#x60;, &#x60;startsAt&#x60; / &#x60;endsAt&#x60; (ISO 8601; an all-day entry runs 00:00Z to 00:00Z the day after its last), &#x60;href&#x60; (the dashboard page that manages it) and &#x60;conflict&#x60; with &#x60;conflicts[]&#x60; ({ id, reason }) when it clashes with another entry: a drop during a live show, a timed sale while you are on vacation. Default window: a week back to 60 days ahead; at most 186 days. &#x60;meta.partial&#x60; is true when a source could not be read.
+    * @param from Start: YYYY-MM-DD or an ISO 8601 date-time. (optional)
+    * @param to End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. (optional)
+    * @param kinds Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. (optional)
+    * @return ApiResponse<ListCalendarResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listCalendarWithHttpInfo(from: kotlin.String? = null, to: kotlin.String? = null, kinds: kotlin.String? = null) : ApiResponse<ListCalendarResponse?> {
+        val localVariableConfig = listCalendarRequestConfig(from = from, to = to, kinds = kinds)
+
+        return request<Unit, ListCalendarResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listCalendar
+    *
+    * @param from Start: YYYY-MM-DD or an ISO 8601 date-time. (optional)
+    * @param to End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. (optional)
+    * @param kinds Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. (optional)
+    * @return RequestConfig
+    */
+    fun listCalendarRequestConfig(from: kotlin.String? = null, to: kotlin.String? = null, kinds: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (to != null) {
+                    put("to", listOf(to.toString()))
+                }
+                if (kinds != null) {
+                    put("kinds", listOf(kinds.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/calendar",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -4728,6 +8928,220 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+     * enum for parameter source
+     */
+     enum class Source_listListingChangeSets(val value: kotlin.String) {
+         @Json(name = "api") API("api"),
+         @Json(name = "workflow") WORKFLOW("workflow"),
+         @Json(name = "mcp") MCP("mcp"),
+         @Json(name = "grid") GRID("grid"),
+         @Json(name = "editor") EDITOR("editor"),
+         @Json(name = "bulk_edit") BULK_EDIT("bulk_edit"),
+         @Json(name = "ai_improve") AI_IMPROVE("ai_improve"),
+         @Json(name = "repricer") REPRICER("repricer"),
+         @Json(name = "restore") RESTORE("restore"),
+         @Json(name = "revert") REVERT("revert"),
+         ;
+     }
+
+    /**
+    * List change sets (edits that can be undone).
+    * Every action that changed listings: &#x60;source&#x60; (editor, bulk_edit, grid, ai_improve, repricer, workflow, api, mcp, restore, revert), &#x60;rowCount&#x60; listings, the &#x60;fields&#x60; it touched, who made it (&#x60;actor.kind&#x60;: user, member, workflow, ai, api, mcp, system), &#x60;revertedAt&#x60; once undone and a &#x60;sample&#x60; of its listings. Filter with &#x60;source&#x60;. Kept 90 days. Newest first, keyset-paged: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60; for the next page; absent on the last page.
+    * @param limit  (optional)
+    * @param before  (optional)
+    * @param source  (optional)
+    * @return ListListingChangeSetsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listListingChangeSets(limit: java.math.BigDecimal? = null, before: kotlin.String? = null, source: Source_listListingChangeSets? = null) : ListListingChangeSetsResponse {
+        val localVarResponse = listListingChangeSetsWithHttpInfo(limit = limit, before = before, source = source)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingChangeSetsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List change sets (edits that can be undone).
+    * Every action that changed listings: &#x60;source&#x60; (editor, bulk_edit, grid, ai_improve, repricer, workflow, api, mcp, restore, revert), &#x60;rowCount&#x60; listings, the &#x60;fields&#x60; it touched, who made it (&#x60;actor.kind&#x60;: user, member, workflow, ai, api, mcp, system), &#x60;revertedAt&#x60; once undone and a &#x60;sample&#x60; of its listings. Filter with &#x60;source&#x60;. Kept 90 days. Newest first, keyset-paged: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60; for the next page; absent on the last page.
+    * @param limit  (optional)
+    * @param before  (optional)
+    * @param source  (optional)
+    * @return ApiResponse<ListListingChangeSetsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listListingChangeSetsWithHttpInfo(limit: java.math.BigDecimal? = null, before: kotlin.String? = null, source: Source_listListingChangeSets? = null) : ApiResponse<ListListingChangeSetsResponse?> {
+        val localVariableConfig = listListingChangeSetsRequestConfig(limit = limit, before = before, source = source)
+
+        return request<Unit, ListListingChangeSetsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listListingChangeSets
+    *
+    * @param limit  (optional)
+    * @param before  (optional)
+    * @param source  (optional)
+    * @return RequestConfig
+    */
+    fun listListingChangeSetsRequestConfig(limit: java.math.BigDecimal? = null, before: kotlin.String? = null, source: Source_listListingChangeSets? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (before != null) {
+                    put("before", listOf(before.toString()))
+                }
+                if (source != null) {
+                    put("source", listOf(source.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/change-sets",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listListingDelistOutcomes(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "failed") FAILED("failed"),
+         @Json(name = "pending") PENDING("pending"),
+         @Json(name = "done") DONE("done"),
+         ;
+     }
+
+    /**
+    * List delist outcomes: per sale, what happened on every other marketplace.
+    * Sales newest first, the last 60 days by default (&#x60;from&#x60; reaches further, up to 90). Each row: &#x60;saleId&#x60;, &#x60;listingId&#x60;, &#x60;listingTitle&#x60;, &#x60;soldOn&#x60;, &#x60;detectedAt&#x60;, &#x60;qtySold&#x60;, &#x60;qtyRemaining&#x60; and &#x60;outcomes[]&#x60; ({ platform, accountSlot, code, at, error, attempt }), code one of delisted, delisted_after_offer_cancel, qty_decremented, not_listed, already_delisted, disabled_by_policy, failed_connection, failed_unexpected, pending. &#x60;status&#x60; narrows to sales with a failed outcome, one still pending, or all settled (done). Retry a failed one with POST /api/v1/listings/delist-outcomes/:saleId/retry.
+    * @param from Only sales from this time on (ISO date or date-time). (optional)
+    * @param status  (optional)
+    * @param listingId Only this listing&#39;s sales. (optional)
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @return ListListingDelistOutcomesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listListingDelistOutcomes(from: kotlin.String? = null, status: Status_listListingDelistOutcomes? = null, listingId: java.util.UUID? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListListingDelistOutcomesResponse {
+        val localVarResponse = listListingDelistOutcomesWithHttpInfo(from = from, status = status, listingId = listingId, page = page, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingDelistOutcomesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List delist outcomes: per sale, what happened on every other marketplace.
+    * Sales newest first, the last 60 days by default (&#x60;from&#x60; reaches further, up to 90). Each row: &#x60;saleId&#x60;, &#x60;listingId&#x60;, &#x60;listingTitle&#x60;, &#x60;soldOn&#x60;, &#x60;detectedAt&#x60;, &#x60;qtySold&#x60;, &#x60;qtyRemaining&#x60; and &#x60;outcomes[]&#x60; ({ platform, accountSlot, code, at, error, attempt }), code one of delisted, delisted_after_offer_cancel, qty_decremented, not_listed, already_delisted, disabled_by_policy, failed_connection, failed_unexpected, pending. &#x60;status&#x60; narrows to sales with a failed outcome, one still pending, or all settled (done). Retry a failed one with POST /api/v1/listings/delist-outcomes/:saleId/retry.
+    * @param from Only sales from this time on (ISO date or date-time). (optional)
+    * @param status  (optional)
+    * @param listingId Only this listing&#39;s sales. (optional)
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @return ApiResponse<ListListingDelistOutcomesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listListingDelistOutcomesWithHttpInfo(from: kotlin.String? = null, status: Status_listListingDelistOutcomes? = null, listingId: java.util.UUID? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListListingDelistOutcomesResponse?> {
+        val localVariableConfig = listListingDelistOutcomesRequestConfig(from = from, status = status, listingId = listingId, page = page, limit = limit)
+
+        return request<Unit, ListListingDelistOutcomesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listListingDelistOutcomes
+    *
+    * @param from Only sales from this time on (ISO date or date-time). (optional)
+    * @param status  (optional)
+    * @param listingId Only this listing&#39;s sales. (optional)
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun listListingDelistOutcomesRequestConfig(from: kotlin.String? = null, status: Status_listListingDelistOutcomes? = null, listingId: java.util.UUID? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (listingId != null) {
+                    put("listingId", listOf(listingId.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/delist-outcomes",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * List detected marketplace-drift discrepancies for a listing.
     * 
     * @param id  
@@ -4865,6 +9279,520 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+     * enum for parameter type
+     */
+     enum class Type_listListingIssues(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "sold_but_live") SOLD_BUT_LIVE("sold_but_live"),
+         @Json(name = "partially_delisted") PARTIALLY_DELISTED("partially_delisted"),
+         @Json(name = "qty_mismatch") QTY_MISMATCH("qty_mismatch"),
+         @Json(name = "price_drift") PRICE_DRIFT("price_drift"),
+         @Json(name = "missing_sku") MISSING_SKU("missing_sku"),
+         @Json(name = "publish_failed") PUBLISH_FAILED("publish_failed"),
+         @Json(name = "stale_sync") STALE_SYNC("stale_sync"),
+         @Json(name = "unlinked_live") UNLINKED_LIVE("unlinked_live"),
+         ;
+     }
+
+    /**
+    * List listing issues: what needs attention across the inventory, each with a one-click fix.
+    * Open (not dismissed) issues, most severe first. Each: &#x60;key&#x60;, &#x60;type&#x60; (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), &#x60;severity&#x60;, &#x60;listingId&#x60;, &#x60;listingTitle&#x60;, &#x60;platform&#x60;, &#x60;accountSlot&#x60;, &#x60;reason&#x60;, &#x60;fix&#x60; ({ verb, label }), and for qty_mismatch &#x60;listedQuantity&#x60; / &#x60;expectedQuantity&#x60;, for price_drift &#x60;listedPrice&#x60; / &#x60;suggestedPrice&#x60; / &#x60;currency&#x60;. &#x60;meta.counts&#x60; holds the open issues per type whatever &#x60;type&#x60; filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+    * @param type  (optional)
+    * @param listingId Only this listing&#39;s issues. (optional)
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @return ListListingIssuesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listListingIssues(type: Type_listListingIssues? = null, listingId: java.util.UUID? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListListingIssuesResponse {
+        val localVarResponse = listListingIssuesWithHttpInfo(type = type, listingId = listingId, page = page, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingIssuesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List listing issues: what needs attention across the inventory, each with a one-click fix.
+    * Open (not dismissed) issues, most severe first. Each: &#x60;key&#x60;, &#x60;type&#x60; (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), &#x60;severity&#x60;, &#x60;listingId&#x60;, &#x60;listingTitle&#x60;, &#x60;platform&#x60;, &#x60;accountSlot&#x60;, &#x60;reason&#x60;, &#x60;fix&#x60; ({ verb, label }), and for qty_mismatch &#x60;listedQuantity&#x60; / &#x60;expectedQuantity&#x60;, for price_drift &#x60;listedPrice&#x60; / &#x60;suggestedPrice&#x60; / &#x60;currency&#x60;. &#x60;meta.counts&#x60; holds the open issues per type whatever &#x60;type&#x60; filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+    * @param type  (optional)
+    * @param listingId Only this listing&#39;s issues. (optional)
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @return ApiResponse<ListListingIssuesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listListingIssuesWithHttpInfo(type: Type_listListingIssues? = null, listingId: java.util.UUID? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListListingIssuesResponse?> {
+        val localVariableConfig = listListingIssuesRequestConfig(type = type, listingId = listingId, page = page, limit = limit)
+
+        return request<Unit, ListListingIssuesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listListingIssues
+    *
+    * @param type  (optional)
+    * @param listingId Only this listing&#39;s issues. (optional)
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun listListingIssuesRequestConfig(type: Type_listListingIssues? = null, listingId: java.util.UUID? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (type != null) {
+                    put("type", listOf(type.toString()))
+                }
+                if (listingId != null) {
+                    put("listingId", listOf(listingId.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/issues",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listListingProposals(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "open") OPEN("open"),
+         @Json(name = "closed") CLOSED("closed"),
+         ;
+     }
+
+    /**
+     * enum for parameter source
+     */
+     enum class Source_listListingProposals(val value: kotlin.String) {
+         @Json(name = "api") API("api"),
+         @Json(name = "manual") MANUAL("manual"),
+         @Json(name = "workflow") WORKFLOW("workflow"),
+         @Json(name = "mcp") MCP("mcp"),
+         @Json(name = "ai_bulk") AI_BULK("ai_bulk"),
+         ;
+     }
+
+    /**
+    * List proposed listing changes.
+    * Proposals waiting for review or already reviewed: &#x60;source&#x60; (ai_bulk, mcp, workflow, manual, api), &#x60;status&#x60; (generating, open, closed, failed), item &#x60;counts&#x60; by status (pending, applied, rejected, blocked, failed) and &#x60;listingCount&#x60;. Filter with &#x60;status&#x60; (open, closed, all) and &#x60;source&#x60;. Newest first, keyset-paged: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60; for the next page.
+    * @param status  (optional)
+    * @param source  (optional)
+    * @param limit  (optional)
+    * @param before  (optional)
+    * @return ListListingProposalsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listListingProposals(status: Status_listListingProposals? = null, source: Source_listListingProposals? = null, limit: java.math.BigDecimal? = null, before: kotlin.String? = null) : ListListingProposalsResponse {
+        val localVarResponse = listListingProposalsWithHttpInfo(status = status, source = source, limit = limit, before = before)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingProposalsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List proposed listing changes.
+    * Proposals waiting for review or already reviewed: &#x60;source&#x60; (ai_bulk, mcp, workflow, manual, api), &#x60;status&#x60; (generating, open, closed, failed), item &#x60;counts&#x60; by status (pending, applied, rejected, blocked, failed) and &#x60;listingCount&#x60;. Filter with &#x60;status&#x60; (open, closed, all) and &#x60;source&#x60;. Newest first, keyset-paged: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60; for the next page.
+    * @param status  (optional)
+    * @param source  (optional)
+    * @param limit  (optional)
+    * @param before  (optional)
+    * @return ApiResponse<ListListingProposalsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listListingProposalsWithHttpInfo(status: Status_listListingProposals? = null, source: Source_listListingProposals? = null, limit: java.math.BigDecimal? = null, before: kotlin.String? = null) : ApiResponse<ListListingProposalsResponse?> {
+        val localVariableConfig = listListingProposalsRequestConfig(status = status, source = source, limit = limit, before = before)
+
+        return request<Unit, ListListingProposalsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listListingProposals
+    *
+    * @param status  (optional)
+    * @param source  (optional)
+    * @param limit  (optional)
+    * @param before  (optional)
+    * @return RequestConfig
+    */
+    fun listListingProposalsRequestConfig(status: Status_listListingProposals? = null, source: Source_listListingProposals? = null, limit: java.math.BigDecimal? = null, before: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (source != null) {
+                    put("source", listOf(source.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (before != null) {
+                    put("before", listOf(before.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/proposals",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter state
+     */
+     enum class State_listListingPublishTasks(val value: kotlin.String) {
+         @Json(name = "active") ACTIVE("active"),
+         @Json(name = "failed") FAILED("failed"),
+         @Json(name = "done") DONE("done"),
+         ;
+     }
+
+    /**
+    * List publish tasks (the Publishing queue).
+    * One row per listing × marketplace of a crosspost, update, delist or relist job in the last 30 days, newest first. &#x60;state&#x60;: &#x60;active&#x60; (default), &#x60;failed&#x60; or &#x60;done&#x60;. Optional &#x60;platform&#x60;, &#x60;listingId&#x60;. Keyset paging: pass &#x60;meta.nextCursor&#x60; back as &#x60;cursor&#x60;. &#x60;meta.counts&#x60; holds the total per state. Retry failed tasks with POST /v1/listings/publish-tasks/retry.
+    * @param state  (optional)
+    * @param limit  (optional)
+    * @param cursor  (optional)
+    * @param platform  (optional)
+    * @param listingId  (optional)
+    * @return ListListingPublishTasksResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listListingPublishTasks(state: State_listListingPublishTasks? = null, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null, platform: kotlin.String? = null, listingId: kotlin.String? = null) : ListListingPublishTasksResponse {
+        val localVarResponse = listListingPublishTasksWithHttpInfo(state = state, limit = limit, cursor = cursor, platform = platform, listingId = listingId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingPublishTasksResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List publish tasks (the Publishing queue).
+    * One row per listing × marketplace of a crosspost, update, delist or relist job in the last 30 days, newest first. &#x60;state&#x60;: &#x60;active&#x60; (default), &#x60;failed&#x60; or &#x60;done&#x60;. Optional &#x60;platform&#x60;, &#x60;listingId&#x60;. Keyset paging: pass &#x60;meta.nextCursor&#x60; back as &#x60;cursor&#x60;. &#x60;meta.counts&#x60; holds the total per state. Retry failed tasks with POST /v1/listings/publish-tasks/retry.
+    * @param state  (optional)
+    * @param limit  (optional)
+    * @param cursor  (optional)
+    * @param platform  (optional)
+    * @param listingId  (optional)
+    * @return ApiResponse<ListListingPublishTasksResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listListingPublishTasksWithHttpInfo(state: State_listListingPublishTasks? = null, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null, platform: kotlin.String? = null, listingId: kotlin.String? = null) : ApiResponse<ListListingPublishTasksResponse?> {
+        val localVariableConfig = listListingPublishTasksRequestConfig(state = state, limit = limit, cursor = cursor, platform = platform, listingId = listingId)
+
+        return request<Unit, ListListingPublishTasksResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listListingPublishTasks
+    *
+    * @param state  (optional)
+    * @param limit  (optional)
+    * @param cursor  (optional)
+    * @param platform  (optional)
+    * @param listingId  (optional)
+    * @return RequestConfig
+    */
+    fun listListingPublishTasksRequestConfig(state: State_listListingPublishTasks? = null, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null, platform: kotlin.String? = null, listingId: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (state != null) {
+                    put("state", listOf(state.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (platform != null) {
+                    put("platform", listOf(platform.toString()))
+                }
+                if (listingId != null) {
+                    put("listingId", listOf(listingId.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/publish-tasks",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List a listing&#39;s revisions.
+    * Each revision: &#x60;diff&#x60; ({ field: { from, to } } over title, description, price, quantity, condition, brand, size, color, tags, sku, images, category), the change set it belongs to (&#x60;changeSetId&#x60;, &#x60;source&#x60;, &#x60;label&#x60;), who made it (&#x60;actor&#x60;) and &#x60;revertedAt&#x60; when that change set was undone. Newest first, keyset-paged: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60; for the next page; absent on the last page.
+    * @param id  
+    * @param limit  (optional)
+    * @param before  (optional)
+    * @return ListListingRevisionsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listListingRevisions(id: kotlin.String, limit: java.math.BigDecimal? = null, before: kotlin.String? = null) : ListListingRevisionsResponse {
+        val localVarResponse = listListingRevisionsWithHttpInfo(id = id, limit = limit, before = before)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingRevisionsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List a listing&#39;s revisions.
+    * Each revision: &#x60;diff&#x60; ({ field: { from, to } } over title, description, price, quantity, condition, brand, size, color, tags, sku, images, category), the change set it belongs to (&#x60;changeSetId&#x60;, &#x60;source&#x60;, &#x60;label&#x60;), who made it (&#x60;actor&#x60;) and &#x60;revertedAt&#x60; when that change set was undone. Newest first, keyset-paged: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60; for the next page; absent on the last page.
+    * @param id  
+    * @param limit  (optional)
+    * @param before  (optional)
+    * @return ApiResponse<ListListingRevisionsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listListingRevisionsWithHttpInfo(id: kotlin.String, limit: java.math.BigDecimal? = null, before: kotlin.String? = null) : ApiResponse<ListListingRevisionsResponse?> {
+        val localVariableConfig = listListingRevisionsRequestConfig(id = id, limit = limit, before = before)
+
+        return request<Unit, ListListingRevisionsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listListingRevisions
+    *
+    * @param id  
+    * @param limit  (optional)
+    * @param before  (optional)
+    * @return RequestConfig
+    */
+    fun listListingRevisionsRequestConfig(id: kotlin.String, limit: java.math.BigDecimal? = null, before: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (before != null) {
+                    put("before", listOf(before.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/{id}/revisions".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter verb
+     */
+     enum class Verb_listListingScheduled(val value: kotlin.String) {
+         @Json(name = "publish") PUBLISH("publish"),
+         @Json(name = "delist") DELIST("delist"),
+         @Json(name = "relist") RELIST("relist"),
+         ;
+     }
+
+    /**
+    * List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
+    * Each entry: &#x60;key&#x60;, &#x60;listingId&#x60;, &#x60;title&#x60;, &#x60;imageUrl&#x60;, &#x60;listingStatus&#x60;, &#x60;verb&#x60; (publish, delist or relist), &#x60;platforms&#x60; (null &#x3D; every marketplace the listing is live on when it fires), &#x60;runAt&#x60; and &#x60;actionId&#x60; (the delist / relist booking; null for a publish). Default window: now to 31 days on, at most 62 days. &#x60;meta&#x60; holds the window. Book or move with POST /api/v1/listings/schedule, clear with POST /api/v1/listings/:id/unschedule.
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param verb  (optional)
+    * @return ListListingScheduledResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listListingScheduled(from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, verb: Verb_listListingScheduled? = null) : ListListingScheduledResponse {
+        val localVarResponse = listListingScheduledWithHttpInfo(from = from, to = to, verb = verb)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingScheduledResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List the scheduled queue: every publish, delist and relist booked in a window, soonest first.
+    * Each entry: &#x60;key&#x60;, &#x60;listingId&#x60;, &#x60;title&#x60;, &#x60;imageUrl&#x60;, &#x60;listingStatus&#x60;, &#x60;verb&#x60; (publish, delist or relist), &#x60;platforms&#x60; (null &#x3D; every marketplace the listing is live on when it fires), &#x60;runAt&#x60; and &#x60;actionId&#x60; (the delist / relist booking; null for a publish). Default window: now to 31 days on, at most 62 days. &#x60;meta&#x60; holds the window. Book or move with POST /api/v1/listings/schedule, clear with POST /api/v1/listings/:id/unschedule.
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param verb  (optional)
+    * @return ApiResponse<ListListingScheduledResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listListingScheduledWithHttpInfo(from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, verb: Verb_listListingScheduled? = null) : ApiResponse<ListListingScheduledResponse?> {
+        val localVariableConfig = listListingScheduledRequestConfig(from = from, to = to, verb = verb)
+
+        return request<Unit, ListListingScheduledResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listListingScheduled
+    *
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param verb  (optional)
+    * @return RequestConfig
+    */
+    fun listListingScheduledRequestConfig(from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, verb: Verb_listListingScheduled? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (from != null) {
+                    put("from", listOf(parseDateToQueryString(from)))
+                }
+                if (to != null) {
+                    put("to", listOf(parseDateToQueryString(to)))
+                }
+                if (verb != null) {
+                    put("verb", listOf(verb.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/scheduled",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Deterministic tag suggestions for one listing (brand, category, size, condition, colors, style tags, era words in the title); &#x60;known&#x60; &#x3D; you already use the tag.
     * 
     * @param listingId  
@@ -4951,7 +9879,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listListingTags(q: kotlin.String?, limit: kotlin.Int?) : ListListingTagsResponse {
+    fun listListingTags(q: kotlin.String? = null, limit: kotlin.Int? = null) : ListListingTagsResponse {
         val localVarResponse = listListingTagsWithHttpInfo(q = q, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -4980,7 +9908,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listListingTagsWithHttpInfo(q: kotlin.String?, limit: kotlin.Int?) : ApiResponse<ListListingTagsResponse?> {
+    fun listListingTagsWithHttpInfo(q: kotlin.String? = null, limit: kotlin.Int? = null) : ApiResponse<ListListingTagsResponse?> {
         val localVariableConfig = listListingTagsRequestConfig(q = q, limit = limit)
 
         return request<Unit, ListListingTagsResponse>(
@@ -4995,7 +9923,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listListingTagsRequestConfig(q: kotlin.String?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listListingTagsRequestConfig(q: kotlin.String? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -5028,6 +9956,31 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
      }
 
     /**
+     * enum for parameter sortBy
+     */
+     enum class SortBy_listListings(val value: kotlin.String) {
+         @Json(name = "created_at") CREATED_AT("created_at"),
+         @Json(name = "updated_at") UPDATED_AT("updated_at"),
+         @Json(name = "price") PRICE("price"),
+         @Json(name = "health") HEALTH("health"),
+         @Json(name = "days_listed") DAYS_LISTED("days_listed"),
+         @Json(name = "last_price_change") LAST_PRICE_CHANGE("last_price_change"),
+         @Json(name = "likes") LIKES("likes"),
+         @Json(name = "watchers") WATCHERS("watchers"),
+         @Json(name = "views") VIEWS("views"),
+         ;
+     }
+
+    /**
+     * enum for parameter sortOrder
+     */
+     enum class SortOrder_listListings(val value: kotlin.String) {
+         @Json(name = "asc") ASC("asc"),
+         @Json(name = "desc") DESC("desc"),
+         ;
+     }
+
+    /**
     * List active platform listings.
     * Each row carries &#x60;pricing&#x60;: &#x60;avgAsking&#x60; (average price across its active marketplace rows, per-platform overrides and price rules applied) and &#x60;avgSale&#x60; (average price per unit sold, refunds netted), each &#x60;{ amount, currency, count }&#x60; or null. Never averaged across currencies.
     * @param page  (optional, default to 1)
@@ -5039,6 +9992,13 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param kind Physical goods or Web3 assets (NFT listings). Omit for both. (optional)
     * @param tag Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate. (optional)
     * @param stillLive Only listings still active on at least one marketplace. With status&#x3D;sold: sold items still buyable somewhere (a delist failed, is pending or never ran). (optional)
+    * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
+    * @param sortBy Order (default created_at). health &#x3D; quality score (asc &#x3D; worst first); days_listed &#x3D; days since first listed (desc &#x3D; stalest first); last_price_change &#x3D; when the price last changed (asc &#x3D; longest unchanged); likes / watchers / views &#x3D; current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first). (optional)
+    * @param sortOrder Default desc. (optional)
+    * @param listedDaysMin Listed at least this many days. (optional)
+    * @param listedDaysMax Listed at most this many days. (optional)
+    * @param noPriceChangeDays The price has not changed for at least this many days. (optional)
+    * @param engagementMin At least this many likes + watchers across the listing&#39;s marketplaces. (optional)
     * @return ListListingsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5048,8 +10008,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listListings(page: kotlin.Int?, limit: kotlin.Int?, platform: kotlin.String?, status: kotlin.String?, sku: kotlin.String?, updatedSince: java.time.OffsetDateTime?, kind: Kind_listListings?, tag: kotlin.String?, stillLive: kotlin.Boolean?) : ListListingsResponse {
-        val localVarResponse = listListingsWithHttpInfo(page = page, limit = limit, platform = platform, status = status, sku = sku, updatedSince = updatedSince, kind = kind, tag = tag, stillLive = stillLive)
+    fun listListings(page: kotlin.Int? = null, limit: kotlin.Int? = null, platform: kotlin.String? = null, status: kotlin.String? = null, sku: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, kind: Kind_listListings? = null, tag: kotlin.collections.List<kotlin.String>? = null, stillLive: kotlin.Boolean? = null, assignee: kotlin.String? = null, sortBy: SortBy_listListings? = null, sortOrder: SortOrder_listListings? = null, listedDaysMin: kotlin.Int? = null, listedDaysMax: kotlin.Int? = null, noPriceChangeDays: kotlin.Int? = null, engagementMin: kotlin.Int? = null) : ListListingsResponse {
+        val localVarResponse = listListingsWithHttpInfo(page = page, limit = limit, platform = platform, status = status, sku = sku, updatedSince = updatedSince, kind = kind, tag = tag, stillLive = stillLive, assignee = assignee, sortBy = sortBy, sortOrder = sortOrder, listedDaysMin = listedDaysMin, listedDaysMax = listedDaysMax, noPriceChangeDays = noPriceChangeDays, engagementMin = engagementMin)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingsResponse
@@ -5078,14 +10038,21 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param kind Physical goods or Web3 assets (NFT listings). Omit for both. (optional)
     * @param tag Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate. (optional)
     * @param stillLive Only listings still active on at least one marketplace. With status&#x3D;sold: sold items still buyable somewhere (a delist failed, is pending or never ran). (optional)
+    * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
+    * @param sortBy Order (default created_at). health &#x3D; quality score (asc &#x3D; worst first); days_listed &#x3D; days since first listed (desc &#x3D; stalest first); last_price_change &#x3D; when the price last changed (asc &#x3D; longest unchanged); likes / watchers / views &#x3D; current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first). (optional)
+    * @param sortOrder Default desc. (optional)
+    * @param listedDaysMin Listed at least this many days. (optional)
+    * @param listedDaysMax Listed at most this many days. (optional)
+    * @param noPriceChangeDays The price has not changed for at least this many days. (optional)
+    * @param engagementMin At least this many likes + watchers across the listing&#39;s marketplaces. (optional)
     * @return ApiResponse<ListListingsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listListingsWithHttpInfo(page: kotlin.Int?, limit: kotlin.Int?, platform: kotlin.String?, status: kotlin.String?, sku: kotlin.String?, updatedSince: java.time.OffsetDateTime?, kind: Kind_listListings?, tag: kotlin.String?, stillLive: kotlin.Boolean?) : ApiResponse<ListListingsResponse?> {
-        val localVariableConfig = listListingsRequestConfig(page = page, limit = limit, platform = platform, status = status, sku = sku, updatedSince = updatedSince, kind = kind, tag = tag, stillLive = stillLive)
+    fun listListingsWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null, platform: kotlin.String? = null, status: kotlin.String? = null, sku: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, kind: Kind_listListings? = null, tag: kotlin.collections.List<kotlin.String>? = null, stillLive: kotlin.Boolean? = null, assignee: kotlin.String? = null, sortBy: SortBy_listListings? = null, sortOrder: SortOrder_listListings? = null, listedDaysMin: kotlin.Int? = null, listedDaysMax: kotlin.Int? = null, noPriceChangeDays: kotlin.Int? = null, engagementMin: kotlin.Int? = null) : ApiResponse<ListListingsResponse?> {
+        val localVariableConfig = listListingsRequestConfig(page = page, limit = limit, platform = platform, status = status, sku = sku, updatedSince = updatedSince, kind = kind, tag = tag, stillLive = stillLive, assignee = assignee, sortBy = sortBy, sortOrder = sortOrder, listedDaysMin = listedDaysMin, listedDaysMax = listedDaysMax, noPriceChangeDays = noPriceChangeDays, engagementMin = engagementMin)
 
         return request<Unit, ListListingsResponse>(
             localVariableConfig
@@ -5104,9 +10071,16 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param kind Physical goods or Web3 assets (NFT listings). Omit for both. (optional)
     * @param tag Only listings carrying ANY of these tags (case-insensitive): repeat &#x60;tag&#x60; or comma-separate. (optional)
     * @param stillLive Only listings still active on at least one marketplace. With status&#x3D;sold: sold items still buyable somewhere (a delist failed, is pending or never ran). (optional)
+    * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
+    * @param sortBy Order (default created_at). health &#x3D; quality score (asc &#x3D; worst first); days_listed &#x3D; days since first listed (desc &#x3D; stalest first); last_price_change &#x3D; when the price last changed (asc &#x3D; longest unchanged); likes / watchers / views &#x3D; current marketplace engagement summed across channels. Ignored with updatedSince (a cursor walks oldest change first). (optional)
+    * @param sortOrder Default desc. (optional)
+    * @param listedDaysMin Listed at least this many days. (optional)
+    * @param listedDaysMax Listed at most this many days. (optional)
+    * @param noPriceChangeDays The price has not changed for at least this many days. (optional)
+    * @param engagementMin At least this many likes + watchers across the listing&#39;s marketplaces. (optional)
     * @return RequestConfig
     */
-    fun listListingsRequestConfig(page: kotlin.Int?, limit: kotlin.Int?, platform: kotlin.String?, status: kotlin.String?, sku: kotlin.String?, updatedSince: java.time.OffsetDateTime?, kind: Kind_listListings?, tag: kotlin.String?, stillLive: kotlin.Boolean?) : RequestConfig<Unit> {
+    fun listListingsRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null, platform: kotlin.String? = null, status: kotlin.String? = null, sku: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, kind: Kind_listListings? = null, tag: kotlin.collections.List<kotlin.String>? = null, stillLive: kotlin.Boolean? = null, assignee: kotlin.String? = null, sortBy: SortBy_listListings? = null, sortOrder: SortOrder_listListings? = null, listedDaysMin: kotlin.Int? = null, listedDaysMax: kotlin.Int? = null, noPriceChangeDays: kotlin.Int? = null, engagementMin: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -5132,10 +10106,31 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
                     put("kind", listOf(kind.toString()))
                 }
                 if (tag != null) {
-                    put("tag", listOf(tag.toString()))
+                    put("tag", toMultiValue(tag.toList(), "multi"))
                 }
                 if (stillLive != null) {
                     put("stillLive", listOf(stillLive.toString()))
+                }
+                if (assignee != null) {
+                    put("assignee", listOf(assignee.toString()))
+                }
+                if (sortBy != null) {
+                    put("sortBy", listOf(sortBy.toString()))
+                }
+                if (sortOrder != null) {
+                    put("sortOrder", listOf(sortOrder.toString()))
+                }
+                if (listedDaysMin != null) {
+                    put("listedDaysMin", listOf(listedDaysMin.toString()))
+                }
+                if (listedDaysMax != null) {
+                    put("listedDaysMax", listOf(listedDaysMax.toString()))
+                }
+                if (noPriceChangeDays != null) {
+                    put("noPriceChangeDays", listOf(noPriceChangeDays.toString()))
+                }
+                if (engagementMin != null) {
+                    put("engagementMin", listOf(engagementMin.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -5144,6 +10139,76 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/listings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
+    * 
+    * @param id  
+    * @return ListLiveStreamClipsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listLiveStreamClips(id: kotlin.String) : ListLiveStreamClipsResponse {
+        val localVarResponse = listLiveStreamClipsWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListLiveStreamClipsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The show’s shoppable clips, newest first: title, playback + thumbnail URLs, the range of the replay it was cut from and the listings it sells.
+    * 
+    * @param id  
+    * @return ApiResponse<ListLiveStreamClipsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listLiveStreamClipsWithHttpInfo(id: kotlin.String) : ApiResponse<ListLiveStreamClipsResponse?> {
+        val localVariableConfig = listLiveStreamClipsRequestConfig(id = id)
+
+        return request<Unit, ListLiveStreamClipsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listLiveStreamClips
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun listLiveStreamClipsRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/live-streams/{id}/clips".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -5355,8 +10420,56 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listPassports(val value: kotlin.String) {
+         @Json(name = "active") ACTIVE("active"),
+         @Json(name = "draft") DRAFT("draft"),
+         @Json(name = "revoked") REVOKED("revoked"),
+         ;
+     }
+
+    /**
+     * enum for parameter custody
+     */
+     enum class Custody_listPassports(val value: kotlin.String) {
+         @Json(name = "in_vault") IN_VAULT("in_vault"),
+         @Json(name = "with_seller") WITH_SELLER("with_seller"),
+         @Json(name = "to_vault") TO_VAULT("to_vault"),
+         @Json(name = "with_owner") WITH_OWNER("with_owner"),
+         ;
+     }
+
+    /**
+     * enum for parameter tag
+     */
+     enum class Tag_listPassports(val value: kotlin.String) {
+         @Json(name = "none") NONE("none"),
+         @Json(name = "bound") BOUND("bound"),
+         ;
+     }
+
+    /**
+     * enum for parameter printed
+     */
+     enum class Printed_listPassports(val value: kotlin.String) {
+         @Json(name = "no") NO("no"),
+         @Json(name = "yes") YES("yes"),
+         ;
+     }
+
+    /**
     * Product passports you registered (optionally for one Crossly listing): the code and URL each tag carries.
     * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param custody  (optional)
+    * @param tag  (optional)
+    * @param printed  (optional)
+    * @param itemId  (optional)
+    * @param platformListingId  (optional)
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ListPassportsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5366,8 +10479,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listPassports() : ListPassportsResponse {
-        val localVarResponse = listPassportsWithHttpInfo()
+    fun listPassports(q: kotlin.String? = null, status: Status_listPassports? = null, custody: Custody_listPassports? = null, tag: Tag_listPassports? = null, printed: Printed_listPassports? = null, itemId: kotlin.String? = null, platformListingId: kotlin.String? = null, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListPassportsResponse {
+        val localVarResponse = listPassportsWithHttpInfo(q = q, status = status, custody = custody, tag = tag, printed = printed, itemId = itemId, platformListingId = platformListingId, cursor = cursor, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListPassportsResponse
@@ -5387,14 +10500,23 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Product passports you registered (optionally for one Crossly listing): the code and URL each tag carries.
     * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param custody  (optional)
+    * @param tag  (optional)
+    * @param printed  (optional)
+    * @param itemId  (optional)
+    * @param platformListingId  (optional)
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListPassportsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listPassportsWithHttpInfo() : ApiResponse<ListPassportsResponse?> {
-        val localVariableConfig = listPassportsRequestConfig()
+    fun listPassportsWithHttpInfo(q: kotlin.String? = null, status: Status_listPassports? = null, custody: Custody_listPassports? = null, tag: Tag_listPassports? = null, printed: Printed_listPassports? = null, itemId: kotlin.String? = null, platformListingId: kotlin.String? = null, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListPassportsResponse?> {
+        val localVariableConfig = listPassportsRequestConfig(q = q, status = status, custody = custody, tag = tag, printed = printed, itemId = itemId, platformListingId = platformListingId, cursor = cursor, limit = limit)
 
         return request<Unit, ListPassportsResponse>(
             localVariableConfig
@@ -5404,11 +10526,49 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation listPassports
     *
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param custody  (optional)
+    * @param tag  (optional)
+    * @param printed  (optional)
+    * @param itemId  (optional)
+    * @param platformListingId  (optional)
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listPassportsRequestConfig() : RequestConfig<Unit> {
+    fun listPassportsRequestConfig(q: kotlin.String? = null, status: Status_listPassports? = null, custody: Custody_listPassports? = null, tag: Tag_listPassports? = null, printed: Printed_listPassports? = null, itemId: kotlin.String? = null, platformListingId: kotlin.String? = null, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (custody != null) {
+                    put("custody", listOf(custody.toString()))
+                }
+                if (tag != null) {
+                    put("tag", listOf(tag.toString()))
+                }
+                if (printed != null) {
+                    put("printed", listOf(printed.toString()))
+                }
+                if (itemId != null) {
+                    put("itemId", listOf(itemId.toString()))
+                }
+                if (platformListingId != null) {
+                    put("platformListingId", listOf(platformListingId.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -5422,7 +10582,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * What you offer for rent.
+    * What you offer for rent. Each offer carries &#x60;policy&#x60;: the return and payment policies it inherits from Settings › Policies, resolved (preset ids and names, the level they came from, protections, claim window, deposit, accepted methods, and editPath), with &#x60;returnPolicyOverride&#x60; when the offer writes its own return text.
     * 
     * @return ListRentalOffersResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -5452,7 +10612,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * What you offer for rent.
+    * What you offer for rent. Each offer carries &#x60;policy&#x60;: the return and payment policies it inherits from Settings › Policies, resolved (preset ids and names, the level they came from, protections, claim window, deposit, accepted methods, and editPath), with &#x60;returnPolicyOverride&#x60; when the offer writes its own return text.
     * 
     * @return ApiResponse<ListRentalOffersResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -5482,6 +10642,76 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/rentals/offers",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List the sizes (variants) of a StockX catalog product.
+    * 
+    * @param productId  
+    * @return ListStockxCatalogVariantsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listStockxCatalogVariants(productId: kotlin.String) : ListStockxCatalogVariantsResponse {
+        val localVarResponse = listStockxCatalogVariantsWithHttpInfo(productId = productId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListStockxCatalogVariantsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List the sizes (variants) of a StockX catalog product.
+    * 
+    * @param productId  
+    * @return ApiResponse<ListStockxCatalogVariantsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listStockxCatalogVariantsWithHttpInfo(productId: kotlin.String) : ApiResponse<ListStockxCatalogVariantsResponse?> {
+        val localVariableConfig = listStockxCatalogVariantsRequestConfig(productId = productId)
+
+        return request<Unit, ListStockxCatalogVariantsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listStockxCatalogVariants
+    *
+    * @param productId  
+    * @return RequestConfig
+    */
+    fun listStockxCatalogVariantsRequestConfig(productId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/stockx/catalog/{productId}/variants".replace("{"+"productId"+"}", "$productId"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -5556,9 +10786,77 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
+    * 
+    * @return ListStoryAutoResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listStoryAuto() : ListStoryAutoResponse {
+        val localVarResponse = listStoryAutoWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListStoryAutoResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Auto-stories: stories Crossly posts for you (new_listings: the day’s new listings each evening; drop_starting: a drop in its last hour; price_drops: 3+ markdowns in a day; going_live: a live show starting). Each kind with enabled and the workflow behind it.
+    * 
+    * @return ApiResponse<ListStoryAutoResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listStoryAutoWithHttpInfo() : ApiResponse<ListStoryAutoResponse?> {
+        val localVariableConfig = listStoryAutoRequestConfig()
+
+        return request<Unit, ListStoryAutoResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listStoryAuto
+    *
+    * @return RequestConfig
+    */
+    fun listStoryAutoRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/stories/auto",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Edit an event. Omitted fields are unchanged; null clears.
     * 
     * @param id  
+    * @param updateEventRequest  
     * @return EventResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5568,8 +10866,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateEvent(id: kotlin.String) : EventResponse {
-        val localVarResponse = updateEventWithHttpInfo(id = id)
+    fun updateEvent(id: kotlin.String, updateEventRequest: UpdateEventRequest) : EventResponse {
+        val localVarResponse = updateEventWithHttpInfo(id = id, updateEventRequest = updateEventRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as EventResponse
@@ -5590,16 +10888,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Edit an event. Omitted fields are unchanged; null clears.
     * 
     * @param id  
+    * @param updateEventRequest  
     * @return ApiResponse<EventResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateEventWithHttpInfo(id: kotlin.String) : ApiResponse<EventResponse?> {
-        val localVariableConfig = updateEventRequestConfig(id = id)
+    fun updateEventWithHttpInfo(id: kotlin.String, updateEventRequest: UpdateEventRequest) : ApiResponse<EventResponse?> {
+        val localVariableConfig = updateEventRequestConfig(id = id, updateEventRequest = updateEventRequest)
 
-        return request<Unit, EventResponse>(
+        return request<UpdateEventRequest, EventResponse>(
             localVariableConfig
         )
     }
@@ -5608,12 +10907,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updateEvent
     *
     * @param id  
+    * @param updateEventRequest  
     * @return RequestConfig
     */
-    fun updateEventRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateEventRequestConfig(id: kotlin.String, updateEventRequest: UpdateEventRequest) : RequestConfig<UpdateEventRequest> {
+        val localVariableBody = updateEventRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -5628,6 +10929,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Tag your listings at points on a story or lookbook photo (shop the look). Replaces that photo’s tags; at most 12.
     * 
+    * @param updateHotspotRequest  
     * @return UpdateHotspotResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5637,8 +10939,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateHotspot() : UpdateHotspotResponse {
-        val localVarResponse = updateHotspotWithHttpInfo()
+    fun updateHotspot(updateHotspotRequest: UpdateHotspotRequest) : UpdateHotspotResponse {
+        val localVarResponse = updateHotspotWithHttpInfo(updateHotspotRequest = updateHotspotRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateHotspotResponse
@@ -5658,16 +10960,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Tag your listings at points on a story or lookbook photo (shop the look). Replaces that photo’s tags; at most 12.
     * 
+    * @param updateHotspotRequest  
     * @return ApiResponse<UpdateHotspotResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateHotspotWithHttpInfo() : ApiResponse<UpdateHotspotResponse?> {
-        val localVariableConfig = updateHotspotRequestConfig()
+    fun updateHotspotWithHttpInfo(updateHotspotRequest: UpdateHotspotRequest) : ApiResponse<UpdateHotspotResponse?> {
+        val localVariableConfig = updateHotspotRequestConfig(updateHotspotRequest = updateHotspotRequest)
 
-        return request<Unit, UpdateHotspotResponse>(
+        return request<UpdateHotspotRequest, UpdateHotspotResponse>(
             localVariableConfig
         )
     }
@@ -5675,12 +10978,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation updateHotspot
     *
+    * @param updateHotspotRequest  
     * @return RequestConfig
     */
-    fun updateHotspotRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateHotspotRequestConfig(updateHotspotRequest: UpdateHotspotRequest) : RequestConfig<UpdateHotspotRequest> {
+        val localVariableBody = updateHotspotRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -5696,6 +11001,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Edit a listing and fan out update jobs to existing platform listings.
     * The fields to change go in &#x60;changes&#x60; (a sparse object, e.g. &#x60;{ \&quot;changes\&quot;: { \&quot;price\&quot;: 24.99 } }&#x60;). &#x60;data&#x60; is accepted as an alias of &#x60;changes&#x60; (the name create and bulk create use); sending both is a 400. Omit &#x60;platforms&#x60; to push the edit everywhere the listing is live.
     * @param id  
+    * @param updateListingRequest  
     * @return UpdateListingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5705,8 +11011,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateListing(id: java.util.UUID) : UpdateListingResponse {
-        val localVarResponse = updateListingWithHttpInfo(id = id)
+    fun updateListing(id: java.util.UUID, updateListingRequest: UpdateListingRequest) : UpdateListingResponse {
+        val localVarResponse = updateListingWithHttpInfo(id = id, updateListingRequest = updateListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateListingResponse
@@ -5727,16 +11033,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Edit a listing and fan out update jobs to existing platform listings.
     * The fields to change go in &#x60;changes&#x60; (a sparse object, e.g. &#x60;{ \&quot;changes\&quot;: { \&quot;price\&quot;: 24.99 } }&#x60;). &#x60;data&#x60; is accepted as an alias of &#x60;changes&#x60; (the name create and bulk create use); sending both is a 400. Omit &#x60;platforms&#x60; to push the edit everywhere the listing is live.
     * @param id  
+    * @param updateListingRequest  
     * @return ApiResponse<UpdateListingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateListingWithHttpInfo(id: java.util.UUID) : ApiResponse<UpdateListingResponse?> {
-        val localVariableConfig = updateListingRequestConfig(id = id)
+    fun updateListingWithHttpInfo(id: java.util.UUID, updateListingRequest: UpdateListingRequest) : ApiResponse<UpdateListingResponse?> {
+        val localVariableConfig = updateListingRequestConfig(id = id, updateListingRequest = updateListingRequest)
 
-        return request<Unit, UpdateListingResponse>(
+        return request<UpdateListingRequest, UpdateListingResponse>(
             localVariableConfig
         )
     }
@@ -5745,12 +11052,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updateListing
     *
     * @param id  
+    * @param updateListingRequest  
     * @return RequestConfig
     */
-    fun updateListingRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateListingRequestConfig(id: java.util.UUID, updateListingRequest: UpdateListingRequest) : RequestConfig<UpdateListingRequest> {
+        val localVariableBody = updateListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -5763,9 +11072,214 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Assign many listings to a teammate, round robin across several, or unassign them (null).
+    * 
+    * @return UpdateOrderAssigneeResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateListingAssignee() : UpdateOrderAssigneeResponse {
+        val localVarResponse = updateListingAssigneeWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateOrderAssigneeResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Assign many listings to a teammate, round robin across several, or unassign them (null).
+    * 
+    * @return ApiResponse<UpdateOrderAssigneeResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateListingAssigneeWithHttpInfo() : ApiResponse<UpdateOrderAssigneeResponse?> {
+        val localVariableConfig = updateListingAssigneeRequestConfig()
+
+        return request<Unit, UpdateOrderAssigneeResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateListingAssignee
+    *
+    * @return RequestConfig
+    */
+    fun updateListingAssigneeRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/listings/assignee",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Assign one listing to a teammate, or unassign it (null).
+    * 
+    * @param id  
+    * @return UpdateOrderAssigneeByIdResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateListingAssigneeById(id: kotlin.String) : UpdateOrderAssigneeByIdResponse {
+        val localVarResponse = updateListingAssigneeByIdWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateOrderAssigneeByIdResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Assign one listing to a teammate, or unassign it (null).
+    * 
+    * @param id  
+    * @return ApiResponse<UpdateOrderAssigneeByIdResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateListingAssigneeByIdWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateOrderAssigneeByIdResponse?> {
+        val localVariableConfig = updateListingAssigneeByIdRequestConfig(id = id)
+
+        return request<Unit, UpdateOrderAssigneeByIdResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateListingAssigneeById
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun updateListingAssigneeByIdRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/listings/{id}/assignee".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Replace the store&#39;s saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
+    * 
+    * @return UpdateListingCsvPresetResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateListingCsvPreset() : UpdateListingCsvPresetResponse {
+        val localVarResponse = updateListingCsvPresetWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateListingCsvPresetResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Replace the store&#39;s saved listings CSV column presets ({ presets: [{ id?, name, columns: [{ key, header }] }] }).
+    * 
+    * @return ApiResponse<UpdateListingCsvPresetResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateListingCsvPresetWithHttpInfo() : ApiResponse<UpdateListingCsvPresetResponse?> {
+        val localVariableConfig = updateListingCsvPresetRequestConfig()
+
+        return request<Unit, UpdateListingCsvPresetResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateListingCsvPreset
+    *
+    * @return RequestConfig
+    */
+    fun updateListingCsvPresetRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/listings/csv/presets",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
     * 
     * @param id  
+    * @param updateListingCustomRequest  
     * @return UpdateListingCustomResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5775,8 +11289,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateListingCustom(id: java.util.UUID) : UpdateListingCustomResponse {
-        val localVarResponse = updateListingCustomWithHttpInfo(id = id)
+    fun updateListingCustom(id: java.util.UUID, updateListingCustomRequest: UpdateListingCustomRequest) : UpdateListingCustomResponse {
+        val localVarResponse = updateListingCustomWithHttpInfo(id = id, updateListingCustomRequest = updateListingCustomRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateListingCustomResponse
@@ -5797,16 +11311,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Set a listing’s customs: HS code (6–10 digits), country of origin, and countries this item must not ship to on Crossly. Omitted fields are left alone; null (or [] for restrictedCountries) clears.
     * 
     * @param id  
+    * @param updateListingCustomRequest  
     * @return ApiResponse<UpdateListingCustomResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateListingCustomWithHttpInfo(id: java.util.UUID) : ApiResponse<UpdateListingCustomResponse?> {
-        val localVariableConfig = updateListingCustomRequestConfig(id = id)
+    fun updateListingCustomWithHttpInfo(id: java.util.UUID, updateListingCustomRequest: UpdateListingCustomRequest) : ApiResponse<UpdateListingCustomResponse?> {
+        val localVariableConfig = updateListingCustomRequestConfig(id = id, updateListingCustomRequest = updateListingCustomRequest)
 
-        return request<Unit, UpdateListingCustomResponse>(
+        return request<UpdateListingCustomRequest, UpdateListingCustomResponse>(
             localVariableConfig
         )
     }
@@ -5815,12 +11330,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updateListingCustom
     *
     * @param id  
+    * @param updateListingCustomRequest  
     * @return RequestConfig
     */
-    fun updateListingCustomRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateListingCustomRequestConfig(id: java.util.UUID, updateListingCustomRequest: UpdateListingCustomRequest) : RequestConfig<UpdateListingCustomRequest> {
+        val localVariableBody = updateListingCustomRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -5833,10 +11350,78 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Update the store&#39;s listing defaults.
+    * Only the fields sent change. &#x60;ai&#x60; merges one level deep (&#x60;{ ai: { tone: \&quot;friendly\&quot; } }&#x60; keeps the rest); &#x60;ai.templates&#x60; (at most 10, each { id?, name, prompt }; a template without an id gets one), &#x60;marketplaceFooters&#x60;, &#x60;defaultMarketplaces&#x60; and &#x60;photoFit&#x60; (marketplace id → none | crop | pad_white | pad_black) replace the whole list or map. Unknown keys are a 400. Send &#x60;expectedVersion&#x60; to refuse a save over a newer one (409). Returns the listing defaults.
+    * @return UpdateListingDefaultResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateListingDefault() : UpdateListingDefaultResponse {
+        val localVarResponse = updateListingDefaultWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateListingDefaultResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Update the store&#39;s listing defaults.
+    * Only the fields sent change. &#x60;ai&#x60; merges one level deep (&#x60;{ ai: { tone: \&quot;friendly\&quot; } }&#x60; keeps the rest); &#x60;ai.templates&#x60; (at most 10, each { id?, name, prompt }; a template without an id gets one), &#x60;marketplaceFooters&#x60;, &#x60;defaultMarketplaces&#x60; and &#x60;photoFit&#x60; (marketplace id → none | crop | pad_white | pad_black) replace the whole list or map. Unknown keys are a 400. Send &#x60;expectedVersion&#x60; to refuse a save over a newer one (409). Returns the listing defaults.
+    * @return ApiResponse<UpdateListingDefaultResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateListingDefaultWithHttpInfo() : ApiResponse<UpdateListingDefaultResponse?> {
+        val localVariableConfig = updateListingDefaultRequestConfig()
+
+        return request<Unit, UpdateListingDefaultResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateListingDefault
+    *
+    * @return RequestConfig
+    */
+    fun updateListingDefaultRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/listing-defaults",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Set one marketplace copy&#39;s price (e.g. the ebay.com copy of a listing also live on ebay.co.uk), in that copy&#39;s own currency.
     * 
     * @param id  
     * @param plId  
+    * @param updateListingPlatformListingRequest  
     * @return UpdateListingPlatformListingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5846,8 +11431,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateListingPlatformListing(id: java.util.UUID, plId: java.util.UUID) : UpdateListingPlatformListingResponse {
-        val localVarResponse = updateListingPlatformListingWithHttpInfo(id = id, plId = plId)
+    fun updateListingPlatformListing(id: java.util.UUID, plId: java.util.UUID, updateListingPlatformListingRequest: UpdateListingPlatformListingRequest) : UpdateListingPlatformListingResponse {
+        val localVarResponse = updateListingPlatformListingWithHttpInfo(id = id, plId = plId, updateListingPlatformListingRequest = updateListingPlatformListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateListingPlatformListingResponse
@@ -5869,16 +11454,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * 
     * @param id  
     * @param plId  
+    * @param updateListingPlatformListingRequest  
     * @return ApiResponse<UpdateListingPlatformListingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateListingPlatformListingWithHttpInfo(id: java.util.UUID, plId: java.util.UUID) : ApiResponse<UpdateListingPlatformListingResponse?> {
-        val localVariableConfig = updateListingPlatformListingRequestConfig(id = id, plId = plId)
+    fun updateListingPlatformListingWithHttpInfo(id: java.util.UUID, plId: java.util.UUID, updateListingPlatformListingRequest: UpdateListingPlatformListingRequest) : ApiResponse<UpdateListingPlatformListingResponse?> {
+        val localVariableConfig = updateListingPlatformListingRequestConfig(id = id, plId = plId, updateListingPlatformListingRequest = updateListingPlatformListingRequest)
 
-        return request<Unit, UpdateListingPlatformListingResponse>(
+        return request<UpdateListingPlatformListingRequest, UpdateListingPlatformListingResponse>(
             localVariableConfig
         )
     }
@@ -5888,12 +11474,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     *
     * @param id  
     * @param plId  
+    * @param updateListingPlatformListingRequest  
     * @return RequestConfig
     */
-    fun updateListingPlatformListingRequestConfig(id: java.util.UUID, plId: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateListingPlatformListingRequestConfig(id: java.util.UUID, plId: java.util.UUID, updateListingPlatformListingRequest: UpdateListingPlatformListingRequest) : RequestConfig<UpdateListingPlatformListingRequest> {
+        val localVariableBody = updateListingPlatformListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -5906,9 +11494,225 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Change a word alert.
+    * Only the fields sent change ({ platform? (a marketplace id or \&quot;all\&quot;, default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] &#x3D; all), severity? (warn | block: a block hit stops that marketplace&#39;s publish), note?, enabled? }). A built-in (&#x60;default:&lt;key&gt;&#x60;) takes only &#x60;enabled&#x60; and &#x60;severity&#x60;. Returns the rule.
+    * @param id  
+    * @return CreateListingWordRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateListingWordRule(id: kotlin.String) : CreateListingWordRuleResponse {
+        val localVarResponse = updateListingWordRuleWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingWordRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change a word alert.
+    * Only the fields sent change ({ platform? (a marketplace id or \&quot;all\&quot;, default all), pattern (≤ 200 characters), match? (word: the whole word or phrase, any case | regex: your own pattern, any case), fields? (title, description, tags, brand; [] &#x3D; all), severity? (warn | block: a block hit stops that marketplace&#39;s publish), note?, enabled? }). A built-in (&#x60;default:&lt;key&gt;&#x60;) takes only &#x60;enabled&#x60; and &#x60;severity&#x60;. Returns the rule.
+    * @param id  
+    * @return ApiResponse<CreateListingWordRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateListingWordRuleWithHttpInfo(id: kotlin.String) : ApiResponse<CreateListingWordRuleResponse?> {
+        val localVariableConfig = updateListingWordRuleRequestConfig(id = id)
+
+        return request<Unit, CreateListingWordRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateListingWordRule
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun updateListingWordRuleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/listing-word-rules/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+    * 
+    * @param id  
+    * @param updateLiveDestinationRequest  (optional)
+    * @return LiveDestinationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateLiveDestination(id: kotlin.String, updateLiveDestinationRequest: UpdateLiveDestinationRequest? = null) : LiveDestinationResponse {
+        val localVarResponse = updateLiveDestinationWithHttpInfo(id = id, updateLiveDestinationRequest = updateLiveDestinationRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as LiveDestinationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change a simulcast destination: label, rtmpUrl, streamKey (replaces the saved key) or enabled (on for new shows).
+    * 
+    * @param id  
+    * @param updateLiveDestinationRequest  (optional)
+    * @return ApiResponse<LiveDestinationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateLiveDestinationWithHttpInfo(id: kotlin.String, updateLiveDestinationRequest: UpdateLiveDestinationRequest? = null) : ApiResponse<LiveDestinationResponse?> {
+        val localVariableConfig = updateLiveDestinationRequestConfig(id = id, updateLiveDestinationRequest = updateLiveDestinationRequest)
+
+        return request<UpdateLiveDestinationRequest, LiveDestinationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateLiveDestination
+    *
+    * @param id  
+    * @param updateLiveDestinationRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateLiveDestinationRequestConfig(id: kotlin.String, updateLiveDestinationRequest: UpdateLiveDestinationRequest? = null) : RequestConfig<UpdateLiveDestinationRequest> {
+        val localVariableBody = updateLiveDestinationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/live/destinations/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
+    * 
+    * @param updateLiveSettingRequest  (optional)
+    * @return GetLiveSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateLiveSetting(updateLiveSettingRequest: UpdateLiveSettingRequest? = null) : GetLiveSettingResponse {
+        val localVarResponse = updateLiveSettingWithHttpInfo(updateLiveSettingRequest = updateLiveSettingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetLiveSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change the store’s live-show defaults (any subset): auctionSeconds (15, 30, 60, 120 or 300), chatBannedKeywords (replaces the list; copied onto shows scheduled after this), giveaway { entryMethod, entryKeyword (comment only), winnersCount 1–50 }.
+    * 
+    * @param updateLiveSettingRequest  (optional)
+    * @return ApiResponse<GetLiveSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateLiveSettingWithHttpInfo(updateLiveSettingRequest: UpdateLiveSettingRequest? = null) : ApiResponse<GetLiveSettingResponse?> {
+        val localVariableConfig = updateLiveSettingRequestConfig(updateLiveSettingRequest = updateLiveSettingRequest)
+
+        return request<UpdateLiveSettingRequest, GetLiveSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateLiveSetting
+    *
+    * @param updateLiveSettingRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateLiveSettingRequestConfig(updateLiveSettingRequest: UpdateLiveSettingRequest? = null) : RequestConfig<UpdateLiveSettingRequest> {
+        val localVariableBody = updateLiveSettingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/live-settings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Edit a show that has not ended: title, description, cover, category, start time (not once live) or connection method (browser | phone | encoder).
     * 
     * @param id  
+    * @param updateLiveStreamRequest  (optional)
     * @return LiveStreamResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5918,8 +11722,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateLiveStream(id: kotlin.String) : LiveStreamResponse {
-        val localVarResponse = updateLiveStreamWithHttpInfo(id = id)
+    fun updateLiveStream(id: kotlin.String, updateLiveStreamRequest: UpdateLiveStreamRequest? = null) : LiveStreamResponse {
+        val localVarResponse = updateLiveStreamWithHttpInfo(id = id, updateLiveStreamRequest = updateLiveStreamRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as LiveStreamResponse
@@ -5940,16 +11744,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Edit a show that has not ended: title, description, cover, category, start time (not once live) or connection method (browser | phone | encoder).
     * 
     * @param id  
+    * @param updateLiveStreamRequest  (optional)
     * @return ApiResponse<LiveStreamResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateLiveStreamWithHttpInfo(id: kotlin.String) : ApiResponse<LiveStreamResponse?> {
-        val localVariableConfig = updateLiveStreamRequestConfig(id = id)
+    fun updateLiveStreamWithHttpInfo(id: kotlin.String, updateLiveStreamRequest: UpdateLiveStreamRequest? = null) : ApiResponse<LiveStreamResponse?> {
+        val localVariableConfig = updateLiveStreamRequestConfig(id = id, updateLiveStreamRequest = updateLiveStreamRequest)
 
-        return request<Unit, LiveStreamResponse>(
+        return request<UpdateLiveStreamRequest, LiveStreamResponse>(
             localVariableConfig
         )
     }
@@ -5958,12 +11763,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updateLiveStream
     *
     * @param id  
+    * @param updateLiveStreamRequest  (optional)
     * @return RequestConfig
     */
-    fun updateLiveStreamRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateLiveStreamRequestConfig(id: kotlin.String, updateLiveStreamRequest: UpdateLiveStreamRequest? = null) : RequestConfig<UpdateLiveStreamRequest> {
+        val localVariableBody = updateLiveStreamRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -5976,9 +11783,84 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+    * Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
     * 
     * @param id  
+    * @param updateLiveStreamDestinationRequest  (optional)
+    * @return GetLiveStreamDestinationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateLiveStreamDestination(id: kotlin.String, updateLiveStreamDestinationRequest: UpdateLiveStreamDestinationRequest? = null) : GetLiveStreamDestinationResponse {
+        val localVarResponse = updateLiveStreamDestinationWithHttpInfo(id = id, updateLiveStreamDestinationRequest = updateLiveStreamDestinationRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetLiveStreamDestinationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Choose where the show is re-broadcast: destinationIds replaces the set. On a live show a newly chosen destination starts at once and a dropped one stops; refused once the show has ended.
+    * 
+    * @param id  
+    * @param updateLiveStreamDestinationRequest  (optional)
+    * @return ApiResponse<GetLiveStreamDestinationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateLiveStreamDestinationWithHttpInfo(id: kotlin.String, updateLiveStreamDestinationRequest: UpdateLiveStreamDestinationRequest? = null) : ApiResponse<GetLiveStreamDestinationResponse?> {
+        val localVariableConfig = updateLiveStreamDestinationRequestConfig(id = id, updateLiveStreamDestinationRequest = updateLiveStreamDestinationRequest)
+
+        return request<UpdateLiveStreamDestinationRequest, GetLiveStreamDestinationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateLiveStreamDestination
+    *
+    * @param id  
+    * @param updateLiveStreamDestinationRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateLiveStreamDestinationRequestConfig(id: kotlin.String, updateLiveStreamDestinationRequest: UpdateLiveStreamDestinationRequest? = null) : RequestConfig<UpdateLiveStreamDestinationRequest> {
+        val localVariableBody = updateLiveStreamDestinationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/live-streams/{id}/destinations".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. &#x60;fromVault&#x60; names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted &#x3D; every item keeps its source): when one sells the vault ships it, you never pack it.
+    * 
+    * @param id  
+    * @param updateLiveStreamLineupRequest  
     * @return UpdateLiveStreamLineupResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5988,8 +11870,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateLiveStreamLineup(id: kotlin.String) : UpdateLiveStreamLineupResponse {
-        val localVarResponse = updateLiveStreamLineupWithHttpInfo(id = id)
+    fun updateLiveStreamLineup(id: kotlin.String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest) : UpdateLiveStreamLineupResponse {
+        val localVarResponse = updateLiveStreamLineupWithHttpInfo(id = id, updateLiveStreamLineupRequest = updateLiveStreamLineupRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateLiveStreamLineupResponse
@@ -6007,19 +11889,20 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment.
+    * Set a live show’s lineup: your Crossly listings, in the order you will sell them. Buyers see it before they join; a sale of a lineup item while the show is live is recorded at its replay moment. &#x60;fromVault&#x60; names the items that ship from your Crossly vault (each listing’s inventory item needs a unit you sent in; omitted &#x3D; every item keeps its source): when one sells the vault ships it, you never pack it.
     * 
     * @param id  
+    * @param updateLiveStreamLineupRequest  
     * @return ApiResponse<UpdateLiveStreamLineupResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateLiveStreamLineupWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateLiveStreamLineupResponse?> {
-        val localVariableConfig = updateLiveStreamLineupRequestConfig(id = id)
+    fun updateLiveStreamLineupWithHttpInfo(id: kotlin.String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest) : ApiResponse<UpdateLiveStreamLineupResponse?> {
+        val localVariableConfig = updateLiveStreamLineupRequestConfig(id = id, updateLiveStreamLineupRequest = updateLiveStreamLineupRequest)
 
-        return request<Unit, UpdateLiveStreamLineupResponse>(
+        return request<UpdateLiveStreamLineupRequest, UpdateLiveStreamLineupResponse>(
             localVariableConfig
         )
     }
@@ -6028,12 +11911,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updateLiveStreamLineup
     *
     * @param id  
+    * @param updateLiveStreamLineupRequest  
     * @return RequestConfig
     */
-    fun updateLiveStreamLineupRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateLiveStreamLineupRequestConfig(id: kotlin.String, updateLiveStreamLineupRequest: UpdateLiveStreamLineupRequest) : RequestConfig<UpdateLiveStreamLineupRequest> {
+        val localVariableBody = updateLiveStreamLineupRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -6046,9 +11931,155 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+    * 
+    * @param id  
+    * @param updateLiveStreamPromoteRequest  (optional)
+    * @return GetLiveStreamPromoteResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateLiveStreamPromote(id: kotlin.String, updateLiveStreamPromoteRequest: UpdateLiveStreamPromoteRequest? = null) : GetLiveStreamPromoteResponse {
+        val localVarResponse = updateLiveStreamPromoteWithHttpInfo(id = id, updateLiveStreamPromoteRequest = updateLiveStreamPromoteRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetLiveStreamPromoteResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set a show’s own promo toggles (story, push, email, shareCard); null for a key goes back to the store default. Refused once the show has ended.
+    * 
+    * @param id  
+    * @param updateLiveStreamPromoteRequest  (optional)
+    * @return ApiResponse<GetLiveStreamPromoteResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateLiveStreamPromoteWithHttpInfo(id: kotlin.String, updateLiveStreamPromoteRequest: UpdateLiveStreamPromoteRequest? = null) : ApiResponse<GetLiveStreamPromoteResponse?> {
+        val localVariableConfig = updateLiveStreamPromoteRequestConfig(id = id, updateLiveStreamPromoteRequest = updateLiveStreamPromoteRequest)
+
+        return request<UpdateLiveStreamPromoteRequest, GetLiveStreamPromoteResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateLiveStreamPromote
+    *
+    * @param id  
+    * @param updateLiveStreamPromoteRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateLiveStreamPromoteRequestConfig(id: kotlin.String, updateLiveStreamPromoteRequest: UpdateLiveStreamPromoteRequest? = null) : RequestConfig<UpdateLiveStreamPromoteRequest> {
+        val localVariableBody = updateLiveStreamPromoteRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/live-streams/{id}/promote".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
+    * 
+    * @param updateLiveStreamPromoteSettingRequest  (optional)
+    * @return GetLiveStreamPromoteSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateLiveStreamPromoteSetting(updateLiveStreamPromoteSettingRequest: UpdateLiveStreamPromoteSettingRequest? = null) : GetLiveStreamPromoteSettingResponse {
+        val localVarResponse = updateLiveStreamPromoteSettingWithHttpInfo(updateLiveStreamPromoteSettingRequest = updateLiveStreamPromoteSettingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetLiveStreamPromoteSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change your store’s live show promo defaults. Keys left out keep their value; email needs emailLookbookId (one of your lookbooks) and emailFooterAddress.
+    * 
+    * @param updateLiveStreamPromoteSettingRequest  (optional)
+    * @return ApiResponse<GetLiveStreamPromoteSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateLiveStreamPromoteSettingWithHttpInfo(updateLiveStreamPromoteSettingRequest: UpdateLiveStreamPromoteSettingRequest? = null) : ApiResponse<GetLiveStreamPromoteSettingResponse?> {
+        val localVariableConfig = updateLiveStreamPromoteSettingRequestConfig(updateLiveStreamPromoteSettingRequest = updateLiveStreamPromoteSettingRequest)
+
+        return request<UpdateLiveStreamPromoteSettingRequest, GetLiveStreamPromoteSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateLiveStreamPromoteSetting
+    *
+    * @param updateLiveStreamPromoteSettingRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateLiveStreamPromoteSettingRequestConfig(updateLiveStreamPromoteSettingRequest: UpdateLiveStreamPromoteSettingRequest? = null) : RequestConfig<UpdateLiveStreamPromoteSettingRequest> {
+        val localVariableBody = updateLiveStreamPromoteSettingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/live-streams/promote-settings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Change what a passport says (title, condition, maker, year, materials, notes) or add photo URLs (photos append: a passport keeps the ones it was registered with).
     * 
     * @param id  
+    * @param updatePassportRequest  (optional)
     * @return UpdatePassportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6058,8 +12089,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updatePassport(id: kotlin.String) : UpdatePassportResponse {
-        val localVarResponse = updatePassportWithHttpInfo(id = id)
+    fun updatePassport(id: kotlin.String, updatePassportRequest: UpdatePassportRequest? = null) : UpdatePassportResponse {
+        val localVarResponse = updatePassportWithHttpInfo(id = id, updatePassportRequest = updatePassportRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdatePassportResponse
@@ -6080,16 +12111,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Change what a passport says (title, condition, maker, year, materials, notes) or add photo URLs (photos append: a passport keeps the ones it was registered with).
     * 
     * @param id  
+    * @param updatePassportRequest  (optional)
     * @return ApiResponse<UpdatePassportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updatePassportWithHttpInfo(id: kotlin.String) : ApiResponse<UpdatePassportResponse?> {
-        val localVariableConfig = updatePassportRequestConfig(id = id)
+    fun updatePassportWithHttpInfo(id: kotlin.String, updatePassportRequest: UpdatePassportRequest? = null) : ApiResponse<UpdatePassportResponse?> {
+        val localVariableConfig = updatePassportRequestConfig(id = id, updatePassportRequest = updatePassportRequest)
 
-        return request<Unit, UpdatePassportResponse>(
+        return request<UpdatePassportRequest, UpdatePassportResponse>(
             localVariableConfig
         )
     }
@@ -6098,12 +12130,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updatePassport
     *
     * @param id  
+    * @param updatePassportRequest  (optional)
     * @return RequestConfig
     */
-    fun updatePassportRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updatePassportRequestConfig(id: kotlin.String, updatePassportRequest: UpdatePassportRequest? = null) : RequestConfig<UpdatePassportRequest> {
+        val localVariableBody = updatePassportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -6119,6 +12153,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Move a draft to a step, pick its label template, add items or remove draft passports.
     * 
     * @param id  
+    * @param updatePassportDraftRequest  (optional)
     * @return PassportDraftResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6128,8 +12163,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updatePassportDraft(id: kotlin.String) : PassportDraftResponse {
-        val localVarResponse = updatePassportDraftWithHttpInfo(id = id)
+    fun updatePassportDraft(id: kotlin.String, updatePassportDraftRequest: UpdatePassportDraftRequest? = null) : PassportDraftResponse {
+        val localVarResponse = updatePassportDraftWithHttpInfo(id = id, updatePassportDraftRequest = updatePassportDraftRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as PassportDraftResponse
@@ -6150,16 +12185,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Move a draft to a step, pick its label template, add items or remove draft passports.
     * 
     * @param id  
+    * @param updatePassportDraftRequest  (optional)
     * @return ApiResponse<PassportDraftResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updatePassportDraftWithHttpInfo(id: kotlin.String) : ApiResponse<PassportDraftResponse?> {
-        val localVariableConfig = updatePassportDraftRequestConfig(id = id)
+    fun updatePassportDraftWithHttpInfo(id: kotlin.String, updatePassportDraftRequest: UpdatePassportDraftRequest? = null) : ApiResponse<PassportDraftResponse?> {
+        val localVariableConfig = updatePassportDraftRequestConfig(id = id, updatePassportDraftRequest = updatePassportDraftRequest)
 
-        return request<Unit, PassportDraftResponse>(
+        return request<UpdatePassportDraftRequest, PassportDraftResponse>(
             localVariableConfig
         )
     }
@@ -6168,12 +12204,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updatePassportDraft
     *
     * @param id  
+    * @param updatePassportDraftRequest  (optional)
     * @return RequestConfig
     */
-    fun updatePassportDraftRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updatePassportDraftRequestConfig(id: kotlin.String, updatePassportDraftRequest: UpdatePassportDraftRequest? = null) : RequestConfig<UpdatePassportDraftRequest> {
+        val localVariableBody = updatePassportDraftRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -6188,6 +12226,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Turn own-price match and/or layaway on or off for every one of your stores. One store: PUT /v1/storefronts/{id}/settings.
     * 
+    * @param updatePricingSettingRequest  
     * @return GetPricingSettingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6197,8 +12236,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updatePricingSetting() : GetPricingSettingResponse {
-        val localVarResponse = updatePricingSettingWithHttpInfo()
+    fun updatePricingSetting(updatePricingSettingRequest: UpdatePricingSettingRequest) : GetPricingSettingResponse {
+        val localVarResponse = updatePricingSettingWithHttpInfo(updatePricingSettingRequest = updatePricingSettingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetPricingSettingResponse
@@ -6218,16 +12257,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Turn own-price match and/or layaway on or off for every one of your stores. One store: PUT /v1/storefronts/{id}/settings.
     * 
+    * @param updatePricingSettingRequest  
     * @return ApiResponse<GetPricingSettingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updatePricingSettingWithHttpInfo() : ApiResponse<GetPricingSettingResponse?> {
-        val localVariableConfig = updatePricingSettingRequestConfig()
+    fun updatePricingSettingWithHttpInfo(updatePricingSettingRequest: UpdatePricingSettingRequest) : ApiResponse<GetPricingSettingResponse?> {
+        val localVariableConfig = updatePricingSettingRequestConfig(updatePricingSettingRequest = updatePricingSettingRequest)
 
-        return request<Unit, GetPricingSettingResponse>(
+        return request<UpdatePricingSettingRequest, GetPricingSettingResponse>(
             localVariableConfig
         )
     }
@@ -6235,12 +12275,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation updatePricingSetting
     *
+    * @param updatePricingSettingRequest  
     * @return RequestConfig
     */
-    fun updatePricingSettingRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updatePricingSettingRequestConfig(updatePricingSettingRequest: UpdatePricingSettingRequest) : RequestConfig<UpdatePricingSettingRequest> {
+        val localVariableBody = updatePricingSettingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -6256,6 +12298,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Offer a Crossly listing for rent: day rate, optional week rate, deposit, min/max days, turnaround buffer, rent-only (off sale while offered), seller approval, unavailable date ranges (blackoutRanges, inclusive YYYY-MM-DD) and a return policy. Keeps the listing’s own rental terms in step. Needs a ship-from address.
     * 
     * @param platformListingId  
+    * @param updateRentalOfferRequest  
     * @return UpdateRentalOfferResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6265,8 +12308,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateRentalOffer(platformListingId: kotlin.String) : UpdateRentalOfferResponse {
-        val localVarResponse = updateRentalOfferWithHttpInfo(platformListingId = platformListingId)
+    fun updateRentalOffer(platformListingId: kotlin.String, updateRentalOfferRequest: UpdateRentalOfferRequest) : UpdateRentalOfferResponse {
+        val localVarResponse = updateRentalOfferWithHttpInfo(platformListingId = platformListingId, updateRentalOfferRequest = updateRentalOfferRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateRentalOfferResponse
@@ -6287,16 +12330,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Offer a Crossly listing for rent: day rate, optional week rate, deposit, min/max days, turnaround buffer, rent-only (off sale while offered), seller approval, unavailable date ranges (blackoutRanges, inclusive YYYY-MM-DD) and a return policy. Keeps the listing’s own rental terms in step. Needs a ship-from address.
     * 
     * @param platformListingId  
+    * @param updateRentalOfferRequest  
     * @return ApiResponse<UpdateRentalOfferResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateRentalOfferWithHttpInfo(platformListingId: kotlin.String) : ApiResponse<UpdateRentalOfferResponse?> {
-        val localVariableConfig = updateRentalOfferRequestConfig(platformListingId = platformListingId)
+    fun updateRentalOfferWithHttpInfo(platformListingId: kotlin.String, updateRentalOfferRequest: UpdateRentalOfferRequest) : ApiResponse<UpdateRentalOfferResponse?> {
+        val localVariableConfig = updateRentalOfferRequestConfig(platformListingId = platformListingId, updateRentalOfferRequest = updateRentalOfferRequest)
 
-        return request<Unit, UpdateRentalOfferResponse>(
+        return request<UpdateRentalOfferRequest, UpdateRentalOfferResponse>(
             localVariableConfig
         )
     }
@@ -6305,12 +12349,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updateRentalOffer
     *
     * @param platformListingId  
+    * @param updateRentalOfferRequest  
     * @return RequestConfig
     */
-    fun updateRentalOfferRequestConfig(platformListingId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateRentalOfferRequestConfig(platformListingId: kotlin.String, updateRentalOfferRequest: UpdateRentalOfferRequest) : RequestConfig<UpdateRentalOfferRequest> {
+        val localVariableBody = updateRentalOfferRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -6325,6 +12371,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Set the store’s rental defaults and payout timing (on_start needs 3 rentals that came back).
     * 
+    * @param updateRentalSettingRequest  (optional)
     * @return GetRentalSettingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6334,8 +12381,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateRentalSetting() : GetRentalSettingResponse {
-        val localVarResponse = updateRentalSettingWithHttpInfo()
+    fun updateRentalSetting(updateRentalSettingRequest: UpdateRentalSettingRequest? = null) : GetRentalSettingResponse {
+        val localVarResponse = updateRentalSettingWithHttpInfo(updateRentalSettingRequest = updateRentalSettingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetRentalSettingResponse
@@ -6355,16 +12402,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Set the store’s rental defaults and payout timing (on_start needs 3 rentals that came back).
     * 
+    * @param updateRentalSettingRequest  (optional)
     * @return ApiResponse<GetRentalSettingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateRentalSettingWithHttpInfo() : ApiResponse<GetRentalSettingResponse?> {
-        val localVariableConfig = updateRentalSettingRequestConfig()
+    fun updateRentalSettingWithHttpInfo(updateRentalSettingRequest: UpdateRentalSettingRequest? = null) : ApiResponse<GetRentalSettingResponse?> {
+        val localVariableConfig = updateRentalSettingRequestConfig(updateRentalSettingRequest = updateRentalSettingRequest)
 
-        return request<Unit, GetRentalSettingResponse>(
+        return request<UpdateRentalSettingRequest, GetRentalSettingResponse>(
             localVariableConfig
         )
     }
@@ -6372,12 +12420,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation updateRentalSetting
     *
+    * @param updateRentalSettingRequest  (optional)
     * @return RequestConfig
     */
-    fun updateRentalSettingRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateRentalSettingRequestConfig(updateRentalSettingRequest: UpdateRentalSettingRequest? = null) : RequestConfig<UpdateRentalSettingRequest> {
+        val localVariableBody = updateRentalSettingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -6390,9 +12440,84 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
+    * 
+    * @param kind  
+    * @param enabledRequest  
+    * @return UpdateStoryAutoResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateStoryAuto(kind: kotlin.String, enabledRequest: EnabledRequest) : UpdateStoryAutoResponse {
+        val localVarResponse = updateStoryAutoWithHttpInfo(kind = kind, enabledRequest = enabledRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateStoryAutoResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Turn one auto-story kind on or off: { enabled }. The first switch-on creates its workflow from the template (active); later switches flip it, keeping your edits.
+    * 
+    * @param kind  
+    * @param enabledRequest  
+    * @return ApiResponse<UpdateStoryAutoResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateStoryAutoWithHttpInfo(kind: kotlin.String, enabledRequest: EnabledRequest) : ApiResponse<UpdateStoryAutoResponse?> {
+        val localVariableConfig = updateStoryAutoRequestConfig(kind = kind, enabledRequest = enabledRequest)
+
+        return request<EnabledRequest, UpdateStoryAutoResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateStoryAuto
+    *
+    * @param kind  
+    * @param enabledRequest  
+    * @return RequestConfig
+    */
+    fun updateStoryAutoRequestConfig(kind: kotlin.String, enabledRequest: EnabledRequest) : RequestConfig<EnabledRequest> {
+        val localVariableBody = enabledRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/stories/auto/{kind}".replace("{"+"kind"+"}", "$kind"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Retitle a group, rename its axis, or change a group&#39;s purchase rule (written into every member&#39;s description).
     * 
     * @param id  
+    * @param updateVariationGroupRequest  (optional)
     * @return CreateVariationGroupResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6402,8 +12527,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateVariationGroup(id: kotlin.String) : CreateVariationGroupResponse {
-        val localVarResponse = updateVariationGroupWithHttpInfo(id = id)
+    fun updateVariationGroup(id: kotlin.String, updateVariationGroupRequest: UpdateVariationGroupRequest? = null) : CreateVariationGroupResponse {
+        val localVarResponse = updateVariationGroupWithHttpInfo(id = id, updateVariationGroupRequest = updateVariationGroupRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVariationGroupResponse
@@ -6424,16 +12549,17 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Retitle a group, rename its axis, or change a group&#39;s purchase rule (written into every member&#39;s description).
     * 
     * @param id  
+    * @param updateVariationGroupRequest  (optional)
     * @return ApiResponse<CreateVariationGroupResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateVariationGroupWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVariationGroupResponse?> {
-        val localVariableConfig = updateVariationGroupRequestConfig(id = id)
+    fun updateVariationGroupWithHttpInfo(id: kotlin.String, updateVariationGroupRequest: UpdateVariationGroupRequest? = null) : ApiResponse<CreateVariationGroupResponse?> {
+        val localVariableConfig = updateVariationGroupRequestConfig(id = id, updateVariationGroupRequest = updateVariationGroupRequest)
 
-        return request<Unit, CreateVariationGroupResponse>(
+        return request<UpdateVariationGroupRequest, CreateVariationGroupResponse>(
             localVariableConfig
         )
     }
@@ -6442,12 +12568,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updateVariationGroup
     *
     * @param id  
+    * @param updateVariationGroupRequest  (optional)
     * @return RequestConfig
     */
-    fun updateVariationGroupRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateVariationGroupRequestConfig(id: kotlin.String, updateVariationGroupRequest: UpdateVariationGroupRequest? = null) : RequestConfig<UpdateVariationGroupRequest> {
+        val localVariableBody = updateVariationGroupRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

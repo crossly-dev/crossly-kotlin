@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,19 +23,29 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.common.AnalyticExperimentResponse
-import net.crossly.models.common.DeleteStoryResponse
+import net.crossly.models.analytic.CreateAnalyticExperimentDeclareRequest
+import net.crossly.models.analytic.CreateAnalyticExperimentRequest
+import net.crossly.models.analytic.CreateAnalyticGoalResponse
+import net.crossly.models.story.DeleteStoryResponse
 import net.crossly.models.common.Error
+import net.crossly.models.analytic.GetAnalyticAutomationByWorkflowIdResponse
+import net.crossly.models.analytic.GetAnalyticAutomationResponse
+import net.crossly.models.analytic.GetAnalyticBenchmarkResponse
+import net.crossly.models.analytic.GetAnalyticBenchmarkSharingResponse
 import net.crossly.models.analytic.GetAnalyticBookkeepingResponse
 import net.crossly.models.analytic.GetAnalyticByPlatformResponse
 import net.crossly.models.analytic.GetAnalyticCompareResponse
 import net.crossly.models.analytic.GetAnalyticDashboardResponse
 import net.crossly.models.analytic.GetAnalyticExperimentByIdResponse
 import net.crossly.models.analytic.GetAnalyticExperimentResponse
+import net.crossly.models.analytic.GetAnalyticGoalProgressResponse
+import net.crossly.models.analytic.GetAnalyticGoalResponse
 import net.crossly.models.analytic.GetAnalyticInventoryResponse
 import net.crossly.models.analytic.GetAnalyticItemByListingIdResponse
 import net.crossly.models.analytic.GetAnalyticItemResponse
 import net.crossly.models.analytic.GetAnalyticMarketplaceByPlatformResponse
 import net.crossly.models.analytic.GetAnalyticMarketplaceResponse
+import net.crossly.models.analytic.GetAnalyticOfferResponse
 import net.crossly.models.analytic.GetAnalyticOverviewResponse
 import net.crossly.models.analytic.GetAnalyticPerformanceResponse
 import net.crossly.models.analytic.GetAnalyticProgramResponse
@@ -45,6 +55,8 @@ import net.crossly.models.analytic.GetAnalyticSummaryResponse
 import net.crossly.models.analytic.GetAnalyticTimeseryResponse
 import net.crossly.models.analytic.GetAnalyticTodayResponse
 import net.crossly.models.common.ListInsightByPlatformResponse
+import net.crossly.models.analytic.UpdateAnalyticBenchmarkSharingRequest
+import net.crossly.models.analytic.UpdateAnalyticExperimentRequest
 
 import com.squareup.moshi.Json
 
@@ -72,6 +84,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
     * 
+    * @param createAnalyticExperimentRequest  
     * @return AnalyticExperimentResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -81,8 +94,8 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAnalyticExperiment() : AnalyticExperimentResponse {
-        val localVarResponse = createAnalyticExperimentWithHttpInfo()
+    fun createAnalyticExperiment(createAnalyticExperimentRequest: CreateAnalyticExperimentRequest) : AnalyticExperimentResponse {
+        val localVarResponse = createAnalyticExperimentWithHttpInfo(createAnalyticExperimentRequest = createAnalyticExperimentRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as AnalyticExperimentResponse
@@ -102,16 +115,17 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Start a listing experiment. split: 2-4 live platform listings observed over the same window; sequential: one platform listing, before vs after changeAt (optionally applying a new price).
     * 
+    * @param createAnalyticExperimentRequest  
     * @return ApiResponse<AnalyticExperimentResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAnalyticExperimentWithHttpInfo() : ApiResponse<AnalyticExperimentResponse?> {
-        val localVariableConfig = createAnalyticExperimentRequestConfig()
+    fun createAnalyticExperimentWithHttpInfo(createAnalyticExperimentRequest: CreateAnalyticExperimentRequest) : ApiResponse<AnalyticExperimentResponse?> {
+        val localVariableConfig = createAnalyticExperimentRequestConfig(createAnalyticExperimentRequest = createAnalyticExperimentRequest)
 
-        return request<Unit, AnalyticExperimentResponse>(
+        return request<CreateAnalyticExperimentRequest, AnalyticExperimentResponse>(
             localVariableConfig
         )
     }
@@ -119,12 +133,14 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createAnalyticExperiment
     *
+    * @param createAnalyticExperimentRequest  
     * @return RequestConfig
     */
-    fun createAnalyticExperimentRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAnalyticExperimentRequestConfig(createAnalyticExperimentRequest: CreateAnalyticExperimentRequest) : RequestConfig<CreateAnalyticExperimentRequest> {
+        val localVariableBody = createAnalyticExperimentRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -140,6 +156,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
     * 
     * @param id The experiment id (a uuid; any other id is a 404). 
+    * @param createAnalyticExperimentDeclareRequest  
     * @return AnalyticExperimentResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -149,8 +166,8 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAnalyticExperimentDeclare(id: kotlin.String) : AnalyticExperimentResponse {
-        val localVarResponse = createAnalyticExperimentDeclareWithHttpInfo(id = id)
+    fun createAnalyticExperimentDeclare(id: kotlin.String, createAnalyticExperimentDeclareRequest: CreateAnalyticExperimentDeclareRequest) : AnalyticExperimentResponse {
+        val localVarResponse = createAnalyticExperimentDeclareWithHttpInfo(id = id, createAnalyticExperimentDeclareRequest = createAnalyticExperimentDeclareRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as AnalyticExperimentResponse
@@ -171,16 +188,17 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
     * 
     * @param id The experiment id (a uuid; any other id is a 404). 
+    * @param createAnalyticExperimentDeclareRequest  
     * @return ApiResponse<AnalyticExperimentResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAnalyticExperimentDeclareWithHttpInfo(id: kotlin.String) : ApiResponse<AnalyticExperimentResponse?> {
-        val localVariableConfig = createAnalyticExperimentDeclareRequestConfig(id = id)
+    fun createAnalyticExperimentDeclareWithHttpInfo(id: kotlin.String, createAnalyticExperimentDeclareRequest: CreateAnalyticExperimentDeclareRequest) : ApiResponse<AnalyticExperimentResponse?> {
+        val localVariableConfig = createAnalyticExperimentDeclareRequestConfig(id = id, createAnalyticExperimentDeclareRequest = createAnalyticExperimentDeclareRequest)
 
-        return request<Unit, AnalyticExperimentResponse>(
+        return request<CreateAnalyticExperimentDeclareRequest, AnalyticExperimentResponse>(
             localVariableConfig
         )
     }
@@ -189,12 +207,14 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createAnalyticExperimentDeclare
     *
     * @param id The experiment id (a uuid; any other id is a 404). 
+    * @param createAnalyticExperimentDeclareRequest  
     * @return RequestConfig
     */
-    fun createAnalyticExperimentDeclareRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAnalyticExperimentDeclareRequestConfig(id: kotlin.String, createAnalyticExperimentDeclareRequest: CreateAnalyticExperimentDeclareRequest) : RequestConfig<CreateAnalyticExperimentDeclareRequest> {
+        val localVariableBody = createAnalyticExperimentDeclareRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -277,6 +297,73 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+    * 
+    * @return CreateAnalyticGoalResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAnalyticGoal() : CreateAnalyticGoalResponse {
+        val localVarResponse = createAnalyticGoalWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAnalyticGoalResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
+    * 
+    * @return ApiResponse<CreateAnalyticGoalResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAnalyticGoalWithHttpInfo() : ApiResponse<CreateAnalyticGoalResponse?> {
+        val localVariableConfig = createAnalyticGoalRequestConfig()
+
+        return request<Unit, CreateAnalyticGoalResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAnalyticGoal
+    *
+    * @return RequestConfig
+    */
+    fun createAnalyticGoalRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/analytics/goals",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Delete an experiment. The listings are untouched.
     * 
     * @param id The experiment id (a uuid; any other id is a 404). 
@@ -347,8 +434,350 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Delete a goal.
+    * 
+    * @param id The goal id (a uuid; any other id is a 404). 
+    * @return DeleteStoryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteAnalyticGoal(id: kotlin.String) : DeleteStoryResponse {
+        val localVarResponse = deleteAnalyticGoalWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteStoryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Delete a goal.
+    * 
+    * @param id The goal id (a uuid; any other id is a 404). 
+    * @return ApiResponse<DeleteStoryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteAnalyticGoalWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteStoryResponse?> {
+        val localVariableConfig = deleteAnalyticGoalRequestConfig(id = id)
+
+        return request<Unit, DeleteStoryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteAnalyticGoal
+    *
+    * @param id The goal id (a uuid; any other id is a 404). 
+    * @return RequestConfig
+    */
+    fun deleteAnalyticGoalRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/analytics/goals/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+    * 
+    * @return GetAnalyticAutomationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAnalyticAutomation() : GetAnalyticAutomationResponse {
+        val localVarResponse = getAnalyticAutomationWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAnalyticAutomationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
+    * 
+    * @return ApiResponse<GetAnalyticAutomationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAnalyticAutomationWithHttpInfo() : ApiResponse<GetAnalyticAutomationResponse?> {
+        val localVariableConfig = getAnalyticAutomationRequestConfig()
+
+        return request<Unit, GetAnalyticAutomationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAnalyticAutomation
+    *
+    * @return RequestConfig
+    */
+    fun getAnalyticAutomationRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/analytics/automation",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One workflow&#39;s automation impact with a daily series.
+    * 
+    * @param workflowId  
+    * @return GetAnalyticAutomationByWorkflowIdResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAnalyticAutomationByWorkflowId(workflowId: kotlin.String) : GetAnalyticAutomationByWorkflowIdResponse {
+        val localVarResponse = getAnalyticAutomationByWorkflowIdWithHttpInfo(workflowId = workflowId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAnalyticAutomationByWorkflowIdResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One workflow&#39;s automation impact with a daily series.
+    * 
+    * @param workflowId  
+    * @return ApiResponse<GetAnalyticAutomationByWorkflowIdResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAnalyticAutomationByWorkflowIdWithHttpInfo(workflowId: kotlin.String) : ApiResponse<GetAnalyticAutomationByWorkflowIdResponse?> {
+        val localVariableConfig = getAnalyticAutomationByWorkflowIdRequestConfig(workflowId = workflowId)
+
+        return request<Unit, GetAnalyticAutomationByWorkflowIdResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAnalyticAutomationByWorkflowId
+    *
+    * @param workflowId  
+    * @return RequestConfig
+    */
+    fun getAnalyticAutomationByWorkflowIdRequestConfig(workflowId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/analytics/automation/{workflowId}".replace("{"+"workflowId"+"}", "$workflowId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+    * 
+    * @return GetAnalyticBenchmarkResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAnalyticBenchmark() : GetAnalyticBenchmarkResponse {
+        val localVarResponse = getAnalyticBenchmarkWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAnalyticBenchmarkResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
+    * 
+    * @return ApiResponse<GetAnalyticBenchmarkResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAnalyticBenchmarkWithHttpInfo() : ApiResponse<GetAnalyticBenchmarkResponse?> {
+        val localVariableConfig = getAnalyticBenchmarkRequestConfig()
+
+        return request<Unit, GetAnalyticBenchmarkResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAnalyticBenchmark
+    *
+    * @return RequestConfig
+    */
+    fun getAnalyticBenchmarkRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/analytics/benchmarks",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+    * 
+    * @return GetAnalyticBenchmarkSharingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAnalyticBenchmarkSharing() : GetAnalyticBenchmarkSharingResponse {
+        val localVarResponse = getAnalyticBenchmarkSharingWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAnalyticBenchmarkSharingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Whether your numbers are shared, anonymously, in seller benchmarks (default on).
+    * 
+    * @return ApiResponse<GetAnalyticBenchmarkSharingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAnalyticBenchmarkSharingWithHttpInfo() : ApiResponse<GetAnalyticBenchmarkSharingResponse?> {
+        val localVariableConfig = getAnalyticBenchmarkSharingRequestConfig()
+
+        return request<Unit, GetAnalyticBenchmarkSharingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAnalyticBenchmarkSharing
+    *
+    * @return RequestConfig
+    */
+    fun getAnalyticBenchmarkSharingRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/analytics/benchmarks/sharing",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Monthly P&amp;L + per-platform breakdown for a calendar year.
     * 
+    * @param year  (optional)
     * @return GetAnalyticBookkeepingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -358,8 +787,8 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticBookkeeping() : GetAnalyticBookkeepingResponse {
-        val localVarResponse = getAnalyticBookkeepingWithHttpInfo()
+    fun getAnalyticBookkeeping(year: java.math.BigDecimal? = null) : GetAnalyticBookkeepingResponse {
+        val localVarResponse = getAnalyticBookkeepingWithHttpInfo(year = year)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetAnalyticBookkeepingResponse
@@ -379,14 +808,15 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Monthly P&amp;L + per-platform breakdown for a calendar year.
     * 
+    * @param year  (optional)
     * @return ApiResponse<GetAnalyticBookkeepingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticBookkeepingWithHttpInfo() : ApiResponse<GetAnalyticBookkeepingResponse?> {
-        val localVariableConfig = getAnalyticBookkeepingRequestConfig()
+    fun getAnalyticBookkeepingWithHttpInfo(year: java.math.BigDecimal? = null) : ApiResponse<GetAnalyticBookkeepingResponse?> {
+        val localVariableConfig = getAnalyticBookkeepingRequestConfig(year = year)
 
         return request<Unit, GetAnalyticBookkeepingResponse>(
             localVariableConfig
@@ -396,11 +826,17 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation getAnalyticBookkeeping
     *
+    * @param year  (optional)
     * @return RequestConfig
     */
-    fun getAnalyticBookkeepingRequestConfig() : RequestConfig<Unit> {
+    fun getAnalyticBookkeepingRequestConfig(year: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (year != null) {
+                    put("year", listOf(year.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -427,7 +863,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticByPlatform(days: kotlin.Int?, tz: kotlin.String?) : GetAnalyticByPlatformResponse {
+    fun getAnalyticByPlatform(days: kotlin.Int? = null, tz: kotlin.String? = null) : GetAnalyticByPlatformResponse {
         val localVarResponse = getAnalyticByPlatformWithHttpInfo(days = days, tz = tz)
 
         return when (localVarResponse.responseType) {
@@ -456,7 +892,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticByPlatformWithHttpInfo(days: kotlin.Int?, tz: kotlin.String?) : ApiResponse<GetAnalyticByPlatformResponse?> {
+    fun getAnalyticByPlatformWithHttpInfo(days: kotlin.Int? = null, tz: kotlin.String? = null) : ApiResponse<GetAnalyticByPlatformResponse?> {
         val localVariableConfig = getAnalyticByPlatformRequestConfig(days = days, tz = tz)
 
         return request<Unit, GetAnalyticByPlatformResponse>(
@@ -471,7 +907,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticByPlatformRequestConfig(days: kotlin.Int?, tz: kotlin.String?) : RequestConfig<Unit> {
+    fun getAnalyticByPlatformRequestConfig(days: kotlin.Int? = null, tz: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -519,7 +955,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticCompare(ids: kotlin.String, align: Align_getAnalyticCompare?, platform: kotlin.String?, tz: kotlin.String?) : GetAnalyticCompareResponse {
+    fun getAnalyticCompare(ids: kotlin.String, align: Align_getAnalyticCompare? = null, platform: kotlin.String? = null, tz: kotlin.String? = null) : GetAnalyticCompareResponse {
         val localVarResponse = getAnalyticCompareWithHttpInfo(ids = ids, align = align, platform = platform, tz = tz)
 
         return when (localVarResponse.responseType) {
@@ -550,7 +986,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticCompareWithHttpInfo(ids: kotlin.String, align: Align_getAnalyticCompare?, platform: kotlin.String?, tz: kotlin.String?) : ApiResponse<GetAnalyticCompareResponse?> {
+    fun getAnalyticCompareWithHttpInfo(ids: kotlin.String, align: Align_getAnalyticCompare? = null, platform: kotlin.String? = null, tz: kotlin.String? = null) : ApiResponse<GetAnalyticCompareResponse?> {
         val localVariableConfig = getAnalyticCompareRequestConfig(ids = ids, align = align, platform = platform, tz = tz)
 
         return request<Unit, GetAnalyticCompareResponse>(
@@ -567,7 +1003,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param tz IANA time zone. Default UTC. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticCompareRequestConfig(ids: kotlin.String, align: Align_getAnalyticCompare?, platform: kotlin.String?, tz: kotlin.String?) : RequestConfig<Unit> {
+    fun getAnalyticCompareRequestConfig(ids: kotlin.String, align: Align_getAnalyticCompare? = null, platform: kotlin.String? = null, tz: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -595,8 +1031,25 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+     * enum for parameter range
+     */
+     enum class Range_getAnalyticDashboard(val value: kotlin.String) {
+         @Json(name = "custom") CUSTOM("custom"),
+         @Json(name = "7d") _7D("7d"),
+         @Json(name = "30d") _30D("30d"),
+         @Json(name = "90d") _90D("90d"),
+         @Json(name = "1y") _1Y("1y"),
+         ;
+     }
+
+    /**
     * Composite dashboard: KPIs + breakdowns + recent activity.
     * 
+    * @param range  (optional)
+    * @param startDate  (optional)
+    * @param endDate  (optional)
+    * @param labels  (optional)
+    * @param tz  (optional)
     * @return GetAnalyticDashboardResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -606,8 +1059,8 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticDashboard() : GetAnalyticDashboardResponse {
-        val localVarResponse = getAnalyticDashboardWithHttpInfo()
+    fun getAnalyticDashboard(range: Range_getAnalyticDashboard? = null, startDate: kotlin.String? = null, endDate: kotlin.String? = null, labels: kotlin.String? = null, tz: kotlin.String? = null) : GetAnalyticDashboardResponse {
+        val localVarResponse = getAnalyticDashboardWithHttpInfo(range = range, startDate = startDate, endDate = endDate, labels = labels, tz = tz)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetAnalyticDashboardResponse
@@ -627,14 +1080,19 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Composite dashboard: KPIs + breakdowns + recent activity.
     * 
+    * @param range  (optional)
+    * @param startDate  (optional)
+    * @param endDate  (optional)
+    * @param labels  (optional)
+    * @param tz  (optional)
     * @return ApiResponse<GetAnalyticDashboardResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticDashboardWithHttpInfo() : ApiResponse<GetAnalyticDashboardResponse?> {
-        val localVariableConfig = getAnalyticDashboardRequestConfig()
+    fun getAnalyticDashboardWithHttpInfo(range: Range_getAnalyticDashboard? = null, startDate: kotlin.String? = null, endDate: kotlin.String? = null, labels: kotlin.String? = null, tz: kotlin.String? = null) : ApiResponse<GetAnalyticDashboardResponse?> {
+        val localVariableConfig = getAnalyticDashboardRequestConfig(range = range, startDate = startDate, endDate = endDate, labels = labels, tz = tz)
 
         return request<Unit, GetAnalyticDashboardResponse>(
             localVariableConfig
@@ -644,11 +1102,33 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation getAnalyticDashboard
     *
+    * @param range  (optional)
+    * @param startDate  (optional)
+    * @param endDate  (optional)
+    * @param labels  (optional)
+    * @param tz  (optional)
     * @return RequestConfig
     */
-    fun getAnalyticDashboardRequestConfig() : RequestConfig<Unit> {
+    fun getAnalyticDashboardRequestConfig(range: Range_getAnalyticDashboard? = null, startDate: kotlin.String? = null, endDate: kotlin.String? = null, labels: kotlin.String? = null, tz: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (range != null) {
+                    put("range", listOf(range.toString()))
+                }
+                if (startDate != null) {
+                    put("startDate", listOf(startDate.toString()))
+                }
+                if (endDate != null) {
+                    put("endDate", listOf(endDate.toString()))
+                }
+                if (labels != null) {
+                    put("labels", listOf(labels.toString()))
+                }
+                if (tz != null) {
+                    put("tz", listOf(tz.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -687,7 +1167,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticExperiment(status: Status_getAnalyticExperiment?, page: kotlin.Int?, size: kotlin.Int?) : GetAnalyticExperimentResponse {
+    fun getAnalyticExperiment(status: Status_getAnalyticExperiment? = null, page: kotlin.Int? = null, size: kotlin.Int? = null) : GetAnalyticExperimentResponse {
         val localVarResponse = getAnalyticExperimentWithHttpInfo(status = status, page = page, size = size)
 
         return when (localVarResponse.responseType) {
@@ -717,7 +1197,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticExperimentWithHttpInfo(status: Status_getAnalyticExperiment?, page: kotlin.Int?, size: kotlin.Int?) : ApiResponse<GetAnalyticExperimentResponse?> {
+    fun getAnalyticExperimentWithHttpInfo(status: Status_getAnalyticExperiment? = null, page: kotlin.Int? = null, size: kotlin.Int? = null) : ApiResponse<GetAnalyticExperimentResponse?> {
         val localVariableConfig = getAnalyticExperimentRequestConfig(status = status, page = page, size = size)
 
         return request<Unit, GetAnalyticExperimentResponse>(
@@ -733,7 +1213,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param size Rows per page. Default 20. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticExperimentRequestConfig(status: Status_getAnalyticExperiment?, page: kotlin.Int?, size: kotlin.Int?) : RequestConfig<Unit> {
+    fun getAnalyticExperimentRequestConfig(status: Status_getAnalyticExperiment? = null, page: kotlin.Int? = null, size: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -830,6 +1310,174 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+     * enum for parameter scope
+     */
+     enum class Scope_getAnalyticGoal(val value: kotlin.String) {
+         @Json(name = "store") STORE("store"),
+         @Json(name = "all") ALL("all"),
+         ;
+     }
+
+    /**
+    * Your store&#39;s goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+    * 
+    * @param scope &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional)
+    * @return GetAnalyticGoalResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAnalyticGoal(scope: Scope_getAnalyticGoal? = null) : GetAnalyticGoalResponse {
+        val localVarResponse = getAnalyticGoalWithHttpInfo(scope = scope)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAnalyticGoalResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your store&#39;s goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
+    * 
+    * @param scope &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional)
+    * @return ApiResponse<GetAnalyticGoalResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAnalyticGoalWithHttpInfo(scope: Scope_getAnalyticGoal? = null) : ApiResponse<GetAnalyticGoalResponse?> {
+        val localVariableConfig = getAnalyticGoalRequestConfig(scope = scope)
+
+        return request<Unit, GetAnalyticGoalResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAnalyticGoal
+    *
+    * @param scope &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional)
+    * @return RequestConfig
+    */
+    fun getAnalyticGoalRequestConfig(scope: Scope_getAnalyticGoal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (scope != null) {
+                    put("scope", listOf(scope.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/analytics/goals",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter scope
+     */
+     enum class Scope_getAnalyticGoalProgress(val value: kotlin.String) {
+         @Json(name = "store") STORE("store"),
+         @Json(name = "all") ALL("all"),
+         ;
+     }
+
+    /**
+    * Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+    * 
+    * @param scope &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional)
+    * @return GetAnalyticGoalProgressResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAnalyticGoalProgress(scope: Scope_getAnalyticGoalProgress? = null) : GetAnalyticGoalProgressResponse {
+        val localVarResponse = getAnalyticGoalProgressWithHttpInfo(scope = scope)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAnalyticGoalProgressResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
+    * 
+    * @param scope &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional)
+    * @return ApiResponse<GetAnalyticGoalProgressResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAnalyticGoalProgressWithHttpInfo(scope: Scope_getAnalyticGoalProgress? = null) : ApiResponse<GetAnalyticGoalProgressResponse?> {
+        val localVariableConfig = getAnalyticGoalProgressRequestConfig(scope = scope)
+
+        return request<Unit, GetAnalyticGoalProgressResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAnalyticGoalProgress
+    *
+    * @param scope &#39;store&#39; (default): the store X-Storefront-Id names, else your default store. &#39;all&#39;: every store&#39;s goals, each naming its store in storefrontId (the account owner or an admin teammate only). (optional)
+    * @return RequestConfig
+    */
+    fun getAnalyticGoalProgressRequestConfig(scope: Scope_getAnalyticGoalProgress? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (scope != null) {
+                    put("scope", listOf(scope.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/analytics/goals/progress",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * enum for parameter range
      */
      enum class Range_getAnalyticInventory(val value: kotlin.String) {
@@ -888,7 +1536,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticInventory(range: Range_getAnalyticInventory?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticInventory?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, maturity: Maturity_getAnalyticInventory?) : GetAnalyticInventoryResponse {
+    fun getAnalyticInventory(range: Range_getAnalyticInventory? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticInventory? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, maturity: Maturity_getAnalyticInventory? = null) : GetAnalyticInventoryResponse {
         val localVarResponse = getAnalyticInventoryWithHttpInfo(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, maturity = maturity)
 
         return when (localVarResponse.responseType) {
@@ -927,7 +1575,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticInventoryWithHttpInfo(range: Range_getAnalyticInventory?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticInventory?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, maturity: Maturity_getAnalyticInventory?) : ApiResponse<GetAnalyticInventoryResponse?> {
+    fun getAnalyticInventoryWithHttpInfo(range: Range_getAnalyticInventory? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticInventory? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, maturity: Maturity_getAnalyticInventory? = null) : ApiResponse<GetAnalyticInventoryResponse?> {
         val localVariableConfig = getAnalyticInventoryRequestConfig(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, maturity = maturity)
 
         return request<Unit, GetAnalyticInventoryResponse>(
@@ -952,7 +1600,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticInventoryRequestConfig(range: Range_getAnalyticInventory?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticInventory?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, maturity: Maturity_getAnalyticInventory?) : RequestConfig<Unit> {
+    fun getAnalyticInventoryRequestConfig(range: Range_getAnalyticInventory? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticInventory? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, maturity: Maturity_getAnalyticInventory? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1006,8 +1654,36 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+     * enum for parameter sortBy
+     */
+     enum class SortBy_getAnalyticItem(val value: kotlin.String) {
+         @Json(name = "platform") PLATFORM("platform"),
+         @Json(name = "netProfit") NET_PROFIT("netProfit"),
+         @Json(name = "costOfGoods") COST_OF_GOODS("costOfGoods"),
+         @Json(name = "salePrice") SALE_PRICE("salePrice"),
+         @Json(name = "detectedAt") DETECTED_AT("detectedAt"),
+         @Json(name = "itemTitle") ITEM_TITLE("itemTitle"),
+         @Json(name = "daysToSell") DAYS_TO_SELL("daysToSell"),
+         @Json(name = "margin") MARGIN("margin"),
+         ;
+     }
+
+    /**
+     * enum for parameter sortOrder
+     */
+     enum class SortOrder_getAnalyticItem(val value: kotlin.String) {
+         @Json(name = "asc") ASC("asc"),
+         @Json(name = "desc") DESC("desc"),
+         ;
+     }
+
+    /**
     * Per-item P&amp;L for sold inventory.
     * 
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @param sortBy  (optional)
+    * @param sortOrder  (optional)
     * @return GetAnalyticItemResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1017,8 +1693,8 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticItem() : GetAnalyticItemResponse {
-        val localVarResponse = getAnalyticItemWithHttpInfo()
+    fun getAnalyticItem(page: java.math.BigDecimal? = null, limit: java.math.BigDecimal? = null, sortBy: SortBy_getAnalyticItem? = null, sortOrder: SortOrder_getAnalyticItem? = null) : GetAnalyticItemResponse {
+        val localVarResponse = getAnalyticItemWithHttpInfo(page = page, limit = limit, sortBy = sortBy, sortOrder = sortOrder)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetAnalyticItemResponse
@@ -1038,14 +1714,18 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Per-item P&amp;L for sold inventory.
     * 
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @param sortBy  (optional)
+    * @param sortOrder  (optional)
     * @return ApiResponse<GetAnalyticItemResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticItemWithHttpInfo() : ApiResponse<GetAnalyticItemResponse?> {
-        val localVariableConfig = getAnalyticItemRequestConfig()
+    fun getAnalyticItemWithHttpInfo(page: java.math.BigDecimal? = null, limit: java.math.BigDecimal? = null, sortBy: SortBy_getAnalyticItem? = null, sortOrder: SortOrder_getAnalyticItem? = null) : ApiResponse<GetAnalyticItemResponse?> {
+        val localVariableConfig = getAnalyticItemRequestConfig(page = page, limit = limit, sortBy = sortBy, sortOrder = sortOrder)
 
         return request<Unit, GetAnalyticItemResponse>(
             localVariableConfig
@@ -1055,11 +1735,29 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation getAnalyticItem
     *
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @param sortBy  (optional)
+    * @param sortOrder  (optional)
     * @return RequestConfig
     */
-    fun getAnalyticItemRequestConfig() : RequestConfig<Unit> {
+    fun getAnalyticItemRequestConfig(page: java.math.BigDecimal? = null, limit: java.math.BigDecimal? = null, sortBy: SortBy_getAnalyticItem? = null, sortOrder: SortOrder_getAnalyticItem? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (sortBy != null) {
+                    put("sortBy", listOf(sortBy.toString()))
+                }
+                if (sortOrder != null) {
+                    put("sortOrder", listOf(sortOrder.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1096,7 +1794,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticItemByListingId(listingId: kotlin.String, by: By_getAnalyticItemByListingId?, tz: kotlin.String?) : GetAnalyticItemByListingIdResponse {
+    fun getAnalyticItemByListingId(listingId: kotlin.String, by: By_getAnalyticItemByListingId? = null, tz: kotlin.String? = null) : GetAnalyticItemByListingIdResponse {
         val localVarResponse = getAnalyticItemByListingIdWithHttpInfo(listingId = listingId, by = by, tz = tz)
 
         return when (localVarResponse.responseType) {
@@ -1126,7 +1824,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticItemByListingIdWithHttpInfo(listingId: kotlin.String, by: By_getAnalyticItemByListingId?, tz: kotlin.String?) : ApiResponse<GetAnalyticItemByListingIdResponse?> {
+    fun getAnalyticItemByListingIdWithHttpInfo(listingId: kotlin.String, by: By_getAnalyticItemByListingId? = null, tz: kotlin.String? = null) : ApiResponse<GetAnalyticItemByListingIdResponse?> {
         val localVariableConfig = getAnalyticItemByListingIdRequestConfig(listingId = listingId, by = by, tz = tz)
 
         return request<Unit, GetAnalyticItemByListingIdResponse>(
@@ -1142,7 +1840,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticItemByListingIdRequestConfig(listingId: kotlin.String, by: By_getAnalyticItemByListingId?, tz: kotlin.String?) : RequestConfig<Unit> {
+    fun getAnalyticItemByListingIdRequestConfig(listingId: kotlin.String, by: By_getAnalyticItemByListingId? = null, tz: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1250,7 +1948,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticMarketplace(range: Range_getAnalyticMarketplace?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticMarketplace?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, vs: kotlin.String?, sort: Sort_getAnalyticMarketplace?, dir: Dir_getAnalyticMarketplace?) : GetAnalyticMarketplaceResponse {
+    fun getAnalyticMarketplace(range: Range_getAnalyticMarketplace? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticMarketplace? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, vs: kotlin.String? = null, sort: Sort_getAnalyticMarketplace? = null, dir: Dir_getAnalyticMarketplace? = null) : GetAnalyticMarketplaceResponse {
         val localVarResponse = getAnalyticMarketplaceWithHttpInfo(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, vs = vs, sort = sort, dir = dir)
 
         return when (localVarResponse.responseType) {
@@ -1291,7 +1989,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticMarketplaceWithHttpInfo(range: Range_getAnalyticMarketplace?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticMarketplace?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, vs: kotlin.String?, sort: Sort_getAnalyticMarketplace?, dir: Dir_getAnalyticMarketplace?) : ApiResponse<GetAnalyticMarketplaceResponse?> {
+    fun getAnalyticMarketplaceWithHttpInfo(range: Range_getAnalyticMarketplace? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticMarketplace? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, vs: kotlin.String? = null, sort: Sort_getAnalyticMarketplace? = null, dir: Dir_getAnalyticMarketplace? = null) : ApiResponse<GetAnalyticMarketplaceResponse?> {
         val localVariableConfig = getAnalyticMarketplaceRequestConfig(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, vs = vs, sort = sort, dir = dir)
 
         return request<Unit, GetAnalyticMarketplaceResponse>(
@@ -1318,7 +2016,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param dir Default desc. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticMarketplaceRequestConfig(range: Range_getAnalyticMarketplace?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticMarketplace?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, vs: kotlin.String?, sort: Sort_getAnalyticMarketplace?, dir: Dir_getAnalyticMarketplace?) : RequestConfig<Unit> {
+    fun getAnalyticMarketplaceRequestConfig(range: Range_getAnalyticMarketplace? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticMarketplace? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, vs: kotlin.String? = null, sort: Sort_getAnalyticMarketplace? = null, dir: Dir_getAnalyticMarketplace? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1426,7 +2124,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticMarketplaceByPlatform(platform: kotlin.String, range: Range_getAnalyticMarketplaceByPlatform?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticMarketplaceByPlatform?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?) : GetAnalyticMarketplaceByPlatformResponse {
+    fun getAnalyticMarketplaceByPlatform(platform: kotlin.String, range: Range_getAnalyticMarketplaceByPlatform? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticMarketplaceByPlatform? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null) : GetAnalyticMarketplaceByPlatformResponse {
         val localVarResponse = getAnalyticMarketplaceByPlatformWithHttpInfo(platform = platform, range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz)
 
         return when (localVarResponse.responseType) {
@@ -1465,7 +2163,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticMarketplaceByPlatformWithHttpInfo(platform: kotlin.String, range: Range_getAnalyticMarketplaceByPlatform?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticMarketplaceByPlatform?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?) : ApiResponse<GetAnalyticMarketplaceByPlatformResponse?> {
+    fun getAnalyticMarketplaceByPlatformWithHttpInfo(platform: kotlin.String, range: Range_getAnalyticMarketplaceByPlatform? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticMarketplaceByPlatform? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null) : ApiResponse<GetAnalyticMarketplaceByPlatformResponse?> {
         val localVariableConfig = getAnalyticMarketplaceByPlatformRequestConfig(platform = platform, range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz)
 
         return request<Unit, GetAnalyticMarketplaceByPlatformResponse>(
@@ -1490,7 +2188,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticMarketplaceByPlatformRequestConfig(platform: kotlin.String, range: Range_getAnalyticMarketplaceByPlatform?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticMarketplaceByPlatform?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?) : RequestConfig<Unit> {
+    fun getAnalyticMarketplaceByPlatformRequestConfig(platform: kotlin.String, range: Range_getAnalyticMarketplaceByPlatform? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticMarketplaceByPlatform? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1534,6 +2232,172 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/analytics/marketplaces/{platform}".replace("{"+"platform"+"}", "$platform"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter range
+     */
+     enum class Range_getAnalyticOffer(val value: kotlin.String) {
+         @Json(name = "7d") _7D("7d"),
+         @Json(name = "30d") _30D("30d"),
+         @Json(name = "90d") _90D("90d"),
+         @Json(name = "1y") _1Y("1y"),
+         @Json(name = "ytd") YTD("ytd"),
+         @Json(name = "all") ALL("all"),
+         @Json(name = "custom") CUSTOM("custom"),
+         ;
+     }
+
+    /**
+     * enum for parameter compare
+     */
+     enum class Compare_getAnalyticOffer(val value: kotlin.String) {
+         @Json(name = "prev") PREV("prev"),
+         @Json(name = "yoy") YOY("yoy"),
+         @Json(name = "none") NONE("none"),
+         @Json(name = "custom") CUSTOM("custom"),
+         ;
+     }
+
+    /**
+    * Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+    * 
+    * @param range Reporting window. Default 30d. custom needs from and to. (optional)
+    * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+    * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+    * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+    * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+    * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+    * @param labels Comma-separated inventory labels (any of them). (optional)
+    * @param platforms Comma-separated platform ids. (optional)
+    * @param category Canonical main-category key. (optional)
+    * @param brand Brand name. (optional)
+    * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+    * @param platform Only this marketplace (a platform id, e.g. ebay, poshmark). (optional)
+    * @return GetAnalyticOfferResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAnalyticOffer(range: Range_getAnalyticOffer? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticOffer? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, platform: kotlin.String? = null) : GetAnalyticOfferResponse {
+        val localVarResponse = getAnalyticOfferWithHttpInfo(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, platform = platform)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAnalyticOfferResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
+    * 
+    * @param range Reporting window. Default 30d. custom needs from and to. (optional)
+    * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+    * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+    * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+    * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+    * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+    * @param labels Comma-separated inventory labels (any of them). (optional)
+    * @param platforms Comma-separated platform ids. (optional)
+    * @param category Canonical main-category key. (optional)
+    * @param brand Brand name. (optional)
+    * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+    * @param platform Only this marketplace (a platform id, e.g. ebay, poshmark). (optional)
+    * @return ApiResponse<GetAnalyticOfferResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAnalyticOfferWithHttpInfo(range: Range_getAnalyticOffer? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticOffer? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, platform: kotlin.String? = null) : ApiResponse<GetAnalyticOfferResponse?> {
+        val localVariableConfig = getAnalyticOfferRequestConfig(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, platform = platform)
+
+        return request<Unit, GetAnalyticOfferResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAnalyticOffer
+    *
+    * @param range Reporting window. Default 30d. custom needs from and to. (optional)
+    * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+    * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
+    * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
+    * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+    * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
+    * @param labels Comma-separated inventory labels (any of them). (optional)
+    * @param platforms Comma-separated platform ids. (optional)
+    * @param category Canonical main-category key. (optional)
+    * @param brand Brand name. (optional)
+    * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
+    * @param platform Only this marketplace (a platform id, e.g. ebay, poshmark). (optional)
+    * @return RequestConfig
+    */
+    fun getAnalyticOfferRequestConfig(range: Range_getAnalyticOffer? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticOffer? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, platform: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (range != null) {
+                    put("range", listOf(range.toString()))
+                }
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (to != null) {
+                    put("to", listOf(to.toString()))
+                }
+                if (compare != null) {
+                    put("compare", listOf(compare.toString()))
+                }
+                if (cmpFrom != null) {
+                    put("cmpFrom", listOf(cmpFrom.toString()))
+                }
+                if (cmpTo != null) {
+                    put("cmpTo", listOf(cmpTo.toString()))
+                }
+                if (labels != null) {
+                    put("labels", listOf(labels.toString()))
+                }
+                if (platforms != null) {
+                    put("platforms", listOf(platforms.toString()))
+                }
+                if (category != null) {
+                    put("category", listOf(category.toString()))
+                }
+                if (brand != null) {
+                    put("brand", listOf(brand.toString()))
+                }
+                if (tz != null) {
+                    put("tz", listOf(tz.toString()))
+                }
+                if (platform != null) {
+                    put("platform", listOf(platform.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/analytics/offers",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1589,7 +2453,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticOverview(range: Range_getAnalyticOverview?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticOverview?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, stores: kotlin.String?) : GetAnalyticOverviewResponse {
+    fun getAnalyticOverview(range: Range_getAnalyticOverview? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticOverview? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, stores: kotlin.String? = null) : GetAnalyticOverviewResponse {
         val localVarResponse = getAnalyticOverviewWithHttpInfo(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, stores = stores)
 
         return when (localVarResponse.responseType) {
@@ -1628,7 +2492,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticOverviewWithHttpInfo(range: Range_getAnalyticOverview?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticOverview?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, stores: kotlin.String?) : ApiResponse<GetAnalyticOverviewResponse?> {
+    fun getAnalyticOverviewWithHttpInfo(range: Range_getAnalyticOverview? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticOverview? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, stores: kotlin.String? = null) : ApiResponse<GetAnalyticOverviewResponse?> {
         val localVariableConfig = getAnalyticOverviewRequestConfig(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, stores = stores)
 
         return request<Unit, GetAnalyticOverviewResponse>(
@@ -1653,7 +2517,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param stores Comma-separated store ids. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticOverviewRequestConfig(range: Range_getAnalyticOverview?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticOverview?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, stores: kotlin.String?) : RequestConfig<Unit> {
+    fun getAnalyticOverviewRequestConfig(range: Range_getAnalyticOverview? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticOverview? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, stores: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1812,7 +2676,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticPerformance(range: Range_getAnalyticPerformance?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticPerformance?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, status: Status_getAnalyticPerformance?, q: kotlin.String?, sort: Sort_getAnalyticPerformance?, dir: Dir_getAnalyticPerformance?, page: kotlin.Int?, size: PropertySize_getAnalyticPerformance?, minDays: kotlin.Int?) : GetAnalyticPerformanceResponse {
+    fun getAnalyticPerformance(range: Range_getAnalyticPerformance? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticPerformance? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, status: Status_getAnalyticPerformance? = null, q: kotlin.String? = null, sort: Sort_getAnalyticPerformance? = null, dir: Dir_getAnalyticPerformance? = null, page: kotlin.Int? = null, size: PropertySize_getAnalyticPerformance? = null, minDays: kotlin.Int? = null) : GetAnalyticPerformanceResponse {
         val localVarResponse = getAnalyticPerformanceWithHttpInfo(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, status = status, q = q, sort = sort, dir = dir, page = page, size = size, minDays = minDays)
 
         return when (localVarResponse.responseType) {
@@ -1857,7 +2721,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticPerformanceWithHttpInfo(range: Range_getAnalyticPerformance?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticPerformance?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, status: Status_getAnalyticPerformance?, q: kotlin.String?, sort: Sort_getAnalyticPerformance?, dir: Dir_getAnalyticPerformance?, page: kotlin.Int?, size: PropertySize_getAnalyticPerformance?, minDays: kotlin.Int?) : ApiResponse<GetAnalyticPerformanceResponse?> {
+    fun getAnalyticPerformanceWithHttpInfo(range: Range_getAnalyticPerformance? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticPerformance? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, status: Status_getAnalyticPerformance? = null, q: kotlin.String? = null, sort: Sort_getAnalyticPerformance? = null, dir: Dir_getAnalyticPerformance? = null, page: kotlin.Int? = null, size: PropertySize_getAnalyticPerformance? = null, minDays: kotlin.Int? = null) : ApiResponse<GetAnalyticPerformanceResponse?> {
         val localVariableConfig = getAnalyticPerformanceRequestConfig(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, status = status, q = q, sort = sort, dir = dir, page = page, size = size, minDays = minDays)
 
         return request<Unit, GetAnalyticPerformanceResponse>(
@@ -1888,7 +2752,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param minDays Minimum days listed (for status&#x3D;unsold). Default 0. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticPerformanceRequestConfig(range: Range_getAnalyticPerformance?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticPerformance?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, status: Status_getAnalyticPerformance?, q: kotlin.String?, sort: Sort_getAnalyticPerformance?, dir: Dir_getAnalyticPerformance?, page: kotlin.Int?, size: PropertySize_getAnalyticPerformance?, minDays: kotlin.Int?) : RequestConfig<Unit> {
+    fun getAnalyticPerformanceRequestConfig(range: Range_getAnalyticPerformance? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticPerformance? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, status: Status_getAnalyticPerformance? = null, q: kotlin.String? = null, sort: Sort_getAnalyticPerformance? = null, dir: Dir_getAnalyticPerformance? = null, page: kotlin.Int? = null, size: PropertySize_getAnalyticPerformance? = null, minDays: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1973,6 +2837,8 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
          @Json(name = "market") MARKET("market"),
          @Json(name = "worlds") WORLDS("worlds"),
          @Json(name = "funding") FUNDING("funding"),
+         @Json(name = "marketing") MARKETING("marketing"),
+         @Json(name = "live") LIVE("live"),
          @Json(name = "vault") VAULT("vault"),
          @Json(name = "team") TEAM("team"),
          @Json(name = "referrals") REFERRALS("referrals"),
@@ -1996,7 +2862,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticProgram(program: Program_getAnalyticProgram, from: java.time.LocalDate?, to: java.time.LocalDate?, by: kotlin.String?) : GetAnalyticProgramResponse {
+    fun getAnalyticProgram(program: Program_getAnalyticProgram, from: java.time.LocalDate? = null, to: java.time.LocalDate? = null, by: kotlin.String? = null) : GetAnalyticProgramResponse {
         val localVarResponse = getAnalyticProgramWithHttpInfo(program = program, from = from, to = to, by = by)
 
         return when (localVarResponse.responseType) {
@@ -2027,7 +2893,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticProgramWithHttpInfo(program: Program_getAnalyticProgram, from: java.time.LocalDate?, to: java.time.LocalDate?, by: kotlin.String?) : ApiResponse<GetAnalyticProgramResponse?> {
+    fun getAnalyticProgramWithHttpInfo(program: Program_getAnalyticProgram, from: java.time.LocalDate? = null, to: java.time.LocalDate? = null, by: kotlin.String? = null) : ApiResponse<GetAnalyticProgramResponse?> {
         val localVariableConfig = getAnalyticProgramRequestConfig(program = program, from = from, to = to, by = by)
 
         return request<Unit, GetAnalyticProgramResponse>(
@@ -2044,7 +2910,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param by Breakdown dimension, when the program offers one (worlds: showroom, property, event). (optional)
     * @return RequestConfig
     */
-    fun getAnalyticProgramRequestConfig(program: Program_getAnalyticProgram, from: java.time.LocalDate?, to: java.time.LocalDate?, by: kotlin.String?) : RequestConfig<Unit> {
+    fun getAnalyticProgramRequestConfig(program: Program_getAnalyticProgram, from: java.time.LocalDate? = null, to: java.time.LocalDate? = null, by: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2108,6 +2974,9 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
          @Json(name = "department") DEPARTMENT("department"),
          @Json(name = "priceBand") PRICE_BAND("priceBand"),
          @Json(name = "ageBand") AGE_BAND("ageBand"),
+         @Json(name = "label") LABEL("label"),
+         @Json(name = "tag") TAG("tag"),
+         @Json(name = "buyer_region") BUYER_REGION("buyer_region"),
          ;
      }
 
@@ -2154,7 +3023,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param category Canonical main-category key. (optional)
     * @param brand Brand name. (optional)
     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-    * @param dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (optional)
+    * @param dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). (optional)
     * @param sort Default netSales. (optional)
     * @param dir Default desc. (optional)
     * @param minN Minimum sample for a row to count as a winner or loser. Default 3. (optional)
@@ -2168,7 +3037,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticSegment(range: Range_getAnalyticSegment?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticSegment?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, dim: Dim_getAnalyticSegment?, sort: Sort_getAnalyticSegment?, dir: Dir_getAnalyticSegment?, minN: kotlin.Int?, q: kotlin.String?) : GetAnalyticSegmentResponse {
+    fun getAnalyticSegment(range: Range_getAnalyticSegment? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticSegment? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, dim: Dim_getAnalyticSegment? = null, sort: Sort_getAnalyticSegment? = null, dir: Dir_getAnalyticSegment? = null, minN: kotlin.Int? = null, q: kotlin.String? = null) : GetAnalyticSegmentResponse {
         val localVarResponse = getAnalyticSegmentWithHttpInfo(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, dim = dim, sort = sort, dir = dir, minN = minN, q = q)
 
         return when (localVarResponse.responseType) {
@@ -2200,7 +3069,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param category Canonical main-category key. (optional)
     * @param brand Brand name. (optional)
     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-    * @param dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (optional)
+    * @param dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). (optional)
     * @param sort Default netSales. (optional)
     * @param dir Default desc. (optional)
     * @param minN Minimum sample for a row to count as a winner or loser. Default 3. (optional)
@@ -2211,7 +3080,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticSegmentWithHttpInfo(range: Range_getAnalyticSegment?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticSegment?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, dim: Dim_getAnalyticSegment?, sort: Sort_getAnalyticSegment?, dir: Dir_getAnalyticSegment?, minN: kotlin.Int?, q: kotlin.String?) : ApiResponse<GetAnalyticSegmentResponse?> {
+    fun getAnalyticSegmentWithHttpInfo(range: Range_getAnalyticSegment? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticSegment? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, dim: Dim_getAnalyticSegment? = null, sort: Sort_getAnalyticSegment? = null, dir: Dir_getAnalyticSegment? = null, minN: kotlin.Int? = null, q: kotlin.String? = null) : ApiResponse<GetAnalyticSegmentResponse?> {
         val localVariableConfig = getAnalyticSegmentRequestConfig(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, dim = dim, sort = sort, dir = dir, minN = minN, q = q)
 
         return request<Unit, GetAnalyticSegmentResponse>(
@@ -2233,14 +3102,14 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param category Canonical main-category key. (optional)
     * @param brand Brand name. (optional)
     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-    * @param dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). (optional)
+    * @param dim category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). (optional)
     * @param sort Default netSales. (optional)
     * @param dir Default desc. (optional)
     * @param minN Minimum sample for a row to count as a winner or loser. Default 3. (optional)
     * @param q Segment label contains. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticSegmentRequestConfig(range: Range_getAnalyticSegment?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticSegment?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, dim: Dim_getAnalyticSegment?, sort: Sort_getAnalyticSegment?, dir: Dir_getAnalyticSegment?, minN: kotlin.Int?, q: kotlin.String?) : RequestConfig<Unit> {
+    fun getAnalyticSegmentRequestConfig(range: Range_getAnalyticSegment? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticSegment? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null, dim: Dim_getAnalyticSegment? = null, sort: Sort_getAnalyticSegment? = null, dir: Dir_getAnalyticSegment? = null, minN: kotlin.Int? = null, q: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2333,7 +3202,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * One niche in depth: its row, series, by-marketplace split, days-to-sell histogram, price bands, top items and the 10 oldest unsold listings in it.
     * 
-    * @param dim One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). 
+    * @param dim One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). 
     * @param key The segment key from a segments row (URL-encoded). A key with no data in scope is a 404. 
     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
@@ -2355,7 +3224,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticSegmentByKey(dim: kotlin.String, key: kotlin.String, range: Range_getAnalyticSegmentByKey?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticSegmentByKey?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?) : GetAnalyticSegmentByKeyResponse {
+    fun getAnalyticSegmentByKey(dim: kotlin.String, key: kotlin.String, range: Range_getAnalyticSegmentByKey? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticSegmentByKey? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null) : GetAnalyticSegmentByKeyResponse {
         val localVarResponse = getAnalyticSegmentByKeyWithHttpInfo(dim = dim, key = key, range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz)
 
         return when (localVarResponse.responseType) {
@@ -2376,7 +3245,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * One niche in depth: its row, series, by-marketplace split, days-to-sell histogram, price bands, top items and the 10 oldest unsold listings in it.
     * 
-    * @param dim One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). 
+    * @param dim One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). 
     * @param key The segment key from a segments row (URL-encoded). A key with no data in scope is a 404. 
     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
@@ -2395,7 +3264,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticSegmentByKeyWithHttpInfo(dim: kotlin.String, key: kotlin.String, range: Range_getAnalyticSegmentByKey?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticSegmentByKey?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?) : ApiResponse<GetAnalyticSegmentByKeyResponse?> {
+    fun getAnalyticSegmentByKeyWithHttpInfo(dim: kotlin.String, key: kotlin.String, range: Range_getAnalyticSegmentByKey? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticSegmentByKey? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null) : ApiResponse<GetAnalyticSegmentByKeyResponse?> {
         val localVariableConfig = getAnalyticSegmentByKeyRequestConfig(dim = dim, key = key, range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz)
 
         return request<Unit, GetAnalyticSegmentByKeyResponse>(
@@ -2406,7 +3275,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation getAnalyticSegmentByKey
     *
-    * @param dim One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it; department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+). 
+    * @param dim One of category, subcategory, brand, condition, size, source, department, priceBand, ageBand, label, tag, buyer_region. category &#x3D; main category; subcategory &#x3D; main &gt; sub; brand; condition; size; source &#x3D; where you acquired it (else the vendor of its sourcing-log receipt); department; priceBand &#x3D; ask in &lt;$10, $10-25, $25-50, $50-100, $100-250, $250+; ageBand &#x3D; days live at sale or now (&lt;7, 7-30, 30-90, 90+); label &#x3D; inventory label and tag &#x3D; listing or item tag (a sale counts under each one it carries); buyer_region &#x3D; where the sale shipped: US-XX for a US state, US when the state is unknown, else the country code (sales figures and avgShippingCostCents only, no listings or sell-through). 
     * @param key The segment key from a segments row (URL-encoded). A key with no data in scope is a 404. 
     * @param range Reporting window. Default 30d. custom needs from and to. (optional)
     * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
@@ -2421,7 +3290,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticSegmentByKeyRequestConfig(dim: kotlin.String, key: kotlin.String, range: Range_getAnalyticSegmentByKey?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticSegmentByKey?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?) : RequestConfig<Unit> {
+    fun getAnalyticSegmentByKeyRequestConfig(dim: kotlin.String, key: kotlin.String, range: Range_getAnalyticSegmentByKey? = null, from: kotlin.String? = null, to: kotlin.String? = null, compare: Compare_getAnalyticSegmentByKey? = null, cmpFrom: kotlin.String? = null, cmpTo: kotlin.String? = null, labels: kotlin.String? = null, platforms: kotlin.String? = null, category: kotlin.String? = null, brand: kotlin.String? = null, tz: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2485,7 +3354,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticSummary(days: kotlin.Int?, tz: kotlin.String?) : GetAnalyticSummaryResponse {
+    fun getAnalyticSummary(days: kotlin.Int? = null, tz: kotlin.String? = null) : GetAnalyticSummaryResponse {
         val localVarResponse = getAnalyticSummaryWithHttpInfo(days = days, tz = tz)
 
         return when (localVarResponse.responseType) {
@@ -2514,7 +3383,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticSummaryWithHttpInfo(days: kotlin.Int?, tz: kotlin.String?) : ApiResponse<GetAnalyticSummaryResponse?> {
+    fun getAnalyticSummaryWithHttpInfo(days: kotlin.Int? = null, tz: kotlin.String? = null) : ApiResponse<GetAnalyticSummaryResponse?> {
         val localVariableConfig = getAnalyticSummaryRequestConfig(days = days, tz = tz)
 
         return request<Unit, GetAnalyticSummaryResponse>(
@@ -2529,7 +3398,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticSummaryRequestConfig(days: kotlin.Int?, tz: kotlin.String?) : RequestConfig<Unit> {
+    fun getAnalyticSummaryRequestConfig(days: kotlin.Int? = null, tz: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2566,7 +3435,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticTimesery(days: kotlin.Int?, tz: kotlin.String?) : GetAnalyticTimeseryResponse {
+    fun getAnalyticTimesery(days: kotlin.Int? = null, tz: kotlin.String? = null) : GetAnalyticTimeseryResponse {
         val localVarResponse = getAnalyticTimeseryWithHttpInfo(days = days, tz = tz)
 
         return when (localVarResponse.responseType) {
@@ -2595,7 +3464,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticTimeseryWithHttpInfo(days: kotlin.Int?, tz: kotlin.String?) : ApiResponse<GetAnalyticTimeseryResponse?> {
+    fun getAnalyticTimeseryWithHttpInfo(days: kotlin.Int? = null, tz: kotlin.String? = null) : ApiResponse<GetAnalyticTimeseryResponse?> {
         val localVariableConfig = getAnalyticTimeseryRequestConfig(days = days, tz = tz)
 
         return request<Unit, GetAnalyticTimeseryResponse>(
@@ -2610,7 +3479,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
     * @return RequestConfig
     */
-    fun getAnalyticTimeseryRequestConfig(days: kotlin.Int?, tz: kotlin.String?) : RequestConfig<Unit> {
+    fun getAnalyticTimeseryRequestConfig(days: kotlin.Int? = null, tz: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2713,7 +3582,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listInsightByPlatform(tz: kotlin.String?) : ListInsightByPlatformResponse {
+    fun listInsightByPlatform(tz: kotlin.String? = null) : ListInsightByPlatformResponse {
         val localVarResponse = listInsightByPlatformWithHttpInfo(tz = tz)
 
         return when (localVarResponse.responseType) {
@@ -2741,7 +3610,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listInsightByPlatformWithHttpInfo(tz: kotlin.String?) : ApiResponse<ListInsightByPlatformResponse?> {
+    fun listInsightByPlatformWithHttpInfo(tz: kotlin.String? = null) : ApiResponse<ListInsightByPlatformResponse?> {
         val localVariableConfig = listInsightByPlatformRequestConfig(tz = tz)
 
         return request<Unit, ListInsightByPlatformResponse>(
@@ -2755,7 +3624,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param tz IANA time zone for day boundaries. Default UTC. (optional)
     * @return RequestConfig
     */
-    fun listInsightByPlatformRequestConfig(tz: kotlin.String?) : RequestConfig<Unit> {
+    fun listInsightByPlatformRequestConfig(tz: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2776,9 +3645,81 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
+    * 
+    * @param updateAnalyticBenchmarkSharingRequest  
+    * @return GetAnalyticBenchmarkSharingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateAnalyticBenchmarkSharing(updateAnalyticBenchmarkSharingRequest: UpdateAnalyticBenchmarkSharingRequest) : GetAnalyticBenchmarkSharingResponse {
+        val localVarResponse = updateAnalyticBenchmarkSharingWithHttpInfo(updateAnalyticBenchmarkSharingRequest = updateAnalyticBenchmarkSharingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAnalyticBenchmarkSharingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
+    * 
+    * @param updateAnalyticBenchmarkSharingRequest  
+    * @return ApiResponse<GetAnalyticBenchmarkSharingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateAnalyticBenchmarkSharingWithHttpInfo(updateAnalyticBenchmarkSharingRequest: UpdateAnalyticBenchmarkSharingRequest) : ApiResponse<GetAnalyticBenchmarkSharingResponse?> {
+        val localVariableConfig = updateAnalyticBenchmarkSharingRequestConfig(updateAnalyticBenchmarkSharingRequest = updateAnalyticBenchmarkSharingRequest)
+
+        return request<UpdateAnalyticBenchmarkSharingRequest, GetAnalyticBenchmarkSharingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateAnalyticBenchmarkSharing
+    *
+    * @param updateAnalyticBenchmarkSharingRequest  
+    * @return RequestConfig
+    */
+    fun updateAnalyticBenchmarkSharingRequestConfig(updateAnalyticBenchmarkSharingRequest: UpdateAnalyticBenchmarkSharingRequest) : RequestConfig<UpdateAnalyticBenchmarkSharingRequest> {
+        val localVariableBody = updateAnalyticBenchmarkSharingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/analytics/benchmarks/sharing",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Rename an experiment or change its hypothesis, notes or planned end.
     * 
     * @param id The experiment id (a uuid; any other id is a 404). 
+    * @param updateAnalyticExperimentRequest  
     * @return AnalyticExperimentResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2788,8 +3729,8 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateAnalyticExperiment(id: kotlin.String) : AnalyticExperimentResponse {
-        val localVarResponse = updateAnalyticExperimentWithHttpInfo(id = id)
+    fun updateAnalyticExperiment(id: kotlin.String, updateAnalyticExperimentRequest: UpdateAnalyticExperimentRequest) : AnalyticExperimentResponse {
+        val localVarResponse = updateAnalyticExperimentWithHttpInfo(id = id, updateAnalyticExperimentRequest = updateAnalyticExperimentRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as AnalyticExperimentResponse
@@ -2810,16 +3751,17 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Rename an experiment or change its hypothesis, notes or planned end.
     * 
     * @param id The experiment id (a uuid; any other id is a 404). 
+    * @param updateAnalyticExperimentRequest  
     * @return ApiResponse<AnalyticExperimentResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateAnalyticExperimentWithHttpInfo(id: kotlin.String) : ApiResponse<AnalyticExperimentResponse?> {
-        val localVariableConfig = updateAnalyticExperimentRequestConfig(id = id)
+    fun updateAnalyticExperimentWithHttpInfo(id: kotlin.String, updateAnalyticExperimentRequest: UpdateAnalyticExperimentRequest) : ApiResponse<AnalyticExperimentResponse?> {
+        val localVariableConfig = updateAnalyticExperimentRequestConfig(id = id, updateAnalyticExperimentRequest = updateAnalyticExperimentRequest)
 
-        return request<Unit, AnalyticExperimentResponse>(
+        return request<UpdateAnalyticExperimentRequest, AnalyticExperimentResponse>(
             localVariableConfig
         )
     }
@@ -2828,9 +3770,81 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateAnalyticExperiment
     *
     * @param id The experiment id (a uuid; any other id is a 404). 
+    * @param updateAnalyticExperimentRequest  
     * @return RequestConfig
     */
-    fun updateAnalyticExperimentRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+    fun updateAnalyticExperimentRequestConfig(id: kotlin.String, updateAnalyticExperimentRequest: UpdateAnalyticExperimentRequest) : RequestConfig<UpdateAnalyticExperimentRequest> {
+        val localVariableBody = updateAnalyticExperimentRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/analytics/experiments/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change a goal’s target or start date, pause it (active false) or resume it.
+    * 
+    * @param id The goal id (a uuid; any other id is a 404). 
+    * @return CreateAnalyticGoalResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateAnalyticGoal(id: kotlin.String) : CreateAnalyticGoalResponse {
+        val localVarResponse = updateAnalyticGoalWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAnalyticGoalResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change a goal’s target or start date, pause it (active false) or resume it.
+    * 
+    * @param id The goal id (a uuid; any other id is a 404). 
+    * @return ApiResponse<CreateAnalyticGoalResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateAnalyticGoalWithHttpInfo(id: kotlin.String) : ApiResponse<CreateAnalyticGoalResponse?> {
+        val localVariableConfig = updateAnalyticGoalRequestConfig(id = id)
+
+        return request<Unit, CreateAnalyticGoalResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateAnalyticGoal
+    *
+    * @param id The goal id (a uuid; any other id is a 404). 
+    * @return RequestConfig
+    */
+    fun updateAnalyticGoalRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -2838,7 +3852,7 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
 
         return RequestConfig(
             method = RequestMethod.PATCH,
-            path = "/v1/analytics/experiments/{id}".replace("{"+"id"+"}", "$id"),
+            path = "/v1/analytics/goals/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

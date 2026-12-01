@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,6 +22,7 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.spatial.CreateSpatialAuctionRoomBidRequest
 import net.crossly.models.spatial.CreateSpatialAuctionRoomBidResponse
 import net.crossly.models.common.Error
 
@@ -52,6 +53,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Bid on the lot currently up in a room.
     * Bids on whatever the auctioneer has up RIGHT NOW. Pass &#x60;lotId&#x60; to say which lot you believe that is: it is checked against the rostrum rather than used in its place, and a mismatch answers 409 with the lot that is actually up, so a stale catalogue cannot buy you something you never looked at. &#x60;amountCents&#x60; is CENTS and must be at least the room state&#39;s &#x60;minimumNextBidCents&#x60; — do not compute that yourself, because the opening bid on a lot is floored at the START price rather than start + step. Below it you get 400 &#x60;bid_too_low&#x60; carrying &#x60;details.minimumNextBidCents&#x60;, which is the figure the transaction itself used; raise to that and retry. THIS AUCTION HOUSE SELLS DIGITAL GOODS ONLY. A physical lot is refused 403 &#x60;forbidden&#x60; with &#x60;details.reason: \&quot;physical_lot\&quot;&#x60;, checked against the listing on every single bid rather than once when the room was set up. Bids by one person on one lot are throttled to a few per second — 429 &#x60;bidding_too_fast&#x60; carries &#x60;retryInSeconds&#x60;. A hammered or skipped lot answers 409 &#x60;lot_closed&#x60;. A room you may not enter answers 404, the same as one that does not exist. Success is the bid RECORDED, not the lot won: the reply names the topic the price moves on, and somebody may outbid you on the next frame.
     * @param sceneId  
+    * @param createSpatialAuctionRoomBidRequest  
     * @return CreateSpatialAuctionRoomBidResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -61,8 +63,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSpatialAuctionRoomBid(sceneId: java.util.UUID) : CreateSpatialAuctionRoomBidResponse {
-        val localVarResponse = createSpatialAuctionRoomBidWithHttpInfo(sceneId = sceneId)
+    fun createSpatialAuctionRoomBid(sceneId: java.util.UUID, createSpatialAuctionRoomBidRequest: CreateSpatialAuctionRoomBidRequest) : CreateSpatialAuctionRoomBidResponse {
+        val localVarResponse = createSpatialAuctionRoomBidWithHttpInfo(sceneId = sceneId, createSpatialAuctionRoomBidRequest = createSpatialAuctionRoomBidRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateSpatialAuctionRoomBidResponse
@@ -83,16 +85,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Bid on the lot currently up in a room.
     * Bids on whatever the auctioneer has up RIGHT NOW. Pass &#x60;lotId&#x60; to say which lot you believe that is: it is checked against the rostrum rather than used in its place, and a mismatch answers 409 with the lot that is actually up, so a stale catalogue cannot buy you something you never looked at. &#x60;amountCents&#x60; is CENTS and must be at least the room state&#39;s &#x60;minimumNextBidCents&#x60; — do not compute that yourself, because the opening bid on a lot is floored at the START price rather than start + step. Below it you get 400 &#x60;bid_too_low&#x60; carrying &#x60;details.minimumNextBidCents&#x60;, which is the figure the transaction itself used; raise to that and retry. THIS AUCTION HOUSE SELLS DIGITAL GOODS ONLY. A physical lot is refused 403 &#x60;forbidden&#x60; with &#x60;details.reason: \&quot;physical_lot\&quot;&#x60;, checked against the listing on every single bid rather than once when the room was set up. Bids by one person on one lot are throttled to a few per second — 429 &#x60;bidding_too_fast&#x60; carries &#x60;retryInSeconds&#x60;. A hammered or skipped lot answers 409 &#x60;lot_closed&#x60;. A room you may not enter answers 404, the same as one that does not exist. Success is the bid RECORDED, not the lot won: the reply names the topic the price moves on, and somebody may outbid you on the next frame.
     * @param sceneId  
+    * @param createSpatialAuctionRoomBidRequest  
     * @return ApiResponse<CreateSpatialAuctionRoomBidResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSpatialAuctionRoomBidWithHttpInfo(sceneId: java.util.UUID) : ApiResponse<CreateSpatialAuctionRoomBidResponse?> {
-        val localVariableConfig = createSpatialAuctionRoomBidRequestConfig(sceneId = sceneId)
+    fun createSpatialAuctionRoomBidWithHttpInfo(sceneId: java.util.UUID, createSpatialAuctionRoomBidRequest: CreateSpatialAuctionRoomBidRequest) : ApiResponse<CreateSpatialAuctionRoomBidResponse?> {
+        val localVariableConfig = createSpatialAuctionRoomBidRequestConfig(sceneId = sceneId, createSpatialAuctionRoomBidRequest = createSpatialAuctionRoomBidRequest)
 
-        return request<Unit, CreateSpatialAuctionRoomBidResponse>(
+        return request<CreateSpatialAuctionRoomBidRequest, CreateSpatialAuctionRoomBidResponse>(
             localVariableConfig
         )
     }
@@ -101,12 +104,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createSpatialAuctionRoomBid
     *
     * @param sceneId  
+    * @param createSpatialAuctionRoomBidRequest  
     * @return RequestConfig
     */
-    fun createSpatialAuctionRoomBidRequestConfig(sceneId: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSpatialAuctionRoomBidRequestConfig(sceneId: java.util.UUID, createSpatialAuctionRoomBidRequest: CreateSpatialAuctionRoomBidRequest) : RequestConfig<CreateSpatialAuctionRoomBidRequest> {
+        val localVariableBody = createSpatialAuctionRoomBidRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

@@ -29,6 +29,7 @@ import com.squareup.moshi.Json
  * @param spendCents 
  * @param orders 
  * @param points 
+ * @param balance 
  */
 
 data class GetBuyerSellerLoyaltyResponseDataMemberStanding (
@@ -40,7 +41,10 @@ data class GetBuyerSellerLoyaltyResponseDataMemberStanding (
     val orders: java.math.BigDecimal,
 
     @Json(name = "points")
-    val points: java.math.BigDecimal
+    val points: java.math.BigDecimal,
+
+    @Json(name = "balance")
+    val balance: java.math.BigDecimal? = null
 
 )
 

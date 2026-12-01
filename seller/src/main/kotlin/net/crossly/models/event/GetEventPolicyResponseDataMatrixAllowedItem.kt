@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,7 +26,7 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: RECORD,IGNORE,REVIEW,MARK_ENDED,NOTIFY,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,IMPORT,APPLY,APPLY_AND_RESTOCK
+ * Values: RECORD,IGNORE,NOTIFY,REVIEW,MARK_ENDED,IMPORT,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,APPLY,APPLY_AND_RESTOCK
  */
 
 enum class GetEventPolicyResponseDataMatrixAllowedItem(val value: kotlin.String) {
@@ -37,14 +37,17 @@ enum class GetEventPolicyResponseDataMatrixAllowedItem(val value: kotlin.String)
     @Json(name = "ignore")
     IGNORE("ignore"),
 
+    @Json(name = "notify")
+    NOTIFY("notify"),
+
     @Json(name = "review")
     REVIEW("review"),
 
     @Json(name = "mark_ended")
     MARK_ENDED("mark_ended"),
 
-    @Json(name = "notify")
-    NOTIFY("notify"),
+    @Json(name = "import")
+    IMPORT("import"),
 
     @Json(name = "record_and_delist")
     RECORD_AND_DELIST("record_and_delist"),
@@ -54,9 +57,6 @@ enum class GetEventPolicyResponseDataMatrixAllowedItem(val value: kotlin.String)
 
     @Json(name = "mark_ended_and_delist")
     MARK_ENDED_AND_DELIST("mark_ended_and_delist"),
-
-    @Json(name = "import")
-    IMPORT("import"),
 
     @Json(name = "apply")
     APPLY("apply"),

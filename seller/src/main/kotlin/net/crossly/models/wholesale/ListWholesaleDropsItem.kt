@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -33,9 +33,9 @@ import com.squareup.moshi.Json
  * @param updatedAt 
  * @param status 
  * @param published 
+ * @param sellerUserId 
  * @param format 
  * @param config 
- * @param sellerUserId 
  * @param dropAt 
  * @param buyerApiEnabled 
  * @param placements 
@@ -47,13 +47,12 @@ import com.squareup.moshi.Json
  * @param releasedAt 
  * @param storefrontId 
  * @param endsAt 
- * @param eventId 
+ * @param supplierName 
  * @param coverImageUrl 
  * @param platformListingIds 
  * @param partnerId 
  * @param wholesaleUnitCostCents 
  * @param unitsPurchased 
- * @param supplierName 
  * @param poReference 
  * @param retailUnitPriceCents 
  * @param perCustomerLimit 
@@ -65,6 +64,7 @@ import com.squareup.moshi.Json
  * @param countdownAt 
  * @param pausedAt 
  * @param liveStreamId 
+ * @param eventId 
  * @param spatialDropId 
  * @param timezone 
  * @param featuredStatus 
@@ -95,14 +95,14 @@ data class ListWholesaleDropsItem (
     @Json(name = "published")
     val published: kotlin.Boolean,
 
+    @Json(name = "sellerUserId")
+    val sellerUserId: kotlin.String,
+
     @Json(name = "format")
     val format: kotlin.String,
 
     @Json(name = "config")
     val config: kotlin.collections.Map<kotlin.String, kotlin.Any>,
-
-    @Json(name = "sellerUserId")
-    val sellerUserId: kotlin.String,
 
     @Json(name = "dropAt")
     val dropAt: java.time.OffsetDateTime,
@@ -137,8 +137,8 @@ data class ListWholesaleDropsItem (
     @Json(name = "endsAt")
     val endsAt: java.time.OffsetDateTime? = null,
 
-    @Json(name = "eventId")
-    val eventId: kotlin.String? = null,
+    @Json(name = "supplierName")
+    val supplierName: kotlin.String? = null,
 
     @Json(name = "coverImageUrl")
     val coverImageUrl: kotlin.String? = null,
@@ -154,9 +154,6 @@ data class ListWholesaleDropsItem (
 
     @Json(name = "unitsPurchased")
     val unitsPurchased: java.math.BigDecimal? = null,
-
-    @Json(name = "supplierName")
-    val supplierName: kotlin.String? = null,
 
     @Json(name = "poReference")
     val poReference: kotlin.String? = null,
@@ -190,6 +187,9 @@ data class ListWholesaleDropsItem (
 
     @Json(name = "liveStreamId")
     val liveStreamId: kotlin.String? = null,
+
+    @Json(name = "eventId")
+    val eventId: kotlin.String? = null,
 
     @Json(name = "spatialDropId")
     val spatialDropId: kotlin.String? = null,

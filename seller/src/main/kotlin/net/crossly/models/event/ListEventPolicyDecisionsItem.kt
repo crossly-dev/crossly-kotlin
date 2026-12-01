@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -139,11 +139,11 @@ data class ListEventPolicyDecisionsItem (
     /**
      * 
      *
-     * Values: IMPORTED,CROSSLY,OTHER_TOOL,APP_MANAGED,UNTRACKED
+     * Values: CROSSLY,IMPORTED,OTHER_TOOL,APP_MANAGED,UNTRACKED
      */
     enum class Ownership(val value: kotlin.String) {
-        @Json(name = "imported") IMPORTED("imported"),
         @Json(name = "crossly") CROSSLY("crossly"),
+        @Json(name = "imported") IMPORTED("imported"),
         @Json(name = "other_tool") OTHER_TOOL("other_tool"),
         @Json(name = "app_managed") APP_MANAGED("app_managed"),
         @Json(name = "untracked") UNTRACKED("untracked");
@@ -151,60 +151,60 @@ data class ListEventPolicyDecisionsItem (
     /**
      * 
      *
-     * Values: RECORD,IGNORE,REVIEW,MARK_ENDED,NOTIFY,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,IMPORT,APPLY,APPLY_AND_RESTOCK
+     * Values: RECORD,IGNORE,NOTIFY,REVIEW,MARK_ENDED,IMPORT,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,APPLY,APPLY_AND_RESTOCK
      */
     enum class Action(val value: kotlin.String) {
         @Json(name = "record") RECORD("record"),
         @Json(name = "ignore") IGNORE("ignore"),
+        @Json(name = "notify") NOTIFY("notify"),
         @Json(name = "review") REVIEW("review"),
         @Json(name = "mark_ended") MARK_ENDED("mark_ended"),
-        @Json(name = "notify") NOTIFY("notify"),
+        @Json(name = "import") IMPORT("import"),
         @Json(name = "record_and_delist") RECORD_AND_DELIST("record_and_delist"),
         @Json(name = "import_and_record") IMPORT_AND_RECORD("import_and_record"),
         @Json(name = "mark_ended_and_delist") MARK_ENDED_AND_DELIST("mark_ended_and_delist"),
-        @Json(name = "import") IMPORT("import"),
         @Json(name = "apply") APPLY("apply"),
         @Json(name = "apply_and_restock") APPLY_AND_RESTOCK("apply_and_restock");
     }
     /**
      * 
      *
-     * Values: RECORD,IGNORE,REVIEW,MARK_ENDED,NOTIFY,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,IMPORT,APPLY,APPLY_AND_RESTOCK
+     * Values: RECORD,IGNORE,NOTIFY,REVIEW,MARK_ENDED,IMPORT,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,APPLY,APPLY_AND_RESTOCK
      */
     enum class RequestedAction(val value: kotlin.String) {
         @Json(name = "record") RECORD("record"),
         @Json(name = "ignore") IGNORE("ignore"),
+        @Json(name = "notify") NOTIFY("notify"),
         @Json(name = "review") REVIEW("review"),
         @Json(name = "mark_ended") MARK_ENDED("mark_ended"),
-        @Json(name = "notify") NOTIFY("notify"),
+        @Json(name = "import") IMPORT("import"),
         @Json(name = "record_and_delist") RECORD_AND_DELIST("record_and_delist"),
         @Json(name = "import_and_record") IMPORT_AND_RECORD("import_and_record"),
         @Json(name = "mark_ended_and_delist") MARK_ENDED_AND_DELIST("mark_ended_and_delist"),
-        @Json(name = "import") IMPORT("import"),
         @Json(name = "apply") APPLY("apply"),
         @Json(name = "apply_and_restock") APPLY_AND_RESTOCK("apply_and_restock");
     }
     /**
      * 
      *
-     * Values: DEFAULT,PLATFORM,APP,GLOBAL
+     * Values: DEFAULT,APP,PLATFORM,GLOBAL
      */
     enum class Scope(val value: kotlin.String) {
         @Json(name = "default") DEFAULT("default"),
-        @Json(name = "platform") PLATFORM("platform"),
         @Json(name = "app") APP("app"),
+        @Json(name = "platform") PLATFORM("platform"),
         @Json(name = "global") GLOBAL("global");
     }
     /**
      * 
      *
-     * Values: SKIPPED,FAILED,REVIEW,DONE
+     * Values: SKIPPED,FAILED,DONE,REVIEW
      */
     enum class Outcome(val value: kotlin.String) {
         @Json(name = "skipped") SKIPPED("skipped"),
         @Json(name = "failed") FAILED("failed"),
-        @Json(name = "review") REVIEW("review"),
-        @Json(name = "done") DONE("done");
+        @Json(name = "done") DONE("done"),
+        @Json(name = "review") REVIEW("review");
     }
 }
 

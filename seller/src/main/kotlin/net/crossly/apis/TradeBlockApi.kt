@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,8 +23,12 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.trade.CreateTradeBlockEvolutionClaimResponse
+import net.crossly.models.trade.CreateTradeBlockEvolutionRecipeRequest
 import net.crossly.models.trade.CreateTradeBlockEvolutionRecipeResponse
+import net.crossly.models.trade.CreateTradeBlockOfferRespondRequest
 import net.crossly.models.trade.CreateTradeBlockOfferRespondResponse
+import net.crossly.models.trade.CreateTradeBlockPostOfferRequest
+import net.crossly.models.trade.CreateTradeBlockSetRecipeRequest
 import net.crossly.models.trade.CreateTradeBlockSetRecipeResponse
 import net.crossly.models.common.Error
 import net.crossly.models.trade.GetTradeBlockEvolutionResponse
@@ -130,6 +134,7 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
     * 
+    * @param createTradeBlockEvolutionRecipeRequest  
     * @return CreateTradeBlockEvolutionRecipeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -139,8 +144,8 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTradeBlockEvolutionRecipe() : CreateTradeBlockEvolutionRecipeResponse {
-        val localVarResponse = createTradeBlockEvolutionRecipeWithHttpInfo()
+    fun createTradeBlockEvolutionRecipe(createTradeBlockEvolutionRecipeRequest: CreateTradeBlockEvolutionRecipeRequest) : CreateTradeBlockEvolutionRecipeResponse {
+        val localVarResponse = createTradeBlockEvolutionRecipeWithHttpInfo(createTradeBlockEvolutionRecipeRequest = createTradeBlockEvolutionRecipeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTradeBlockEvolutionRecipeResponse
@@ -160,16 +165,17 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
     * 
+    * @param createTradeBlockEvolutionRecipeRequest  
     * @return ApiResponse<CreateTradeBlockEvolutionRecipeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTradeBlockEvolutionRecipeWithHttpInfo() : ApiResponse<CreateTradeBlockEvolutionRecipeResponse?> {
-        val localVariableConfig = createTradeBlockEvolutionRecipeRequestConfig()
+    fun createTradeBlockEvolutionRecipeWithHttpInfo(createTradeBlockEvolutionRecipeRequest: CreateTradeBlockEvolutionRecipeRequest) : ApiResponse<CreateTradeBlockEvolutionRecipeResponse?> {
+        val localVariableConfig = createTradeBlockEvolutionRecipeRequestConfig(createTradeBlockEvolutionRecipeRequest = createTradeBlockEvolutionRecipeRequest)
 
-        return request<Unit, CreateTradeBlockEvolutionRecipeResponse>(
+        return request<CreateTradeBlockEvolutionRecipeRequest, CreateTradeBlockEvolutionRecipeResponse>(
             localVariableConfig
         )
     }
@@ -177,12 +183,14 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createTradeBlockEvolutionRecipe
     *
+    * @param createTradeBlockEvolutionRecipeRequest  
     * @return RequestConfig
     */
-    fun createTradeBlockEvolutionRecipeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTradeBlockEvolutionRecipeRequestConfig(createTradeBlockEvolutionRecipeRequest: CreateTradeBlockEvolutionRecipeRequest) : RequestConfig<CreateTradeBlockEvolutionRecipeRequest> {
+        val localVariableBody = createTradeBlockEvolutionRecipeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -198,6 +206,7 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Accept, decline, counter, or withdraw a Trade Block offer.
     * 
     * @param id  
+    * @param createTradeBlockOfferRespondRequest  
     * @return CreateTradeBlockOfferRespondResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -207,8 +216,8 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTradeBlockOfferRespond(id: kotlin.String) : CreateTradeBlockOfferRespondResponse {
-        val localVarResponse = createTradeBlockOfferRespondWithHttpInfo(id = id)
+    fun createTradeBlockOfferRespond(id: kotlin.String, createTradeBlockOfferRespondRequest: CreateTradeBlockOfferRespondRequest) : CreateTradeBlockOfferRespondResponse {
+        val localVarResponse = createTradeBlockOfferRespondWithHttpInfo(id = id, createTradeBlockOfferRespondRequest = createTradeBlockOfferRespondRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTradeBlockOfferRespondResponse
@@ -229,16 +238,17 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Accept, decline, counter, or withdraw a Trade Block offer.
     * 
     * @param id  
+    * @param createTradeBlockOfferRespondRequest  
     * @return ApiResponse<CreateTradeBlockOfferRespondResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTradeBlockOfferRespondWithHttpInfo(id: kotlin.String) : ApiResponse<CreateTradeBlockOfferRespondResponse?> {
-        val localVariableConfig = createTradeBlockOfferRespondRequestConfig(id = id)
+    fun createTradeBlockOfferRespondWithHttpInfo(id: kotlin.String, createTradeBlockOfferRespondRequest: CreateTradeBlockOfferRespondRequest) : ApiResponse<CreateTradeBlockOfferRespondResponse?> {
+        val localVariableConfig = createTradeBlockOfferRespondRequestConfig(id = id, createTradeBlockOfferRespondRequest = createTradeBlockOfferRespondRequest)
 
-        return request<Unit, CreateTradeBlockOfferRespondResponse>(
+        return request<CreateTradeBlockOfferRespondRequest, CreateTradeBlockOfferRespondResponse>(
             localVariableConfig
         )
     }
@@ -247,12 +257,14 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createTradeBlockOfferRespond
     *
     * @param id  
+    * @param createTradeBlockOfferRespondRequest  
     * @return RequestConfig
     */
-    fun createTradeBlockOfferRespondRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTradeBlockOfferRespondRequestConfig(id: kotlin.String, createTradeBlockOfferRespondRequest: CreateTradeBlockOfferRespondRequest) : RequestConfig<CreateTradeBlockOfferRespondRequest> {
+        val localVariableBody = createTradeBlockOfferRespondRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -338,6 +350,7 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Respond to a post with a concrete swap: items on each side (0..N), optional cash.
     * 
     * @param id  
+    * @param createTradeBlockPostOfferRequest  
     * @return IdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -347,8 +360,8 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTradeBlockPostOffer(id: kotlin.String) : IdResponse {
-        val localVarResponse = createTradeBlockPostOfferWithHttpInfo(id = id)
+    fun createTradeBlockPostOffer(id: kotlin.String, createTradeBlockPostOfferRequest: CreateTradeBlockPostOfferRequest) : IdResponse {
+        val localVarResponse = createTradeBlockPostOfferWithHttpInfo(id = id, createTradeBlockPostOfferRequest = createTradeBlockPostOfferRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as IdResponse
@@ -369,16 +382,17 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Respond to a post with a concrete swap: items on each side (0..N), optional cash.
     * 
     * @param id  
+    * @param createTradeBlockPostOfferRequest  
     * @return ApiResponse<IdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTradeBlockPostOfferWithHttpInfo(id: kotlin.String) : ApiResponse<IdResponse?> {
-        val localVariableConfig = createTradeBlockPostOfferRequestConfig(id = id)
+    fun createTradeBlockPostOfferWithHttpInfo(id: kotlin.String, createTradeBlockPostOfferRequest: CreateTradeBlockPostOfferRequest) : ApiResponse<IdResponse?> {
+        val localVariableConfig = createTradeBlockPostOfferRequestConfig(id = id, createTradeBlockPostOfferRequest = createTradeBlockPostOfferRequest)
 
-        return request<Unit, IdResponse>(
+        return request<CreateTradeBlockPostOfferRequest, IdResponse>(
             localVariableConfig
         )
     }
@@ -387,12 +401,14 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createTradeBlockPostOffer
     *
     * @param id  
+    * @param createTradeBlockPostOfferRequest  
     * @return RequestConfig
     */
-    fun createTradeBlockPostOfferRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTradeBlockPostOfferRequestConfig(id: kotlin.String, createTradeBlockPostOfferRequest: CreateTradeBlockPostOfferRequest) : RequestConfig<CreateTradeBlockPostOfferRequest> {
+        val localVariableBody = createTradeBlockPostOfferRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -407,6 +423,7 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
     * 
+    * @param createTradeBlockSetRecipeRequest  
     * @return CreateTradeBlockSetRecipeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -416,8 +433,8 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTradeBlockSetRecipe() : CreateTradeBlockSetRecipeResponse {
-        val localVarResponse = createTradeBlockSetRecipeWithHttpInfo()
+    fun createTradeBlockSetRecipe(createTradeBlockSetRecipeRequest: CreateTradeBlockSetRecipeRequest) : CreateTradeBlockSetRecipeResponse {
+        val localVarResponse = createTradeBlockSetRecipeWithHttpInfo(createTradeBlockSetRecipeRequest = createTradeBlockSetRecipeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTradeBlockSetRecipeResponse
@@ -437,16 +454,17 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
     * 
+    * @param createTradeBlockSetRecipeRequest  
     * @return ApiResponse<CreateTradeBlockSetRecipeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTradeBlockSetRecipeWithHttpInfo() : ApiResponse<CreateTradeBlockSetRecipeResponse?> {
-        val localVariableConfig = createTradeBlockSetRecipeRequestConfig()
+    fun createTradeBlockSetRecipeWithHttpInfo(createTradeBlockSetRecipeRequest: CreateTradeBlockSetRecipeRequest) : ApiResponse<CreateTradeBlockSetRecipeResponse?> {
+        val localVariableConfig = createTradeBlockSetRecipeRequestConfig(createTradeBlockSetRecipeRequest = createTradeBlockSetRecipeRequest)
 
-        return request<Unit, CreateTradeBlockSetRecipeResponse>(
+        return request<CreateTradeBlockSetRecipeRequest, CreateTradeBlockSetRecipeResponse>(
             localVariableConfig
         )
     }
@@ -454,12 +472,14 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createTradeBlockSetRecipe
     *
+    * @param createTradeBlockSetRecipeRequest  
     * @return RequestConfig
     */
-    fun createTradeBlockSetRecipeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTradeBlockSetRecipeRequestConfig(createTradeBlockSetRecipeRequest: CreateTradeBlockSetRecipeRequest) : RequestConfig<CreateTradeBlockSetRecipeRequest> {
+        val localVariableBody = createTradeBlockSetRecipeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -566,7 +586,7 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getTradeBlockPost(kind: Kind_getTradeBlockPost?, categorySlug: kotlin.String?, brand: kotlin.String?, model: kotlin.String?, q: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?) : GetTradeBlockPostResponse {
+    fun getTradeBlockPost(kind: Kind_getTradeBlockPost? = null, categorySlug: kotlin.String? = null, brand: kotlin.String? = null, model: kotlin.String? = null, q: kotlin.String? = null, limit: kotlin.Int? = null, offset: kotlin.Int? = null) : GetTradeBlockPostResponse {
         val localVarResponse = getTradeBlockPostWithHttpInfo(kind = kind, categorySlug = categorySlug, brand = brand, model = model, q = q, limit = limit, offset = offset)
 
         return when (localVarResponse.responseType) {
@@ -600,7 +620,7 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getTradeBlockPostWithHttpInfo(kind: Kind_getTradeBlockPost?, categorySlug: kotlin.String?, brand: kotlin.String?, model: kotlin.String?, q: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?) : ApiResponse<GetTradeBlockPostResponse?> {
+    fun getTradeBlockPostWithHttpInfo(kind: Kind_getTradeBlockPost? = null, categorySlug: kotlin.String? = null, brand: kotlin.String? = null, model: kotlin.String? = null, q: kotlin.String? = null, limit: kotlin.Int? = null, offset: kotlin.Int? = null) : ApiResponse<GetTradeBlockPostResponse?> {
         val localVariableConfig = getTradeBlockPostRequestConfig(kind = kind, categorySlug = categorySlug, brand = brand, model = model, q = q, limit = limit, offset = offset)
 
         return request<Unit, GetTradeBlockPostResponse>(
@@ -620,7 +640,7 @@ class TradeBlockApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @param offset  (optional, default to 0)
     * @return RequestConfig
     */
-    fun getTradeBlockPostRequestConfig(kind: Kind_getTradeBlockPost?, categorySlug: kotlin.String?, brand: kotlin.String?, model: kotlin.String?, q: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?) : RequestConfig<Unit> {
+    fun getTradeBlockPostRequestConfig(kind: Kind_getTradeBlockPost? = null, categorySlug: kotlin.String? = null, brand: kotlin.String? = null, model: kotlin.String? = null, q: kotlin.String? = null, limit: kotlin.Int? = null, offset: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {

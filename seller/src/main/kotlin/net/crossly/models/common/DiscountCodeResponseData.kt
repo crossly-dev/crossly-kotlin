@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -40,9 +40,9 @@ import com.squareup.moshi.Json
  * @param name 
  * @param expiresAt 
  * @param storefrontId 
- * @param batchId 
  * @param kind 
  * @param sellerUserId 
+ * @param batchId 
  * @param startsAt 
  * @param percentOffBps 
  * @param fixedOffCents 
@@ -96,14 +96,14 @@ data class DiscountCodeResponseData (
     @Json(name = "storefrontId")
     val storefrontId: kotlin.String? = null,
 
-    @Json(name = "batchId")
-    val batchId: kotlin.String? = null,
-
     @Json(name = "kind")
     val kind: kotlin.String? = null,
 
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String? = null,
+
+    @Json(name = "batchId")
+    val batchId: kotlin.String? = null,
 
     @Json(name = "startsAt")
     val startsAt: java.time.OffsetDateTime? = null,

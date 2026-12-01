@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,8 +22,10 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.creator.CreateCreatorExperienceKeyRequest
 import net.crossly.models.creator.CreateCreatorExperienceKeyResponse
 import net.crossly.models.creator.CreateCreatorExperienceKeyResponseN201
+import net.crossly.models.creator.CreateCreatorExperienceKeyRotateRequest
 import net.crossly.models.creator.CreateCreatorExperienceKeyRotateResponse
 import net.crossly.models.creator.CreateCreatorExperienceKeyRotateResponseN201
 import net.crossly.models.creator.DeleteCreatorExperienceKeyResponse
@@ -57,6 +59,7 @@ class CreatorApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
     * 
+    * @param createCreatorExperienceKeyRequest  (optional)
     * @return CreateCreatorExperienceKeyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -66,8 +69,8 @@ class CreatorApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorExperienceKey() : CreateCreatorExperienceKeyResponse {
-        val localVarResponse = createCreatorExperienceKeyWithHttpInfo()
+    fun createCreatorExperienceKey(createCreatorExperienceKeyRequest: CreateCreatorExperienceKeyRequest? = null) : CreateCreatorExperienceKeyResponse {
+        val localVarResponse = createCreatorExperienceKeyWithHttpInfo(createCreatorExperienceKeyRequest = createCreatorExperienceKeyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCreatorExperienceKeyResponse
@@ -87,16 +90,17 @@ class CreatorApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Issue an experience API key for a back-end or CI: name, creator scopes (worlds:*, items:write — only ones your token holds), an IP allowlist (CIDRs; 0.0.0.0/0 + ::/0 for anywhere), optional experienceIds and expiresInDays. The token is in the response ONCE.
     * 
+    * @param createCreatorExperienceKeyRequest  (optional)
     * @return ApiResponse<CreateCreatorExperienceKeyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorExperienceKeyWithHttpInfo() : ApiResponse<CreateCreatorExperienceKeyResponse?> {
-        val localVariableConfig = createCreatorExperienceKeyRequestConfig()
+    fun createCreatorExperienceKeyWithHttpInfo(createCreatorExperienceKeyRequest: CreateCreatorExperienceKeyRequest? = null) : ApiResponse<CreateCreatorExperienceKeyResponse?> {
+        val localVariableConfig = createCreatorExperienceKeyRequestConfig(createCreatorExperienceKeyRequest = createCreatorExperienceKeyRequest)
 
-        return request<Unit, CreateCreatorExperienceKeyResponse>(
+        return request<CreateCreatorExperienceKeyRequest, CreateCreatorExperienceKeyResponse>(
             localVariableConfig
         )
     }
@@ -104,12 +108,14 @@ class CreatorApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createCreatorExperienceKey
     *
+    * @param createCreatorExperienceKeyRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorExperienceKeyRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorExperienceKeyRequestConfig(createCreatorExperienceKeyRequest: CreateCreatorExperienceKeyRequest? = null) : RequestConfig<CreateCreatorExperienceKeyRequest> {
+        val localVariableBody = createCreatorExperienceKeyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -125,6 +131,7 @@ class CreatorApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 &#x3D; revoke now, max 168).
     * 
     * @param id  
+    * @param createCreatorExperienceKeyRotateRequest  (optional)
     * @return CreateCreatorExperienceKeyRotateResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -134,8 +141,8 @@ class CreatorApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorExperienceKeyRotate(id: kotlin.String) : CreateCreatorExperienceKeyRotateResponse {
-        val localVarResponse = createCreatorExperienceKeyRotateWithHttpInfo(id = id)
+    fun createCreatorExperienceKeyRotate(id: kotlin.String, createCreatorExperienceKeyRotateRequest: CreateCreatorExperienceKeyRotateRequest? = null) : CreateCreatorExperienceKeyRotateResponse {
+        val localVarResponse = createCreatorExperienceKeyRotateWithHttpInfo(id = id, createCreatorExperienceKeyRotateRequest = createCreatorExperienceKeyRotateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCreatorExperienceKeyRotateResponse
@@ -156,16 +163,17 @@ class CreatorApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Rotate a key: a replacement with the same settings (its token shown ONCE); the old key keeps working for overlapHours (default 24, 0 &#x3D; revoke now, max 168).
     * 
     * @param id  
+    * @param createCreatorExperienceKeyRotateRequest  (optional)
     * @return ApiResponse<CreateCreatorExperienceKeyRotateResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorExperienceKeyRotateWithHttpInfo(id: kotlin.String) : ApiResponse<CreateCreatorExperienceKeyRotateResponse?> {
-        val localVariableConfig = createCreatorExperienceKeyRotateRequestConfig(id = id)
+    fun createCreatorExperienceKeyRotateWithHttpInfo(id: kotlin.String, createCreatorExperienceKeyRotateRequest: CreateCreatorExperienceKeyRotateRequest? = null) : ApiResponse<CreateCreatorExperienceKeyRotateResponse?> {
+        val localVariableConfig = createCreatorExperienceKeyRotateRequestConfig(id = id, createCreatorExperienceKeyRotateRequest = createCreatorExperienceKeyRotateRequest)
 
-        return request<Unit, CreateCreatorExperienceKeyRotateResponse>(
+        return request<CreateCreatorExperienceKeyRotateRequest, CreateCreatorExperienceKeyRotateResponse>(
             localVariableConfig
         )
     }
@@ -174,12 +182,14 @@ class CreatorApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation createCreatorExperienceKeyRotate
     *
     * @param id  
+    * @param createCreatorExperienceKeyRotateRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorExperienceKeyRotateRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorExperienceKeyRotateRequestConfig(id: kotlin.String, createCreatorExperienceKeyRotateRequest: CreateCreatorExperienceKeyRotateRequest? = null) : RequestConfig<CreateCreatorExperienceKeyRotateRequest> {
+        val localVariableBody = createCreatorExperienceKeyRotateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -331,6 +341,8 @@ class CreatorApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Your experience API keys, newest first (never the secret). ?includeRevoked&#x3D;true for the history; ?experienceId&#x3D; for the keys that reach one game (a game&#39;s own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;.
     * 
+    * @param includeRevoked  (optional)
+    * @param experienceId  (optional)
     * @return ListCreatorExperienceKeysResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -340,8 +352,8 @@ class CreatorApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCreatorExperienceKeys() : ListCreatorExperienceKeysResponse {
-        val localVarResponse = listCreatorExperienceKeysWithHttpInfo()
+    fun listCreatorExperienceKeys(includeRevoked: kotlin.Boolean? = null, experienceId: kotlin.String? = null) : ListCreatorExperienceKeysResponse {
+        val localVarResponse = listCreatorExperienceKeysWithHttpInfo(includeRevoked = includeRevoked, experienceId = experienceId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCreatorExperienceKeysResponse
@@ -361,14 +373,16 @@ class CreatorApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Your experience API keys, newest first (never the secret). ?includeRevoked&#x3D;true for the history; ?experienceId&#x3D; for the keys that reach one game (a game&#39;s own keys are narrowed to it alone). Cursor-paged: pass pagination.nextCursor back as ?cursor&#x3D;.
     * 
+    * @param includeRevoked  (optional)
+    * @param experienceId  (optional)
     * @return ApiResponse<ListCreatorExperienceKeysResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCreatorExperienceKeysWithHttpInfo() : ApiResponse<ListCreatorExperienceKeysResponse?> {
-        val localVariableConfig = listCreatorExperienceKeysRequestConfig()
+    fun listCreatorExperienceKeysWithHttpInfo(includeRevoked: kotlin.Boolean? = null, experienceId: kotlin.String? = null) : ApiResponse<ListCreatorExperienceKeysResponse?> {
+        val localVariableConfig = listCreatorExperienceKeysRequestConfig(includeRevoked = includeRevoked, experienceId = experienceId)
 
         return request<Unit, ListCreatorExperienceKeysResponse>(
             localVariableConfig
@@ -378,11 +392,21 @@ class CreatorApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation listCreatorExperienceKeys
     *
+    * @param includeRevoked  (optional)
+    * @param experienceId  (optional)
     * @return RequestConfig
     */
-    fun listCreatorExperienceKeysRequestConfig() : RequestConfig<Unit> {
+    fun listCreatorExperienceKeysRequestConfig(includeRevoked: kotlin.Boolean? = null, experienceId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (includeRevoked != null) {
+                    put("includeRevoked", listOf(includeRevoked.toString()))
+                }
+                if (experienceId != null) {
+                    put("experienceId", listOf(experienceId.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 

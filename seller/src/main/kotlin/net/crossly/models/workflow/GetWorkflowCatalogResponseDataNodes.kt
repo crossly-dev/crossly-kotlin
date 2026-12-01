@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -131,27 +131,27 @@ data class GetWorkflowCatalogResponseDataNodes (
     /**
      * 
      *
-     * Values: DATA,LISTINGS,INVENTORY,ORDERS,SHIPPING,ACCOUNT,OFFERS,SALES,INBOX,STOREFRONT,NOTIFY,FLOW,TRIGGERS,PRICING,SOCIAL,AI,MONEY,INTEGRATIONS,LOOKUP
+     * Values: DATA,SALES,LISTINGS,STOREFRONT,INVENTORY,ORDERS,SHIPPING,ACCOUNT,OFFERS,INBOX,NOTIFY,INTEGRATIONS,FLOW,TRIGGERS,PRICING,SOCIAL,AI,MONEY,LOOKUP
      */
     enum class Group(val value: kotlin.String) {
         @Json(name = "data") DATA("data"),
+        @Json(name = "sales") SALES("sales"),
         @Json(name = "listings") LISTINGS("listings"),
+        @Json(name = "storefront") STOREFRONT("storefront"),
         @Json(name = "inventory") INVENTORY("inventory"),
         @Json(name = "orders") ORDERS("orders"),
         @Json(name = "shipping") SHIPPING("shipping"),
         @Json(name = "account") ACCOUNT("account"),
         @Json(name = "offers") OFFERS("offers"),
-        @Json(name = "sales") SALES("sales"),
         @Json(name = "inbox") INBOX("inbox"),
-        @Json(name = "storefront") STOREFRONT("storefront"),
         @Json(name = "notify") NOTIFY("notify"),
+        @Json(name = "integrations") INTEGRATIONS("integrations"),
         @Json(name = "flow") FLOW("flow"),
         @Json(name = "triggers") TRIGGERS("triggers"),
         @Json(name = "pricing") PRICING("pricing"),
         @Json(name = "social") SOCIAL("social"),
         @Json(name = "ai") AI("ai"),
         @Json(name = "money") MONEY("money"),
-        @Json(name = "integrations") INTEGRATIONS("integrations"),
         @Json(name = "lookup") LOOKUP("lookup");
     }
     /**
@@ -187,11 +187,11 @@ data class GetWorkflowCatalogResponseDataNodes (
     /**
      * Shown in the picker but not yet runnable (a capture or an approval is missing).
      *
-     * Values: READY,BETA
+     * Values: BETA,READY
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "ready") READY("ready"),
-        @Json(name = "beta") BETA("beta");
+        @Json(name = "beta") BETA("beta"),
+        @Json(name = "ready") READY("ready");
     }
 }
 

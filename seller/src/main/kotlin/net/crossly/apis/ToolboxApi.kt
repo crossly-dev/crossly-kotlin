@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,7 +22,10 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.toolbox.CreateToolboxAssetRequest
+import net.crossly.models.toolbox.CreateToolboxAssetUseRequest
 import net.crossly.models.toolbox.CreateToolboxAssetUseResponse
+import net.crossly.models.toolbox.CreateToolboxAssetVersionRequest
 import net.crossly.models.world.CreateWorldMeReceiptRefundResponse
 import net.crossly.models.spatial.DeleteSpatialSceneGrantResponse
 import net.crossly.models.common.Error
@@ -33,8 +36,11 @@ import net.crossly.models.toolbox.ListToolboxAssetsResponse
 import net.crossly.models.toolbox.ListToolboxLibraryResponse
 import net.crossly.models.toolbox.ListToolboxMineResponse
 import net.crossly.models.toolbox.ListToolboxSalesResponse
+import net.crossly.models.common.ReasonRequest2
 import net.crossly.models.common.ToolboxAssetResponse
+import net.crossly.models.toolbox.UpdateToolboxAssetRatingMineRequest
 import net.crossly.models.toolbox.UpdateToolboxAssetRatingMineResponse
+import net.crossly.models.toolbox.UpdateToolboxAssetRequest
 
 import com.squareup.moshi.Json
 
@@ -62,6 +68,7 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
     * 
+    * @param createToolboxAssetRequest  (optional)
     * @return ToolboxAssetResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -71,8 +78,8 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createToolboxAsset() : ToolboxAssetResponse {
-        val localVarResponse = createToolboxAssetWithHttpInfo()
+    fun createToolboxAsset(createToolboxAssetRequest: CreateToolboxAssetRequest? = null) : ToolboxAssetResponse {
+        val localVarResponse = createToolboxAssetWithHttpInfo(createToolboxAssetRequest = createToolboxAssetRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ToolboxAssetResponse
@@ -92,16 +99,17 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
     * 
+    * @param createToolboxAssetRequest  (optional)
     * @return ApiResponse<ToolboxAssetResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createToolboxAssetWithHttpInfo() : ApiResponse<ToolboxAssetResponse?> {
-        val localVariableConfig = createToolboxAssetRequestConfig()
+    fun createToolboxAssetWithHttpInfo(createToolboxAssetRequest: CreateToolboxAssetRequest? = null) : ApiResponse<ToolboxAssetResponse?> {
+        val localVariableConfig = createToolboxAssetRequestConfig(createToolboxAssetRequest = createToolboxAssetRequest)
 
-        return request<Unit, ToolboxAssetResponse>(
+        return request<CreateToolboxAssetRequest, ToolboxAssetResponse>(
             localVariableConfig
         )
     }
@@ -109,12 +117,14 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createToolboxAsset
     *
+    * @param createToolboxAssetRequest  (optional)
     * @return RequestConfig
     */
-    fun createToolboxAssetRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createToolboxAssetRequestConfig(createToolboxAssetRequest: CreateToolboxAssetRequest? = null) : RequestConfig<CreateToolboxAssetRequest> {
+        val localVariableBody = createToolboxAssetRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -270,6 +280,7 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:true also inserts them into the place&#39;s live session. Paid assets need the experience owner&#39;s licence.
     * 
     * @param assetId  
+    * @param createToolboxAssetUseRequest  (optional)
     * @return CreateToolboxAssetUseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -279,8 +290,8 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createToolboxAssetUse(assetId: kotlin.String) : CreateToolboxAssetUseResponse {
-        val localVarResponse = createToolboxAssetUseWithHttpInfo(assetId = assetId)
+    fun createToolboxAssetUse(assetId: kotlin.String, createToolboxAssetUseRequest: CreateToolboxAssetUseRequest? = null) : CreateToolboxAssetUseResponse {
+        val localVarResponse = createToolboxAssetUseWithHttpInfo(assetId = assetId, createToolboxAssetUseRequest = createToolboxAssetUseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateToolboxAssetUseResponse
@@ -301,16 +312,17 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:true also inserts them into the place&#39;s live session. Paid assets need the experience owner&#39;s licence.
     * 
     * @param assetId  
+    * @param createToolboxAssetUseRequest  (optional)
     * @return ApiResponse<CreateToolboxAssetUseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createToolboxAssetUseWithHttpInfo(assetId: kotlin.String) : ApiResponse<CreateToolboxAssetUseResponse?> {
-        val localVariableConfig = createToolboxAssetUseRequestConfig(assetId = assetId)
+    fun createToolboxAssetUseWithHttpInfo(assetId: kotlin.String, createToolboxAssetUseRequest: CreateToolboxAssetUseRequest? = null) : ApiResponse<CreateToolboxAssetUseResponse?> {
+        val localVariableConfig = createToolboxAssetUseRequestConfig(assetId = assetId, createToolboxAssetUseRequest = createToolboxAssetUseRequest)
 
-        return request<Unit, CreateToolboxAssetUseResponse>(
+        return request<CreateToolboxAssetUseRequest, CreateToolboxAssetUseResponse>(
             localVariableConfig
         )
     }
@@ -319,12 +331,14 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation createToolboxAssetUse
     *
     * @param assetId  
+    * @param createToolboxAssetUseRequest  (optional)
     * @return RequestConfig
     */
-    fun createToolboxAssetUseRequestConfig(assetId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createToolboxAssetUseRequestConfig(assetId: kotlin.String, createToolboxAssetUseRequest: CreateToolboxAssetUseRequest? = null) : RequestConfig<CreateToolboxAssetUseRequest> {
+        val localVariableBody = createToolboxAssetUseRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -340,6 +354,7 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * A new version (reviewed); the live one keeps serving until it is approved.
     * 
     * @param assetId  
+    * @param createToolboxAssetVersionRequest  (optional)
     * @return ToolboxAssetResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -349,8 +364,8 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createToolboxAssetVersion(assetId: kotlin.String) : ToolboxAssetResponse {
-        val localVarResponse = createToolboxAssetVersionWithHttpInfo(assetId = assetId)
+    fun createToolboxAssetVersion(assetId: kotlin.String, createToolboxAssetVersionRequest: CreateToolboxAssetVersionRequest? = null) : ToolboxAssetResponse {
+        val localVarResponse = createToolboxAssetVersionWithHttpInfo(assetId = assetId, createToolboxAssetVersionRequest = createToolboxAssetVersionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ToolboxAssetResponse
@@ -371,16 +386,17 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * A new version (reviewed); the live one keeps serving until it is approved.
     * 
     * @param assetId  
+    * @param createToolboxAssetVersionRequest  (optional)
     * @return ApiResponse<ToolboxAssetResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createToolboxAssetVersionWithHttpInfo(assetId: kotlin.String) : ApiResponse<ToolboxAssetResponse?> {
-        val localVariableConfig = createToolboxAssetVersionRequestConfig(assetId = assetId)
+    fun createToolboxAssetVersionWithHttpInfo(assetId: kotlin.String, createToolboxAssetVersionRequest: CreateToolboxAssetVersionRequest? = null) : ApiResponse<ToolboxAssetResponse?> {
+        val localVariableConfig = createToolboxAssetVersionRequestConfig(assetId = assetId, createToolboxAssetVersionRequest = createToolboxAssetVersionRequest)
 
-        return request<Unit, ToolboxAssetResponse>(
+        return request<CreateToolboxAssetVersionRequest, ToolboxAssetResponse>(
             localVariableConfig
         )
     }
@@ -389,12 +405,14 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation createToolboxAssetVersion
     *
     * @param assetId  
+    * @param createToolboxAssetVersionRequest  (optional)
     * @return RequestConfig
     */
-    fun createToolboxAssetVersionRequestConfig(assetId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createToolboxAssetVersionRequestConfig(assetId: kotlin.String, createToolboxAssetVersionRequest: CreateToolboxAssetVersionRequest? = null) : RequestConfig<CreateToolboxAssetVersionRequest> {
+        val localVariableBody = createToolboxAssetVersionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -410,6 +428,7 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
     * 
     * @param purchaseId  
+    * @param reasonRequest2  (optional)
     * @return CreateWorldMeReceiptRefundResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -419,8 +438,8 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createToolboxPurchaseRefund(purchaseId: kotlin.String) : CreateWorldMeReceiptRefundResponse {
-        val localVarResponse = createToolboxPurchaseRefundWithHttpInfo(purchaseId = purchaseId)
+    fun createToolboxPurchaseRefund(purchaseId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : CreateWorldMeReceiptRefundResponse {
+        val localVarResponse = createToolboxPurchaseRefundWithHttpInfo(purchaseId = purchaseId, reasonRequest2 = reasonRequest2)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldMeReceiptRefundResponse
@@ -441,16 +460,17 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
     * 
     * @param purchaseId  
+    * @param reasonRequest2  (optional)
     * @return ApiResponse<CreateWorldMeReceiptRefundResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createToolboxPurchaseRefundWithHttpInfo(purchaseId: kotlin.String) : ApiResponse<CreateWorldMeReceiptRefundResponse?> {
-        val localVariableConfig = createToolboxPurchaseRefundRequestConfig(purchaseId = purchaseId)
+    fun createToolboxPurchaseRefundWithHttpInfo(purchaseId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : ApiResponse<CreateWorldMeReceiptRefundResponse?> {
+        val localVariableConfig = createToolboxPurchaseRefundRequestConfig(purchaseId = purchaseId, reasonRequest2 = reasonRequest2)
 
-        return request<Unit, CreateWorldMeReceiptRefundResponse>(
+        return request<ReasonRequest2, CreateWorldMeReceiptRefundResponse>(
             localVariableConfig
         )
     }
@@ -459,12 +479,14 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation createToolboxPurchaseRefund
     *
     * @param purchaseId  
+    * @param reasonRequest2  (optional)
     * @return RequestConfig
     */
-    fun createToolboxPurchaseRefundRequestConfig(purchaseId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createToolboxPurchaseRefundRequestConfig(purchaseId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : RequestConfig<ReasonRequest2> {
+        val localVariableBody = reasonRequest2
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -757,8 +779,50 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     }
 
     /**
+     * enum for parameter kind
+     */
+     enum class Kind_listToolboxAssets(val value: kotlin.String) {
+         @Json(name = "package") PACKAGE("package"),
+         @Json(name = "image") IMAGE("image"),
+         @Json(name = "model") MODEL("model"),
+         @Json(name = "script") SCRIPT("script"),
+         @Json(name = "sound") SOUND("sound"),
+         @Json(name = "animation") ANIMATION("animation"),
+         @Json(name = "plugin") PLUGIN("plugin"),
+         ;
+     }
+
+    /**
+     * enum for parameter price
+     */
+     enum class Price_listToolboxAssets(val value: kotlin.String) {
+         @Json(name = "free") FREE("free"),
+         @Json(name = "all") ALL("all"),
+         @Json(name = "paid") PAID("paid"),
+         ;
+     }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class Sort_listToolboxAssets(val value: kotlin.String) {
+         @Json(name = "price") PRICE("price"),
+         @Json(name = "new") NEW("new"),
+         @Json(name = "top_rated") TOP_RATED("top_rated"),
+         @Json(name = "popular") POPULAR("popular"),
+         ;
+     }
+
+    /**
     * Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#x60;owned&#x60; says whether you may insert it now.
     * 
+    * @param q  (optional)
+    * @param kind  (optional)
+    * @param price  (optional)
+    * @param sort  (optional)
+    * @param minRating  (optional)
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ListToolboxAssetsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -768,8 +832,8 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listToolboxAssets() : ListToolboxAssetsResponse {
-        val localVarResponse = listToolboxAssetsWithHttpInfo()
+    fun listToolboxAssets(q: kotlin.String? = null, kind: Kind_listToolboxAssets? = null, price: Price_listToolboxAssets? = null, sort: Sort_listToolboxAssets? = null, minRating: java.math.BigDecimal? = null, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListToolboxAssetsResponse {
+        val localVarResponse = listToolboxAssetsWithHttpInfo(q = q, kind = kind, price = price, sort = sort, minRating = minRating, cursor = cursor, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListToolboxAssetsResponse
@@ -789,14 +853,21 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#x60;owned&#x60; says whether you may insert it now.
     * 
+    * @param q  (optional)
+    * @param kind  (optional)
+    * @param price  (optional)
+    * @param sort  (optional)
+    * @param minRating  (optional)
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListToolboxAssetsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listToolboxAssetsWithHttpInfo() : ApiResponse<ListToolboxAssetsResponse?> {
-        val localVariableConfig = listToolboxAssetsRequestConfig()
+    fun listToolboxAssetsWithHttpInfo(q: kotlin.String? = null, kind: Kind_listToolboxAssets? = null, price: Price_listToolboxAssets? = null, sort: Sort_listToolboxAssets? = null, minRating: java.math.BigDecimal? = null, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListToolboxAssetsResponse?> {
+        val localVariableConfig = listToolboxAssetsRequestConfig(q = q, kind = kind, price = price, sort = sort, minRating = minRating, cursor = cursor, limit = limit)
 
         return request<Unit, ListToolboxAssetsResponse>(
             localVariableConfig
@@ -806,11 +877,41 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation listToolboxAssets
     *
+    * @param q  (optional)
+    * @param kind  (optional)
+    * @param price  (optional)
+    * @param sort  (optional)
+    * @param minRating  (optional)
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listToolboxAssetsRequestConfig() : RequestConfig<Unit> {
+    fun listToolboxAssetsRequestConfig(q: kotlin.String? = null, kind: Kind_listToolboxAssets? = null, price: Price_listToolboxAssets? = null, sort: Sort_listToolboxAssets? = null, minRating: java.math.BigDecimal? = null, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (kind != null) {
+                    put("kind", listOf(kind.toString()))
+                }
+                if (price != null) {
+                    put("price", listOf(price.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+                if (minRating != null) {
+                    put("minRating", listOf(minRating.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -960,6 +1061,8 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
     * 
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ListToolboxSalesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -969,8 +1072,8 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listToolboxSales() : ListToolboxSalesResponse {
-        val localVarResponse = listToolboxSalesWithHttpInfo()
+    fun listToolboxSales(cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListToolboxSalesResponse {
+        val localVarResponse = listToolboxSalesWithHttpInfo(cursor = cursor, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListToolboxSalesResponse
@@ -990,14 +1093,16 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
     * 
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListToolboxSalesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listToolboxSalesWithHttpInfo() : ApiResponse<ListToolboxSalesResponse?> {
-        val localVariableConfig = listToolboxSalesRequestConfig()
+    fun listToolboxSalesWithHttpInfo(cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListToolboxSalesResponse?> {
+        val localVariableConfig = listToolboxSalesRequestConfig(cursor = cursor, limit = limit)
 
         return request<Unit, ListToolboxSalesResponse>(
             localVariableConfig
@@ -1007,11 +1112,21 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation listToolboxSales
     *
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listToolboxSalesRequestConfig() : RequestConfig<Unit> {
+    fun listToolboxSalesRequestConfig(cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1028,6 +1143,7 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Edit name, description, tags, thumbnail or price.
     * 
     * @param assetId  
+    * @param updateToolboxAssetRequest  (optional)
     * @return ToolboxAssetResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1037,8 +1153,8 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateToolboxAsset(assetId: kotlin.String) : ToolboxAssetResponse {
-        val localVarResponse = updateToolboxAssetWithHttpInfo(assetId = assetId)
+    fun updateToolboxAsset(assetId: kotlin.String, updateToolboxAssetRequest: UpdateToolboxAssetRequest? = null) : ToolboxAssetResponse {
+        val localVarResponse = updateToolboxAssetWithHttpInfo(assetId = assetId, updateToolboxAssetRequest = updateToolboxAssetRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ToolboxAssetResponse
@@ -1059,16 +1175,17 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Edit name, description, tags, thumbnail or price.
     * 
     * @param assetId  
+    * @param updateToolboxAssetRequest  (optional)
     * @return ApiResponse<ToolboxAssetResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateToolboxAssetWithHttpInfo(assetId: kotlin.String) : ApiResponse<ToolboxAssetResponse?> {
-        val localVariableConfig = updateToolboxAssetRequestConfig(assetId = assetId)
+    fun updateToolboxAssetWithHttpInfo(assetId: kotlin.String, updateToolboxAssetRequest: UpdateToolboxAssetRequest? = null) : ApiResponse<ToolboxAssetResponse?> {
+        val localVariableConfig = updateToolboxAssetRequestConfig(assetId = assetId, updateToolboxAssetRequest = updateToolboxAssetRequest)
 
-        return request<Unit, ToolboxAssetResponse>(
+        return request<UpdateToolboxAssetRequest, ToolboxAssetResponse>(
             localVariableConfig
         )
     }
@@ -1077,12 +1194,14 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation updateToolboxAsset
     *
     * @param assetId  
+    * @param updateToolboxAssetRequest  (optional)
     * @return RequestConfig
     */
-    fun updateToolboxAssetRequestConfig(assetId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateToolboxAssetRequestConfig(assetId: kotlin.String, updateToolboxAssetRequest: UpdateToolboxAssetRequest? = null) : RequestConfig<UpdateToolboxAssetRequest> {
+        val localVariableBody = updateToolboxAssetRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1098,6 +1217,7 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
     * 
     * @param assetId  
+    * @param updateToolboxAssetRatingMineRequest  (optional)
     * @return UpdateToolboxAssetRatingMineResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1107,8 +1227,8 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateToolboxAssetRatingMine(assetId: kotlin.String) : UpdateToolboxAssetRatingMineResponse {
-        val localVarResponse = updateToolboxAssetRatingMineWithHttpInfo(assetId = assetId)
+    fun updateToolboxAssetRatingMine(assetId: kotlin.String, updateToolboxAssetRatingMineRequest: UpdateToolboxAssetRatingMineRequest? = null) : UpdateToolboxAssetRatingMineResponse {
+        val localVarResponse = updateToolboxAssetRatingMineWithHttpInfo(assetId = assetId, updateToolboxAssetRatingMineRequest = updateToolboxAssetRatingMineRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateToolboxAssetRatingMineResponse
@@ -1129,16 +1249,17 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
     * 
     * @param assetId  
+    * @param updateToolboxAssetRatingMineRequest  (optional)
     * @return ApiResponse<UpdateToolboxAssetRatingMineResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateToolboxAssetRatingMineWithHttpInfo(assetId: kotlin.String) : ApiResponse<UpdateToolboxAssetRatingMineResponse?> {
-        val localVariableConfig = updateToolboxAssetRatingMineRequestConfig(assetId = assetId)
+    fun updateToolboxAssetRatingMineWithHttpInfo(assetId: kotlin.String, updateToolboxAssetRatingMineRequest: UpdateToolboxAssetRatingMineRequest? = null) : ApiResponse<UpdateToolboxAssetRatingMineResponse?> {
+        val localVariableConfig = updateToolboxAssetRatingMineRequestConfig(assetId = assetId, updateToolboxAssetRatingMineRequest = updateToolboxAssetRatingMineRequest)
 
-        return request<Unit, UpdateToolboxAssetRatingMineResponse>(
+        return request<UpdateToolboxAssetRatingMineRequest, UpdateToolboxAssetRatingMineResponse>(
             localVariableConfig
         )
     }
@@ -1147,12 +1268,14 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation updateToolboxAssetRatingMine
     *
     * @param assetId  
+    * @param updateToolboxAssetRatingMineRequest  (optional)
     * @return RequestConfig
     */
-    fun updateToolboxAssetRatingMineRequestConfig(assetId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateToolboxAssetRatingMineRequestConfig(assetId: kotlin.String, updateToolboxAssetRatingMineRequest: UpdateToolboxAssetRatingMineRequest? = null) : RequestConfig<UpdateToolboxAssetRatingMineRequest> {
+        val localVariableBody = updateToolboxAssetRatingMineRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,6 +25,7 @@ import net.crossly.models.world.GetWorldStreetOwnedResponseDataFund
 import net.crossly.models.world.GetWorldStreetOwnedResponseDataTenantsItem
 import net.crossly.models.world.GetWorldStreetOwnedResponseDataThemes
 import net.crossly.models.world.GetWorldStreetOwnedResponseDataUpkeep
+import net.crossly.models.common.IdName
 import net.crossly.models.spatial.ListSpatialStreetMineItem
 import net.crossly.models.world.ListWorldDecorStreetsItem
 import net.crossly.models.common.ListingIdPriceCents
@@ -45,6 +46,7 @@ import com.squareup.moshi.Json
  * @param upkeep 
  * @param look 
  * @param fund 
+ * @param store 
  * @param theme 
  * @param listing 
  */
@@ -83,6 +85,9 @@ data class GetWorldStreetOwnedResponseData (
 
     @Json(name = "fund")
     val fund: GetWorldStreetOwnedResponseDataFund,
+
+    @Json(name = "store")
+    val store: IdName? = null,
 
     @Json(name = "theme")
     val theme: GetWorldStreetOwnedResponseData.Theme? = null,

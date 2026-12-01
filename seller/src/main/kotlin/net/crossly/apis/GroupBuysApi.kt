@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,12 +25,16 @@ import java.io.IOException
 import net.crossly.models.breaks.CreateBreakResponse
 import net.crossly.models.group.CreateGroupBuyCancelResponse
 import net.crossly.models.group.CreateGroupBuyCloseResponse
+import net.crossly.models.group.CreateGroupBuyExtendRequest
 import net.crossly.models.group.CreateGroupBuyExtendResponse
+import net.crossly.models.group.CreateGroupBuyMessageRequest
 import net.crossly.models.group.CreateGroupBuyMessageResponse
+import net.crossly.models.group.CreateGroupBuyRequest
+import net.crossly.models.live.DeleteLiveClipResponse
 import net.crossly.models.common.Error
 import net.crossly.models.group.GetGroupBuyResponse
 import net.crossly.models.group.ListGroupBuysResponse
-import net.crossly.models.group.UpdateGroupBuyResponse
+import net.crossly.models.group.UpdateGroupBuyRequest
 
 import com.squareup.moshi.Json
 
@@ -58,6 +62,7 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
     * 
+    * @param createGroupBuyRequest  
     * @return CreateBreakResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -67,8 +72,8 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createGroupBuy() : CreateBreakResponse {
-        val localVarResponse = createGroupBuyWithHttpInfo()
+    fun createGroupBuy(createGroupBuyRequest: CreateGroupBuyRequest) : CreateBreakResponse {
+        val localVarResponse = createGroupBuyWithHttpInfo(createGroupBuyRequest = createGroupBuyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBreakResponse
@@ -88,16 +93,17 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
     * 
+    * @param createGroupBuyRequest  
     * @return ApiResponse<CreateBreakResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createGroupBuyWithHttpInfo() : ApiResponse<CreateBreakResponse?> {
-        val localVariableConfig = createGroupBuyRequestConfig()
+    fun createGroupBuyWithHttpInfo(createGroupBuyRequest: CreateGroupBuyRequest) : ApiResponse<CreateBreakResponse?> {
+        val localVariableConfig = createGroupBuyRequestConfig(createGroupBuyRequest = createGroupBuyRequest)
 
-        return request<Unit, CreateBreakResponse>(
+        return request<CreateGroupBuyRequest, CreateBreakResponse>(
             localVariableConfig
         )
     }
@@ -105,12 +111,14 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createGroupBuy
     *
+    * @param createGroupBuyRequest  
     * @return RequestConfig
     */
-    fun createGroupBuyRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createGroupBuyRequestConfig(createGroupBuyRequest: CreateGroupBuyRequest) : RequestConfig<CreateGroupBuyRequest> {
+        val localVariableBody = createGroupBuyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -266,6 +274,7 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
     * 
     * @param id  
+    * @param createGroupBuyExtendRequest  (optional)
     * @return CreateGroupBuyExtendResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -275,8 +284,8 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createGroupBuyExtend(id: kotlin.String) : CreateGroupBuyExtendResponse {
-        val localVarResponse = createGroupBuyExtendWithHttpInfo(id = id)
+    fun createGroupBuyExtend(id: kotlin.String, createGroupBuyExtendRequest: CreateGroupBuyExtendRequest? = null) : CreateGroupBuyExtendResponse {
+        val localVarResponse = createGroupBuyExtendWithHttpInfo(id = id, createGroupBuyExtendRequest = createGroupBuyExtendRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateGroupBuyExtendResponse
@@ -297,16 +306,17 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
     * 
     * @param id  
+    * @param createGroupBuyExtendRequest  (optional)
     * @return ApiResponse<CreateGroupBuyExtendResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createGroupBuyExtendWithHttpInfo(id: kotlin.String) : ApiResponse<CreateGroupBuyExtendResponse?> {
-        val localVariableConfig = createGroupBuyExtendRequestConfig(id = id)
+    fun createGroupBuyExtendWithHttpInfo(id: kotlin.String, createGroupBuyExtendRequest: CreateGroupBuyExtendRequest? = null) : ApiResponse<CreateGroupBuyExtendResponse?> {
+        val localVariableConfig = createGroupBuyExtendRequestConfig(id = id, createGroupBuyExtendRequest = createGroupBuyExtendRequest)
 
-        return request<Unit, CreateGroupBuyExtendResponse>(
+        return request<CreateGroupBuyExtendRequest, CreateGroupBuyExtendResponse>(
             localVariableConfig
         )
     }
@@ -315,12 +325,14 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createGroupBuyExtend
     *
     * @param id  
+    * @param createGroupBuyExtendRequest  (optional)
     * @return RequestConfig
     */
-    fun createGroupBuyExtendRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createGroupBuyExtendRequestConfig(id: kotlin.String, createGroupBuyExtendRequest: CreateGroupBuyExtendRequest? = null) : RequestConfig<CreateGroupBuyExtendRequest> {
+        val localVariableBody = createGroupBuyExtendRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -336,6 +348,7 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Send a notification to every buyer committed to the group buy.
     * 
     * @param id  
+    * @param createGroupBuyMessageRequest  (optional)
     * @return CreateGroupBuyMessageResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -345,8 +358,8 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createGroupBuyMessage(id: kotlin.String) : CreateGroupBuyMessageResponse {
-        val localVarResponse = createGroupBuyMessageWithHttpInfo(id = id)
+    fun createGroupBuyMessage(id: kotlin.String, createGroupBuyMessageRequest: CreateGroupBuyMessageRequest? = null) : CreateGroupBuyMessageResponse {
+        val localVarResponse = createGroupBuyMessageWithHttpInfo(id = id, createGroupBuyMessageRequest = createGroupBuyMessageRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateGroupBuyMessageResponse
@@ -367,16 +380,17 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Send a notification to every buyer committed to the group buy.
     * 
     * @param id  
+    * @param createGroupBuyMessageRequest  (optional)
     * @return ApiResponse<CreateGroupBuyMessageResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createGroupBuyMessageWithHttpInfo(id: kotlin.String) : ApiResponse<CreateGroupBuyMessageResponse?> {
-        val localVariableConfig = createGroupBuyMessageRequestConfig(id = id)
+    fun createGroupBuyMessageWithHttpInfo(id: kotlin.String, createGroupBuyMessageRequest: CreateGroupBuyMessageRequest? = null) : ApiResponse<CreateGroupBuyMessageResponse?> {
+        val localVariableConfig = createGroupBuyMessageRequestConfig(id = id, createGroupBuyMessageRequest = createGroupBuyMessageRequest)
 
-        return request<Unit, CreateGroupBuyMessageResponse>(
+        return request<CreateGroupBuyMessageRequest, CreateGroupBuyMessageResponse>(
             localVariableConfig
         )
     }
@@ -385,12 +399,14 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createGroupBuyMessage
     *
     * @param id  
+    * @param createGroupBuyMessageRequest  (optional)
     * @return RequestConfig
     */
-    fun createGroupBuyMessageRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createGroupBuyMessageRequestConfig(id: kotlin.String, createGroupBuyMessageRequest: CreateGroupBuyMessageRequest? = null) : RequestConfig<CreateGroupBuyMessageRequest> {
+        val localVariableBody = createGroupBuyMessageRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -613,7 +629,8 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
     * 
     * @param id  
-    * @return UpdateGroupBuyResponse
+    * @param updateGroupBuyRequest  (optional)
+    * @return DeleteLiveClipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -622,11 +639,11 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateGroupBuy(id: kotlin.String) : UpdateGroupBuyResponse {
-        val localVarResponse = updateGroupBuyWithHttpInfo(id = id)
+    fun updateGroupBuy(id: kotlin.String, updateGroupBuyRequest: UpdateGroupBuyRequest? = null) : DeleteLiveClipResponse {
+        val localVarResponse = updateGroupBuyWithHttpInfo(id = id, updateGroupBuyRequest = updateGroupBuyRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -644,16 +661,17 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
     * 
     * @param id  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @param updateGroupBuyRequest  (optional)
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateGroupBuyWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
-        val localVariableConfig = updateGroupBuyRequestConfig(id = id)
+    fun updateGroupBuyWithHttpInfo(id: kotlin.String, updateGroupBuyRequest: UpdateGroupBuyRequest? = null) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = updateGroupBuyRequestConfig(id = id, updateGroupBuyRequest = updateGroupBuyRequest)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<UpdateGroupBuyRequest, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -662,12 +680,14 @@ class GroupBuysApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateGroupBuy
     *
     * @param id  
+    * @param updateGroupBuyRequest  (optional)
     * @return RequestConfig
     */
-    fun updateGroupBuyRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateGroupBuyRequestConfig(id: kotlin.String, updateGroupBuyRequest: UpdateGroupBuyRequest? = null) : RequestConfig<UpdateGroupBuyRequest> {
+        val localVariableBody = updateGroupBuyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

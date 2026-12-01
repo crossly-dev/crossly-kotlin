@@ -32,7 +32,7 @@ Method | HTTP request | Description
 
 <a name="createCosmDesignerChainAutoUnlock"></a>
 # **createCosmDesignerChainAutoUnlock**
-> CreateCosmDesignerChainAutoUnlockResponse createCosmDesignerChainAutoUnlock(requestBody)
+> CreateCosmDesignerChainAutoUnlockResponse createCosmDesignerChainAutoUnlock(createCosmDesignerChainAutoUnlockRequest)
 
 
 
@@ -45,9 +45,9 @@ Opt a design in or out of the free chain unlock a popular limited design earns (
 //import net.crossly.models.*
 
 val apiInstance = DefaultApi()
-val requestBody : kotlin.collections.Map<kotlin.String, kotlin.Any> =  // kotlin.collections.Map<kotlin.String, kotlin.Any> | 
+val createCosmDesignerChainAutoUnlockRequest : CreateCosmDesignerChainAutoUnlockRequest =  // CreateCosmDesignerChainAutoUnlockRequest | 
 try {
-    val result : CreateCosmDesignerChainAutoUnlockResponse = apiInstance.createCosmDesignerChainAutoUnlock(requestBody)
+    val result : CreateCosmDesignerChainAutoUnlockResponse = apiInstance.createCosmDesignerChainAutoUnlock(createCosmDesignerChainAutoUnlockRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DefaultApi#createCosmDesignerChainAutoUnlock")
@@ -62,7 +62,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt;**|  |
+ **createCosmDesignerChainAutoUnlockRequest** | **CreateCosmDesignerChainAutoUnlockRequest**|  |
 
 ### Return type
 
@@ -81,7 +81,7 @@ Configure PersonalAccessToken:
 
 <a name="createCosmDesignerChainUnlock"></a>
 # **createCosmDesignerChainUnlock**
-> CreateCosmDesignerChainUnlockResponse createCosmDesignerChainUnlock(requestBody)
+> CreateCosmDesignerChainUnlockResponse createCosmDesignerChainUnlock(createCosmDesignerChainUnlockRequest)
 
 
 
@@ -94,9 +94,9 @@ Burn COSM to make a design mintable on chain. Designer-only and idempotent: payi
 //import net.crossly.models.*
 
 val apiInstance = DefaultApi()
-val requestBody : kotlin.collections.Map<kotlin.String, kotlin.Any> =  // kotlin.collections.Map<kotlin.String, kotlin.Any> | 
+val createCosmDesignerChainUnlockRequest : CreateCosmDesignerChainUnlockRequest =  // CreateCosmDesignerChainUnlockRequest | 
 try {
-    val result : CreateCosmDesignerChainUnlockResponse = apiInstance.createCosmDesignerChainUnlock(requestBody)
+    val result : CreateCosmDesignerChainUnlockResponse = apiInstance.createCosmDesignerChainUnlock(createCosmDesignerChainUnlockRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DefaultApi#createCosmDesignerChainUnlock")
@@ -111,7 +111,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt;**|  |
+ **createCosmDesignerChainUnlockRequest** | **CreateCosmDesignerChainUnlockRequest**|  |
 
 ### Return type
 
@@ -130,7 +130,7 @@ Configure PersonalAccessToken:
 
 <a name="createCosmDesignerMaterialise"></a>
 # **createCosmDesignerMaterialise**
-> CreateCosmDesignerMaterialiseResponse createCosmDesignerMaterialise(requestBody)
+> CreateCosmDesignerMaterialiseResponse createCosmDesignerMaterialise(createCosmDesignerMaterialiseRequest)
 
 
 
@@ -143,9 +143,9 @@ Lock a copy and return an UNSIGNED Metaplex Core mint for the holder to sign. On
 //import net.crossly.models.*
 
 val apiInstance = DefaultApi()
-val requestBody : kotlin.collections.Map<kotlin.String, kotlin.Any> =  // kotlin.collections.Map<kotlin.String, kotlin.Any> | 
+val createCosmDesignerMaterialiseRequest : CreateCosmDesignerMaterialiseRequest =  // CreateCosmDesignerMaterialiseRequest | 
 try {
-    val result : CreateCosmDesignerMaterialiseResponse = apiInstance.createCosmDesignerMaterialise(requestBody)
+    val result : CreateCosmDesignerMaterialiseResponse = apiInstance.createCosmDesignerMaterialise(createCosmDesignerMaterialiseRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DefaultApi#createCosmDesignerMaterialise")
@@ -160,7 +160,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt;**|  |
+ **createCosmDesignerMaterialiseRequest** | **CreateCosmDesignerMaterialiseRequest**|  |
 
 ### Return type
 
@@ -179,7 +179,7 @@ Configure PersonalAccessToken:
 
 <a name="createCosmDesignerMaterialiseConfirm"></a>
 # **createCosmDesignerMaterialiseConfirm**
-> CreateCosmDesignerMaterialiseConfirmResponse createCosmDesignerMaterialiseConfirm(requestBody)
+> CreateCosmDesignerMaterialiseConfirmResponse createCosmDesignerMaterialiseConfirm(createCosmDesignerMaterialiseConfirmRequest)
 
 
 
@@ -192,9 +192,9 @@ Record a confirmed mint and void the in-world copy, in one transaction. The call
 //import net.crossly.models.*
 
 val apiInstance = DefaultApi()
-val requestBody : kotlin.collections.Map<kotlin.String, kotlin.Any> =  // kotlin.collections.Map<kotlin.String, kotlin.Any> | 
+val createCosmDesignerMaterialiseConfirmRequest : CreateCosmDesignerMaterialiseConfirmRequest =  // CreateCosmDesignerMaterialiseConfirmRequest | 
 try {
-    val result : CreateCosmDesignerMaterialiseConfirmResponse = apiInstance.createCosmDesignerMaterialiseConfirm(requestBody)
+    val result : CreateCosmDesignerMaterialiseConfirmResponse = apiInstance.createCosmDesignerMaterialiseConfirm(createCosmDesignerMaterialiseConfirmRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DefaultApi#createCosmDesignerMaterialiseConfirm")
@@ -209,7 +209,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt;**|  |
+ **createCosmDesignerMaterialiseConfirmRequest** | **CreateCosmDesignerMaterialiseConfirmRequest**|  |
 
 ### Return type
 
@@ -228,7 +228,7 @@ Configure PersonalAccessToken:
 
 <a name="createCosmDesignerMaterialiseRelease"></a>
 # **createCosmDesignerMaterialiseRelease**
-> CreateWorldJobShiftReleaseResponse createCosmDesignerMaterialiseRelease(requestBody)
+> CreateWorldJobShiftReleaseResponse createCosmDesignerMaterialiseRelease(createCosmDesignerMaterialiseReleaseRequest)
 
 
 
@@ -241,9 +241,9 @@ Release a mint lock that was never signed. The ordinary outcome of somebody clos
 //import net.crossly.models.*
 
 val apiInstance = DefaultApi()
-val requestBody : kotlin.collections.Map<kotlin.String, kotlin.Any> =  // kotlin.collections.Map<kotlin.String, kotlin.Any> | 
+val createCosmDesignerMaterialiseReleaseRequest : CreateCosmDesignerMaterialiseReleaseRequest =  // CreateCosmDesignerMaterialiseReleaseRequest | 
 try {
-    val result : CreateWorldJobShiftReleaseResponse = apiInstance.createCosmDesignerMaterialiseRelease(requestBody)
+    val result : CreateWorldJobShiftReleaseResponse = apiInstance.createCosmDesignerMaterialiseRelease(createCosmDesignerMaterialiseReleaseRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DefaultApi#createCosmDesignerMaterialiseRelease")
@@ -258,7 +258,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt;**|  |
+ **createCosmDesignerMaterialiseReleaseRequest** | **CreateCosmDesignerMaterialiseReleaseRequest**|  |
 
 ### Return type
 
@@ -277,7 +277,7 @@ Configure PersonalAccessToken:
 
 <a name="createCosmDesignerSubmitForReview"></a>
 # **createCosmDesignerSubmitForReview**
-> CreateCosmDesignerSubmitForReviewResponse createCosmDesignerSubmitForReview(requestBody)
+> CreateCosmDesignerSubmitForReviewResponse createCosmDesignerSubmitForReview(createCosmDesignerChainUnlockRequest)
 
 
 
@@ -290,9 +290,9 @@ Submit a user-authored design for moderation. Designer-only, and refuses a desig
 //import net.crossly.models.*
 
 val apiInstance = DefaultApi()
-val requestBody : kotlin.collections.Map<kotlin.String, kotlin.Any> =  // kotlin.collections.Map<kotlin.String, kotlin.Any> | 
+val createCosmDesignerChainUnlockRequest : CreateCosmDesignerChainUnlockRequest =  // CreateCosmDesignerChainUnlockRequest | 
 try {
-    val result : CreateCosmDesignerSubmitForReviewResponse = apiInstance.createCosmDesignerSubmitForReview(requestBody)
+    val result : CreateCosmDesignerSubmitForReviewResponse = apiInstance.createCosmDesignerSubmitForReview(createCosmDesignerChainUnlockRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DefaultApi#createCosmDesignerSubmitForReview")
@@ -307,7 +307,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt;**|  |
+ **createCosmDesignerChainUnlockRequest** | **CreateCosmDesignerChainUnlockRequest**|  |
 
 ### Return type
 
@@ -326,7 +326,7 @@ Configure PersonalAccessToken:
 
 <a name="createCosmDesignerTerm"></a>
 # **createCosmDesignerTerm**
-> CreateCosmDesignerTermResponse createCosmDesignerTerm(requestBody)
+> CreateCosmDesignerTermResponse createCosmDesignerTerm(createCosmDesignerTermRequest)
 
 
 
@@ -339,9 +339,9 @@ Publish terms for a design. Never edits: every change is a new version, and a co
 //import net.crossly.models.*
 
 val apiInstance = DefaultApi()
-val requestBody : kotlin.collections.Map<kotlin.String, kotlin.Any> =  // kotlin.collections.Map<kotlin.String, kotlin.Any> | 
+val createCosmDesignerTermRequest : CreateCosmDesignerTermRequest =  // CreateCosmDesignerTermRequest | 
 try {
-    val result : CreateCosmDesignerTermResponse = apiInstance.createCosmDesignerTerm(requestBody)
+    val result : CreateCosmDesignerTermResponse = apiInstance.createCosmDesignerTerm(createCosmDesignerTermRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DefaultApi#createCosmDesignerTerm")
@@ -356,7 +356,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt;**|  |
+ **createCosmDesignerTermRequest** | **CreateCosmDesignerTermRequest**|  |
 
 ### Return type
 

@@ -47,6 +47,7 @@ Method | HTTP request | Description
 [**createBuyerListingSplit**](BuyerApi.md#createBuyerListingSplit) | **POST** /v1/buyer/listings/{slug}/split | Split a purchase: one pay link per person; nobody is charged until all have paid.
 [**createBuyerListingSubscribe**](BuyerApi.md#createBuyerListingSubscribe) | **POST** /v1/buyer/listings/{slug}/subscribe | Subscribe &amp; save: a standing order charged to your saved card every interval. Checked against this key’s spending controls; send an Idempotency-Key.
 [**createBuyerListingTryOn**](BuyerApi.md#createBuyerListingTryOn) | **POST** /v1/buyer/listings/{slug}/try-on | Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
+[**createBuyerLoyaltyRewardRedeem**](BuyerApi.md#createBuyerLoyaltyRewardRedeem) | **POST** /v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem | Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
 [**createBuyerMarketBid**](BuyerApi.md#createBuyerMarketBid) | **POST** /v1/buyer/market/bids | Place a fixed-price market bid. SPENDS MONEY: it fills against the lowest ask at or under your price and charges your saved card (plus the fast-ship premium when fastShip is set and it fills from vault stock). deliverTo vault keeps it in your Crossly vault; gradeWith sends a raw card to a Grading run first. Checked against this key’s spending controls; send an Idempotency-Key.
 [**createBuyerMarketWatch**](BuyerApi.md#createBuyerMarketWatch) | **POST** /v1/buyer/market/watches | Watch a market variant: alert at or below a price, or on any drop.
 [**createBuyerOffer**](BuyerApi.md#createBuyerOffer) | **POST** /v1/buyer/offers | Offer a price on a listing.
@@ -137,7 +138,7 @@ Method | HTTP request | Description
 [**getBuyerCase**](BuyerApi.md#getBuyerCase) | **GET** /v1/buyer/cases/{id} | One case — its state, the message thread, and the return parcel if there is one.
 [**getBuyerCatalogListingMySize**](BuyerApi.md#getBuyerCatalogListingMySize) | **GET** /v1/buyer/catalog/listings/{slug}/my-size | This item against your size: the size you keep in this kind of item (and in this brand), whether this one is your size, smaller or larger, a warning if this brand and size ran small or large on you before, and how other buyers say the brand runs. null for an unsized item.
 [**getBuyerCatalogListingPrice**](BuyerApi.md#getBuyerCatalogListingPrice) | **GET** /v1/buyer/catalog/listings/{slug}/price | The price today. When the seller has the same item live on another marketplace for less, this IS that price (&#x60;priceMatch&#x60; says where from), and &#x60;lowestAnywhere&#x60; lists the marketplaces it is guaranteed not to be cheaper on. &#x60;priceCheck&#x60; rates it against real sales of the same catalog item in the same condition over the last 180 days (great / good / fair / high, with the median and middle-half range in cents); null until there are 3+ sales from 2+ sellers.
-[**getBuyerCatalogListingRental**](BuyerApi.md#getBuyerCatalogListingRental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+[**getBuyerCatalogListingRental**](BuyerApi.md#getBuyerCatalogListingRental) | **GET** /v1/buyer/catalog/listings/{slug}/rental | Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 [**getBuyerCheckoutUsdc**](BuyerApi.md#getBuyerCheckoutUsdc) | **GET** /v1/buyer/checkout/usdc | Whether Crossly takes USDC (Stripe stablecoin payments: Solana, Ethereum, Base, Polygon), and its per-order limit. Paying needs the buyer’s wallet, so it happens in the browser checkout, never unattended.
 [**getBuyerCollectionOffer**](BuyerApi.md#getBuyerCollectionOffer) | **GET** /v1/buyer/collection/{id}/offer | What an item in your collection would fetch now: the top open bid on the market for the same variant, condition and grade, and Crossly’s instant offer in store credit when that is switched on (a quote valid for a limited time).
 [**getBuyerCollectionSet**](BuyerApi.md#getBuyerCollectionSet) | **GET** /v1/buyer/collection/sets/{category}/{brand}/{model} | One set: every piece (owned or missing, with its lowest ask on the market), what completing it would cost now, and the leaderboard of collectors who opted in, with your rank.
@@ -147,7 +148,9 @@ Method | HTTP request | Description
 [**getBuyerEvent**](BuyerApi.md#getBuyerEvent) | **GET** /v1/buyer/events/{slug} | A seller event: schedule, location, host, linked listings, live show, promo code, RSVP counts and your own RSVP.
 [**getBuyerFitVocabulary**](BuyerApi.md#getBuyerFitVocabulary) | **GET** /v1/buyer/fit/vocabulary | Garment kinds and the measurements each takes.
 [**getBuyerGiftFinderOption**](BuyerApi.md#getBuyerGiftFinderOption) | **GET** /v1/buyer/gift-finder/options | The gift finder’s questions: recipients, interests, budgets.
+[**getBuyerGroupBuyShareLink**](BuyerApi.md#getBuyerGroupBuyShareLink) | **GET** /v1/buyer/group-buys/{id}/share-link | Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
 [**getBuyerHome**](BuyerApi.md#getBuyerHome) | **GET** /v1/buyer/home | Your home in Crossly World (made on first read).
+[**getBuyerHomePet**](BuyerApi.md#getBuyerHomePet) | **GET** /v1/buyer/home/pets | Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
 [**getBuyerHomePlaceable**](BuyerApi.md#getBuyerHomePlaceable) | **GET** /v1/buyer/home/placeable | What you could place in your home: your items and delivered furniture.
 [**getBuyerImpact**](BuyerApi.md#getBuyerImpact) | **GET** /v1/buyer/impact | The sourced footprint your secondhand purchases avoided.
 [**getBuyerLayaway**](BuyerApi.md#getBuyerLayaway) | **GET** /v1/buyer/layaways/{id} | One layaway and its schedule.
@@ -162,6 +165,7 @@ Method | HTTP request | Description
 [**getBuyerListingSubscribeOffer**](BuyerApi.md#getBuyerListingSubscribeOffer) | **GET** /v1/buyer/listings/{slug}/subscribe-offer | The subscribe &amp; save discount and intervals on a listing; null when the seller has none.
 [**getBuyerListingTryOn**](BuyerApi.md#getBuyerListingTryOn) | **GET** /v1/buyer/listings/{slug}/try-on | Whether an AI try-on is offered for this listing (a wearable with a photo) and whether the image model is configured.
 [**getBuyerLiveStreamAuction**](BuyerApi.md#getBuyerLiveStreamAuction) | **GET** /v1/buyer/live-streams/{id}/auction | The auction running on a live stream right now, if any. Bid on it by its &#x60;slug&#x60; at POST /v1/buyer/auctions/:slug/bids.
+[**getBuyerLoyaltyReward**](BuyerApi.md#getBuyerLoyaltyReward) | **GET** /v1/buyer/loyalty/{clubId}/rewards | A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
 [**getBuyerMarketPurchaseOption**](BuyerApi.md#getBuyerMarketPurchaseOption) | **GET** /v1/buyer/market/purchase-options | Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 [**getBuyerOrderEligibility**](BuyerApi.md#getBuyerOrderEligibility) | **GET** /v1/buyer/orders/{id}/eligibility | What you can do with one order right now — cancel, confirm receipt, report not received, leave feedback.
 [**getBuyerOrderExport**](BuyerApi.md#getBuyerOrderExport) | **GET** /v1/buyer/orders/export | Your order history as CSV text (up to 5,000 orders).
@@ -248,6 +252,7 @@ Method | HTTP request | Description
 [**listBuyerLiveShipments**](BuyerApi.md#listBuyerLiveShipments) | **GET** /v1/buyer/live-shipments | Your one-box-per-show shipments: every order won in a show ships together, and postage is charged once (the rest refunded when it ships).
 [**listBuyerLiveStreamLineup**](BuyerApi.md#listBuyerLiveStreamLineup) | **GET** /v1/buyer/live-streams/{id}/lineup | What a live show will sell, in order: each item, its price, and whether it is still available.
 [**listBuyerLoyalty**](BuyerApi.md#listBuyerLoyalty) | **GET** /v1/buyer/loyalty | Your loyalty clubs: the tier you hold, progress and how to reach the next tier, the typed perks you hold now, and your history.
+[**listBuyerLoyaltyPoints**](BuyerApi.md#listBuyerLoyaltyPoints) | **GET** /v1/buyer/loyalty/{clubId}/points | Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
 [**listBuyerMarketBids**](BuyerApi.md#listBuyerMarketBids) | **GET** /v1/buyer/market/bids | Your resting market bids.
 [**listBuyerMarketWatches**](BuyerApi.md#listBuyerMarketWatches) | **GET** /v1/buyer/market/watches | Market variants you watch, with the price you are waiting for.
 [**listBuyerOffers**](BuyerApi.md#listBuyerOffers) | **GET** /v1/buyer/offers | Offers you have made, newest first (last 100).
@@ -266,6 +271,7 @@ Method | HTTP request | Description
 [**listBuyerSizeMemoryPrompts**](BuyerApi.md#listBuyerSizeMemoryPrompts) | **GET** /v1/buyer/size-memory/prompts | Delivered orders with a size that you haven’t said how they fit (the last 60 days).
 [**listBuyerSizeMemorySizes**](BuyerApi.md#listBuyerSizeMemorySizes) | **GET** /v1/buyer/size-memory/sizes | The sizes learned from what you bought and kept, by kind of item (shoes, tops, bottoms, dresses, outerwear) and department.
 [**listBuyerSplits**](BuyerApi.md#listBuyerSplits) | **GET** /v1/buyer/splits | Purchases you split, with each share’s status.
+[**listBuyerStoreCredit**](BuyerApi.md#listBuyerStoreCredit) | **GET** /v1/buyer/store-credit | Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
 [**listBuyerStoreListings**](BuyerApi.md#listBuyerStoreListings) | **GET** /v1/buyer/stores/{slug}/listings | A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
 [**listBuyerSubscriptions**](BuyerApi.md#listBuyerSubscriptions) | **GET** /v1/buyer/subscriptions | Your subscribe &amp; save standing orders.
 [**listBuyerTogether**](BuyerApi.md#listBuyerTogether) | **GET** /v1/buyer/together | Shop-together rooms you are in.
@@ -312,6 +318,7 @@ Method | HTTP request | Description
 [**updateBuyerHome**](BuyerApi.md#updateBuyerHome) | **PATCH** /v1/buyer/home | Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
 [**updateBuyerHomeBuilder**](BuyerApi.md#updateBuyerHomeBuilder) | **PUT** /v1/buyer/home/builders | Set your co-builders (friends only, at most 4).
 [**updateBuyerHomeLayout**](BuyerApi.md#updateBuyerHomeLayout) | **PUT** /v1/buyer/home/layout | Arrange your home: the whole layout, checked against what you own.
+[**updateBuyerHomePetActive**](BuyerApi.md#updateBuyerHomePetActive) | **PUT** /v1/buyer/home/pets/active | Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
 [**updateBuyerHunt**](BuyerApi.md#updateBuyerHunt) | **PATCH** /v1/buyer/hunts/{id} | Pause, resume or stop a hunt.
 [**updateBuyerPaymentMethodDefault**](BuyerApi.md#updateBuyerPaymentMethodDefault) | **PUT** /v1/buyer/payment-methods/{id}/default | Make one of your saved cards the default.
 [**updateBuyerPurchaseStory**](BuyerApi.md#updateBuyerPurchaseStory) | **PUT** /v1/buyer/purchases/{id}/story | Write your owner story (280 characters); it travels with the item if you resell it.
@@ -525,7 +532,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerBoard"></a>
 # **createBuyerBoard**
-> CreateBuyerBoardResponse createBuyerBoard()
+> CreateBuyerBoardResponse createBuyerBoard(createBuyerBoardRequest)
 
 Create an outfit board.
 
@@ -536,8 +543,9 @@ Create an outfit board.
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerApi()
+val createBuyerBoardRequest : CreateBuyerBoardRequest =  // CreateBuyerBoardRequest | 
 try {
-    val result : CreateBuyerBoardResponse = apiInstance.createBuyerBoard()
+    val result : CreateBuyerBoardResponse = apiInstance.createBuyerBoard(createBuyerBoardRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerBoard")
@@ -549,7 +557,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerBoardRequest** | **CreateBuyerBoardRequest**|  |
 
 ### Return type
 
@@ -563,12 +574,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerBoardItem"></a>
 # **createBuyerBoardItem**
-> BuyerResponse createBuyerBoardItem(id)
+> BuyerResponse createBuyerBoardItem(id, createBuyerBoardItemRequest)
 
 Add a listing (by slug) to a board, at the next free spot.
 
@@ -580,8 +591,9 @@ Add a listing (by slug) to a board, at the next free spot.
 
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerBoardItemRequest : CreateBuyerBoardItemRequest =  // CreateBuyerBoardItemRequest | 
 try {
-    val result : BuyerResponse = apiInstance.createBuyerBoardItem(id)
+    val result : BuyerResponse = apiInstance.createBuyerBoardItem(id, createBuyerBoardItemRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerBoardItem")
@@ -597,6 +609,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerBoardItemRequest** | **CreateBuyerBoardItemRequest**|  |
 
 ### Return type
 
@@ -610,7 +623,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerBreakSpotHold"></a>
@@ -807,7 +820,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerCartOptimizer"></a>
 # **createBuyerCartOptimizer**
-> CreateBuyerCartOptimizerResponse createBuyerCartOptimizer()
+> CreateBuyerCartOptimizerResponse createBuyerCartOptimizer(createBuyerCartOptimizerRequest)
 
 Cart optimizer: send a shopping list (one item per line, \&quot;2 Charizard Base Set\&quot;) and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
 
@@ -818,8 +831,9 @@ Cart optimizer: send a shopping list (one item per line, \&quot;2 Charizard Base
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerApi()
+val createBuyerCartOptimizerRequest : CreateBuyerCartOptimizerRequest =  // CreateBuyerCartOptimizerRequest | 
 try {
-    val result : CreateBuyerCartOptimizerResponse = apiInstance.createBuyerCartOptimizer()
+    val result : CreateBuyerCartOptimizerResponse = apiInstance.createBuyerCartOptimizer(createBuyerCartOptimizerRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerCartOptimizer")
@@ -831,7 +845,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCartOptimizerRequest** | **CreateBuyerCartOptimizerRequest**|  |
 
 ### Return type
 
@@ -845,12 +862,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerCartQuote"></a>
 # **createBuyerCartQuote**
-> CreateBuyerCartQuoteResponse createBuyerCartQuote()
+> CreateBuyerCartQuoteResponse createBuyerCartQuote(createBuyerCartQuoteRequest)
 
 Price the cart, delivered — item, shipping, tax, total.
 
@@ -863,8 +880,9 @@ Runs the real checkout cascade and returns the totals instead of charging. Nothi
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerApi()
+val createBuyerCartQuoteRequest : CreateBuyerCartQuoteRequest =  // CreateBuyerCartQuoteRequest | 
 try {
-    val result : CreateBuyerCartQuoteResponse = apiInstance.createBuyerCartQuote()
+    val result : CreateBuyerCartQuoteResponse = apiInstance.createBuyerCartQuote(createBuyerCartQuoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerCartQuote")
@@ -876,7 +894,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCartQuoteRequest** | **CreateBuyerCartQuoteRequest**|  | [optional]
 
 ### Return type
 
@@ -890,7 +911,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerCartSavedMoveToCart"></a>
@@ -1193,7 +1214,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerCatalogListingRental"></a>
 # **createBuyerCatalogListingRental**
-> CreateBuyerCatalogListingRentalResponse createBuyerCatalogListingRental(slug)
+> CreateBuyerCatalogListingRentalResponse createBuyerCatalogListingRental(slug, createBuyerCatalogListingRentalRequest)
 
 Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
 
@@ -1205,8 +1226,9 @@ Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping 
 
 val apiInstance = BuyerApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val createBuyerCatalogListingRentalRequest : CreateBuyerCatalogListingRentalRequest =  // CreateBuyerCatalogListingRentalRequest | 
 try {
-    val result : CreateBuyerCatalogListingRentalResponse = apiInstance.createBuyerCatalogListingRental(slug)
+    val result : CreateBuyerCatalogListingRentalResponse = apiInstance.createBuyerCatalogListingRental(slug, createBuyerCatalogListingRentalRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerCatalogListingRental")
@@ -1222,6 +1244,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **createBuyerCatalogListingRentalRequest** | **CreateBuyerCatalogListingRentalRequest**|  |
 
 ### Return type
 
@@ -1235,12 +1258,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerCatalogListingRentalQuote"></a>
 # **createBuyerCatalogListingRentalQuote**
-> CreateBuyerCatalogListingRentalQuoteResponse createBuyerCatalogListingRentalQuote(slug)
+> CreateBuyerCatalogListingRentalQuoteResponse createBuyerCatalogListingRentalQuote(slug, createBuyerCatalogListingRentalRequest)
 
 Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. &#x60;problem&#x60; says why the dates can’t be booked.
 
@@ -1252,8 +1275,9 @@ Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping 
 
 val apiInstance = BuyerApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val createBuyerCatalogListingRentalRequest : CreateBuyerCatalogListingRentalRequest =  // CreateBuyerCatalogListingRentalRequest | 
 try {
-    val result : CreateBuyerCatalogListingRentalQuoteResponse = apiInstance.createBuyerCatalogListingRentalQuote(slug)
+    val result : CreateBuyerCatalogListingRentalQuoteResponse = apiInstance.createBuyerCatalogListingRentalQuote(slug, createBuyerCatalogListingRentalRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerCatalogListingRentalQuote")
@@ -1269,6 +1293,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **createBuyerCatalogListingRentalRequest** | **CreateBuyerCatalogListingRentalRequest**|  |
 
 ### Return type
 
@@ -1282,12 +1307,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerCatalogListingVideoRequest"></a>
 # **createBuyerCatalogListingVideoRequest**
-> CreateBuyerCatalogListingVideoRequestResponse createBuyerCatalogListingVideoRequest(slug)
+> CreateBuyerCatalogListingVideoRequestResponse createBuyerCatalogListingVideoRequest(slug, createBuyerCatalogListingVideoRequestRequest)
 
 Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
 
@@ -1299,8 +1324,9 @@ Ask the seller for a video of an item (one open request per item). The seller is
 
 val apiInstance = BuyerApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val createBuyerCatalogListingVideoRequestRequest : CreateBuyerCatalogListingVideoRequestRequest =  // CreateBuyerCatalogListingVideoRequestRequest | 
 try {
-    val result : CreateBuyerCatalogListingVideoRequestResponse = apiInstance.createBuyerCatalogListingVideoRequest(slug)
+    val result : CreateBuyerCatalogListingVideoRequestResponse = apiInstance.createBuyerCatalogListingVideoRequest(slug, createBuyerCatalogListingVideoRequestRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerCatalogListingVideoRequest")
@@ -1316,6 +1342,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **createBuyerCatalogListingVideoRequestRequest** | **CreateBuyerCatalogListingVideoRequestRequest**|  | [optional]
 
 ### Return type
 
@@ -1329,7 +1356,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerCompany"></a>
@@ -1604,7 +1631,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerEventRsvp"></a>
 # **createBuyerEventRsvp**
-> CreateBuyerEventRsvpResponse createBuyerEventRsvp(slug)
+> CreateBuyerEventRsvpResponse createBuyerEventRsvp(slug, createBuyerEventRsvpRequest)
 
 RSVP to an event: going (counts against its capacity) or interested.
 
@@ -1616,8 +1643,9 @@ RSVP to an event: going (counts against its capacity) or interested.
 
 val apiInstance = BuyerApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val createBuyerEventRsvpRequest : CreateBuyerEventRsvpRequest =  // CreateBuyerEventRsvpRequest | 
 try {
-    val result : CreateBuyerEventRsvpResponse = apiInstance.createBuyerEventRsvp(slug)
+    val result : CreateBuyerEventRsvpResponse = apiInstance.createBuyerEventRsvp(slug, createBuyerEventRsvpRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerEventRsvp")
@@ -1633,6 +1661,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **createBuyerEventRsvpRequest** | **CreateBuyerEventRsvpRequest**|  | [optional]
 
 ### Return type
 
@@ -1646,7 +1675,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerFeedback"></a>
@@ -2119,7 +2148,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerLayawayPay"></a>
 # **createBuyerLayawayPay**
-> BuyerLayawayResponse createBuyerLayawayPay(id)
+> BuyerLayawayResponse createBuyerLayawayPay(id, createBuyerLayawayPayRequest)
 
 Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
 
@@ -2131,8 +2160,9 @@ Pay some (at least $1) or all of what is left now, on the saved card. Paid in fu
 
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerLayawayPayRequest : CreateBuyerLayawayPayRequest =  // CreateBuyerLayawayPayRequest | 
 try {
-    val result : BuyerLayawayResponse = apiInstance.createBuyerLayawayPay(id)
+    val result : BuyerLayawayResponse = apiInstance.createBuyerLayawayPay(id, createBuyerLayawayPayRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerLayawayPay")
@@ -2148,6 +2178,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerLayawayPayRequest** | **CreateBuyerLayawayPayRequest**|  | [optional]
 
 ### Return type
 
@@ -2161,7 +2192,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerListingAudioSummary"></a>
@@ -2307,7 +2338,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerListingTryOn"></a>
 # **createBuyerListingTryOn**
-> CreateBuyerListingTryOnResponse createBuyerListingTryOn(slug)
+> CreateBuyerListingTryOnResponse createBuyerListingTryOn(slug, createBuyerListingTryOnRequest)
 
 Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
 
@@ -2319,8 +2350,9 @@ Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;pho
 
 val apiInstance = BuyerApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val createBuyerListingTryOnRequest : CreateBuyerListingTryOnRequest =  // CreateBuyerListingTryOnRequest | 
 try {
-    val result : CreateBuyerListingTryOnResponse = apiInstance.createBuyerListingTryOn(slug)
+    val result : CreateBuyerListingTryOnResponse = apiInstance.createBuyerListingTryOn(slug, createBuyerListingTryOnRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerListingTryOn")
@@ -2336,10 +2368,60 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **createBuyerListingTryOnRequest** | **CreateBuyerListingTryOnRequest**|  |
 
 ### Return type
 
 **CreateBuyerListingTryOnResponse**
+
+### Authorization
+
+
+Configure BuyerOAuth:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createBuyerLoyaltyRewardRedeem"></a>
+# **createBuyerLoyaltyRewardRedeem**
+> CreateBuyerLoyaltyRewardRedeemResponse createBuyerLoyaltyRewardRedeem(clubId, rewardId)
+
+Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.buyer.infrastructure.*
+//import net.crossly.buyer.models.*
+
+val apiInstance = BuyerApi()
+val clubId : kotlin.String = clubId_example // kotlin.String | 
+val rewardId : kotlin.String = rewardId_example // kotlin.String | 
+try {
+    val result : CreateBuyerLoyaltyRewardRedeemResponse = apiInstance.createBuyerLoyaltyRewardRedeem(clubId, rewardId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling BuyerApi#createBuyerLoyaltyRewardRedeem")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling BuyerApi#createBuyerLoyaltyRewardRedeem")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clubId** | **kotlin.String**|  |
+ **rewardId** | **kotlin.String**|  |
+
+### Return type
+
+**CreateBuyerLoyaltyRewardRedeemResponse**
 
 ### Authorization
 
@@ -2736,7 +2818,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerPackFairnessRotate"></a>
 # **createBuyerPackFairnessRotate**
-> GetBuyerPackFairnessResponse createBuyerPackFairnessRotate()
+> GetBuyerPackFairnessResponse createBuyerPackFairnessRotate(createBuyerPackFairnessRotateRequest)
 
 Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
 
@@ -2747,8 +2829,9 @@ Reveal your current server seed and start a new one (optionally with your own cl
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerApi()
+val createBuyerPackFairnessRotateRequest : CreateBuyerPackFairnessRotateRequest =  // CreateBuyerPackFairnessRotateRequest | 
 try {
-    val result : GetBuyerPackFairnessResponse = apiInstance.createBuyerPackFairnessRotate()
+    val result : GetBuyerPackFairnessResponse = apiInstance.createBuyerPackFairnessRotate(createBuyerPackFairnessRotateRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerPackFairnessRotate")
@@ -2760,7 +2843,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerPackFairnessRotateRequest** | **CreateBuyerPackFairnessRotateRequest**|  | [optional]
 
 ### Return type
 
@@ -2774,12 +2860,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerPackOpen"></a>
 # **createBuyerPackOpen**
-> CreateBuyerPackOpenResponse createBuyerPackOpen(slug)
+> CreateBuyerPackOpenResponse createBuyerPackOpen(slug, createBuyerPackOpenRequest)
 
 Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
 
@@ -2791,8 +2877,9 @@ Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls
 
 val apiInstance = BuyerApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val createBuyerPackOpenRequest : CreateBuyerPackOpenRequest =  // CreateBuyerPackOpenRequest | 
 try {
-    val result : CreateBuyerPackOpenResponse = apiInstance.createBuyerPackOpen(slug)
+    val result : CreateBuyerPackOpenResponse = apiInstance.createBuyerPackOpen(slug, createBuyerPackOpenRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerPackOpen")
@@ -2808,6 +2895,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **createBuyerPackOpenRequest** | **CreateBuyerPackOpenRequest**|  |
 
 ### Return type
 
@@ -2821,7 +2909,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerPackOpeningSellBack"></a>
@@ -2873,7 +2961,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerPassportClaim"></a>
 # **createBuyerPassportClaim**
-> GetBuyerPassportResponse createBuyerPassportClaim(code)
+> GetBuyerPassportResponse createBuyerPassportClaim(code, createBuyerPassportClaimRequest)
 
 Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
 
@@ -2885,8 +2973,9 @@ Claim a passport as the item’s current owner — the buyer of its latest Cross
 
 val apiInstance = BuyerApi()
 val code : kotlin.String = code_example // kotlin.String | 
+val createBuyerPassportClaimRequest : CreateBuyerPassportClaimRequest =  // CreateBuyerPassportClaimRequest | 
 try {
-    val result : GetBuyerPassportResponse = apiInstance.createBuyerPassportClaim(code)
+    val result : GetBuyerPassportResponse = apiInstance.createBuyerPassportClaim(code, createBuyerPassportClaimRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerPassportClaim")
@@ -2902,6 +2991,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **code** | **kotlin.String**|  |
+ **createBuyerPassportClaimRequest** | **CreateBuyerPassportClaimRequest**|  | [optional]
 
 ### Return type
 
@@ -2915,7 +3005,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerProtectionPlanCancel"></a>
@@ -2967,7 +3057,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerPurchaseFit"></a>
 # **createBuyerPurchaseFit**
-> BuyerResponse createBuyerPurchaseFit(id)
+> BuyerResponse createBuyerPurchaseFit(id, createBuyerPurchaseFitRequest)
 
 Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
 
@@ -2979,8 +3069,9 @@ Say how a delivered purchase fit: true_to_size, small or large. It teaches your 
 
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerPurchaseFitRequest : CreateBuyerPurchaseFitRequest =  // CreateBuyerPurchaseFitRequest | 
 try {
-    val result : BuyerResponse = apiInstance.createBuyerPurchaseFit(id)
+    val result : BuyerResponse = apiInstance.createBuyerPurchaseFit(id, createBuyerPurchaseFitRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerPurchaseFit")
@@ -2996,6 +3087,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerPurchaseFitRequest** | **CreateBuyerPurchaseFitRequest**|  |
 
 ### Return type
 
@@ -3009,7 +3101,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerPurchaseReturn"></a>
@@ -3061,7 +3153,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerRegistry"></a>
 # **createBuyerRegistry**
-> CreateBuyerRegistryResponse createBuyerRegistry()
+> CreateBuyerRegistryResponse createBuyerRegistry(createBuyerRegistryRequest)
 
 Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
 
@@ -3072,8 +3164,9 @@ Start a gift registry (wedding, baby, birthday, housewarming, graduation, other)
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerApi()
+val createBuyerRegistryRequest : CreateBuyerRegistryRequest =  // CreateBuyerRegistryRequest | 
 try {
-    val result : CreateBuyerRegistryResponse = apiInstance.createBuyerRegistry()
+    val result : CreateBuyerRegistryResponse = apiInstance.createBuyerRegistry(createBuyerRegistryRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerRegistry")
@@ -3085,7 +3178,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerRegistryRequest** | **CreateBuyerRegistryRequest**|  | [optional]
 
 ### Return type
 
@@ -3099,12 +3195,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerRegistryGiftThanked"></a>
 # **createBuyerRegistryGiftThanked**
-> CreateBuyerRegistryGiftThankedResponse createBuyerRegistryGiftThanked(id, giftId)
+> CreateBuyerRegistryGiftThankedResponse createBuyerRegistryGiftThanked(id, giftId, createBuyerRegistryGiftThankedRequest)
 
 Tick a gift as thanked (or untick it).
 
@@ -3117,8 +3213,9 @@ Tick a gift as thanked (or untick it).
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
 val giftId : kotlin.String = giftId_example // kotlin.String | 
+val createBuyerRegistryGiftThankedRequest : CreateBuyerRegistryGiftThankedRequest =  // CreateBuyerRegistryGiftThankedRequest | 
 try {
-    val result : CreateBuyerRegistryGiftThankedResponse = apiInstance.createBuyerRegistryGiftThanked(id, giftId)
+    val result : CreateBuyerRegistryGiftThankedResponse = apiInstance.createBuyerRegistryGiftThanked(id, giftId, createBuyerRegistryGiftThankedRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerRegistryGiftThanked")
@@ -3135,6 +3232,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
  **giftId** | **kotlin.String**|  |
+ **createBuyerRegistryGiftThankedRequest** | **CreateBuyerRegistryGiftThankedRequest**|  |
 
 ### Return type
 
@@ -3148,12 +3246,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerRentalArrivalPhoto"></a>
 # **createBuyerRentalArrivalPhoto**
-> BuyerRentalResponse createBuyerRentalArrivalPhoto(id)
+> BuyerRentalResponse createBuyerRentalArrivalPhoto(id, createBuyerRentalArrivalPhotoRequest)
 
 Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
 
@@ -3165,8 +3263,9 @@ Photograph a rental on arrival (URLs you uploaded): your side of the condition r
 
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerRentalArrivalPhotoRequest : CreateBuyerRentalArrivalPhotoRequest =  // CreateBuyerRentalArrivalPhotoRequest | 
 try {
-    val result : BuyerRentalResponse = apiInstance.createBuyerRentalArrivalPhoto(id)
+    val result : BuyerRentalResponse = apiInstance.createBuyerRentalArrivalPhoto(id, createBuyerRentalArrivalPhotoRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerRentalArrivalPhoto")
@@ -3182,6 +3281,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerRentalArrivalPhotoRequest** | **CreateBuyerRentalArrivalPhotoRequest**|  |
 
 ### Return type
 
@@ -3195,7 +3295,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerRentalBuyout"></a>
@@ -3294,7 +3394,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerRentalClaimResponse"></a>
 # **createBuyerRentalClaimResponse**
-> BuyerResponse createBuyerRentalClaimResponse(id)
+> BuyerResponse createBuyerRentalClaimResponse(id, createBuyerRentalClaimResponseRequest)
 
 Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
 
@@ -3306,8 +3406,9 @@ Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute
 
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerRentalClaimResponseRequest : CreateBuyerRentalClaimResponseRequest =  // CreateBuyerRentalClaimResponseRequest | 
 try {
-    val result : BuyerResponse = apiInstance.createBuyerRentalClaimResponse(id)
+    val result : BuyerResponse = apiInstance.createBuyerRentalClaimResponse(id, createBuyerRentalClaimResponseRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerRentalClaimResponse")
@@ -3323,6 +3424,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerRentalClaimResponseRequest** | **CreateBuyerRentalClaimResponseRequest**|  |
 
 ### Return type
 
@@ -3336,7 +3438,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerRentalDelivered"></a>
@@ -3388,7 +3490,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerRentalExtension"></a>
 # **createBuyerRentalExtension**
-> CreateBuyerRentalExtensionResponse createBuyerRentalExtension(id)
+> CreateBuyerRentalExtensionResponse createBuyerRentalExtension(id, createBuyerRentalExtensionRequest)
 
 Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
 
@@ -3400,8 +3502,9 @@ Ask for more days. Auto-approved extensions return a clientSecret to pay with St
 
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerRentalExtensionRequest : CreateBuyerRentalExtensionRequest =  // CreateBuyerRentalExtensionRequest | 
 try {
-    val result : CreateBuyerRentalExtensionResponse = apiInstance.createBuyerRentalExtension(id)
+    val result : CreateBuyerRentalExtensionResponse = apiInstance.createBuyerRentalExtension(id, createBuyerRentalExtensionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerRentalExtension")
@@ -3417,6 +3520,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerRentalExtensionRequest** | **CreateBuyerRentalExtensionRequest**|  |
 
 ### Return type
 
@@ -3430,7 +3534,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerRentalExtensionPay"></a>
@@ -3527,7 +3631,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerRentalReturnShipped"></a>
 # **createBuyerRentalReturnShipped**
-> BuyerRentalResponse createBuyerRentalReturnShipped(id)
+> BuyerRentalResponse createBuyerRentalReturnShipped(id, createBuyerRentalReturnShippedRequest)
 
 Say you sent your rental back (optionally with photos).
 
@@ -3539,8 +3643,9 @@ Say you sent your rental back (optionally with photos).
 
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerRentalReturnShippedRequest : CreateBuyerRentalReturnShippedRequest =  // CreateBuyerRentalReturnShippedRequest | 
 try {
-    val result : BuyerRentalResponse = apiInstance.createBuyerRentalReturnShipped(id)
+    val result : BuyerRentalResponse = apiInstance.createBuyerRentalReturnShipped(id, createBuyerRentalReturnShippedRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerRentalReturnShipped")
@@ -3556,6 +3661,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerRentalReturnShippedRequest** | **CreateBuyerRentalReturnShippedRequest**|  | [optional]
 
 ### Return type
 
@@ -3569,7 +3675,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerReturnCancel"></a>
@@ -4240,7 +4346,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerVaultList"></a>
 # **createBuyerVaultList**
-> CreateBuyerVaultListResponse createBuyerVaultList(id)
+> CreateBuyerVaultListResponse createBuyerVaultList(id, createBuyerVaultListRequest)
 
 Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
 
@@ -4252,8 +4358,9 @@ Sell a vault item on the market at your price. It is already authenticated, so w
 
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerVaultListRequest : CreateBuyerVaultListRequest =  // CreateBuyerVaultListRequest | 
 try {
-    val result : CreateBuyerVaultListResponse = apiInstance.createBuyerVaultList(id)
+    val result : CreateBuyerVaultListResponse = apiInstance.createBuyerVaultList(id, createBuyerVaultListRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerVaultList")
@@ -4269,6 +4376,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerVaultListRequest** | **CreateBuyerVaultListRequest**|  |
 
 ### Return type
 
@@ -4282,7 +4390,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerVaultUnlist"></a>
@@ -4334,7 +4442,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerVaultWithdraw"></a>
 # **createBuyerVaultWithdraw**
-> CreateBuyerVaultWithdrawResponse createBuyerVaultWithdraw(id)
+> CreateBuyerVaultWithdrawResponse createBuyerVaultWithdraw(id, createBuyerVaultWithdrawRequest)
 
 Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
 
@@ -4346,8 +4454,9 @@ Ship a vault item home, standard or expedited. The shipping, any storage it owes
 
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerVaultWithdrawRequest : CreateBuyerVaultWithdrawRequest =  // CreateBuyerVaultWithdrawRequest | 
 try {
-    val result : CreateBuyerVaultWithdrawResponse = apiInstance.createBuyerVaultWithdraw(id)
+    val result : CreateBuyerVaultWithdrawResponse = apiInstance.createBuyerVaultWithdraw(id, createBuyerVaultWithdrawRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createBuyerVaultWithdraw")
@@ -4363,6 +4472,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerVaultWithdrawRequest** | **CreateBuyerVaultWithdrawRequest**|  | [optional]
 
 ### Return type
 
@@ -4376,7 +4486,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerWholesaleCatalogApply"></a>
@@ -6592,7 +6702,7 @@ Configure BuyerOAuth:
 # **getBuyerCatalogListingRental**
 > GetBuyerCatalogListingRentalResponse getBuyerCatalogListingRental(slug)
 
-Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
 
 ### Example
 ```kotlin
@@ -7048,6 +7158,53 @@ Configure BuyerOAuth:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getBuyerGroupBuyShareLink"></a>
+# **getBuyerGroupBuyShareLink**
+> GetBuyerGroupBuyShareLinkResponse getBuyerGroupBuyShareLink(id)
+
+Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.buyer.infrastructure.*
+//import net.crossly.buyer.models.*
+
+val apiInstance = BuyerApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : GetBuyerGroupBuyShareLinkResponse = apiInstance.getBuyerGroupBuyShareLink(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling BuyerApi#getBuyerGroupBuyShareLink")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling BuyerApi#getBuyerGroupBuyShareLink")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**GetBuyerGroupBuyShareLinkResponse**
+
+### Authorization
+
+
+Configure BuyerOAuth:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getBuyerHome"></a>
 # **getBuyerHome**
 > BuyerHomeResponse getBuyerHome()
@@ -7079,6 +7236,49 @@ This endpoint does not need any parameter.
 ### Return type
 
 **BuyerHomeResponse**
+
+### Authorization
+
+
+Configure BuyerOAuth:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getBuyerHomePet"></a>
+# **getBuyerHomePet**
+> GetBuyerHomePetResponse getBuyerHomePet()
+
+Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.buyer.infrastructure.*
+//import net.crossly.buyer.models.*
+
+val apiInstance = BuyerApi()
+try {
+    val result : GetBuyerHomePetResponse = apiInstance.getBuyerHomePet()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling BuyerApi#getBuyerHomePet")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling BuyerApi#getBuyerHomePet")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetBuyerHomePetResponse**
 
 ### Authorization
 
@@ -7741,9 +7941,56 @@ Configure BuyerOAuth:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getBuyerLoyaltyReward"></a>
+# **getBuyerLoyaltyReward**
+> GetBuyerLoyaltyRewardResponse getBuyerLoyaltyReward(clubId)
+
+A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.buyer.infrastructure.*
+//import net.crossly.buyer.models.*
+
+val apiInstance = BuyerApi()
+val clubId : kotlin.String = clubId_example // kotlin.String | 
+try {
+    val result : GetBuyerLoyaltyRewardResponse = apiInstance.getBuyerLoyaltyReward(clubId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling BuyerApi#getBuyerLoyaltyReward")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling BuyerApi#getBuyerLoyaltyReward")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clubId** | **kotlin.String**|  |
+
+### Return type
+
+**GetBuyerLoyaltyRewardResponse**
+
+### Authorization
+
+
+Configure BuyerOAuth:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getBuyerMarketPurchaseOption"></a>
 # **getBuyerMarketPurchaseOption**
-> GetBuyerMarketPurchaseOptionResponse getBuyerMarketPurchaseOption()
+> GetBuyerMarketPurchaseOptionResponse getBuyerMarketPurchaseOption(variantId, condition)
 
 Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 
@@ -7754,8 +8001,10 @@ Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, o
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerApi()
+val variantId : kotlin.String = variantId_example // kotlin.String | 
+val condition : kotlin.String = condition_example // kotlin.String | 
 try {
-    val result : GetBuyerMarketPurchaseOptionResponse = apiInstance.getBuyerMarketPurchaseOption()
+    val result : GetBuyerMarketPurchaseOptionResponse = apiInstance.getBuyerMarketPurchaseOption(variantId, condition)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#getBuyerMarketPurchaseOption")
@@ -7767,7 +8016,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **variantId** | **kotlin.String**|  |
+ **condition** | **kotlin.String**|  | [optional] [enum: DS, VNDS, Used]
 
 ### Return type
 
@@ -8070,7 +8323,7 @@ Configure BuyerOAuth:
 
 <a name="getBuyerPassport"></a>
 # **getBuyerPassport**
-> GetBuyerPassportResponse getBuyerPassport(code)
+> GetBuyerPassportResponse getBuyerPassport(code, uid)
 
 What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid&#x3D;, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
 
@@ -8082,8 +8335,9 @@ What a product passport tag opens: the item, the verify verdict (registered, tag
 
 val apiInstance = BuyerApi()
 val code : kotlin.String = code_example // kotlin.String | 
+val uid : kotlin.String = uid_example // kotlin.String | 
 try {
-    val result : GetBuyerPassportResponse = apiInstance.getBuyerPassport(code)
+    val result : GetBuyerPassportResponse = apiInstance.getBuyerPassport(code, uid)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#getBuyerPassport")
@@ -8099,6 +8353,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **code** | **kotlin.String**|  |
+ **uid** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -11248,7 +11503,7 @@ Configure BuyerOAuth:
 
 <a name="listBuyerHotspots"></a>
 # **listBuyerHotspots**
-> ListBuyerHotspotsResponse listBuyerHotspots()
+> ListBuyerHotspotsResponse listBuyerHotspots(targetType, targetId)
 
 Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
 
@@ -11259,8 +11514,10 @@ Shop-the-look tags on a story or lookbook photo: each tagged listing and where i
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerApi()
+val targetType : kotlin.String = targetType_example // kotlin.String | 
+val targetId : kotlin.String = targetId_example // kotlin.String | 
 try {
-    val result : ListBuyerHotspotsResponse = apiInstance.listBuyerHotspots()
+    val result : ListBuyerHotspotsResponse = apiInstance.listBuyerHotspots(targetType, targetId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#listBuyerHotspots")
@@ -11272,7 +11529,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **targetType** | **kotlin.String**|  | [enum: story, collection, story_v1]
+ **targetId** | **kotlin.String**|  |
 
 ### Return type
 
@@ -11633,6 +11894,53 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListBuyerLoyaltyResponse**
+
+### Authorization
+
+
+Configure BuyerOAuth:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listBuyerLoyaltyPoints"></a>
+# **listBuyerLoyaltyPoints**
+> ListBuyerLoyaltyPointsResponse listBuyerLoyaltyPoints(clubId)
+
+Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.buyer.infrastructure.*
+//import net.crossly.buyer.models.*
+
+val apiInstance = BuyerApi()
+val clubId : kotlin.String = clubId_example // kotlin.String | 
+try {
+    val result : ListBuyerLoyaltyPointsResponse = apiInstance.listBuyerLoyaltyPoints(clubId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling BuyerApi#listBuyerLoyaltyPoints")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling BuyerApi#listBuyerLoyaltyPoints")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **clubId** | **kotlin.String**|  |
+
+### Return type
+
+**ListBuyerLoyaltyPointsResponse**
 
 ### Authorization
 
@@ -12228,7 +12536,7 @@ Configure BuyerOAuth:
 
 <a name="listBuyerRegistrySearch"></a>
 # **listBuyerRegistrySearch**
-> ListBuyerRegistrySearchResponse listBuyerRegistrySearch()
+> ListBuyerRegistrySearchResponse listBuyerRegistrySearch(q)
 
 Find a registry by its name or the registrant’s name. Current and recent registries only.
 
@@ -12239,8 +12547,9 @@ Find a registry by its name or the registrant’s name. Current and recent regis
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerApi()
+val q : kotlin.String = q_example // kotlin.String | 
 try {
-    val result : ListBuyerRegistrySearchResponse = apiInstance.listBuyerRegistrySearch()
+    val result : ListBuyerRegistrySearchResponse = apiInstance.listBuyerRegistrySearch(q)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#listBuyerRegistrySearch")
@@ -12252,7 +12561,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -12441,9 +12753,52 @@ Configure BuyerOAuth:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="listBuyerStoreCredit"></a>
+# **listBuyerStoreCredit**
+> ListBuyerStoreCreditResponse listBuyerStoreCredit()
+
+Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.buyer.infrastructure.*
+//import net.crossly.buyer.models.*
+
+val apiInstance = BuyerApi()
+try {
+    val result : ListBuyerStoreCreditResponse = apiInstance.listBuyerStoreCredit()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling BuyerApi#listBuyerStoreCredit")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling BuyerApi#listBuyerStoreCredit")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListBuyerStoreCreditResponse**
+
+### Authorization
+
+
+Configure BuyerOAuth:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="listBuyerStoreListings"></a>
 # **listBuyerStoreListings**
-> ListBuyerStoreListingsResponse listBuyerStoreListings(slug)
+> ListBuyerStoreListingsResponse listBuyerStoreListings(slug, tag, category, sub, q, sort, f, limit, offset)
 
 A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
 
@@ -12455,8 +12810,16 @@ A store&#39;s live listings, filtered by tag, category, text and program chips (
 
 val apiInstance = BuyerApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val tag : kotlin.String = tag_example // kotlin.String | 
+val category : kotlin.String = category_example // kotlin.String | 
+val sub : kotlin.String = sub_example // kotlin.String | 
+val q : kotlin.String = q_example // kotlin.String | 
+val sort : kotlin.String = sort_example // kotlin.String | 
+val f : kotlin.String = f_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val offset : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListBuyerStoreListingsResponse = apiInstance.listBuyerStoreListings(slug)
+    val result : ListBuyerStoreListingsResponse = apiInstance.listBuyerStoreListings(slug, tag, category, sub, q, sort, f, limit, offset)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#listBuyerStoreListings")
@@ -12472,6 +12835,14 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **tag** | **kotlin.String**|  | [optional]
+ **category** | **kotlin.String**|  | [optional]
+ **sub** | **kotlin.String**|  | [optional]
+ **q** | **kotlin.String**|  | [optional]
+ **sort** | **kotlin.String**|  | [optional] [enum: title, newest, popular, price_asc, price_desc]
+ **f** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **offset** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -13962,7 +14333,7 @@ Configure BuyerOAuth:
 
 <a name="updateBuyerBoard"></a>
 # **updateBuyerBoard**
-> BuyerResponse updateBuyerBoard(id)
+> BuyerResponse updateBuyerBoard(id, updateBuyerBoardRequest)
 
 Rename a board, change its description, or make it public / private.
 
@@ -13974,8 +14345,9 @@ Rename a board, change its description, or make it public / private.
 
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateBuyerBoardRequest : UpdateBuyerBoardRequest =  // UpdateBuyerBoardRequest | 
 try {
-    val result : BuyerResponse = apiInstance.updateBuyerBoard(id)
+    val result : BuyerResponse = apiInstance.updateBuyerBoard(id, updateBuyerBoardRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#updateBuyerBoard")
@@ -13991,6 +14363,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateBuyerBoardRequest** | **UpdateBuyerBoardRequest**|  |
 
 ### Return type
 
@@ -14004,12 +14377,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateBuyerBoardLayout"></a>
 # **updateBuyerBoardLayout**
-> BuyerBoardResponse updateBuyerBoardLayout(id)
+> BuyerBoardResponse updateBuyerBoardLayout(id, updateBuyerBoardLayoutRequest)
 
 Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
 
@@ -14021,8 +14394,9 @@ Replace a board’s layout: items by platform listing id or slug, with x, y, w (
 
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateBuyerBoardLayoutRequest : UpdateBuyerBoardLayoutRequest =  // UpdateBuyerBoardLayoutRequest | 
 try {
-    val result : BuyerBoardResponse = apiInstance.updateBuyerBoardLayout(id)
+    val result : BuyerBoardResponse = apiInstance.updateBuyerBoardLayout(id, updateBuyerBoardLayoutRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#updateBuyerBoardLayout")
@@ -14038,6 +14412,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateBuyerBoardLayoutRequest** | **UpdateBuyerBoardLayoutRequest**|  |
 
 ### Return type
 
@@ -14051,12 +14426,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateBuyerCollectionSetLeaderboard"></a>
 # **updateBuyerCollectionSetLeaderboard**
-> UpdateBuyerCollectionSetLeaderboardResponse updateBuyerCollectionSetLeaderboard()
+> UpdateBuyerCollectionSetLeaderboardResponse updateBuyerCollectionSetLeaderboard(updateBuyerCollectionSetLeaderboardRequest)
 
 Show or hide yourself (by your public handle) on set leaderboards.
 
@@ -14067,8 +14442,9 @@ Show or hide yourself (by your public handle) on set leaderboards.
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerApi()
+val updateBuyerCollectionSetLeaderboardRequest : UpdateBuyerCollectionSetLeaderboardRequest =  // UpdateBuyerCollectionSetLeaderboardRequest | 
 try {
-    val result : UpdateBuyerCollectionSetLeaderboardResponse = apiInstance.updateBuyerCollectionSetLeaderboard()
+    val result : UpdateBuyerCollectionSetLeaderboardResponse = apiInstance.updateBuyerCollectionSetLeaderboard(updateBuyerCollectionSetLeaderboardRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#updateBuyerCollectionSetLeaderboard")
@@ -14080,7 +14456,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerCollectionSetLeaderboardRequest** | **UpdateBuyerCollectionSetLeaderboardRequest**|  |
 
 ### Return type
 
@@ -14094,7 +14473,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateBuyerCompany"></a>
@@ -14336,7 +14715,7 @@ Configure BuyerOAuth:
 
 <a name="updateBuyerHome"></a>
 # **updateBuyerHome**
-> BuyerHomeResponse updateBuyerHome()
+> BuyerHomeResponse updateBuyerHome(updateBuyerHomeRequest)
 
 Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
 
@@ -14347,8 +14726,9 @@ Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and 
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerApi()
+val updateBuyerHomeRequest : UpdateBuyerHomeRequest =  // UpdateBuyerHomeRequest | 
 try {
-    val result : BuyerHomeResponse = apiInstance.updateBuyerHome()
+    val result : BuyerHomeResponse = apiInstance.updateBuyerHome(updateBuyerHomeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#updateBuyerHome")
@@ -14360,7 +14740,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomeRequest** | **UpdateBuyerHomeRequest**|  | [optional]
 
 ### Return type
 
@@ -14374,12 +14757,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateBuyerHomeBuilder"></a>
 # **updateBuyerHomeBuilder**
-> ListBuyerHomeBuildersResponse updateBuyerHomeBuilder()
+> ListBuyerHomeBuildersResponse updateBuyerHomeBuilder(updateBuyerHomeBuilderRequest)
 
 Set your co-builders (friends only, at most 4).
 
@@ -14390,8 +14773,9 @@ Set your co-builders (friends only, at most 4).
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerApi()
+val updateBuyerHomeBuilderRequest : UpdateBuyerHomeBuilderRequest =  // UpdateBuyerHomeBuilderRequest | 
 try {
-    val result : ListBuyerHomeBuildersResponse = apiInstance.updateBuyerHomeBuilder()
+    val result : ListBuyerHomeBuildersResponse = apiInstance.updateBuyerHomeBuilder(updateBuyerHomeBuilderRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#updateBuyerHomeBuilder")
@@ -14403,7 +14787,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomeBuilderRequest** | **UpdateBuyerHomeBuilderRequest**|  | [optional]
 
 ### Return type
 
@@ -14417,12 +14804,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateBuyerHomeLayout"></a>
 # **updateBuyerHomeLayout**
-> BuyerHomeResponse updateBuyerHomeLayout()
+> BuyerHomeResponse updateBuyerHomeLayout(updateBuyerHomeLayoutRequest)
 
 Arrange your home: the whole layout, checked against what you own.
 
@@ -14433,8 +14820,9 @@ Arrange your home: the whole layout, checked against what you own.
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerApi()
+val updateBuyerHomeLayoutRequest : UpdateBuyerHomeLayoutRequest =  // UpdateBuyerHomeLayoutRequest | 
 try {
-    val result : BuyerHomeResponse = apiInstance.updateBuyerHomeLayout()
+    val result : BuyerHomeResponse = apiInstance.updateBuyerHomeLayout(updateBuyerHomeLayoutRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#updateBuyerHomeLayout")
@@ -14446,7 +14834,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomeLayoutRequest** | **UpdateBuyerHomeLayoutRequest**|  | [optional]
 
 ### Return type
 
@@ -14460,7 +14851,54 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="updateBuyerHomePetActive"></a>
+# **updateBuyerHomePetActive**
+> UpdateBuyerHomePetActiveResponse updateBuyerHomePetActive(updateBuyerHomePetActiveRequest)
+
+Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.buyer.infrastructure.*
+//import net.crossly.buyer.models.*
+
+val apiInstance = BuyerApi()
+val updateBuyerHomePetActiveRequest : UpdateBuyerHomePetActiveRequest =  // UpdateBuyerHomePetActiveRequest | 
+try {
+    val result : UpdateBuyerHomePetActiveResponse = apiInstance.updateBuyerHomePetActive(updateBuyerHomePetActiveRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling BuyerApi#updateBuyerHomePetActive")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling BuyerApi#updateBuyerHomePetActive")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerHomePetActiveRequest** | **UpdateBuyerHomePetActiveRequest**|  | [optional]
+
+### Return type
+
+**UpdateBuyerHomePetActiveResponse**
+
+### Authorization
+
+
+Configure BuyerOAuth:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateBuyerHunt"></a>
@@ -14608,7 +15046,7 @@ Configure BuyerOAuth:
 
 <a name="updateBuyerRegistry"></a>
 # **updateBuyerRegistry**
-> BuyerRegistryResponse updateBuyerRegistry(id)
+> BuyerRegistryResponse updateBuyerRegistry(id, createBuyerRegistryRequest)
 
 Edit a registry: title, kind, date, message, ship-to address.
 
@@ -14620,8 +15058,9 @@ Edit a registry: title, kind, date, message, ship-to address.
 
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerRegistryRequest : CreateBuyerRegistryRequest =  // CreateBuyerRegistryRequest | 
 try {
-    val result : BuyerRegistryResponse = apiInstance.updateBuyerRegistry(id)
+    val result : BuyerRegistryResponse = apiInstance.updateBuyerRegistry(id, createBuyerRegistryRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#updateBuyerRegistry")
@@ -14637,6 +15076,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerRegistryRequest** | **CreateBuyerRegistryRequest**|  | [optional]
 
 ### Return type
 
@@ -14650,12 +15090,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateBuyerRegistryItem"></a>
 # **updateBuyerRegistryItem**
-> UpdateBuyerRegistryItemResponse updateBuyerRegistryItem(id, platformListingId)
+> UpdateBuyerRegistryItemResponse updateBuyerRegistryItem(id, platformListingId, updateBuyerRegistryItemRequest)
 
 How many of an item you want (1–50).
 
@@ -14668,8 +15108,9 @@ How many of an item you want (1–50).
 val apiInstance = BuyerApi()
 val id : kotlin.String = id_example // kotlin.String | 
 val platformListingId : kotlin.String = platformListingId_example // kotlin.String | 
+val updateBuyerRegistryItemRequest : UpdateBuyerRegistryItemRequest =  // UpdateBuyerRegistryItemRequest | 
 try {
-    val result : UpdateBuyerRegistryItemResponse = apiInstance.updateBuyerRegistryItem(id, platformListingId)
+    val result : UpdateBuyerRegistryItemResponse = apiInstance.updateBuyerRegistryItem(id, platformListingId, updateBuyerRegistryItemRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#updateBuyerRegistryItem")
@@ -14686,6 +15127,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
  **platformListingId** | **kotlin.String**|  |
+ **updateBuyerRegistryItemRequest** | **UpdateBuyerRegistryItemRequest**|  |
 
 ### Return type
 
@@ -14699,7 +15141,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateBuyerSubscription"></a>

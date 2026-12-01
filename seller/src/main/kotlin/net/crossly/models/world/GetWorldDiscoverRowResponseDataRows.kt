@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -56,12 +56,12 @@ data class GetWorldDiscoverRowResponseDataRows (
     /**
      * 
      *
-     * Values: WORLDS,CONTINUE,FEATURED,FRIENDS,CLASSIC,SPONSORED,RECOMMENDED,TOP_MINUS_PLAYING,TRENDING,NEW_MINUS_RISING,TOP_MINUS_RATED,SHOP_MINUS_THE_MINUS_WORLD,CARD_MINUS_GAMES,GENRE_COLON_SHOPPING,GENRE_COLON_OTHER,GENRE_COLON_STRATEGY,GENRE_COLON_SOCIAL,GENRE_COLON_HANGOUT,GENRE_COLON_SIMULATION,GENRE_COLON_OBBY,GENRE_COLON_ADVENTURE,GENRE_COLON_ROLEPLAY,GENRE_COLON_SPORTS,GENRE_COLON_ARCADE,GENRE_COLON_CARD_GAMES
+     * Values: WORLDS,FEATURED,CONTINUE,FRIENDS,CLASSIC,SPONSORED,RECOMMENDED,TOP_MINUS_PLAYING,TRENDING,NEW_MINUS_RISING,TOP_MINUS_RATED,SHOP_MINUS_THE_MINUS_WORLD,CARD_MINUS_GAMES,GENRE_COLON_SHOPPING,GENRE_COLON_OTHER,GENRE_COLON_SOCIAL,GENRE_COLON_STRATEGY,GENRE_COLON_HANGOUT,GENRE_COLON_SIMULATION,GENRE_COLON_OBBY,GENRE_COLON_ADVENTURE,GENRE_COLON_ROLEPLAY,GENRE_COLON_SPORTS,GENRE_COLON_ARCADE,GENRE_COLON_CARD_GAMES
      */
     enum class Id(val value: kotlin.String) {
         @Json(name = "worlds") WORLDS("worlds"),
-        @Json(name = "continue") CONTINUE("continue"),
         @Json(name = "featured") FEATURED("featured"),
+        @Json(name = "continue") CONTINUE("continue"),
         @Json(name = "friends") FRIENDS("friends"),
         @Json(name = "classic") CLASSIC("classic"),
         @Json(name = "sponsored") SPONSORED("sponsored"),
@@ -74,8 +74,8 @@ data class GetWorldDiscoverRowResponseDataRows (
         @Json(name = "card-games") CARD_MINUS_GAMES("card-games"),
         @Json(name = "genre:shopping") GENRE_COLON_SHOPPING("genre:shopping"),
         @Json(name = "genre:other") GENRE_COLON_OTHER("genre:other"),
-        @Json(name = "genre:strategy") GENRE_COLON_STRATEGY("genre:strategy"),
         @Json(name = "genre:social") GENRE_COLON_SOCIAL("genre:social"),
+        @Json(name = "genre:strategy") GENRE_COLON_STRATEGY("genre:strategy"),
         @Json(name = "genre:hangout") GENRE_COLON_HANGOUT("genre:hangout"),
         @Json(name = "genre:simulation") GENRE_COLON_SIMULATION("genre:simulation"),
         @Json(name = "genre:obby") GENRE_COLON_OBBY("genre:obby"),
@@ -101,13 +101,13 @@ data class GetWorldDiscoverRowResponseDataRows (
     /**
      * 
      *
-     * Values: SHOPPING,OTHER,STRATEGY,SOCIAL,HANGOUT,SIMULATION,OBBY,ADVENTURE,ROLEPLAY,SPORTS,ARCADE,CARD_GAMES
+     * Values: SHOPPING,OTHER,SOCIAL,STRATEGY,HANGOUT,SIMULATION,OBBY,ADVENTURE,ROLEPLAY,SPORTS,ARCADE,CARD_GAMES
      */
     enum class Genre(val value: kotlin.String) {
         @Json(name = "shopping") SHOPPING("shopping"),
         @Json(name = "other") OTHER("other"),
-        @Json(name = "strategy") STRATEGY("strategy"),
         @Json(name = "social") SOCIAL("social"),
+        @Json(name = "strategy") STRATEGY("strategy"),
         @Json(name = "hangout") HANGOUT("hangout"),
         @Json(name = "simulation") SIMULATION("simulation"),
         @Json(name = "obby") OBBY("obby"),

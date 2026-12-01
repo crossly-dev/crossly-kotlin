@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,11 +22,17 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.cosm.CreateCosmDesignerChainAutoUnlockRequest
 import net.crossly.models.cosm.CreateCosmDesignerChainAutoUnlockResponse
+import net.crossly.models.cosm.CreateCosmDesignerChainUnlockRequest
 import net.crossly.models.cosm.CreateCosmDesignerChainUnlockResponse
+import net.crossly.models.cosm.CreateCosmDesignerMaterialiseConfirmRequest
 import net.crossly.models.cosm.CreateCosmDesignerMaterialiseConfirmResponse
+import net.crossly.models.cosm.CreateCosmDesignerMaterialiseReleaseRequest
+import net.crossly.models.cosm.CreateCosmDesignerMaterialiseRequest
 import net.crossly.models.cosm.CreateCosmDesignerMaterialiseResponse
 import net.crossly.models.cosm.CreateCosmDesignerSubmitForReviewResponse
+import net.crossly.models.cosm.CreateCosmDesignerTermRequest
 import net.crossly.models.cosm.CreateCosmDesignerTermResponse
 import net.crossly.models.world.CreateWorldJobShiftReleaseResponse
 import net.crossly.models.common.Error
@@ -74,7 +80,7 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Opt a design in or out of the free chain unlock a popular limited design earns (on by default). Designer-only. Answers the popularity of the design toward the bar.
-    * @param requestBody  
+    * @param createCosmDesignerChainAutoUnlockRequest  
     * @return CreateCosmDesignerChainAutoUnlockResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -84,8 +90,8 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmDesignerChainAutoUnlock(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : CreateCosmDesignerChainAutoUnlockResponse {
-        val localVarResponse = createCosmDesignerChainAutoUnlockWithHttpInfo(requestBody = requestBody)
+    fun createCosmDesignerChainAutoUnlock(createCosmDesignerChainAutoUnlockRequest: CreateCosmDesignerChainAutoUnlockRequest) : CreateCosmDesignerChainAutoUnlockResponse {
+        val localVarResponse = createCosmDesignerChainAutoUnlockWithHttpInfo(createCosmDesignerChainAutoUnlockRequest = createCosmDesignerChainAutoUnlockRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmDesignerChainAutoUnlockResponse
@@ -105,17 +111,17 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Opt a design in or out of the free chain unlock a popular limited design earns (on by default). Designer-only. Answers the popularity of the design toward the bar.
-    * @param requestBody  
+    * @param createCosmDesignerChainAutoUnlockRequest  
     * @return ApiResponse<CreateCosmDesignerChainAutoUnlockResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmDesignerChainAutoUnlockWithHttpInfo(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : ApiResponse<CreateCosmDesignerChainAutoUnlockResponse?> {
-        val localVariableConfig = createCosmDesignerChainAutoUnlockRequestConfig(requestBody = requestBody)
+    fun createCosmDesignerChainAutoUnlockWithHttpInfo(createCosmDesignerChainAutoUnlockRequest: CreateCosmDesignerChainAutoUnlockRequest) : ApiResponse<CreateCosmDesignerChainAutoUnlockResponse?> {
+        val localVariableConfig = createCosmDesignerChainAutoUnlockRequestConfig(createCosmDesignerChainAutoUnlockRequest = createCosmDesignerChainAutoUnlockRequest)
 
-        return request<kotlin.collections.Map<kotlin.String, kotlin.Any>, CreateCosmDesignerChainAutoUnlockResponse>(
+        return request<CreateCosmDesignerChainAutoUnlockRequest, CreateCosmDesignerChainAutoUnlockResponse>(
             localVariableConfig
         )
     }
@@ -123,11 +129,11 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createCosmDesignerChainAutoUnlock
     *
-    * @param requestBody  
+    * @param createCosmDesignerChainAutoUnlockRequest  
     * @return RequestConfig
     */
-    fun createCosmDesignerChainAutoUnlockRequestConfig(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : RequestConfig<kotlin.collections.Map<kotlin.String, kotlin.Any>> {
-        val localVariableBody = requestBody
+    fun createCosmDesignerChainAutoUnlockRequestConfig(createCosmDesignerChainAutoUnlockRequest: CreateCosmDesignerChainAutoUnlockRequest) : RequestConfig<CreateCosmDesignerChainAutoUnlockRequest> {
+        val localVariableBody = createCosmDesignerChainAutoUnlockRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
@@ -145,7 +151,7 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Burn COSM to make a design mintable on chain. Designer-only and idempotent: paying twice is impossible, and a second call returns the existing unlock without charging. The fee is DESTROYED rather than collected. Limited editions only. Once unlocked, any holder may take their own copy on chain.
-    * @param requestBody  
+    * @param createCosmDesignerChainUnlockRequest  
     * @return CreateCosmDesignerChainUnlockResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -155,8 +161,8 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmDesignerChainUnlock(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : CreateCosmDesignerChainUnlockResponse {
-        val localVarResponse = createCosmDesignerChainUnlockWithHttpInfo(requestBody = requestBody)
+    fun createCosmDesignerChainUnlock(createCosmDesignerChainUnlockRequest: CreateCosmDesignerChainUnlockRequest) : CreateCosmDesignerChainUnlockResponse {
+        val localVarResponse = createCosmDesignerChainUnlockWithHttpInfo(createCosmDesignerChainUnlockRequest = createCosmDesignerChainUnlockRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmDesignerChainUnlockResponse
@@ -176,17 +182,17 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Burn COSM to make a design mintable on chain. Designer-only and idempotent: paying twice is impossible, and a second call returns the existing unlock without charging. The fee is DESTROYED rather than collected. Limited editions only. Once unlocked, any holder may take their own copy on chain.
-    * @param requestBody  
+    * @param createCosmDesignerChainUnlockRequest  
     * @return ApiResponse<CreateCosmDesignerChainUnlockResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmDesignerChainUnlockWithHttpInfo(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : ApiResponse<CreateCosmDesignerChainUnlockResponse?> {
-        val localVariableConfig = createCosmDesignerChainUnlockRequestConfig(requestBody = requestBody)
+    fun createCosmDesignerChainUnlockWithHttpInfo(createCosmDesignerChainUnlockRequest: CreateCosmDesignerChainUnlockRequest) : ApiResponse<CreateCosmDesignerChainUnlockResponse?> {
+        val localVariableConfig = createCosmDesignerChainUnlockRequestConfig(createCosmDesignerChainUnlockRequest = createCosmDesignerChainUnlockRequest)
 
-        return request<kotlin.collections.Map<kotlin.String, kotlin.Any>, CreateCosmDesignerChainUnlockResponse>(
+        return request<CreateCosmDesignerChainUnlockRequest, CreateCosmDesignerChainUnlockResponse>(
             localVariableConfig
         )
     }
@@ -194,11 +200,11 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createCosmDesignerChainUnlock
     *
-    * @param requestBody  
+    * @param createCosmDesignerChainUnlockRequest  
     * @return RequestConfig
     */
-    fun createCosmDesignerChainUnlockRequestConfig(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : RequestConfig<kotlin.collections.Map<kotlin.String, kotlin.Any>> {
-        val localVariableBody = requestBody
+    fun createCosmDesignerChainUnlockRequestConfig(createCosmDesignerChainUnlockRequest: CreateCosmDesignerChainUnlockRequest) : RequestConfig<CreateCosmDesignerChainUnlockRequest> {
+        val localVariableBody = createCosmDesignerChainUnlockRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
@@ -216,7 +222,7 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Lock a copy and return an UNSIGNED Metaplex Core mint for the holder to sign. One call: it resolves the designer royalty, locks the copy, publishes immutable content-addressed metadata and builds the transaction — so a lock is never taken without a transaction to go with it, and a failure after the lock releases it. Does NOT void the copy; call confirm once the chain reaches FINALIZED commitment. Every royalty recipient needs a connected wallet first, and the designer must have unlocked the design.
-    * @param requestBody  
+    * @param createCosmDesignerMaterialiseRequest  
     * @return CreateCosmDesignerMaterialiseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -226,8 +232,8 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmDesignerMaterialise(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : CreateCosmDesignerMaterialiseResponse {
-        val localVarResponse = createCosmDesignerMaterialiseWithHttpInfo(requestBody = requestBody)
+    fun createCosmDesignerMaterialise(createCosmDesignerMaterialiseRequest: CreateCosmDesignerMaterialiseRequest) : CreateCosmDesignerMaterialiseResponse {
+        val localVarResponse = createCosmDesignerMaterialiseWithHttpInfo(createCosmDesignerMaterialiseRequest = createCosmDesignerMaterialiseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmDesignerMaterialiseResponse
@@ -247,17 +253,17 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Lock a copy and return an UNSIGNED Metaplex Core mint for the holder to sign. One call: it resolves the designer royalty, locks the copy, publishes immutable content-addressed metadata and builds the transaction — so a lock is never taken without a transaction to go with it, and a failure after the lock releases it. Does NOT void the copy; call confirm once the chain reaches FINALIZED commitment. Every royalty recipient needs a connected wallet first, and the designer must have unlocked the design.
-    * @param requestBody  
+    * @param createCosmDesignerMaterialiseRequest  
     * @return ApiResponse<CreateCosmDesignerMaterialiseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmDesignerMaterialiseWithHttpInfo(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : ApiResponse<CreateCosmDesignerMaterialiseResponse?> {
-        val localVariableConfig = createCosmDesignerMaterialiseRequestConfig(requestBody = requestBody)
+    fun createCosmDesignerMaterialiseWithHttpInfo(createCosmDesignerMaterialiseRequest: CreateCosmDesignerMaterialiseRequest) : ApiResponse<CreateCosmDesignerMaterialiseResponse?> {
+        val localVariableConfig = createCosmDesignerMaterialiseRequestConfig(createCosmDesignerMaterialiseRequest = createCosmDesignerMaterialiseRequest)
 
-        return request<kotlin.collections.Map<kotlin.String, kotlin.Any>, CreateCosmDesignerMaterialiseResponse>(
+        return request<CreateCosmDesignerMaterialiseRequest, CreateCosmDesignerMaterialiseResponse>(
             localVariableConfig
         )
     }
@@ -265,11 +271,11 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createCosmDesignerMaterialise
     *
-    * @param requestBody  
+    * @param createCosmDesignerMaterialiseRequest  
     * @return RequestConfig
     */
-    fun createCosmDesignerMaterialiseRequestConfig(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : RequestConfig<kotlin.collections.Map<kotlin.String, kotlin.Any>> {
-        val localVariableBody = requestBody
+    fun createCosmDesignerMaterialiseRequestConfig(createCosmDesignerMaterialiseRequest: CreateCosmDesignerMaterialiseRequest) : RequestConfig<CreateCosmDesignerMaterialiseRequest> {
+        val localVariableBody = createCosmDesignerMaterialiseRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
@@ -287,7 +293,7 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Record a confirmed mint and void the in-world copy, in one transaction. The caller MUST have verified the transaction at finalized commitment first — an NFT recorded against a transaction that never landed cannot be recalled, and the copy it voided is gone. Idempotent on an already-confirmed request.
-    * @param requestBody  
+    * @param createCosmDesignerMaterialiseConfirmRequest  
     * @return CreateCosmDesignerMaterialiseConfirmResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -297,8 +303,8 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmDesignerMaterialiseConfirm(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : CreateCosmDesignerMaterialiseConfirmResponse {
-        val localVarResponse = createCosmDesignerMaterialiseConfirmWithHttpInfo(requestBody = requestBody)
+    fun createCosmDesignerMaterialiseConfirm(createCosmDesignerMaterialiseConfirmRequest: CreateCosmDesignerMaterialiseConfirmRequest) : CreateCosmDesignerMaterialiseConfirmResponse {
+        val localVarResponse = createCosmDesignerMaterialiseConfirmWithHttpInfo(createCosmDesignerMaterialiseConfirmRequest = createCosmDesignerMaterialiseConfirmRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmDesignerMaterialiseConfirmResponse
@@ -318,17 +324,17 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Record a confirmed mint and void the in-world copy, in one transaction. The caller MUST have verified the transaction at finalized commitment first — an NFT recorded against a transaction that never landed cannot be recalled, and the copy it voided is gone. Idempotent on an already-confirmed request.
-    * @param requestBody  
+    * @param createCosmDesignerMaterialiseConfirmRequest  
     * @return ApiResponse<CreateCosmDesignerMaterialiseConfirmResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmDesignerMaterialiseConfirmWithHttpInfo(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : ApiResponse<CreateCosmDesignerMaterialiseConfirmResponse?> {
-        val localVariableConfig = createCosmDesignerMaterialiseConfirmRequestConfig(requestBody = requestBody)
+    fun createCosmDesignerMaterialiseConfirmWithHttpInfo(createCosmDesignerMaterialiseConfirmRequest: CreateCosmDesignerMaterialiseConfirmRequest) : ApiResponse<CreateCosmDesignerMaterialiseConfirmResponse?> {
+        val localVariableConfig = createCosmDesignerMaterialiseConfirmRequestConfig(createCosmDesignerMaterialiseConfirmRequest = createCosmDesignerMaterialiseConfirmRequest)
 
-        return request<kotlin.collections.Map<kotlin.String, kotlin.Any>, CreateCosmDesignerMaterialiseConfirmResponse>(
+        return request<CreateCosmDesignerMaterialiseConfirmRequest, CreateCosmDesignerMaterialiseConfirmResponse>(
             localVariableConfig
         )
     }
@@ -336,11 +342,11 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createCosmDesignerMaterialiseConfirm
     *
-    * @param requestBody  
+    * @param createCosmDesignerMaterialiseConfirmRequest  
     * @return RequestConfig
     */
-    fun createCosmDesignerMaterialiseConfirmRequestConfig(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : RequestConfig<kotlin.collections.Map<kotlin.String, kotlin.Any>> {
-        val localVariableBody = requestBody
+    fun createCosmDesignerMaterialiseConfirmRequestConfig(createCosmDesignerMaterialiseConfirmRequest: CreateCosmDesignerMaterialiseConfirmRequest) : RequestConfig<CreateCosmDesignerMaterialiseConfirmRequest> {
+        val localVariableBody = createCosmDesignerMaterialiseConfirmRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
@@ -358,7 +364,7 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Release a mint lock that was never signed. The ordinary outcome of somebody closing a wallet prompt, and it leaves the copy exactly as it was. Refuses a request that has already minted, because releasing one would unlock a copy that is on chain.
-    * @param requestBody  
+    * @param createCosmDesignerMaterialiseReleaseRequest  
     * @return CreateWorldJobShiftReleaseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -368,8 +374,8 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmDesignerMaterialiseRelease(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : CreateWorldJobShiftReleaseResponse {
-        val localVarResponse = createCosmDesignerMaterialiseReleaseWithHttpInfo(requestBody = requestBody)
+    fun createCosmDesignerMaterialiseRelease(createCosmDesignerMaterialiseReleaseRequest: CreateCosmDesignerMaterialiseReleaseRequest) : CreateWorldJobShiftReleaseResponse {
+        val localVarResponse = createCosmDesignerMaterialiseReleaseWithHttpInfo(createCosmDesignerMaterialiseReleaseRequest = createCosmDesignerMaterialiseReleaseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldJobShiftReleaseResponse
@@ -389,17 +395,17 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Release a mint lock that was never signed. The ordinary outcome of somebody closing a wallet prompt, and it leaves the copy exactly as it was. Refuses a request that has already minted, because releasing one would unlock a copy that is on chain.
-    * @param requestBody  
+    * @param createCosmDesignerMaterialiseReleaseRequest  
     * @return ApiResponse<CreateWorldJobShiftReleaseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmDesignerMaterialiseReleaseWithHttpInfo(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : ApiResponse<CreateWorldJobShiftReleaseResponse?> {
-        val localVariableConfig = createCosmDesignerMaterialiseReleaseRequestConfig(requestBody = requestBody)
+    fun createCosmDesignerMaterialiseReleaseWithHttpInfo(createCosmDesignerMaterialiseReleaseRequest: CreateCosmDesignerMaterialiseReleaseRequest) : ApiResponse<CreateWorldJobShiftReleaseResponse?> {
+        val localVariableConfig = createCosmDesignerMaterialiseReleaseRequestConfig(createCosmDesignerMaterialiseReleaseRequest = createCosmDesignerMaterialiseReleaseRequest)
 
-        return request<kotlin.collections.Map<kotlin.String, kotlin.Any>, CreateWorldJobShiftReleaseResponse>(
+        return request<CreateCosmDesignerMaterialiseReleaseRequest, CreateWorldJobShiftReleaseResponse>(
             localVariableConfig
         )
     }
@@ -407,11 +413,11 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createCosmDesignerMaterialiseRelease
     *
-    * @param requestBody  
+    * @param createCosmDesignerMaterialiseReleaseRequest  
     * @return RequestConfig
     */
-    fun createCosmDesignerMaterialiseReleaseRequestConfig(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : RequestConfig<kotlin.collections.Map<kotlin.String, kotlin.Any>> {
-        val localVariableBody = requestBody
+    fun createCosmDesignerMaterialiseReleaseRequestConfig(createCosmDesignerMaterialiseReleaseRequest: CreateCosmDesignerMaterialiseReleaseRequest) : RequestConfig<CreateCosmDesignerMaterialiseReleaseRequest> {
+        val localVariableBody = createCosmDesignerMaterialiseReleaseRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
@@ -429,7 +435,7 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Submit a user-authored design for moderation. Designer-only, and refuses a design with no preview image HERE rather than at approval so the designer learns what is missing while they can still fix it. Submitting twice returns the existing pending review instead of queueing a second one — a moderator facing two reviews of one piece does not know which they are deciding. A design already on sale is refused.
-    * @param requestBody  
+    * @param createCosmDesignerChainUnlockRequest  
     * @return CreateCosmDesignerSubmitForReviewResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -439,8 +445,8 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmDesignerSubmitForReview(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : CreateCosmDesignerSubmitForReviewResponse {
-        val localVarResponse = createCosmDesignerSubmitForReviewWithHttpInfo(requestBody = requestBody)
+    fun createCosmDesignerSubmitForReview(createCosmDesignerChainUnlockRequest: CreateCosmDesignerChainUnlockRequest) : CreateCosmDesignerSubmitForReviewResponse {
+        val localVarResponse = createCosmDesignerSubmitForReviewWithHttpInfo(createCosmDesignerChainUnlockRequest = createCosmDesignerChainUnlockRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmDesignerSubmitForReviewResponse
@@ -460,17 +466,17 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Submit a user-authored design for moderation. Designer-only, and refuses a design with no preview image HERE rather than at approval so the designer learns what is missing while they can still fix it. Submitting twice returns the existing pending review instead of queueing a second one — a moderator facing two reviews of one piece does not know which they are deciding. A design already on sale is refused.
-    * @param requestBody  
+    * @param createCosmDesignerChainUnlockRequest  
     * @return ApiResponse<CreateCosmDesignerSubmitForReviewResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmDesignerSubmitForReviewWithHttpInfo(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : ApiResponse<CreateCosmDesignerSubmitForReviewResponse?> {
-        val localVariableConfig = createCosmDesignerSubmitForReviewRequestConfig(requestBody = requestBody)
+    fun createCosmDesignerSubmitForReviewWithHttpInfo(createCosmDesignerChainUnlockRequest: CreateCosmDesignerChainUnlockRequest) : ApiResponse<CreateCosmDesignerSubmitForReviewResponse?> {
+        val localVariableConfig = createCosmDesignerSubmitForReviewRequestConfig(createCosmDesignerChainUnlockRequest = createCosmDesignerChainUnlockRequest)
 
-        return request<kotlin.collections.Map<kotlin.String, kotlin.Any>, CreateCosmDesignerSubmitForReviewResponse>(
+        return request<CreateCosmDesignerChainUnlockRequest, CreateCosmDesignerSubmitForReviewResponse>(
             localVariableConfig
         )
     }
@@ -478,11 +484,11 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createCosmDesignerSubmitForReview
     *
-    * @param requestBody  
+    * @param createCosmDesignerChainUnlockRequest  
     * @return RequestConfig
     */
-    fun createCosmDesignerSubmitForReviewRequestConfig(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : RequestConfig<kotlin.collections.Map<kotlin.String, kotlin.Any>> {
-        val localVariableBody = requestBody
+    fun createCosmDesignerSubmitForReviewRequestConfig(createCosmDesignerChainUnlockRequest: CreateCosmDesignerChainUnlockRequest) : RequestConfig<CreateCosmDesignerChainUnlockRequest> {
+        val localVariableBody = createCosmDesignerChainUnlockRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
@@ -500,7 +506,7 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Publish terms for a design. Never edits: every change is a new version, and a copy sold under an earlier one keeps those terms forever. Only the designer may call it. Collaborator shares are of the ROYALTY rather than the sale price and may total at most 100%, with the remainder staying with the designer; a total above 100% is refused rather than scaled down.
-    * @param requestBody  
+    * @param createCosmDesignerTermRequest  
     * @return CreateCosmDesignerTermResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -510,8 +516,8 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCosmDesignerTerm(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : CreateCosmDesignerTermResponse {
-        val localVarResponse = createCosmDesignerTermWithHttpInfo(requestBody = requestBody)
+    fun createCosmDesignerTerm(createCosmDesignerTermRequest: CreateCosmDesignerTermRequest) : CreateCosmDesignerTermResponse {
+        val localVarResponse = createCosmDesignerTermWithHttpInfo(createCosmDesignerTermRequest = createCosmDesignerTermRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCosmDesignerTermResponse
@@ -531,17 +537,17 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * 
     * Publish terms for a design. Never edits: every change is a new version, and a copy sold under an earlier one keeps those terms forever. Only the designer may call it. Collaborator shares are of the ROYALTY rather than the sale price and may total at most 100%, with the remainder staying with the designer; a total above 100% is refused rather than scaled down.
-    * @param requestBody  
+    * @param createCosmDesignerTermRequest  
     * @return ApiResponse<CreateCosmDesignerTermResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCosmDesignerTermWithHttpInfo(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : ApiResponse<CreateCosmDesignerTermResponse?> {
-        val localVariableConfig = createCosmDesignerTermRequestConfig(requestBody = requestBody)
+    fun createCosmDesignerTermWithHttpInfo(createCosmDesignerTermRequest: CreateCosmDesignerTermRequest) : ApiResponse<CreateCosmDesignerTermResponse?> {
+        val localVariableConfig = createCosmDesignerTermRequestConfig(createCosmDesignerTermRequest = createCosmDesignerTermRequest)
 
-        return request<kotlin.collections.Map<kotlin.String, kotlin.Any>, CreateCosmDesignerTermResponse>(
+        return request<CreateCosmDesignerTermRequest, CreateCosmDesignerTermResponse>(
             localVariableConfig
         )
     }
@@ -549,11 +555,11 @@ class DefaultApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createCosmDesignerTerm
     *
-    * @param requestBody  
+    * @param createCosmDesignerTermRequest  
     * @return RequestConfig
     */
-    fun createCosmDesignerTermRequestConfig(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : RequestConfig<kotlin.collections.Map<kotlin.String, kotlin.Any>> {
-        val localVariableBody = requestBody
+    fun createCosmDesignerTermRequestConfig(createCosmDesignerTermRequest: CreateCosmDesignerTermRequest) : RequestConfig<CreateCosmDesignerTermRequest> {
+        val localVariableBody = createCosmDesignerTermRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"

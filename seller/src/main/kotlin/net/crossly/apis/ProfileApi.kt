@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,8 +22,22 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.profile.CreateProfileMilestoneCelebrateRequest
+import net.crossly.models.profile.CreateProfileMilestoneCelebrateResponse
+import net.crossly.models.profile.CreateProfilePublishRequest
+import net.crossly.models.profile.CreateProfilePublishResponse
+import net.crossly.models.profile.CreateProfileShareCardRequest
+import net.crossly.models.profile.CreateProfileShareCardResponse
 import net.crossly.models.common.Error
+import net.crossly.models.profile.GetProfileResponse
+import net.crossly.models.seller.GetSellerProfileResponse
+import net.crossly.models.profile.ListProfileMilestonesResponse
+import net.crossly.models.profile.ListProfileSourcesResponse
+import net.crossly.models.profile.ListProfileStatsResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.me.UpdateMeRequest
+import net.crossly.models.profile.UpdateProfileDocumentRequest
+import net.crossly.models.profile.UpdateProfileDocumentResponse
 
 import com.squareup.moshi.Json
 
@@ -49,8 +63,606 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     }
 
     /**
+    * Celebrate an earned milestone with a storefront code: percentOff (default 10) off, ending hours (default 48) from now, with a storefront banner (bannerText, default like \&quot;We just hit 1,000 sales\&quot;). One code per milestone: a second call returns the same code (200, existing: true). A milestone you have not earned is a 404.
+    * 
+    * @param key  
+    * @param createProfileMilestoneCelebrateRequest  
+    * @return CreateProfileMilestoneCelebrateResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createProfileMilestoneCelebrate(key: kotlin.String, createProfileMilestoneCelebrateRequest: CreateProfileMilestoneCelebrateRequest) : CreateProfileMilestoneCelebrateResponse {
+        val localVarResponse = createProfileMilestoneCelebrateWithHttpInfo(key = key, createProfileMilestoneCelebrateRequest = createProfileMilestoneCelebrateRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateProfileMilestoneCelebrateResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Celebrate an earned milestone with a storefront code: percentOff (default 10) off, ending hours (default 48) from now, with a storefront banner (bannerText, default like \&quot;We just hit 1,000 sales\&quot;). One code per milestone: a second call returns the same code (200, existing: true). A milestone you have not earned is a 404.
+    * 
+    * @param key  
+    * @param createProfileMilestoneCelebrateRequest  
+    * @return ApiResponse<CreateProfileMilestoneCelebrateResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createProfileMilestoneCelebrateWithHttpInfo(key: kotlin.String, createProfileMilestoneCelebrateRequest: CreateProfileMilestoneCelebrateRequest) : ApiResponse<CreateProfileMilestoneCelebrateResponse?> {
+        val localVariableConfig = createProfileMilestoneCelebrateRequestConfig(key = key, createProfileMilestoneCelebrateRequest = createProfileMilestoneCelebrateRequest)
+
+        return request<CreateProfileMilestoneCelebrateRequest, CreateProfileMilestoneCelebrateResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createProfileMilestoneCelebrate
+    *
+    * @param key  
+    * @param createProfileMilestoneCelebrateRequest  
+    * @return RequestConfig
+    */
+    fun createProfileMilestoneCelebrateRequestConfig(key: kotlin.String, createProfileMilestoneCelebrateRequest: CreateProfileMilestoneCelebrateRequest) : RequestConfig<CreateProfileMilestoneCelebrateRequest> {
+        val localVariableBody = createProfileMilestoneCelebrateRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/profile/milestones/{key}/celebrate".replace("{"+"key"+"}", "$key"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Publish the draft: crossly.net/seller/&lt;handle&gt;, its share cards and link previews switch to it, and a version is kept (label optional, up to 80 characters).
+    * 
+    * @param createProfilePublishRequest  
+    * @return CreateProfilePublishResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createProfilePublish(createProfilePublishRequest: CreateProfilePublishRequest) : CreateProfilePublishResponse {
+        val localVarResponse = createProfilePublishWithHttpInfo(createProfilePublishRequest = createProfilePublishRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateProfilePublishResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Publish the draft: crossly.net/seller/&lt;handle&gt;, its share cards and link previews switch to it, and a version is kept (label optional, up to 80 characters).
+    * 
+    * @param createProfilePublishRequest  
+    * @return ApiResponse<CreateProfilePublishResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createProfilePublishWithHttpInfo(createProfilePublishRequest: CreateProfilePublishRequest) : ApiResponse<CreateProfilePublishResponse?> {
+        val localVariableConfig = createProfilePublishRequestConfig(createProfilePublishRequest = createProfilePublishRequest)
+
+        return request<CreateProfilePublishRequest, CreateProfilePublishResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createProfilePublish
+    *
+    * @param createProfilePublishRequest  
+    * @return RequestConfig
+    */
+    fun createProfilePublishRequestConfig(createProfilePublishRequest: CreateProfilePublishRequest) : RequestConfig<CreateProfilePublishRequest> {
+        val localVariableBody = createProfilePublishRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/profile/publish",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Make a share card for your profile, one stat (ref.key + ref.timeframe) or one earned milestone (ref.key). Returns pageUrl (the link to post: Discord, X and iMessage unfurl it with the card), imageUrl (the 1200x630 PNG) and discordText (a ready line ending in the link). A stat you do not show, or a milestone you have not earned, is a 404. settings overrides the card design (template, background, accent…).
+    * 
+    * @param createProfileShareCardRequest  
+    * @return CreateProfileShareCardResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createProfileShareCard(createProfileShareCardRequest: CreateProfileShareCardRequest) : CreateProfileShareCardResponse {
+        val localVarResponse = createProfileShareCardWithHttpInfo(createProfileShareCardRequest = createProfileShareCardRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateProfileShareCardResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Make a share card for your profile, one stat (ref.key + ref.timeframe) or one earned milestone (ref.key). Returns pageUrl (the link to post: Discord, X and iMessage unfurl it with the card), imageUrl (the 1200x630 PNG) and discordText (a ready line ending in the link). A stat you do not show, or a milestone you have not earned, is a 404. settings overrides the card design (template, background, accent…).
+    * 
+    * @param createProfileShareCardRequest  
+    * @return ApiResponse<CreateProfileShareCardResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createProfileShareCardWithHttpInfo(createProfileShareCardRequest: CreateProfileShareCardRequest) : ApiResponse<CreateProfileShareCardResponse?> {
+        val localVariableConfig = createProfileShareCardRequestConfig(createProfileShareCardRequest = createProfileShareCardRequest)
+
+        return request<CreateProfileShareCardRequest, CreateProfileShareCardResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createProfileShareCard
+    *
+    * @param createProfileShareCardRequest  
+    * @return RequestConfig
+    */
+    fun createProfileShareCardRequestConfig(createProfileShareCardRequest: CreateProfileShareCardRequest) : RequestConfig<CreateProfileShareCardRequest> {
+        val localVariableBody = createProfileShareCardRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/profile/share-cards",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your seller profile: the @handle, the PUBLISHED document (what crossly.net/seller/&lt;handle&gt; shows), the DRAFT the editor is working on, when it was last published and whether the draft has unpublished changes. A profile never edited reads as the default profile built from your account.
+    * 
+    * @return GetProfileResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getProfile() : GetProfileResponse {
+        val localVarResponse = getProfileWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetProfileResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your seller profile: the @handle, the PUBLISHED document (what crossly.net/seller/&lt;handle&gt; shows), the DRAFT the editor is working on, when it was last published and whether the draft has unpublished changes. A profile never edited reads as the default profile built from your account.
+    * 
+    * @return ApiResponse<GetProfileResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getProfileWithHttpInfo() : ApiResponse<GetProfileResponse?> {
+        val localVariableConfig = getProfileRequestConfig()
+
+        return request<Unit, GetProfileResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getProfile
+    *
+    * @return RequestConfig
+    */
+    fun getProfileRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/profile",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Any seller&#39;s public profile: the person, the published document, resolved stats (a rounded or tier stat never carries its exact value), shown marketplaces, stores, milestones and the share card URLs. 404 when the handle does not exist or the profile is private.
+    * 
+    * @param handle  
+    * @return GetSellerProfileResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getSellerProfile(handle: kotlin.String) : GetSellerProfileResponse {
+        val localVarResponse = getSellerProfileWithHttpInfo(handle = handle)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetSellerProfileResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Any seller&#39;s public profile: the person, the published document, resolved stats (a rounded or tier stat never carries its exact value), shown marketplaces, stores, milestones and the share card URLs. 404 when the handle does not exist or the profile is private.
+    * 
+    * @param handle  
+    * @return ApiResponse<GetSellerProfileResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getSellerProfileWithHttpInfo(handle: kotlin.String) : ApiResponse<GetSellerProfileResponse?> {
+        val localVariableConfig = getSellerProfileRequestConfig(handle = handle)
+
+        return request<Unit, GetSellerProfileResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getSellerProfile
+    *
+    * @param handle  
+    * @return RequestConfig
+    */
+    fun getSellerProfileRequestConfig(handle: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/sellers/{handle}/profile".replace("{"+"handle"+"}", "$handle"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Milestones you earned (first sale, $100k verified sales, 1-year streak, 10 countries…) with when, and whether each is verified. Earned only from verified data; each has its own share page and card.
+    * 
+    * @return ListProfileMilestonesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listProfileMilestones() : ListProfileMilestonesResponse {
+        val localVarResponse = listProfileMilestonesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListProfileMilestonesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Milestones you earned (first sale, $100k verified sales, 1-year streak, 10 countries…) with when, and whether each is verified. Earned only from verified data; each has its own share page and card.
+    * 
+    * @return ApiResponse<ListProfileMilestonesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listProfileMilestonesWithHttpInfo() : ApiResponse<ListProfileMilestonesResponse?> {
+        val localVariableConfig = listProfileMilestonesRequestConfig()
+
+        return request<Unit, ListProfileMilestonesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listProfileMilestones
+    *
+    * @return RequestConfig
+    */
+    fun listProfileMilestonesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/profile/milestones",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The accounts, stores and marketplace connections your profile may show: your own account, plus every team you belong to whose owner granted you profile:showcase. Toggle them in document.sources.
+    * 
+    * @return ListProfileSourcesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listProfileSources() : ListProfileSourcesResponse {
+        val localVarResponse = listProfileSourcesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListProfileSourcesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The accounts, stores and marketplace connections your profile may show: your own account, plus every team you belong to whose owner granted you profile:showcase. Toggle them in document.sources.
+    * 
+    * @return ApiResponse<ListProfileSourcesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listProfileSourcesWithHttpInfo() : ApiResponse<ListProfileSourcesResponse?> {
+        val localVariableConfig = listProfileSourcesRequestConfig()
+
+        return request<Unit, ListProfileSourcesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listProfileSources
+    *
+    * @return RequestConfig
+    */
+    fun listProfileSourcesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/profile/sources",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter display
+     */
+     enum class Display_listProfileStats(val value: kotlin.String) {
+         @Json(name = "exact") EXACT("exact"),
+         @Json(name = "rounded") ROUNDED("rounded"),
+         @Json(name = "tier") TIER("tier"),
+         ;
+     }
+
+    /**
+     * enum for parameter basis
+     */
+     enum class Basis_listProfileStats(val value: kotlin.String) {
+         @Json(name = "verified") VERIFIED("verified"),
+         @Json(name = "all") ALL("all"),
+         ;
+     }
+
+    /**
+    * Profile stats in the OWNER view: exact values and coverage, whatever display mode the public page uses. keys is a comma list (gmv, items_sold, orders, avg_sale_price, best_sale, sell_through_rate, median_days_to_sale, rating, vault_value, …); timeframe is a rolling token (7d 30d 90d 6mo 12mo ytd all) or a custom range cYYYYMMDD-YYYYMMDD in your time zone. Money is USD cents, rates bps, durations days. verified is true only for numbers backed by marketplace-reported or Crossly-checkout sales.
+    * 
+    * @param keys Comma-separated stat keys, at most 30. 
+    * @param timeframe  (optional, default to "all")
+    * @param display  (optional)
+    * @param basis  (optional)
+    * @return ListProfileStatsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listProfileStats(keys: kotlin.String, timeframe: kotlin.String? = null, display: Display_listProfileStats? = null, basis: Basis_listProfileStats? = null) : ListProfileStatsResponse {
+        val localVarResponse = listProfileStatsWithHttpInfo(keys = keys, timeframe = timeframe, display = display, basis = basis)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListProfileStatsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Profile stats in the OWNER view: exact values and coverage, whatever display mode the public page uses. keys is a comma list (gmv, items_sold, orders, avg_sale_price, best_sale, sell_through_rate, median_days_to_sale, rating, vault_value, …); timeframe is a rolling token (7d 30d 90d 6mo 12mo ytd all) or a custom range cYYYYMMDD-YYYYMMDD in your time zone. Money is USD cents, rates bps, durations days. verified is true only for numbers backed by marketplace-reported or Crossly-checkout sales.
+    * 
+    * @param keys Comma-separated stat keys, at most 30. 
+    * @param timeframe  (optional, default to "all")
+    * @param display  (optional)
+    * @param basis  (optional)
+    * @return ApiResponse<ListProfileStatsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listProfileStatsWithHttpInfo(keys: kotlin.String, timeframe: kotlin.String? = null, display: Display_listProfileStats? = null, basis: Basis_listProfileStats? = null) : ApiResponse<ListProfileStatsResponse?> {
+        val localVariableConfig = listProfileStatsRequestConfig(keys = keys, timeframe = timeframe, display = display, basis = basis)
+
+        return request<Unit, ListProfileStatsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listProfileStats
+    *
+    * @param keys Comma-separated stat keys, at most 30. 
+    * @param timeframe  (optional, default to "all")
+    * @param display  (optional)
+    * @param basis  (optional)
+    * @return RequestConfig
+    */
+    fun listProfileStatsRequestConfig(keys: kotlin.String, timeframe: kotlin.String? = null, display: Display_listProfileStats? = null, basis: Basis_listProfileStats? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("keys", listOf(keys.toString()))
+                if (timeframe != null) {
+                    put("timeframe", listOf(timeframe.toString()))
+                }
+                if (display != null) {
+                    put("display", listOf(display.toString()))
+                }
+                if (basis != null) {
+                    put("basis", listOf(basis.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/profile/stats",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Update the authenticated user&#39;s profile (display name, etc).
     * 
+    * @param updateMeRequest  
     * @return OkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -60,8 +672,8 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateMe() : OkResponse {
-        val localVarResponse = updateMeWithHttpInfo()
+    fun updateMe(updateMeRequest: UpdateMeRequest) : OkResponse {
+        val localVarResponse = updateMeWithHttpInfo(updateMeRequest = updateMeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
@@ -81,16 +693,17 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Update the authenticated user&#39;s profile (display name, etc).
     * 
+    * @param updateMeRequest  
     * @return ApiResponse<OkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateMeWithHttpInfo() : ApiResponse<OkResponse?> {
-        val localVariableConfig = updateMeRequestConfig()
+    fun updateMeWithHttpInfo(updateMeRequest: UpdateMeRequest) : ApiResponse<OkResponse?> {
+        val localVariableConfig = updateMeRequestConfig(updateMeRequest = updateMeRequest)
 
-        return request<Unit, OkResponse>(
+        return request<UpdateMeRequest, OkResponse>(
             localVariableConfig
         )
     }
@@ -98,17 +711,90 @@ class ProfileApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation updateMe
     *
+    * @param updateMeRequest  
     * @return RequestConfig
     */
-    fun updateMeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateMeRequestConfig(updateMeRequest: UpdateMeRequest) : RequestConfig<UpdateMeRequest> {
+        val localVariableBody = updateMeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.PATCH,
             path = "/v1/me",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Replace your profile DRAFT with a whole ProfileDocument (theme, hero, ordered sections, socials, sources, share card, privacy). Nothing public changes until you publish. Read the current draft from GET /v1/profile, change it, and send it back. A 400 lists every invalid field.
+    * 
+    * @param updateProfileDocumentRequest  
+    * @return UpdateProfileDocumentResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateProfileDocument(updateProfileDocumentRequest: UpdateProfileDocumentRequest) : UpdateProfileDocumentResponse {
+        val localVarResponse = updateProfileDocumentWithHttpInfo(updateProfileDocumentRequest = updateProfileDocumentRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateProfileDocumentResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Replace your profile DRAFT with a whole ProfileDocument (theme, hero, ordered sections, socials, sources, share card, privacy). Nothing public changes until you publish. Read the current draft from GET /v1/profile, change it, and send it back. A 400 lists every invalid field.
+    * 
+    * @param updateProfileDocumentRequest  
+    * @return ApiResponse<UpdateProfileDocumentResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateProfileDocumentWithHttpInfo(updateProfileDocumentRequest: UpdateProfileDocumentRequest) : ApiResponse<UpdateProfileDocumentResponse?> {
+        val localVariableConfig = updateProfileDocumentRequestConfig(updateProfileDocumentRequest = updateProfileDocumentRequest)
+
+        return request<UpdateProfileDocumentRequest, UpdateProfileDocumentResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateProfileDocument
+    *
+    * @param updateProfileDocumentRequest  
+    * @return RequestConfig
+    */
+    fun updateProfileDocumentRequestConfig(updateProfileDocumentRequest: UpdateProfileDocumentRequest) : RequestConfig<UpdateProfileDocumentRequest> {
+        val localVariableBody = updateProfileDocumentRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/profile/document",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

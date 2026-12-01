@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,6 +22,7 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.sourcing.CreateSourcingReceiptRequest
 import net.crossly.models.sourcing.CreateSourcingReceiptResponse
 import net.crossly.models.common.Error
 import net.crossly.models.sourcing.GetSourcingReceiptResponse
@@ -54,6 +55,7 @@ class SourcingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Append a parsed receipt to the sourcing ledger.
     * 
+    * @param createSourcingReceiptRequest  
     * @return CreateSourcingReceiptResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +65,8 @@ class SourcingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSourcingReceipt() : CreateSourcingReceiptResponse {
-        val localVarResponse = createSourcingReceiptWithHttpInfo()
+    fun createSourcingReceipt(createSourcingReceiptRequest: CreateSourcingReceiptRequest) : CreateSourcingReceiptResponse {
+        val localVarResponse = createSourcingReceiptWithHttpInfo(createSourcingReceiptRequest = createSourcingReceiptRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateSourcingReceiptResponse
@@ -84,16 +86,17 @@ class SourcingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Append a parsed receipt to the sourcing ledger.
     * 
+    * @param createSourcingReceiptRequest  
     * @return ApiResponse<CreateSourcingReceiptResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSourcingReceiptWithHttpInfo() : ApiResponse<CreateSourcingReceiptResponse?> {
-        val localVariableConfig = createSourcingReceiptRequestConfig()
+    fun createSourcingReceiptWithHttpInfo(createSourcingReceiptRequest: CreateSourcingReceiptRequest) : ApiResponse<CreateSourcingReceiptResponse?> {
+        val localVariableConfig = createSourcingReceiptRequestConfig(createSourcingReceiptRequest = createSourcingReceiptRequest)
 
-        return request<Unit, CreateSourcingReceiptResponse>(
+        return request<CreateSourcingReceiptRequest, CreateSourcingReceiptResponse>(
             localVariableConfig
         )
     }
@@ -101,12 +104,14 @@ class SourcingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createSourcingReceipt
     *
+    * @param createSourcingReceiptRequest  
     * @return RequestConfig
     */
-    fun createSourcingReceiptRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSourcingReceiptRequestConfig(createSourcingReceiptRequest: CreateSourcingReceiptRequest) : RequestConfig<CreateSourcingReceiptRequest> {
+        val localVariableBody = createSourcingReceiptRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -200,7 +205,7 @@ class SourcingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSourcingDemand(days: kotlin.Int?, minLooks: kotlin.Int?, limit: kotlin.Int?) : ListSourcingDemandResponse {
+    fun listSourcingDemand(days: kotlin.Int? = null, minLooks: kotlin.Int? = null, limit: kotlin.Int? = null) : ListSourcingDemandResponse {
         val localVarResponse = listSourcingDemandWithHttpInfo(days = days, minLooks = minLooks, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -230,7 +235,7 @@ class SourcingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSourcingDemandWithHttpInfo(days: kotlin.Int?, minLooks: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListSourcingDemandResponse?> {
+    fun listSourcingDemandWithHttpInfo(days: kotlin.Int? = null, minLooks: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListSourcingDemandResponse?> {
         val localVariableConfig = listSourcingDemandRequestConfig(days = days, minLooks = minLooks, limit = limit)
 
         return request<Unit, ListSourcingDemandResponse>(
@@ -246,7 +251,7 @@ class SourcingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param limit  (optional, default to 50)
     * @return RequestConfig
     */
-    fun listSourcingDemandRequestConfig(days: kotlin.Int?, minLooks: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listSourcingDemandRequestConfig(days: kotlin.Int? = null, minLooks: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -287,7 +292,7 @@ class SourcingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSourcingDemandMine(days: kotlin.Int?, minLookers: kotlin.Int?, limit: kotlin.Int?) : ListSourcingDemandMineResponse {
+    fun listSourcingDemandMine(days: kotlin.Int? = null, minLookers: kotlin.Int? = null, limit: kotlin.Int? = null) : ListSourcingDemandMineResponse {
         val localVarResponse = listSourcingDemandMineWithHttpInfo(days = days, minLookers = minLookers, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -317,7 +322,7 @@ class SourcingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSourcingDemandMineWithHttpInfo(days: kotlin.Int?, minLookers: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListSourcingDemandMineResponse?> {
+    fun listSourcingDemandMineWithHttpInfo(days: kotlin.Int? = null, minLookers: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListSourcingDemandMineResponse?> {
         val localVariableConfig = listSourcingDemandMineRequestConfig(days = days, minLookers = minLookers, limit = limit)
 
         return request<Unit, ListSourcingDemandMineResponse>(
@@ -333,7 +338,7 @@ class SourcingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param limit  (optional, default to 25)
     * @return RequestConfig
     */
-    fun listSourcingDemandMineRequestConfig(days: kotlin.Int?, minLookers: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listSourcingDemandMineRequestConfig(days: kotlin.Int? = null, minLookers: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {

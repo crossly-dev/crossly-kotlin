@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,6 +32,7 @@ import net.crossly.models.stall.ListStallListingSearchResponse
 import net.crossly.models.stall.ListStallMineResponse
 import net.crossly.models.street.ListStreetEventsResponse
 import net.crossly.models.street.ListStreetStallsResponse
+import net.crossly.models.stall.UpdateStallBookingRequest
 
 import com.squareup.moshi.Json
 
@@ -290,7 +291,7 @@ class StallsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getStallQuote(street: kotlin.String, spot: kotlin.Int, unit: Unit_getStallQuote?, start: kotlin.String?, days: kotlin.Int?, events: kotlin.String?) : GetStallQuoteResponse {
+    fun getStallQuote(street: kotlin.String, spot: kotlin.Int, unit: Unit_getStallQuote? = null, start: kotlin.String? = null, days: kotlin.Int? = null, events: kotlin.String? = null) : GetStallQuoteResponse {
         val localVarResponse = getStallQuoteWithHttpInfo(street = street, spot = spot, unit = unit, start = start, days = days, events = events)
 
         return when (localVarResponse.responseType) {
@@ -323,7 +324,7 @@ class StallsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getStallQuoteWithHttpInfo(street: kotlin.String, spot: kotlin.Int, unit: Unit_getStallQuote?, start: kotlin.String?, days: kotlin.Int?, events: kotlin.String?) : ApiResponse<GetStallQuoteResponse?> {
+    fun getStallQuoteWithHttpInfo(street: kotlin.String, spot: kotlin.Int, unit: Unit_getStallQuote? = null, start: kotlin.String? = null, days: kotlin.Int? = null, events: kotlin.String? = null) : ApiResponse<GetStallQuoteResponse?> {
         val localVariableConfig = getStallQuoteRequestConfig(street = street, spot = spot, unit = unit, start = start, days = days, events = events)
 
         return request<Unit, GetStallQuoteResponse>(
@@ -342,7 +343,7 @@ class StallsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param events Comma-separated street event ids (unit&#x3D;event). (optional)
     * @return RequestConfig
     */
-    fun getStallQuoteRequestConfig(street: kotlin.String, spot: kotlin.Int, unit: Unit_getStallQuote?, start: kotlin.String?, days: kotlin.Int?, events: kotlin.String?) : RequestConfig<Unit> {
+    fun getStallQuoteRequestConfig(street: kotlin.String, spot: kotlin.Int, unit: Unit_getStallQuote? = null, start: kotlin.String? = null, days: kotlin.Int? = null, events: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -377,6 +378,8 @@ class StallsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
     * 
     * @param slug  
+    * @param from  (optional)
+    * @param days  (optional)
     * @return GetStallStreetAerialResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -386,8 +389,8 @@ class StallsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getStallStreetAerial(slug: kotlin.String) : GetStallStreetAerialResponse {
-        val localVarResponse = getStallStreetAerialWithHttpInfo(slug = slug)
+    fun getStallStreetAerial(slug: kotlin.String, from: kotlin.String? = null, days: java.math.BigDecimal? = null) : GetStallStreetAerialResponse {
+        val localVarResponse = getStallStreetAerialWithHttpInfo(slug = slug, from = from, days = days)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetStallStreetAerialResponse
@@ -408,14 +411,16 @@ class StallsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
     * 
     * @param slug  
+    * @param from  (optional)
+    * @param days  (optional)
     * @return ApiResponse<GetStallStreetAerialResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getStallStreetAerialWithHttpInfo(slug: kotlin.String) : ApiResponse<GetStallStreetAerialResponse?> {
-        val localVariableConfig = getStallStreetAerialRequestConfig(slug = slug)
+    fun getStallStreetAerialWithHttpInfo(slug: kotlin.String, from: kotlin.String? = null, days: java.math.BigDecimal? = null) : ApiResponse<GetStallStreetAerialResponse?> {
+        val localVariableConfig = getStallStreetAerialRequestConfig(slug = slug, from = from, days = days)
 
         return request<Unit, GetStallStreetAerialResponse>(
             localVariableConfig
@@ -426,11 +431,21 @@ class StallsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation getStallStreetAerial
     *
     * @param slug  
+    * @param from  (optional)
+    * @param days  (optional)
     * @return RequestConfig
     */
-    fun getStallStreetAerialRequestConfig(slug: kotlin.String) : RequestConfig<Unit> {
+    fun getStallStreetAerialRequestConfig(slug: kotlin.String, from: kotlin.String? = null, days: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (days != null) {
+                    put("days", listOf(days.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -721,6 +736,7 @@ class StallsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
     * 
     * @param id  
+    * @param updateStallBookingRequest  (optional)
     * @return CreateStallBookResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -730,8 +746,8 @@ class StallsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateStallBooking(id: kotlin.String) : CreateStallBookResponse {
-        val localVarResponse = updateStallBookingWithHttpInfo(id = id)
+    fun updateStallBooking(id: kotlin.String, updateStallBookingRequest: UpdateStallBookingRequest? = null) : CreateStallBookResponse {
+        val localVarResponse = updateStallBookingWithHttpInfo(id = id, updateStallBookingRequest = updateStallBookingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStallBookResponse
@@ -752,16 +768,17 @@ class StallsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
     * 
     * @param id  
+    * @param updateStallBookingRequest  (optional)
     * @return ApiResponse<CreateStallBookResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateStallBookingWithHttpInfo(id: kotlin.String) : ApiResponse<CreateStallBookResponse?> {
-        val localVariableConfig = updateStallBookingRequestConfig(id = id)
+    fun updateStallBookingWithHttpInfo(id: kotlin.String, updateStallBookingRequest: UpdateStallBookingRequest? = null) : ApiResponse<CreateStallBookResponse?> {
+        val localVariableConfig = updateStallBookingRequestConfig(id = id, updateStallBookingRequest = updateStallBookingRequest)
 
-        return request<Unit, CreateStallBookResponse>(
+        return request<UpdateStallBookingRequest, CreateStallBookResponse>(
             localVariableConfig
         )
     }
@@ -770,12 +787,14 @@ class StallsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation updateStallBooking
     *
     * @param id  
+    * @param updateStallBookingRequest  (optional)
     * @return RequestConfig
     */
-    fun updateStallBookingRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateStallBookingRequestConfig(id: kotlin.String, updateStallBookingRequest: UpdateStallBookingRequest? = null) : RequestConfig<UpdateStallBookingRequest> {
+        val localVariableBody = updateStallBookingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

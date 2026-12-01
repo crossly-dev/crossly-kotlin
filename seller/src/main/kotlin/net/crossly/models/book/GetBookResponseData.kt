@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,17 +20,20 @@
 
 package net.crossly.models.book
 
-import net.crossly.models.common.FromTo2
+import net.crossly.models.listing.CreateListingTagRenameRequest
 import net.crossly.models.book.GetBookExpenseResponseDataRange
 import net.crossly.models.book.GetBookResponseDataByMarketplace
+import net.crossly.models.book.GetBookResponseDataByStore
 import net.crossly.models.book.GetBookResponseDataCogsDetail
 import net.crossly.models.book.GetBookResponseDataEstimatedTax
 import net.crossly.models.book.GetBookResponseDataExpensesTotals
 import net.crossly.models.book.GetBookResponseDataHealth
 import net.crossly.models.book.GetBookResponseDataKpis
+import net.crossly.models.book.GetBookResponseDataLiabilities
 import net.crossly.models.book.GetBookResponseDataMileage
 import net.crossly.models.book.GetBookResponseDataMonthly
 import net.crossly.models.book.GetBookResponseDataPnl
+import net.crossly.models.book.GetBookResponseDataPrograms
 import net.crossly.models.book.GetBookResponseDataSalesTax
 
 import com.squareup.moshi.Json
@@ -40,6 +43,7 @@ import com.squareup.moshi.Json
  *
  * @param year 
  * @param period 
+ * @param method The method every number below is on (the tax profile's; BOOKS_METHOD_NOTES has its one-line note).
  * @param range 
  * @param prevRange 
  * @param kpis 
@@ -53,6 +57,9 @@ import com.squareup.moshi.Json
  * @param salesTax 
  * @param health 
  * @param firstSaleYear The year of the seller's earliest visible sale (archived included), so the year picker spans first sale to now; null with no sales (readers then offer the current year and four back).
+ * @param programs 
+ * @param byStore Per store (BooksStoreRow), default first; null with fewer than two stores. Absent from older payloads.
+ * @param liabilities 
  */
 
 data class GetBookResponseData (
@@ -63,11 +70,15 @@ data class GetBookResponseData (
     @Json(name = "period")
     val period: GetBookResponseData.Period,
 
+    /* The method every number below is on (the tax profile's; BOOKS_METHOD_NOTES has its one-line note). */
+    @Json(name = "method")
+    val method: GetBookResponseData.Method,
+
     @Json(name = "range")
     val range: GetBookExpenseResponseDataRange,
 
     @Json(name = "prevRange")
-    val prevRange: FromTo2,
+    val prevRange: CreateListingTagRenameRequest,
 
     @Json(name = "kpis")
     val kpis: GetBookResponseDataKpis,
@@ -101,7 +112,17 @@ data class GetBookResponseData (
 
     /* The year of the seller's earliest visible sale (archived included), so the year picker spans first sale to now; null with no sales (readers then offer the current year and four back). */
     @Json(name = "firstSaleYear")
-    val firstSaleYear: java.math.BigDecimal? = null
+    val firstSaleYear: java.math.BigDecimal? = null,
+
+    @Json(name = "programs")
+    val programs: GetBookResponseDataPrograms? = null,
+
+    /* Per store (BooksStoreRow), default first; null with fewer than two stores. Absent from older payloads. */
+    @Json(name = "byStore")
+    val byStore: kotlin.collections.List<GetBookResponseDataByStore>? = null,
+
+    @Json(name = "liabilities")
+    val liabilities: GetBookResponseDataLiabilities? = null
 
 ) {
 
@@ -129,6 +150,15 @@ data class GetBookResponseData (
         @Json(name = "m10") M10("m10"),
         @Json(name = "m11") M11("m11"),
         @Json(name = "m12") M12("m12");
+    }
+    /**
+     * The method every number below is on (the tax profile's; BOOKS_METHOD_NOTES has its one-line note).
+     *
+     * Values: CASH,ACCRUAL
+     */
+    enum class Method(val value: kotlin.String) {
+        @Json(name = "cash") CASH("cash"),
+        @Json(name = "accrual") ACCRUAL("accrual");
     }
 }
 

@@ -73,7 +73,7 @@ Method | HTTP request | Description
 
 <a name="createCbxAccrual"></a>
 # **createCbxAccrual**
-> CreateCbxAccrualResponse createCbxAccrual()
+> CreateCbxAccrualResponse createCbxAccrual(createCbxAccrualRequest)
 
 Record cashback a user earned, in cents.
 
@@ -86,8 +86,9 @@ The accrual is PENDING until its maturation window closes, then converts to CBX 
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxAccrualRequest : CreateCbxAccrualRequest =  // CreateCbxAccrualRequest | 
 try {
-    val result : CreateCbxAccrualResponse = apiInstance.createCbxAccrual()
+    val result : CreateCbxAccrualResponse = apiInstance.createCbxAccrual(createCbxAccrualRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxAccrual")
@@ -99,7 +100,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAccrualRequest** | **CreateCbxAccrualRequest**|  |
 
 ### Return type
 
@@ -113,12 +117,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxAccrualPurchase"></a>
 # **createCbxAccrualPurchase**
-> CreateCbxAccrualPurchaseResponse createCbxAccrualPurchase()
+> CreateCbxAccrualPurchaseResponse createCbxAccrualPurchase(createCbxAccrualPurchaseRequest)
 
 Accrue cashback for an order at the resolved rate.
 
@@ -131,8 +135,9 @@ Prefer this over POST /accruals when you want us to do the rate maths — it res
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxAccrualPurchaseRequest : CreateCbxAccrualPurchaseRequest =  // CreateCbxAccrualPurchaseRequest | 
 try {
-    val result : CreateCbxAccrualPurchaseResponse = apiInstance.createCbxAccrualPurchase()
+    val result : CreateCbxAccrualPurchaseResponse = apiInstance.createCbxAccrualPurchase(createCbxAccrualPurchaseRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxAccrualPurchase")
@@ -144,7 +149,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAccrualPurchaseRequest** | **CreateCbxAccrualPurchaseRequest**|  |
 
 ### Return type
 
@@ -158,12 +166,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxAccrualReverse"></a>
 # **createCbxAccrualReverse**
-> CreateCbxSpendReverseResponse createCbxAccrualReverse(accrualId)
+> CreateCbxSpendReverseResponse createCbxAccrualReverse(accrualId, reasonRequest)
 
 Claw back a pending accrual — a refund, a cancellation, fraud.
 
@@ -177,8 +185,9 @@ Only works while the accrual is still pending. Once it has converted, the value 
 
 val apiInstance = CBXApi()
 val accrualId : kotlin.String = accrualId_example // kotlin.String | 
+val reasonRequest : ReasonRequest =  // ReasonRequest | 
 try {
-    val result : CreateCbxSpendReverseResponse = apiInstance.createCbxAccrualReverse(accrualId)
+    val result : CreateCbxSpendReverseResponse = apiInstance.createCbxAccrualReverse(accrualId, reasonRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxAccrualReverse")
@@ -194,6 +203,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **accrualId** | **kotlin.String**|  |
+ **reasonRequest** | **ReasonRequest**|  |
 
 ### Return type
 
@@ -207,12 +217,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxAdCreditPurchase"></a>
 # **createCbxAdCreditPurchase**
-> CreateCbxAdCreditPurchaseResponse createCbxAdCreditPurchase()
+> CreateCbxAdCreditPurchaseResponse createCbxAdCreditPurchase(createCbxAdCreditPurchaseRequest)
 
 Claim ad credit against a CBX transfer you sent.
 
@@ -225,8 +235,9 @@ Send CBX to our revenue wallet yourself, then present the signature. We read the
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxAdCreditPurchaseRequest : CreateCbxAdCreditPurchaseRequest =  // CreateCbxAdCreditPurchaseRequest | 
 try {
-    val result : CreateCbxAdCreditPurchaseResponse = apiInstance.createCbxAdCreditPurchase()
+    val result : CreateCbxAdCreditPurchaseResponse = apiInstance.createCbxAdCreditPurchase(createCbxAdCreditPurchaseRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxAdCreditPurchase")
@@ -238,7 +249,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAdCreditPurchaseRequest** | **CreateCbxAdCreditPurchaseRequest**|  |
 
 ### Return type
 
@@ -252,12 +266,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxAdCreditQuote"></a>
 # **createCbxAdCreditQuote**
-> CreateCbxAdCreditQuoteResponse createCbxAdCreditQuote()
+> CreateCbxAdCreditQuoteResponse createCbxAdCreditQuote(createCbxSubjectStakeRequest)
 
 What a given number of tokens buys in ad credit.
 
@@ -270,8 +284,9 @@ Credit is 1:1 with the market value of the tokens at confirmation. Refuses with 
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxSubjectStakeRequest : CreateCbxSubjectStakeRequest =  // CreateCbxSubjectStakeRequest | 
 try {
-    val result : CreateCbxAdCreditQuoteResponse = apiInstance.createCbxAdCreditQuote()
+    val result : CreateCbxAdCreditQuoteResponse = apiInstance.createCbxAdCreditQuote(createCbxSubjectStakeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxAdCreditQuote")
@@ -283,7 +298,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSubjectStakeRequest** | **CreateCbxSubjectStakeRequest**|  |
 
 ### Return type
 
@@ -297,12 +315,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxAdCreditSpend"></a>
 # **createCbxAdCreditSpend**
-> CreateCbxAdCreditSpendResponse createCbxAdCreditSpend()
+> CreateCbxAdCreditSpendResponse createCbxAdCreditSpend(createCbxAdCreditSpendRequest)
 
 Consume credit for a billing period.
 
@@ -315,8 +333,9 @@ Spends what the balance covers and reports the rest as &#x60;shortfallCents&#x60
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxAdCreditSpendRequest : CreateCbxAdCreditSpendRequest =  // CreateCbxAdCreditSpendRequest | 
 try {
-    val result : CreateCbxAdCreditSpendResponse = apiInstance.createCbxAdCreditSpend()
+    val result : CreateCbxAdCreditSpendResponse = apiInstance.createCbxAdCreditSpend(createCbxAdCreditSpendRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxAdCreditSpend")
@@ -328,7 +347,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxAdCreditSpendRequest** | **CreateCbxAdCreditSpendRequest**|  |
 
 ### Return type
 
@@ -342,12 +364,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxBoost"></a>
 # **createCbxBoost**
-> CreateCbxBoostResponse createCbxBoost()
+> CreateCbxBoostResponse createCbxBoost(createCbxBoostRequest)
 
 Fund elevated cashback on matching items.
 
@@ -360,8 +382,9 @@ Performance marketing priced in CBX: the spend lands as a durable balance the bu
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxBoostRequest : CreateCbxBoostRequest =  // CreateCbxBoostRequest | 
 try {
-    val result : CreateCbxBoostResponse = apiInstance.createCbxBoost()
+    val result : CreateCbxBoostResponse = apiInstance.createCbxBoost(createCbxBoostRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxBoost")
@@ -373,7 +396,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxBoostRequest** | **CreateCbxBoostRequest**|  |
 
 ### Return type
 
@@ -387,7 +413,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxBoostPause"></a>
@@ -441,7 +467,7 @@ Configure PersonalAccessToken:
 
 <a name="createCbxCampaign"></a>
 # **createCbxCampaign**
-> CreateCbxCampaignResponse createCbxCampaign()
+> CreateCbxCampaignResponse createCbxCampaign(createCbxCampaignRequest)
 
 Create a campaign in draft.
 
@@ -454,8 +480,9 @@ Nothing is paid until it is previewed, approved and executed. Available metrics:
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxCampaignRequest : CreateCbxCampaignRequest =  // CreateCbxCampaignRequest | 
 try {
-    val result : CreateCbxCampaignResponse = apiInstance.createCbxCampaign()
+    val result : CreateCbxCampaignResponse = apiInstance.createCbxCampaign(createCbxCampaignRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxCampaign")
@@ -467,7 +494,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCampaignRequest** | **CreateCbxCampaignRequest**|  |
 
 ### Return type
 
@@ -481,7 +511,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxCampaignApprove"></a>
@@ -533,7 +563,7 @@ Configure PersonalAccessToken:
 
 <a name="createCbxCampaignExecuteByCampaignId"></a>
 # **createCbxCampaignExecuteByCampaignId**
-> CreateCbxCampaignExecuteByCampaignIdResponse createCbxCampaignExecuteByCampaignId(campaignId)
+> CreateCbxCampaignExecuteByCampaignIdResponse createCbxCampaignExecuteByCampaignId(campaignId, createCbxCampaignExecuteByCampaignIdRequest)
 
 Pay an approved campaign.
 
@@ -547,8 +577,9 @@ Recomputes the list and refuses if the hash no longer matches the approved one. 
 
 val apiInstance = CBXApi()
 val campaignId : kotlin.String = campaignId_example // kotlin.String | 
+val createCbxCampaignExecuteByCampaignIdRequest : CreateCbxCampaignExecuteByCampaignIdRequest =  // CreateCbxCampaignExecuteByCampaignIdRequest | 
 try {
-    val result : CreateCbxCampaignExecuteByCampaignIdResponse = apiInstance.createCbxCampaignExecuteByCampaignId(campaignId)
+    val result : CreateCbxCampaignExecuteByCampaignIdResponse = apiInstance.createCbxCampaignExecuteByCampaignId(campaignId, createCbxCampaignExecuteByCampaignIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxCampaignExecuteByCampaignId")
@@ -564,6 +595,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **campaignId** | **kotlin.String**|  |
+ **createCbxCampaignExecuteByCampaignIdRequest** | **CreateCbxCampaignExecuteByCampaignIdRequest**|  |
 
 ### Return type
 
@@ -577,7 +609,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxCampaignPreview"></a>
@@ -631,7 +663,7 @@ Configure PersonalAccessToken:
 
 <a name="createCbxClaim"></a>
 # **createCbxClaim**
-> CreateCbxClaimResponse createCbxClaim()
+> CreateCbxClaimResponse createCbxClaim(createCbxClaimRequest)
 
 Reserve a claim. Debits the balance and queues the transfer.
 
@@ -644,8 +676,9 @@ The balance is debited here, before anything is sent, which is the only safe ord
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxClaimRequest : CreateCbxClaimRequest =  // CreateCbxClaimRequest | 
 try {
-    val result : CreateCbxClaimResponse = apiInstance.createCbxClaim()
+    val result : CreateCbxClaimResponse = apiInstance.createCbxClaim(createCbxClaimRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxClaim")
@@ -657,7 +690,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxClaimRequest** | **CreateCbxClaimRequest**|  |
 
 ### Return type
 
@@ -671,12 +707,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxClaimQuote"></a>
 # **createCbxClaimQuote**
-> CreateCbxClaimQuoteResponse createCbxClaimQuote()
+> CreateCbxClaimQuoteResponse createCbxClaimQuote(createCbxClaimQuoteRequest)
 
 What a claim would cost, without committing to it.
 
@@ -689,8 +725,9 @@ Every fee at cost, so a confirm screen can show the breakdown before the user ag
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxClaimQuoteRequest : CreateCbxClaimQuoteRequest =  // CreateCbxClaimQuoteRequest | 
 try {
-    val result : CreateCbxClaimQuoteResponse = apiInstance.createCbxClaimQuote()
+    val result : CreateCbxClaimQuoteResponse = apiInstance.createCbxClaimQuote(createCbxClaimQuoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxClaimQuote")
@@ -702,7 +739,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxClaimQuoteRequest** | **CreateCbxClaimQuoteRequest**|  |
 
 ### Return type
 
@@ -716,7 +756,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxClaimSend"></a>
@@ -770,7 +810,7 @@ Configure PersonalAccessToken:
 
 <a name="createCbxCreditDraw"></a>
 # **createCbxCreditDraw**
-> CreateCbxCreditDrawResponse createCbxCreditDraw()
+> CreateCbxCreditDrawResponse createCbxCreditDraw(createCbxCreditDrawRequest)
 
 Draw against a line, receiving grant credit.
 
@@ -783,8 +823,9 @@ The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn,
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxCreditDrawRequest : CreateCbxCreditDrawRequest =  // CreateCbxCreditDrawRequest | 
 try {
-    val result : CreateCbxCreditDrawResponse = apiInstance.createCbxCreditDraw()
+    val result : CreateCbxCreditDrawResponse = apiInstance.createCbxCreditDraw(createCbxCreditDrawRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxCreditDraw")
@@ -796,7 +837,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditDrawRequest** | **CreateCbxCreditDrawRequest**|  |
 
 ### Return type
 
@@ -810,12 +854,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxCreditFreeze"></a>
 # **createCbxCreditFreeze**
-> CreateCbxCreditFreezeResponse createCbxCreditFreeze()
+> CreateCbxCreditFreezeResponse createCbxCreditFreeze(createCbxCreditFreezeRequest)
 
 Stop new draws. Leaves the drawn balance on its terms.
 
@@ -828,8 +872,9 @@ The only lever over a line, and deliberately the only one. A seller who took inv
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxCreditFreezeRequest : CreateCbxCreditFreezeRequest =  // CreateCbxCreditFreezeRequest | 
 try {
-    val result : CreateCbxCreditFreezeResponse = apiInstance.createCbxCreditFreeze()
+    val result : CreateCbxCreditFreezeResponse = apiInstance.createCbxCreditFreeze(createCbxCreditFreezeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxCreditFreeze")
@@ -841,7 +886,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditFreezeRequest** | **CreateCbxCreditFreezeRequest**|  |
 
 ### Return type
 
@@ -855,7 +903,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxCreditRefresh"></a>
@@ -905,7 +953,7 @@ Configure PersonalAccessToken:
 
 <a name="createCbxCreditRepay"></a>
 # **createCbxCreditRepay**
-> CreateCbxCreditRepayResponse createCbxCreditRepay()
+> CreateCbxCreditRepayResponse createCbxCreditRepay(createCbxCreditRepayRequest)
 
 Apply a repayment to a line.
 
@@ -918,8 +966,9 @@ Apply a repayment to a line.
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxCreditRepayRequest : CreateCbxCreditRepayRequest =  // CreateCbxCreditRepayRequest | 
 try {
-    val result : CreateCbxCreditRepayResponse = apiInstance.createCbxCreditRepay()
+    val result : CreateCbxCreditRepayResponse = apiInstance.createCbxCreditRepay(createCbxCreditRepayRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxCreditRepay")
@@ -931,7 +980,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxCreditRepayRequest** | **CreateCbxCreditRepayRequest**|  |
 
 ### Return type
 
@@ -945,12 +997,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxDisbursementRule"></a>
 # **createCbxDisbursementRule**
-> CreateCbxDisbursementRuleResponse createCbxDisbursementRule()
+> CreateCbxDisbursementRuleResponse createCbxDisbursementRule(createCbxDisbursementRuleRequest)
 
 Fire a distribution when the events pool crosses a threshold.
 
@@ -963,8 +1015,9 @@ Applies to the EVENTS POOL only — never free reserve surplus. Reserve surplus 
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxDisbursementRuleRequest : CreateCbxDisbursementRuleRequest =  // CreateCbxDisbursementRuleRequest | 
 try {
-    val result : CreateCbxDisbursementRuleResponse = apiInstance.createCbxDisbursementRule()
+    val result : CreateCbxDisbursementRuleResponse = apiInstance.createCbxDisbursementRule(createCbxDisbursementRuleRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxDisbursementRule")
@@ -976,7 +1029,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxDisbursementRuleRequest** | **CreateCbxDisbursementRuleRequest**|  |
 
 ### Return type
 
@@ -990,7 +1046,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxDisbursementRuleActive"></a>
@@ -1091,7 +1147,7 @@ Configure PersonalAccessToken:
 
 <a name="createCbxEarnTier"></a>
 # **createCbxEarnTier**
-> CreateCbxEarnTierResponse createCbxEarnTier()
+> CreateCbxEarnTierResponse createCbxEarnTier(createCbxEarnTierRequest)
 
 Define an earn term.
 
@@ -1104,8 +1160,9 @@ Setting &#x60;isDefault&#x60; moves the default off whatever held it — exactly
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxEarnTierRequest : CreateCbxEarnTierRequest =  // CreateCbxEarnTierRequest | 
 try {
-    val result : CreateCbxEarnTierResponse = apiInstance.createCbxEarnTier()
+    val result : CreateCbxEarnTierResponse = apiInstance.createCbxEarnTier(createCbxEarnTierRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxEarnTier")
@@ -1117,7 +1174,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxEarnTierRequest** | **CreateCbxEarnTierRequest**|  |
 
 ### Return type
 
@@ -1131,12 +1191,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxRateQuote"></a>
 # **createCbxRateQuote**
-> CreateCbxRateQuoteResponse createCbxRateQuote()
+> CreateCbxRateQuoteResponse createCbxRateQuote(createCbxRateQuoteRequest)
 
 What would this order earn, and why.
 
@@ -1149,8 +1209,9 @@ Resolve the rate without accruing anything, so a checkout can show the real numb
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxRateQuoteRequest : CreateCbxRateQuoteRequest =  // CreateCbxRateQuoteRequest | 
 try {
-    val result : CreateCbxRateQuoteResponse = apiInstance.createCbxRateQuote()
+    val result : CreateCbxRateQuoteResponse = apiInstance.createCbxRateQuote(createCbxRateQuoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxRateQuote")
@@ -1162,7 +1223,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRateQuoteRequest** | **CreateCbxRateQuoteRequest**|  |
 
 ### Return type
 
@@ -1176,12 +1240,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxRedemption"></a>
 # **createCbxRedemption**
-> CreateCbxRedemptionResponse createCbxRedemption()
+> CreateCbxRedemptionResponse createCbxRedemption(createCbxRedemptionRequest)
 
 Pay for a service in CBX.
 
@@ -1194,8 +1258,9 @@ Idempotent on (serviceKind, externalId) rather than externalId alone: a grading 
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxRedemptionRequest : CreateCbxRedemptionRequest =  // CreateCbxRedemptionRequest | 
 try {
-    val result : CreateCbxRedemptionResponse = apiInstance.createCbxRedemption()
+    val result : CreateCbxRedemptionResponse = apiInstance.createCbxRedemption(createCbxRedemptionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxRedemption")
@@ -1207,7 +1272,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRedemptionRequest** | **CreateCbxRedemptionRequest**|  |
 
 ### Return type
 
@@ -1221,12 +1289,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxRedemptionQuote"></a>
 # **createCbxRedemptionQuote**
-> CreateCbxRedemptionQuoteResponse createCbxRedemptionQuote()
+> CreateCbxRedemptionQuoteResponse createCbxRedemptionQuote(createCbxRedemptionQuoteRequest)
 
 What a service costs in tokens right now.
 
@@ -1239,8 +1307,9 @@ Refuses with 409 when there is no fresh price. A dollar-priced service has no ho
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxRedemptionQuoteRequest : CreateCbxRedemptionQuoteRequest =  // CreateCbxRedemptionQuoteRequest | 
 try {
-    val result : CreateCbxRedemptionQuoteResponse = apiInstance.createCbxRedemptionQuote()
+    val result : CreateCbxRedemptionQuoteResponse = apiInstance.createCbxRedemptionQuote(createCbxRedemptionQuoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxRedemptionQuote")
@@ -1252,7 +1321,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRedemptionQuoteRequest** | **CreateCbxRedemptionQuoteRequest**|  |
 
 ### Return type
 
@@ -1266,12 +1338,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxReserve"></a>
 # **createCbxReserve**
-> CreateCbxReserveResponse createCbxReserve()
+> CreateCbxReserveResponse createCbxReserve(createCbxReserveRequest)
 
 Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
 
@@ -1282,8 +1354,9 @@ Register your reserve after granting the payout allowance. Verified on chain: mi
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxReserveRequest : CreateCbxReserveRequest =  // CreateCbxReserveRequest | 
 try {
-    val result : CreateCbxReserveResponse = apiInstance.createCbxReserve()
+    val result : CreateCbxReserveResponse = apiInstance.createCbxReserve(createCbxReserveRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxReserve")
@@ -1295,7 +1368,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxReserveRequest** | **CreateCbxReserveRequest**|  |
 
 ### Return type
 
@@ -1309,12 +1385,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxRevenueSweep"></a>
 # **createCbxRevenueSweep**
-> CreateCbxRevenueSweepResponse createCbxRevenueSweep()
+> CreateCbxRevenueSweepResponse createCbxRevenueSweep(createCbxRevenueSweepRequest)
 
 Move accrued revenue from the reserve to your revenue wallet.
 
@@ -1327,8 +1403,9 @@ Computes what is genuinely free — reserve minus outstanding balances, minus cl
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxRevenueSweepRequest : CreateCbxRevenueSweepRequest =  // CreateCbxRevenueSweepRequest | 
 try {
-    val result : CreateCbxRevenueSweepResponse = apiInstance.createCbxRevenueSweep()
+    val result : CreateCbxRevenueSweepResponse = apiInstance.createCbxRevenueSweep(createCbxRevenueSweepRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxRevenueSweep")
@@ -1340,7 +1417,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxRevenueSweepRequest** | **CreateCbxRevenueSweepRequest**|  | [optional]
 
 ### Return type
 
@@ -1354,12 +1434,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxSpend"></a>
 # **createCbxSpend**
-> CreateCbxSpendResponse createCbxSpend()
+> CreateCbxSpendResponse createCbxSpend(createCbxSpendRequest)
 
 Redeem a user&#39;s CBX against an order.
 
@@ -1372,8 +1452,9 @@ Debits the user exactly what they spent — the skim is never added on top, beca
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxSpendRequest : CreateCbxSpendRequest =  // CreateCbxSpendRequest | 
 try {
-    val result : CreateCbxSpendResponse = apiInstance.createCbxSpend()
+    val result : CreateCbxSpendResponse = apiInstance.createCbxSpend(createCbxSpendRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxSpend")
@@ -1385,7 +1466,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSpendRequest** | **CreateCbxSpendRequest**|  |
 
 ### Return type
 
@@ -1399,12 +1483,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxSpendReverse"></a>
 # **createCbxSpendReverse**
-> CreateCbxSpendReverseResponse createCbxSpendReverse(externalId)
+> CreateCbxSpendReverseResponse createCbxSpendReverse(externalId, reasonRequest)
 
 Refund a spend — give the tokens back and claw the skim back.
 
@@ -1418,8 +1502,9 @@ Returns the user&#39;s tokens AND reverses the skim out of both the community po
 
 val apiInstance = CBXApi()
 val externalId : kotlin.String = externalId_example // kotlin.String | 
+val reasonRequest : ReasonRequest =  // ReasonRequest | 
 try {
-    val result : CreateCbxSpendReverseResponse = apiInstance.createCbxSpendReverse(externalId)
+    val result : CreateCbxSpendReverseResponse = apiInstance.createCbxSpendReverse(externalId, reasonRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxSpendReverse")
@@ -1435,6 +1520,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **externalId** | **kotlin.String**|  |
+ **reasonRequest** | **ReasonRequest**|  |
 
 ### Return type
 
@@ -1448,12 +1534,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxStakeTier"></a>
 # **createCbxStakeTier**
-> CreateCbxStakeTierResponse createCbxStakeTier()
+> CreateCbxStakeTierResponse createCbxStakeTier(createCbxStakeTierRequest)
 
 Define a staking tier.
 
@@ -1466,8 +1552,9 @@ A user gets the highest tier their amount clears. &#x60;cooldownDays&#x60; is wh
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxStakeTierRequest : CreateCbxStakeTierRequest =  // CreateCbxStakeTierRequest | 
 try {
-    val result : CreateCbxStakeTierResponse = apiInstance.createCbxStakeTier()
+    val result : CreateCbxStakeTierResponse = apiInstance.createCbxStakeTier(createCbxStakeTierRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxStakeTier")
@@ -1479,7 +1566,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxStakeTierRequest** | **CreateCbxStakeTierRequest**|  |
 
 ### Return type
 
@@ -1493,12 +1583,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxSubject"></a>
 # **createCbxSubject**
-> CreateCbxSubjectResponse createCbxSubject()
+> CreateCbxSubjectResponse createCbxSubject(createCbxSubjectRequest)
 
 Map one of your user ids to a CBX subject.
 
@@ -1511,8 +1601,9 @@ Idempotent. Call it whenever you need a subject id; repeated calls with the same
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxSubjectRequest : CreateCbxSubjectRequest =  // CreateCbxSubjectRequest | 
 try {
-    val result : CreateCbxSubjectResponse = apiInstance.createCbxSubject()
+    val result : CreateCbxSubjectResponse = apiInstance.createCbxSubject(createCbxSubjectRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxSubject")
@@ -1524,7 +1615,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxSubjectRequest** | **CreateCbxSubjectRequest**|  |
 
 ### Return type
 
@@ -1538,12 +1632,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxSubjectGrant"></a>
 # **createCbxSubjectGrant**
-> CreateCbxSubjectGrantResponse createCbxSubjectGrant(subjectId)
+> CreateCbxSubjectGrantResponse createCbxSubjectGrant(subjectId, createCbxSubjectGrantRequest)
 
 Issue grant credit — in-platform, non-withdrawable.
 
@@ -1557,8 +1651,9 @@ Requires a funding &#x60;batchId&#x60; for every kind except &#x60;grant_makegoo
 
 val apiInstance = CBXApi()
 val subjectId : kotlin.String = subjectId_example // kotlin.String | 
+val createCbxSubjectGrantRequest : CreateCbxSubjectGrantRequest =  // CreateCbxSubjectGrantRequest | 
 try {
-    val result : CreateCbxSubjectGrantResponse = apiInstance.createCbxSubjectGrant(subjectId)
+    val result : CreateCbxSubjectGrantResponse = apiInstance.createCbxSubjectGrant(subjectId, createCbxSubjectGrantRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxSubjectGrant")
@@ -1574,6 +1669,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subjectId** | **kotlin.String**|  |
+ **createCbxSubjectGrantRequest** | **CreateCbxSubjectGrantRequest**|  |
 
 ### Return type
 
@@ -1587,12 +1683,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxSubjectSpendPlan"></a>
 # **createCbxSubjectSpendPlan**
-> CreateCbxSubjectSpendPlanResponse createCbxSubjectSpendPlan(subjectId)
+> CreateCbxSubjectSpendPlanResponse createCbxSubjectSpendPlan(subjectId, createCbxSubjectSpendPlanRequest)
 
 Which balances would pay for a spend, and in what order.
 
@@ -1606,8 +1702,9 @@ The order is granted → earned → connected and you do not get to choose it. G
 
 val apiInstance = CBXApi()
 val subjectId : kotlin.String = subjectId_example // kotlin.String | 
+val createCbxSubjectSpendPlanRequest : CreateCbxSubjectSpendPlanRequest =  // CreateCbxSubjectSpendPlanRequest | 
 try {
-    val result : CreateCbxSubjectSpendPlanResponse = apiInstance.createCbxSubjectSpendPlan(subjectId)
+    val result : CreateCbxSubjectSpendPlanResponse = apiInstance.createCbxSubjectSpendPlan(subjectId, createCbxSubjectSpendPlanRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxSubjectSpendPlan")
@@ -1623,6 +1720,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subjectId** | **kotlin.String**|  |
+ **createCbxSubjectSpendPlanRequest** | **CreateCbxSubjectSpendPlanRequest**|  |
 
 ### Return type
 
@@ -1636,12 +1734,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxSubjectStake"></a>
 # **createCbxSubjectStake**
-> CreateCbxSubjectStakeResponse createCbxSubjectStake(subjectId)
+> CreateCbxSubjectStakeResponse createCbxSubjectStake(subjectId, createCbxSubjectStakeRequest)
 
 Lock a subject&#39;s tokens for a tier.
 
@@ -1655,8 +1753,9 @@ Refuses an amount that clears no tier — locking tokens for no benefit is never
 
 val apiInstance = CBXApi()
 val subjectId : kotlin.String = subjectId_example // kotlin.String | 
+val createCbxSubjectStakeRequest : CreateCbxSubjectStakeRequest =  // CreateCbxSubjectStakeRequest | 
 try {
-    val result : CreateCbxSubjectStakeResponse = apiInstance.createCbxSubjectStake(subjectId)
+    val result : CreateCbxSubjectStakeResponse = apiInstance.createCbxSubjectStake(subjectId, createCbxSubjectStakeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxSubjectStake")
@@ -1672,6 +1771,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **subjectId** | **kotlin.String**|  |
+ **createCbxSubjectStakeRequest** | **CreateCbxSubjectStakeRequest**|  |
 
 ### Return type
 
@@ -1685,7 +1785,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxSubjectStakeUnstake"></a>
@@ -1739,7 +1839,7 @@ Configure PersonalAccessToken:
 
 <a name="createCbxWalletChallenge"></a>
 # **createCbxWalletChallenge**
-> CreateCbxWalletChallengeResponse createCbxWalletChallenge()
+> CreateCbxWalletChallengeResponse createCbxWalletChallenge(createCbxWalletChallengeRequest)
 
 Start wallet verification. Returns a message for the user to sign.
 
@@ -1752,8 +1852,9 @@ Present the returned &#x60;message&#x60; verbatim to the user&#39;s wallet for s
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxWalletChallengeRequest : CreateCbxWalletChallengeRequest =  // CreateCbxWalletChallengeRequest | 
 try {
-    val result : CreateCbxWalletChallengeResponse = apiInstance.createCbxWalletChallenge()
+    val result : CreateCbxWalletChallengeResponse = apiInstance.createCbxWalletChallenge(createCbxWalletChallengeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxWalletChallenge")
@@ -1765,7 +1866,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletChallengeRequest** | **CreateCbxWalletChallengeRequest**|  |
 
 ### Return type
 
@@ -1779,12 +1883,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxWalletPaymentConfirm"></a>
 # **createCbxWalletPaymentConfirm**
-> CreateCbxWalletPaymentConfirmResponse createCbxWalletPaymentConfirm()
+> CreateCbxWalletPaymentConfirmResponse createCbxWalletPaymentConfirm(createCbxWalletPaymentConfirmRequest)
 
 Present the signature. Returns a ship / do-not-ship decision.
 
@@ -1797,8 +1901,9 @@ Everything is read from the CHAIN at finalized commitment — the amount, the pa
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxWalletPaymentConfirmRequest : CreateCbxWalletPaymentConfirmRequest =  // CreateCbxWalletPaymentConfirmRequest | 
 try {
-    val result : CreateCbxWalletPaymentConfirmResponse = apiInstance.createCbxWalletPaymentConfirm()
+    val result : CreateCbxWalletPaymentConfirmResponse = apiInstance.createCbxWalletPaymentConfirm(createCbxWalletPaymentConfirmRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxWalletPaymentConfirm")
@@ -1810,7 +1915,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletPaymentConfirmRequest** | **CreateCbxWalletPaymentConfirmRequest**|  |
 
 ### Return type
 
@@ -1824,12 +1932,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxWalletPaymentQuote"></a>
 # **createCbxWalletPaymentQuote**
-> CreateCbxWalletPaymentQuoteResponse createCbxWalletPaymentQuote()
+> CreateCbxWalletPaymentQuoteResponse createCbxWalletPaymentQuote(createCbxWalletPaymentQuoteRequest)
 
 Build a transfer for the buyer to sign themselves.
 
@@ -1842,8 +1950,9 @@ Returns an unsigned, base64 transaction. The buyer&#39;s wallet signs and submit
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxWalletPaymentQuoteRequest : CreateCbxWalletPaymentQuoteRequest =  // CreateCbxWalletPaymentQuoteRequest | 
 try {
-    val result : CreateCbxWalletPaymentQuoteResponse = apiInstance.createCbxWalletPaymentQuote()
+    val result : CreateCbxWalletPaymentQuoteResponse = apiInstance.createCbxWalletPaymentQuote(createCbxWalletPaymentQuoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxWalletPaymentQuote")
@@ -1855,7 +1964,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletPaymentQuoteRequest** | **CreateCbxWalletPaymentQuoteRequest**|  |
 
 ### Return type
 
@@ -1869,12 +1981,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxWalletPaymentResolve"></a>
 # **createCbxWalletPaymentResolve**
-> CreateCbxWalletPaymentResolveResponse createCbxWalletPaymentResolve(paymentId)
+> CreateCbxWalletPaymentResolveResponse createCbxWalletPaymentResolve(paymentId, createCbxWalletPaymentResolveRequest)
 
 A human decides on a held payment.
 
@@ -1888,8 +2000,9 @@ Only moves a payment OUT of &#x60;review&#x60;, never between the other two. A r
 
 val apiInstance = CBXApi()
 val paymentId : kotlin.String = paymentId_example // kotlin.String | 
+val createCbxWalletPaymentResolveRequest : CreateCbxWalletPaymentResolveRequest =  // CreateCbxWalletPaymentResolveRequest | 
 try {
-    val result : CreateCbxWalletPaymentResolveResponse = apiInstance.createCbxWalletPaymentResolve(paymentId)
+    val result : CreateCbxWalletPaymentResolveResponse = apiInstance.createCbxWalletPaymentResolve(paymentId, createCbxWalletPaymentResolveRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxWalletPaymentResolve")
@@ -1905,6 +2018,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **paymentId** | **kotlin.String**|  |
+ **createCbxWalletPaymentResolveRequest** | **CreateCbxWalletPaymentResolveRequest**|  |
 
 ### Return type
 
@@ -1918,12 +2032,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCbxWalletVerify"></a>
 # **createCbxWalletVerify**
-> CreateCbxWalletVerifyResponse createCbxWalletVerify()
+> CreateCbxWalletVerifyResponse createCbxWalletVerify(createCbxWalletVerifyRequest)
 
 Complete wallet verification with the user&#39;s signature.
 
@@ -1936,8 +2050,9 @@ The signature is checked against the message WE issued and stored, never one sup
 //import net.crossly.models.*
 
 val apiInstance = CBXApi()
+val createCbxWalletVerifyRequest : CreateCbxWalletVerifyRequest =  // CreateCbxWalletVerifyRequest | 
 try {
-    val result : CreateCbxWalletVerifyResponse = apiInstance.createCbxWalletVerify()
+    val result : CreateCbxWalletVerifyResponse = apiInstance.createCbxWalletVerify(createCbxWalletVerifyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxWalletVerify")
@@ -1949,7 +2064,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCbxWalletVerifyRequest** | **CreateCbxWalletVerifyRequest**|  |
 
 ### Return type
 
@@ -1963,7 +2081,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getCbxAdCredit"></a>

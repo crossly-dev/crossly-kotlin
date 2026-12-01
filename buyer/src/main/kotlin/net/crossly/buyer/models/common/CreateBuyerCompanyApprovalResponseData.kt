@@ -29,16 +29,16 @@ import com.squareup.moshi.Json
  * @param id 
  * @param createdAt 
  * @param status 
- * @param amountCents 
  * @param sellerUserId 
+ * @param amountCents 
  * @param requesterUserId 
  * @param companyId 
  * @param expiresAt 
- * @param decidedAt 
- * @param usedAt 
- * @param poReference 
  * @param note 
+ * @param poReference 
+ * @param decidedAt 
  * @param decisionNote 
+ * @param usedAt 
  * @param decidedByUserId 
  */
 
@@ -53,11 +53,11 @@ data class CreateBuyerCompanyApprovalResponseData (
     @Json(name = "status")
     val status: kotlin.String,
 
-    @Json(name = "amountCents")
-    val amountCents: java.math.BigDecimal,
-
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String,
+
+    @Json(name = "amountCents")
+    val amountCents: java.math.BigDecimal,
 
     @Json(name = "requesterUserId")
     val requesterUserId: kotlin.String,
@@ -68,20 +68,20 @@ data class CreateBuyerCompanyApprovalResponseData (
     @Json(name = "expiresAt")
     val expiresAt: java.time.OffsetDateTime? = null,
 
-    @Json(name = "decidedAt")
-    val decidedAt: java.time.OffsetDateTime? = null,
-
-    @Json(name = "usedAt")
-    val usedAt: java.time.OffsetDateTime? = null,
+    @Json(name = "note")
+    val note: kotlin.String? = null,
 
     @Json(name = "poReference")
     val poReference: kotlin.String? = null,
 
-    @Json(name = "note")
-    val note: kotlin.String? = null,
+    @Json(name = "decidedAt")
+    val decidedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "decisionNote")
     val decisionNote: kotlin.String? = null,
+
+    @Json(name = "usedAt")
+    val usedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "decidedByUserId")
     val decidedByUserId: kotlin.String? = null

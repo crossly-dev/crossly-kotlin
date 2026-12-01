@@ -41,20 +41,27 @@ import net.crossly.buyer.models.auction.CreateBuyerAuctionBidResponse
 import net.crossly.buyer.models.auction.CreateBuyerAuctionPayResponse
 import net.crossly.buyer.models.auction.CreateBuyerAuctionRetractRequest
 import net.crossly.buyer.models.auction.CreateBuyerAuctionRetractResponse
-import net.crossly.buyer.models.common.CreateBuyerBoardResponse
+import net.crossly.buyer.models.board.CreateBuyerBoardItemRequest
+import net.crossly.buyer.models.board.CreateBuyerBoardRequest
+import net.crossly.buyer.models.board.CreateBuyerBoardResponse
 import net.crossly.buyer.models.breaks.CreateBuyerBreakSpotHoldResponse
 import net.crossly.buyer.models.cart.CreateBuyerCartItemRequest
 import net.crossly.buyer.models.cart.CreateBuyerCartItemResponse
+import net.crossly.buyer.models.cart.CreateBuyerCartOptimizerRequest
 import net.crossly.buyer.models.cart.CreateBuyerCartOptimizerResponse
+import net.crossly.buyer.models.cart.CreateBuyerCartQuoteRequest
 import net.crossly.buyer.models.cart.CreateBuyerCartQuoteResponse
 import net.crossly.buyer.models.cases.CreateBuyerCaseCounterRequest
 import net.crossly.buyer.models.cases.CreateBuyerCaseMessageRequest
 import net.crossly.buyer.models.cases.CreateBuyerCaseRespondRequest
 import net.crossly.buyer.models.catalog.CreateBuyerCatalogListingRentalQuoteResponse
+import net.crossly.buyer.models.catalog.CreateBuyerCatalogListingRentalRequest
 import net.crossly.buyer.models.catalog.CreateBuyerCatalogListingRentalResponse
+import net.crossly.buyer.models.catalog.CreateBuyerCatalogListingVideoRequestRequest
 import net.crossly.buyer.models.catalog.CreateBuyerCatalogListingVideoRequestResponse
 import net.crossly.buyer.models.common.CreateBuyerCompanyApprovalResponse
 import net.crossly.buyer.models.common.CreateBuyerConversationJoinResponse
+import net.crossly.buyer.models.event.CreateBuyerEventRsvpRequest
 import net.crossly.buyer.models.event.CreateBuyerEventRsvpResponse
 import net.crossly.buyer.models.feedback.CreateBuyerFeedbackRequest
 import net.crossly.buyer.models.feedback.CreateBuyerFeedbackResponse
@@ -65,8 +72,11 @@ import net.crossly.buyer.models.gift.CreateBuyerGiftCardRedeemResponse
 import net.crossly.buyer.models.gift.CreateBuyerGiftCardRequest
 import net.crossly.buyer.models.gift.CreateBuyerGiftCardResponse
 import net.crossly.buyer.models.common.CreateBuyerGroupBuyJoinResponse
+import net.crossly.buyer.models.common.CreateBuyerLayawayPayRequest
 import net.crossly.buyer.models.listing.CreateBuyerListingSplitResponse
+import net.crossly.buyer.models.listing.CreateBuyerListingTryOnRequest
 import net.crossly.buyer.models.listing.CreateBuyerListingTryOnResponse
+import net.crossly.buyer.models.loyalty.CreateBuyerLoyaltyRewardRedeemResponse
 import net.crossly.buyer.models.common.CreateBuyerMarketBidResponse
 import net.crossly.buyer.models.offer.CreateBuyerOfferRequest
 import net.crossly.buyer.models.offer.CreateBuyerOfferRespondRequest
@@ -77,22 +87,34 @@ import net.crossly.buyer.models.order.CreateBuyerOrderInrRequest
 import net.crossly.buyer.models.order.CreateBuyerOrderInrResponse
 import net.crossly.buyer.models.order.CreateBuyerOrderReceivedResponse
 import net.crossly.buyer.models.order.CreateBuyerOrderTipResponse
+import net.crossly.buyer.models.pack.CreateBuyerPackFairnessRotateRequest
+import net.crossly.buyer.models.pack.CreateBuyerPackOpenRequest
 import net.crossly.buyer.models.pack.CreateBuyerPackOpenResponse
 import net.crossly.buyer.models.pack.CreateBuyerPackOpeningSellBackResponse
+import net.crossly.buyer.models.passport.CreateBuyerPassportClaimRequest
 import net.crossly.buyer.models.common.CreateBuyerProtectionPlanCancelResponse
+import net.crossly.buyer.models.purchase.CreateBuyerPurchaseFitRequest
+import net.crossly.buyer.models.registry.CreateBuyerRegistryGiftThankedRequest
 import net.crossly.buyer.models.registry.CreateBuyerRegistryGiftThankedResponse
+import net.crossly.buyer.models.registry.CreateBuyerRegistryRequest
 import net.crossly.buyer.models.registry.CreateBuyerRegistryResponse
+import net.crossly.buyer.models.rental.CreateBuyerRentalArrivalPhotoRequest
 import net.crossly.buyer.models.rental.CreateBuyerRentalBuyoutResponse
+import net.crossly.buyer.models.rental.CreateBuyerRentalClaimResponseRequest
 import net.crossly.buyer.models.rental.CreateBuyerRentalExtensionPayResponse
+import net.crossly.buyer.models.rental.CreateBuyerRentalExtensionRequest
 import net.crossly.buyer.models.rental.CreateBuyerRentalExtensionResponse
 import net.crossly.buyer.models.rental.CreateBuyerRentalIdentityStartResponse
+import net.crossly.buyer.models.rental.CreateBuyerRentalReturnShippedRequest
 import net.crossly.buyer.models.seller.CreateBuyerSellerClubJoinResponse
 import net.crossly.buyer.models.seller.CreateBuyerSellerReportRequest
-import net.crossly.buyer.models.common.CreateBuyerStoreReportResponse
+import net.crossly.buyer.models.store.CreateBuyerStoreReportResponse
 import net.crossly.buyer.models.together.CreateBuyerTogetherResponse
 import net.crossly.buyer.models.total.CreateBuyerTotalRequestRequest
 import net.crossly.buyer.models.total.CreateBuyerTotalRequestResponse
+import net.crossly.buyer.models.vault.CreateBuyerVaultListRequest
 import net.crossly.buyer.models.vault.CreateBuyerVaultListResponse
+import net.crossly.buyer.models.vault.CreateBuyerVaultWithdrawRequest
 import net.crossly.buyer.models.vault.CreateBuyerVaultWithdrawResponse
 import net.crossly.buyer.models.wholesale.CreateBuyerWholesaleCatalogApplyResponse
 import net.crossly.buyer.models.wholesale.CreateBuyerWholesaleFreightRequestResponse
@@ -117,7 +139,7 @@ import net.crossly.buyer.models.cases.GetBuyerCaseResponse
 import net.crossly.buyer.models.catalog.GetBuyerCatalogListingMySizeResponse
 import net.crossly.buyer.models.catalog.GetBuyerCatalogListingPriceResponse
 import net.crossly.buyer.models.catalog.GetBuyerCatalogListingRentalResponse
-import net.crossly.buyer.models.common.GetBuyerCheckoutUsdcResponse
+import net.crossly.buyer.models.checkout.GetBuyerCheckoutUsdcResponse
 import net.crossly.buyer.models.collection.GetBuyerCollectionOfferResponse
 import net.crossly.buyer.models.collection.GetBuyerCollectionSetResponse
 import net.crossly.buyer.models.creation.GetBuyerCreationResponse
@@ -125,6 +147,8 @@ import net.crossly.buyer.models.common.GetBuyerCreatorResponse
 import net.crossly.buyer.models.event.GetBuyerEventResponse
 import net.crossly.buyer.models.common.GetBuyerFitVocabularyResponse
 import net.crossly.buyer.models.gift.GetBuyerGiftFinderOptionResponse
+import net.crossly.buyer.models.common.GetBuyerGroupBuyShareLinkResponse
+import net.crossly.buyer.models.home.GetBuyerHomePetResponse
 import net.crossly.buyer.models.home.GetBuyerHomePlaceableResponse
 import net.crossly.buyer.models.common.GetBuyerImpactResponse
 import net.crossly.buyer.models.listing.GetBuyerListingAudioSummaryResponse
@@ -138,6 +162,7 @@ import net.crossly.buyer.models.listing.GetBuyerListingResaleValueResponse
 import net.crossly.buyer.models.listing.GetBuyerListingSubscribeOfferResponse
 import net.crossly.buyer.models.listing.GetBuyerListingTryOnResponse
 import net.crossly.buyer.models.live.GetBuyerLiveStreamAuctionResponse
+import net.crossly.buyer.models.loyalty.GetBuyerLoyaltyRewardResponse
 import net.crossly.buyer.models.common.GetBuyerMarketPurchaseOptionResponse
 import net.crossly.buyer.models.order.GetBuyerOrderEligibilityResponse
 import net.crossly.buyer.models.order.GetBuyerOrderExportResponse
@@ -186,7 +211,7 @@ import net.crossly.buyer.models.wholesale.GetBuyerWholesaleReorderResponse
 import net.crossly.buyer.models.activity.ListBuyerActivityResponse
 import net.crossly.buyer.models.auction.ListBuyerAuctionBidsResponse
 import net.crossly.buyer.models.auction.ListBuyerAuctionsResponse
-import net.crossly.buyer.models.common.ListBuyerBoardsResponse
+import net.crossly.buyer.models.board.ListBuyerBoardsResponse
 import net.crossly.buyer.models.cart.ListBuyerCartResponse
 import net.crossly.buyer.models.cases.ListBuyerCasesResponse
 import net.crossly.buyer.models.common.ListBuyerCashbackResponse
@@ -210,7 +235,8 @@ import net.crossly.buyer.models.listing.ListBuyerListingQuickQuestionsResponse
 import net.crossly.buyer.models.listing.ListBuyerListingSellerReviewsResponse
 import net.crossly.buyer.models.live.ListBuyerLiveShipmentsResponse
 import net.crossly.buyer.models.live.ListBuyerLiveStreamLineupResponse
-import net.crossly.buyer.models.common.ListBuyerLoyaltyResponse
+import net.crossly.buyer.models.loyalty.ListBuyerLoyaltyPointsResponse
+import net.crossly.buyer.models.loyalty.ListBuyerLoyaltyResponse
 import net.crossly.buyer.models.offer.ListBuyerOffersResponse
 import net.crossly.buyer.models.order.ListBuyerOrdersResponse
 import net.crossly.buyer.models.pack.ListBuyerPackOpeningsResponse
@@ -224,7 +250,8 @@ import net.crossly.buyer.models.registry.ListBuyerRegistrySearchResponse
 import net.crossly.buyer.models.rental.ListBuyerRentalsResponse
 import net.crossly.buyer.models.common.ListBuyerSizeMemoryPromptsResponse
 import net.crossly.buyer.models.common.ListBuyerSizeMemorySizesResponse
-import net.crossly.buyer.models.common.ListBuyerStoreListingsResponse
+import net.crossly.buyer.models.store.ListBuyerStoreCreditResponse
+import net.crossly.buyer.models.store.ListBuyerStoreListingsResponse
 import net.crossly.buyer.models.common.ListBuyerSubscriptionsResponse
 import net.crossly.buyer.models.together.ListBuyerTogetherResponse
 import net.crossly.buyer.models.total.ListBuyerTotalRequestsResponse
@@ -253,11 +280,20 @@ import net.crossly.buyer.models.wholesale.ListBuyerWholesalePrebooksResponse
 import net.crossly.buyer.models.wishlist.ListBuyerWishlistItemsResponse
 import net.crossly.buyer.models.wishlist.ListBuyerWishlistMembersResponse
 import net.crossly.buyer.models.wishlist.ListBuyerWishlistsResponse
+import net.crossly.buyer.models.board.UpdateBuyerBoardLayoutRequest
+import net.crossly.buyer.models.board.UpdateBuyerBoardRequest
+import net.crossly.buyer.models.collection.UpdateBuyerCollectionSetLeaderboardRequest
 import net.crossly.buyer.models.collection.UpdateBuyerCollectionSetLeaderboardResponse
 import net.crossly.buyer.models.creation.UpdateBuyerCreationReviewRequest
 import net.crossly.buyer.models.creation.UpdateBuyerCreationReviewResponse
 import net.crossly.buyer.models.feedback.UpdateBuyerFeedbackRequest
+import net.crossly.buyer.models.home.UpdateBuyerHomeBuilderRequest
+import net.crossly.buyer.models.home.UpdateBuyerHomeLayoutRequest
+import net.crossly.buyer.models.home.UpdateBuyerHomePetActiveRequest
+import net.crossly.buyer.models.home.UpdateBuyerHomePetActiveResponse
+import net.crossly.buyer.models.home.UpdateBuyerHomeRequest
 import net.crossly.buyer.models.common.UpdateBuyerPaymentMethodDefaultResponse
+import net.crossly.buyer.models.registry.UpdateBuyerRegistryItemRequest
 import net.crossly.buyer.models.registry.UpdateBuyerRegistryItemResponse
 import net.crossly.buyer.models.wholesale.UpdateBuyerWholesaleCartPoResponse
 import net.crossly.buyer.models.wishlist.UpdateBuyerWishlistRequest
@@ -578,6 +614,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Create an outfit board.
     * 
+    * @param createBuyerBoardRequest  
     * @return CreateBuyerBoardResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -587,8 +624,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerBoard() : CreateBuyerBoardResponse {
-        val localVarResponse = createBuyerBoardWithHttpInfo()
+    fun createBuyerBoard(createBuyerBoardRequest: CreateBuyerBoardRequest) : CreateBuyerBoardResponse {
+        val localVarResponse = createBuyerBoardWithHttpInfo(createBuyerBoardRequest = createBuyerBoardRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerBoardResponse
@@ -608,16 +645,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Create an outfit board.
     * 
+    * @param createBuyerBoardRequest  
     * @return ApiResponse<CreateBuyerBoardResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerBoardWithHttpInfo() : ApiResponse<CreateBuyerBoardResponse?> {
-        val localVariableConfig = createBuyerBoardRequestConfig()
+    fun createBuyerBoardWithHttpInfo(createBuyerBoardRequest: CreateBuyerBoardRequest) : ApiResponse<CreateBuyerBoardResponse?> {
+        val localVariableConfig = createBuyerBoardRequestConfig(createBuyerBoardRequest = createBuyerBoardRequest)
 
-        return request<Unit, CreateBuyerBoardResponse>(
+        return request<CreateBuyerBoardRequest, CreateBuyerBoardResponse>(
             localVariableConfig
         )
     }
@@ -625,12 +663,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createBuyerBoard
     *
+    * @param createBuyerBoardRequest  
     * @return RequestConfig
     */
-    fun createBuyerBoardRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerBoardRequestConfig(createBuyerBoardRequest: CreateBuyerBoardRequest) : RequestConfig<CreateBuyerBoardRequest> {
+        val localVariableBody = createBuyerBoardRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -646,6 +686,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Add a listing (by slug) to a board, at the next free spot.
     * 
     * @param id  
+    * @param createBuyerBoardItemRequest  
     * @return BuyerResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -655,8 +696,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerBoardItem(id: kotlin.String) : BuyerResponse {
-        val localVarResponse = createBuyerBoardItemWithHttpInfo(id = id)
+    fun createBuyerBoardItem(id: kotlin.String, createBuyerBoardItemRequest: CreateBuyerBoardItemRequest) : BuyerResponse {
+        val localVarResponse = createBuyerBoardItemWithHttpInfo(id = id, createBuyerBoardItemRequest = createBuyerBoardItemRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerResponse
@@ -677,16 +718,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Add a listing (by slug) to a board, at the next free spot.
     * 
     * @param id  
+    * @param createBuyerBoardItemRequest  
     * @return ApiResponse<BuyerResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerBoardItemWithHttpInfo(id: kotlin.String) : ApiResponse<BuyerResponse?> {
-        val localVariableConfig = createBuyerBoardItemRequestConfig(id = id)
+    fun createBuyerBoardItemWithHttpInfo(id: kotlin.String, createBuyerBoardItemRequest: CreateBuyerBoardItemRequest) : ApiResponse<BuyerResponse?> {
+        val localVariableConfig = createBuyerBoardItemRequestConfig(id = id, createBuyerBoardItemRequest = createBuyerBoardItemRequest)
 
-        return request<Unit, BuyerResponse>(
+        return request<CreateBuyerBoardItemRequest, BuyerResponse>(
             localVariableConfig
         )
     }
@@ -695,12 +737,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerBoardItem
     *
     * @param id  
+    * @param createBuyerBoardItemRequest  
     * @return RequestConfig
     */
-    fun createBuyerBoardItemRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerBoardItemRequestConfig(id: kotlin.String, createBuyerBoardItemRequest: CreateBuyerBoardItemRequest) : RequestConfig<CreateBuyerBoardItemRequest> {
+        val localVariableBody = createBuyerBoardItemRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -999,6 +1043,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Cart optimizer: send a shopping list (one item per line, \&quot;2 Charizard Base Set\&quot;) and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
     * 
+    * @param createBuyerCartOptimizerRequest  
     * @return CreateBuyerCartOptimizerResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1008,8 +1053,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerCartOptimizer() : CreateBuyerCartOptimizerResponse {
-        val localVarResponse = createBuyerCartOptimizerWithHttpInfo()
+    fun createBuyerCartOptimizer(createBuyerCartOptimizerRequest: CreateBuyerCartOptimizerRequest) : CreateBuyerCartOptimizerResponse {
+        val localVarResponse = createBuyerCartOptimizerWithHttpInfo(createBuyerCartOptimizerRequest = createBuyerCartOptimizerRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerCartOptimizerResponse
@@ -1029,16 +1074,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Cart optimizer: send a shopping list (one item per line, \&quot;2 Charizard Base Set\&quot;) and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
     * 
+    * @param createBuyerCartOptimizerRequest  
     * @return ApiResponse<CreateBuyerCartOptimizerResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerCartOptimizerWithHttpInfo() : ApiResponse<CreateBuyerCartOptimizerResponse?> {
-        val localVariableConfig = createBuyerCartOptimizerRequestConfig()
+    fun createBuyerCartOptimizerWithHttpInfo(createBuyerCartOptimizerRequest: CreateBuyerCartOptimizerRequest) : ApiResponse<CreateBuyerCartOptimizerResponse?> {
+        val localVariableConfig = createBuyerCartOptimizerRequestConfig(createBuyerCartOptimizerRequest = createBuyerCartOptimizerRequest)
 
-        return request<Unit, CreateBuyerCartOptimizerResponse>(
+        return request<CreateBuyerCartOptimizerRequest, CreateBuyerCartOptimizerResponse>(
             localVariableConfig
         )
     }
@@ -1046,12 +1092,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createBuyerCartOptimizer
     *
+    * @param createBuyerCartOptimizerRequest  
     * @return RequestConfig
     */
-    fun createBuyerCartOptimizerRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerCartOptimizerRequestConfig(createBuyerCartOptimizerRequest: CreateBuyerCartOptimizerRequest) : RequestConfig<CreateBuyerCartOptimizerRequest> {
+        val localVariableBody = createBuyerCartOptimizerRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1066,6 +1114,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Price the cart, delivered — item, shipping, tax, total.
     * Runs the real checkout cascade and returns the totals instead of charging. Nothing is purchased. &#x60;taxComplete: false&#x60; means there is no saved delivery address, so the total is a floor rather than a final figure. &#x60;shippingOptions&#x60; lists each seller’s shipping services; send &#x60;shippingServiceBySeller&#x60; to price a different speed (an id the seller does not offer to the destination is a 400). Optional body: &#x60;{ \&quot;shippingServiceBySeller\&quot;: { \&quot;&lt;sellerUserId&gt;\&quot;: \&quot;&lt;serviceId&gt;\&quot; } }&#x60; — omitted sellers get the cheapest service; &#x60;registryToken&#x60; prices it as a gift shipped to that registry. (No body JSON schema: existing callers POST with none.)
+    * @param createBuyerCartQuoteRequest  (optional)
     * @return CreateBuyerCartQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1075,8 +1124,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerCartQuote() : CreateBuyerCartQuoteResponse {
-        val localVarResponse = createBuyerCartQuoteWithHttpInfo()
+    fun createBuyerCartQuote(createBuyerCartQuoteRequest: CreateBuyerCartQuoteRequest? = null) : CreateBuyerCartQuoteResponse {
+        val localVarResponse = createBuyerCartQuoteWithHttpInfo(createBuyerCartQuoteRequest = createBuyerCartQuoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerCartQuoteResponse
@@ -1096,16 +1145,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Price the cart, delivered — item, shipping, tax, total.
     * Runs the real checkout cascade and returns the totals instead of charging. Nothing is purchased. &#x60;taxComplete: false&#x60; means there is no saved delivery address, so the total is a floor rather than a final figure. &#x60;shippingOptions&#x60; lists each seller’s shipping services; send &#x60;shippingServiceBySeller&#x60; to price a different speed (an id the seller does not offer to the destination is a 400). Optional body: &#x60;{ \&quot;shippingServiceBySeller\&quot;: { \&quot;&lt;sellerUserId&gt;\&quot;: \&quot;&lt;serviceId&gt;\&quot; } }&#x60; — omitted sellers get the cheapest service; &#x60;registryToken&#x60; prices it as a gift shipped to that registry. (No body JSON schema: existing callers POST with none.)
+    * @param createBuyerCartQuoteRequest  (optional)
     * @return ApiResponse<CreateBuyerCartQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerCartQuoteWithHttpInfo() : ApiResponse<CreateBuyerCartQuoteResponse?> {
-        val localVariableConfig = createBuyerCartQuoteRequestConfig()
+    fun createBuyerCartQuoteWithHttpInfo(createBuyerCartQuoteRequest: CreateBuyerCartQuoteRequest? = null) : ApiResponse<CreateBuyerCartQuoteResponse?> {
+        val localVariableConfig = createBuyerCartQuoteRequestConfig(createBuyerCartQuoteRequest = createBuyerCartQuoteRequest)
 
-        return request<Unit, CreateBuyerCartQuoteResponse>(
+        return request<CreateBuyerCartQuoteRequest, CreateBuyerCartQuoteResponse>(
             localVariableConfig
         )
     }
@@ -1113,12 +1163,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createBuyerCartQuote
     *
+    * @param createBuyerCartQuoteRequest  (optional)
     * @return RequestConfig
     */
-    fun createBuyerCartQuoteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerCartQuoteRequestConfig(createBuyerCartQuoteRequest: CreateBuyerCartQuoteRequest? = null) : RequestConfig<CreateBuyerCartQuoteRequest> {
+        val localVariableBody = createBuyerCartQuoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1566,6 +1618,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
     * 
     * @param slug  
+    * @param createBuyerCatalogListingRentalRequest  
     * @return CreateBuyerCatalogListingRentalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1575,8 +1628,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerCatalogListingRental(slug: kotlin.String) : CreateBuyerCatalogListingRentalResponse {
-        val localVarResponse = createBuyerCatalogListingRentalWithHttpInfo(slug = slug)
+    fun createBuyerCatalogListingRental(slug: kotlin.String, createBuyerCatalogListingRentalRequest: CreateBuyerCatalogListingRentalRequest) : CreateBuyerCatalogListingRentalResponse {
+        val localVarResponse = createBuyerCatalogListingRentalWithHttpInfo(slug = slug, createBuyerCatalogListingRentalRequest = createBuyerCatalogListingRentalRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerCatalogListingRentalResponse
@@ -1597,16 +1650,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.
     * 
     * @param slug  
+    * @param createBuyerCatalogListingRentalRequest  
     * @return ApiResponse<CreateBuyerCatalogListingRentalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerCatalogListingRentalWithHttpInfo(slug: kotlin.String) : ApiResponse<CreateBuyerCatalogListingRentalResponse?> {
-        val localVariableConfig = createBuyerCatalogListingRentalRequestConfig(slug = slug)
+    fun createBuyerCatalogListingRentalWithHttpInfo(slug: kotlin.String, createBuyerCatalogListingRentalRequest: CreateBuyerCatalogListingRentalRequest) : ApiResponse<CreateBuyerCatalogListingRentalResponse?> {
+        val localVariableConfig = createBuyerCatalogListingRentalRequestConfig(slug = slug, createBuyerCatalogListingRentalRequest = createBuyerCatalogListingRentalRequest)
 
-        return request<Unit, CreateBuyerCatalogListingRentalResponse>(
+        return request<CreateBuyerCatalogListingRentalRequest, CreateBuyerCatalogListingRentalResponse>(
             localVariableConfig
         )
     }
@@ -1615,12 +1669,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerCatalogListingRental
     *
     * @param slug  
+    * @param createBuyerCatalogListingRentalRequest  
     * @return RequestConfig
     */
-    fun createBuyerCatalogListingRentalRequestConfig(slug: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerCatalogListingRentalRequestConfig(slug: kotlin.String, createBuyerCatalogListingRentalRequest: CreateBuyerCatalogListingRentalRequest) : RequestConfig<CreateBuyerCatalogListingRentalRequest> {
+        val localVariableBody = createBuyerCatalogListingRentalRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1636,6 +1692,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. &#x60;problem&#x60; says why the dates can’t be booked.
     * 
     * @param slug  
+    * @param createBuyerCatalogListingRentalRequest  
     * @return CreateBuyerCatalogListingRentalQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1645,8 +1702,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerCatalogListingRentalQuote(slug: kotlin.String) : CreateBuyerCatalogListingRentalQuoteResponse {
-        val localVarResponse = createBuyerCatalogListingRentalQuoteWithHttpInfo(slug = slug)
+    fun createBuyerCatalogListingRentalQuote(slug: kotlin.String, createBuyerCatalogListingRentalRequest: CreateBuyerCatalogListingRentalRequest) : CreateBuyerCatalogListingRentalQuoteResponse {
+        val localVarResponse = createBuyerCatalogListingRentalQuoteWithHttpInfo(slug = slug, createBuyerCatalogListingRentalRequest = createBuyerCatalogListingRentalRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerCatalogListingRentalQuoteResponse
@@ -1667,16 +1724,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. &#x60;problem&#x60; says why the dates can’t be booked.
     * 
     * @param slug  
+    * @param createBuyerCatalogListingRentalRequest  
     * @return ApiResponse<CreateBuyerCatalogListingRentalQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerCatalogListingRentalQuoteWithHttpInfo(slug: kotlin.String) : ApiResponse<CreateBuyerCatalogListingRentalQuoteResponse?> {
-        val localVariableConfig = createBuyerCatalogListingRentalQuoteRequestConfig(slug = slug)
+    fun createBuyerCatalogListingRentalQuoteWithHttpInfo(slug: kotlin.String, createBuyerCatalogListingRentalRequest: CreateBuyerCatalogListingRentalRequest) : ApiResponse<CreateBuyerCatalogListingRentalQuoteResponse?> {
+        val localVariableConfig = createBuyerCatalogListingRentalQuoteRequestConfig(slug = slug, createBuyerCatalogListingRentalRequest = createBuyerCatalogListingRentalRequest)
 
-        return request<Unit, CreateBuyerCatalogListingRentalQuoteResponse>(
+        return request<CreateBuyerCatalogListingRentalRequest, CreateBuyerCatalogListingRentalQuoteResponse>(
             localVariableConfig
         )
     }
@@ -1685,12 +1743,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerCatalogListingRentalQuote
     *
     * @param slug  
+    * @param createBuyerCatalogListingRentalRequest  
     * @return RequestConfig
     */
-    fun createBuyerCatalogListingRentalQuoteRequestConfig(slug: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerCatalogListingRentalQuoteRequestConfig(slug: kotlin.String, createBuyerCatalogListingRentalRequest: CreateBuyerCatalogListingRentalRequest) : RequestConfig<CreateBuyerCatalogListingRentalRequest> {
+        val localVariableBody = createBuyerCatalogListingRentalRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1706,6 +1766,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
     * 
     * @param slug  
+    * @param createBuyerCatalogListingVideoRequestRequest  (optional)
     * @return CreateBuyerCatalogListingVideoRequestResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1715,8 +1776,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerCatalogListingVideoRequest(slug: kotlin.String) : CreateBuyerCatalogListingVideoRequestResponse {
-        val localVarResponse = createBuyerCatalogListingVideoRequestWithHttpInfo(slug = slug)
+    fun createBuyerCatalogListingVideoRequest(slug: kotlin.String, createBuyerCatalogListingVideoRequestRequest: CreateBuyerCatalogListingVideoRequestRequest? = null) : CreateBuyerCatalogListingVideoRequestResponse {
+        val localVarResponse = createBuyerCatalogListingVideoRequestWithHttpInfo(slug = slug, createBuyerCatalogListingVideoRequestRequest = createBuyerCatalogListingVideoRequestRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerCatalogListingVideoRequestResponse
@@ -1737,16 +1798,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.
     * 
     * @param slug  
+    * @param createBuyerCatalogListingVideoRequestRequest  (optional)
     * @return ApiResponse<CreateBuyerCatalogListingVideoRequestResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerCatalogListingVideoRequestWithHttpInfo(slug: kotlin.String) : ApiResponse<CreateBuyerCatalogListingVideoRequestResponse?> {
-        val localVariableConfig = createBuyerCatalogListingVideoRequestRequestConfig(slug = slug)
+    fun createBuyerCatalogListingVideoRequestWithHttpInfo(slug: kotlin.String, createBuyerCatalogListingVideoRequestRequest: CreateBuyerCatalogListingVideoRequestRequest? = null) : ApiResponse<CreateBuyerCatalogListingVideoRequestResponse?> {
+        val localVariableConfig = createBuyerCatalogListingVideoRequestRequestConfig(slug = slug, createBuyerCatalogListingVideoRequestRequest = createBuyerCatalogListingVideoRequestRequest)
 
-        return request<Unit, CreateBuyerCatalogListingVideoRequestResponse>(
+        return request<CreateBuyerCatalogListingVideoRequestRequest, CreateBuyerCatalogListingVideoRequestResponse>(
             localVariableConfig
         )
     }
@@ -1755,12 +1817,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerCatalogListingVideoRequest
     *
     * @param slug  
+    * @param createBuyerCatalogListingVideoRequestRequest  (optional)
     * @return RequestConfig
     */
-    fun createBuyerCatalogListingVideoRequestRequestConfig(slug: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerCatalogListingVideoRequestRequestConfig(slug: kotlin.String, createBuyerCatalogListingVideoRequestRequest: CreateBuyerCatalogListingVideoRequestRequest? = null) : RequestConfig<CreateBuyerCatalogListingVideoRequestRequest> {
+        val localVariableBody = createBuyerCatalogListingVideoRequestRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2187,6 +2251,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * RSVP to an event: going (counts against its capacity) or interested.
     * 
     * @param slug  
+    * @param createBuyerEventRsvpRequest  (optional)
     * @return CreateBuyerEventRsvpResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2196,8 +2261,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerEventRsvp(slug: kotlin.String) : CreateBuyerEventRsvpResponse {
-        val localVarResponse = createBuyerEventRsvpWithHttpInfo(slug = slug)
+    fun createBuyerEventRsvp(slug: kotlin.String, createBuyerEventRsvpRequest: CreateBuyerEventRsvpRequest? = null) : CreateBuyerEventRsvpResponse {
+        val localVarResponse = createBuyerEventRsvpWithHttpInfo(slug = slug, createBuyerEventRsvpRequest = createBuyerEventRsvpRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerEventRsvpResponse
@@ -2218,16 +2283,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * RSVP to an event: going (counts against its capacity) or interested.
     * 
     * @param slug  
+    * @param createBuyerEventRsvpRequest  (optional)
     * @return ApiResponse<CreateBuyerEventRsvpResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerEventRsvpWithHttpInfo(slug: kotlin.String) : ApiResponse<CreateBuyerEventRsvpResponse?> {
-        val localVariableConfig = createBuyerEventRsvpRequestConfig(slug = slug)
+    fun createBuyerEventRsvpWithHttpInfo(slug: kotlin.String, createBuyerEventRsvpRequest: CreateBuyerEventRsvpRequest? = null) : ApiResponse<CreateBuyerEventRsvpResponse?> {
+        val localVariableConfig = createBuyerEventRsvpRequestConfig(slug = slug, createBuyerEventRsvpRequest = createBuyerEventRsvpRequest)
 
-        return request<Unit, CreateBuyerEventRsvpResponse>(
+        return request<CreateBuyerEventRsvpRequest, CreateBuyerEventRsvpResponse>(
             localVariableConfig
         )
     }
@@ -2236,12 +2302,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerEventRsvp
     *
     * @param slug  
+    * @param createBuyerEventRsvpRequest  (optional)
     * @return RequestConfig
     */
-    fun createBuyerEventRsvpRequestConfig(slug: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerEventRsvpRequestConfig(slug: kotlin.String, createBuyerEventRsvpRequest: CreateBuyerEventRsvpRequest? = null) : RequestConfig<CreateBuyerEventRsvpRequest> {
+        val localVariableBody = createBuyerEventRsvpRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2955,6 +3023,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
     * 
     * @param id  
+    * @param createBuyerLayawayPayRequest  (optional)
     * @return BuyerLayawayResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2964,8 +3033,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerLayawayPay(id: kotlin.String) : BuyerLayawayResponse {
-        val localVarResponse = createBuyerLayawayPayWithHttpInfo(id = id)
+    fun createBuyerLayawayPay(id: kotlin.String, createBuyerLayawayPayRequest: CreateBuyerLayawayPayRequest? = null) : BuyerLayawayResponse {
+        val localVarResponse = createBuyerLayawayPayWithHttpInfo(id = id, createBuyerLayawayPayRequest = createBuyerLayawayPayRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerLayawayResponse
@@ -2986,16 +3055,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.
     * 
     * @param id  
+    * @param createBuyerLayawayPayRequest  (optional)
     * @return ApiResponse<BuyerLayawayResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerLayawayPayWithHttpInfo(id: kotlin.String) : ApiResponse<BuyerLayawayResponse?> {
-        val localVariableConfig = createBuyerLayawayPayRequestConfig(id = id)
+    fun createBuyerLayawayPayWithHttpInfo(id: kotlin.String, createBuyerLayawayPayRequest: CreateBuyerLayawayPayRequest? = null) : ApiResponse<BuyerLayawayResponse?> {
+        val localVariableConfig = createBuyerLayawayPayRequestConfig(id = id, createBuyerLayawayPayRequest = createBuyerLayawayPayRequest)
 
-        return request<Unit, BuyerLayawayResponse>(
+        return request<CreateBuyerLayawayPayRequest, BuyerLayawayResponse>(
             localVariableConfig
         )
     }
@@ -3004,12 +3074,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerLayawayPay
     *
     * @param id  
+    * @param createBuyerLayawayPayRequest  (optional)
     * @return RequestConfig
     */
-    fun createBuyerLayawayPayRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerLayawayPayRequestConfig(id: kotlin.String, createBuyerLayawayPayRequest: CreateBuyerLayawayPayRequest? = null) : RequestConfig<CreateBuyerLayawayPayRequest> {
+        val localVariableBody = createBuyerLayawayPayRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3235,6 +3307,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
     * 
     * @param slug  
+    * @param createBuyerListingTryOnRequest  
     * @return CreateBuyerListingTryOnResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3244,8 +3317,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerListingTryOn(slug: kotlin.String) : CreateBuyerListingTryOnResponse {
-        val localVarResponse = createBuyerListingTryOnWithHttpInfo(slug = slug)
+    fun createBuyerListingTryOn(slug: kotlin.String, createBuyerListingTryOnRequest: CreateBuyerListingTryOnRequest) : CreateBuyerListingTryOnResponse {
+        val localVarResponse = createBuyerListingTryOnWithHttpInfo(slug = slug, createBuyerListingTryOnRequest = createBuyerListingTryOnRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerListingTryOnResponse
@@ -3266,16 +3339,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Render an AI try-on of this listing on the buyer’s own photo (base64 &#x60;photo&#x60;, or &#x60;reuseLastPhoto&#x60;). &#x60;confirmSelfAdult&#x60; must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.
     * 
     * @param slug  
+    * @param createBuyerListingTryOnRequest  
     * @return ApiResponse<CreateBuyerListingTryOnResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerListingTryOnWithHttpInfo(slug: kotlin.String) : ApiResponse<CreateBuyerListingTryOnResponse?> {
-        val localVariableConfig = createBuyerListingTryOnRequestConfig(slug = slug)
+    fun createBuyerListingTryOnWithHttpInfo(slug: kotlin.String, createBuyerListingTryOnRequest: CreateBuyerListingTryOnRequest) : ApiResponse<CreateBuyerListingTryOnResponse?> {
+        val localVariableConfig = createBuyerListingTryOnRequestConfig(slug = slug, createBuyerListingTryOnRequest = createBuyerListingTryOnRequest)
 
-        return request<Unit, CreateBuyerListingTryOnResponse>(
+        return request<CreateBuyerListingTryOnRequest, CreateBuyerListingTryOnResponse>(
             localVariableConfig
         )
     }
@@ -3284,9 +3358,84 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerListingTryOn
     *
     * @param slug  
+    * @param createBuyerListingTryOnRequest  
     * @return RequestConfig
     */
-    fun createBuyerListingTryOnRequestConfig(slug: kotlin.String) : RequestConfig<Unit> {
+    fun createBuyerListingTryOnRequestConfig(slug: kotlin.String, createBuyerListingTryOnRequest: CreateBuyerListingTryOnRequest) : RequestConfig<CreateBuyerListingTryOnRequest> {
+        val localVariableBody = createBuyerListingTryOnRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/buyer/listings/{slug}/try-on".replace("{"+"slug"+"}", "$slug"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+    * 
+    * @param clubId  
+    * @param rewardId  
+    * @return CreateBuyerLoyaltyRewardRedeemResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createBuyerLoyaltyRewardRedeem(clubId: kotlin.String, rewardId: kotlin.String) : CreateBuyerLoyaltyRewardRedeemResponse {
+        val localVarResponse = createBuyerLoyaltyRewardRedeemWithHttpInfo(clubId = clubId, rewardId = rewardId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerLoyaltyRewardRedeemResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Spend points on a reward (Idempotency-Key required: a retry answers the same redemption). A price reward answers a single-use code.
+    * 
+    * @param clubId  
+    * @param rewardId  
+    * @return ApiResponse<CreateBuyerLoyaltyRewardRedeemResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createBuyerLoyaltyRewardRedeemWithHttpInfo(clubId: kotlin.String, rewardId: kotlin.String) : ApiResponse<CreateBuyerLoyaltyRewardRedeemResponse?> {
+        val localVariableConfig = createBuyerLoyaltyRewardRedeemRequestConfig(clubId = clubId, rewardId = rewardId)
+
+        return request<Unit, CreateBuyerLoyaltyRewardRedeemResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createBuyerLoyaltyRewardRedeem
+    *
+    * @param clubId  
+    * @param rewardId  
+    * @return RequestConfig
+    */
+    fun createBuyerLoyaltyRewardRedeemRequestConfig(clubId: kotlin.String, rewardId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -3294,7 +3443,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
 
         return RequestConfig(
             method = RequestMethod.POST,
-            path = "/v1/buyer/listings/{slug}/try-on".replace("{"+"slug"+"}", "$slug"),
+            path = "/v1/buyer/loyalty/{clubId}/rewards/{rewardId}/redeem".replace("{"+"clubId"+"}", "$clubId").replace("{"+"rewardId"+"}", "$rewardId"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -3867,6 +4016,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
     * 
+    * @param createBuyerPackFairnessRotateRequest  (optional)
     * @return GetBuyerPackFairnessResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3876,8 +4026,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerPackFairnessRotate() : GetBuyerPackFairnessResponse {
-        val localVarResponse = createBuyerPackFairnessRotateWithHttpInfo()
+    fun createBuyerPackFairnessRotate(createBuyerPackFairnessRotateRequest: CreateBuyerPackFairnessRotateRequest? = null) : GetBuyerPackFairnessResponse {
+        val localVarResponse = createBuyerPackFairnessRotateWithHttpInfo(createBuyerPackFairnessRotateRequest = createBuyerPackFairnessRotateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetBuyerPackFairnessResponse
@@ -3897,16 +4047,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.
     * 
+    * @param createBuyerPackFairnessRotateRequest  (optional)
     * @return ApiResponse<GetBuyerPackFairnessResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerPackFairnessRotateWithHttpInfo() : ApiResponse<GetBuyerPackFairnessResponse?> {
-        val localVariableConfig = createBuyerPackFairnessRotateRequestConfig()
+    fun createBuyerPackFairnessRotateWithHttpInfo(createBuyerPackFairnessRotateRequest: CreateBuyerPackFairnessRotateRequest? = null) : ApiResponse<GetBuyerPackFairnessResponse?> {
+        val localVariableConfig = createBuyerPackFairnessRotateRequestConfig(createBuyerPackFairnessRotateRequest = createBuyerPackFairnessRotateRequest)
 
-        return request<Unit, GetBuyerPackFairnessResponse>(
+        return request<CreateBuyerPackFairnessRotateRequest, GetBuyerPackFairnessResponse>(
             localVariableConfig
         )
     }
@@ -3914,12 +4065,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createBuyerPackFairnessRotate
     *
+    * @param createBuyerPackFairnessRotateRequest  (optional)
     * @return RequestConfig
     */
-    fun createBuyerPackFairnessRotateRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerPackFairnessRotateRequestConfig(createBuyerPackFairnessRotateRequest: CreateBuyerPackFairnessRotateRequest? = null) : RequestConfig<CreateBuyerPackFairnessRotateRequest> {
+        val localVariableBody = createBuyerPackFairnessRotateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3935,6 +4088,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
     * 
     * @param slug  
+    * @param createBuyerPackOpenRequest  
     * @return CreateBuyerPackOpenResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3944,8 +4098,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerPackOpen(slug: kotlin.String) : CreateBuyerPackOpenResponse {
-        val localVarResponse = createBuyerPackOpenWithHttpInfo(slug = slug)
+    fun createBuyerPackOpen(slug: kotlin.String, createBuyerPackOpenRequest: CreateBuyerPackOpenRequest) : CreateBuyerPackOpenResponse {
+        val localVarResponse = createBuyerPackOpenWithHttpInfo(slug = slug, createBuyerPackOpenRequest = createBuyerPackOpenRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerPackOpenResponse
@@ -3966,16 +4120,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.
     * 
     * @param slug  
+    * @param createBuyerPackOpenRequest  
     * @return ApiResponse<CreateBuyerPackOpenResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerPackOpenWithHttpInfo(slug: kotlin.String) : ApiResponse<CreateBuyerPackOpenResponse?> {
-        val localVariableConfig = createBuyerPackOpenRequestConfig(slug = slug)
+    fun createBuyerPackOpenWithHttpInfo(slug: kotlin.String, createBuyerPackOpenRequest: CreateBuyerPackOpenRequest) : ApiResponse<CreateBuyerPackOpenResponse?> {
+        val localVariableConfig = createBuyerPackOpenRequestConfig(slug = slug, createBuyerPackOpenRequest = createBuyerPackOpenRequest)
 
-        return request<Unit, CreateBuyerPackOpenResponse>(
+        return request<CreateBuyerPackOpenRequest, CreateBuyerPackOpenResponse>(
             localVariableConfig
         )
     }
@@ -3984,12 +4139,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerPackOpen
     *
     * @param slug  
+    * @param createBuyerPackOpenRequest  
     * @return RequestConfig
     */
-    fun createBuyerPackOpenRequestConfig(slug: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerPackOpenRequestConfig(slug: kotlin.String, createBuyerPackOpenRequest: CreateBuyerPackOpenRequest) : RequestConfig<CreateBuyerPackOpenRequest> {
+        val localVariableBody = createBuyerPackOpenRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -4075,6 +4232,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
     * 
     * @param code  
+    * @param createBuyerPassportClaimRequest  (optional)
     * @return GetBuyerPassportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4084,8 +4242,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerPassportClaim(code: kotlin.String) : GetBuyerPassportResponse {
-        val localVarResponse = createBuyerPassportClaimWithHttpInfo(code = code)
+    fun createBuyerPassportClaim(code: kotlin.String, createBuyerPassportClaimRequest: CreateBuyerPassportClaimRequest? = null) : GetBuyerPassportResponse {
+        val localVarResponse = createBuyerPassportClaimWithHttpInfo(code = code, createBuyerPassportClaimRequest = createBuyerPassportClaimRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetBuyerPassportResponse
@@ -4106,16 +4264,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Claim a passport as the item’s current owner — the buyer of its latest Crossly sale, or (after a sale on another marketplace) with the transfer code from the card in the box — shown as “in its owner’s hands” until it sells again.
     * 
     * @param code  
+    * @param createBuyerPassportClaimRequest  (optional)
     * @return ApiResponse<GetBuyerPassportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerPassportClaimWithHttpInfo(code: kotlin.String) : ApiResponse<GetBuyerPassportResponse?> {
-        val localVariableConfig = createBuyerPassportClaimRequestConfig(code = code)
+    fun createBuyerPassportClaimWithHttpInfo(code: kotlin.String, createBuyerPassportClaimRequest: CreateBuyerPassportClaimRequest? = null) : ApiResponse<GetBuyerPassportResponse?> {
+        val localVariableConfig = createBuyerPassportClaimRequestConfig(code = code, createBuyerPassportClaimRequest = createBuyerPassportClaimRequest)
 
-        return request<Unit, GetBuyerPassportResponse>(
+        return request<CreateBuyerPassportClaimRequest, GetBuyerPassportResponse>(
             localVariableConfig
         )
     }
@@ -4124,12 +4283,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerPassportClaim
     *
     * @param code  
+    * @param createBuyerPassportClaimRequest  (optional)
     * @return RequestConfig
     */
-    fun createBuyerPassportClaimRequestConfig(code: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerPassportClaimRequestConfig(code: kotlin.String, createBuyerPassportClaimRequest: CreateBuyerPassportClaimRequest? = null) : RequestConfig<CreateBuyerPassportClaimRequest> {
+        val localVariableBody = createBuyerPassportClaimRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -4215,6 +4376,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
     * 
     * @param id  
+    * @param createBuyerPurchaseFitRequest  
     * @return BuyerResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4224,8 +4386,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerPurchaseFit(id: kotlin.String) : BuyerResponse {
-        val localVarResponse = createBuyerPurchaseFitWithHttpInfo(id = id)
+    fun createBuyerPurchaseFit(id: kotlin.String, createBuyerPurchaseFitRequest: CreateBuyerPurchaseFitRequest) : BuyerResponse {
+        val localVarResponse = createBuyerPurchaseFitWithHttpInfo(id = id, createBuyerPurchaseFitRequest = createBuyerPurchaseFitRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerResponse
@@ -4246,16 +4408,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.
     * 
     * @param id  
+    * @param createBuyerPurchaseFitRequest  
     * @return ApiResponse<BuyerResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerPurchaseFitWithHttpInfo(id: kotlin.String) : ApiResponse<BuyerResponse?> {
-        val localVariableConfig = createBuyerPurchaseFitRequestConfig(id = id)
+    fun createBuyerPurchaseFitWithHttpInfo(id: kotlin.String, createBuyerPurchaseFitRequest: CreateBuyerPurchaseFitRequest) : ApiResponse<BuyerResponse?> {
+        val localVariableConfig = createBuyerPurchaseFitRequestConfig(id = id, createBuyerPurchaseFitRequest = createBuyerPurchaseFitRequest)
 
-        return request<Unit, BuyerResponse>(
+        return request<CreateBuyerPurchaseFitRequest, BuyerResponse>(
             localVariableConfig
         )
     }
@@ -4264,12 +4427,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerPurchaseFit
     *
     * @param id  
+    * @param createBuyerPurchaseFitRequest  
     * @return RequestConfig
     */
-    fun createBuyerPurchaseFitRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerPurchaseFitRequestConfig(id: kotlin.String, createBuyerPurchaseFitRequest: CreateBuyerPurchaseFitRequest) : RequestConfig<CreateBuyerPurchaseFitRequest> {
+        val localVariableBody = createBuyerPurchaseFitRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -4354,6 +4519,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
     * 
+    * @param createBuyerRegistryRequest  (optional)
     * @return CreateBuyerRegistryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4363,8 +4529,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerRegistry() : CreateBuyerRegistryResponse {
-        val localVarResponse = createBuyerRegistryWithHttpInfo()
+    fun createBuyerRegistry(createBuyerRegistryRequest: CreateBuyerRegistryRequest? = null) : CreateBuyerRegistryResponse {
+        val localVarResponse = createBuyerRegistryWithHttpInfo(createBuyerRegistryRequest = createBuyerRegistryRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerRegistryResponse
@@ -4384,16 +4550,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.
     * 
+    * @param createBuyerRegistryRequest  (optional)
     * @return ApiResponse<CreateBuyerRegistryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerRegistryWithHttpInfo() : ApiResponse<CreateBuyerRegistryResponse?> {
-        val localVariableConfig = createBuyerRegistryRequestConfig()
+    fun createBuyerRegistryWithHttpInfo(createBuyerRegistryRequest: CreateBuyerRegistryRequest? = null) : ApiResponse<CreateBuyerRegistryResponse?> {
+        val localVariableConfig = createBuyerRegistryRequestConfig(createBuyerRegistryRequest = createBuyerRegistryRequest)
 
-        return request<Unit, CreateBuyerRegistryResponse>(
+        return request<CreateBuyerRegistryRequest, CreateBuyerRegistryResponse>(
             localVariableConfig
         )
     }
@@ -4401,12 +4568,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createBuyerRegistry
     *
+    * @param createBuyerRegistryRequest  (optional)
     * @return RequestConfig
     */
-    fun createBuyerRegistryRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerRegistryRequestConfig(createBuyerRegistryRequest: CreateBuyerRegistryRequest? = null) : RequestConfig<CreateBuyerRegistryRequest> {
+        val localVariableBody = createBuyerRegistryRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -4423,6 +4592,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * 
     * @param id  
     * @param giftId  
+    * @param createBuyerRegistryGiftThankedRequest  
     * @return CreateBuyerRegistryGiftThankedResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4432,8 +4602,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerRegistryGiftThanked(id: kotlin.String, giftId: kotlin.String) : CreateBuyerRegistryGiftThankedResponse {
-        val localVarResponse = createBuyerRegistryGiftThankedWithHttpInfo(id = id, giftId = giftId)
+    fun createBuyerRegistryGiftThanked(id: kotlin.String, giftId: kotlin.String, createBuyerRegistryGiftThankedRequest: CreateBuyerRegistryGiftThankedRequest) : CreateBuyerRegistryGiftThankedResponse {
+        val localVarResponse = createBuyerRegistryGiftThankedWithHttpInfo(id = id, giftId = giftId, createBuyerRegistryGiftThankedRequest = createBuyerRegistryGiftThankedRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerRegistryGiftThankedResponse
@@ -4455,16 +4625,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * 
     * @param id  
     * @param giftId  
+    * @param createBuyerRegistryGiftThankedRequest  
     * @return ApiResponse<CreateBuyerRegistryGiftThankedResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerRegistryGiftThankedWithHttpInfo(id: kotlin.String, giftId: kotlin.String) : ApiResponse<CreateBuyerRegistryGiftThankedResponse?> {
-        val localVariableConfig = createBuyerRegistryGiftThankedRequestConfig(id = id, giftId = giftId)
+    fun createBuyerRegistryGiftThankedWithHttpInfo(id: kotlin.String, giftId: kotlin.String, createBuyerRegistryGiftThankedRequest: CreateBuyerRegistryGiftThankedRequest) : ApiResponse<CreateBuyerRegistryGiftThankedResponse?> {
+        val localVariableConfig = createBuyerRegistryGiftThankedRequestConfig(id = id, giftId = giftId, createBuyerRegistryGiftThankedRequest = createBuyerRegistryGiftThankedRequest)
 
-        return request<Unit, CreateBuyerRegistryGiftThankedResponse>(
+        return request<CreateBuyerRegistryGiftThankedRequest, CreateBuyerRegistryGiftThankedResponse>(
             localVariableConfig
         )
     }
@@ -4474,12 +4645,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     *
     * @param id  
     * @param giftId  
+    * @param createBuyerRegistryGiftThankedRequest  
     * @return RequestConfig
     */
-    fun createBuyerRegistryGiftThankedRequestConfig(id: kotlin.String, giftId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerRegistryGiftThankedRequestConfig(id: kotlin.String, giftId: kotlin.String, createBuyerRegistryGiftThankedRequest: CreateBuyerRegistryGiftThankedRequest) : RequestConfig<CreateBuyerRegistryGiftThankedRequest> {
+        val localVariableBody = createBuyerRegistryGiftThankedRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -4495,6 +4668,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
     * 
     * @param id  
+    * @param createBuyerRentalArrivalPhotoRequest  
     * @return BuyerRentalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4504,8 +4678,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerRentalArrivalPhoto(id: kotlin.String) : BuyerRentalResponse {
-        val localVarResponse = createBuyerRentalArrivalPhotoWithHttpInfo(id = id)
+    fun createBuyerRentalArrivalPhoto(id: kotlin.String, createBuyerRentalArrivalPhotoRequest: CreateBuyerRentalArrivalPhotoRequest) : BuyerRentalResponse {
+        val localVarResponse = createBuyerRentalArrivalPhotoWithHttpInfo(id = id, createBuyerRentalArrivalPhotoRequest = createBuyerRentalArrivalPhotoRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerRentalResponse
@@ -4526,16 +4700,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
     * 
     * @param id  
+    * @param createBuyerRentalArrivalPhotoRequest  
     * @return ApiResponse<BuyerRentalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerRentalArrivalPhotoWithHttpInfo(id: kotlin.String) : ApiResponse<BuyerRentalResponse?> {
-        val localVariableConfig = createBuyerRentalArrivalPhotoRequestConfig(id = id)
+    fun createBuyerRentalArrivalPhotoWithHttpInfo(id: kotlin.String, createBuyerRentalArrivalPhotoRequest: CreateBuyerRentalArrivalPhotoRequest) : ApiResponse<BuyerRentalResponse?> {
+        val localVariableConfig = createBuyerRentalArrivalPhotoRequestConfig(id = id, createBuyerRentalArrivalPhotoRequest = createBuyerRentalArrivalPhotoRequest)
 
-        return request<Unit, BuyerRentalResponse>(
+        return request<CreateBuyerRentalArrivalPhotoRequest, BuyerRentalResponse>(
             localVariableConfig
         )
     }
@@ -4544,12 +4719,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerRentalArrivalPhoto
     *
     * @param id  
+    * @param createBuyerRentalArrivalPhotoRequest  
     * @return RequestConfig
     */
-    fun createBuyerRentalArrivalPhotoRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerRentalArrivalPhotoRequestConfig(id: kotlin.String, createBuyerRentalArrivalPhotoRequest: CreateBuyerRentalArrivalPhotoRequest) : RequestConfig<CreateBuyerRentalArrivalPhotoRequest> {
+        val localVariableBody = createBuyerRentalArrivalPhotoRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -4705,6 +4882,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
     * 
     * @param id  
+    * @param createBuyerRentalClaimResponseRequest  
     * @return BuyerResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4714,8 +4892,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerRentalClaimResponse(id: kotlin.String) : BuyerResponse {
-        val localVarResponse = createBuyerRentalClaimResponseWithHttpInfo(id = id)
+    fun createBuyerRentalClaimResponse(id: kotlin.String, createBuyerRentalClaimResponseRequest: CreateBuyerRentalClaimResponseRequest) : BuyerResponse {
+        val localVarResponse = createBuyerRentalClaimResponseWithHttpInfo(id = id, createBuyerRentalClaimResponseRequest = createBuyerRentalClaimResponseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerResponse
@@ -4736,16 +4914,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).
     * 
     * @param id  
+    * @param createBuyerRentalClaimResponseRequest  
     * @return ApiResponse<BuyerResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerRentalClaimResponseWithHttpInfo(id: kotlin.String) : ApiResponse<BuyerResponse?> {
-        val localVariableConfig = createBuyerRentalClaimResponseRequestConfig(id = id)
+    fun createBuyerRentalClaimResponseWithHttpInfo(id: kotlin.String, createBuyerRentalClaimResponseRequest: CreateBuyerRentalClaimResponseRequest) : ApiResponse<BuyerResponse?> {
+        val localVariableConfig = createBuyerRentalClaimResponseRequestConfig(id = id, createBuyerRentalClaimResponseRequest = createBuyerRentalClaimResponseRequest)
 
-        return request<Unit, BuyerResponse>(
+        return request<CreateBuyerRentalClaimResponseRequest, BuyerResponse>(
             localVariableConfig
         )
     }
@@ -4754,12 +4933,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerRentalClaimResponse
     *
     * @param id  
+    * @param createBuyerRentalClaimResponseRequest  
     * @return RequestConfig
     */
-    fun createBuyerRentalClaimResponseRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerRentalClaimResponseRequestConfig(id: kotlin.String, createBuyerRentalClaimResponseRequest: CreateBuyerRentalClaimResponseRequest) : RequestConfig<CreateBuyerRentalClaimResponseRequest> {
+        val localVariableBody = createBuyerRentalClaimResponseRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -4845,6 +5026,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
     * 
     * @param id  
+    * @param createBuyerRentalExtensionRequest  
     * @return CreateBuyerRentalExtensionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4854,8 +5036,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerRentalExtension(id: kotlin.String) : CreateBuyerRentalExtensionResponse {
-        val localVarResponse = createBuyerRentalExtensionWithHttpInfo(id = id)
+    fun createBuyerRentalExtension(id: kotlin.String, createBuyerRentalExtensionRequest: CreateBuyerRentalExtensionRequest) : CreateBuyerRentalExtensionResponse {
+        val localVarResponse = createBuyerRentalExtensionWithHttpInfo(id = id, createBuyerRentalExtensionRequest = createBuyerRentalExtensionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerRentalExtensionResponse
@@ -4876,16 +5058,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Ask for more days. Auto-approved extensions return a clientSecret to pay with Stripe.
     * 
     * @param id  
+    * @param createBuyerRentalExtensionRequest  
     * @return ApiResponse<CreateBuyerRentalExtensionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerRentalExtensionWithHttpInfo(id: kotlin.String) : ApiResponse<CreateBuyerRentalExtensionResponse?> {
-        val localVariableConfig = createBuyerRentalExtensionRequestConfig(id = id)
+    fun createBuyerRentalExtensionWithHttpInfo(id: kotlin.String, createBuyerRentalExtensionRequest: CreateBuyerRentalExtensionRequest) : ApiResponse<CreateBuyerRentalExtensionResponse?> {
+        val localVariableConfig = createBuyerRentalExtensionRequestConfig(id = id, createBuyerRentalExtensionRequest = createBuyerRentalExtensionRequest)
 
-        return request<Unit, CreateBuyerRentalExtensionResponse>(
+        return request<CreateBuyerRentalExtensionRequest, CreateBuyerRentalExtensionResponse>(
             localVariableConfig
         )
     }
@@ -4894,12 +5077,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerRentalExtension
     *
     * @param id  
+    * @param createBuyerRentalExtensionRequest  
     * @return RequestConfig
     */
-    fun createBuyerRentalExtensionRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerRentalExtensionRequestConfig(id: kotlin.String, createBuyerRentalExtensionRequest: CreateBuyerRentalExtensionRequest) : RequestConfig<CreateBuyerRentalExtensionRequest> {
+        val localVariableBody = createBuyerRentalExtensionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -5055,6 +5240,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Say you sent your rental back (optionally with photos).
     * 
     * @param id  
+    * @param createBuyerRentalReturnShippedRequest  (optional)
     * @return BuyerRentalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5064,8 +5250,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerRentalReturnShipped(id: kotlin.String) : BuyerRentalResponse {
-        val localVarResponse = createBuyerRentalReturnShippedWithHttpInfo(id = id)
+    fun createBuyerRentalReturnShipped(id: kotlin.String, createBuyerRentalReturnShippedRequest: CreateBuyerRentalReturnShippedRequest? = null) : BuyerRentalResponse {
+        val localVarResponse = createBuyerRentalReturnShippedWithHttpInfo(id = id, createBuyerRentalReturnShippedRequest = createBuyerRentalReturnShippedRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerRentalResponse
@@ -5086,16 +5272,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Say you sent your rental back (optionally with photos).
     * 
     * @param id  
+    * @param createBuyerRentalReturnShippedRequest  (optional)
     * @return ApiResponse<BuyerRentalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerRentalReturnShippedWithHttpInfo(id: kotlin.String) : ApiResponse<BuyerRentalResponse?> {
-        val localVariableConfig = createBuyerRentalReturnShippedRequestConfig(id = id)
+    fun createBuyerRentalReturnShippedWithHttpInfo(id: kotlin.String, createBuyerRentalReturnShippedRequest: CreateBuyerRentalReturnShippedRequest? = null) : ApiResponse<BuyerRentalResponse?> {
+        val localVariableConfig = createBuyerRentalReturnShippedRequestConfig(id = id, createBuyerRentalReturnShippedRequest = createBuyerRentalReturnShippedRequest)
 
-        return request<Unit, BuyerRentalResponse>(
+        return request<CreateBuyerRentalReturnShippedRequest, BuyerRentalResponse>(
             localVariableConfig
         )
     }
@@ -5104,12 +5291,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerRentalReturnShipped
     *
     * @param id  
+    * @param createBuyerRentalReturnShippedRequest  (optional)
     * @return RequestConfig
     */
-    fun createBuyerRentalReturnShippedRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerRentalReturnShippedRequestConfig(id: kotlin.String, createBuyerRentalReturnShippedRequest: CreateBuyerRentalReturnShippedRequest? = null) : RequestConfig<CreateBuyerRentalReturnShippedRequest> {
+        val localVariableBody = createBuyerRentalReturnShippedRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -6114,6 +6303,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
     * 
     * @param id  
+    * @param createBuyerVaultListRequest  
     * @return CreateBuyerVaultListResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6123,8 +6313,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerVaultList(id: kotlin.String) : CreateBuyerVaultListResponse {
-        val localVarResponse = createBuyerVaultListWithHttpInfo(id = id)
+    fun createBuyerVaultList(id: kotlin.String, createBuyerVaultListRequest: CreateBuyerVaultListRequest) : CreateBuyerVaultListResponse {
+        val localVarResponse = createBuyerVaultListWithHttpInfo(id = id, createBuyerVaultListRequest = createBuyerVaultListRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerVaultListResponse
@@ -6145,16 +6335,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.
     * 
     * @param id  
+    * @param createBuyerVaultListRequest  
     * @return ApiResponse<CreateBuyerVaultListResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerVaultListWithHttpInfo(id: kotlin.String) : ApiResponse<CreateBuyerVaultListResponse?> {
-        val localVariableConfig = createBuyerVaultListRequestConfig(id = id)
+    fun createBuyerVaultListWithHttpInfo(id: kotlin.String, createBuyerVaultListRequest: CreateBuyerVaultListRequest) : ApiResponse<CreateBuyerVaultListResponse?> {
+        val localVariableConfig = createBuyerVaultListRequestConfig(id = id, createBuyerVaultListRequest = createBuyerVaultListRequest)
 
-        return request<Unit, CreateBuyerVaultListResponse>(
+        return request<CreateBuyerVaultListRequest, CreateBuyerVaultListResponse>(
             localVariableConfig
         )
     }
@@ -6163,12 +6354,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerVaultList
     *
     * @param id  
+    * @param createBuyerVaultListRequest  
     * @return RequestConfig
     */
-    fun createBuyerVaultListRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerVaultListRequestConfig(id: kotlin.String, createBuyerVaultListRequest: CreateBuyerVaultListRequest) : RequestConfig<CreateBuyerVaultListRequest> {
+        val localVariableBody = createBuyerVaultListRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -6254,6 +6447,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
     * 
     * @param id  
+    * @param createBuyerVaultWithdrawRequest  (optional)
     * @return CreateBuyerVaultWithdrawResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6263,8 +6457,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerVaultWithdraw(id: kotlin.String) : CreateBuyerVaultWithdrawResponse {
-        val localVarResponse = createBuyerVaultWithdrawWithHttpInfo(id = id)
+    fun createBuyerVaultWithdraw(id: kotlin.String, createBuyerVaultWithdrawRequest: CreateBuyerVaultWithdrawRequest? = null) : CreateBuyerVaultWithdrawResponse {
+        val localVarResponse = createBuyerVaultWithdrawWithHttpInfo(id = id, createBuyerVaultWithdrawRequest = createBuyerVaultWithdrawRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerVaultWithdrawResponse
@@ -6285,16 +6479,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.
     * 
     * @param id  
+    * @param createBuyerVaultWithdrawRequest  (optional)
     * @return ApiResponse<CreateBuyerVaultWithdrawResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerVaultWithdrawWithHttpInfo(id: kotlin.String) : ApiResponse<CreateBuyerVaultWithdrawResponse?> {
-        val localVariableConfig = createBuyerVaultWithdrawRequestConfig(id = id)
+    fun createBuyerVaultWithdrawWithHttpInfo(id: kotlin.String, createBuyerVaultWithdrawRequest: CreateBuyerVaultWithdrawRequest? = null) : ApiResponse<CreateBuyerVaultWithdrawResponse?> {
+        val localVariableConfig = createBuyerVaultWithdrawRequestConfig(id = id, createBuyerVaultWithdrawRequest = createBuyerVaultWithdrawRequest)
 
-        return request<Unit, CreateBuyerVaultWithdrawResponse>(
+        return request<CreateBuyerVaultWithdrawRequest, CreateBuyerVaultWithdrawResponse>(
             localVariableConfig
         )
     }
@@ -6303,12 +6498,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createBuyerVaultWithdraw
     *
     * @param id  
+    * @param createBuyerVaultWithdrawRequest  (optional)
     * @return RequestConfig
     */
-    fun createBuyerVaultWithdrawRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerVaultWithdrawRequestConfig(id: kotlin.String, createBuyerVaultWithdrawRequest: CreateBuyerVaultWithdrawRequest? = null) : RequestConfig<CreateBuyerVaultWithdrawRequest> {
+        val localVariableBody = createBuyerVaultWithdrawRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -9633,7 +9830,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+    * Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
     * 
     * @param slug  
     * @return GetBuyerCatalogListingRentalResponse
@@ -9664,7 +9861,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.
+    * Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, the dates already booked, and &#x60;policy&#x60;: the store return and payment policies the rental inherits (return line, protections, arrival photos, claim window, accepted methods). null when it is not for rent.
     * 
     * @param slug  
     * @return ApiResponse<GetBuyerCatalogListingRentalResponse?>
@@ -10341,6 +10538,76 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
+    * Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+    * 
+    * @param id  
+    * @return GetBuyerGroupBuyShareLinkResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getBuyerGroupBuyShareLink(id: kotlin.String) : GetBuyerGroupBuyShareLinkResponse {
+        val localVarResponse = getBuyerGroupBuyShareLinkWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBuyerGroupBuyShareLinkResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Share a group buy: { url (the pool with your refer-a-friend code), text (how many more units unlock the next price), imageUrl (its share card), refCode, next }. A friend who buys through it earns your refer-a-friend credit.
+    * 
+    * @param id  
+    * @return ApiResponse<GetBuyerGroupBuyShareLinkResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getBuyerGroupBuyShareLinkWithHttpInfo(id: kotlin.String) : ApiResponse<GetBuyerGroupBuyShareLinkResponse?> {
+        val localVariableConfig = getBuyerGroupBuyShareLinkRequestConfig(id = id)
+
+        return request<Unit, GetBuyerGroupBuyShareLinkResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getBuyerGroupBuyShareLink
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getBuyerGroupBuyShareLinkRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/buyer/group-buys/{id}/share-link".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Your home in Crossly World (made on first read).
     * 
     * @return BuyerHomeResponse
@@ -10401,6 +10668,73 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/buyer/home",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+    * 
+    * @return GetBuyerHomePetResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getBuyerHomePet() : GetBuyerHomePetResponse {
+        val localVarResponse = getBuyerHomePetWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBuyerHomePetResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your companion pets in Crossly World: every pet, whether it is yours, how to earn it, and the one walking with you. Earned through quests and reputation, never sold.
+    * 
+    * @return ApiResponse<GetBuyerHomePetResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getBuyerHomePetWithHttpInfo() : ApiResponse<GetBuyerHomePetResponse?> {
+        val localVariableConfig = getBuyerHomePetRequestConfig()
+
+        return request<Unit, GetBuyerHomePetResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getBuyerHomePet
+    *
+    * @return RequestConfig
+    */
+    fun getBuyerHomePetRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/buyer/home/pets",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -11382,8 +11716,90 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
+    * A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+    * 
+    * @param clubId  
+    * @return GetBuyerLoyaltyRewardResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getBuyerLoyaltyReward(clubId: kotlin.String) : GetBuyerLoyaltyRewardResponse {
+        val localVarResponse = getBuyerLoyaltyRewardWithHttpInfo(clubId = clubId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBuyerLoyaltyRewardResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A club’s rewards shelf: what each reward costs in points, whether you can redeem it (and why not), stock left, and what you already redeemed.
+    * 
+    * @param clubId  
+    * @return ApiResponse<GetBuyerLoyaltyRewardResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getBuyerLoyaltyRewardWithHttpInfo(clubId: kotlin.String) : ApiResponse<GetBuyerLoyaltyRewardResponse?> {
+        val localVariableConfig = getBuyerLoyaltyRewardRequestConfig(clubId = clubId)
+
+        return request<Unit, GetBuyerLoyaltyRewardResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getBuyerLoyaltyReward
+    *
+    * @param clubId  
+    * @return RequestConfig
+    */
+    fun getBuyerLoyaltyRewardRequestConfig(clubId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/buyer/loyalty/{clubId}/rewards".replace("{"+"clubId"+"}", "$clubId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter condition
+     */
+     enum class Condition_getBuyerMarketPurchaseOption(val value: kotlin.String) {
+         @Json(name = "DS") DS("DS"),
+         @Json(name = "VNDS") VNDS("VNDS"),
+         @Json(name = "Used") USED("Used"),
+         ;
+     }
+
+    /**
     * Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
     * 
+    * @param variantId  
+    * @param condition  (optional)
     * @return GetBuyerMarketPurchaseOptionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -11393,8 +11809,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getBuyerMarketPurchaseOption() : GetBuyerMarketPurchaseOptionResponse {
-        val localVarResponse = getBuyerMarketPurchaseOptionWithHttpInfo()
+    fun getBuyerMarketPurchaseOption(variantId: kotlin.String, condition: Condition_getBuyerMarketPurchaseOption? = null) : GetBuyerMarketPurchaseOptionResponse {
+        val localVarResponse = getBuyerMarketPurchaseOptionWithHttpInfo(variantId = variantId, condition = condition)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetBuyerMarketPurchaseOptionResponse
@@ -11414,14 +11830,16 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
     * 
+    * @param variantId  
+    * @param condition  (optional)
     * @return ApiResponse<GetBuyerMarketPurchaseOptionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getBuyerMarketPurchaseOptionWithHttpInfo() : ApiResponse<GetBuyerMarketPurchaseOptionResponse?> {
-        val localVariableConfig = getBuyerMarketPurchaseOptionRequestConfig()
+    fun getBuyerMarketPurchaseOptionWithHttpInfo(variantId: kotlin.String, condition: Condition_getBuyerMarketPurchaseOption? = null) : ApiResponse<GetBuyerMarketPurchaseOptionResponse?> {
+        val localVariableConfig = getBuyerMarketPurchaseOptionRequestConfig(variantId = variantId, condition = condition)
 
         return request<Unit, GetBuyerMarketPurchaseOptionResponse>(
             localVariableConfig
@@ -11431,11 +11849,19 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation getBuyerMarketPurchaseOption
     *
+    * @param variantId  
+    * @param condition  (optional)
     * @return RequestConfig
     */
-    fun getBuyerMarketPurchaseOptionRequestConfig() : RequestConfig<Unit> {
+    fun getBuyerMarketPurchaseOptionRequestConfig(variantId: kotlin.String, condition: Condition_getBuyerMarketPurchaseOption? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("variantId", listOf(variantId.toString()))
+                if (condition != null) {
+                    put("condition", listOf(condition.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -11532,7 +11958,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getBuyerOrderExport(from: kotlin.String?, to: kotlin.String?) : GetBuyerOrderExportResponse {
+    fun getBuyerOrderExport(from: kotlin.String? = null, to: kotlin.String? = null) : GetBuyerOrderExportResponse {
         val localVarResponse = getBuyerOrderExportWithHttpInfo(from = from, to = to)
 
         return when (localVarResponse.responseType) {
@@ -11561,7 +11987,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getBuyerOrderExportWithHttpInfo(from: kotlin.String?, to: kotlin.String?) : ApiResponse<GetBuyerOrderExportResponse?> {
+    fun getBuyerOrderExportWithHttpInfo(from: kotlin.String? = null, to: kotlin.String? = null) : ApiResponse<GetBuyerOrderExportResponse?> {
         val localVariableConfig = getBuyerOrderExportRequestConfig(from = from, to = to)
 
         return request<Unit, GetBuyerOrderExportResponse>(
@@ -11576,7 +12002,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * @param to Last day to include, YYYY-MM-DD (inclusive). (optional)
     * @return RequestConfig
     */
-    fun getBuyerOrderExportRequestConfig(from: kotlin.String?, to: kotlin.String?) : RequestConfig<Unit> {
+    fun getBuyerOrderExportRequestConfig(from: kotlin.String? = null, to: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -11880,6 +12306,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid&#x3D;, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
     * 
     * @param code  
+    * @param uid  (optional)
     * @return GetBuyerPassportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -11889,8 +12316,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getBuyerPassport(code: kotlin.String) : GetBuyerPassportResponse {
-        val localVarResponse = getBuyerPassportWithHttpInfo(code = code)
+    fun getBuyerPassport(code: kotlin.String, uid: kotlin.String? = null) : GetBuyerPassportResponse {
+        val localVarResponse = getBuyerPassportWithHttpInfo(code = code, uid = uid)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetBuyerPassportResponse
@@ -11911,14 +12338,15 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid&#x3D;, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
     * 
     * @param code  
+    * @param uid  (optional)
     * @return ApiResponse<GetBuyerPassportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getBuyerPassportWithHttpInfo(code: kotlin.String) : ApiResponse<GetBuyerPassportResponse?> {
-        val localVariableConfig = getBuyerPassportRequestConfig(code = code)
+    fun getBuyerPassportWithHttpInfo(code: kotlin.String, uid: kotlin.String? = null) : ApiResponse<GetBuyerPassportResponse?> {
+        val localVariableConfig = getBuyerPassportRequestConfig(code = code, uid = uid)
 
         return request<Unit, GetBuyerPassportResponse>(
             localVariableConfig
@@ -11929,11 +12357,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation getBuyerPassport
     *
     * @param code  
+    * @param uid  (optional)
     * @return RequestConfig
     */
-    fun getBuyerPassportRequestConfig(code: kotlin.String) : RequestConfig<Unit> {
+    fun getBuyerPassportRequestConfig(code: kotlin.String, uid: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (uid != null) {
+                    put("uid", listOf(uid.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -14943,7 +15377,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBuyerAuctions(tab: Tab_listBuyerAuctions?) : ListBuyerAuctionsResponse {
+    fun listBuyerAuctions(tab: Tab_listBuyerAuctions? = null) : ListBuyerAuctionsResponse {
         val localVarResponse = listBuyerAuctionsWithHttpInfo(tab = tab)
 
         return when (localVarResponse.responseType) {
@@ -14971,7 +15405,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBuyerAuctionsWithHttpInfo(tab: Tab_listBuyerAuctions?) : ApiResponse<ListBuyerAuctionsResponse?> {
+    fun listBuyerAuctionsWithHttpInfo(tab: Tab_listBuyerAuctions? = null) : ApiResponse<ListBuyerAuctionsResponse?> {
         val localVariableConfig = listBuyerAuctionsRequestConfig(tab = tab)
 
         return request<Unit, ListBuyerAuctionsResponse>(
@@ -14985,7 +15419,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * @param tab bidding &#x3D; still running; won &#x3D; you are the winner; lost &#x3D; ended, someone else won. (optional, default to bidding)
     * @return RequestConfig
     */
-    fun listBuyerAuctionsRequestConfig(tab: Tab_listBuyerAuctions?) : RequestConfig<Unit> {
+    fun listBuyerAuctionsRequestConfig(tab: Tab_listBuyerAuctions? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -15363,7 +15797,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBuyerCases(status: Status_listBuyerCases?) : ListBuyerCasesResponse {
+    fun listBuyerCases(status: Status_listBuyerCases? = null) : ListBuyerCasesResponse {
         val localVarResponse = listBuyerCasesWithHttpInfo(status = status)
 
         return when (localVarResponse.responseType) {
@@ -15391,7 +15825,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBuyerCasesWithHttpInfo(status: Status_listBuyerCases?) : ApiResponse<ListBuyerCasesResponse?> {
+    fun listBuyerCasesWithHttpInfo(status: Status_listBuyerCases? = null) : ApiResponse<ListBuyerCasesResponse?> {
         val localVariableConfig = listBuyerCasesRequestConfig(status = status)
 
         return request<Unit, ListBuyerCasesResponse>(
@@ -15405,7 +15839,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * @param status open &#x3D; still being worked; closed &#x3D; resolved or withdrawn; all &#x3D; both. (optional, default to open)
     * @return RequestConfig
     */
-    fun listBuyerCasesRequestConfig(status: Status_listBuyerCases?) : RequestConfig<Unit> {
+    fun listBuyerCasesRequestConfig(status: Status_listBuyerCases? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -15452,7 +15886,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBuyerCashback(status: Status_listBuyerCashback?, page: kotlin.Int?, limit: kotlin.Int?) : ListBuyerCashbackResponse {
+    fun listBuyerCashback(status: Status_listBuyerCashback? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListBuyerCashbackResponse {
         val localVarResponse = listBuyerCashbackWithHttpInfo(status = status, page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -15482,7 +15916,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBuyerCashbackWithHttpInfo(status: Status_listBuyerCashback?, page: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListBuyerCashbackResponse?> {
+    fun listBuyerCashbackWithHttpInfo(status: Status_listBuyerCashback? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListBuyerCashbackResponse?> {
         val localVariableConfig = listBuyerCashbackRequestConfig(status = status, page = page, limit = limit)
 
         return request<Unit, ListBuyerCashbackResponse>(
@@ -15498,7 +15932,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * @param limit  (optional, default to 25)
     * @return RequestConfig
     */
-    fun listBuyerCashbackRequestConfig(status: Status_listBuyerCashback?, page: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listBuyerCashbackRequestConfig(status: Status_listBuyerCashback? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -15945,7 +16379,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBuyerCreationReviewable(purchaseRef: kotlin.String?) : ListBuyerCreationReviewableResponse {
+    fun listBuyerCreationReviewable(purchaseRef: kotlin.String? = null) : ListBuyerCreationReviewableResponse {
         val localVarResponse = listBuyerCreationReviewableWithHttpInfo(purchaseRef = purchaseRef)
 
         return when (localVarResponse.responseType) {
@@ -15973,7 +16407,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBuyerCreationReviewableWithHttpInfo(purchaseRef: kotlin.String?) : ApiResponse<ListBuyerCreationReviewableResponse?> {
+    fun listBuyerCreationReviewableWithHttpInfo(purchaseRef: kotlin.String? = null) : ApiResponse<ListBuyerCreationReviewableResponse?> {
         val localVariableConfig = listBuyerCreationReviewableRequestConfig(purchaseRef = purchaseRef)
 
         return request<Unit, ListBuyerCreationReviewableResponse>(
@@ -15987,7 +16421,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * @param purchaseRef Only the creation this purchase bought. (optional)
     * @return RequestConfig
     */
-    fun listBuyerCreationReviewableRequestConfig(purchaseRef: kotlin.String?) : RequestConfig<Unit> {
+    fun listBuyerCreationReviewableRequestConfig(purchaseRef: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -16745,8 +17179,20 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
+     * enum for parameter targetType
+     */
+     enum class TargetType_listBuyerHotspots(val value: kotlin.String) {
+         @Json(name = "story") STORY("story"),
+         @Json(name = "collection") COLLECTION("collection"),
+         @Json(name = "story_v1") STORY_V1("story_v1"),
+         ;
+     }
+
+    /**
     * Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
     * 
+    * @param targetType  
+    * @param targetId  
     * @return ListBuyerHotspotsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -16756,8 +17202,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBuyerHotspots() : ListBuyerHotspotsResponse {
-        val localVarResponse = listBuyerHotspotsWithHttpInfo()
+    fun listBuyerHotspots(targetType: TargetType_listBuyerHotspots, targetId: kotlin.String) : ListBuyerHotspotsResponse {
+        val localVarResponse = listBuyerHotspotsWithHttpInfo(targetType = targetType, targetId = targetId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListBuyerHotspotsResponse
@@ -16777,14 +17223,16 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
     * 
+    * @param targetType  
+    * @param targetId  
     * @return ApiResponse<ListBuyerHotspotsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBuyerHotspotsWithHttpInfo() : ApiResponse<ListBuyerHotspotsResponse?> {
-        val localVariableConfig = listBuyerHotspotsRequestConfig()
+    fun listBuyerHotspotsWithHttpInfo(targetType: TargetType_listBuyerHotspots, targetId: kotlin.String) : ApiResponse<ListBuyerHotspotsResponse?> {
+        val localVariableConfig = listBuyerHotspotsRequestConfig(targetType = targetType, targetId = targetId)
 
         return request<Unit, ListBuyerHotspotsResponse>(
             localVariableConfig
@@ -16794,11 +17242,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation listBuyerHotspots
     *
+    * @param targetType  
+    * @param targetId  
     * @return RequestConfig
     */
-    fun listBuyerHotspotsRequestConfig() : RequestConfig<Unit> {
+    fun listBuyerHotspotsRequestConfig(targetType: TargetType_listBuyerHotspots, targetId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("targetType", listOf(targetType.toString()))
+                put("targetId", listOf(targetId.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -17357,6 +17811,76 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
+    * Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+    * 
+    * @param clubId  
+    * @return ListBuyerLoyaltyPointsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listBuyerLoyaltyPoints(clubId: kotlin.String) : ListBuyerLoyaltyPointsResponse {
+        val localVarResponse = listBuyerLoyaltyPointsWithHttpInfo(clubId = clubId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListBuyerLoyaltyPointsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your points history at a club: purchases, hunts, event check-ins, photo reviews, group buys and rewards you redeemed.
+    * 
+    * @param clubId  
+    * @return ApiResponse<ListBuyerLoyaltyPointsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listBuyerLoyaltyPointsWithHttpInfo(clubId: kotlin.String) : ApiResponse<ListBuyerLoyaltyPointsResponse?> {
+        val localVariableConfig = listBuyerLoyaltyPointsRequestConfig(clubId = clubId)
+
+        return request<Unit, ListBuyerLoyaltyPointsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listBuyerLoyaltyPoints
+    *
+    * @param clubId  
+    * @return RequestConfig
+    */
+    fun listBuyerLoyaltyPointsRequestConfig(clubId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/buyer/loyalty/{clubId}/points".replace("{"+"clubId"+"}", "$clubId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Your resting market bids.
     * 
     * @return BuyerResponse3
@@ -17512,7 +18036,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBuyerOffers(awaitingBuyer: AwaitingBuyer_listBuyerOffers?) : ListBuyerOffersResponse {
+    fun listBuyerOffers(awaitingBuyer: AwaitingBuyer_listBuyerOffers? = null) : ListBuyerOffersResponse {
         val localVarResponse = listBuyerOffersWithHttpInfo(awaitingBuyer = awaitingBuyer)
 
         return when (localVarResponse.responseType) {
@@ -17540,7 +18064,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBuyerOffersWithHttpInfo(awaitingBuyer: AwaitingBuyer_listBuyerOffers?) : ApiResponse<ListBuyerOffersResponse?> {
+    fun listBuyerOffersWithHttpInfo(awaitingBuyer: AwaitingBuyer_listBuyerOffers? = null) : ApiResponse<ListBuyerOffersResponse?> {
         val localVariableConfig = listBuyerOffersRequestConfig(awaitingBuyer = awaitingBuyer)
 
         return request<Unit, ListBuyerOffersResponse>(
@@ -17554,7 +18078,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * @param awaitingBuyer true returns only seller counters waiting on you. (optional)
     * @return RequestConfig
     */
-    fun listBuyerOffersRequestConfig(awaitingBuyer: AwaitingBuyer_listBuyerOffers?) : RequestConfig<Unit> {
+    fun listBuyerOffersRequestConfig(awaitingBuyer: AwaitingBuyer_listBuyerOffers? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -17588,7 +18112,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBuyerOrders(page: kotlin.Int?, limit: kotlin.Int?) : ListBuyerOrdersResponse {
+    fun listBuyerOrders(page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListBuyerOrdersResponse {
         val localVarResponse = listBuyerOrdersWithHttpInfo(page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -17617,7 +18141,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBuyerOrdersWithHttpInfo(page: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListBuyerOrdersResponse?> {
+    fun listBuyerOrdersWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListBuyerOrdersResponse?> {
         val localVariableConfig = listBuyerOrdersRequestConfig(page = page, limit = limit)
 
         return request<Unit, ListBuyerOrdersResponse>(
@@ -17632,7 +18156,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * @param limit  (optional, default to 25)
     * @return RequestConfig
     */
-    fun listBuyerOrdersRequestConfig(page: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listBuyerOrdersRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -18267,6 +18791,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Find a registry by its name or the registrant’s name. Current and recent registries only.
     * 
+    * @param q  (optional)
     * @return ListBuyerRegistrySearchResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -18276,8 +18801,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBuyerRegistrySearch() : ListBuyerRegistrySearchResponse {
-        val localVarResponse = listBuyerRegistrySearchWithHttpInfo()
+    fun listBuyerRegistrySearch(q: kotlin.String? = null) : ListBuyerRegistrySearchResponse {
+        val localVarResponse = listBuyerRegistrySearchWithHttpInfo(q = q)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListBuyerRegistrySearchResponse
@@ -18297,14 +18822,15 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Find a registry by its name or the registrant’s name. Current and recent registries only.
     * 
+    * @param q  (optional)
     * @return ApiResponse<ListBuyerRegistrySearchResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBuyerRegistrySearchWithHttpInfo() : ApiResponse<ListBuyerRegistrySearchResponse?> {
-        val localVariableConfig = listBuyerRegistrySearchRequestConfig()
+    fun listBuyerRegistrySearchWithHttpInfo(q: kotlin.String? = null) : ApiResponse<ListBuyerRegistrySearchResponse?> {
+        val localVariableConfig = listBuyerRegistrySearchRequestConfig(q = q)
 
         return request<Unit, ListBuyerRegistrySearchResponse>(
             localVariableConfig
@@ -18314,11 +18840,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation listBuyerRegistrySearch
     *
+    * @param q  (optional)
     * @return RequestConfig
     */
-    fun listBuyerRegistrySearchRequestConfig() : RequestConfig<Unit> {
+    fun listBuyerRegistrySearchRequestConfig(q: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -18600,9 +19132,96 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
+    * Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+    * 
+    * @return ListBuyerStoreCreditResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listBuyerStoreCredit() : ListBuyerStoreCreditResponse {
+        val localVarResponse = listBuyerStoreCreditWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListBuyerStoreCreditResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your store credit at every store you hold some: balance and when the soonest part expires. It is spent automatically on that store’s items at checkout.
+    * 
+    * @return ApiResponse<ListBuyerStoreCreditResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listBuyerStoreCreditWithHttpInfo() : ApiResponse<ListBuyerStoreCreditResponse?> {
+        val localVariableConfig = listBuyerStoreCreditRequestConfig()
+
+        return request<Unit, ListBuyerStoreCreditResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listBuyerStoreCredit
+    *
+    * @return RequestConfig
+    */
+    fun listBuyerStoreCreditRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/buyer/store-credit",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class Sort_listBuyerStoreListings(val value: kotlin.String) {
+         @Json(name = "title") TITLE("title"),
+         @Json(name = "newest") NEWEST("newest"),
+         @Json(name = "popular") POPULAR("popular"),
+         @Json(name = "price_asc") PRICE_ASC("price_asc"),
+         @Json(name = "price_desc") PRICE_DESC("price_desc"),
+         ;
+     }
+
+    /**
     * A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
     * 
     * @param slug  
+    * @param tag  (optional)
+    * @param category  (optional)
+    * @param sub  (optional)
+    * @param q  (optional)
+    * @param sort  (optional)
+    * @param f  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return ListBuyerStoreListingsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -18612,8 +19231,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBuyerStoreListings(slug: kotlin.String) : ListBuyerStoreListingsResponse {
-        val localVarResponse = listBuyerStoreListingsWithHttpInfo(slug = slug)
+    fun listBuyerStoreListings(slug: kotlin.String, tag: kotlin.String? = null, category: kotlin.String? = null, sub: kotlin.String? = null, q: kotlin.String? = null, sort: Sort_listBuyerStoreListings? = null, f: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ListBuyerStoreListingsResponse {
+        val localVarResponse = listBuyerStoreListingsWithHttpInfo(slug = slug, tag = tag, category = category, sub = sub, q = q, sort = sort, f = f, limit = limit, offset = offset)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListBuyerStoreListingsResponse
@@ -18634,14 +19253,22 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * A store&#39;s live listings, filtered by tag, category, text and program chips (f: on_sale, discount_eligible, code_eligible, group_buy_active, rentable, wholesale_available…; all must hold), sorted; each card carries its program badges.
     * 
     * @param slug  
+    * @param tag  (optional)
+    * @param category  (optional)
+    * @param sub  (optional)
+    * @param q  (optional)
+    * @param sort  (optional)
+    * @param f  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return ApiResponse<ListBuyerStoreListingsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBuyerStoreListingsWithHttpInfo(slug: kotlin.String) : ApiResponse<ListBuyerStoreListingsResponse?> {
-        val localVariableConfig = listBuyerStoreListingsRequestConfig(slug = slug)
+    fun listBuyerStoreListingsWithHttpInfo(slug: kotlin.String, tag: kotlin.String? = null, category: kotlin.String? = null, sub: kotlin.String? = null, q: kotlin.String? = null, sort: Sort_listBuyerStoreListings? = null, f: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ApiResponse<ListBuyerStoreListingsResponse?> {
+        val localVariableConfig = listBuyerStoreListingsRequestConfig(slug = slug, tag = tag, category = category, sub = sub, q = q, sort = sort, f = f, limit = limit, offset = offset)
 
         return request<Unit, ListBuyerStoreListingsResponse>(
             localVariableConfig
@@ -18652,11 +19279,45 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation listBuyerStoreListings
     *
     * @param slug  
+    * @param tag  (optional)
+    * @param category  (optional)
+    * @param sub  (optional)
+    * @param q  (optional)
+    * @param sort  (optional)
+    * @param f  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return RequestConfig
     */
-    fun listBuyerStoreListingsRequestConfig(slug: kotlin.String) : RequestConfig<Unit> {
+    fun listBuyerStoreListingsRequestConfig(slug: kotlin.String, tag: kotlin.String? = null, category: kotlin.String? = null, sub: kotlin.String? = null, q: kotlin.String? = null, sort: Sort_listBuyerStoreListings? = null, f: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (tag != null) {
+                    put("tag", listOf(tag.toString()))
+                }
+                if (category != null) {
+                    put("category", listOf(category.toString()))
+                }
+                if (sub != null) {
+                    put("sub", listOf(sub.toString()))
+                }
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+                if (f != null) {
+                    put("f", listOf(f.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (offset != null) {
+                    put("offset", listOf(offset.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -20957,6 +21618,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Rename a board, change its description, or make it public / private.
     * 
     * @param id  
+    * @param updateBuyerBoardRequest  
     * @return BuyerResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -20966,8 +21628,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBuyerBoard(id: kotlin.String) : BuyerResponse {
-        val localVarResponse = updateBuyerBoardWithHttpInfo(id = id)
+    fun updateBuyerBoard(id: kotlin.String, updateBuyerBoardRequest: UpdateBuyerBoardRequest) : BuyerResponse {
+        val localVarResponse = updateBuyerBoardWithHttpInfo(id = id, updateBuyerBoardRequest = updateBuyerBoardRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerResponse
@@ -20988,16 +21650,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Rename a board, change its description, or make it public / private.
     * 
     * @param id  
+    * @param updateBuyerBoardRequest  
     * @return ApiResponse<BuyerResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBuyerBoardWithHttpInfo(id: kotlin.String) : ApiResponse<BuyerResponse?> {
-        val localVariableConfig = updateBuyerBoardRequestConfig(id = id)
+    fun updateBuyerBoardWithHttpInfo(id: kotlin.String, updateBuyerBoardRequest: UpdateBuyerBoardRequest) : ApiResponse<BuyerResponse?> {
+        val localVariableConfig = updateBuyerBoardRequestConfig(id = id, updateBuyerBoardRequest = updateBuyerBoardRequest)
 
-        return request<Unit, BuyerResponse>(
+        return request<UpdateBuyerBoardRequest, BuyerResponse>(
             localVariableConfig
         )
     }
@@ -21006,12 +21669,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation updateBuyerBoard
     *
     * @param id  
+    * @param updateBuyerBoardRequest  
     * @return RequestConfig
     */
-    fun updateBuyerBoardRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBuyerBoardRequestConfig(id: kotlin.String, updateBuyerBoardRequest: UpdateBuyerBoardRequest) : RequestConfig<UpdateBuyerBoardRequest> {
+        val localVariableBody = updateBuyerBoardRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -21027,6 +21692,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
     * 
     * @param id  
+    * @param updateBuyerBoardLayoutRequest  
     * @return BuyerBoardResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -21036,8 +21702,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBuyerBoardLayout(id: kotlin.String) : BuyerBoardResponse {
-        val localVarResponse = updateBuyerBoardLayoutWithHttpInfo(id = id)
+    fun updateBuyerBoardLayout(id: kotlin.String, updateBuyerBoardLayoutRequest: UpdateBuyerBoardLayoutRequest) : BuyerBoardResponse {
+        val localVarResponse = updateBuyerBoardLayoutWithHttpInfo(id = id, updateBuyerBoardLayoutRequest = updateBuyerBoardLayoutRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerBoardResponse
@@ -21058,16 +21724,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.
     * 
     * @param id  
+    * @param updateBuyerBoardLayoutRequest  
     * @return ApiResponse<BuyerBoardResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBuyerBoardLayoutWithHttpInfo(id: kotlin.String) : ApiResponse<BuyerBoardResponse?> {
-        val localVariableConfig = updateBuyerBoardLayoutRequestConfig(id = id)
+    fun updateBuyerBoardLayoutWithHttpInfo(id: kotlin.String, updateBuyerBoardLayoutRequest: UpdateBuyerBoardLayoutRequest) : ApiResponse<BuyerBoardResponse?> {
+        val localVariableConfig = updateBuyerBoardLayoutRequestConfig(id = id, updateBuyerBoardLayoutRequest = updateBuyerBoardLayoutRequest)
 
-        return request<Unit, BuyerBoardResponse>(
+        return request<UpdateBuyerBoardLayoutRequest, BuyerBoardResponse>(
             localVariableConfig
         )
     }
@@ -21076,12 +21743,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation updateBuyerBoardLayout
     *
     * @param id  
+    * @param updateBuyerBoardLayoutRequest  
     * @return RequestConfig
     */
-    fun updateBuyerBoardLayoutRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBuyerBoardLayoutRequestConfig(id: kotlin.String, updateBuyerBoardLayoutRequest: UpdateBuyerBoardLayoutRequest) : RequestConfig<UpdateBuyerBoardLayoutRequest> {
+        val localVariableBody = updateBuyerBoardLayoutRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -21096,6 +21765,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Show or hide yourself (by your public handle) on set leaderboards.
     * 
+    * @param updateBuyerCollectionSetLeaderboardRequest  
     * @return UpdateBuyerCollectionSetLeaderboardResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -21105,8 +21775,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBuyerCollectionSetLeaderboard() : UpdateBuyerCollectionSetLeaderboardResponse {
-        val localVarResponse = updateBuyerCollectionSetLeaderboardWithHttpInfo()
+    fun updateBuyerCollectionSetLeaderboard(updateBuyerCollectionSetLeaderboardRequest: UpdateBuyerCollectionSetLeaderboardRequest) : UpdateBuyerCollectionSetLeaderboardResponse {
+        val localVarResponse = updateBuyerCollectionSetLeaderboardWithHttpInfo(updateBuyerCollectionSetLeaderboardRequest = updateBuyerCollectionSetLeaderboardRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateBuyerCollectionSetLeaderboardResponse
@@ -21126,16 +21796,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Show or hide yourself (by your public handle) on set leaderboards.
     * 
+    * @param updateBuyerCollectionSetLeaderboardRequest  
     * @return ApiResponse<UpdateBuyerCollectionSetLeaderboardResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBuyerCollectionSetLeaderboardWithHttpInfo() : ApiResponse<UpdateBuyerCollectionSetLeaderboardResponse?> {
-        val localVariableConfig = updateBuyerCollectionSetLeaderboardRequestConfig()
+    fun updateBuyerCollectionSetLeaderboardWithHttpInfo(updateBuyerCollectionSetLeaderboardRequest: UpdateBuyerCollectionSetLeaderboardRequest) : ApiResponse<UpdateBuyerCollectionSetLeaderboardResponse?> {
+        val localVariableConfig = updateBuyerCollectionSetLeaderboardRequestConfig(updateBuyerCollectionSetLeaderboardRequest = updateBuyerCollectionSetLeaderboardRequest)
 
-        return request<Unit, UpdateBuyerCollectionSetLeaderboardResponse>(
+        return request<UpdateBuyerCollectionSetLeaderboardRequest, UpdateBuyerCollectionSetLeaderboardResponse>(
             localVariableConfig
         )
     }
@@ -21143,12 +21814,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation updateBuyerCollectionSetLeaderboard
     *
+    * @param updateBuyerCollectionSetLeaderboardRequest  
     * @return RequestConfig
     */
-    fun updateBuyerCollectionSetLeaderboardRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBuyerCollectionSetLeaderboardRequestConfig(updateBuyerCollectionSetLeaderboardRequest: UpdateBuyerCollectionSetLeaderboardRequest) : RequestConfig<UpdateBuyerCollectionSetLeaderboardRequest> {
+        val localVariableBody = updateBuyerCollectionSetLeaderboardRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -21529,6 +22202,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
     * 
+    * @param updateBuyerHomeRequest  (optional)
     * @return BuyerHomeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -21538,8 +22212,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBuyerHome() : BuyerHomeResponse {
-        val localVarResponse = updateBuyerHomeWithHttpInfo()
+    fun updateBuyerHome(updateBuyerHomeRequest: UpdateBuyerHomeRequest? = null) : BuyerHomeResponse {
+        val localVarResponse = updateBuyerHomeWithHttpInfo(updateBuyerHomeRequest = updateBuyerHomeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerHomeResponse
@@ -21559,16 +22233,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Who may walk in (privacy), the lighting (theme), wallpaper/floor/mood decor and whether visitors see your vault wall values.
     * 
+    * @param updateBuyerHomeRequest  (optional)
     * @return ApiResponse<BuyerHomeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBuyerHomeWithHttpInfo() : ApiResponse<BuyerHomeResponse?> {
-        val localVariableConfig = updateBuyerHomeRequestConfig()
+    fun updateBuyerHomeWithHttpInfo(updateBuyerHomeRequest: UpdateBuyerHomeRequest? = null) : ApiResponse<BuyerHomeResponse?> {
+        val localVariableConfig = updateBuyerHomeRequestConfig(updateBuyerHomeRequest = updateBuyerHomeRequest)
 
-        return request<Unit, BuyerHomeResponse>(
+        return request<UpdateBuyerHomeRequest, BuyerHomeResponse>(
             localVariableConfig
         )
     }
@@ -21576,12 +22251,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation updateBuyerHome
     *
+    * @param updateBuyerHomeRequest  (optional)
     * @return RequestConfig
     */
-    fun updateBuyerHomeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBuyerHomeRequestConfig(updateBuyerHomeRequest: UpdateBuyerHomeRequest? = null) : RequestConfig<UpdateBuyerHomeRequest> {
+        val localVariableBody = updateBuyerHomeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -21596,6 +22273,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Set your co-builders (friends only, at most 4).
     * 
+    * @param updateBuyerHomeBuilderRequest  (optional)
     * @return ListBuyerHomeBuildersResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -21605,8 +22283,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBuyerHomeBuilder() : ListBuyerHomeBuildersResponse {
-        val localVarResponse = updateBuyerHomeBuilderWithHttpInfo()
+    fun updateBuyerHomeBuilder(updateBuyerHomeBuilderRequest: UpdateBuyerHomeBuilderRequest? = null) : ListBuyerHomeBuildersResponse {
+        val localVarResponse = updateBuyerHomeBuilderWithHttpInfo(updateBuyerHomeBuilderRequest = updateBuyerHomeBuilderRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListBuyerHomeBuildersResponse
@@ -21626,16 +22304,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Set your co-builders (friends only, at most 4).
     * 
+    * @param updateBuyerHomeBuilderRequest  (optional)
     * @return ApiResponse<ListBuyerHomeBuildersResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBuyerHomeBuilderWithHttpInfo() : ApiResponse<ListBuyerHomeBuildersResponse?> {
-        val localVariableConfig = updateBuyerHomeBuilderRequestConfig()
+    fun updateBuyerHomeBuilderWithHttpInfo(updateBuyerHomeBuilderRequest: UpdateBuyerHomeBuilderRequest? = null) : ApiResponse<ListBuyerHomeBuildersResponse?> {
+        val localVariableConfig = updateBuyerHomeBuilderRequestConfig(updateBuyerHomeBuilderRequest = updateBuyerHomeBuilderRequest)
 
-        return request<Unit, ListBuyerHomeBuildersResponse>(
+        return request<UpdateBuyerHomeBuilderRequest, ListBuyerHomeBuildersResponse>(
             localVariableConfig
         )
     }
@@ -21643,12 +22322,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation updateBuyerHomeBuilder
     *
+    * @param updateBuyerHomeBuilderRequest  (optional)
     * @return RequestConfig
     */
-    fun updateBuyerHomeBuilderRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBuyerHomeBuilderRequestConfig(updateBuyerHomeBuilderRequest: UpdateBuyerHomeBuilderRequest? = null) : RequestConfig<UpdateBuyerHomeBuilderRequest> {
+        val localVariableBody = updateBuyerHomeBuilderRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -21663,6 +22344,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Arrange your home: the whole layout, checked against what you own.
     * 
+    * @param updateBuyerHomeLayoutRequest  (optional)
     * @return BuyerHomeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -21672,8 +22354,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBuyerHomeLayout() : BuyerHomeResponse {
-        val localVarResponse = updateBuyerHomeLayoutWithHttpInfo()
+    fun updateBuyerHomeLayout(updateBuyerHomeLayoutRequest: UpdateBuyerHomeLayoutRequest? = null) : BuyerHomeResponse {
+        val localVarResponse = updateBuyerHomeLayoutWithHttpInfo(updateBuyerHomeLayoutRequest = updateBuyerHomeLayoutRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerHomeResponse
@@ -21693,16 +22375,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Arrange your home: the whole layout, checked against what you own.
     * 
+    * @param updateBuyerHomeLayoutRequest  (optional)
     * @return ApiResponse<BuyerHomeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBuyerHomeLayoutWithHttpInfo() : ApiResponse<BuyerHomeResponse?> {
-        val localVariableConfig = updateBuyerHomeLayoutRequestConfig()
+    fun updateBuyerHomeLayoutWithHttpInfo(updateBuyerHomeLayoutRequest: UpdateBuyerHomeLayoutRequest? = null) : ApiResponse<BuyerHomeResponse?> {
+        val localVariableConfig = updateBuyerHomeLayoutRequestConfig(updateBuyerHomeLayoutRequest = updateBuyerHomeLayoutRequest)
 
-        return request<Unit, BuyerHomeResponse>(
+        return request<UpdateBuyerHomeLayoutRequest, BuyerHomeResponse>(
             localVariableConfig
         )
     }
@@ -21710,17 +22393,90 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation updateBuyerHomeLayout
     *
+    * @param updateBuyerHomeLayoutRequest  (optional)
     * @return RequestConfig
     */
-    fun updateBuyerHomeLayoutRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBuyerHomeLayoutRequestConfig(updateBuyerHomeLayoutRequest: UpdateBuyerHomeLayoutRequest? = null) : RequestConfig<UpdateBuyerHomeLayoutRequest> {
+        val localVariableBody = updateBuyerHomeLayoutRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.PUT,
             path = "/v1/buyer/home/layout",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+    * 
+    * @param updateBuyerHomePetActiveRequest  (optional)
+    * @return UpdateBuyerHomePetActiveResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateBuyerHomePetActive(updateBuyerHomePetActiveRequest: UpdateBuyerHomePetActiveRequest? = null) : UpdateBuyerHomePetActiveResponse {
+        val localVarResponse = updateBuyerHomePetActiveWithHttpInfo(updateBuyerHomePetActiveRequest = updateBuyerHomePetActiveRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateBuyerHomePetActiveResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Walk one of your pets with you in the world, or none (kind: null). Only a pet you have earned.
+    * 
+    * @param updateBuyerHomePetActiveRequest  (optional)
+    * @return ApiResponse<UpdateBuyerHomePetActiveResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateBuyerHomePetActiveWithHttpInfo(updateBuyerHomePetActiveRequest: UpdateBuyerHomePetActiveRequest? = null) : ApiResponse<UpdateBuyerHomePetActiveResponse?> {
+        val localVariableConfig = updateBuyerHomePetActiveRequestConfig(updateBuyerHomePetActiveRequest = updateBuyerHomePetActiveRequest)
+
+        return request<UpdateBuyerHomePetActiveRequest, UpdateBuyerHomePetActiveResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateBuyerHomePetActive
+    *
+    * @param updateBuyerHomePetActiveRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateBuyerHomePetActiveRequestConfig(updateBuyerHomePetActiveRequest: UpdateBuyerHomePetActiveRequest? = null) : RequestConfig<UpdateBuyerHomePetActiveRequest> {
+        val localVariableBody = updateBuyerHomePetActiveRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/buyer/home/pets/active",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -21941,6 +22697,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Edit a registry: title, kind, date, message, ship-to address.
     * 
     * @param id  
+    * @param createBuyerRegistryRequest  (optional)
     * @return BuyerRegistryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -21950,8 +22707,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBuyerRegistry(id: kotlin.String) : BuyerRegistryResponse {
-        val localVarResponse = updateBuyerRegistryWithHttpInfo(id = id)
+    fun updateBuyerRegistry(id: kotlin.String, createBuyerRegistryRequest: CreateBuyerRegistryRequest? = null) : BuyerRegistryResponse {
+        val localVarResponse = updateBuyerRegistryWithHttpInfo(id = id, createBuyerRegistryRequest = createBuyerRegistryRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerRegistryResponse
@@ -21972,16 +22729,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Edit a registry: title, kind, date, message, ship-to address.
     * 
     * @param id  
+    * @param createBuyerRegistryRequest  (optional)
     * @return ApiResponse<BuyerRegistryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBuyerRegistryWithHttpInfo(id: kotlin.String) : ApiResponse<BuyerRegistryResponse?> {
-        val localVariableConfig = updateBuyerRegistryRequestConfig(id = id)
+    fun updateBuyerRegistryWithHttpInfo(id: kotlin.String, createBuyerRegistryRequest: CreateBuyerRegistryRequest? = null) : ApiResponse<BuyerRegistryResponse?> {
+        val localVariableConfig = updateBuyerRegistryRequestConfig(id = id, createBuyerRegistryRequest = createBuyerRegistryRequest)
 
-        return request<Unit, BuyerRegistryResponse>(
+        return request<CreateBuyerRegistryRequest, BuyerRegistryResponse>(
             localVariableConfig
         )
     }
@@ -21990,12 +22748,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation updateBuyerRegistry
     *
     * @param id  
+    * @param createBuyerRegistryRequest  (optional)
     * @return RequestConfig
     */
-    fun updateBuyerRegistryRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBuyerRegistryRequestConfig(id: kotlin.String, createBuyerRegistryRequest: CreateBuyerRegistryRequest? = null) : RequestConfig<CreateBuyerRegistryRequest> {
+        val localVariableBody = createBuyerRegistryRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -22012,6 +22772,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * 
     * @param id  
     * @param platformListingId  
+    * @param updateBuyerRegistryItemRequest  
     * @return UpdateBuyerRegistryItemResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -22021,8 +22782,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBuyerRegistryItem(id: kotlin.String, platformListingId: kotlin.String) : UpdateBuyerRegistryItemResponse {
-        val localVarResponse = updateBuyerRegistryItemWithHttpInfo(id = id, platformListingId = platformListingId)
+    fun updateBuyerRegistryItem(id: kotlin.String, platformListingId: kotlin.String, updateBuyerRegistryItemRequest: UpdateBuyerRegistryItemRequest) : UpdateBuyerRegistryItemResponse {
+        val localVarResponse = updateBuyerRegistryItemWithHttpInfo(id = id, platformListingId = platformListingId, updateBuyerRegistryItemRequest = updateBuyerRegistryItemRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateBuyerRegistryItemResponse
@@ -22044,16 +22805,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * 
     * @param id  
     * @param platformListingId  
+    * @param updateBuyerRegistryItemRequest  
     * @return ApiResponse<UpdateBuyerRegistryItemResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBuyerRegistryItemWithHttpInfo(id: kotlin.String, platformListingId: kotlin.String) : ApiResponse<UpdateBuyerRegistryItemResponse?> {
-        val localVariableConfig = updateBuyerRegistryItemRequestConfig(id = id, platformListingId = platformListingId)
+    fun updateBuyerRegistryItemWithHttpInfo(id: kotlin.String, platformListingId: kotlin.String, updateBuyerRegistryItemRequest: UpdateBuyerRegistryItemRequest) : ApiResponse<UpdateBuyerRegistryItemResponse?> {
+        val localVariableConfig = updateBuyerRegistryItemRequestConfig(id = id, platformListingId = platformListingId, updateBuyerRegistryItemRequest = updateBuyerRegistryItemRequest)
 
-        return request<Unit, UpdateBuyerRegistryItemResponse>(
+        return request<UpdateBuyerRegistryItemRequest, UpdateBuyerRegistryItemResponse>(
             localVariableConfig
         )
     }
@@ -22063,12 +22825,14 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     *
     * @param id  
     * @param platformListingId  
+    * @param updateBuyerRegistryItemRequest  
     * @return RequestConfig
     */
-    fun updateBuyerRegistryItemRequestConfig(id: kotlin.String, platformListingId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBuyerRegistryItemRequestConfig(id: kotlin.String, platformListingId: kotlin.String, updateBuyerRegistryItemRequest: UpdateBuyerRegistryItemRequest) : RequestConfig<UpdateBuyerRegistryItemRequest> {
+        val localVariableBody = updateBuyerRegistryItemRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

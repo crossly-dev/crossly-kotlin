@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,11 +22,12 @@ package net.crossly.apis
 
 import java.io.IOException
 
-import net.crossly.models.common.CreateCompWatchlistScrapeResponse
+import net.crossly.models.comp.CreateCompWatchlistRequest
+import net.crossly.models.comp.CreateCompWatchlistScrapeResponse
 import net.crossly.models.common.Error
-import net.crossly.models.common.ListCompWatchlistRecentResponse
-import net.crossly.models.common.ListCompWatchlistsItem
-import net.crossly.models.common.ListCompWatchlistsResponse
+import net.crossly.models.comp.ListCompWatchlistRecentResponse
+import net.crossly.models.comp.ListCompWatchlistsItem
+import net.crossly.models.comp.ListCompWatchlistsResponse
 import net.crossly.models.common.OkResponse
 
 import com.squareup.moshi.Json
@@ -55,6 +56,7 @@ class CompWatchlistsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     /**
     * Create a sold-comp watchlist.
     * 
+    * @param createCompWatchlistRequest  
     * @return ListCompWatchlistsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -64,8 +66,8 @@ class CompWatchlistsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCompWatchlist() : ListCompWatchlistsItem {
-        val localVarResponse = createCompWatchlistWithHttpInfo()
+    fun createCompWatchlist(createCompWatchlistRequest: CreateCompWatchlistRequest) : ListCompWatchlistsItem {
+        val localVarResponse = createCompWatchlistWithHttpInfo(createCompWatchlistRequest = createCompWatchlistRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCompWatchlistsItem
@@ -85,16 +87,17 @@ class CompWatchlistsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     /**
     * Create a sold-comp watchlist.
     * 
+    * @param createCompWatchlistRequest  
     * @return ApiResponse<ListCompWatchlistsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCompWatchlistWithHttpInfo() : ApiResponse<ListCompWatchlistsItem?> {
-        val localVariableConfig = createCompWatchlistRequestConfig()
+    fun createCompWatchlistWithHttpInfo(createCompWatchlistRequest: CreateCompWatchlistRequest) : ApiResponse<ListCompWatchlistsItem?> {
+        val localVariableConfig = createCompWatchlistRequestConfig(createCompWatchlistRequest = createCompWatchlistRequest)
 
-        return request<Unit, ListCompWatchlistsItem>(
+        return request<CreateCompWatchlistRequest, ListCompWatchlistsItem>(
             localVariableConfig
         )
     }
@@ -102,12 +105,14 @@ class CompWatchlistsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     /**
     * To obtain the request config of the operation createCompWatchlist
     *
+    * @param createCompWatchlistRequest  
     * @return RequestConfig
     */
-    fun createCompWatchlistRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCompWatchlistRequestConfig(createCompWatchlistRequest: CreateCompWatchlistRequest) : RequestConfig<CreateCompWatchlistRequest> {
+        val localVariableBody = createCompWatchlistRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

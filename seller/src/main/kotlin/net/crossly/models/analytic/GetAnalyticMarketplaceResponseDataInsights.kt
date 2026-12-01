@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,6 +21,7 @@
 package net.crossly.models.analytic
 
 import net.crossly.models.analytic.GetAnalyticMarketplaceResponseDataInsightsAction
+import net.crossly.models.analytic.GetAnalyticMarketplaceResponseDataInsightsSubject
 
 import com.squareup.moshi.Json
 
@@ -33,6 +34,7 @@ import com.squareup.moshi.Json
  * @param body 
  * @param metricId 
  * @param action 
+ * @param subject 
  */
 
 data class GetAnalyticMarketplaceResponseDataInsights (
@@ -53,7 +55,10 @@ data class GetAnalyticMarketplaceResponseDataInsights (
     val metricId: GetAnalyticMarketplaceResponseDataInsights.MetricId? = null,
 
     @Json(name = "action")
-    val action: GetAnalyticMarketplaceResponseDataInsightsAction? = null
+    val action: GetAnalyticMarketplaceResponseDataInsightsAction? = null,
+
+    @Json(name = "subject")
+    val subject: GetAnalyticMarketplaceResponseDataInsightsSubject? = null
 
 ) {
 
@@ -70,7 +75,7 @@ data class GetAnalyticMarketplaceResponseDataInsights (
     /**
      * 
      *
-     * Values: ORDERS,NET_SALES,NET_PROFIT,UNITS_SOLD,ASP,MARGIN_RATE,SELL_THROUGH_RATE,MEDIAN_DAYS_TO_SELL,ACTIVE_LISTINGS,TAKE_RATE,GROSS_SALES,REFUNDS,FEES,SHIPPING_COST,SHIPPING_CHARGED,SHIPPING_SUBSIDY,COGS,ROI,LISTED_COUNT,P75_DAYS_TO_SELL,CANCEL_RATE,RETURN_RATE,OFFERS,OFFER_ACCEPT_RATE,AVG_OFFER_PCT_OF_ASK,VIEWS,FAVORITES,FAVORITE_RATE,VIEW_TO_OFFER_RATE,VIEWS_PER_LISTING_DAY,CROSSPOST_COVERAGE,STALE_SHARE,COST_COVERAGE
+     * Values: ORDERS,NET_SALES,NET_PROFIT,UNITS_SOLD,ASP,MARGIN_RATE,SELL_THROUGH_RATE,MEDIAN_DAYS_TO_SELL,ACTIVE_LISTINGS,TAKE_RATE,GROSS_SALES,REFUNDS,FEES,SHIPPING_COST,SHIPPING_CHARGED,SHIPPING_SUBSIDY,COGS,ROI,LISTED_COUNT,P75_DAYS_TO_SELL,CANCEL_RATE,RETURN_RATE,OFFERS,OFFER_ACCEPT_RATE,AVG_OFFER_PCT_OF_ASK,OFFERS_SENT,OFFER_CONVERT_RATE,OFFER_GROSS_SALES,OFFER_NET_PROFIT,OFFER_DISCOUNT_GIVEN,VIEWS,FAVORITES,FAVORITE_RATE,VIEW_TO_OFFER_RATE,VIEWS_PER_LISTING_DAY,CROSSPOST_COVERAGE,STALE_SHARE,COST_COVERAGE
      */
     enum class MetricId(val value: kotlin.String) {
         @Json(name = "orders") ORDERS("orders"),
@@ -98,6 +103,11 @@ data class GetAnalyticMarketplaceResponseDataInsights (
         @Json(name = "offers") OFFERS("offers"),
         @Json(name = "offerAcceptRate") OFFER_ACCEPT_RATE("offerAcceptRate"),
         @Json(name = "avgOfferPctOfAsk") AVG_OFFER_PCT_OF_ASK("avgOfferPctOfAsk"),
+        @Json(name = "offersSent") OFFERS_SENT("offersSent"),
+        @Json(name = "offerConvertRate") OFFER_CONVERT_RATE("offerConvertRate"),
+        @Json(name = "offerGrossSales") OFFER_GROSS_SALES("offerGrossSales"),
+        @Json(name = "offerNetProfit") OFFER_NET_PROFIT("offerNetProfit"),
+        @Json(name = "offerDiscountGiven") OFFER_DISCOUNT_GIVEN("offerDiscountGiven"),
         @Json(name = "views") VIEWS("views"),
         @Json(name = "favorites") FAVORITES("favorites"),
         @Json(name = "favoriteRate") FAVORITE_RATE("favoriteRate"),

@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 <a name="createTcgCreatorGame"></a>
 # **createTcgCreatorGame**
-> CreateTcgCreatorGameResponse createTcgCreatorGame()
+> CreateTcgCreatorGameResponse createTcgCreatorGame(createTcgCreatorGameRequest)
 
 Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
 
@@ -31,8 +31,9 @@ Submit a card-game package version for review: game.json, cards.json, rules/game
 //import net.crossly.models.*
 
 val apiInstance = TCGCreatorsApi()
+val createTcgCreatorGameRequest : CreateTcgCreatorGameRequest =  // CreateTcgCreatorGameRequest | 
 try {
-    val result : CreateTcgCreatorGameResponse = apiInstance.createTcgCreatorGame()
+    val result : CreateTcgCreatorGameResponse = apiInstance.createTcgCreatorGame(createTcgCreatorGameRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGCreatorsApi#createTcgCreatorGame")
@@ -44,7 +45,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest**|  |
 
 ### Return type
 
@@ -58,12 +62,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgCreatorGameCheck"></a>
 # **createTcgCreatorGameCheck**
-> CreateTcgCreatorGameCheckResponse createTcgCreatorGameCheck()
+> CreateTcgCreatorGameCheckResponse createTcgCreatorGameCheck(createTcgCreatorGameRequest)
 
 Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
 
@@ -74,8 +78,9 @@ Check a card-game package exactly as a submission is checked -- the static repor
 //import net.crossly.models.*
 
 val apiInstance = TCGCreatorsApi()
+val createTcgCreatorGameRequest : CreateTcgCreatorGameRequest =  // CreateTcgCreatorGameRequest | 
 try {
-    val result : CreateTcgCreatorGameCheckResponse = apiInstance.createTcgCreatorGameCheck()
+    val result : CreateTcgCreatorGameCheckResponse = apiInstance.createTcgCreatorGameCheck(createTcgCreatorGameRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGCreatorsApi#createTcgCreatorGameCheck")
@@ -87,7 +92,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest**|  |
 
 ### Return type
 
@@ -101,7 +109,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgCreatorGamePackOpen"></a>
@@ -155,7 +163,7 @@ Configure PersonalAccessToken:
 
 <a name="createTcgCreatorGameStarter"></a>
 # **createTcgCreatorGameStarter**
-> CreateTcgStarterResponse createTcgCreatorGameStarter(id)
+> CreateTcgStarterResponse createTcgCreatorGameStarter(id, createTcgCreatorGameStarterRequest)
 
 Claim a creator game&#39;s free starter deck by its key (once per account; account-bound, never tradeable).
 
@@ -167,8 +175,9 @@ Claim a creator game&#39;s free starter deck by its key (once per account; accou
 
 val apiInstance = TCGCreatorsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createTcgCreatorGameStarterRequest : CreateTcgCreatorGameStarterRequest =  // CreateTcgCreatorGameStarterRequest | 
 try {
-    val result : CreateTcgStarterResponse = apiInstance.createTcgCreatorGameStarter(id)
+    val result : CreateTcgStarterResponse = apiInstance.createTcgCreatorGameStarter(id, createTcgCreatorGameStarterRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGCreatorsApi#createTcgCreatorGameStarter")
@@ -184,6 +193,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createTcgCreatorGameStarterRequest** | **CreateTcgCreatorGameStarterRequest**|  | [optional]
 
 ### Return type
 
@@ -197,7 +207,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgCreatorGameVersionWithdraw"></a>

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -50,15 +50,15 @@ data class GetWorkflowCatalogResponseDataNodesTrigger (
     /**
      * event   → fired by a domain event (fireTrigger / workflow trigger fanout) schedule→ cron / interval / daily / weekly window scan    → the scheduler finds entities that newly qualify (listing age, no views, unshipped after…), one item each manual  → \"Run\" in the editor, \"Run workflow\" on selected listings/orders, or the API webhook → an inbound HTTPS call to the workflow's webhook URL workflow→ called by another workflow's flow.execute_workflow node, or a workflow-error trigger
      *
-     * Values: SCHEDULE,MANUAL,EVENT,WEBHOOK,SCAN,WORKFLOW
+     * Values: SCHEDULE,MANUAL,WORKFLOW,EVENT,SCAN,WEBHOOK
      */
     enum class Source(val value: kotlin.String) {
         @Json(name = "schedule") SCHEDULE("schedule"),
         @Json(name = "manual") MANUAL("manual"),
+        @Json(name = "workflow") WORKFLOW("workflow"),
         @Json(name = "event") EVENT("event"),
-        @Json(name = "webhook") WEBHOOK("webhook"),
         @Json(name = "scan") SCAN("scan"),
-        @Json(name = "workflow") WORKFLOW("workflow");
+        @Json(name = "webhook") WEBHOOK("webhook");
     }
 }
 

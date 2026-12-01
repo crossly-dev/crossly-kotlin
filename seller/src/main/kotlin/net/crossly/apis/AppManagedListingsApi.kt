@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,14 +22,23 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.listing.CreateListingCommandCompleteRequest
+import net.crossly.models.listing.CreateListingCommandFailRequest
+import net.crossly.models.listing.CreateListingEvent2Request
 import net.crossly.models.listing.CreateListingEvent2Response
+import net.crossly.models.listing.CreateListingEventRequest
 import net.crossly.models.listing.CreateListingEventResponse
+import net.crossly.models.listing.CreateListingLinkBulkRequest
 import net.crossly.models.listing.CreateListingLinkBulkResponse
+import net.crossly.models.listing.CreateListingLinkRequest
 import net.crossly.models.listing.CreateListingLinkResponse
+import net.crossly.models.listing.CreateListingPlatformRecloneRequest
 import net.crossly.models.listing.CreateListingPlatformRecloneResponse
 import net.crossly.models.listing.CreateListingPlatformTakeOverResponse
 import net.crossly.models.listing.CreateListingUnlinkResponse
+import net.crossly.models.order.CreateOrderEventRequest
 import net.crossly.models.order.CreateOrderEventResponse
+import net.crossly.models.order.CreateOrderTakeOverRequest
 import net.crossly.models.order.CreateOrderTakeOverResponse
 import net.crossly.models.common.Error
 import net.crossly.models.listing.GetListingManagementResponse
@@ -134,6 +143,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
     * 
     * @param id  
+    * @param createListingCommandCompleteRequest  (optional)
     * @return ListListingCommandsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -143,8 +153,8 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingCommandComplete(id: java.util.UUID) : ListListingCommandsItem {
-        val localVarResponse = createListingCommandCompleteWithHttpInfo(id = id)
+    fun createListingCommandComplete(id: java.util.UUID, createListingCommandCompleteRequest: CreateListingCommandCompleteRequest? = null) : ListListingCommandsItem {
+        val localVarResponse = createListingCommandCompleteWithHttpInfo(id = id, createListingCommandCompleteRequest = createListingCommandCompleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingCommandsItem
@@ -165,16 +175,17 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
     * 
     * @param id  
+    * @param createListingCommandCompleteRequest  (optional)
     * @return ApiResponse<ListListingCommandsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingCommandCompleteWithHttpInfo(id: java.util.UUID) : ApiResponse<ListListingCommandsItem?> {
-        val localVariableConfig = createListingCommandCompleteRequestConfig(id = id)
+    fun createListingCommandCompleteWithHttpInfo(id: java.util.UUID, createListingCommandCompleteRequest: CreateListingCommandCompleteRequest? = null) : ApiResponse<ListListingCommandsItem?> {
+        val localVariableConfig = createListingCommandCompleteRequestConfig(id = id, createListingCommandCompleteRequest = createListingCommandCompleteRequest)
 
-        return request<Unit, ListListingCommandsItem>(
+        return request<CreateListingCommandCompleteRequest, ListListingCommandsItem>(
             localVariableConfig
         )
     }
@@ -183,12 +194,14 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * To obtain the request config of the operation createListingCommandComplete
     *
     * @param id  
+    * @param createListingCommandCompleteRequest  (optional)
     * @return RequestConfig
     */
-    fun createListingCommandCompleteRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingCommandCompleteRequestConfig(id: java.util.UUID, createListingCommandCompleteRequest: CreateListingCommandCompleteRequest? = null) : RequestConfig<CreateListingCommandCompleteRequest> {
+        val localVariableBody = createListingCommandCompleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -204,6 +217,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * Report a command failed, with a reason the seller will see.
     * 
     * @param id  
+    * @param createListingCommandFailRequest  
     * @return ListListingCommandsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -213,8 +227,8 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingCommandFail(id: java.util.UUID) : ListListingCommandsItem {
-        val localVarResponse = createListingCommandFailWithHttpInfo(id = id)
+    fun createListingCommandFail(id: java.util.UUID, createListingCommandFailRequest: CreateListingCommandFailRequest) : ListListingCommandsItem {
+        val localVarResponse = createListingCommandFailWithHttpInfo(id = id, createListingCommandFailRequest = createListingCommandFailRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingCommandsItem
@@ -235,16 +249,17 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * Report a command failed, with a reason the seller will see.
     * 
     * @param id  
+    * @param createListingCommandFailRequest  
     * @return ApiResponse<ListListingCommandsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingCommandFailWithHttpInfo(id: java.util.UUID) : ApiResponse<ListListingCommandsItem?> {
-        val localVariableConfig = createListingCommandFailRequestConfig(id = id)
+    fun createListingCommandFailWithHttpInfo(id: java.util.UUID, createListingCommandFailRequest: CreateListingCommandFailRequest) : ApiResponse<ListListingCommandsItem?> {
+        val localVariableConfig = createListingCommandFailRequestConfig(id = id, createListingCommandFailRequest = createListingCommandFailRequest)
 
-        return request<Unit, ListListingCommandsItem>(
+        return request<CreateListingCommandFailRequest, ListListingCommandsItem>(
             localVariableConfig
         )
     }
@@ -253,12 +268,14 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * To obtain the request config of the operation createListingCommandFail
     *
     * @param id  
+    * @param createListingCommandFailRequest  
     * @return RequestConfig
     */
-    fun createListingCommandFailRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingCommandFailRequestConfig(id: java.util.UUID, createListingCommandFailRequest: CreateListingCommandFailRequest) : RequestConfig<CreateListingCommandFailRequest> {
+        val localVariableBody = createListingCommandFailRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -274,6 +291,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
     * Idempotent on &#x60;eventId&#x60;. State events apply only when &#x60;sequence&#x60; is higher than the last applied one (else &#x60;stale&#x60;, ignored). &#x60;item.sold&#x60; runs Crossly&#39;s sale cascade (other channels delist) and is never dropped as stale.
     * @param id  
+    * @param createListingEventRequest  
     * @return CreateListingEventResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -283,8 +301,8 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingEvent(id: java.util.UUID) : CreateListingEventResponse {
-        val localVarResponse = createListingEventWithHttpInfo(id = id)
+    fun createListingEvent(id: java.util.UUID, createListingEventRequest: CreateListingEventRequest) : CreateListingEventResponse {
+        val localVarResponse = createListingEventWithHttpInfo(id = id, createListingEventRequest = createListingEventRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingEventResponse
@@ -305,16 +323,17 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
     * Idempotent on &#x60;eventId&#x60;. State events apply only when &#x60;sequence&#x60; is higher than the last applied one (else &#x60;stale&#x60;, ignored). &#x60;item.sold&#x60; runs Crossly&#39;s sale cascade (other channels delist) and is never dropped as stale.
     * @param id  
+    * @param createListingEventRequest  
     * @return ApiResponse<CreateListingEventResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingEventWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateListingEventResponse?> {
-        val localVariableConfig = createListingEventRequestConfig(id = id)
+    fun createListingEventWithHttpInfo(id: java.util.UUID, createListingEventRequest: CreateListingEventRequest) : ApiResponse<CreateListingEventResponse?> {
+        val localVariableConfig = createListingEventRequestConfig(id = id, createListingEventRequest = createListingEventRequest)
 
-        return request<Unit, CreateListingEventResponse>(
+        return request<CreateListingEventRequest, CreateListingEventResponse>(
             localVariableConfig
         )
     }
@@ -323,12 +342,14 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * To obtain the request config of the operation createListingEvent
     *
     * @param id  
+    * @param createListingEventRequest  
     * @return RequestConfig
     */
-    fun createListingEventRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingEventRequestConfig(id: java.util.UUID, createListingEventRequest: CreateListingEventRequest) : RequestConfig<CreateListingEventRequest> {
+        val localVariableBody = createListingEventRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -343,6 +364,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     /**
     * Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
     * 
+    * @param createListingEvent2Request  
     * @return CreateListingEvent2Response
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -352,8 +374,8 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingEvent2() : CreateListingEvent2Response {
-        val localVarResponse = createListingEvent2WithHttpInfo()
+    fun createListingEvent2(createListingEvent2Request: CreateListingEvent2Request) : CreateListingEvent2Response {
+        val localVarResponse = createListingEvent2WithHttpInfo(createListingEvent2Request = createListingEvent2Request)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingEvent2Response
@@ -373,16 +395,17 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     /**
     * Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
     * 
+    * @param createListingEvent2Request  
     * @return ApiResponse<CreateListingEvent2Response?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingEvent2WithHttpInfo() : ApiResponse<CreateListingEvent2Response?> {
-        val localVariableConfig = createListingEvent2RequestConfig()
+    fun createListingEvent2WithHttpInfo(createListingEvent2Request: CreateListingEvent2Request) : ApiResponse<CreateListingEvent2Response?> {
+        val localVariableConfig = createListingEvent2RequestConfig(createListingEvent2Request = createListingEvent2Request)
 
-        return request<Unit, CreateListingEvent2Response>(
+        return request<CreateListingEvent2Request, CreateListingEvent2Response>(
             localVariableConfig
         )
     }
@@ -390,12 +413,14 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     /**
     * To obtain the request config of the operation createListingEvent2
     *
+    * @param createListingEvent2Request  
     * @return RequestConfig
     */
-    fun createListingEvent2RequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingEvent2RequestConfig(createListingEvent2Request: CreateListingEvent2Request) : RequestConfig<CreateListingEvent2Request> {
+        val localVariableBody = createListingEvent2Request
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -410,6 +435,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     /**
     * Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
     * Direct when Crossly holds the seller&#39;s own connection (verified by item id: exists, active, theirs); relayed otherwise, on your attestation plus &#x60;snapshot&#x60;. The listing shows \&quot;Managed by &lt;your app&gt;\&quot;. Your revenue share is charged only on sales made on Crossly Shop; sales on eBay or any other marketplace never carry an app fee.
+    * @param createListingLinkRequest  
     * @return CreateListingLinkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -419,8 +445,8 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingLink() : CreateListingLinkResponse {
-        val localVarResponse = createListingLinkWithHttpInfo()
+    fun createListingLink(createListingLinkRequest: CreateListingLinkRequest) : CreateListingLinkResponse {
+        val localVarResponse = createListingLinkWithHttpInfo(createListingLinkRequest = createListingLinkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingLinkResponse
@@ -440,16 +466,17 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     /**
     * Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
     * Direct when Crossly holds the seller&#39;s own connection (verified by item id: exists, active, theirs); relayed otherwise, on your attestation plus &#x60;snapshot&#x60;. The listing shows \&quot;Managed by &lt;your app&gt;\&quot;. Your revenue share is charged only on sales made on Crossly Shop; sales on eBay or any other marketplace never carry an app fee.
+    * @param createListingLinkRequest  
     * @return ApiResponse<CreateListingLinkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingLinkWithHttpInfo() : ApiResponse<CreateListingLinkResponse?> {
-        val localVariableConfig = createListingLinkRequestConfig()
+    fun createListingLinkWithHttpInfo(createListingLinkRequest: CreateListingLinkRequest) : ApiResponse<CreateListingLinkResponse?> {
+        val localVariableConfig = createListingLinkRequestConfig(createListingLinkRequest = createListingLinkRequest)
 
-        return request<Unit, CreateListingLinkResponse>(
+        return request<CreateListingLinkRequest, CreateListingLinkResponse>(
             localVariableConfig
         )
     }
@@ -457,12 +484,14 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     /**
     * To obtain the request config of the operation createListingLink
     *
+    * @param createListingLinkRequest  
     * @return RequestConfig
     */
-    fun createListingLinkRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingLinkRequestConfig(createListingLinkRequest: CreateListingLinkRequest) : RequestConfig<CreateListingLinkRequest> {
+        val localVariableBody = createListingLinkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -477,6 +506,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     /**
     * Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
     * 
+    * @param createListingLinkBulkRequest  
     * @return CreateListingLinkBulkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -486,8 +516,8 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingLinkBulk() : CreateListingLinkBulkResponse {
-        val localVarResponse = createListingLinkBulkWithHttpInfo()
+    fun createListingLinkBulk(createListingLinkBulkRequest: CreateListingLinkBulkRequest) : CreateListingLinkBulkResponse {
+        val localVarResponse = createListingLinkBulkWithHttpInfo(createListingLinkBulkRequest = createListingLinkBulkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingLinkBulkResponse
@@ -507,16 +537,17 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     /**
     * Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
     * 
+    * @param createListingLinkBulkRequest  
     * @return ApiResponse<CreateListingLinkBulkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingLinkBulkWithHttpInfo() : ApiResponse<CreateListingLinkBulkResponse?> {
-        val localVariableConfig = createListingLinkBulkRequestConfig()
+    fun createListingLinkBulkWithHttpInfo(createListingLinkBulkRequest: CreateListingLinkBulkRequest) : ApiResponse<CreateListingLinkBulkResponse?> {
+        val localVariableConfig = createListingLinkBulkRequestConfig(createListingLinkBulkRequest = createListingLinkBulkRequest)
 
-        return request<Unit, CreateListingLinkBulkResponse>(
+        return request<CreateListingLinkBulkRequest, CreateListingLinkBulkResponse>(
             localVariableConfig
         )
     }
@@ -524,12 +555,14 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     /**
     * To obtain the request config of the operation createListingLinkBulk
     *
+    * @param createListingLinkBulkRequest  
     * @return RequestConfig
     */
-    fun createListingLinkBulkRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingLinkBulkRequestConfig(createListingLinkBulkRequest: CreateListingLinkBulkRequest) : RequestConfig<CreateListingLinkBulkRequest> {
+        val localVariableBody = createListingLinkBulkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -546,6 +579,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * Loses the item&#39;s watchers, sold count, sales history, Promoted Listings and open offers; the item number changes. Refused while an order awaits fulfilment or an auction has bids. The new listing is published only after the old one is confirmed ended.
     * @param id  
     * @param platform  
+    * @param createListingPlatformRecloneRequest  (optional)
     * @return CreateListingPlatformRecloneResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -555,8 +589,8 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingPlatformReclone(id: java.util.UUID, platform: kotlin.String) : CreateListingPlatformRecloneResponse {
-        val localVarResponse = createListingPlatformRecloneWithHttpInfo(id = id, platform = platform)
+    fun createListingPlatformReclone(id: java.util.UUID, platform: kotlin.String, createListingPlatformRecloneRequest: CreateListingPlatformRecloneRequest? = null) : CreateListingPlatformRecloneResponse {
+        val localVarResponse = createListingPlatformRecloneWithHttpInfo(id = id, platform = platform, createListingPlatformRecloneRequest = createListingPlatformRecloneRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingPlatformRecloneResponse
@@ -578,16 +612,17 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * Loses the item&#39;s watchers, sold count, sales history, Promoted Listings and open offers; the item number changes. Refused while an order awaits fulfilment or an auction has bids. The new listing is published only after the old one is confirmed ended.
     * @param id  
     * @param platform  
+    * @param createListingPlatformRecloneRequest  (optional)
     * @return ApiResponse<CreateListingPlatformRecloneResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingPlatformRecloneWithHttpInfo(id: java.util.UUID, platform: kotlin.String) : ApiResponse<CreateListingPlatformRecloneResponse?> {
-        val localVariableConfig = createListingPlatformRecloneRequestConfig(id = id, platform = platform)
+    fun createListingPlatformRecloneWithHttpInfo(id: java.util.UUID, platform: kotlin.String, createListingPlatformRecloneRequest: CreateListingPlatformRecloneRequest? = null) : ApiResponse<CreateListingPlatformRecloneResponse?> {
+        val localVariableConfig = createListingPlatformRecloneRequestConfig(id = id, platform = platform, createListingPlatformRecloneRequest = createListingPlatformRecloneRequest)
 
-        return request<Unit, CreateListingPlatformRecloneResponse>(
+        return request<CreateListingPlatformRecloneRequest, CreateListingPlatformRecloneResponse>(
             localVariableConfig
         )
     }
@@ -597,12 +632,14 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     *
     * @param id  
     * @param platform  
+    * @param createListingPlatformRecloneRequest  (optional)
     * @return RequestConfig
     */
-    fun createListingPlatformRecloneRequestConfig(id: java.util.UUID, platform: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingPlatformRecloneRequestConfig(id: java.util.UUID, platform: kotlin.String, createListingPlatformRecloneRequest: CreateListingPlatformRecloneRequest? = null) : RequestConfig<CreateListingPlatformRecloneRequest> {
+        val localVariableBody = createListingPlatformRecloneRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -765,6 +802,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * Verifies the item is on your connected account first. mode &#39;direct&#39; (default) keeps the app as manager; &#39;full&#39; also unlinks it (listing.unlinked reason &#39;taken_over&#39;; its Crossly Shop fee stops). An app command already acknowledged answers 409 app_command_in_flight until you send confirm: true.
     * @param id  
     * @param platform  
+    * @param createOrderTakeOverRequest  (optional)
     * @return CreateListingPlatformTakeOverResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -774,8 +812,8 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingPlatformTakeOver(id: java.util.UUID, platform: kotlin.String) : CreateListingPlatformTakeOverResponse {
-        val localVarResponse = createListingPlatformTakeOverWithHttpInfo(id = id, platform = platform)
+    fun createListingPlatformTakeOver(id: java.util.UUID, platform: kotlin.String, createOrderTakeOverRequest: CreateOrderTakeOverRequest? = null) : CreateListingPlatformTakeOverResponse {
+        val localVarResponse = createListingPlatformTakeOverWithHttpInfo(id = id, platform = platform, createOrderTakeOverRequest = createOrderTakeOverRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingPlatformTakeOverResponse
@@ -797,16 +835,17 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * Verifies the item is on your connected account first. mode &#39;direct&#39; (default) keeps the app as manager; &#39;full&#39; also unlinks it (listing.unlinked reason &#39;taken_over&#39;; its Crossly Shop fee stops). An app command already acknowledged answers 409 app_command_in_flight until you send confirm: true.
     * @param id  
     * @param platform  
+    * @param createOrderTakeOverRequest  (optional)
     * @return ApiResponse<CreateListingPlatformTakeOverResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingPlatformTakeOverWithHttpInfo(id: java.util.UUID, platform: kotlin.String) : ApiResponse<CreateListingPlatformTakeOverResponse?> {
-        val localVariableConfig = createListingPlatformTakeOverRequestConfig(id = id, platform = platform)
+    fun createListingPlatformTakeOverWithHttpInfo(id: java.util.UUID, platform: kotlin.String, createOrderTakeOverRequest: CreateOrderTakeOverRequest? = null) : ApiResponse<CreateListingPlatformTakeOverResponse?> {
+        val localVariableConfig = createListingPlatformTakeOverRequestConfig(id = id, platform = platform, createOrderTakeOverRequest = createOrderTakeOverRequest)
 
-        return request<Unit, CreateListingPlatformTakeOverResponse>(
+        return request<CreateOrderTakeOverRequest, CreateListingPlatformTakeOverResponse>(
             localVariableConfig
         )
     }
@@ -816,12 +855,14 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     *
     * @param id  
     * @param platform  
+    * @param createOrderTakeOverRequest  (optional)
     * @return RequestConfig
     */
-    fun createListingPlatformTakeOverRequestConfig(id: java.util.UUID, platform: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingPlatformTakeOverRequestConfig(id: java.util.UUID, platform: kotlin.String, createOrderTakeOverRequest: CreateOrderTakeOverRequest? = null) : RequestConfig<CreateOrderTakeOverRequest> {
+        val localVariableBody = createOrderTakeOverRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -906,6 +947,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     /**
     * Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
     * 
+    * @param createOrderEventRequest  
     * @return CreateOrderEventResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -915,8 +957,8 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderEvent() : CreateOrderEventResponse {
-        val localVarResponse = createOrderEventWithHttpInfo()
+    fun createOrderEvent(createOrderEventRequest: CreateOrderEventRequest) : CreateOrderEventResponse {
+        val localVarResponse = createOrderEventWithHttpInfo(createOrderEventRequest = createOrderEventRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderEventResponse
@@ -936,16 +978,17 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     /**
     * Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
     * 
+    * @param createOrderEventRequest  
     * @return ApiResponse<CreateOrderEventResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderEventWithHttpInfo() : ApiResponse<CreateOrderEventResponse?> {
-        val localVariableConfig = createOrderEventRequestConfig()
+    fun createOrderEventWithHttpInfo(createOrderEventRequest: CreateOrderEventRequest) : ApiResponse<CreateOrderEventResponse?> {
+        val localVariableConfig = createOrderEventRequestConfig(createOrderEventRequest = createOrderEventRequest)
 
-        return request<Unit, CreateOrderEventResponse>(
+        return request<CreateOrderEventRequest, CreateOrderEventResponse>(
             localVariableConfig
         )
     }
@@ -953,12 +996,14 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     /**
     * To obtain the request config of the operation createOrderEvent
     *
+    * @param createOrderEventRequest  
     * @return RequestConfig
     */
-    fun createOrderEventRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderEventRequestConfig(createOrderEventRequest: CreateOrderEventRequest) : RequestConfig<CreateOrderEventRequest> {
+        val localVariableBody = createOrderEventRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -974,6 +1019,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * Take over the app-managed item behind an order; its actions then go through your own connection.
     * 
     * @param id  
+    * @param createOrderTakeOverRequest  (optional)
     * @return CreateOrderTakeOverResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -983,8 +1029,8 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderTakeOver(id: java.util.UUID) : CreateOrderTakeOverResponse {
-        val localVarResponse = createOrderTakeOverWithHttpInfo(id = id)
+    fun createOrderTakeOver(id: java.util.UUID, createOrderTakeOverRequest: CreateOrderTakeOverRequest? = null) : CreateOrderTakeOverResponse {
+        val localVarResponse = createOrderTakeOverWithHttpInfo(id = id, createOrderTakeOverRequest = createOrderTakeOverRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderTakeOverResponse
@@ -1005,16 +1051,17 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * Take over the app-managed item behind an order; its actions then go through your own connection.
     * 
     * @param id  
+    * @param createOrderTakeOverRequest  (optional)
     * @return ApiResponse<CreateOrderTakeOverResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderTakeOverWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderTakeOverResponse?> {
-        val localVariableConfig = createOrderTakeOverRequestConfig(id = id)
+    fun createOrderTakeOverWithHttpInfo(id: java.util.UUID, createOrderTakeOverRequest: CreateOrderTakeOverRequest? = null) : ApiResponse<CreateOrderTakeOverResponse?> {
+        val localVariableConfig = createOrderTakeOverRequestConfig(id = id, createOrderTakeOverRequest = createOrderTakeOverRequest)
 
-        return request<Unit, CreateOrderTakeOverResponse>(
+        return request<CreateOrderTakeOverRequest, CreateOrderTakeOverResponse>(
             localVariableConfig
         )
     }
@@ -1023,12 +1070,14 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * To obtain the request config of the operation createOrderTakeOver
     *
     * @param id  
+    * @param createOrderTakeOverRequest  (optional)
     * @return RequestConfig
     */
-    fun createOrderTakeOverRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderTakeOverRequestConfig(id: java.util.UUID, createOrderTakeOverRequest: CreateOrderTakeOverRequest? = null) : RequestConfig<CreateOrderTakeOverRequest> {
+        val localVariableBody = createOrderTakeOverRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1199,7 +1248,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listListingCommands(state: kotlin.String?, type: kotlin.String?, limit: kotlin.Int?, page: kotlin.Int?) : ListListingCommandsResponse {
+    fun listListingCommands(state: kotlin.String? = null, type: kotlin.String? = null, limit: kotlin.Int? = null, page: kotlin.Int? = null) : ListListingCommandsResponse {
         val localVarResponse = listListingCommandsWithHttpInfo(state = state, type = type, limit = limit, page = page)
 
         return when (localVarResponse.responseType) {
@@ -1230,7 +1279,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listListingCommandsWithHttpInfo(state: kotlin.String?, type: kotlin.String?, limit: kotlin.Int?, page: kotlin.Int?) : ApiResponse<ListListingCommandsResponse?> {
+    fun listListingCommandsWithHttpInfo(state: kotlin.String? = null, type: kotlin.String? = null, limit: kotlin.Int? = null, page: kotlin.Int? = null) : ApiResponse<ListListingCommandsResponse?> {
         val localVariableConfig = listListingCommandsRequestConfig(state = state, type = type, limit = limit, page = page)
 
         return request<Unit, ListListingCommandsResponse>(
@@ -1247,7 +1296,7 @@ class AppManagedListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClie
     * @param page  (optional)
     * @return RequestConfig
     */
-    fun listListingCommandsRequestConfig(state: kotlin.String?, type: kotlin.String?, limit: kotlin.Int?, page: kotlin.Int?) : RequestConfig<Unit> {
+    fun listListingCommandsRequestConfig(state: kotlin.String? = null, type: kotlin.String? = null, limit: kotlin.Int? = null, page: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {

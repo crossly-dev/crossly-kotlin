@@ -170,7 +170,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperienceCollaborator"></a>
 # **createWorldExperienceCollaborator**
-> CreateWorldExperienceCollaboratorResponse createWorldExperienceCollaborator(experienceId)
+> CreateWorldExperienceCollaboratorResponse createWorldExperienceCollaborator(experienceId, createWorldExperienceCollaboratorRequest)
 
 Invite a Crossly handle with a role. Owner or admin; only the owner makes admins. Counts against the owner&#39;s plan cap.
 
@@ -182,8 +182,9 @@ Invite a Crossly handle with a role. Owner or admin; only the owner makes admins
 
 val apiInstance = WorldsTeamApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceCollaboratorRequest : CreateWorldExperienceCollaboratorRequest =  // CreateWorldExperienceCollaboratorRequest | 
 try {
-    val result : CreateWorldExperienceCollaboratorResponse = apiInstance.createWorldExperienceCollaborator(experienceId)
+    val result : CreateWorldExperienceCollaboratorResponse = apiInstance.createWorldExperienceCollaborator(experienceId, createWorldExperienceCollaboratorRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsTeamApi#createWorldExperienceCollaborator")
@@ -199,6 +200,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceCollaboratorRequest** | **CreateWorldExperienceCollaboratorRequest**|  | [optional]
 
 ### Return type
 
@@ -212,12 +214,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlaceCollabOp"></a>
 # **createWorldExperiencePlaceCollabOp**
-> CreateWorldExperiencePlaceCollabOpResponse createWorldExperiencePlaceCollabOp(experienceId, placeId)
+> CreateWorldExperiencePlaceCollabOpResponse createWorldExperiencePlaceCollabOp(experienceId, placeId, createWorldExperiencePlaceCollabOpRequest)
 
 Apply a batch of ops (insert, delete, move, prop, attr, name, tags, world) in server order. Each op is checked against your role; a retried batch id is answered, not re-applied.
 
@@ -230,8 +232,9 @@ Apply a batch of ops (insert, delete, move, prop, attr, name, tags, world) in se
 val apiInstance = WorldsTeamApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val createWorldExperiencePlaceCollabOpRequest : CreateWorldExperiencePlaceCollabOpRequest =  // CreateWorldExperiencePlaceCollabOpRequest | 
 try {
-    val result : CreateWorldExperiencePlaceCollabOpResponse = apiInstance.createWorldExperiencePlaceCollabOp(experienceId, placeId)
+    val result : CreateWorldExperiencePlaceCollabOpResponse = apiInstance.createWorldExperiencePlaceCollabOp(experienceId, placeId, createWorldExperiencePlaceCollabOpRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsTeamApi#createWorldExperiencePlaceCollabOp")
@@ -248,6 +251,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **createWorldExperiencePlaceCollabOpRequest** | **CreateWorldExperiencePlaceCollabOpRequest**|  | [optional]
 
 ### Return type
 
@@ -261,7 +265,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlaceCollabSave"></a>
@@ -315,7 +319,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperiencePlaceCollabScriptCommit"></a>
 # **createWorldExperiencePlaceCollabScriptCommit**
-> CreateWorldExperiencePlaceCollabScriptCommitResponse createWorldExperiencePlaceCollabScriptCommit(experienceId, placeId, nodeId)
+> CreateWorldExperiencePlaceCollabScriptCommitResponse createWorldExperiencePlaceCollabScriptCommit(experienceId, placeId, nodeId, createWorldExperiencePlaceCollabScriptCommitRequest)
 
 Commit your draft with a three-way merge. 409 merge_conflict carries the merged text with conflict blocks and the current source.
 
@@ -329,8 +333,9 @@ val apiInstance = WorldsTeamApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
 val nodeId : kotlin.String = nodeId_example // kotlin.String | 
+val createWorldExperiencePlaceCollabScriptCommitRequest : CreateWorldExperiencePlaceCollabScriptCommitRequest =  // CreateWorldExperiencePlaceCollabScriptCommitRequest | 
 try {
-    val result : CreateWorldExperiencePlaceCollabScriptCommitResponse = apiInstance.createWorldExperiencePlaceCollabScriptCommit(experienceId, placeId, nodeId)
+    val result : CreateWorldExperiencePlaceCollabScriptCommitResponse = apiInstance.createWorldExperiencePlaceCollabScriptCommit(experienceId, placeId, nodeId, createWorldExperiencePlaceCollabScriptCommitRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsTeamApi#createWorldExperiencePlaceCollabScriptCommit")
@@ -348,6 +353,7 @@ Name | Type | Description  | Notes
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
  **nodeId** | **kotlin.String**|  |
+ **createWorldExperiencePlaceCollabScriptCommitRequest** | **CreateWorldExperiencePlaceCollabScriptCommitRequest**|  | [optional]
 
 ### Return type
 
@@ -361,7 +367,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteWorldExperienceCollaborator"></a>
@@ -515,7 +521,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldExperiencePlaceCollabOp"></a>
 # **getWorldExperiencePlaceCollabOp**
-> GetWorldExperiencePlaceCollabOpResponse getWorldExperiencePlaceCollabOp(experienceId, placeId)
+> GetWorldExperiencePlaceCollabOpResponse getWorldExperiencePlaceCollabOp(experienceId, placeId, since)
 
 Ops after a sequence number, grouped by batch. 409 resync when they are no longer kept: reload the session.
 
@@ -528,8 +534,9 @@ Ops after a sequence number, grouped by batch. 409 resync when they are no longe
 val apiInstance = WorldsTeamApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val since : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetWorldExperiencePlaceCollabOpResponse = apiInstance.getWorldExperiencePlaceCollabOp(experienceId, placeId)
+    val result : GetWorldExperiencePlaceCollabOpResponse = apiInstance.getWorldExperiencePlaceCollabOp(experienceId, placeId, since)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsTeamApi#getWorldExperiencePlaceCollabOp")
@@ -546,6 +553,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **since** | **java.math.BigDecimal**|  |
 
 ### Return type
 
@@ -701,7 +709,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperienceActivity"></a>
 # **listWorldExperienceActivity**
-> ListWorldExperienceActivityResponse listWorldExperienceActivity(experienceId)
+> ListWorldExperienceActivityResponse listWorldExperienceActivity(experienceId, cursor, limit, placeId)
 
 Activity history, newest first: who changed what, when, from where (studio, api, mcp, cli); instance changes are revertible.
 
@@ -713,8 +721,11 @@ Activity history, newest first: who changed what, when, from where (studio, api,
 
 val apiInstance = WorldsTeamApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val cursor : kotlin.String = cursor_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val placeId : kotlin.String = placeId_example // kotlin.String | 
 try {
-    val result : ListWorldExperienceActivityResponse = apiInstance.listWorldExperienceActivity(experienceId)
+    val result : ListWorldExperienceActivityResponse = apiInstance.listWorldExperienceActivity(experienceId, cursor, limit, placeId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsTeamApi#listWorldExperienceActivity")
@@ -730,6 +741,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **cursor** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **placeId** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -797,7 +811,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldExperienceCollaborator"></a>
 # **updateWorldExperienceCollaborator**
-> CreateWorldExperienceCollaboratorResponse updateWorldExperienceCollaborator(experienceId, userId)
+> CreateWorldExperienceCollaboratorResponse updateWorldExperienceCollaborator(experienceId, userId, updateWorldExperienceCollaboratorRequest)
 
 Change a collaborator&#39;s role.
 
@@ -810,8 +824,9 @@ Change a collaborator&#39;s role.
 val apiInstance = WorldsTeamApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val userId : kotlin.String = userId_example // kotlin.String | 
+val updateWorldExperienceCollaboratorRequest : UpdateWorldExperienceCollaboratorRequest =  // UpdateWorldExperienceCollaboratorRequest | 
 try {
-    val result : CreateWorldExperienceCollaboratorResponse = apiInstance.updateWorldExperienceCollaborator(experienceId, userId)
+    val result : CreateWorldExperienceCollaboratorResponse = apiInstance.updateWorldExperienceCollaborator(experienceId, userId, updateWorldExperienceCollaboratorRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsTeamApi#updateWorldExperienceCollaborator")
@@ -828,6 +843,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **userId** | **kotlin.String**|  |
+ **updateWorldExperienceCollaboratorRequest** | **UpdateWorldExperienceCollaboratorRequest**|  | [optional]
 
 ### Return type
 
@@ -841,12 +857,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperiencePlaceCollabScript"></a>
 # **updateWorldExperiencePlaceCollabScript**
-> UpdateWorldExperiencePlaceCollabScriptResponse updateWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId)
+> UpdateWorldExperiencePlaceCollabScriptResponse updateWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId, updateWorldInteractiveDesignDraftRequest)
 
 Save your own draft of a script (needs edit scripts).
 
@@ -860,8 +876,9 @@ val apiInstance = WorldsTeamApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
 val nodeId : kotlin.String = nodeId_example // kotlin.String | 
+val updateWorldInteractiveDesignDraftRequest : UpdateWorldInteractiveDesignDraftRequest =  // UpdateWorldInteractiveDesignDraftRequest | 
 try {
-    val result : UpdateWorldExperiencePlaceCollabScriptResponse = apiInstance.updateWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId)
+    val result : UpdateWorldExperiencePlaceCollabScriptResponse = apiInstance.updateWorldExperiencePlaceCollabScript(experienceId, placeId, nodeId, updateWorldInteractiveDesignDraftRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsTeamApi#updateWorldExperiencePlaceCollabScript")
@@ -879,6 +896,7 @@ Name | Type | Description  | Notes
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
  **nodeId** | **kotlin.String**|  |
+ **updateWorldInteractiveDesignDraftRequest** | **UpdateWorldInteractiveDesignDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -892,12 +910,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceSplit"></a>
 # **updateWorldExperienceSplit**
-> GetWorldExperienceSplitResponse updateWorldExperienceSplit(experienceId)
+> GetWorldExperienceSplitResponse updateWorldExperienceSplit(experienceId, updateWorldExperienceSplitRequest)
 
 Owner only: split the creator share (70% of net) in basis points summing to 10000. Takes effect the 1st of next month; every party is notified. The 70% total never changes.
 
@@ -909,8 +927,9 @@ Owner only: split the creator share (70% of net) in basis points summing to 1000
 
 val apiInstance = WorldsTeamApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val updateWorldExperienceSplitRequest : UpdateWorldExperienceSplitRequest =  // UpdateWorldExperienceSplitRequest | 
 try {
-    val result : GetWorldExperienceSplitResponse = apiInstance.updateWorldExperienceSplit(experienceId)
+    val result : GetWorldExperienceSplitResponse = apiInstance.updateWorldExperienceSplit(experienceId, updateWorldExperienceSplitRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsTeamApi#updateWorldExperienceSplit")
@@ -926,6 +945,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **updateWorldExperienceSplitRequest** | **UpdateWorldExperienceSplitRequest**|  | [optional]
 
 ### Return type
 
@@ -939,6 +959,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

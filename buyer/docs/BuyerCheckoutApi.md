@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 <a name="createBuyerCheckout"></a>
 # **createBuyerCheckout**
-> CreateBuyerCheckoutResponse createBuyerCheckout()
+> CreateBuyerCheckoutResponse createBuyerCheckout(createBuyerCheckoutRequest)
 
 Buy a listing without being present.
 
@@ -24,8 +24,9 @@ An Idempotency-Key header is REQUIRED — this endpoint refuses without one, bec
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerCheckoutApi()
+val createBuyerCheckoutRequest : CreateBuyerCheckoutRequest =  // CreateBuyerCheckoutRequest | 
 try {
-    val result : CreateBuyerCheckoutResponse = apiInstance.createBuyerCheckout()
+    val result : CreateBuyerCheckoutResponse = apiInstance.createBuyerCheckout(createBuyerCheckoutRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerCheckoutApi#createBuyerCheckout")
@@ -37,7 +38,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerCheckoutRequest** | **CreateBuyerCheckoutRequest**|  |
 
 ### Return type
 
@@ -51,7 +55,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getBuyerCheckoutControl"></a>
@@ -101,7 +105,7 @@ Configure BuyerOAuth:
 
 <a name="updateBuyerCheckoutControl"></a>
 # **updateBuyerCheckoutControl**
-> GetBuyerCheckoutControlResponse updateBuyerCheckoutControl()
+> GetBuyerCheckoutControlResponse updateBuyerCheckoutControl(updateBuyerCheckoutControlRequest)
 
 Switch this key on for spending, and set its limits.
 
@@ -114,8 +118,9 @@ A key can only ever raise or lower ITS OWN limits, and only if the token already
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerCheckoutApi()
+val updateBuyerCheckoutControlRequest : UpdateBuyerCheckoutControlRequest =  // UpdateBuyerCheckoutControlRequest | 
 try {
-    val result : GetBuyerCheckoutControlResponse = apiInstance.updateBuyerCheckoutControl()
+    val result : GetBuyerCheckoutControlResponse = apiInstance.updateBuyerCheckoutControl(updateBuyerCheckoutControlRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerCheckoutApi#updateBuyerCheckoutControl")
@@ -127,7 +132,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateBuyerCheckoutControlRequest** | **UpdateBuyerCheckoutControlRequest**|  |
 
 ### Return type
 
@@ -141,6 +149,6 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

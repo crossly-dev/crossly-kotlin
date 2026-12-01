@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -63,7 +63,7 @@ class SearchApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getSearch(q: kotlin.String?, types: kotlin.String?, limit: kotlin.Int?) : GetSearchResponse {
+    fun getSearch(q: kotlin.String? = null, types: kotlin.String? = null, limit: kotlin.Int? = null) : GetSearchResponse {
         val localVarResponse = getSearchWithHttpInfo(q = q, types = types, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -93,7 +93,7 @@ class SearchApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getSearchWithHttpInfo(q: kotlin.String?, types: kotlin.String?, limit: kotlin.Int?) : ApiResponse<GetSearchResponse?> {
+    fun getSearchWithHttpInfo(q: kotlin.String? = null, types: kotlin.String? = null, limit: kotlin.Int? = null) : ApiResponse<GetSearchResponse?> {
         val localVariableConfig = getSearchRequestConfig(q = q, types = types, limit = limit)
 
         return request<Unit, GetSearchResponse>(
@@ -109,7 +109,7 @@ class SearchApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param limit Hits per group. (optional, default to 5)
     * @return RequestConfig
     */
-    fun getSearchRequestConfig(q: kotlin.String?, types: kotlin.String?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun getSearchRequestConfig(q: kotlin.String? = null, types: kotlin.String? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {

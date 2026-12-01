@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,9 +22,14 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.world.CreateWorldExperiencePlacePackageRequest
 import net.crossly.models.world.CreateWorldExperiencePlacePackageResponse
+import net.crossly.models.world.CreateWorldExperiencePlacePackageUpdateRequest
 import net.crossly.models.world.CreateWorldExperiencePlacePackageUpdateResponse
+import net.crossly.models.world.CreateWorldPackageRequest
+import net.crossly.models.world.CreateWorldPackageToolboxRequest
 import net.crossly.models.world.CreateWorldPackageToolboxResponse
+import net.crossly.models.world.CreateWorldPackageVersionRequest
 import net.crossly.models.world.CreateWorldPackageVersionResponse
 import net.crossly.models.world.DeleteWorldPackageResponse
 import net.crossly.models.common.Error
@@ -32,7 +37,9 @@ import net.crossly.models.world.GetWorldPackageResponse
 import net.crossly.models.world.GetWorldPackageVersionResponse
 import net.crossly.models.world.ListWorldExperiencePlacePackagesResponse
 import net.crossly.models.world.ListWorldPackagesResponse
+import net.crossly.models.world.UpdateWorldExperiencePlacePackageRequest
 import net.crossly.models.world.UpdateWorldExperiencePlacePackageResponse
+import net.crossly.models.world.UpdateWorldPackageRequest
 
 import com.squareup.moshi.Json
 
@@ -62,6 +69,7 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * 
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlacePackageRequest  (optional)
     * @return CreateWorldExperiencePlacePackageResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -71,8 +79,8 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperiencePlacePackage(experienceId: kotlin.String, placeId: kotlin.String) : CreateWorldExperiencePlacePackageResponse {
-        val localVarResponse = createWorldExperiencePlacePackageWithHttpInfo(experienceId = experienceId, placeId = placeId)
+    fun createWorldExperiencePlacePackage(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlacePackageRequest: CreateWorldExperiencePlacePackageRequest? = null) : CreateWorldExperiencePlacePackageResponse {
+        val localVarResponse = createWorldExperiencePlacePackageWithHttpInfo(experienceId = experienceId, placeId = placeId, createWorldExperiencePlacePackageRequest = createWorldExperiencePlacePackageRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperiencePlacePackageResponse
@@ -94,16 +102,17 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * 
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlacePackageRequest  (optional)
     * @return ApiResponse<CreateWorldExperiencePlacePackageResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperiencePlacePackageWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String) : ApiResponse<CreateWorldExperiencePlacePackageResponse?> {
-        val localVariableConfig = createWorldExperiencePlacePackageRequestConfig(experienceId = experienceId, placeId = placeId)
+    fun createWorldExperiencePlacePackageWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlacePackageRequest: CreateWorldExperiencePlacePackageRequest? = null) : ApiResponse<CreateWorldExperiencePlacePackageResponse?> {
+        val localVariableConfig = createWorldExperiencePlacePackageRequestConfig(experienceId = experienceId, placeId = placeId, createWorldExperiencePlacePackageRequest = createWorldExperiencePlacePackageRequest)
 
-        return request<Unit, CreateWorldExperiencePlacePackageResponse>(
+        return request<CreateWorldExperiencePlacePackageRequest, CreateWorldExperiencePlacePackageResponse>(
             localVariableConfig
         )
     }
@@ -113,12 +122,14 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     *
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlacePackageRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperiencePlacePackageRequestConfig(experienceId: kotlin.String, placeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperiencePlacePackageRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlacePackageRequest: CreateWorldExperiencePlacePackageRequest? = null) : RequestConfig<CreateWorldExperiencePlacePackageRequest> {
+        val localVariableBody = createWorldExperiencePlacePackageRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -136,6 +147,7 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * @param experienceId  
     * @param placeId  
     * @param nodeId  
+    * @param createWorldExperiencePlacePackageUpdateRequest  (optional)
     * @return CreateWorldExperiencePlacePackageUpdateResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -145,8 +157,8 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperiencePlacePackageUpdate(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String) : CreateWorldExperiencePlacePackageUpdateResponse {
-        val localVarResponse = createWorldExperiencePlacePackageUpdateWithHttpInfo(experienceId = experienceId, placeId = placeId, nodeId = nodeId)
+    fun createWorldExperiencePlacePackageUpdate(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String, createWorldExperiencePlacePackageUpdateRequest: CreateWorldExperiencePlacePackageUpdateRequest? = null) : CreateWorldExperiencePlacePackageUpdateResponse {
+        val localVarResponse = createWorldExperiencePlacePackageUpdateWithHttpInfo(experienceId = experienceId, placeId = placeId, nodeId = nodeId, createWorldExperiencePlacePackageUpdateRequest = createWorldExperiencePlacePackageUpdateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperiencePlacePackageUpdateResponse
@@ -169,16 +181,17 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * @param experienceId  
     * @param placeId  
     * @param nodeId  
+    * @param createWorldExperiencePlacePackageUpdateRequest  (optional)
     * @return ApiResponse<CreateWorldExperiencePlacePackageUpdateResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperiencePlacePackageUpdateWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String) : ApiResponse<CreateWorldExperiencePlacePackageUpdateResponse?> {
-        val localVariableConfig = createWorldExperiencePlacePackageUpdateRequestConfig(experienceId = experienceId, placeId = placeId, nodeId = nodeId)
+    fun createWorldExperiencePlacePackageUpdateWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String, createWorldExperiencePlacePackageUpdateRequest: CreateWorldExperiencePlacePackageUpdateRequest? = null) : ApiResponse<CreateWorldExperiencePlacePackageUpdateResponse?> {
+        val localVariableConfig = createWorldExperiencePlacePackageUpdateRequestConfig(experienceId = experienceId, placeId = placeId, nodeId = nodeId, createWorldExperiencePlacePackageUpdateRequest = createWorldExperiencePlacePackageUpdateRequest)
 
-        return request<Unit, CreateWorldExperiencePlacePackageUpdateResponse>(
+        return request<CreateWorldExperiencePlacePackageUpdateRequest, CreateWorldExperiencePlacePackageUpdateResponse>(
             localVariableConfig
         )
     }
@@ -189,12 +202,14 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * @param experienceId  
     * @param placeId  
     * @param nodeId  
+    * @param createWorldExperiencePlacePackageUpdateRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperiencePlacePackageUpdateRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperiencePlacePackageUpdateRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String, createWorldExperiencePlacePackageUpdateRequest: CreateWorldExperiencePlacePackageUpdateRequest? = null) : RequestConfig<CreateWorldExperiencePlacePackageUpdateRequest> {
+        val localVariableBody = createWorldExperiencePlacePackageUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -209,6 +224,7 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     /**
     * Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
     * 
+    * @param createWorldPackageRequest  (optional)
     * @return GetWorldPackageResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -218,8 +234,8 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldPackage() : GetWorldPackageResponse {
-        val localVarResponse = createWorldPackageWithHttpInfo()
+    fun createWorldPackage(createWorldPackageRequest: CreateWorldPackageRequest? = null) : GetWorldPackageResponse {
+        val localVarResponse = createWorldPackageWithHttpInfo(createWorldPackageRequest = createWorldPackageRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldPackageResponse
@@ -239,16 +255,17 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     /**
     * Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
     * 
+    * @param createWorldPackageRequest  (optional)
     * @return ApiResponse<GetWorldPackageResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldPackageWithHttpInfo() : ApiResponse<GetWorldPackageResponse?> {
-        val localVariableConfig = createWorldPackageRequestConfig()
+    fun createWorldPackageWithHttpInfo(createWorldPackageRequest: CreateWorldPackageRequest? = null) : ApiResponse<GetWorldPackageResponse?> {
+        val localVariableConfig = createWorldPackageRequestConfig(createWorldPackageRequest = createWorldPackageRequest)
 
-        return request<Unit, GetWorldPackageResponse>(
+        return request<CreateWorldPackageRequest, GetWorldPackageResponse>(
             localVariableConfig
         )
     }
@@ -256,12 +273,14 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     /**
     * To obtain the request config of the operation createWorldPackage
     *
+    * @param createWorldPackageRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldPackageRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldPackageRequestConfig(createWorldPackageRequest: CreateWorldPackageRequest? = null) : RequestConfig<CreateWorldPackageRequest> {
+        val localVariableBody = createWorldPackageRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -277,6 +296,7 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
     * 
     * @param packageId  
+    * @param createWorldPackageToolboxRequest  (optional)
     * @return CreateWorldPackageToolboxResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -286,8 +306,8 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldPackageToolbox(packageId: kotlin.String) : CreateWorldPackageToolboxResponse {
-        val localVarResponse = createWorldPackageToolboxWithHttpInfo(packageId = packageId)
+    fun createWorldPackageToolbox(packageId: kotlin.String, createWorldPackageToolboxRequest: CreateWorldPackageToolboxRequest? = null) : CreateWorldPackageToolboxResponse {
+        val localVarResponse = createWorldPackageToolboxWithHttpInfo(packageId = packageId, createWorldPackageToolboxRequest = createWorldPackageToolboxRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldPackageToolboxResponse
@@ -308,16 +328,17 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
     * 
     * @param packageId  
+    * @param createWorldPackageToolboxRequest  (optional)
     * @return ApiResponse<CreateWorldPackageToolboxResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldPackageToolboxWithHttpInfo(packageId: kotlin.String) : ApiResponse<CreateWorldPackageToolboxResponse?> {
-        val localVariableConfig = createWorldPackageToolboxRequestConfig(packageId = packageId)
+    fun createWorldPackageToolboxWithHttpInfo(packageId: kotlin.String, createWorldPackageToolboxRequest: CreateWorldPackageToolboxRequest? = null) : ApiResponse<CreateWorldPackageToolboxResponse?> {
+        val localVariableConfig = createWorldPackageToolboxRequestConfig(packageId = packageId, createWorldPackageToolboxRequest = createWorldPackageToolboxRequest)
 
-        return request<Unit, CreateWorldPackageToolboxResponse>(
+        return request<CreateWorldPackageToolboxRequest, CreateWorldPackageToolboxResponse>(
             localVariableConfig
         )
     }
@@ -326,12 +347,14 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * To obtain the request config of the operation createWorldPackageToolbox
     *
     * @param packageId  
+    * @param createWorldPackageToolboxRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldPackageToolboxRequestConfig(packageId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldPackageToolboxRequestConfig(packageId: kotlin.String, createWorldPackageToolboxRequest: CreateWorldPackageToolboxRequest? = null) : RequestConfig<CreateWorldPackageToolboxRequest> {
+        val localVariableBody = createWorldPackageToolboxRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -347,6 +370,7 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
     * 
     * @param packageId  
+    * @param createWorldPackageVersionRequest  (optional)
     * @return CreateWorldPackageVersionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -356,8 +380,8 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldPackageVersion(packageId: kotlin.String) : CreateWorldPackageVersionResponse {
-        val localVarResponse = createWorldPackageVersionWithHttpInfo(packageId = packageId)
+    fun createWorldPackageVersion(packageId: kotlin.String, createWorldPackageVersionRequest: CreateWorldPackageVersionRequest? = null) : CreateWorldPackageVersionResponse {
+        val localVarResponse = createWorldPackageVersionWithHttpInfo(packageId = packageId, createWorldPackageVersionRequest = createWorldPackageVersionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldPackageVersionResponse
@@ -378,16 +402,17 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
     * 
     * @param packageId  
+    * @param createWorldPackageVersionRequest  (optional)
     * @return ApiResponse<CreateWorldPackageVersionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldPackageVersionWithHttpInfo(packageId: kotlin.String) : ApiResponse<CreateWorldPackageVersionResponse?> {
-        val localVariableConfig = createWorldPackageVersionRequestConfig(packageId = packageId)
+    fun createWorldPackageVersionWithHttpInfo(packageId: kotlin.String, createWorldPackageVersionRequest: CreateWorldPackageVersionRequest? = null) : ApiResponse<CreateWorldPackageVersionResponse?> {
+        val localVariableConfig = createWorldPackageVersionRequestConfig(packageId = packageId, createWorldPackageVersionRequest = createWorldPackageVersionRequest)
 
-        return request<Unit, CreateWorldPackageVersionResponse>(
+        return request<CreateWorldPackageVersionRequest, CreateWorldPackageVersionResponse>(
             localVariableConfig
         )
     }
@@ -396,12 +421,14 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * To obtain the request config of the operation createWorldPackageVersion
     *
     * @param packageId  
+    * @param createWorldPackageVersionRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldPackageVersionRequestConfig(packageId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldPackageVersionRequestConfig(packageId: kotlin.String, createWorldPackageVersionRequest: CreateWorldPackageVersionRequest? = null) : RequestConfig<CreateWorldPackageVersionRequest> {
+        val localVariableBody = createWorldPackageVersionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -702,6 +729,7 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     /**
     * Your package library: reusable models and modules, newest first, with how many places hold copies.
     * 
+    * @param archived  (optional)
     * @return ListWorldPackagesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -711,8 +739,8 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldPackages() : ListWorldPackagesResponse {
-        val localVarResponse = listWorldPackagesWithHttpInfo()
+    fun listWorldPackages(archived: kotlin.Boolean? = null) : ListWorldPackagesResponse {
+        val localVarResponse = listWorldPackagesWithHttpInfo(archived = archived)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldPackagesResponse
@@ -732,14 +760,15 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     /**
     * Your package library: reusable models and modules, newest first, with how many places hold copies.
     * 
+    * @param archived  (optional)
     * @return ApiResponse<ListWorldPackagesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldPackagesWithHttpInfo() : ApiResponse<ListWorldPackagesResponse?> {
-        val localVariableConfig = listWorldPackagesRequestConfig()
+    fun listWorldPackagesWithHttpInfo(archived: kotlin.Boolean? = null) : ApiResponse<ListWorldPackagesResponse?> {
+        val localVariableConfig = listWorldPackagesRequestConfig(archived = archived)
 
         return request<Unit, ListWorldPackagesResponse>(
             localVariableConfig
@@ -749,11 +778,17 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     /**
     * To obtain the request config of the operation listWorldPackages
     *
+    * @param archived  (optional)
     * @return RequestConfig
     */
-    fun listWorldPackagesRequestConfig() : RequestConfig<Unit> {
+    fun listWorldPackagesRequestConfig(archived: kotlin.Boolean? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (archived != null) {
+                    put("archived", listOf(archived.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -772,6 +807,7 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * @param experienceId  
     * @param placeId  
     * @param nodeId  
+    * @param updateWorldExperiencePlacePackageRequest  (optional)
     * @return UpdateWorldExperiencePlacePackageResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -781,8 +817,8 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperiencePlacePackage(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String) : UpdateWorldExperiencePlacePackageResponse {
-        val localVarResponse = updateWorldExperiencePlacePackageWithHttpInfo(experienceId = experienceId, placeId = placeId, nodeId = nodeId)
+    fun updateWorldExperiencePlacePackage(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String, updateWorldExperiencePlacePackageRequest: UpdateWorldExperiencePlacePackageRequest? = null) : UpdateWorldExperiencePlacePackageResponse {
+        val localVarResponse = updateWorldExperiencePlacePackageWithHttpInfo(experienceId = experienceId, placeId = placeId, nodeId = nodeId, updateWorldExperiencePlacePackageRequest = updateWorldExperiencePlacePackageRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWorldExperiencePlacePackageResponse
@@ -805,16 +841,17 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * @param experienceId  
     * @param placeId  
     * @param nodeId  
+    * @param updateWorldExperiencePlacePackageRequest  (optional)
     * @return ApiResponse<UpdateWorldExperiencePlacePackageResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperiencePlacePackageWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String) : ApiResponse<UpdateWorldExperiencePlacePackageResponse?> {
-        val localVariableConfig = updateWorldExperiencePlacePackageRequestConfig(experienceId = experienceId, placeId = placeId, nodeId = nodeId)
+    fun updateWorldExperiencePlacePackageWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String, updateWorldExperiencePlacePackageRequest: UpdateWorldExperiencePlacePackageRequest? = null) : ApiResponse<UpdateWorldExperiencePlacePackageResponse?> {
+        val localVariableConfig = updateWorldExperiencePlacePackageRequestConfig(experienceId = experienceId, placeId = placeId, nodeId = nodeId, updateWorldExperiencePlacePackageRequest = updateWorldExperiencePlacePackageRequest)
 
-        return request<Unit, UpdateWorldExperiencePlacePackageResponse>(
+        return request<UpdateWorldExperiencePlacePackageRequest, UpdateWorldExperiencePlacePackageResponse>(
             localVariableConfig
         )
     }
@@ -825,12 +862,14 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * @param experienceId  
     * @param placeId  
     * @param nodeId  
+    * @param updateWorldExperiencePlacePackageRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperiencePlacePackageRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperiencePlacePackageRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String, updateWorldExperiencePlacePackageRequest: UpdateWorldExperiencePlacePackageRequest? = null) : RequestConfig<UpdateWorldExperiencePlacePackageRequest> {
+        val localVariableBody = updateWorldExperiencePlacePackageRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -846,6 +885,7 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * Rename a package or change its description.
     * 
     * @param packageId  
+    * @param updateWorldPackageRequest  (optional)
     * @return DeleteWorldPackageResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -855,8 +895,8 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldPackage(packageId: kotlin.String) : DeleteWorldPackageResponse {
-        val localVarResponse = updateWorldPackageWithHttpInfo(packageId = packageId)
+    fun updateWorldPackage(packageId: kotlin.String, updateWorldPackageRequest: UpdateWorldPackageRequest? = null) : DeleteWorldPackageResponse {
+        val localVarResponse = updateWorldPackageWithHttpInfo(packageId = packageId, updateWorldPackageRequest = updateWorldPackageRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteWorldPackageResponse
@@ -877,16 +917,17 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * Rename a package or change its description.
     * 
     * @param packageId  
+    * @param updateWorldPackageRequest  (optional)
     * @return ApiResponse<DeleteWorldPackageResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldPackageWithHttpInfo(packageId: kotlin.String) : ApiResponse<DeleteWorldPackageResponse?> {
-        val localVariableConfig = updateWorldPackageRequestConfig(packageId = packageId)
+    fun updateWorldPackageWithHttpInfo(packageId: kotlin.String, updateWorldPackageRequest: UpdateWorldPackageRequest? = null) : ApiResponse<DeleteWorldPackageResponse?> {
+        val localVariableConfig = updateWorldPackageRequestConfig(packageId = packageId, updateWorldPackageRequest = updateWorldPackageRequest)
 
-        return request<Unit, DeleteWorldPackageResponse>(
+        return request<UpdateWorldPackageRequest, DeleteWorldPackageResponse>(
             localVariableConfig
         )
     }
@@ -895,12 +936,14 @@ class WorldsPackagesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * To obtain the request config of the operation updateWorldPackage
     *
     * @param packageId  
+    * @param updateWorldPackageRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldPackageRequestConfig(packageId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldPackageRequestConfig(packageId: kotlin.String, updateWorldPackageRequest: UpdateWorldPackageRequest? = null) : RequestConfig<UpdateWorldPackageRequest> {
+        val localVariableBody = updateWorldPackageRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

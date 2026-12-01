@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,6 +21,7 @@
 package net.crossly.models.listing
 
 import net.crossly.models.listing.ListListingsItemPricingAvgAsking
+import net.crossly.models.listing.ListListingsItemPricingByPlatform
 
 import com.squareup.moshi.Json
 
@@ -29,6 +30,7 @@ import com.squareup.moshi.Json
  *
  * @param avgAsking 
  * @param avgSale 
+ * @param byPlatform The asking price per marketplace (the dashboard grid's pinned \"<platform> price\" columns, shared listings-grid-layout.ts). Only when the caller asks for it (`rowPricingFor` opts.byPlatform): the public v1 list keeps its two averages.
  */
 
 data class ListListingsItemPricing (
@@ -37,7 +39,11 @@ data class ListListingsItemPricing (
     val avgAsking: ListListingsItemPricingAvgAsking? = null,
 
     @Json(name = "avgSale")
-    val avgSale: ListListingsItemPricingAvgAsking? = null
+    val avgSale: ListListingsItemPricingAvgAsking? = null,
+
+    /* The asking price per marketplace (the dashboard grid's pinned \"<platform> price\" columns, shared listings-grid-layout.ts). Only when the caller asks for it (`rowPricingFor` opts.byPlatform): the public v1 list keeps its two averages. */
+    @Json(name = "byPlatform")
+    val byPlatform: kotlin.collections.List<ListListingsItemPricingByPlatform>? = null
 
 )
 

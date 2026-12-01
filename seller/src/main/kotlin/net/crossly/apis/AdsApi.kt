@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,34 +22,60 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.ad.CreateAdOffsiteCampaignRequest
 import net.crossly.models.ad.CreateAdOffsiteCampaignResponse
 import net.crossly.models.ad.CreateAdOffsiteResumeResponse
+import net.crossly.models.listing.CreateListingAdBulkAddRequest
 import net.crossly.models.listing.CreateListingAdBulkAddResponse
+import net.crossly.models.listing.CreateListingAdCampaignListingRequest
 import net.crossly.models.listing.CreateListingAdCampaignListingResponse
+import net.crossly.models.listing.CreateListingAdCampaignRequest
 import net.crossly.models.listing.CreateListingAdCampaignResponse
+import net.crossly.models.marketplace.CreateMarketplaceAdCampaignEnrolRequest
+import net.crossly.models.marketplace.CreateMarketplaceAdCampaignEnrolResponse
+import net.crossly.models.marketplace.CreateMarketplaceAdRuleRequest
+import net.crossly.models.marketplace.CreateMarketplaceAdRuleRunRequest
+import net.crossly.models.marketplace.CreateMarketplaceAdRuleRunResponse
+import net.crossly.models.sponsored.CreateSponsoredAdBillingTopupLinkRequest
 import net.crossly.models.sponsored.CreateSponsoredAdBillingTopupLinkResponse
+import net.crossly.models.sponsored.CreateSponsoredAdBoostRemoveRequest
 import net.crossly.models.sponsored.CreateSponsoredAdBoostRemoveResponse
+import net.crossly.models.sponsored.CreateSponsoredAdCampaignRequest
+import net.crossly.models.story.DeleteStoryResponse
 import net.crossly.models.common.Error
 import net.crossly.models.ad.GetAdOffsiteEligibilityResponse
 import net.crossly.models.ad.GetAdOffsiteReportResponse
 import net.crossly.models.ad.GetAdOffsiteResponse
 import net.crossly.models.listing.GetListingAdListingResponse
+import net.crossly.models.marketplace.GetMarketplaceAdCampaignResponse
 import net.crossly.models.sponsored.GetSponsoredAdBillingResponse
 import net.crossly.models.sponsored.GetSponsoredAdBillingStatementResponse
 import net.crossly.models.sponsored.GetSponsoredAdFundResponse
 import net.crossly.models.sponsored.GetSponsoredAdReportResponse
 import net.crossly.models.listing.ListListingAdCampaignsResponse
 import net.crossly.models.listing.ListListingAdPlatformsResponse
+import net.crossly.models.marketplace.ListMarketplaceAdCampaignCandidatesResponse
+import net.crossly.models.marketplace.ListMarketplaceAdCampaignListingsResponse
+import net.crossly.models.marketplace.ListMarketplaceAdRulesResponse
+import net.crossly.models.marketplace.ListMarketplaceAdsResponse
 import net.crossly.models.sponsored.ListSponsoredAdBillingHistoryResponse
 import net.crossly.models.sponsored.ListSponsoredAdBillingStatementsResponse
 import net.crossly.models.sponsored.ListSponsoredAdBoostsResponse
 import net.crossly.models.sponsored.ListSponsoredAdCampaignsResponse
 import net.crossly.models.sponsored.ListSponsoredAdListingsResponse
+import net.crossly.models.common.MarketplaceAdRuleResponse
 import net.crossly.models.common.SponsoredAdCampaignResponse
 import net.crossly.models.common.SponsoredAdResponse
+import net.crossly.models.ad.UpdateAdOffsiteRequest
 import net.crossly.models.ad.UpdateAdOffsiteResponse
+import net.crossly.models.listing.UpdateListingAdCampaignRequest
+import net.crossly.models.listing.UpdateListingAdListingRateRequest
 import net.crossly.models.listing.UpdateListingAdListingRateResponse
+import net.crossly.models.marketplace.UpdateMarketplaceAdRuleRequest
+import net.crossly.models.sponsored.UpdateSponsoredAdBillingAutoTopupRequest
+import net.crossly.models.sponsored.UpdateSponsoredAdBoostRequest
 import net.crossly.models.sponsored.UpdateSponsoredAdBoostResponse
+import net.crossly.models.sponsored.UpdateSponsoredAdCampaignRequest
 
 import com.squareup.moshi.Json
 
@@ -77,6 +103,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Launch an offsite campaign for an item.
     * Creative is built from the structured fields you pass — title, condition as you recorded it, price, image. We generate no prose and invent no claims about condition or authenticity: an ad saying \&quot;mint\&quot; or \&quot;authenticated\&quot; when your listing says neither is a misrepresentation we authored and YOU would take the dispute for. Refuses with 403 when no ad network is wired, rather than returning a campaign that does not exist — a campaign row marked live with nothing behind it would read as spending your money when it is not.
+    * @param createAdOffsiteCampaignRequest  
     * @return CreateAdOffsiteCampaignResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -86,8 +113,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAdOffsiteCampaign() : CreateAdOffsiteCampaignResponse {
-        val localVarResponse = createAdOffsiteCampaignWithHttpInfo()
+    fun createAdOffsiteCampaign(createAdOffsiteCampaignRequest: CreateAdOffsiteCampaignRequest) : CreateAdOffsiteCampaignResponse {
+        val localVarResponse = createAdOffsiteCampaignWithHttpInfo(createAdOffsiteCampaignRequest = createAdOffsiteCampaignRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAdOffsiteCampaignResponse
@@ -107,16 +134,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Launch an offsite campaign for an item.
     * Creative is built from the structured fields you pass — title, condition as you recorded it, price, image. We generate no prose and invent no claims about condition or authenticity: an ad saying \&quot;mint\&quot; or \&quot;authenticated\&quot; when your listing says neither is a misrepresentation we authored and YOU would take the dispute for. Refuses with 403 when no ad network is wired, rather than returning a campaign that does not exist — a campaign row marked live with nothing behind it would read as spending your money when it is not.
+    * @param createAdOffsiteCampaignRequest  
     * @return ApiResponse<CreateAdOffsiteCampaignResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAdOffsiteCampaignWithHttpInfo() : ApiResponse<CreateAdOffsiteCampaignResponse?> {
-        val localVariableConfig = createAdOffsiteCampaignRequestConfig()
+    fun createAdOffsiteCampaignWithHttpInfo(createAdOffsiteCampaignRequest: CreateAdOffsiteCampaignRequest) : ApiResponse<CreateAdOffsiteCampaignResponse?> {
+        val localVariableConfig = createAdOffsiteCampaignRequestConfig(createAdOffsiteCampaignRequest = createAdOffsiteCampaignRequest)
 
-        return request<Unit, CreateAdOffsiteCampaignResponse>(
+        return request<CreateAdOffsiteCampaignRequest, CreateAdOffsiteCampaignResponse>(
             localVariableConfig
         )
     }
@@ -124,12 +152,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createAdOffsiteCampaign
     *
+    * @param createAdOffsiteCampaignRequest  
     * @return RequestConfig
     */
-    fun createAdOffsiteCampaignRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAdOffsiteCampaignRequestConfig(createAdOffsiteCampaignRequest: CreateAdOffsiteCampaignRequest) : RequestConfig<CreateAdOffsiteCampaignRequest> {
+        val localVariableBody = createAdOffsiteCampaignRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -211,6 +241,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Add listings to a campaign by master listing id: each listing&#39;s live row on &#x60;platform&#x60; joins campaignId (a Crossly campaign uuid, or the marketplace&#39;s campaign id). A listing not live there is its own failed result.
     * 
+    * @param createListingAdBulkAddRequest  
     * @return CreateListingAdBulkAddResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -220,8 +251,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingAdBulkAdd() : CreateListingAdBulkAddResponse {
-        val localVarResponse = createListingAdBulkAddWithHttpInfo()
+    fun createListingAdBulkAdd(createListingAdBulkAddRequest: CreateListingAdBulkAddRequest) : CreateListingAdBulkAddResponse {
+        val localVarResponse = createListingAdBulkAddWithHttpInfo(createListingAdBulkAddRequest = createListingAdBulkAddRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingAdBulkAddResponse
@@ -241,16 +272,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Add listings to a campaign by master listing id: each listing&#39;s live row on &#x60;platform&#x60; joins campaignId (a Crossly campaign uuid, or the marketplace&#39;s campaign id). A listing not live there is its own failed result.
     * 
+    * @param createListingAdBulkAddRequest  
     * @return ApiResponse<CreateListingAdBulkAddResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingAdBulkAddWithHttpInfo() : ApiResponse<CreateListingAdBulkAddResponse?> {
-        val localVariableConfig = createListingAdBulkAddRequestConfig()
+    fun createListingAdBulkAddWithHttpInfo(createListingAdBulkAddRequest: CreateListingAdBulkAddRequest) : ApiResponse<CreateListingAdBulkAddResponse?> {
+        val localVariableConfig = createListingAdBulkAddRequestConfig(createListingAdBulkAddRequest = createListingAdBulkAddRequest)
 
-        return request<Unit, CreateListingAdBulkAddResponse>(
+        return request<CreateListingAdBulkAddRequest, CreateListingAdBulkAddResponse>(
             localVariableConfig
         )
     }
@@ -258,12 +290,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createListingAdBulkAdd
     *
+    * @param createListingAdBulkAddRequest  
     * @return RequestConfig
     */
-    fun createListingAdBulkAddRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingAdBulkAddRequestConfig(createListingAdBulkAddRequest: CreateListingAdBulkAddRequest) : RequestConfig<CreateListingAdBulkAddRequest> {
+        val localVariableBody = createListingAdBulkAddRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -279,6 +313,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
     * 
     * @param platform  
+    * @param createListingAdCampaignRequest  
     * @return CreateListingAdCampaignResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -288,8 +323,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingAdCampaign(platform: kotlin.String) : CreateListingAdCampaignResponse {
-        val localVarResponse = createListingAdCampaignWithHttpInfo(platform = platform)
+    fun createListingAdCampaign(platform: kotlin.String, createListingAdCampaignRequest: CreateListingAdCampaignRequest) : CreateListingAdCampaignResponse {
+        val localVarResponse = createListingAdCampaignWithHttpInfo(platform = platform, createListingAdCampaignRequest = createListingAdCampaignRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingAdCampaignResponse
@@ -310,16 +345,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
     * 
     * @param platform  
+    * @param createListingAdCampaignRequest  
     * @return ApiResponse<CreateListingAdCampaignResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingAdCampaignWithHttpInfo(platform: kotlin.String) : ApiResponse<CreateListingAdCampaignResponse?> {
-        val localVariableConfig = createListingAdCampaignRequestConfig(platform = platform)
+    fun createListingAdCampaignWithHttpInfo(platform: kotlin.String, createListingAdCampaignRequest: CreateListingAdCampaignRequest) : ApiResponse<CreateListingAdCampaignResponse?> {
+        val localVariableConfig = createListingAdCampaignRequestConfig(platform = platform, createListingAdCampaignRequest = createListingAdCampaignRequest)
 
-        return request<Unit, CreateListingAdCampaignResponse>(
+        return request<CreateListingAdCampaignRequest, CreateListingAdCampaignResponse>(
             localVariableConfig
         )
     }
@@ -328,12 +364,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createListingAdCampaign
     *
     * @param platform  
+    * @param createListingAdCampaignRequest  
     * @return RequestConfig
     */
-    fun createListingAdCampaignRequestConfig(platform: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingAdCampaignRequestConfig(platform: kotlin.String, createListingAdCampaignRequest: CreateListingAdCampaignRequest) : RequestConfig<CreateListingAdCampaignRequest> {
+        val localVariableBody = createListingAdCampaignRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -350,6 +388,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param platform  
     * @param campaignId  
+    * @param createListingAdCampaignListingRequest  
     * @return CreateListingAdCampaignListingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -359,8 +398,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingAdCampaignListing(platform: kotlin.String, campaignId: kotlin.String) : CreateListingAdCampaignListingResponse {
-        val localVarResponse = createListingAdCampaignListingWithHttpInfo(platform = platform, campaignId = campaignId)
+    fun createListingAdCampaignListing(platform: kotlin.String, campaignId: kotlin.String, createListingAdCampaignListingRequest: CreateListingAdCampaignListingRequest) : CreateListingAdCampaignListingResponse {
+        val localVarResponse = createListingAdCampaignListingWithHttpInfo(platform = platform, campaignId = campaignId, createListingAdCampaignListingRequest = createListingAdCampaignListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingAdCampaignListingResponse
@@ -382,16 +421,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param platform  
     * @param campaignId  
+    * @param createListingAdCampaignListingRequest  
     * @return ApiResponse<CreateListingAdCampaignListingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingAdCampaignListingWithHttpInfo(platform: kotlin.String, campaignId: kotlin.String) : ApiResponse<CreateListingAdCampaignListingResponse?> {
-        val localVariableConfig = createListingAdCampaignListingRequestConfig(platform = platform, campaignId = campaignId)
+    fun createListingAdCampaignListingWithHttpInfo(platform: kotlin.String, campaignId: kotlin.String, createListingAdCampaignListingRequest: CreateListingAdCampaignListingRequest) : ApiResponse<CreateListingAdCampaignListingResponse?> {
+        val localVariableConfig = createListingAdCampaignListingRequestConfig(platform = platform, campaignId = campaignId, createListingAdCampaignListingRequest = createListingAdCampaignListingRequest)
 
-        return request<Unit, CreateListingAdCampaignListingResponse>(
+        return request<CreateListingAdCampaignListingRequest, CreateListingAdCampaignListingResponse>(
             localVariableConfig
         )
     }
@@ -401,12 +441,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     *
     * @param platform  
     * @param campaignId  
+    * @param createListingAdCampaignListingRequest  
     * @return RequestConfig
     */
-    fun createListingAdCampaignListingRequestConfig(platform: kotlin.String, campaignId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingAdCampaignListingRequestConfig(platform: kotlin.String, campaignId: kotlin.String, createListingAdCampaignListingRequest: CreateListingAdCampaignListingRequest) : RequestConfig<CreateListingAdCampaignListingRequest> {
+        val localVariableBody = createListingAdCampaignListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -423,6 +465,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param platform  
     * @param campaignId  
+    * @param createSponsoredAdBoostRemoveRequest  
     * @return CreateListingAdCampaignListingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -432,8 +475,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingAdCampaignListingRemove(platform: kotlin.String, campaignId: kotlin.String) : CreateListingAdCampaignListingResponse {
-        val localVarResponse = createListingAdCampaignListingRemoveWithHttpInfo(platform = platform, campaignId = campaignId)
+    fun createListingAdCampaignListingRemove(platform: kotlin.String, campaignId: kotlin.String, createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest) : CreateListingAdCampaignListingResponse {
+        val localVarResponse = createListingAdCampaignListingRemoveWithHttpInfo(platform = platform, campaignId = campaignId, createSponsoredAdBoostRemoveRequest = createSponsoredAdBoostRemoveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingAdCampaignListingResponse
@@ -455,16 +498,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param platform  
     * @param campaignId  
+    * @param createSponsoredAdBoostRemoveRequest  
     * @return ApiResponse<CreateListingAdCampaignListingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingAdCampaignListingRemoveWithHttpInfo(platform: kotlin.String, campaignId: kotlin.String) : ApiResponse<CreateListingAdCampaignListingResponse?> {
-        val localVariableConfig = createListingAdCampaignListingRemoveRequestConfig(platform = platform, campaignId = campaignId)
+    fun createListingAdCampaignListingRemoveWithHttpInfo(platform: kotlin.String, campaignId: kotlin.String, createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest) : ApiResponse<CreateListingAdCampaignListingResponse?> {
+        val localVariableConfig = createListingAdCampaignListingRemoveRequestConfig(platform = platform, campaignId = campaignId, createSponsoredAdBoostRemoveRequest = createSponsoredAdBoostRemoveRequest)
 
-        return request<Unit, CreateListingAdCampaignListingResponse>(
+        return request<CreateSponsoredAdBoostRemoveRequest, CreateListingAdCampaignListingResponse>(
             localVariableConfig
         )
     }
@@ -474,12 +518,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     *
     * @param platform  
     * @param campaignId  
+    * @param createSponsoredAdBoostRemoveRequest  
     * @return RequestConfig
     */
-    fun createListingAdCampaignListingRemoveRequestConfig(platform: kotlin.String, campaignId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingAdCampaignListingRemoveRequestConfig(platform: kotlin.String, campaignId: kotlin.String, createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest) : RequestConfig<CreateSponsoredAdBoostRemoveRequest> {
+        val localVariableBody = createSponsoredAdBoostRemoveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -492,8 +538,231 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+    * Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+    * 
+    * @param platform  
+    * @param campaignId  
+    * @param createMarketplaceAdCampaignEnrolRequest  
+    * @return CreateMarketplaceAdCampaignEnrolResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createMarketplaceAdCampaignEnrol(platform: kotlin.String, campaignId: kotlin.String, createMarketplaceAdCampaignEnrolRequest: CreateMarketplaceAdCampaignEnrolRequest) : CreateMarketplaceAdCampaignEnrolResponse {
+        val localVarResponse = createMarketplaceAdCampaignEnrolWithHttpInfo(platform = platform, campaignId = campaignId, createMarketplaceAdCampaignEnrolRequest = createMarketplaceAdCampaignEnrolRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMarketplaceAdCampaignEnrolResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+    * 
+    * @param platform  
+    * @param campaignId  
+    * @param createMarketplaceAdCampaignEnrolRequest  
+    * @return ApiResponse<CreateMarketplaceAdCampaignEnrolResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createMarketplaceAdCampaignEnrolWithHttpInfo(platform: kotlin.String, campaignId: kotlin.String, createMarketplaceAdCampaignEnrolRequest: CreateMarketplaceAdCampaignEnrolRequest) : ApiResponse<CreateMarketplaceAdCampaignEnrolResponse?> {
+        val localVariableConfig = createMarketplaceAdCampaignEnrolRequestConfig(platform = platform, campaignId = campaignId, createMarketplaceAdCampaignEnrolRequest = createMarketplaceAdCampaignEnrolRequest)
+
+        return request<CreateMarketplaceAdCampaignEnrolRequest, CreateMarketplaceAdCampaignEnrolResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createMarketplaceAdCampaignEnrol
+    *
+    * @param platform  
+    * @param campaignId  
+    * @param createMarketplaceAdCampaignEnrolRequest  
+    * @return RequestConfig
+    */
+    fun createMarketplaceAdCampaignEnrolRequestConfig(platform: kotlin.String, campaignId: kotlin.String, createMarketplaceAdCampaignEnrolRequest: CreateMarketplaceAdCampaignEnrolRequest) : RequestConfig<CreateMarketplaceAdCampaignEnrolRequest> {
+        val localVariableBody = createMarketplaceAdCampaignEnrolRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/marketplace-ads/{platform}/campaigns/{campaignId}/enrol".replace("{"+"platform"+"}", "$platform").replace("{"+"campaignId"+"}", "$campaignId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+    * 
+    * @param createMarketplaceAdRuleRequest  
+    * @return MarketplaceAdRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createMarketplaceAdRule(createMarketplaceAdRuleRequest: CreateMarketplaceAdRuleRequest) : MarketplaceAdRuleResponse {
+        val localVarResponse = createMarketplaceAdRuleWithHttpInfo(createMarketplaceAdRuleRequest = createMarketplaceAdRuleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as MarketplaceAdRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+    * 
+    * @param createMarketplaceAdRuleRequest  
+    * @return ApiResponse<MarketplaceAdRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createMarketplaceAdRuleWithHttpInfo(createMarketplaceAdRuleRequest: CreateMarketplaceAdRuleRequest) : ApiResponse<MarketplaceAdRuleResponse?> {
+        val localVariableConfig = createMarketplaceAdRuleRequestConfig(createMarketplaceAdRuleRequest = createMarketplaceAdRuleRequest)
+
+        return request<CreateMarketplaceAdRuleRequest, MarketplaceAdRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createMarketplaceAdRule
+    *
+    * @param createMarketplaceAdRuleRequest  
+    * @return RequestConfig
+    */
+    fun createMarketplaceAdRuleRequestConfig(createMarketplaceAdRuleRequest: CreateMarketplaceAdRuleRequest) : RequestConfig<CreateMarketplaceAdRuleRequest> {
+        val localVariableBody = createMarketplaceAdRuleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/marketplace-ads/rules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Run an auto-enrol rule now. dryRun&#x3D;true returns the plan (create / remove / skip with the reason) and changes nothing.
+    * 
+    * @param id  
+    * @param createMarketplaceAdRuleRunRequest  (optional)
+    * @return CreateMarketplaceAdRuleRunResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createMarketplaceAdRuleRun(id: kotlin.String, createMarketplaceAdRuleRunRequest: CreateMarketplaceAdRuleRunRequest? = null) : CreateMarketplaceAdRuleRunResponse {
+        val localVarResponse = createMarketplaceAdRuleRunWithHttpInfo(id = id, createMarketplaceAdRuleRunRequest = createMarketplaceAdRuleRunRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMarketplaceAdRuleRunResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Run an auto-enrol rule now. dryRun&#x3D;true returns the plan (create / remove / skip with the reason) and changes nothing.
+    * 
+    * @param id  
+    * @param createMarketplaceAdRuleRunRequest  (optional)
+    * @return ApiResponse<CreateMarketplaceAdRuleRunResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createMarketplaceAdRuleRunWithHttpInfo(id: kotlin.String, createMarketplaceAdRuleRunRequest: CreateMarketplaceAdRuleRunRequest? = null) : ApiResponse<CreateMarketplaceAdRuleRunResponse?> {
+        val localVariableConfig = createMarketplaceAdRuleRunRequestConfig(id = id, createMarketplaceAdRuleRunRequest = createMarketplaceAdRuleRunRequest)
+
+        return request<CreateMarketplaceAdRuleRunRequest, CreateMarketplaceAdRuleRunResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createMarketplaceAdRuleRun
+    *
+    * @param id  
+    * @param createMarketplaceAdRuleRunRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createMarketplaceAdRuleRunRequestConfig(id: kotlin.String, createMarketplaceAdRuleRunRequest: CreateMarketplaceAdRuleRunRequest? = null) : RequestConfig<CreateMarketplaceAdRuleRunRequest> {
+        val localVariableBody = createMarketplaceAdRuleRunRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/marketplace-ads/rules/{id}/run".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
     * 
+    * @param createSponsoredAdBillingTopupLinkRequest  
     * @return CreateSponsoredAdBillingTopupLinkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -503,8 +772,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSponsoredAdBillingTopupLink() : CreateSponsoredAdBillingTopupLinkResponse {
-        val localVarResponse = createSponsoredAdBillingTopupLinkWithHttpInfo()
+    fun createSponsoredAdBillingTopupLink(createSponsoredAdBillingTopupLinkRequest: CreateSponsoredAdBillingTopupLinkRequest) : CreateSponsoredAdBillingTopupLinkResponse {
+        val localVarResponse = createSponsoredAdBillingTopupLinkWithHttpInfo(createSponsoredAdBillingTopupLinkRequest = createSponsoredAdBillingTopupLinkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateSponsoredAdBillingTopupLinkResponse
@@ -524,16 +793,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
     * 
+    * @param createSponsoredAdBillingTopupLinkRequest  
     * @return ApiResponse<CreateSponsoredAdBillingTopupLinkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSponsoredAdBillingTopupLinkWithHttpInfo() : ApiResponse<CreateSponsoredAdBillingTopupLinkResponse?> {
-        val localVariableConfig = createSponsoredAdBillingTopupLinkRequestConfig()
+    fun createSponsoredAdBillingTopupLinkWithHttpInfo(createSponsoredAdBillingTopupLinkRequest: CreateSponsoredAdBillingTopupLinkRequest) : ApiResponse<CreateSponsoredAdBillingTopupLinkResponse?> {
+        val localVariableConfig = createSponsoredAdBillingTopupLinkRequestConfig(createSponsoredAdBillingTopupLinkRequest = createSponsoredAdBillingTopupLinkRequest)
 
-        return request<Unit, CreateSponsoredAdBillingTopupLinkResponse>(
+        return request<CreateSponsoredAdBillingTopupLinkRequest, CreateSponsoredAdBillingTopupLinkResponse>(
             localVariableConfig
         )
     }
@@ -541,12 +811,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createSponsoredAdBillingTopupLink
     *
+    * @param createSponsoredAdBillingTopupLinkRequest  
     * @return RequestConfig
     */
-    fun createSponsoredAdBillingTopupLinkRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSponsoredAdBillingTopupLinkRequestConfig(createSponsoredAdBillingTopupLinkRequest: CreateSponsoredAdBillingTopupLinkRequest) : RequestConfig<CreateSponsoredAdBillingTopupLinkRequest> {
+        val localVariableBody = createSponsoredAdBillingTopupLinkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -561,6 +833,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Stop boosting listings in bulk.
     * 
+    * @param createSponsoredAdBoostRemoveRequest  
     * @return CreateSponsoredAdBoostRemoveResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -570,8 +843,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSponsoredAdBoostRemove() : CreateSponsoredAdBoostRemoveResponse {
-        val localVarResponse = createSponsoredAdBoostRemoveWithHttpInfo()
+    fun createSponsoredAdBoostRemove(createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest) : CreateSponsoredAdBoostRemoveResponse {
+        val localVarResponse = createSponsoredAdBoostRemoveWithHttpInfo(createSponsoredAdBoostRemoveRequest = createSponsoredAdBoostRemoveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateSponsoredAdBoostRemoveResponse
@@ -591,16 +864,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Stop boosting listings in bulk.
     * 
+    * @param createSponsoredAdBoostRemoveRequest  
     * @return ApiResponse<CreateSponsoredAdBoostRemoveResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSponsoredAdBoostRemoveWithHttpInfo() : ApiResponse<CreateSponsoredAdBoostRemoveResponse?> {
-        val localVariableConfig = createSponsoredAdBoostRemoveRequestConfig()
+    fun createSponsoredAdBoostRemoveWithHttpInfo(createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest) : ApiResponse<CreateSponsoredAdBoostRemoveResponse?> {
+        val localVariableConfig = createSponsoredAdBoostRemoveRequestConfig(createSponsoredAdBoostRemoveRequest = createSponsoredAdBoostRemoveRequest)
 
-        return request<Unit, CreateSponsoredAdBoostRemoveResponse>(
+        return request<CreateSponsoredAdBoostRemoveRequest, CreateSponsoredAdBoostRemoveResponse>(
             localVariableConfig
         )
     }
@@ -608,12 +882,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createSponsoredAdBoostRemove
     *
+    * @param createSponsoredAdBoostRemoveRequest  
     * @return RequestConfig
     */
-    fun createSponsoredAdBoostRemoveRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSponsoredAdBoostRemoveRequestConfig(createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest) : RequestConfig<CreateSponsoredAdBoostRemoveRequest> {
+        val localVariableBody = createSponsoredAdBoostRemoveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -628,6 +904,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \&quot;auto\&quot;), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \&quot;wholesale_catalog\&quot; + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
     * 
+    * @param createSponsoredAdCampaignRequest  
     * @return SponsoredAdCampaignResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -637,8 +914,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSponsoredAdCampaign() : SponsoredAdCampaignResponse {
-        val localVarResponse = createSponsoredAdCampaignWithHttpInfo()
+    fun createSponsoredAdCampaign(createSponsoredAdCampaignRequest: CreateSponsoredAdCampaignRequest) : SponsoredAdCampaignResponse {
+        val localVarResponse = createSponsoredAdCampaignWithHttpInfo(createSponsoredAdCampaignRequest = createSponsoredAdCampaignRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as SponsoredAdCampaignResponse
@@ -658,16 +935,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \&quot;auto\&quot;), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \&quot;wholesale_catalog\&quot; + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
     * 
+    * @param createSponsoredAdCampaignRequest  
     * @return ApiResponse<SponsoredAdCampaignResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSponsoredAdCampaignWithHttpInfo() : ApiResponse<SponsoredAdCampaignResponse?> {
-        val localVariableConfig = createSponsoredAdCampaignRequestConfig()
+    fun createSponsoredAdCampaignWithHttpInfo(createSponsoredAdCampaignRequest: CreateSponsoredAdCampaignRequest) : ApiResponse<SponsoredAdCampaignResponse?> {
+        val localVariableConfig = createSponsoredAdCampaignRequestConfig(createSponsoredAdCampaignRequest = createSponsoredAdCampaignRequest)
 
-        return request<Unit, SponsoredAdCampaignResponse>(
+        return request<CreateSponsoredAdCampaignRequest, SponsoredAdCampaignResponse>(
             localVariableConfig
         )
     }
@@ -675,12 +953,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createSponsoredAdCampaign
     *
+    * @param createSponsoredAdCampaignRequest  
     * @return RequestConfig
     */
-    fun createSponsoredAdCampaignRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSponsoredAdCampaignRequestConfig(createSponsoredAdCampaignRequest: CreateSponsoredAdCampaignRequest) : RequestConfig<CreateSponsoredAdCampaignRequest> {
+        val localVariableBody = createSponsoredAdCampaignRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -833,6 +1113,76 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+    * Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+    * 
+    * @param id  
+    * @return DeleteStoryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteMarketplaceAdRule(id: kotlin.String) : DeleteStoryResponse {
+        val localVarResponse = deleteMarketplaceAdRuleWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteStoryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteStoryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteMarketplaceAdRuleWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteStoryResponse?> {
+        val localVariableConfig = deleteMarketplaceAdRuleRequestConfig(id = id)
+
+        return request<Unit, DeleteStoryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteMarketplaceAdRule
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteMarketplaceAdRuleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/marketplace-ads/rules/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Your offsite-ads opt-in and its terms.
     * Offsite ads spend your CBX advertising budget on external networks — Google, Meta and similar — at our discretion. Your item gets promoted, and the traffic lands on Crossly. OFF unless you turn it on, and there is no path that enables it on your behalf. Media is passed through AT COST with a separate, disclosed management fee, so you can always see how much of your budget reached the auction. &#x60;minReturnBps&#x60; is a STOP, not a guarantee: below it, offsite spend auto-pauses and the rest of your budget reverts to on-platform placement. Nobody can honestly promise ad performance; what we can promise is that it stops.
     * @return GetAdOffsiteResponse
@@ -900,8 +1250,22 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter network
+     */
+     enum class Network_getAdOffsiteEligibility(val value: kotlin.String) {
+         @Json(name = "google") GOOGLE("google"),
+         @Json(name = "tiktok") TIKTOK("tiktok"),
+         @Json(name = "reddit") REDDIT("reddit"),
+         @Json(name = "meta") META("meta"),
+         @Json(name = "pinterest") PINTEREST("pinterest"),
+         ;
+     }
+
+    /**
     * Whether an item can run offsite, and why not.
     * Reasons: &#x60;not_opted_in&#x60;, &#x60;auto_paused&#x60;, &#x60;network_not_allowed&#x60;, &#x60;category_not_allowlisted&#x60;, &#x60;no_adapter&#x60;, &#x60;no_budget&#x60;. The category check is an ALLOWLIST, so an unclassified category is not eligible. That is not bureaucracy: ad networks suspend the ACCOUNT over a prohibited item, and the account is one shared resource across every merchant using this — so one listing could take offsite ads away from all of them. A blocklist would fail open on the first category nobody thought of.
+    * @param network  
+    * @param category  
     * @return GetAdOffsiteEligibilityResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -911,8 +1275,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAdOffsiteEligibility() : GetAdOffsiteEligibilityResponse {
-        val localVarResponse = getAdOffsiteEligibilityWithHttpInfo()
+    fun getAdOffsiteEligibility(network: Network_getAdOffsiteEligibility, category: kotlin.String) : GetAdOffsiteEligibilityResponse {
+        val localVarResponse = getAdOffsiteEligibilityWithHttpInfo(network = network, category = category)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetAdOffsiteEligibilityResponse
@@ -932,14 +1296,16 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Whether an item can run offsite, and why not.
     * Reasons: &#x60;not_opted_in&#x60;, &#x60;auto_paused&#x60;, &#x60;network_not_allowed&#x60;, &#x60;category_not_allowlisted&#x60;, &#x60;no_adapter&#x60;, &#x60;no_budget&#x60;. The category check is an ALLOWLIST, so an unclassified category is not eligible. That is not bureaucracy: ad networks suspend the ACCOUNT over a prohibited item, and the account is one shared resource across every merchant using this — so one listing could take offsite ads away from all of them. A blocklist would fail open on the first category nobody thought of.
+    * @param network  
+    * @param category  
     * @return ApiResponse<GetAdOffsiteEligibilityResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getAdOffsiteEligibilityWithHttpInfo() : ApiResponse<GetAdOffsiteEligibilityResponse?> {
-        val localVariableConfig = getAdOffsiteEligibilityRequestConfig()
+    fun getAdOffsiteEligibilityWithHttpInfo(network: Network_getAdOffsiteEligibility, category: kotlin.String) : ApiResponse<GetAdOffsiteEligibilityResponse?> {
+        val localVariableConfig = getAdOffsiteEligibilityRequestConfig(network = network, category = category)
 
         return request<Unit, GetAdOffsiteEligibilityResponse>(
             localVariableConfig
@@ -949,11 +1315,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation getAdOffsiteEligibility
     *
+    * @param network  
+    * @param category  
     * @return RequestConfig
     */
-    fun getAdOffsiteEligibilityRequestConfig() : RequestConfig<Unit> {
+    fun getAdOffsiteEligibilityRequestConfig(network: Network_getAdOffsiteEligibility, category: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("network", listOf(network.toString()))
+                put("category", listOf(category.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1104,8 +1476,152 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+    * One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+    * 
+    * @param platform  
+    * @param campaignId  
+    * @return GetMarketplaceAdCampaignResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getMarketplaceAdCampaign(platform: kotlin.String, campaignId: kotlin.String) : GetMarketplaceAdCampaignResponse {
+        val localVarResponse = getMarketplaceAdCampaignWithHttpInfo(platform = platform, campaignId = campaignId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetMarketplaceAdCampaignResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+    * 
+    * @param platform  
+    * @param campaignId  
+    * @return ApiResponse<GetMarketplaceAdCampaignResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getMarketplaceAdCampaignWithHttpInfo(platform: kotlin.String, campaignId: kotlin.String) : ApiResponse<GetMarketplaceAdCampaignResponse?> {
+        val localVariableConfig = getMarketplaceAdCampaignRequestConfig(platform = platform, campaignId = campaignId)
+
+        return request<Unit, GetMarketplaceAdCampaignResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getMarketplaceAdCampaign
+    *
+    * @param platform  
+    * @param campaignId  
+    * @return RequestConfig
+    */
+    fun getMarketplaceAdCampaignRequestConfig(platform: kotlin.String, campaignId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/marketplace-ads/{platform}/campaigns/{campaignId}".replace("{"+"platform"+"}", "$platform").replace("{"+"campaignId"+"}", "$campaignId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One auto-enrol rule.
+    * 
+    * @param id  
+    * @return MarketplaceAdRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getMarketplaceAdRule(id: kotlin.String) : MarketplaceAdRuleResponse {
+        val localVarResponse = getMarketplaceAdRuleWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as MarketplaceAdRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One auto-enrol rule.
+    * 
+    * @param id  
+    * @return ApiResponse<MarketplaceAdRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getMarketplaceAdRuleWithHttpInfo(id: kotlin.String) : ApiResponse<MarketplaceAdRuleResponse?> {
+        val localVariableConfig = getMarketplaceAdRuleRequestConfig(id = id)
+
+        return request<Unit, MarketplaceAdRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getMarketplaceAdRule
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getMarketplaceAdRuleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/marketplace-ads/rules/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
     * 
+    * @param refresh  (optional)
     * @return GetSponsoredAdBillingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1115,8 +1631,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getSponsoredAdBilling() : GetSponsoredAdBillingResponse {
-        val localVarResponse = getSponsoredAdBillingWithHttpInfo()
+    fun getSponsoredAdBilling(refresh: kotlin.Boolean? = null) : GetSponsoredAdBillingResponse {
+        val localVarResponse = getSponsoredAdBillingWithHttpInfo(refresh = refresh)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetSponsoredAdBillingResponse
@@ -1136,14 +1652,15 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
     * 
+    * @param refresh  (optional)
     * @return ApiResponse<GetSponsoredAdBillingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getSponsoredAdBillingWithHttpInfo() : ApiResponse<GetSponsoredAdBillingResponse?> {
-        val localVariableConfig = getSponsoredAdBillingRequestConfig()
+    fun getSponsoredAdBillingWithHttpInfo(refresh: kotlin.Boolean? = null) : ApiResponse<GetSponsoredAdBillingResponse?> {
+        val localVariableConfig = getSponsoredAdBillingRequestConfig(refresh = refresh)
 
         return request<Unit, GetSponsoredAdBillingResponse>(
             localVariableConfig
@@ -1153,11 +1670,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation getSponsoredAdBilling
     *
+    * @param refresh  (optional)
     * @return RequestConfig
     */
-    fun getSponsoredAdBillingRequestConfig() : RequestConfig<Unit> {
+    fun getSponsoredAdBillingRequestConfig(refresh: kotlin.Boolean? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (refresh != null) {
+                    put("refresh", listOf(refresh.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1384,6 +1907,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has &#x60;catalogs&#x60;: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
     * 
     * @param id  
+    * @param from  (optional)
+    * @param to  (optional)
     * @return SponsoredAdCampaignResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1393,8 +1918,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getSponsoredAdCampaign(id: kotlin.String) : SponsoredAdCampaignResponse {
-        val localVarResponse = getSponsoredAdCampaignWithHttpInfo(id = id)
+    fun getSponsoredAdCampaign(id: kotlin.String, from: kotlin.String? = null, to: kotlin.String? = null) : SponsoredAdCampaignResponse {
+        val localVarResponse = getSponsoredAdCampaignWithHttpInfo(id = id, from = from, to = to)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as SponsoredAdCampaignResponse
@@ -1415,14 +1940,16 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has &#x60;catalogs&#x60;: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
     * 
     * @param id  
+    * @param from  (optional)
+    * @param to  (optional)
     * @return ApiResponse<SponsoredAdCampaignResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getSponsoredAdCampaignWithHttpInfo(id: kotlin.String) : ApiResponse<SponsoredAdCampaignResponse?> {
-        val localVariableConfig = getSponsoredAdCampaignRequestConfig(id = id)
+    fun getSponsoredAdCampaignWithHttpInfo(id: kotlin.String, from: kotlin.String? = null, to: kotlin.String? = null) : ApiResponse<SponsoredAdCampaignResponse?> {
+        val localVariableConfig = getSponsoredAdCampaignRequestConfig(id = id, from = from, to = to)
 
         return request<Unit, SponsoredAdCampaignResponse>(
             localVariableConfig
@@ -1433,11 +1960,21 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation getSponsoredAdCampaign
     *
     * @param id  
+    * @param from  (optional)
+    * @param to  (optional)
     * @return RequestConfig
     */
-    fun getSponsoredAdCampaignRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+    fun getSponsoredAdCampaignRequestConfig(id: kotlin.String, from: kotlin.String? = null, to: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (to != null) {
+                    put("to", listOf(to.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1453,6 +1990,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh&#x3D;true re-reads CBX.
     * 
+    * @param refresh  (optional)
     * @return GetSponsoredAdFundResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1462,8 +2000,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getSponsoredAdFund() : GetSponsoredAdFundResponse {
-        val localVarResponse = getSponsoredAdFundWithHttpInfo()
+    fun getSponsoredAdFund(refresh: kotlin.Boolean? = null) : GetSponsoredAdFundResponse {
+        val localVarResponse = getSponsoredAdFundWithHttpInfo(refresh = refresh)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetSponsoredAdFundResponse
@@ -1483,14 +2021,15 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh&#x3D;true re-reads CBX.
     * 
+    * @param refresh  (optional)
     * @return ApiResponse<GetSponsoredAdFundResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getSponsoredAdFundWithHttpInfo() : ApiResponse<GetSponsoredAdFundResponse?> {
-        val localVariableConfig = getSponsoredAdFundRequestConfig()
+    fun getSponsoredAdFundWithHttpInfo(refresh: kotlin.Boolean? = null) : ApiResponse<GetSponsoredAdFundResponse?> {
+        val localVariableConfig = getSponsoredAdFundRequestConfig(refresh = refresh)
 
         return request<Unit, GetSponsoredAdFundResponse>(
             localVariableConfig
@@ -1500,11 +2039,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation getSponsoredAdFund
     *
+    * @param refresh  (optional)
     * @return RequestConfig
     */
-    fun getSponsoredAdFundRequestConfig() : RequestConfig<Unit> {
+    fun getSponsoredAdFundRequestConfig(refresh: kotlin.Boolean? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (refresh != null) {
+                    put("refresh", listOf(refresh.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1520,6 +2065,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and &#x60;catalogs&#x60;, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
     * 
+    * @param from  (optional)
+    * @param to  (optional)
     * @return GetSponsoredAdReportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1529,8 +2076,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getSponsoredAdReport() : GetSponsoredAdReportResponse {
-        val localVarResponse = getSponsoredAdReportWithHttpInfo()
+    fun getSponsoredAdReport(from: kotlin.String? = null, to: kotlin.String? = null) : GetSponsoredAdReportResponse {
+        val localVarResponse = getSponsoredAdReportWithHttpInfo(from = from, to = to)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetSponsoredAdReportResponse
@@ -1550,14 +2097,16 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and &#x60;catalogs&#x60;, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
     * 
+    * @param from  (optional)
+    * @param to  (optional)
     * @return ApiResponse<GetSponsoredAdReportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getSponsoredAdReportWithHttpInfo() : ApiResponse<GetSponsoredAdReportResponse?> {
-        val localVariableConfig = getSponsoredAdReportRequestConfig()
+    fun getSponsoredAdReportWithHttpInfo(from: kotlin.String? = null, to: kotlin.String? = null) : ApiResponse<GetSponsoredAdReportResponse?> {
+        val localVariableConfig = getSponsoredAdReportRequestConfig(from = from, to = to)
 
         return request<Unit, GetSponsoredAdReportResponse>(
             localVariableConfig
@@ -1567,11 +2116,21 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation getSponsoredAdReport
     *
+    * @param from  (optional)
+    * @param to  (optional)
     * @return RequestConfig
     */
-    fun getSponsoredAdReportRequestConfig() : RequestConfig<Unit> {
+    fun getSponsoredAdReportRequestConfig(from: kotlin.String? = null, to: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (to != null) {
+                    put("to", listOf(to.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1652,9 +2211,21 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter refresh
+     */
+     enum class Refresh_listListingAdCampaigns(val value: kotlin.String) {
+         @Json(name = "0") _0("0"),
+         @Json(name = "1") _1("1"),
+         @Json(name = "true") TRUE("true"),
+         @Json(name = "false") FALSE("false"),
+         ;
+     }
+
+    /**
     * Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
     * 
     * @param platform  
+    * @param refresh  (optional)
     * @return ListListingAdCampaignsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1664,8 +2235,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listListingAdCampaigns(platform: kotlin.String) : ListListingAdCampaignsResponse {
-        val localVarResponse = listListingAdCampaignsWithHttpInfo(platform = platform)
+    fun listListingAdCampaigns(platform: kotlin.String, refresh: Refresh_listListingAdCampaigns? = null) : ListListingAdCampaignsResponse {
+        val localVarResponse = listListingAdCampaignsWithHttpInfo(platform = platform, refresh = refresh)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingAdCampaignsResponse
@@ -1686,14 +2257,15 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
     * 
     * @param platform  
+    * @param refresh  (optional)
     * @return ApiResponse<ListListingAdCampaignsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listListingAdCampaignsWithHttpInfo(platform: kotlin.String) : ApiResponse<ListListingAdCampaignsResponse?> {
-        val localVariableConfig = listListingAdCampaignsRequestConfig(platform = platform)
+    fun listListingAdCampaignsWithHttpInfo(platform: kotlin.String, refresh: Refresh_listListingAdCampaigns? = null) : ApiResponse<ListListingAdCampaignsResponse?> {
+        val localVariableConfig = listListingAdCampaignsRequestConfig(platform = platform, refresh = refresh)
 
         return request<Unit, ListListingAdCampaignsResponse>(
             localVariableConfig
@@ -1704,11 +2276,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation listListingAdCampaigns
     *
     * @param platform  
+    * @param refresh  (optional)
     * @return RequestConfig
     */
-    fun listListingAdCampaignsRequestConfig(platform: kotlin.String) : RequestConfig<Unit> {
+    fun listListingAdCampaignsRequestConfig(platform: kotlin.String, refresh: Refresh_listListingAdCampaigns? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (refresh != null) {
+                    put("refresh", listOf(refresh.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1789,8 +2367,444 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+    * Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+    * 
+    * @param platform  
+    * @param campaignId  
+    * @param q  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ListMarketplaceAdCampaignCandidatesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listMarketplaceAdCampaignCandidates(platform: kotlin.String, campaignId: kotlin.String, q: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListMarketplaceAdCampaignCandidatesResponse {
+        val localVarResponse = listMarketplaceAdCampaignCandidatesWithHttpInfo(platform = platform, campaignId = campaignId, q = q, page = page, pageSize = pageSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListMarketplaceAdCampaignCandidatesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+    * 
+    * @param platform  
+    * @param campaignId  
+    * @param q  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ApiResponse<ListMarketplaceAdCampaignCandidatesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listMarketplaceAdCampaignCandidatesWithHttpInfo(platform: kotlin.String, campaignId: kotlin.String, q: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListMarketplaceAdCampaignCandidatesResponse?> {
+        val localVariableConfig = listMarketplaceAdCampaignCandidatesRequestConfig(platform = platform, campaignId = campaignId, q = q, page = page, pageSize = pageSize)
+
+        return request<Unit, ListMarketplaceAdCampaignCandidatesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listMarketplaceAdCampaignCandidates
+    *
+    * @param platform  
+    * @param campaignId  
+    * @param q  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return RequestConfig
+    */
+    fun listMarketplaceAdCampaignCandidatesRequestConfig(platform: kotlin.String, campaignId: kotlin.String, q: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/marketplace-ads/{platform}/campaigns/{campaignId}/candidates".replace("{"+"platform"+"}", "$platform").replace("{"+"campaignId"+"}", "$campaignId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listMarketplaceAdCampaignListings(val value: kotlin.String) {
+         @Json(name = "live") LIVE("live"),
+         @Json(name = "paused") PAUSED("paused"),
+         @Json(name = "pending") PENDING("pending"),
+         @Json(name = "failed") FAILED("failed"),
+         @Json(name = "rejected") REJECTED("rejected"),
+         ;
+     }
+
+    /**
+    * A marketplace campaign&#39;s enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+    * 
+    * @param platform  
+    * @param campaignId  
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ListMarketplaceAdCampaignListingsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listMarketplaceAdCampaignListings(platform: kotlin.String, campaignId: kotlin.String, q: kotlin.String? = null, status: Status_listMarketplaceAdCampaignListings? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListMarketplaceAdCampaignListingsResponse {
+        val localVarResponse = listMarketplaceAdCampaignListingsWithHttpInfo(platform = platform, campaignId = campaignId, q = q, status = status, page = page, pageSize = pageSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListMarketplaceAdCampaignListingsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A marketplace campaign&#39;s enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+    * 
+    * @param platform  
+    * @param campaignId  
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ApiResponse<ListMarketplaceAdCampaignListingsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listMarketplaceAdCampaignListingsWithHttpInfo(platform: kotlin.String, campaignId: kotlin.String, q: kotlin.String? = null, status: Status_listMarketplaceAdCampaignListings? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListMarketplaceAdCampaignListingsResponse?> {
+        val localVariableConfig = listMarketplaceAdCampaignListingsRequestConfig(platform = platform, campaignId = campaignId, q = q, status = status, page = page, pageSize = pageSize)
+
+        return request<Unit, ListMarketplaceAdCampaignListingsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listMarketplaceAdCampaignListings
+    *
+    * @param platform  
+    * @param campaignId  
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return RequestConfig
+    */
+    fun listMarketplaceAdCampaignListingsRequestConfig(platform: kotlin.String, campaignId: kotlin.String, q: kotlin.String? = null, status: Status_listMarketplaceAdCampaignListings? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/marketplace-ads/{platform}/campaigns/{campaignId}/listings".replace("{"+"platform"+"}", "$platform").replace("{"+"campaignId"+"}", "$campaignId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The store&#39;s auto-enrol rules for marketplace campaigns, with each one&#39;s last run.
+    * 
+    * @return ListMarketplaceAdRulesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listMarketplaceAdRules() : ListMarketplaceAdRulesResponse {
+        val localVarResponse = listMarketplaceAdRulesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListMarketplaceAdRulesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s auto-enrol rules for marketplace campaigns, with each one&#39;s last run.
+    * 
+    * @return ApiResponse<ListMarketplaceAdRulesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listMarketplaceAdRulesWithHttpInfo() : ApiResponse<ListMarketplaceAdRulesResponse?> {
+        val localVariableConfig = listMarketplaceAdRulesRequestConfig()
+
+        return request<Unit, ListMarketplaceAdRulesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listMarketplaceAdRules
+    *
+    * @return RequestConfig
+    */
+    fun listMarketplaceAdRulesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/marketplace-ads/rules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listMarketplaceAds(val value: kotlin.String) {
+         @Json(name = "paused") PAUSED("paused"),
+         @Json(name = "running") RUNNING("running"),
+         @Json(name = "other") OTHER("other"),
+         @Json(name = "ended") ENDED("ended"),
+         ;
+     }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class Sort_listMarketplaceAds(val value: kotlin.String) {
+         @Json(name = "name") NAME("name"),
+         @Json(name = "sales") SALES("sales"),
+         @Json(name = "listings") LISTINGS("listings"),
+         @Json(name = "platform") PLATFORM("platform"),
+         ;
+     }
+
+    /**
+     * enum for parameter refresh
+     */
+     enum class Refresh_listMarketplaceAds(val value: kotlin.String) {
+         @Json(name = "0") _0("0"),
+         @Json(name = "1") _1("1"),
+         @Json(name = "true") TRUE("true"),
+         @Json(name = "false") FALSE("false"),
+         ;
+     }
+
+    /**
+    * Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over &#x60;days&#x60;. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+    * 
+    * @param q  (optional)
+    * @param platform  (optional)
+    * @param status  (optional)
+    * @param sort  (optional)
+    * @param days Attribution window for sales while promoted, in days. (optional)
+    * @param refresh  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ListMarketplaceAdsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listMarketplaceAds(q: kotlin.String? = null, platform: kotlin.String? = null, status: Status_listMarketplaceAds? = null, sort: Sort_listMarketplaceAds? = null, days: java.math.BigDecimal? = null, refresh: Refresh_listMarketplaceAds? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListMarketplaceAdsResponse {
+        val localVarResponse = listMarketplaceAdsWithHttpInfo(q = q, platform = platform, status = status, sort = sort, days = days, refresh = refresh, page = page, pageSize = pageSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListMarketplaceAdsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over &#x60;days&#x60;. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+    * 
+    * @param q  (optional)
+    * @param platform  (optional)
+    * @param status  (optional)
+    * @param sort  (optional)
+    * @param days Attribution window for sales while promoted, in days. (optional)
+    * @param refresh  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ApiResponse<ListMarketplaceAdsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listMarketplaceAdsWithHttpInfo(q: kotlin.String? = null, platform: kotlin.String? = null, status: Status_listMarketplaceAds? = null, sort: Sort_listMarketplaceAds? = null, days: java.math.BigDecimal? = null, refresh: Refresh_listMarketplaceAds? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListMarketplaceAdsResponse?> {
+        val localVariableConfig = listMarketplaceAdsRequestConfig(q = q, platform = platform, status = status, sort = sort, days = days, refresh = refresh, page = page, pageSize = pageSize)
+
+        return request<Unit, ListMarketplaceAdsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listMarketplaceAds
+    *
+    * @param q  (optional)
+    * @param platform  (optional)
+    * @param status  (optional)
+    * @param sort  (optional)
+    * @param days Attribution window for sales while promoted, in days. (optional)
+    * @param refresh  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return RequestConfig
+    */
+    fun listMarketplaceAdsRequestConfig(q: kotlin.String? = null, platform: kotlin.String? = null, status: Status_listMarketplaceAds? = null, sort: Sort_listMarketplaceAds? = null, days: java.math.BigDecimal? = null, refresh: Refresh_listMarketplaceAds? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (platform != null) {
+                    put("platform", listOf(platform.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+                if (days != null) {
+                    put("days", listOf(days.toString()))
+                }
+                if (refresh != null) {
+                    put("refresh", listOf(refresh.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/marketplace-ads",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter kind
+     */
+     enum class Kind_listSponsoredAdBillingHistory(val value: kotlin.String) {
+         @Json(name = "refund") REFUND("refund"),
+         @Json(name = "topup") TOPUP("topup"),
+         @Json(name = "credit") CREDIT("credit"),
+         @Json(name = "charge") CHARGE("charge"),
+         @Json(name = "boost_fee") BOOST_FEE("boost_fee"),
+         ;
+     }
+
+    /**
     * Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
     * 
+    * @param kind  (optional)
+    * @param before  (optional)
+    * @param limit  (optional)
     * @return ListSponsoredAdBillingHistoryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1800,8 +2814,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSponsoredAdBillingHistory() : ListSponsoredAdBillingHistoryResponse {
-        val localVarResponse = listSponsoredAdBillingHistoryWithHttpInfo()
+    fun listSponsoredAdBillingHistory(kind: Kind_listSponsoredAdBillingHistory? = null, before: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListSponsoredAdBillingHistoryResponse {
+        val localVarResponse = listSponsoredAdBillingHistoryWithHttpInfo(kind = kind, before = before, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListSponsoredAdBillingHistoryResponse
@@ -1821,14 +2835,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
     * 
+    * @param kind  (optional)
+    * @param before  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListSponsoredAdBillingHistoryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSponsoredAdBillingHistoryWithHttpInfo() : ApiResponse<ListSponsoredAdBillingHistoryResponse?> {
-        val localVariableConfig = listSponsoredAdBillingHistoryRequestConfig()
+    fun listSponsoredAdBillingHistoryWithHttpInfo(kind: Kind_listSponsoredAdBillingHistory? = null, before: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListSponsoredAdBillingHistoryResponse?> {
+        val localVariableConfig = listSponsoredAdBillingHistoryRequestConfig(kind = kind, before = before, limit = limit)
 
         return request<Unit, ListSponsoredAdBillingHistoryResponse>(
             localVariableConfig
@@ -1838,11 +2855,25 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listSponsoredAdBillingHistory
     *
+    * @param kind  (optional)
+    * @param before  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listSponsoredAdBillingHistoryRequestConfig() : RequestConfig<Unit> {
+    fun listSponsoredAdBillingHistoryRequestConfig(kind: Kind_listSponsoredAdBillingHistory? = null, before: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (kind != null) {
+                    put("kind", listOf(kind.toString()))
+                }
+                if (before != null) {
+                    put("before", listOf(before.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1992,6 +3023,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
     * 
+    * @param from  (optional)
+    * @param to  (optional)
     * @return ListSponsoredAdCampaignsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2001,8 +3034,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSponsoredAdCampaigns() : ListSponsoredAdCampaignsResponse {
-        val localVarResponse = listSponsoredAdCampaignsWithHttpInfo()
+    fun listSponsoredAdCampaigns(from: kotlin.String? = null, to: kotlin.String? = null) : ListSponsoredAdCampaignsResponse {
+        val localVarResponse = listSponsoredAdCampaignsWithHttpInfo(from = from, to = to)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListSponsoredAdCampaignsResponse
@@ -2022,14 +3055,16 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
     * 
+    * @param from  (optional)
+    * @param to  (optional)
     * @return ApiResponse<ListSponsoredAdCampaignsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSponsoredAdCampaignsWithHttpInfo() : ApiResponse<ListSponsoredAdCampaignsResponse?> {
-        val localVariableConfig = listSponsoredAdCampaignsRequestConfig()
+    fun listSponsoredAdCampaignsWithHttpInfo(from: kotlin.String? = null, to: kotlin.String? = null) : ApiResponse<ListSponsoredAdCampaignsResponse?> {
+        val localVariableConfig = listSponsoredAdCampaignsRequestConfig(from = from, to = to)
 
         return request<Unit, ListSponsoredAdCampaignsResponse>(
             localVariableConfig
@@ -2039,11 +3074,21 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listSponsoredAdCampaigns
     *
+    * @param from  (optional)
+    * @param to  (optional)
     * @return RequestConfig
     */
-    fun listSponsoredAdCampaignsRequestConfig() : RequestConfig<Unit> {
+    fun listSponsoredAdCampaignsRequestConfig(from: kotlin.String? = null, to: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (to != null) {
+                    put("to", listOf(to.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -2059,6 +3104,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
     * 
+    * @param from  (optional)
+    * @param to  (optional)
     * @return ListSponsoredAdListingsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2068,8 +3115,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSponsoredAdListings() : ListSponsoredAdListingsResponse {
-        val localVarResponse = listSponsoredAdListingsWithHttpInfo()
+    fun listSponsoredAdListings(from: kotlin.String? = null, to: kotlin.String? = null) : ListSponsoredAdListingsResponse {
+        val localVarResponse = listSponsoredAdListingsWithHttpInfo(from = from, to = to)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListSponsoredAdListingsResponse
@@ -2089,14 +3136,16 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
     * 
+    * @param from  (optional)
+    * @param to  (optional)
     * @return ApiResponse<ListSponsoredAdListingsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSponsoredAdListingsWithHttpInfo() : ApiResponse<ListSponsoredAdListingsResponse?> {
-        val localVariableConfig = listSponsoredAdListingsRequestConfig()
+    fun listSponsoredAdListingsWithHttpInfo(from: kotlin.String? = null, to: kotlin.String? = null) : ApiResponse<ListSponsoredAdListingsResponse?> {
+        val localVariableConfig = listSponsoredAdListingsRequestConfig(from = from, to = to)
 
         return request<Unit, ListSponsoredAdListingsResponse>(
             localVariableConfig
@@ -2106,11 +3155,21 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listSponsoredAdListings
     *
+    * @param from  (optional)
+    * @param to  (optional)
     * @return RequestConfig
     */
-    fun listSponsoredAdListingsRequestConfig() : RequestConfig<Unit> {
+    fun listSponsoredAdListingsRequestConfig(from: kotlin.String? = null, to: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (to != null) {
+                    put("to", listOf(to.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -2126,6 +3185,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Turn offsite ads on or off. Yours alone to set.
     * The toggle. Nothing else in the system sets &#x60;enabled&#x60; — no onboarding default, no bulk enable, no admin override. &#x60;maxOffsiteShareBps&#x60; caps how much of your budget may leave the platform, so opting in does not mean discovering the whole thing went to Google. &#x60;minReturnBps&#x60; sets the floor below which offsite spend auto-pauses: 20000 means we must return $2 of attributed revenue per $1 spent over the window. Toggling either way clears any existing auto-pause, so turning it back on later does not inherit a pause from months ago. When one of your ads brings a buyer who purchases somebody ELSE&#39;s item, that is reported to you as spillover so you can judge whether offsite traffic is reaching buyers who want YOUR item, and switch it off if not. It is not credited back — you bought clicks, which is how every ad market works.
+    * @param updateAdOffsiteRequest  
     * @return UpdateAdOffsiteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2135,8 +3195,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateAdOffsite() : UpdateAdOffsiteResponse {
-        val localVarResponse = updateAdOffsiteWithHttpInfo()
+    fun updateAdOffsite(updateAdOffsiteRequest: UpdateAdOffsiteRequest) : UpdateAdOffsiteResponse {
+        val localVarResponse = updateAdOffsiteWithHttpInfo(updateAdOffsiteRequest = updateAdOffsiteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateAdOffsiteResponse
@@ -2156,16 +3216,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Turn offsite ads on or off. Yours alone to set.
     * The toggle. Nothing else in the system sets &#x60;enabled&#x60; — no onboarding default, no bulk enable, no admin override. &#x60;maxOffsiteShareBps&#x60; caps how much of your budget may leave the platform, so opting in does not mean discovering the whole thing went to Google. &#x60;minReturnBps&#x60; sets the floor below which offsite spend auto-pauses: 20000 means we must return $2 of attributed revenue per $1 spent over the window. Toggling either way clears any existing auto-pause, so turning it back on later does not inherit a pause from months ago. When one of your ads brings a buyer who purchases somebody ELSE&#39;s item, that is reported to you as spillover so you can judge whether offsite traffic is reaching buyers who want YOUR item, and switch it off if not. It is not credited back — you bought clicks, which is how every ad market works.
+    * @param updateAdOffsiteRequest  
     * @return ApiResponse<UpdateAdOffsiteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateAdOffsiteWithHttpInfo() : ApiResponse<UpdateAdOffsiteResponse?> {
-        val localVariableConfig = updateAdOffsiteRequestConfig()
+    fun updateAdOffsiteWithHttpInfo(updateAdOffsiteRequest: UpdateAdOffsiteRequest) : ApiResponse<UpdateAdOffsiteResponse?> {
+        val localVariableConfig = updateAdOffsiteRequestConfig(updateAdOffsiteRequest = updateAdOffsiteRequest)
 
-        return request<Unit, UpdateAdOffsiteResponse>(
+        return request<UpdateAdOffsiteRequest, UpdateAdOffsiteResponse>(
             localVariableConfig
         )
     }
@@ -2173,12 +3234,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation updateAdOffsite
     *
+    * @param updateAdOffsiteRequest  
     * @return RequestConfig
     */
-    fun updateAdOffsiteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateAdOffsiteRequestConfig(updateAdOffsiteRequest: UpdateAdOffsiteRequest) : RequestConfig<UpdateAdOffsiteRequest> {
+        val localVariableBody = updateAdOffsiteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2195,6 +3258,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param platform  
     * @param campaignId  
+    * @param updateListingAdCampaignRequest  
     * @return CreateListingAdCampaignResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2204,8 +3268,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateListingAdCampaign(platform: kotlin.String, campaignId: kotlin.String) : CreateListingAdCampaignResponse {
-        val localVarResponse = updateListingAdCampaignWithHttpInfo(platform = platform, campaignId = campaignId)
+    fun updateListingAdCampaign(platform: kotlin.String, campaignId: kotlin.String, updateListingAdCampaignRequest: UpdateListingAdCampaignRequest) : CreateListingAdCampaignResponse {
+        val localVarResponse = updateListingAdCampaignWithHttpInfo(platform = platform, campaignId = campaignId, updateListingAdCampaignRequest = updateListingAdCampaignRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingAdCampaignResponse
@@ -2227,16 +3291,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param platform  
     * @param campaignId  
+    * @param updateListingAdCampaignRequest  
     * @return ApiResponse<CreateListingAdCampaignResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateListingAdCampaignWithHttpInfo(platform: kotlin.String, campaignId: kotlin.String) : ApiResponse<CreateListingAdCampaignResponse?> {
-        val localVariableConfig = updateListingAdCampaignRequestConfig(platform = platform, campaignId = campaignId)
+    fun updateListingAdCampaignWithHttpInfo(platform: kotlin.String, campaignId: kotlin.String, updateListingAdCampaignRequest: UpdateListingAdCampaignRequest) : ApiResponse<CreateListingAdCampaignResponse?> {
+        val localVariableConfig = updateListingAdCampaignRequestConfig(platform = platform, campaignId = campaignId, updateListingAdCampaignRequest = updateListingAdCampaignRequest)
 
-        return request<Unit, CreateListingAdCampaignResponse>(
+        return request<UpdateListingAdCampaignRequest, CreateListingAdCampaignResponse>(
             localVariableConfig
         )
     }
@@ -2246,12 +3311,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     *
     * @param platform  
     * @param campaignId  
+    * @param updateListingAdCampaignRequest  
     * @return RequestConfig
     */
-    fun updateListingAdCampaignRequestConfig(platform: kotlin.String, campaignId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateListingAdCampaignRequestConfig(platform: kotlin.String, campaignId: kotlin.String, updateListingAdCampaignRequest: UpdateListingAdCampaignRequest) : RequestConfig<UpdateListingAdCampaignRequest> {
+        val localVariableBody = updateListingAdCampaignRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2268,6 +3335,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param platform  
     * @param platformListingId  
+    * @param updateListingAdListingRateRequest  
     * @return UpdateListingAdListingRateResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2277,8 +3345,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateListingAdListingRate(platform: kotlin.String, platformListingId: kotlin.String) : UpdateListingAdListingRateResponse {
-        val localVarResponse = updateListingAdListingRateWithHttpInfo(platform = platform, platformListingId = platformListingId)
+    fun updateListingAdListingRate(platform: kotlin.String, platformListingId: kotlin.String, updateListingAdListingRateRequest: UpdateListingAdListingRateRequest) : UpdateListingAdListingRateResponse {
+        val localVarResponse = updateListingAdListingRateWithHttpInfo(platform = platform, platformListingId = platformListingId, updateListingAdListingRateRequest = updateListingAdListingRateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateListingAdListingRateResponse
@@ -2300,16 +3368,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param platform  
     * @param platformListingId  
+    * @param updateListingAdListingRateRequest  
     * @return ApiResponse<UpdateListingAdListingRateResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateListingAdListingRateWithHttpInfo(platform: kotlin.String, platformListingId: kotlin.String) : ApiResponse<UpdateListingAdListingRateResponse?> {
-        val localVariableConfig = updateListingAdListingRateRequestConfig(platform = platform, platformListingId = platformListingId)
+    fun updateListingAdListingRateWithHttpInfo(platform: kotlin.String, platformListingId: kotlin.String, updateListingAdListingRateRequest: UpdateListingAdListingRateRequest) : ApiResponse<UpdateListingAdListingRateResponse?> {
+        val localVariableConfig = updateListingAdListingRateRequestConfig(platform = platform, platformListingId = platformListingId, updateListingAdListingRateRequest = updateListingAdListingRateRequest)
 
-        return request<Unit, UpdateListingAdListingRateResponse>(
+        return request<UpdateListingAdListingRateRequest, UpdateListingAdListingRateResponse>(
             localVariableConfig
         )
     }
@@ -2319,12 +3388,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     *
     * @param platform  
     * @param platformListingId  
+    * @param updateListingAdListingRateRequest  
     * @return RequestConfig
     */
-    fun updateListingAdListingRateRequestConfig(platform: kotlin.String, platformListingId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateListingAdListingRateRequestConfig(platform: kotlin.String, platformListingId: kotlin.String, updateListingAdListingRateRequest: UpdateListingAdListingRateRequest) : RequestConfig<UpdateListingAdListingRateRequest> {
+        val localVariableBody = updateListingAdListingRateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2337,8 +3408,83 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+    * Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+    * 
+    * @param id  
+    * @param updateMarketplaceAdRuleRequest  
+    * @return MarketplaceAdRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateMarketplaceAdRule(id: kotlin.String, updateMarketplaceAdRuleRequest: UpdateMarketplaceAdRuleRequest) : MarketplaceAdRuleResponse {
+        val localVarResponse = updateMarketplaceAdRuleWithHttpInfo(id = id, updateMarketplaceAdRuleRequest = updateMarketplaceAdRuleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as MarketplaceAdRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+    * 
+    * @param id  
+    * @param updateMarketplaceAdRuleRequest  
+    * @return ApiResponse<MarketplaceAdRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateMarketplaceAdRuleWithHttpInfo(id: kotlin.String, updateMarketplaceAdRuleRequest: UpdateMarketplaceAdRuleRequest) : ApiResponse<MarketplaceAdRuleResponse?> {
+        val localVariableConfig = updateMarketplaceAdRuleRequestConfig(id = id, updateMarketplaceAdRuleRequest = updateMarketplaceAdRuleRequest)
+
+        return request<UpdateMarketplaceAdRuleRequest, MarketplaceAdRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateMarketplaceAdRule
+    *
+    * @param id  
+    * @param updateMarketplaceAdRuleRequest  
+    * @return RequestConfig
+    */
+    fun updateMarketplaceAdRuleRequestConfig(id: kotlin.String, updateMarketplaceAdRuleRequest: UpdateMarketplaceAdRuleRequest) : RequestConfig<UpdateMarketplaceAdRuleRequest> {
+        val localVariableBody = updateMarketplaceAdRuleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/marketplace-ads/rules/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
     * 
+    * @param updateSponsoredAdBillingAutoTopupRequest  
     * @return SponsoredAdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2348,8 +3494,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateSponsoredAdBillingAutoTopup() : SponsoredAdResponse {
-        val localVarResponse = updateSponsoredAdBillingAutoTopupWithHttpInfo()
+    fun updateSponsoredAdBillingAutoTopup(updateSponsoredAdBillingAutoTopupRequest: UpdateSponsoredAdBillingAutoTopupRequest) : SponsoredAdResponse {
+        val localVarResponse = updateSponsoredAdBillingAutoTopupWithHttpInfo(updateSponsoredAdBillingAutoTopupRequest = updateSponsoredAdBillingAutoTopupRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as SponsoredAdResponse
@@ -2369,16 +3515,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
     * 
+    * @param updateSponsoredAdBillingAutoTopupRequest  
     * @return ApiResponse<SponsoredAdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateSponsoredAdBillingAutoTopupWithHttpInfo() : ApiResponse<SponsoredAdResponse?> {
-        val localVariableConfig = updateSponsoredAdBillingAutoTopupRequestConfig()
+    fun updateSponsoredAdBillingAutoTopupWithHttpInfo(updateSponsoredAdBillingAutoTopupRequest: UpdateSponsoredAdBillingAutoTopupRequest) : ApiResponse<SponsoredAdResponse?> {
+        val localVariableConfig = updateSponsoredAdBillingAutoTopupRequestConfig(updateSponsoredAdBillingAutoTopupRequest = updateSponsoredAdBillingAutoTopupRequest)
 
-        return request<Unit, SponsoredAdResponse>(
+        return request<UpdateSponsoredAdBillingAutoTopupRequest, SponsoredAdResponse>(
             localVariableConfig
         )
     }
@@ -2386,12 +3533,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation updateSponsoredAdBillingAutoTopup
     *
+    * @param updateSponsoredAdBillingAutoTopupRequest  
     * @return RequestConfig
     */
-    fun updateSponsoredAdBillingAutoTopupRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateSponsoredAdBillingAutoTopupRequestConfig(updateSponsoredAdBillingAutoTopupRequest: UpdateSponsoredAdBillingAutoTopupRequest) : RequestConfig<UpdateSponsoredAdBillingAutoTopupRequest> {
+        val localVariableBody = updateSponsoredAdBillingAutoTopupRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2406,6 +3555,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
     * 
+    * @param updateSponsoredAdBoostRequest  
     * @return UpdateSponsoredAdBoostResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2415,8 +3565,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateSponsoredAdBoost() : UpdateSponsoredAdBoostResponse {
-        val localVarResponse = updateSponsoredAdBoostWithHttpInfo()
+    fun updateSponsoredAdBoost(updateSponsoredAdBoostRequest: UpdateSponsoredAdBoostRequest) : UpdateSponsoredAdBoostResponse {
+        val localVarResponse = updateSponsoredAdBoostWithHttpInfo(updateSponsoredAdBoostRequest = updateSponsoredAdBoostRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateSponsoredAdBoostResponse
@@ -2436,16 +3586,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
     * 
+    * @param updateSponsoredAdBoostRequest  
     * @return ApiResponse<UpdateSponsoredAdBoostResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateSponsoredAdBoostWithHttpInfo() : ApiResponse<UpdateSponsoredAdBoostResponse?> {
-        val localVariableConfig = updateSponsoredAdBoostRequestConfig()
+    fun updateSponsoredAdBoostWithHttpInfo(updateSponsoredAdBoostRequest: UpdateSponsoredAdBoostRequest) : ApiResponse<UpdateSponsoredAdBoostResponse?> {
+        val localVariableConfig = updateSponsoredAdBoostRequestConfig(updateSponsoredAdBoostRequest = updateSponsoredAdBoostRequest)
 
-        return request<Unit, UpdateSponsoredAdBoostResponse>(
+        return request<UpdateSponsoredAdBoostRequest, UpdateSponsoredAdBoostResponse>(
             localVariableConfig
         )
     }
@@ -2453,12 +3604,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation updateSponsoredAdBoost
     *
+    * @param updateSponsoredAdBoostRequest  
     * @return RequestConfig
     */
-    fun updateSponsoredAdBoostRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateSponsoredAdBoostRequestConfig(updateSponsoredAdBoostRequest: UpdateSponsoredAdBoostRequest) : RequestConfig<UpdateSponsoredAdBoostRequest> {
+        val localVariableBody = updateSponsoredAdBoostRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2474,6 +3627,7 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
     * 
     * @param id  
+    * @param updateSponsoredAdCampaignRequest  
     * @return SponsoredAdCampaignResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2483,8 +3637,8 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateSponsoredAdCampaign(id: kotlin.String) : SponsoredAdCampaignResponse {
-        val localVarResponse = updateSponsoredAdCampaignWithHttpInfo(id = id)
+    fun updateSponsoredAdCampaign(id: kotlin.String, updateSponsoredAdCampaignRequest: UpdateSponsoredAdCampaignRequest) : SponsoredAdCampaignResponse {
+        val localVarResponse = updateSponsoredAdCampaignWithHttpInfo(id = id, updateSponsoredAdCampaignRequest = updateSponsoredAdCampaignRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as SponsoredAdCampaignResponse
@@ -2505,16 +3659,17 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
     * 
     * @param id  
+    * @param updateSponsoredAdCampaignRequest  
     * @return ApiResponse<SponsoredAdCampaignResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateSponsoredAdCampaignWithHttpInfo(id: kotlin.String) : ApiResponse<SponsoredAdCampaignResponse?> {
-        val localVariableConfig = updateSponsoredAdCampaignRequestConfig(id = id)
+    fun updateSponsoredAdCampaignWithHttpInfo(id: kotlin.String, updateSponsoredAdCampaignRequest: UpdateSponsoredAdCampaignRequest) : ApiResponse<SponsoredAdCampaignResponse?> {
+        val localVariableConfig = updateSponsoredAdCampaignRequestConfig(id = id, updateSponsoredAdCampaignRequest = updateSponsoredAdCampaignRequest)
 
-        return request<Unit, SponsoredAdCampaignResponse>(
+        return request<UpdateSponsoredAdCampaignRequest, SponsoredAdCampaignResponse>(
             localVariableConfig
         )
     }
@@ -2523,12 +3678,14 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation updateSponsoredAdCampaign
     *
     * @param id  
+    * @param updateSponsoredAdCampaignRequest  
     * @return RequestConfig
     */
-    fun updateSponsoredAdCampaignRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateSponsoredAdCampaignRequestConfig(id: kotlin.String, updateSponsoredAdCampaignRequest: UpdateSponsoredAdCampaignRequest) : RequestConfig<UpdateSponsoredAdCampaignRequest> {
+        val localVariableBody = updateSponsoredAdCampaignRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

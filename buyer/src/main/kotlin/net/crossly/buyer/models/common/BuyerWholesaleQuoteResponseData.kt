@@ -109,12 +109,12 @@ data class BuyerWholesaleQuoteResponseData (
     /**
      * 
      *
-     * Values: ACCEPTED,DECLINED,EXPIRED,REQUESTED,WITHDRAWN,ANSWERED
+     * Values: EXPIRED,ACCEPTED,DECLINED,REQUESTED,WITHDRAWN,ANSWERED
      */
     enum class Status(val value: kotlin.String) {
+        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "accepted") ACCEPTED("accepted"),
         @Json(name = "declined") DECLINED("declined"),
-        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "requested") REQUESTED("requested"),
         @Json(name = "withdrawn") WITHDRAWN("withdrawn"),
         @Json(name = "answered") ANSWERED("answered");

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,10 +26,16 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: LIVE,MARKETPLACE,STOREFRONT,RENTALS,WORLD,WEBSITE,POS
+ * Values: RENTALS,STOREFRONT,LIVE,MARKETPLACE,WORLD,POS,WEBSITE
  */
 
 enum class ListAutomaticDiscountsItemChannelsItem(val value: kotlin.String) {
+
+    @Json(name = "rentals")
+    RENTALS("rentals"),
+
+    @Json(name = "storefront")
+    STOREFRONT("storefront"),
 
     @Json(name = "live")
     LIVE("live"),
@@ -37,20 +43,14 @@ enum class ListAutomaticDiscountsItemChannelsItem(val value: kotlin.String) {
     @Json(name = "marketplace")
     MARKETPLACE("marketplace"),
 
-    @Json(name = "storefront")
-    STOREFRONT("storefront"),
-
-    @Json(name = "rentals")
-    RENTALS("rentals"),
-
     @Json(name = "world")
     WORLD("world"),
 
-    @Json(name = "website")
-    WEBSITE("website"),
-
     @Json(name = "pos")
-    POS("pos");
+    POS("pos"),
+
+    @Json(name = "website")
+    WEBSITE("website");
 
     /**
      * Override toString() to avoid using the enum variable name as the value, and instead use

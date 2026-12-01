@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,6 +20,7 @@
 
 package net.crossly.models.book
 
+import net.crossly.models.book.CreateBookExpenseResponseDataPossibleDuplicateOf
 
 import com.squareup.moshi.Json
 
@@ -35,11 +36,15 @@ import com.squareup.moshi.Json
  * @param categoryLabel 
  * @param scheduleCLine 
  * @param source 
+ * @param sourceLabel Where it came from in words (\"Crossly ads\", \"Entered by you\").
+ * @param crossly Posted by Crossly for its own charge (audit4 D4): read-only, shown with a Crossly badge.
  * @param vendor 
  * @param description 
  * @param receiptUrl 
  * @param recurring 
  * @param recurringUntil 
+ * @param sourceRef The charge it came from (a billing charge, an interest movement, a grading order); null for manual rows.
+ * @param possibleDuplicateOf 
  * @param createdAt 
  * @param updatedAt 
  */
@@ -73,6 +78,14 @@ data class GetBookExpenseResponseDataRows (
     @Json(name = "source")
     val source: kotlin.String,
 
+    /* Where it came from in words (\"Crossly ads\", \"Entered by you\"). */
+    @Json(name = "sourceLabel")
+    val sourceLabel: kotlin.String,
+
+    /* Posted by Crossly for its own charge (audit4 D4): read-only, shown with a Crossly badge. */
+    @Json(name = "crossly")
+    val crossly: kotlin.Boolean,
+
     @Json(name = "vendor")
     val vendor: kotlin.String? = null,
 
@@ -87,6 +100,13 @@ data class GetBookExpenseResponseDataRows (
 
     @Json(name = "recurringUntil")
     val recurringUntil: kotlin.String? = null,
+
+    /* The charge it came from (a billing charge, an interest movement, a grading order); null for manual rows. */
+    @Json(name = "sourceRef")
+    val sourceRef: kotlin.String? = null,
+
+    @Json(name = "possibleDuplicateOf")
+    val possibleDuplicateOf: CreateBookExpenseResponseDataPossibleDuplicateOf? = null,
 
     @Json(name = "createdAt")
     val createdAt: kotlin.String? = null,

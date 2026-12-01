@@ -46,6 +46,7 @@ import com.squareup.moshi.Json
  * @param buyout 
  * @param inspection 
  * @param checklist 
+ * @param claimWindowDays 
  * @param cancellation 
  * @param actions 
  * @param payments 
@@ -79,6 +80,7 @@ import com.squareup.moshi.Json
  * @param threadId 
  * @param renterName 
  * @param returnPolicy 
+ * @param policy 
  * @param claimWindowEndsAt 
  * @param daysLeft 
  * @param shippedAt 
@@ -138,6 +140,9 @@ data class GetBuyerRentalResponseData (
 
     @Json(name = "checklist")
     val checklist: kotlin.collections.List<kotlin.String>,
+
+    @Json(name = "claimWindowDays")
+    val claimWindowDays: java.math.BigDecimal,
 
     @Json(name = "cancellation")
     val cancellation: CreateBuyerCatalogListingRentalQuoteResponseDataCancellation,
@@ -237,6 +242,9 @@ data class GetBuyerRentalResponseData (
 
     @Json(name = "returnPolicy")
     val returnPolicy: kotlin.String? = null,
+
+    @Json(name = "policy")
+    val policy: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
     @Json(name = "claimWindowEndsAt")
     val claimWindowEndsAt: kotlin.String? = null,

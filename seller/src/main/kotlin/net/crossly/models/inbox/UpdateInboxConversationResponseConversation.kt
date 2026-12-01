@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -43,6 +43,7 @@ import com.squareup.moshi.Json
  * @param listingId 
  * @param platformListingId 
  * @param buyerUsername 
+ * @param orderId 
  * @param buyerPlatformId 
  * @param buyerAvatarUrl 
  * @param buyerAvatarSourceUrl 
@@ -52,6 +53,9 @@ import com.squareup.moshi.Json
  * @param platformConversationUrl 
  * @param lastMessageAt 
  * @param supersededAt 
+ * @param assigneeUserId 
+ * @param snoozedUntil 
+ * @param firstUnansweredAt 
  */
 
 data class UpdateInboxConversationResponseConversation (
@@ -107,6 +111,9 @@ data class UpdateInboxConversationResponseConversation (
     @Json(name = "buyerUsername")
     val buyerUsername: kotlin.String? = null,
 
+    @Json(name = "orderId")
+    val orderId: kotlin.String? = null,
+
     @Json(name = "buyerPlatformId")
     val buyerPlatformId: kotlin.String? = null,
 
@@ -132,7 +139,16 @@ data class UpdateInboxConversationResponseConversation (
     val lastMessageAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "supersededAt")
-    val supersededAt: java.time.OffsetDateTime? = null
+    val supersededAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "assigneeUserId")
+    val assigneeUserId: kotlin.String? = null,
+
+    @Json(name = "snoozedUntil")
+    val snoozedUntil: java.time.OffsetDateTime? = null,
+
+    @Json(name = "firstUnansweredAt")
+    val firstUnansweredAt: java.time.OffsetDateTime? = null
 
 )
 

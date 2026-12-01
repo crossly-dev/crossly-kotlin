@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,8 +20,8 @@
 
 package net.crossly.models.email
 
+import net.crossly.models.common.AmountCurrency
 import net.crossly.models.email.ListEmailEventsItemCandidates
-import net.crossly.models.email.ListEmailEventsItemPrice
 
 import com.squareup.moshi.Json
 
@@ -36,6 +36,7 @@ import com.squareup.moshi.Json
  * @param title What the email said, for the card line (\"Possible sale on Grailed: <title>, $15\").
  * @param price 
  * @param detail 
+ * @param detectedEventId The detected event the email was reported as (email_events.detected_event_id): the card's \"Open in History\".
  */
 
 data class ListEmailEventsItem (
@@ -61,10 +62,14 @@ data class ListEmailEventsItem (
     val title: kotlin.String? = null,
 
     @Json(name = "price")
-    val price: ListEmailEventsItemPrice? = null,
+    val price: AmountCurrency? = null,
 
     @Json(name = "detail")
-    val detail: kotlin.String? = null
+    val detail: kotlin.String? = null,
+
+    /* The detected event the email was reported as (email_events.detected_event_id): the card's \"Open in History\". */
+    @Json(name = "detectedEventId")
+    val detectedEventId: kotlin.String? = null
 
 )
 

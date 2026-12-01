@@ -22,8 +22,11 @@ package net.crossly.buyer.apis
 
 import java.io.IOException
 
+import net.crossly.buyer.models.agent.CreateBuyerAgentSessionActRequest
 import net.crossly.buyer.models.agent.CreateBuyerAgentSessionActResponse
+import net.crossly.buyer.models.agent.CreateBuyerAgentSessionReactRequest
 import net.crossly.buyer.models.agent.CreateBuyerAgentSessionResponse
+import net.crossly.buyer.models.agent.CreateBuyerAgentSessionTurnRequest
 import net.crossly.buyer.models.agent.CreateBuyerAgentSessionTurnResponse
 import net.crossly.buyer.models.agent.DeleteBuyerAgentSessionResponse
 import net.crossly.buyer.models.common.Error
@@ -124,6 +127,7 @@ class BuyerAgentApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
     * 
     * @param id  
+    * @param createBuyerAgentSessionActRequest  
     * @return CreateBuyerAgentSessionActResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -133,8 +137,8 @@ class BuyerAgentApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerAgentSessionAct(id: kotlin.String) : CreateBuyerAgentSessionActResponse {
-        val localVarResponse = createBuyerAgentSessionActWithHttpInfo(id = id)
+    fun createBuyerAgentSessionAct(id: kotlin.String, createBuyerAgentSessionActRequest: CreateBuyerAgentSessionActRequest) : CreateBuyerAgentSessionActResponse {
+        val localVarResponse = createBuyerAgentSessionActWithHttpInfo(id = id, createBuyerAgentSessionActRequest = createBuyerAgentSessionActRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerAgentSessionActResponse
@@ -155,16 +159,17 @@ class BuyerAgentApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
     * 
     * @param id  
+    * @param createBuyerAgentSessionActRequest  
     * @return ApiResponse<CreateBuyerAgentSessionActResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerAgentSessionActWithHttpInfo(id: kotlin.String) : ApiResponse<CreateBuyerAgentSessionActResponse?> {
-        val localVariableConfig = createBuyerAgentSessionActRequestConfig(id = id)
+    fun createBuyerAgentSessionActWithHttpInfo(id: kotlin.String, createBuyerAgentSessionActRequest: CreateBuyerAgentSessionActRequest) : ApiResponse<CreateBuyerAgentSessionActResponse?> {
+        val localVariableConfig = createBuyerAgentSessionActRequestConfig(id = id, createBuyerAgentSessionActRequest = createBuyerAgentSessionActRequest)
 
-        return request<Unit, CreateBuyerAgentSessionActResponse>(
+        return request<CreateBuyerAgentSessionActRequest, CreateBuyerAgentSessionActResponse>(
             localVariableConfig
         )
     }
@@ -173,12 +178,14 @@ class BuyerAgentApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createBuyerAgentSessionAct
     *
     * @param id  
+    * @param createBuyerAgentSessionActRequest  
     * @return RequestConfig
     */
-    fun createBuyerAgentSessionActRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerAgentSessionActRequestConfig(id: kotlin.String, createBuyerAgentSessionActRequest: CreateBuyerAgentSessionActRequest) : RequestConfig<CreateBuyerAgentSessionActRequest> {
+        val localVariableBody = createBuyerAgentSessionActRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -194,6 +201,7 @@ class BuyerAgentApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Like or dislike an option; the next search leans toward likes and drops dislikes.
     * 
     * @param id  
+    * @param createBuyerAgentSessionReactRequest  
     * @return DeleteBuyerAgentSessionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -203,8 +211,8 @@ class BuyerAgentApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerAgentSessionReact(id: kotlin.String) : DeleteBuyerAgentSessionResponse {
-        val localVarResponse = createBuyerAgentSessionReactWithHttpInfo(id = id)
+    fun createBuyerAgentSessionReact(id: kotlin.String, createBuyerAgentSessionReactRequest: CreateBuyerAgentSessionReactRequest) : DeleteBuyerAgentSessionResponse {
+        val localVarResponse = createBuyerAgentSessionReactWithHttpInfo(id = id, createBuyerAgentSessionReactRequest = createBuyerAgentSessionReactRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteBuyerAgentSessionResponse
@@ -225,16 +233,17 @@ class BuyerAgentApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Like or dislike an option; the next search leans toward likes and drops dislikes.
     * 
     * @param id  
+    * @param createBuyerAgentSessionReactRequest  
     * @return ApiResponse<DeleteBuyerAgentSessionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerAgentSessionReactWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteBuyerAgentSessionResponse?> {
-        val localVariableConfig = createBuyerAgentSessionReactRequestConfig(id = id)
+    fun createBuyerAgentSessionReactWithHttpInfo(id: kotlin.String, createBuyerAgentSessionReactRequest: CreateBuyerAgentSessionReactRequest) : ApiResponse<DeleteBuyerAgentSessionResponse?> {
+        val localVariableConfig = createBuyerAgentSessionReactRequestConfig(id = id, createBuyerAgentSessionReactRequest = createBuyerAgentSessionReactRequest)
 
-        return request<Unit, DeleteBuyerAgentSessionResponse>(
+        return request<CreateBuyerAgentSessionReactRequest, DeleteBuyerAgentSessionResponse>(
             localVariableConfig
         )
     }
@@ -243,12 +252,14 @@ class BuyerAgentApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createBuyerAgentSessionReact
     *
     * @param id  
+    * @param createBuyerAgentSessionReactRequest  
     * @return RequestConfig
     */
-    fun createBuyerAgentSessionReactRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerAgentSessionReactRequestConfig(id: kotlin.String, createBuyerAgentSessionReactRequest: CreateBuyerAgentSessionReactRequest) : RequestConfig<CreateBuyerAgentSessionReactRequest> {
+        val localVariableBody = createBuyerAgentSessionReactRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -264,6 +275,7 @@ class BuyerAgentApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Say something to the agent: what you want, a critique of the options (\&quot;cheaper\&quot;, \&quot;more like #2\&quot;), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
     * 
     * @param id  
+    * @param createBuyerAgentSessionTurnRequest  
     * @return CreateBuyerAgentSessionTurnResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -273,8 +285,8 @@ class BuyerAgentApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerAgentSessionTurn(id: kotlin.String) : CreateBuyerAgentSessionTurnResponse {
-        val localVarResponse = createBuyerAgentSessionTurnWithHttpInfo(id = id)
+    fun createBuyerAgentSessionTurn(id: kotlin.String, createBuyerAgentSessionTurnRequest: CreateBuyerAgentSessionTurnRequest) : CreateBuyerAgentSessionTurnResponse {
+        val localVarResponse = createBuyerAgentSessionTurnWithHttpInfo(id = id, createBuyerAgentSessionTurnRequest = createBuyerAgentSessionTurnRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerAgentSessionTurnResponse
@@ -295,16 +307,17 @@ class BuyerAgentApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Say something to the agent: what you want, a critique of the options (\&quot;cheaper\&quot;, \&quot;more like #2\&quot;), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
     * 
     * @param id  
+    * @param createBuyerAgentSessionTurnRequest  
     * @return ApiResponse<CreateBuyerAgentSessionTurnResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerAgentSessionTurnWithHttpInfo(id: kotlin.String) : ApiResponse<CreateBuyerAgentSessionTurnResponse?> {
-        val localVariableConfig = createBuyerAgentSessionTurnRequestConfig(id = id)
+    fun createBuyerAgentSessionTurnWithHttpInfo(id: kotlin.String, createBuyerAgentSessionTurnRequest: CreateBuyerAgentSessionTurnRequest) : ApiResponse<CreateBuyerAgentSessionTurnResponse?> {
+        val localVariableConfig = createBuyerAgentSessionTurnRequestConfig(id = id, createBuyerAgentSessionTurnRequest = createBuyerAgentSessionTurnRequest)
 
-        return request<Unit, CreateBuyerAgentSessionTurnResponse>(
+        return request<CreateBuyerAgentSessionTurnRequest, CreateBuyerAgentSessionTurnResponse>(
             localVariableConfig
         )
     }
@@ -313,12 +326,14 @@ class BuyerAgentApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createBuyerAgentSessionTurn
     *
     * @param id  
+    * @param createBuyerAgentSessionTurnRequest  
     * @return RequestConfig
     */
-    fun createBuyerAgentSessionTurnRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerAgentSessionTurnRequestConfig(id: kotlin.String, createBuyerAgentSessionTurnRequest: CreateBuyerAgentSessionTurnRequest) : RequestConfig<CreateBuyerAgentSessionTurnRequest> {
+        val localVariableBody = createBuyerAgentSessionTurnRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

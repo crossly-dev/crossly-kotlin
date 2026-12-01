@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -75,12 +75,13 @@ data class ListVaultMarketAlertLogItem (
     /**
      * 
      *
-     * Values: ACCOUNT,PRICE,FILL,AUCTION,PREDICTION,OPTION_EXPIRY,MARGIN_CALL,ADL,P2P_LOAN,MARKET_OPEN,RECEIPT_TOKEN,SET_GOAL,FOLLOW,SHARE_OFFERING,SHARE_VOTE,OPTION_SETTLEMENT,PREDICTION_ODDS
+     * Values: FILL,ACCOUNT,PRICE,FOLLOW,AUCTION,PREDICTION,OPTION_EXPIRY,MARGIN_CALL,ADL,P2P_LOAN,MARKET_OPEN,RECEIPT_TOKEN,SET_GOAL,SHARE_OFFERING,SHARE_VOTE,OPTION_SETTLEMENT,PREDICTION_ODDS
      */
     enum class Kind(val value: kotlin.String) {
+        @Json(name = "fill") FILL("fill"),
         @Json(name = "account") ACCOUNT("account"),
         @Json(name = "price") PRICE("price"),
-        @Json(name = "fill") FILL("fill"),
+        @Json(name = "follow") FOLLOW("follow"),
         @Json(name = "auction") AUCTION("auction"),
         @Json(name = "prediction") PREDICTION("prediction"),
         @Json(name = "option_expiry") OPTION_EXPIRY("option_expiry"),
@@ -90,7 +91,6 @@ data class ListVaultMarketAlertLogItem (
         @Json(name = "market_open") MARKET_OPEN("market_open"),
         @Json(name = "receipt_token") RECEIPT_TOKEN("receipt_token"),
         @Json(name = "set_goal") SET_GOAL("set_goal"),
-        @Json(name = "follow") FOLLOW("follow"),
         @Json(name = "share_offering") SHARE_OFFERING("share_offering"),
         @Json(name = "share_vote") SHARE_VOTE("share_vote"),
         @Json(name = "option_settlement") OPTION_SETTLEMENT("option_settlement"),

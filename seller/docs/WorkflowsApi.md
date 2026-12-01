@@ -4,6 +4,7 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createApprovalDecide**](WorkflowsApi.md#createApprovalDecide) | **POST** /v1/approvals/{kind}/{id}/decide | Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
 [**createWorkflow**](WorkflowsApi.md#createWorkflow) | **POST** /v1/workflows | Create a workflow: from blank ({ name, graph? }), from a template ({ from: \&quot;template\&quot;, templateId, setup?, activate? }) or from an export document ({ from: \&quot;import\&quot;, document }). New workflows start paused; activate one with POST /v1/workflows/{id}/activate. Returns the workflow and its validation issues.
 [**createWorkflowActivate**](WorkflowsApi.md#createWorkflowActivate) | **POST** /v1/workflows/{id}/activate | Activate a workflow: its triggers start firing. A graph with blocking issues is refused (422, details.issues).
 [**createWorkflowApprovalDecide**](WorkflowsApi.md#createWorkflowApprovalDecide) | **POST** /v1/workflow-approvals/{id}/decide | Approve or reject a pending flow.approval request: the waiting run resumes down the approved or rejected port. 409 when it was already decided (another device, Telegram, or the timeout).
@@ -11,6 +12,7 @@ Method | HTTP request | Description
 [**createWorkflowChainRunNow**](WorkflowsApi.md#createWorkflowChainRunNow) | **POST** /v1/workflow-chains/{id}/run-now | Enqueue an ad-hoc run of a workflow chain.
 [**createWorkflowChainToggle**](WorkflowsApi.md#createWorkflowChainToggle) | **POST** /v1/workflow-chains/{id}/toggle | Flip a workflow chain between active and inactive.
 [**createWorkflowDeactivate**](WorkflowsApi.md#createWorkflowDeactivate) | **POST** /v1/workflows/{id}/deactivate | Pause a workflow: its triggers stop firing. Runs already started finish.
+[**createWorkflowDraftFromPrompt**](WorkflowsApi.md#createWorkflowDraftFromPrompt) | **POST** /v1/workflows/draft-from-prompt | Draft a workflow from a plain-language description (\&quot;every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\&quot;), on the store&#39;s AI provider (Settings › Integrations, \&quot;Describe an automation\&quot;). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
 [**createWorkflowDuplicate**](WorkflowsApi.md#createWorkflowDuplicate) | **POST** /v1/workflows/{id}/duplicate | Copy a workflow (graph, description, tags) into a new paused workflow.
 [**createWorkflowExpressionPreview**](WorkflowsApi.md#createWorkflowExpressionPreview) | **POST** /v1/workflows/expressions/preview | Resolve one param value (\&quot;{{ $json.priceCents * 0.9 }}\&quot;) with the engine&#39;s evaluator against an item, the trigger item, earlier nodes&#39; items or a stored run. A bad expression is an answer (ok&#x3D;false with the message), not an HTTP error. Changes nothing.
 [**createWorkflowImport**](WorkflowsApi.md#createWorkflowImport) | **POST** /v1/workflows/import | Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
@@ -29,9 +31,10 @@ Method | HTTP request | Description
 [**getWorkflow**](WorkflowsApi.md#getWorkflow) | **GET** /v1/workflows/{id} | Get one workflow with its full graph and current version.
 [**getWorkflowCatalog**](WorkflowsApi.md#getWorkflowCatalog) | **GET** /v1/workflows/catalog | Everything needed to build a workflow: every node type (params, ports, output fields, risk, platforms capability), which platforms each capability covers and which of those you have connected, the expression helpers and bindings ({{ $json.listingId }}…) and the condition operators. Read this before composing a graph rather than guessing node types or param keys.
 [**getWorkflowChain**](WorkflowsApi.md#getWorkflowChain) | **GET** /v1/workflow-chains/{id} | Get one workflow chain with its steps.
-[**getWorkflowExport**](WorkflowsApi.md#getWorkflowExport) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true.
+[**getWorkflowExport**](WorkflowsApi.md#getWorkflowExport) | **GET** /v1/workflows/{id}/export | Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true. The document carries \&quot;$schema\&quot;: \&quot;https://crossly.net/schemas/workflow-v1.json\&quot; and downloads as &lt;name&gt;.crossly-workflow.json, so editors validate the saved file.
 [**getWorkflowRun**](WorkflowsApi.md#getWorkflowRun) | **GET** /v1/workflow-runs/{runId} | One run: its summary, the graph version it ran, and every node execution (status, item counts per port, timing, errors). Item data per node: GET …/nodes/{nodeId}.
 [**getWorkflowRunNode**](WorkflowsApi.md#getWorkflowRunNode) | **GET** /v1/workflow-runs/{runId}/nodes/{nodeId} | Every execution of one node in a run with its input and output items (each port keeps the first 50 items, 16 KB per item; truncated&#x3D;true when cut). Data older than the retention window, or not kept by settings.saveSuccessData&#x3D;false, is pruned: that execution has input/output null and pruned&#x3D;true, and when every execution is pruned the response is { data: null, meta: { pruned: true } } (never an empty list).
+[**listApprovals**](WorkflowsApi.md#listApprovals) | **GET** /v1/approvals | Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a &#x60;kind&#x60;. Decide one with POST /v1/approvals/{kind}/{id}/decide.
 [**listWorkflowApprovals**](WorkflowsApi.md#listWorkflowApprovals) | **GET** /v1/workflow-approvals | Approval requests from flow.approval nodes, newest first (pending only unless status says otherwise). Decide one with POST /v1/workflow-approvals/{id}/decide.
 [**listWorkflowChains**](WorkflowsApi.md#listWorkflowChains) | **GET** /v1/workflow-chains | List workflow chains with their step graph.
 [**listWorkflowRuns**](WorkflowsApi.md#listWorkflowRuns) | **GET** /v1/workflows/{id}/runs | Run history of one workflow, newest first, with per-node status and item counts.
@@ -43,6 +46,57 @@ Method | HTTP request | Description
 [**updateWorkflow**](WorkflowsApi.md#updateWorkflow) | **PUT** /v1/workflows/{id} | Save a workflow. Pass the version you edited: a save over a newer version is 409 version_conflict (re-read and merge). Saving an active workflow validates it like activation does (422 with issues).
 [**updateWorkflowChain**](WorkflowsApi.md#updateWorkflowChain) | **PUT** /v1/workflow-chains/{id} | Replace a workflow chain wholesale.
 
+
+<a name="createApprovalDecide"></a>
+# **createApprovalDecide**
+> CreateApprovalDecideResponse createApprovalDecide(kind, id, createApprovalDecideRequest)
+
+Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorkflowsApi()
+val kind : kotlin.String = kind_example // kotlin.String | The item kind from GET /v1/approvals.
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | The item id from GET /v1/approvals.
+val createApprovalDecideRequest : CreateApprovalDecideRequest =  // CreateApprovalDecideRequest | 
+try {
+    val result : CreateApprovalDecideResponse = apiInstance.createApprovalDecide(kind, id, createApprovalDecideRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorkflowsApi#createApprovalDecide")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorkflowsApi#createApprovalDecide")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **kotlin.String**| The item kind from GET /v1/approvals. | [enum: workflow, reprice, detected_event]
+ **id** | **java.util.UUID**| The item id from GET /v1/approvals. |
+ **createApprovalDecideRequest** | **CreateApprovalDecideRequest**|  |
+
+### Return type
+
+**CreateApprovalDecideResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
 
 <a name="createWorkflow"></a>
 # **createWorkflow**
@@ -189,7 +243,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorkflowChain"></a>
 # **createWorkflowChain**
-> IdResponse createWorkflowChain()
+> IdResponse createWorkflowChain(createWorkflowChainRequest)
 
 Create a multi-step workflow chain.
 
@@ -202,8 +256,9 @@ Deprecated: workflow chains are workflows now. Use /v1/workflows.
 //import net.crossly.models.*
 
 val apiInstance = WorkflowsApi()
+val createWorkflowChainRequest : CreateWorkflowChainRequest =  // CreateWorkflowChainRequest | 
 try {
-    val result : IdResponse = apiInstance.createWorkflowChain()
+    val result : IdResponse = apiInstance.createWorkflowChain(createWorkflowChainRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorkflowsApi#createWorkflowChain")
@@ -215,7 +270,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorkflowChainRequest** | **CreateWorkflowChainRequest**|  |
 
 ### Return type
 
@@ -229,7 +287,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorkflowChainRunNow"></a>
@@ -377,6 +435,53 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="createWorkflowDraftFromPrompt"></a>
+# **createWorkflowDraftFromPrompt**
+> CreateWorkflowDraftFromPromptResponse createWorkflowDraftFromPrompt(createWorkflowDraftFromPromptRequest)
+
+Draft a workflow from a plain-language description (\&quot;every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\&quot;), on the store&#39;s AI provider (Settings › Integrations, \&quot;Describe an automation\&quot;). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorkflowsApi()
+val createWorkflowDraftFromPromptRequest : CreateWorkflowDraftFromPromptRequest =  // CreateWorkflowDraftFromPromptRequest | 
+try {
+    val result : CreateWorkflowDraftFromPromptResponse = apiInstance.createWorkflowDraftFromPrompt(createWorkflowDraftFromPromptRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorkflowsApi#createWorkflowDraftFromPrompt")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorkflowsApi#createWorkflowDraftFromPrompt")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorkflowDraftFromPromptRequest** | **CreateWorkflowDraftFromPromptRequest**|  |
+
+### Return type
+
+**CreateWorkflowDraftFromPromptResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
 <a name="createWorkflowDuplicate"></a>
 # **createWorkflowDuplicate**
 > CreateWorkflowDuplicateResponse createWorkflowDuplicate(id, createWorkflowDuplicateRequest)
@@ -475,7 +580,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorkflowImport"></a>
 # **createWorkflowImport**
-> CreateWorkflowImportResponse createWorkflowImport(requestBody)
+> CreateWorkflowImportResponse createWorkflowImport(createWorkflowImportRequest)
 
 Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
 
@@ -486,9 +591,9 @@ Import a crossly.workflow export document (or { document, name }) as a new, paus
 //import net.crossly.models.*
 
 val apiInstance = WorkflowsApi()
-val requestBody : kotlin.collections.Map<kotlin.String, kotlin.Any> =  // kotlin.collections.Map<kotlin.String, kotlin.Any> | 
+val createWorkflowImportRequest : CreateWorkflowImportRequest =  // CreateWorkflowImportRequest | 
 try {
-    val result : CreateWorkflowImportResponse = apiInstance.createWorkflowImport(requestBody)
+    val result : CreateWorkflowImportResponse = apiInstance.createWorkflowImport(createWorkflowImportRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorkflowsApi#createWorkflowImport")
@@ -503,7 +608,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **requestBody** | **kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt;**|  |
+ **createWorkflowImportRequest** | **CreateWorkflowImportRequest**|  | [optional]
 
 ### Return type
 
@@ -712,7 +817,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorkflowSaleEnd"></a>
 # **createWorkflowSaleEnd**
-> CreateWorkflowSaleEndResponse createWorkflowSaleEnd(saleEventId)
+> CreateDiscountSaleEndResponse createWorkflowSaleEnd(saleEventId)
 
 End a sale now. A sale that has not started is cancelled; a live one closes and every discounted price is put back now (reverted &#x3D; how many listings were restored). 404 for a sale that is not yours.
 
@@ -725,7 +830,7 @@ End a sale now. A sale that has not started is cancelled; a live one closes and 
 val apiInstance = WorkflowsApi()
 val saleEventId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Sale id from GET /v1/workflows/sales/active.
 try {
-    val result : CreateWorkflowSaleEndResponse = apiInstance.createWorkflowSaleEnd(saleEventId)
+    val result : CreateDiscountSaleEndResponse = apiInstance.createWorkflowSaleEnd(saleEventId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorkflowsApi#createWorkflowSaleEnd")
@@ -744,7 +849,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**CreateWorkflowSaleEndResponse**
+**CreateDiscountSaleEndResponse**
 
 ### Authorization
 
@@ -904,7 +1009,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorkflowVersionRestore"></a>
 # **createWorkflowVersionRestore**
-> WorkflowResponse createWorkflowVersionRestore(id, v)
+> WorkflowResponse createWorkflowVersionRestore(id, v, createWorkflowVersionRestoreRequest)
 
 Restore an earlier version&#39;s graph as a new version. Pass version (the current one you read) to refuse the restore when someone saved meanwhile (409). Body optional: { version?: integer }.
 
@@ -917,8 +1022,9 @@ Restore an earlier version&#39;s graph as a new version. Pass version (the curre
 val apiInstance = WorkflowsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Workflow id.
 val v : kotlin.Int = 56 // kotlin.Int | The version number to restore.
+val createWorkflowVersionRestoreRequest : CreateWorkflowVersionRestoreRequest =  // CreateWorkflowVersionRestoreRequest | 
 try {
-    val result : WorkflowResponse = apiInstance.createWorkflowVersionRestore(id, v)
+    val result : WorkflowResponse = apiInstance.createWorkflowVersionRestore(id, v, createWorkflowVersionRestoreRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorkflowsApi#createWorkflowVersionRestore")
@@ -935,6 +1041,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**| Workflow id. |
  **v** | **kotlin.Int**| The version number to restore. |
+ **createWorkflowVersionRestoreRequest** | **CreateWorkflowVersionRestoreRequest**|  | [optional]
 
 ### Return type
 
@@ -948,7 +1055,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorkflowWebhookRotate"></a>
@@ -1241,7 +1348,7 @@ Configure PersonalAccessToken:
 # **getWorkflowExport**
 > GetWorkflowExportResponse getWorkflowExport(id, pinnedData)
 
-Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true.
+Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true. The document carries \&quot;$schema\&quot;: \&quot;https://crossly.net/schemas/workflow-v1.json\&quot; and downloads as &lt;name&gt;.crossly-workflow.json, so editors validate the saved file.
 
 ### Example
 ```kotlin
@@ -1370,6 +1477,59 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetWorkflowRunNodeResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listApprovals"></a>
+# **listApprovals**
+> ListApprovalsResponse listApprovals(kinds, state, page, limit)
+
+Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a &#x60;kind&#x60;. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorkflowsApi()
+val kinds : kotlin.String = kinds_example // kotlin.String | Comma-separated: workflow, reprice, detected_event. Default all.
+val state : kotlin.String = state_example // kotlin.String | Waiting or decided.
+val page : kotlin.Int = 56 // kotlin.Int | 1-indexed page.
+val limit : kotlin.Int = 56 // kotlin.Int | Rows per page (1-100).
+try {
+    val result : ListApprovalsResponse = apiInstance.listApprovals(kinds, state, page, limit)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorkflowsApi#listApprovals")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorkflowsApi#listApprovals")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kinds** | **kotlin.String**| Comma-separated: workflow, reprice, detected_event. Default all. | [optional]
+ **state** | **kotlin.String**| Waiting or decided. | [optional] [default to pending] [enum: pending, decided]
+ **page** | **kotlin.Int**| 1-indexed page. | [optional] [default to 1]
+ **limit** | **kotlin.Int**| Rows per page (1-100). | [optional] [default to 25]
+
+### Return type
+
+**ListApprovalsResponse**
 
 ### Authorization
 
@@ -1739,7 +1899,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorkflows"></a>
 # **listWorkflows**
-> ListWorkflowsResponse listWorkflows(active, tag, trigger, q, legacyRef)
+> ListWorkflowsResponse listWorkflows(active, tag, trigger, triggerFamily, q, legacyRef)
 
 List workflows, newest change first. A workflow is a graph of nodes: one or more triggers, then actions, lookups and flow nodes (if, switch, wait, approval…). Each row carries its trigger and node types and a 7-day run sparkline, not the graph (GET /v1/workflows/{id} has it).
 
@@ -1753,10 +1913,11 @@ val apiInstance = WorkflowsApi()
 val active : kotlin.String = active_example // kotlin.String | Only active (true) or paused (false) workflows.
 val tag : kotlin.String = tag_example // kotlin.String | Only workflows carrying this tag.
 val trigger : kotlin.String = trigger_example // kotlin.String | Only workflows started by this trigger node type, e.g. on.listing.sold.
+val triggerFamily : kotlin.String = triggerFamily_example // kotlin.String | Only workflows started by any trigger of this group: inbox = a buyer message or offer.
 val q : kotlin.String = q_example // kotlin.String | Name contains (case-insensitive).
 val legacyRef : kotlin.String = legacyRef_example // kotlin.String | The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>.
 try {
-    val result : ListWorkflowsResponse = apiInstance.listWorkflows(active, tag, trigger, q, legacyRef)
+    val result : ListWorkflowsResponse = apiInstance.listWorkflows(active, tag, trigger, triggerFamily, q, legacyRef)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorkflowsApi#listWorkflows")
@@ -1774,6 +1935,7 @@ Name | Type | Description  | Notes
  **active** | **kotlin.String**| Only active (true) or paused (false) workflows. | [optional] [enum: true, false]
  **tag** | **kotlin.String**| Only workflows carrying this tag. | [optional]
  **trigger** | **kotlin.String**| Only workflows started by this trigger node type, e.g. on.listing.sold. | [optional]
+ **triggerFamily** | **kotlin.String**| Only workflows started by any trigger of this group: inbox &#x3D; a buyer message or offer. | [optional] [enum: inbox]
  **q** | **kotlin.String**| Name contains (case-insensitive). | [optional]
  **legacyRef** | **kotlin.String**| The workflow an old automation became: rule:&lt;id&gt;, chain:&lt;id&gt; or sale_event:&lt;id&gt;. | [optional]
 
@@ -1843,7 +2005,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorkflowChain"></a>
 # **updateWorkflowChain**
-> OkResponse updateWorkflowChain(id)
+> OkResponse updateWorkflowChain(id, createWorkflowChainRequest)
 
 Replace a workflow chain wholesale.
 
@@ -1857,8 +2019,9 @@ Deprecated: workflow chains are workflows now. Use /v1/workflows.
 
 val apiInstance = WorkflowsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createWorkflowChainRequest : CreateWorkflowChainRequest =  // CreateWorkflowChainRequest | 
 try {
-    val result : OkResponse = apiInstance.updateWorkflowChain(id)
+    val result : OkResponse = apiInstance.updateWorkflowChain(id, createWorkflowChainRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorkflowsApi#updateWorkflowChain")
@@ -1874,6 +2037,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createWorkflowChainRequest** | **CreateWorkflowChainRequest**|  |
 
 ### Return type
 
@@ -1887,6 +2051,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

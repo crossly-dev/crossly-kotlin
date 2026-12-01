@@ -28,7 +28,9 @@ import com.squareup.moshi.Json
  *
  * @param code Stable across versions — branch on this, not on the message.
  * @param message Human-readable. May change.
- * @param details Optional structured context.
+ * @param retryable Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller's setup or their plan changes. true: retry after Retry-After, or with backoff.
+ * @param docsUrl Where this error code is documented.
+ * @param details Optional structured context. Where the seller must act, `requirements` lists each step as { id, label, url } (url: the absolute link to the page that fixes it).
  */
 
 data class ErrorError (
@@ -41,7 +43,15 @@ data class ErrorError (
     @Json(name = "message")
     val message: kotlin.String,
 
-    /* Optional structured context. */
+    /* Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller's setup or their plan changes. true: retry after Retry-After, or with backoff. */
+    @Json(name = "retryable")
+    val retryable: kotlin.Boolean? = null,
+
+    /* Where this error code is documented. */
+    @Json(name = "docsUrl")
+    val docsUrl: java.net.URI? = null,
+
+    /* Optional structured context. Where the seller must act, `requirements` lists each step as { id, label, url } (url: the absolute link to the page that fixes it). */
     @Json(name = "details")
     val details: kotlin.Any? = null
 

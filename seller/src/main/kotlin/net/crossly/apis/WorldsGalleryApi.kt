@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,11 +22,17 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.common.CreateSaleBulkDeleteRequest
+import net.crossly.models.world.CreateWorldExperienceGalleryRequest
+import net.crossly.models.world.CreateWorldExperienceGalleryUploadUrlRequest
 import net.crossly.models.world.CreateWorldExperienceGalleryUploadUrlResponse
 import net.crossly.models.spatial.DeleteSpatialSceneGrantResponse
 import net.crossly.models.common.Error
 import net.crossly.models.world.GetWorldExperienceGalleryResponse
+import net.crossly.models.world.UpdateWorldExperienceGalleryRequest
+import net.crossly.models.world.UpdateWorldExperienceGalleryRoleRequest
 import net.crossly.models.world.UpdateWorldExperienceGalleryRoleResponse
+import net.crossly.models.world.UpdateWorldExperienceGalleryTrailerUrlRequest
 import net.crossly.models.common.WorldExperienceGalleryResponse
 
 import com.squareup.moshi.Json
@@ -56,6 +62,7 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game&#39;s page once approved.
     * 
     * @param experienceId  
+    * @param createWorldExperienceGalleryRequest  (optional)
     * @return WorldExperienceGalleryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -65,8 +72,8 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceGallery(experienceId: kotlin.String) : WorldExperienceGalleryResponse {
-        val localVarResponse = createWorldExperienceGalleryWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceGallery(experienceId: kotlin.String, createWorldExperienceGalleryRequest: CreateWorldExperienceGalleryRequest? = null) : WorldExperienceGalleryResponse {
+        val localVarResponse = createWorldExperienceGalleryWithHttpInfo(experienceId = experienceId, createWorldExperienceGalleryRequest = createWorldExperienceGalleryRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceGalleryResponse
@@ -87,16 +94,17 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Add an uploaded screenshot or video (your own upload&#39;s publicUrl; a video may carry a poster image). Images are scanned at once; every item waits for a person and shows on the game&#39;s page once approved.
     * 
     * @param experienceId  
+    * @param createWorldExperienceGalleryRequest  (optional)
     * @return ApiResponse<WorldExperienceGalleryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceGalleryWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldExperienceGalleryResponse?> {
-        val localVariableConfig = createWorldExperienceGalleryRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceGalleryWithHttpInfo(experienceId: kotlin.String, createWorldExperienceGalleryRequest: CreateWorldExperienceGalleryRequest? = null) : ApiResponse<WorldExperienceGalleryResponse?> {
+        val localVariableConfig = createWorldExperienceGalleryRequestConfig(experienceId = experienceId, createWorldExperienceGalleryRequest = createWorldExperienceGalleryRequest)
 
-        return request<Unit, WorldExperienceGalleryResponse>(
+        return request<CreateWorldExperienceGalleryRequest, WorldExperienceGalleryResponse>(
             localVariableConfig
         )
     }
@@ -105,12 +113,14 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation createWorldExperienceGallery
     *
     * @param experienceId  
+    * @param createWorldExperienceGalleryRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceGalleryRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceGalleryRequestConfig(experienceId: kotlin.String, createWorldExperienceGalleryRequest: CreateWorldExperienceGalleryRequest? = null) : RequestConfig<CreateWorldExperienceGalleryRequest> {
+        val localVariableBody = createWorldExperienceGalleryRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -126,6 +136,7 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
     * 
     * @param experienceId  
+    * @param createWorldExperienceGalleryUploadUrlRequest  (optional)
     * @return CreateWorldExperienceGalleryUploadUrlResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -135,8 +146,8 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceGalleryUploadUrl(experienceId: kotlin.String) : CreateWorldExperienceGalleryUploadUrlResponse {
-        val localVarResponse = createWorldExperienceGalleryUploadUrlWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceGalleryUploadUrl(experienceId: kotlin.String, createWorldExperienceGalleryUploadUrlRequest: CreateWorldExperienceGalleryUploadUrlRequest? = null) : CreateWorldExperienceGalleryUploadUrlResponse {
+        val localVarResponse = createWorldExperienceGalleryUploadUrlWithHttpInfo(experienceId = experienceId, createWorldExperienceGalleryUploadUrlRequest = createWorldExperienceGalleryUploadUrlRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperienceGalleryUploadUrlResponse
@@ -157,16 +168,17 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
     * 
     * @param experienceId  
+    * @param createWorldExperienceGalleryUploadUrlRequest  (optional)
     * @return ApiResponse<CreateWorldExperienceGalleryUploadUrlResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceGalleryUploadUrlWithHttpInfo(experienceId: kotlin.String) : ApiResponse<CreateWorldExperienceGalleryUploadUrlResponse?> {
-        val localVariableConfig = createWorldExperienceGalleryUploadUrlRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceGalleryUploadUrlWithHttpInfo(experienceId: kotlin.String, createWorldExperienceGalleryUploadUrlRequest: CreateWorldExperienceGalleryUploadUrlRequest? = null) : ApiResponse<CreateWorldExperienceGalleryUploadUrlResponse?> {
+        val localVariableConfig = createWorldExperienceGalleryUploadUrlRequestConfig(experienceId = experienceId, createWorldExperienceGalleryUploadUrlRequest = createWorldExperienceGalleryUploadUrlRequest)
 
-        return request<Unit, CreateWorldExperienceGalleryUploadUrlResponse>(
+        return request<CreateWorldExperienceGalleryUploadUrlRequest, CreateWorldExperienceGalleryUploadUrlResponse>(
             localVariableConfig
         )
     }
@@ -175,12 +187,14 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation createWorldExperienceGalleryUploadUrl
     *
     * @param experienceId  
+    * @param createWorldExperienceGalleryUploadUrlRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceGalleryUploadUrlRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceGalleryUploadUrlRequestConfig(experienceId: kotlin.String, createWorldExperienceGalleryUploadUrlRequest: CreateWorldExperienceGalleryUploadUrlRequest? = null) : RequestConfig<CreateWorldExperienceGalleryUploadUrlRequest> {
+        val localVariableBody = createWorldExperienceGalleryUploadUrlRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -340,6 +354,7 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * 
     * @param experienceId  
     * @param mediaId  
+    * @param updateWorldExperienceGalleryRequest  (optional)
     * @return WorldExperienceGalleryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -349,8 +364,8 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceGallery(experienceId: kotlin.String, mediaId: kotlin.String) : WorldExperienceGalleryResponse {
-        val localVarResponse = updateWorldExperienceGalleryWithHttpInfo(experienceId = experienceId, mediaId = mediaId)
+    fun updateWorldExperienceGallery(experienceId: kotlin.String, mediaId: kotlin.String, updateWorldExperienceGalleryRequest: UpdateWorldExperienceGalleryRequest? = null) : WorldExperienceGalleryResponse {
+        val localVarResponse = updateWorldExperienceGalleryWithHttpInfo(experienceId = experienceId, mediaId = mediaId, updateWorldExperienceGalleryRequest = updateWorldExperienceGalleryRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceGalleryResponse
@@ -372,16 +387,17 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * 
     * @param experienceId  
     * @param mediaId  
+    * @param updateWorldExperienceGalleryRequest  (optional)
     * @return ApiResponse<WorldExperienceGalleryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceGalleryWithHttpInfo(experienceId: kotlin.String, mediaId: kotlin.String) : ApiResponse<WorldExperienceGalleryResponse?> {
-        val localVariableConfig = updateWorldExperienceGalleryRequestConfig(experienceId = experienceId, mediaId = mediaId)
+    fun updateWorldExperienceGalleryWithHttpInfo(experienceId: kotlin.String, mediaId: kotlin.String, updateWorldExperienceGalleryRequest: UpdateWorldExperienceGalleryRequest? = null) : ApiResponse<WorldExperienceGalleryResponse?> {
+        val localVariableConfig = updateWorldExperienceGalleryRequestConfig(experienceId = experienceId, mediaId = mediaId, updateWorldExperienceGalleryRequest = updateWorldExperienceGalleryRequest)
 
-        return request<Unit, WorldExperienceGalleryResponse>(
+        return request<UpdateWorldExperienceGalleryRequest, WorldExperienceGalleryResponse>(
             localVariableConfig
         )
     }
@@ -391,12 +407,14 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     *
     * @param experienceId  
     * @param mediaId  
+    * @param updateWorldExperienceGalleryRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceGalleryRequestConfig(experienceId: kotlin.String, mediaId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceGalleryRequestConfig(experienceId: kotlin.String, mediaId: kotlin.String, updateWorldExperienceGalleryRequest: UpdateWorldExperienceGalleryRequest? = null) : RequestConfig<UpdateWorldExperienceGalleryRequest> {
+        val localVariableBody = updateWorldExperienceGalleryRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -412,6 +430,7 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Set the order on the game&#39;s page: the ids you list first, the rest after in their current order.
     * 
     * @param experienceId  
+    * @param createSaleBulkDeleteRequest  (optional)
     * @return UpdateWorldExperienceGalleryRoleResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -421,8 +440,8 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceGalleryOrder(experienceId: kotlin.String) : UpdateWorldExperienceGalleryRoleResponse {
-        val localVarResponse = updateWorldExperienceGalleryOrderWithHttpInfo(experienceId = experienceId)
+    fun updateWorldExperienceGalleryOrder(experienceId: kotlin.String, createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = null) : UpdateWorldExperienceGalleryRoleResponse {
+        val localVarResponse = updateWorldExperienceGalleryOrderWithHttpInfo(experienceId = experienceId, createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWorldExperienceGalleryRoleResponse
@@ -443,16 +462,17 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Set the order on the game&#39;s page: the ids you list first, the rest after in their current order.
     * 
     * @param experienceId  
+    * @param createSaleBulkDeleteRequest  (optional)
     * @return ApiResponse<UpdateWorldExperienceGalleryRoleResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceGalleryOrderWithHttpInfo(experienceId: kotlin.String) : ApiResponse<UpdateWorldExperienceGalleryRoleResponse?> {
-        val localVariableConfig = updateWorldExperienceGalleryOrderRequestConfig(experienceId = experienceId)
+    fun updateWorldExperienceGalleryOrderWithHttpInfo(experienceId: kotlin.String, createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = null) : ApiResponse<UpdateWorldExperienceGalleryRoleResponse?> {
+        val localVariableConfig = updateWorldExperienceGalleryOrderRequestConfig(experienceId = experienceId, createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
-        return request<Unit, UpdateWorldExperienceGalleryRoleResponse>(
+        return request<CreateSaleBulkDeleteRequest, UpdateWorldExperienceGalleryRoleResponse>(
             localVariableConfig
         )
     }
@@ -461,12 +481,14 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation updateWorldExperienceGalleryOrder
     *
     * @param experienceId  
+    * @param createSaleBulkDeleteRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceGalleryOrderRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceGalleryOrderRequestConfig(experienceId: kotlin.String, createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = null) : RequestConfig<CreateSaleBulkDeleteRequest> {
+        val localVariableBody = createSaleBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -483,6 +505,7 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * 
     * @param experienceId  
     * @param mediaId  
+    * @param updateWorldExperienceGalleryRoleRequest  (optional)
     * @return UpdateWorldExperienceGalleryRoleResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -492,8 +515,8 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceGalleryRole(experienceId: kotlin.String, mediaId: kotlin.String) : UpdateWorldExperienceGalleryRoleResponse {
-        val localVarResponse = updateWorldExperienceGalleryRoleWithHttpInfo(experienceId = experienceId, mediaId = mediaId)
+    fun updateWorldExperienceGalleryRole(experienceId: kotlin.String, mediaId: kotlin.String, updateWorldExperienceGalleryRoleRequest: UpdateWorldExperienceGalleryRoleRequest? = null) : UpdateWorldExperienceGalleryRoleResponse {
+        val localVarResponse = updateWorldExperienceGalleryRoleWithHttpInfo(experienceId = experienceId, mediaId = mediaId, updateWorldExperienceGalleryRoleRequest = updateWorldExperienceGalleryRoleRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWorldExperienceGalleryRoleResponse
@@ -515,16 +538,17 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * 
     * @param experienceId  
     * @param mediaId  
+    * @param updateWorldExperienceGalleryRoleRequest  (optional)
     * @return ApiResponse<UpdateWorldExperienceGalleryRoleResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceGalleryRoleWithHttpInfo(experienceId: kotlin.String, mediaId: kotlin.String) : ApiResponse<UpdateWorldExperienceGalleryRoleResponse?> {
-        val localVariableConfig = updateWorldExperienceGalleryRoleRequestConfig(experienceId = experienceId, mediaId = mediaId)
+    fun updateWorldExperienceGalleryRoleWithHttpInfo(experienceId: kotlin.String, mediaId: kotlin.String, updateWorldExperienceGalleryRoleRequest: UpdateWorldExperienceGalleryRoleRequest? = null) : ApiResponse<UpdateWorldExperienceGalleryRoleResponse?> {
+        val localVariableConfig = updateWorldExperienceGalleryRoleRequestConfig(experienceId = experienceId, mediaId = mediaId, updateWorldExperienceGalleryRoleRequest = updateWorldExperienceGalleryRoleRequest)
 
-        return request<Unit, UpdateWorldExperienceGalleryRoleResponse>(
+        return request<UpdateWorldExperienceGalleryRoleRequest, UpdateWorldExperienceGalleryRoleResponse>(
             localVariableConfig
         )
     }
@@ -534,12 +558,14 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     *
     * @param experienceId  
     * @param mediaId  
+    * @param updateWorldExperienceGalleryRoleRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceGalleryRoleRequestConfig(experienceId: kotlin.String, mediaId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceGalleryRoleRequestConfig(experienceId: kotlin.String, mediaId: kotlin.String, updateWorldExperienceGalleryRoleRequest: UpdateWorldExperienceGalleryRoleRequest? = null) : RequestConfig<UpdateWorldExperienceGalleryRoleRequest> {
+        val localVariableBody = updateWorldExperienceGalleryRoleRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -555,6 +581,7 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
     * 
     * @param experienceId  
+    * @param updateWorldExperienceGalleryTrailerUrlRequest  (optional)
     * @return WorldExperienceGalleryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -564,8 +591,8 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceGalleryTrailerUrl(experienceId: kotlin.String) : WorldExperienceGalleryResponse {
-        val localVarResponse = updateWorldExperienceGalleryTrailerUrlWithHttpInfo(experienceId = experienceId)
+    fun updateWorldExperienceGalleryTrailerUrl(experienceId: kotlin.String, updateWorldExperienceGalleryTrailerUrlRequest: UpdateWorldExperienceGalleryTrailerUrlRequest? = null) : WorldExperienceGalleryResponse {
+        val localVarResponse = updateWorldExperienceGalleryTrailerUrlWithHttpInfo(experienceId = experienceId, updateWorldExperienceGalleryTrailerUrlRequest = updateWorldExperienceGalleryTrailerUrlRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceGalleryResponse
@@ -586,16 +613,17 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Set the game&#39;s trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
     * 
     * @param experienceId  
+    * @param updateWorldExperienceGalleryTrailerUrlRequest  (optional)
     * @return ApiResponse<WorldExperienceGalleryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceGalleryTrailerUrlWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldExperienceGalleryResponse?> {
-        val localVariableConfig = updateWorldExperienceGalleryTrailerUrlRequestConfig(experienceId = experienceId)
+    fun updateWorldExperienceGalleryTrailerUrlWithHttpInfo(experienceId: kotlin.String, updateWorldExperienceGalleryTrailerUrlRequest: UpdateWorldExperienceGalleryTrailerUrlRequest? = null) : ApiResponse<WorldExperienceGalleryResponse?> {
+        val localVariableConfig = updateWorldExperienceGalleryTrailerUrlRequestConfig(experienceId = experienceId, updateWorldExperienceGalleryTrailerUrlRequest = updateWorldExperienceGalleryTrailerUrlRequest)
 
-        return request<Unit, WorldExperienceGalleryResponse>(
+        return request<UpdateWorldExperienceGalleryTrailerUrlRequest, WorldExperienceGalleryResponse>(
             localVariableConfig
         )
     }
@@ -604,12 +632,14 @@ class WorldsGalleryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation updateWorldExperienceGalleryTrailerUrl
     *
     * @param experienceId  
+    * @param updateWorldExperienceGalleryTrailerUrlRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceGalleryTrailerUrlRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceGalleryTrailerUrlRequestConfig(experienceId: kotlin.String, updateWorldExperienceGalleryTrailerUrlRequest: UpdateWorldExperienceGalleryTrailerUrlRequest? = null) : RequestConfig<UpdateWorldExperienceGalleryTrailerUrlRequest> {
+        val localVariableBody = updateWorldExperienceGalleryTrailerUrlRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

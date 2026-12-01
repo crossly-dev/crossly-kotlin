@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 <a name="createCompWatchlist"></a>
 # **createCompWatchlist**
-> ListCompWatchlistsItem createCompWatchlist()
+> ListCompWatchlistsItem createCompWatchlist(createCompWatchlistRequest)
 
 Create a sold-comp watchlist.
 
@@ -24,8 +24,9 @@ Create a sold-comp watchlist.
 //import net.crossly.models.*
 
 val apiInstance = CompWatchlistsApi()
+val createCompWatchlistRequest : CreateCompWatchlistRequest =  // CreateCompWatchlistRequest | 
 try {
-    val result : ListCompWatchlistsItem = apiInstance.createCompWatchlist()
+    val result : ListCompWatchlistsItem = apiInstance.createCompWatchlist(createCompWatchlistRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CompWatchlistsApi#createCompWatchlist")
@@ -37,7 +38,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCompWatchlistRequest** | **CreateCompWatchlistRequest**|  |
 
 ### Return type
 
@@ -51,7 +55,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCompWatchlistScrape"></a>

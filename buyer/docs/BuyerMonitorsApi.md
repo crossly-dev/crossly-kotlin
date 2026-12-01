@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 <a name="createBuyerMonitor"></a>
 # **createBuyerMonitor**
-> ListBuyerMonitorsItem createBuyerMonitor()
+> ListBuyerMonitorsItem createBuyerMonitor(createBuyerMonitorRequest)
 
 Watch a search, and be told when it matches.
 
@@ -26,8 +26,9 @@ Works immediately — there is no review step. The signing secret is returned ON
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerMonitorsApi()
+val createBuyerMonitorRequest : CreateBuyerMonitorRequest =  // CreateBuyerMonitorRequest | 
 try {
-    val result : ListBuyerMonitorsItem = apiInstance.createBuyerMonitor()
+    val result : ListBuyerMonitorsItem = apiInstance.createBuyerMonitor(createBuyerMonitorRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerMonitorsApi#createBuyerMonitor")
@@ -39,7 +40,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerMonitorRequest** | **CreateBuyerMonitorRequest**|  |
 
 ### Return type
 
@@ -53,7 +57,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteBuyerMonitor"></a>
@@ -196,7 +200,7 @@ Configure BuyerOAuth:
 
 <a name="updateBuyerMonitor"></a>
 # **updateBuyerMonitor**
-> ListBuyerMonitorsItem updateBuyerMonitor(id)
+> ListBuyerMonitorsItem updateBuyerMonitor(id, updateBuyerMonitorRequest)
 
 Pause, resume or rename a monitor.
 
@@ -208,8 +212,9 @@ Pause, resume or rename a monitor.
 
 val apiInstance = BuyerMonitorsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateBuyerMonitorRequest : UpdateBuyerMonitorRequest =  // UpdateBuyerMonitorRequest | 
 try {
-    val result : ListBuyerMonitorsItem = apiInstance.updateBuyerMonitor(id)
+    val result : ListBuyerMonitorsItem = apiInstance.updateBuyerMonitor(id, updateBuyerMonitorRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerMonitorsApi#updateBuyerMonitor")
@@ -225,6 +230,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updateBuyerMonitorRequest** | **UpdateBuyerMonitorRequest**|  | [optional]
 
 ### Return type
 
@@ -238,6 +244,6 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

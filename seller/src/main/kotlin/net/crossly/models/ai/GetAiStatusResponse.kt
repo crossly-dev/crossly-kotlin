@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,9 +20,9 @@
 
 package net.crossly.models.ai
 
-import net.crossly.models.ai.GetAiStatusResponseCapabilities
-import net.crossly.models.ai.GetAiStatusResponseCustomConfig
-import net.crossly.models.ai.GetAiStatusResponseImage
+import net.crossly.models.ai.CreateAiKeyResponseKeyCustomConfig
+import net.crossly.models.ai.GetAiRoutingResponseImage
+import net.crossly.models.ai.GetAiStatusResponseOneOfCapabilities
 
 import com.squareup.moshi.Json
 
@@ -31,11 +31,13 @@ import com.squareup.moshi.Json
  *
  * @param hasKey 
  * @param aiEnabled 
- * @param activeProvider 
- * @param providers 
  * @param capabilities 
- * @param image 
+ * @param actions 
+ * @param activeProvider 
+ * @param limited 
+ * @param providers 
  * @param customConfig 
+ * @param image 
  */
 
 data class GetAiStatusResponse (
@@ -46,20 +48,26 @@ data class GetAiStatusResponse (
     @Json(name = "aiEnabled")
     val aiEnabled: kotlin.Boolean,
 
+    @Json(name = "capabilities")
+    val capabilities: GetAiStatusResponseOneOfCapabilities,
+
+    @Json(name = "actions")
+    val actions: kotlin.Any?,
+
     @Json(name = "activeProvider")
-    val activeProvider: GetAiStatusResponse.ActiveProvider,
+    val activeProvider: GetAiStatusResponse.ActiveProvider? = null,
+
+    @Json(name = "limited")
+    val limited: kotlin.Boolean? = null,
 
     @Json(name = "providers")
-    val providers: kotlin.collections.Map<kotlin.String, kotlin.Any>,
-
-    @Json(name = "capabilities")
-    val capabilities: GetAiStatusResponseCapabilities,
-
-    @Json(name = "image")
-    val image: GetAiStatusResponseImage,
+    val providers: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
     @Json(name = "customConfig")
-    val customConfig: GetAiStatusResponseCustomConfig? = null
+    val customConfig: CreateAiKeyResponseKeyCustomConfig? = null,
+
+    @Json(name = "image")
+    val image: GetAiRoutingResponseImage? = null
 
 ) {
 

@@ -4,20 +4,25 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createWebhook**](WebhooksApi.md#createWebhook) | **POST** /v1/webhooks | Register a webhook endpoint (returns the signing secret once).
+[**createWebhook**](WebhooksApi.md#createWebhook) | **POST** /v1/webhooks | Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
 [**createWebhookDeliveryRedeliver**](WebhooksApi.md#createWebhookDeliveryRedeliver) | **POST** /v1/webhooks/{id}/deliveries/{deliveryId}/redeliver | Redeliver one past delivery: a new delivery (new Crossly-Delivery-Id) of the same event id and payload.
-[**createWebhookTest**](WebhooksApi.md#createWebhookTest) | **POST** /v1/webhooks/{id}/test | Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
+[**createWebhookRotateSecret**](WebhooksApi.md#createWebhookRotateSecret) | **POST** /v1/webhooks/{id}/rotate-secret | Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
+[**createWebhookTest**](WebhooksApi.md#createWebhookTest) | **POST** /v1/webhooks/{id}/test | Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
 [**deleteWebhook**](WebhooksApi.md#deleteWebhook) | **DELETE** /v1/webhooks/{id} | Delete a webhook endpoint.
+[**getWebhookDelivery**](WebhooksApi.md#getWebhookDelivery) | **GET** /v1/webhooks/{id}/deliveries/{deliveryId} | Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
 [**getWebhookStream**](WebhooksApi.md#getWebhookStream) | **GET** /v1/webhooks/stream | Stream this account&#39;s webhook events as they happen (SSE).
 [**listWebhookDeliveries**](WebhooksApi.md#listWebhookDeliveries) | **GET** /v1/webhooks/{id}/deliveries | List deliveries to one webhook (30 days, newest first): event, status, attempts, last HTTP status and error, payload.
-[**listWebhooks**](WebhooksApi.md#listWebhooks) | **GET** /v1/webhooks | List your registered webhook endpoints.
+[**listWebhookEvents**](WebhooksApi.md#listWebhookEvents) | **GET** /v1/webhooks/events | List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+[**listWebhookTypes**](WebhooksApi.md#listWebhookTypes) | **GET** /v1/webhooks/types | List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
+[**listWebhooks**](WebhooksApi.md#listWebhooks) | **GET** /v1/webhooks | List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing&#x3D;true, page, pageSize.
+[**updateWebhook**](WebhooksApi.md#updateWebhook) | **PATCH** /v1/webhooks/{id} | Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
 
 
 <a name="createWebhook"></a>
 # **createWebhook**
-> CreateWebhookResponse createWebhook()
+> CreateWebhookResponse createWebhook(createWebhookRequest)
 
-Register a webhook endpoint (returns the signing secret once).
+Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
 
 ### Example
 ```kotlin
@@ -26,8 +31,9 @@ Register a webhook endpoint (returns the signing secret once).
 //import net.crossly.models.*
 
 val apiInstance = WebhooksApi()
+val createWebhookRequest : CreateWebhookRequest =  // CreateWebhookRequest | 
 try {
-    val result : CreateWebhookResponse = apiInstance.createWebhook()
+    val result : CreateWebhookResponse = apiInstance.createWebhook(createWebhookRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WebhooksApi#createWebhook")
@@ -39,7 +45,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWebhookRequest** | **CreateWebhookRequest**|  |
 
 ### Return type
 
@@ -53,7 +62,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWebhookDeliveryRedeliver"></a>
@@ -105,11 +114,11 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
-<a name="createWebhookTest"></a>
-# **createWebhookTest**
-> CreateWebhookTestResponse createWebhookTest(id)
+<a name="createWebhookRotateSecret"></a>
+# **createWebhookRotateSecret**
+> CreateWebhookRotateSecretResponse createWebhookRotateSecret(id)
 
-Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
+Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
 
 ### Example
 ```kotlin
@@ -120,7 +129,55 @@ Fire a test delivery to one webhook: test.ping, or a sample of any event (body {
 val apiInstance = WebhooksApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
 try {
-    val result : CreateWebhookTestResponse = apiInstance.createWebhookTest(id)
+    val result : CreateWebhookRotateSecretResponse = apiInstance.createWebhookRotateSecret(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WebhooksApi#createWebhookRotateSecret")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WebhooksApi#createWebhookRotateSecret")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+
+### Return type
+
+**CreateWebhookRotateSecretResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="createWebhookTest"></a>
+# **createWebhookTest**
+> CreateWebhookTestResponse createWebhookTest(id, createWebhookTestRequest)
+
+Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WebhooksApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createWebhookTestRequest : CreateWebhookTestRequest =  // CreateWebhookTestRequest | 
+try {
+    val result : CreateWebhookTestResponse = apiInstance.createWebhookTest(id, createWebhookTestRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WebhooksApi#createWebhookTest")
@@ -136,6 +193,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createWebhookTestRequest** | **CreateWebhookTestRequest**|  | [optional]
 
 ### Return type
 
@@ -149,7 +207,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteWebhook"></a>
@@ -187,6 +245,55 @@ Name | Type | Description  | Notes
 ### Return type
 
 **OkResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getWebhookDelivery"></a>
+# **getWebhookDelivery**
+> GetWebhookDeliveryResponse getWebhookDelivery(id, deliveryId)
+
+Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WebhooksApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val deliveryId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+try {
+    val result : GetWebhookDeliveryResponse = apiInstance.getWebhookDelivery(id, deliveryId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WebhooksApi#getWebhookDelivery")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WebhooksApi#getWebhookDelivery")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+ **deliveryId** | **java.util.UUID**|  |
+
+### Return type
+
+**GetWebhookDeliveryResponse**
 
 ### Authorization
 
@@ -295,11 +402,97 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="listWebhookEvents"></a>
+# **listWebhookEvents**
+> ListWebhookEventsResponse listWebhookEvents()
+
+List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WebhooksApi()
+try {
+    val result : ListWebhookEventsResponse = apiInstance.listWebhookEvents()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WebhooksApi#listWebhookEvents")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WebhooksApi#listWebhookEvents")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListWebhookEventsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listWebhookTypes"></a>
+# **listWebhookTypes**
+> ListWebhookTypesResponse listWebhookTypes()
+
+List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WebhooksApi()
+try {
+    val result : ListWebhookTypesResponse = apiInstance.listWebhookTypes()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WebhooksApi#listWebhookTypes")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WebhooksApi#listWebhookTypes")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListWebhookTypesResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="listWebhooks"></a>
 # **listWebhooks**
 > ListWebhooksResponse listWebhooks()
 
-List your registered webhook endpoints.
+List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing&#x3D;true, page, pageSize.
 
 ### Example
 ```kotlin
@@ -336,5 +529,54 @@ Configure PersonalAccessToken:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="updateWebhook"></a>
+# **updateWebhook**
+> UpdateWebhookResponse updateWebhook(id, updateWebhookRequest)
+
+Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WebhooksApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateWebhookRequest : UpdateWebhookRequest =  // UpdateWebhookRequest | 
+try {
+    val result : UpdateWebhookResponse = apiInstance.updateWebhook(id, updateWebhookRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WebhooksApi#updateWebhook")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WebhooksApi#updateWebhook")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+ **updateWebhookRequest** | **UpdateWebhookRequest**|  | [optional]
+
+### Return type
+
+**UpdateWebhookResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

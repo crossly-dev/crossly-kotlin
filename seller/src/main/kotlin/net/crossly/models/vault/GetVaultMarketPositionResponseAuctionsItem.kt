@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,19 +28,19 @@ import com.squareup.moshi.Json
  *
  * @param id 
  * @param status 
+ * @param kind 
  * @param endsAt 
  * @param reason 
  * @param startedAt 
- * @param kind 
  * @param priceCents 
  * @param positionId 
  * @param markCents 
+ * @param checkedAt 
  * @param tradeId 
  * @param bidId 
  * @param askId 
  * @param vaultItemId 
  * @param settledAt 
- * @param checkedAt 
  */
 
 data class GetVaultMarketPositionResponseAuctionsItem (
@@ -51,6 +51,9 @@ data class GetVaultMarketPositionResponseAuctionsItem (
     @Json(name = "status")
     val status: kotlin.String,
 
+    @Json(name = "kind")
+    val kind: GetVaultMarketPositionResponseAuctionsItem.Kind,
+
     @Json(name = "endsAt")
     val endsAt: java.time.OffsetDateTime,
 
@@ -60,9 +63,6 @@ data class GetVaultMarketPositionResponseAuctionsItem (
     @Json(name = "startedAt")
     val startedAt: java.time.OffsetDateTime,
 
-    @Json(name = "kind")
-    val kind: GetVaultMarketPositionResponseAuctionsItem.Kind,
-
     @Json(name = "priceCents")
     val priceCents: kotlin.Any?,
 
@@ -71,6 +71,9 @@ data class GetVaultMarketPositionResponseAuctionsItem (
 
     @Json(name = "markCents")
     val markCents: kotlin.Any?,
+
+    @Json(name = "checkedAt")
+    val checkedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "tradeId")
     val tradeId: kotlin.String? = null,
@@ -85,10 +88,7 @@ data class GetVaultMarketPositionResponseAuctionsItem (
     val vaultItemId: kotlin.String? = null,
 
     @Json(name = "settledAt")
-    val settledAt: java.time.OffsetDateTime? = null,
-
-    @Json(name = "checkedAt")
-    val checkedAt: java.time.OffsetDateTime? = null
+    val settledAt: java.time.OffsetDateTime? = null
 
 ) {
 

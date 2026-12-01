@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,6 +21,8 @@
 package net.crossly.models.order
 
 import net.crossly.models.order.GetOrderResponseAppShare
+import net.crossly.models.order.GetOrderResponseBuyerAddress
+import net.crossly.models.order.GetOrderResponseBuyerCompany
 import net.crossly.models.order.GetOrderResponseLineItems
 import net.crossly.models.order.GetOrderResponseTrackingHistory
 import net.crossly.models.order.GetOrderResponseTrade
@@ -49,6 +51,8 @@ import com.squareup.moshi.Json
  * @param fulfillmentMethod 
  * @param appShare 
  * @param trade 
+ * @param buyerCompany 
+ * @param buyerAddress 
  * @param salePrice DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).
  * @param platformFee 
  * @param taxCollected 
@@ -56,13 +60,15 @@ import com.squareup.moshi.Json
  * @param feeSource 'exact' (the marketplace's charged fee) | 'estimated'.
  * @param sku The listing's SKU (order.created `sku`).
  * @param notes 
+ * @param storefrontId 
  * @param source 
+ * @param assigneeMemberId 
  * @param inventoryItemId 
  * @param listingId 
  * @param platformListingId 
- * @param storefrontId 
  * @param handlingTimeDays 
  * @param platformOrderId 
+ * @param orderNumber 
  * @param reportedByAppId 
  * @param buyerUsername 
  * @param pickupPoint 
@@ -98,6 +104,7 @@ import com.squareup.moshi.Json
  * @param shipByAlertedAt 
  * @param lastStatusCheckAt 
  * @param lastChatCheckAt 
+ * @param lastTrackingCheckAt 
  * @param disputeReason 
  * @param disputePlatformCaseId 
  * @param disputeResolvedAt 
@@ -178,6 +185,12 @@ data class GetOrderResponse (
     @Json(name = "trade")
     val trade: GetOrderResponseTrade? = null,
 
+    @Json(name = "buyerCompany")
+    val buyerCompany: GetOrderResponseBuyerCompany? = null,
+
+    @Json(name = "buyerAddress")
+    val buyerAddress: GetOrderResponseBuyerAddress? = null,
+
     /* DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending). */
     @Json(name = "salePrice")
     val salePrice: java.math.BigDecimal? = null,
@@ -202,8 +215,14 @@ data class GetOrderResponse (
     @Json(name = "notes")
     val notes: kotlin.String? = null,
 
+    @Json(name = "storefrontId")
+    val storefrontId: kotlin.String? = null,
+
     @Json(name = "source")
     val source: kotlin.String? = null,
+
+    @Json(name = "assigneeMemberId")
+    val assigneeMemberId: kotlin.String? = null,
 
     @Json(name = "inventoryItemId")
     val inventoryItemId: kotlin.String? = null,
@@ -214,14 +233,14 @@ data class GetOrderResponse (
     @Json(name = "platformListingId")
     val platformListingId: kotlin.String? = null,
 
-    @Json(name = "storefrontId")
-    val storefrontId: kotlin.String? = null,
-
     @Json(name = "handlingTimeDays")
     val handlingTimeDays: java.math.BigDecimal? = null,
 
     @Json(name = "platformOrderId")
     val platformOrderId: kotlin.String? = null,
+
+    @Json(name = "orderNumber")
+    val orderNumber: kotlin.String? = null,
 
     @Json(name = "reportedByAppId")
     val reportedByAppId: kotlin.String? = null,
@@ -328,6 +347,9 @@ data class GetOrderResponse (
     @Json(name = "lastChatCheckAt")
     val lastChatCheckAt: java.time.OffsetDateTime? = null,
 
+    @Json(name = "lastTrackingCheckAt")
+    val lastTrackingCheckAt: java.time.OffsetDateTime? = null,
+
     @Json(name = "disputeReason")
     val disputeReason: kotlin.String? = null,
 
@@ -387,13 +409,13 @@ data class GetOrderResponse (
     /**
      * 
      *
-     * Values: PLATFORM,NONE,CROSSLY,OFF,CROSSLY_LABEL
+     * Values: OFF,PLATFORM,CROSSLY,NONE,CROSSLY_LABEL
      */
     enum class CarrierTracking(val value: kotlin.String) {
-        @Json(name = "platform") PLATFORM("platform"),
-        @Json(name = "none") NONE("none"),
-        @Json(name = "crossly") CROSSLY("crossly"),
         @Json(name = "off") OFF("off"),
+        @Json(name = "platform") PLATFORM("platform"),
+        @Json(name = "crossly") CROSSLY("crossly"),
+        @Json(name = "none") NONE("none"),
         @Json(name = "crossly_label") CROSSLY_LABEL("crossly_label");
     }
 }

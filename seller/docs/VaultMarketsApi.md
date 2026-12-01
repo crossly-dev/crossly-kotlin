@@ -524,6 +524,7 @@ Method | HTTP request | Description
 [**listVaultMarketGradeToVault**](VaultMarketsApi.md#listVaultMarketGradeToVault) | **GET** /v1/vault-markets/grade-to-vault | Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
 [**listVaultMarketGrading**](VaultMarketsApi.md#listVaultMarketGrading) | **GET** /v1/vault-markets/grading | Your vault units sent to grading: where each card is in its run, and the grade once it is back.
 [**listVaultMarketHallLenders**](VaultMarketsApi.md#listVaultMarketHallLenders) | **GET** /v1/vault-markets/hall/lenders | The vault units lent to this week&#39;s Hall of Grails exhibition and on show now, in plinth order: the item (skuId, name, imageUrl, grade), the lender as the plate names them (a display name, or \&quot;a collector\&quot;), the plate lines and how many exhibitions the unit has stood in. meta.exhibition is the week (key, title, endsAt). Names no ids and no amounts.
+[**listVaultMarketHoldingSellSources**](VaultMarketsApi.md#listVaultMarketHoldingSellSources) | **GET** /v1/vault-markets/holdings/sell-sources | Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (&#x60;valueCents&#x60;, &#x60;valueSource&#x60;), the Crossly listing of its inventory item (&#x60;platformListingId&#x60;, &#x60;listingId&#x60;, &#x60;priceCents&#x60;) and, when it cannot go on the block yet, why (&#x60;blocked&#x60;: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup &#x60;fromVault&#x60;, or POST /api/v1/live-streams/next/lineup.
 [**listVaultMarketHoldings**](VaultMarketsApi.md#listVaultMarketHoldings) | **GET** /v1/vault-markets/holdings | Everything you own in the Crossly vault, newest activity first: each unit with its status (inbound, stored, listed, withdraw_requested…) and situation (lent, pledged, in_grading…), what it is worth (&#x60;valueCents&#x60; with &#x60;valueSource&#x60; mark | last_sale | declared | none), declared and insured value, storage owed, its open ask, the deposit toggles when you sent it in, and what you may do with it now (&#x60;actions&#x60;). Units sold or shipped home in the last 90 days have &#x60;past: true&#x60;. &#x60;meta&#x60; carries the totals (units, value, declared, insured, storage owed), your recent boxes and their labels, the ship-home prices and the lending gate.
 [**listVaultMarketIndexCommitteeMinutes**](VaultMarketsApi.md#listVaultMarketIndexCommitteeMinutes) | **GET** /v1/vault-markets/index-committee/minutes | Published Index Committee minutes, newest first: attendees (names and roles), quorum, agenda, minutes and decisions.
 [**listVaultMarketIndexComplaints**](VaultMarketsApi.md#listVaultMarketIndexComplaints) | **GET** /v1/vault-markets/index-complaints | Your complaints and their answers, newest first.
@@ -1304,7 +1305,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketBlock"></a>
 # **createVaultMarketBlock**
-> ListVaultMarketBlocksItem createVaultMarketBlock()
+> ListVaultMarketBlocksItem createVaultMarketBlock(createVaultMarketBlockRequest)
 
 Place a block buy for an entity: one order booked to the first sub-account in &#x60;plan&#x60; (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share&#39;s cash moves between the entity&#39;s own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
 
@@ -1315,8 +1316,9 @@ Place a block buy for an entity: one order booked to the first sub-account in &#
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketBlockRequest : CreateVaultMarketBlockRequest =  // CreateVaultMarketBlockRequest | 
 try {
-    val result : ListVaultMarketBlocksItem = apiInstance.createVaultMarketBlock()
+    val result : ListVaultMarketBlocksItem = apiInstance.createVaultMarketBlock(createVaultMarketBlockRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketBlock")
@@ -1328,7 +1330,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketBlockRequest** | **CreateVaultMarketBlockRequest**|  |
 
 ### Return type
 
@@ -1342,7 +1347,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketBlockAllocate"></a>
@@ -1660,7 +1665,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketDcmLink"></a>
 # **createVaultMarketDcmLink**
-> CreateVaultMarketDcmLinkResponse createVaultMarketDcmLink()
+> CreateVaultMarketDcmLinkResponse createVaultMarketDcmLink(createVaultMarketDcmLinkRequest)
 
 Link a partner exchange account to your account (or to a firm sub-account you manage, &#x60;subaccountId&#x60;) so Crossly can show its positions: &#x60;accountRef&#x60; (the account id there) and &#x60;code&#x60; (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
 
@@ -1671,8 +1676,9 @@ Link a partner exchange account to your account (or to a firm sub-account you ma
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketDcmLinkRequest : CreateVaultMarketDcmLinkRequest =  // CreateVaultMarketDcmLinkRequest | 
 try {
-    val result : CreateVaultMarketDcmLinkResponse = apiInstance.createVaultMarketDcmLink()
+    val result : CreateVaultMarketDcmLinkResponse = apiInstance.createVaultMarketDcmLink(createVaultMarketDcmLinkRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketDcmLink")
@@ -1684,7 +1690,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketDcmLinkRequest** | **CreateVaultMarketDcmLinkRequest**|  |
 
 ### Return type
 
@@ -1698,12 +1707,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketDcmUnlink"></a>
 # **createVaultMarketDcmUnlink**
-> CreateVaultMarketDcmUnlinkResponse createVaultMarketDcmUnlink()
+> CreateVaultMarketDcmUnlinkResponse createVaultMarketDcmUnlink(createVaultMarketDcmUnlinkRequest)
 
 Unlink the partner exchange account from your account (or the firm sub-account &#x60;subaccountId&#x60;): Crossly stops reading it and its hedges leave portfolio margin.
 
@@ -1714,8 +1723,9 @@ Unlink the partner exchange account from your account (or the firm sub-account &
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketDcmUnlinkRequest : CreateVaultMarketDcmUnlinkRequest =  // CreateVaultMarketDcmUnlinkRequest | 
 try {
-    val result : CreateVaultMarketDcmUnlinkResponse = apiInstance.createVaultMarketDcmUnlink()
+    val result : CreateVaultMarketDcmUnlinkResponse = apiInstance.createVaultMarketDcmUnlink(createVaultMarketDcmUnlinkRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketDcmUnlink")
@@ -1727,7 +1737,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketDcmUnlinkRequest** | **CreateVaultMarketDcmUnlinkRequest**|  | [optional]
 
 ### Return type
 
@@ -1741,7 +1754,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketDealerApply"></a>
@@ -2051,7 +2064,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketEntity"></a>
 # **createVaultMarketEntity**
-> CreateVaultMarketEntityResponse createVaultMarketEntity()
+> CreateVaultMarketEntityResponse createVaultMarketEntity(createVaultMarketEntityRequest)
 
 Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
 
@@ -2062,8 +2075,9 @@ Open an entity account: you become its admin and the custodian partner starts KY
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketEntityRequest : CreateVaultMarketEntityRequest =  // CreateVaultMarketEntityRequest | 
 try {
-    val result : CreateVaultMarketEntityResponse = apiInstance.createVaultMarketEntity()
+    val result : CreateVaultMarketEntityResponse = apiInstance.createVaultMarketEntity(createVaultMarketEntityRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketEntity")
@@ -2075,7 +2089,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketEntityRequest** | **CreateVaultMarketEntityRequest**|  |
 
 ### Return type
 
@@ -2089,7 +2106,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketEntityEcp"></a>
@@ -2141,7 +2158,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketEntityHalt"></a>
 # **createVaultMarketEntityHalt**
-> CreateVaultMarketEntityHaltResponse createVaultMarketEntityHalt(id)
+> CreateVaultMarketEntityHaltResponse createVaultMarketEntityHalt(id, createVaultMarketEntityHaltRequest)
 
 Admin or risk: the firm kill switch. Halts the entity (no &#x60;subaccountId&#x60;) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
 
@@ -2153,8 +2170,9 @@ Admin or risk: the firm kill switch. Halts the entity (no &#x60;subaccountId&#x6
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketEntityHaltRequest : CreateVaultMarketEntityHaltRequest =  // CreateVaultMarketEntityHaltRequest | 
 try {
-    val result : CreateVaultMarketEntityHaltResponse = apiInstance.createVaultMarketEntityHalt(id)
+    val result : CreateVaultMarketEntityHaltResponse = apiInstance.createVaultMarketEntityHalt(id, createVaultMarketEntityHaltRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketEntityHalt")
@@ -2170,6 +2188,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketEntityHaltRequest** | **CreateVaultMarketEntityHaltRequest**|  |
 
 ### Return type
 
@@ -2183,7 +2202,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketEntityHaltClear"></a>
@@ -2237,7 +2256,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketEntityInvitation"></a>
 # **createVaultMarketEntityInvitation**
-> GetVaultMarketEntityResponse createVaultMarketEntityInvitation(id)
+> GetVaultMarketEntityResponse createVaultMarketEntityInvitation(id, createWorldSpaceRequestByUserIdRequest)
 
 Accept or decline an invitation (&#x60;accept&#x60;). Trading, admin and risk roles need a verified ID to accept.
 
@@ -2249,8 +2268,9 @@ Accept or decline an invitation (&#x60;accept&#x60;). Trading, admin and risk ro
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldSpaceRequestByUserIdRequest : CreateWorldSpaceRequestByUserIdRequest =  // CreateWorldSpaceRequestByUserIdRequest | 
 try {
-    val result : GetVaultMarketEntityResponse = apiInstance.createVaultMarketEntityInvitation(id)
+    val result : GetVaultMarketEntityResponse = apiInstance.createVaultMarketEntityInvitation(id, createWorldSpaceRequestByUserIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketEntityInvitation")
@@ -2266,6 +2286,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldSpaceRequestByUserIdRequest** | **CreateWorldSpaceRequestByUserIdRequest**|  |
 
 ### Return type
 
@@ -2279,7 +2300,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketEntityKyb"></a>
@@ -2331,7 +2352,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketEntityMember"></a>
 # **createVaultMarketEntityMember**
-> GetVaultMarketEntityByIdResponse createVaultMarketEntityMember(id)
+> GetVaultMarketEntityByIdResponse createVaultMarketEntityMember(id, createVaultMarketEntityMemberRequest)
 
 Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
 
@@ -2343,8 +2364,9 @@ Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a v
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketEntityMemberRequest : CreateVaultMarketEntityMemberRequest =  // CreateVaultMarketEntityMemberRequest | 
 try {
-    val result : GetVaultMarketEntityByIdResponse = apiInstance.createVaultMarketEntityMember(id)
+    val result : GetVaultMarketEntityByIdResponse = apiInstance.createVaultMarketEntityMember(id, createVaultMarketEntityMemberRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketEntityMember")
@@ -2360,6 +2382,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketEntityMemberRequest** | **CreateVaultMarketEntityMemberRequest**|  |
 
 ### Return type
 
@@ -2373,12 +2396,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketEntitySubaccount"></a>
 # **createVaultMarketEntitySubaccount**
-> GetVaultMarketEntityByIdResponse createVaultMarketEntitySubaccount(id)
+> GetVaultMarketEntityByIdResponse createVaultMarketEntitySubaccount(id, createVaultMarketEntitySubaccountRequest)
 
 Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity&#39;s caps.
 
@@ -2390,8 +2413,9 @@ Admin: open a sub-account once the custodian approved the entity; its limits are
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketEntitySubaccountRequest : CreateVaultMarketEntitySubaccountRequest =  // CreateVaultMarketEntitySubaccountRequest | 
 try {
-    val result : GetVaultMarketEntityByIdResponse = apiInstance.createVaultMarketEntitySubaccount(id)
+    val result : GetVaultMarketEntityByIdResponse = apiInstance.createVaultMarketEntitySubaccount(id, createVaultMarketEntitySubaccountRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketEntitySubaccount")
@@ -2407,6 +2431,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketEntitySubaccountRequest** | **CreateVaultMarketEntitySubaccountRequest**|  |
 
 ### Return type
 
@@ -2420,7 +2445,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketEntitySubaccountClose"></a>
@@ -2701,7 +2726,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketGradeToVault"></a>
 # **createVaultMarketGradeToVault**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVault()
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVault(createVaultMarketGradeToVaultRequest)
 
 Start Grade to Vault on one item (&#x60;source&#x60; inventory or vault_unit). With &#x60;runId&#x60; the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
 
@@ -2712,8 +2737,9 @@ Start Grade to Vault on one item (&#x60;source&#x60; inventory or vault_unit). W
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketGradeToVaultRequest : CreateVaultMarketGradeToVaultRequest =  // CreateVaultMarketGradeToVaultRequest | 
 try {
-    val result : ListVaultMarketGradeToVaultItem = apiInstance.createVaultMarketGradeToVault()
+    val result : ListVaultMarketGradeToVaultItem = apiInstance.createVaultMarketGradeToVault(createVaultMarketGradeToVaultRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketGradeToVault")
@@ -2725,7 +2751,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketGradeToVaultRequest** | **CreateVaultMarketGradeToVaultRequest**|  | [optional]
 
 ### Return type
 
@@ -2739,12 +2768,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketGradeToVaultBook"></a>
 # **createVaultMarketGradeToVaultBook**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultBook(id)
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultBook(id, createVaultMarketGradeToVaultBookRequest)
 
 Book (or re-book) the grading slot of a flow still at \&quot;picked\&quot;. Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
 
@@ -2756,8 +2785,9 @@ Book (or re-book) the grading slot of a flow still at \&quot;picked\&quot;. Answ
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketGradeToVaultBookRequest : CreateVaultMarketGradeToVaultBookRequest =  // CreateVaultMarketGradeToVaultBookRequest | 
 try {
-    val result : ListVaultMarketGradeToVaultItem = apiInstance.createVaultMarketGradeToVaultBook(id)
+    val result : ListVaultMarketGradeToVaultItem = apiInstance.createVaultMarketGradeToVaultBook(id, createVaultMarketGradeToVaultBookRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketGradeToVaultBook")
@@ -2773,6 +2803,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketGradeToVaultBookRequest** | **CreateVaultMarketGradeToVaultBookRequest**|  | [optional]
 
 ### Return type
 
@@ -2786,7 +2817,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketGradeToVaultCancel"></a>
@@ -2885,7 +2916,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketGradeToVaultList"></a>
 # **createVaultMarketGradeToVaultList**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultList(id)
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultList(id, createVaultMarketGradeToVaultListRequest)
 
 Confirm the price for the grade the unit came back with (&#x60;confirm: true&#x60;, &#x60;gradeKey&#x60; must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
 
@@ -2897,8 +2928,9 @@ Confirm the price for the grade the unit came back with (&#x60;confirm: true&#x6
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketGradeToVaultListRequest : CreateVaultMarketGradeToVaultListRequest =  // CreateVaultMarketGradeToVaultListRequest | 
 try {
-    val result : ListVaultMarketGradeToVaultItem = apiInstance.createVaultMarketGradeToVaultList(id)
+    val result : ListVaultMarketGradeToVaultItem = apiInstance.createVaultMarketGradeToVaultList(id, createVaultMarketGradeToVaultListRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketGradeToVaultList")
@@ -2914,6 +2946,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketGradeToVaultListRequest** | **CreateVaultMarketGradeToVaultListRequest**|  | [optional]
 
 ### Return type
 
@@ -2927,12 +2960,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketGradeToVaultShipped"></a>
 # **createVaultMarketGradeToVaultShipped**
-> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultShipped(id)
+> ListVaultMarketGradeToVaultItem createVaultMarketGradeToVaultShipped(id, createGradingSubmissionShippedRequest)
 
 You mailed the card to the grading hub (an inventory card, once its run locked).
 
@@ -2944,8 +2977,9 @@ You mailed the card to the grading hub (an inventory card, once its run locked).
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createGradingSubmissionShippedRequest : CreateGradingSubmissionShippedRequest =  // CreateGradingSubmissionShippedRequest | 
 try {
-    val result : ListVaultMarketGradeToVaultItem = apiInstance.createVaultMarketGradeToVaultShipped(id)
+    val result : ListVaultMarketGradeToVaultItem = apiInstance.createVaultMarketGradeToVaultShipped(id, createGradingSubmissionShippedRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketGradeToVaultShipped")
@@ -2961,6 +2995,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createGradingSubmissionShippedRequest** | **CreateGradingSubmissionShippedRequest**|  | [optional]
 
 ### Return type
 
@@ -2974,7 +3009,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketGrading"></a>
@@ -4809,7 +4844,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketOptionCombo"></a>
 # **createVaultMarketOptionCombo**
-> CreateVaultMarketOptionComboResponse createVaultMarketOptionCombo()
+> CreateVaultMarketOptionComboResponse createVaultMarketOptionCombo(createVaultMarketOptionComboRequest)
 
 Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs&#39; own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
 
@@ -4820,8 +4855,9 @@ Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, 
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketOptionComboRequest : CreateVaultMarketOptionComboRequest =  // CreateVaultMarketOptionComboRequest | 
 try {
-    val result : CreateVaultMarketOptionComboResponse = apiInstance.createVaultMarketOptionCombo()
+    val result : CreateVaultMarketOptionComboResponse = apiInstance.createVaultMarketOptionCombo(createVaultMarketOptionComboRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketOptionCombo")
@@ -4833,7 +4869,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionComboRequest** | **CreateVaultMarketOptionComboRequest**|  |
 
 ### Return type
 
@@ -4847,7 +4886,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketOptionComboCancel"></a>
@@ -5130,7 +5169,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketOptionCoveredCall"></a>
 # **createVaultMarketOptionCoveredCall**
-> CreateVaultMarketOptionCoveredCallResponse createVaultMarketOptionCoveredCall()
+> CreateVaultMarketOptionCoveredCallResponse createVaultMarketOptionCoveredCall(createVaultMarketOptionCoveredCallRequest)
 
 Write a covered call: lock a stored vault unit (&#x60;vaultItemId&#x60;) as collateral and sell up to one call on its own key (&#x60;contractId&#x60;, &#x60;quantity&#x60; &lt;&#x3D; 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
 
@@ -5141,8 +5180,9 @@ Write a covered call: lock a stored vault unit (&#x60;vaultItemId&#x60;) as coll
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketOptionCoveredCallRequest : CreateVaultMarketOptionCoveredCallRequest =  // CreateVaultMarketOptionCoveredCallRequest | 
 try {
-    val result : CreateVaultMarketOptionCoveredCallResponse = apiInstance.createVaultMarketOptionCoveredCall()
+    val result : CreateVaultMarketOptionCoveredCallResponse = apiInstance.createVaultMarketOptionCoveredCall(createVaultMarketOptionCoveredCallRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketOptionCoveredCall")
@@ -5154,7 +5194,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionCoveredCallRequest** | **CreateVaultMarketOptionCoveredCallRequest**|  |
 
 ### Return type
 
@@ -5168,7 +5211,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketOptionCoveredCallRelease"></a>
@@ -5349,7 +5392,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketOptionOrder"></a>
 # **createVaultMarketOptionOrder**
-> CreateVaultMarketOptionOrderResponse createVaultMarketOptionOrder()
+> CreateVaultMarketOptionOrderResponse createVaultMarketOptionOrder(createVaultMarketOptionOrderRequest)
 
 Place an options order: &#x60;contractId&#x60;, &#x60;side&#x60;, &#x60;quantity&#x60; in contracts (three decimals), a &#x60;priceCents&#x60; or an &#x60;iv&#x60; (&#x60;quoteMode&#x60;), &#x60;tif&#x60; gtc / gtd (with &#x60;expiresAt&#x60;) / ioc, &#x60;postOnly&#x60;. Idempotent on &#x60;clientOrderId&#x60;. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its &#x60;termsVersion&#x60;). &#x60;subaccountId&#x60; trades for a firm sub-account you may trade.
 
@@ -5360,8 +5403,9 @@ Place an options order: &#x60;contractId&#x60;, &#x60;side&#x60;, &#x60;quantity
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketOptionOrderRequest : CreateVaultMarketOptionOrderRequest =  // CreateVaultMarketOptionOrderRequest | 
 try {
-    val result : CreateVaultMarketOptionOrderResponse = apiInstance.createVaultMarketOptionOrder()
+    val result : CreateVaultMarketOptionOrderResponse = apiInstance.createVaultMarketOptionOrder(createVaultMarketOptionOrderRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketOptionOrder")
@@ -5373,7 +5417,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionOrderRequest** | **CreateVaultMarketOptionOrderRequest**|  |
 
 ### Return type
 
@@ -5387,7 +5434,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketOptionOrderCancel"></a>
@@ -5615,7 +5662,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketOptionQuote"></a>
 # **createVaultMarketOptionQuote**
-> CreateVaultMarketOptionQuoteResponse createVaultMarketOptionQuote()
+> CreateVaultMarketOptionQuoteResponse createVaultMarketOptionQuote(createVaultMarketOptionQuoteRequest)
 
 Price a ticket without placing it: give a price per contract or an implied vol (&#x60;quoteMode&#x60;), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
 
@@ -5626,8 +5673,9 @@ Price a ticket without placing it: give a price per contract or an implied vol (
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketOptionQuoteRequest : CreateVaultMarketOptionQuoteRequest =  // CreateVaultMarketOptionQuoteRequest | 
 try {
-    val result : CreateVaultMarketOptionQuoteResponse = apiInstance.createVaultMarketOptionQuote()
+    val result : CreateVaultMarketOptionQuoteResponse = apiInstance.createVaultMarketOptionQuote(createVaultMarketOptionQuoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketOptionQuote")
@@ -5639,7 +5687,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionQuoteRequest** | **CreateVaultMarketOptionQuoteRequest**|  |
 
 ### Return type
 
@@ -5653,7 +5704,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketOptionRfq"></a>
@@ -5889,7 +5940,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketOptionRoll"></a>
 # **createVaultMarketOptionRoll**
-> CreateVaultMarketOptionRollResponse createVaultMarketOptionRoll()
+> CreateVaultMarketOptionRollResponse createVaultMarketOptionRoll(createVaultMarketOptionRollRequest)
 
 Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. &#x60;practice&#x60; rolls a practice position.
 
@@ -5900,8 +5951,9 @@ Roll a position to another contract as one strategy order at one net price (+ yo
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketOptionRollRequest : CreateVaultMarketOptionRollRequest =  // CreateVaultMarketOptionRollRequest | 
 try {
-    val result : CreateVaultMarketOptionRollResponse = apiInstance.createVaultMarketOptionRoll()
+    val result : CreateVaultMarketOptionRollResponse = apiInstance.createVaultMarketOptionRoll(createVaultMarketOptionRollRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketOptionRoll")
@@ -5913,7 +5965,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketOptionRollRequest** | **CreateVaultMarketOptionRollRequest**|  |
 
 ### Return type
 
@@ -5927,7 +5982,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketOptionStrategyPreview"></a>
@@ -6069,7 +6124,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketP2pLoanRefiAuction"></a>
 # **createVaultMarketP2pLoanRefiAuction**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefiAuction(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefiAuction(id, createVaultMarketP2pLoanRefiAuctionRequest)
 
 Borrower: look for a cheaper lender. A refinancing auction runs for &#x60;hours&#x60; (1-72, default 24); the rate a new lender gets climbs from &#x60;startAprBps&#x60; (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
 
@@ -6081,8 +6136,9 @@ Borrower: look for a cheaper lender. A refinancing auction runs for &#x60;hours&
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketP2pLoanRefiAuctionRequest : CreateVaultMarketP2pLoanRefiAuctionRequest =  // CreateVaultMarketP2pLoanRefiAuctionRequest | 
 try {
-    val result : GetVaultMarketP2pLoanResponse = apiInstance.createVaultMarketP2pLoanRefiAuction(id)
+    val result : GetVaultMarketP2pLoanResponse = apiInstance.createVaultMarketP2pLoanRefiAuction(id, createVaultMarketP2pLoanRefiAuctionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketP2pLoanRefiAuction")
@@ -6098,6 +6154,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketP2pLoanRefiAuctionRequest** | **CreateVaultMarketP2pLoanRefiAuctionRequest**|  | [optional]
 
 ### Return type
 
@@ -6111,7 +6168,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketP2pLoanRefiAuctionCancel"></a>
@@ -6163,7 +6220,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketP2pLoanRefinance"></a>
 # **createVaultMarketP2pLoanRefinance**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefinance(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRefinance(id, createVaultMarketP2pLoanRefinanceRequest)
 
 Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above &#x60;maxPayoffCents&#x60;), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass &#x60;requestId&#x60; to make a retry safe.
 
@@ -6175,8 +6232,9 @@ Take over a loan in a refinancing auction (a lender call or a borrower search fo
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketP2pLoanRefinanceRequest : CreateVaultMarketP2pLoanRefinanceRequest =  // CreateVaultMarketP2pLoanRefinanceRequest | 
 try {
-    val result : GetVaultMarketP2pLoanResponse = apiInstance.createVaultMarketP2pLoanRefinance(id)
+    val result : GetVaultMarketP2pLoanResponse = apiInstance.createVaultMarketP2pLoanRefinance(id, createVaultMarketP2pLoanRefinanceRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketP2pLoanRefinance")
@@ -6192,6 +6250,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketP2pLoanRefinanceRequest** | **CreateVaultMarketP2pLoanRefinanceRequest**|  | [optional]
 
 ### Return type
 
@@ -6205,12 +6264,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketP2pLoanRepay"></a>
 # **createVaultMarketP2pLoanRepay**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRepay(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pLoanRepay(id, createVaultMarketP2pLoanRepayRequest)
 
 Borrower: repay from your custodian account to the lender. Without &#x60;amountCents&#x60;, in full (principal plus interest to the second; the unit is free once the custodian has it). With &#x60;amountCents&#x60; below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass &#x60;requestId&#x60; to make a retry safe.
 
@@ -6222,8 +6281,9 @@ Borrower: repay from your custodian account to the lender. Without &#x60;amountC
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketP2pLoanRepayRequest : CreateVaultMarketP2pLoanRepayRequest =  // CreateVaultMarketP2pLoanRepayRequest | 
 try {
-    val result : GetVaultMarketP2pLoanResponse = apiInstance.createVaultMarketP2pLoanRepay(id)
+    val result : GetVaultMarketP2pLoanResponse = apiInstance.createVaultMarketP2pLoanRepay(id, createVaultMarketP2pLoanRepayRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketP2pLoanRepay")
@@ -6239,6 +6299,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketP2pLoanRepayRequest** | **CreateVaultMarketP2pLoanRepayRequest**|  | [optional]
 
 ### Return type
 
@@ -6252,12 +6313,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketP2pOffer"></a>
 # **createVaultMarketP2pOffer**
-> ListVaultMarketP2pOffersItem createVaultMarketP2pOffer()
+> ListVaultMarketP2pOffersItem createVaultMarketP2pOffer(createVaultMarketP2pOfferRequest)
 
 Offer to lend: &#x60;principalCents&#x60; per loan at &#x60;aprBps&#x60; a year against an item (&#x60;bookKey&#x60;) or one unit (&#x60;vaultItemId&#x60;), for up to &#x60;maxLoans&#x60; loans, lasting &#x60;expiresInDays&#x60; (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
 
@@ -6268,8 +6329,9 @@ Offer to lend: &#x60;principalCents&#x60; per loan at &#x60;aprBps&#x60; a year 
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketP2pOfferRequest : CreateVaultMarketP2pOfferRequest =  // CreateVaultMarketP2pOfferRequest | 
 try {
-    val result : ListVaultMarketP2pOffersItem = apiInstance.createVaultMarketP2pOffer()
+    val result : ListVaultMarketP2pOffersItem = apiInstance.createVaultMarketP2pOffer(createVaultMarketP2pOfferRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketP2pOffer")
@@ -6281,7 +6343,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketP2pOfferRequest** | **CreateVaultMarketP2pOfferRequest**|  |
 
 ### Return type
 
@@ -6295,7 +6360,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketP2pOfferCancel"></a>
@@ -6347,7 +6412,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketP2pOfferTake"></a>
 # **createVaultMarketP2pOfferTake**
-> GetVaultMarketP2pLoanResponse createVaultMarketP2pOfferTake(id)
+> GetVaultMarketP2pLoanResponse createVaultMarketP2pOfferTake(id, createVaultMarketP2pOfferTakeRequest)
 
 Borrow: take an offer against one of your stored vault units (&#x60;vaultItemId&#x60;). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass &#x60;requestId&#x60; to make a retry safe.
 
@@ -6359,8 +6424,9 @@ Borrow: take an offer against one of your stored vault units (&#x60;vaultItemId&
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketP2pOfferTakeRequest : CreateVaultMarketP2pOfferTakeRequest =  // CreateVaultMarketP2pOfferTakeRequest | 
 try {
-    val result : GetVaultMarketP2pLoanResponse = apiInstance.createVaultMarketP2pOfferTake(id)
+    val result : GetVaultMarketP2pLoanResponse = apiInstance.createVaultMarketP2pOfferTake(id, createVaultMarketP2pOfferTakeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketP2pOfferTake")
@@ -6376,6 +6442,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketP2pOfferTakeRequest** | **CreateVaultMarketP2pOfferTakeRequest**|  |
 
 ### Return type
 
@@ -6389,7 +6456,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketPaperMissionMarkCheck"></a>
@@ -6746,7 +6813,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketPortfolioMarginEnroll"></a>
 # **createVaultMarketPortfolioMarginEnroll**
-> CreateVaultMarketPortfolioMarginEnrollResponse createVaultMarketPortfolioMarginEnroll()
+> CreateVaultMarketPortfolioMarginEnrollResponse createVaultMarketPortfolioMarginEnroll(createVaultMarketPortfolioMarginLeaveRequest)
 
 Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
 
@@ -6757,8 +6824,9 @@ Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketPortfolioMarginLeaveRequest : CreateVaultMarketPortfolioMarginLeaveRequest =  // CreateVaultMarketPortfolioMarginLeaveRequest | 
 try {
-    val result : CreateVaultMarketPortfolioMarginEnrollResponse = apiInstance.createVaultMarketPortfolioMarginEnroll()
+    val result : CreateVaultMarketPortfolioMarginEnrollResponse = apiInstance.createVaultMarketPortfolioMarginEnroll(createVaultMarketPortfolioMarginLeaveRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketPortfolioMarginEnroll")
@@ -6770,7 +6838,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketPortfolioMarginLeaveRequest** | **CreateVaultMarketPortfolioMarginLeaveRequest**|  |
 
 ### Return type
 
@@ -6784,12 +6855,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketPortfolioMarginLeave"></a>
 # **createVaultMarketPortfolioMarginLeave**
-> CreateVaultMarketPortfolioMarginLeaveResponse createVaultMarketPortfolioMarginLeave()
+> CreateVaultMarketPortfolioMarginLeaveResponse createVaultMarketPortfolioMarginLeave(createVaultMarketPortfolioMarginLeaveRequest)
 
 Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
 
@@ -6800,8 +6871,9 @@ Admin: take a firm sub-account off portfolio margin. Each position is then held 
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketPortfolioMarginLeaveRequest : CreateVaultMarketPortfolioMarginLeaveRequest =  // CreateVaultMarketPortfolioMarginLeaveRequest | 
 try {
-    val result : CreateVaultMarketPortfolioMarginLeaveResponse = apiInstance.createVaultMarketPortfolioMarginLeave()
+    val result : CreateVaultMarketPortfolioMarginLeaveResponse = apiInstance.createVaultMarketPortfolioMarginLeave(createVaultMarketPortfolioMarginLeaveRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketPortfolioMarginLeave")
@@ -6813,7 +6885,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketPortfolioMarginLeaveRequest** | **CreateVaultMarketPortfolioMarginLeaveRequest**|  |
 
 ### Return type
 
@@ -6827,7 +6902,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketPortfolioMarginWhatIf"></a>
@@ -8522,7 +8597,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketProOrder"></a>
 # **createVaultMarketProOrder**
-> CreateVaultMarketProOrderResponse createVaultMarketProOrder()
+> CreateVaultMarketProOrderResponse createVaultMarketProOrder(createVaultMarketProOrderRequest)
 
 Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg &#x60;displayQuantity&#x60;; a TWAP or VWAP algo over a window. Idempotent on &#x60;clientOrderId&#x60;. &#x60;subaccountId&#x60; trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
 
@@ -8533,8 +8608,9 @@ Place an order on a vault book: limit, market (protected, IOC), stop or stop-lim
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketProOrderRequest : CreateVaultMarketProOrderRequest =  // CreateVaultMarketProOrderRequest | 
 try {
-    val result : CreateVaultMarketProOrderResponse = apiInstance.createVaultMarketProOrder()
+    val result : CreateVaultMarketProOrderResponse = apiInstance.createVaultMarketProOrder(createVaultMarketProOrderRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketProOrder")
@@ -8546,7 +8622,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketProOrderRequest** | **CreateVaultMarketProOrderRequest**|  |
 
 ### Return type
 
@@ -8560,7 +8639,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketProOrderCancel"></a>
@@ -8612,7 +8691,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketProOrderCancelAll"></a>
 # **createVaultMarketProOrderCancelAll**
-> CreateVaultMarketProOrderCancelAllResponse createVaultMarketProOrderCancelAll()
+> CreateVaultMarketProOrderCancelAllResponse createVaultMarketProOrderCancelAll(createVaultMarketProOrderCancelAllRequest)
 
 Cancel every open order, or every one on a book key. Returns &#x60;{ cancelled }&#x60;.
 
@@ -8623,8 +8702,9 @@ Cancel every open order, or every one on a book key. Returns &#x60;{ cancelled }
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketProOrderCancelAllRequest : CreateVaultMarketProOrderCancelAllRequest =  // CreateVaultMarketProOrderCancelAllRequest | 
 try {
-    val result : CreateVaultMarketProOrderCancelAllResponse = apiInstance.createVaultMarketProOrderCancelAll()
+    val result : CreateVaultMarketProOrderCancelAllResponse = apiInstance.createVaultMarketProOrderCancelAll(createVaultMarketProOrderCancelAllRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketProOrderCancelAll")
@@ -8636,7 +8716,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketProOrderCancelAllRequest** | **CreateVaultMarketProOrderCancelAllRequest**|  | [optional]
 
 ### Return type
 
@@ -8650,7 +8733,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketProOrderReplace"></a>
@@ -9289,7 +9372,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketShareAutoInvest"></a>
 # **createVaultMarketShareAutoInvest**
-> ListVaultMarketShareAutoInvestItem createVaultMarketShareAutoInvest()
+> ListVaultMarketShareAutoInvestItem createVaultMarketShareAutoInvest(createVaultMarketShareAutoInvestRequest)
 
 Start auto-invest: &#x60;amountCents&#x60; ($5-$10,000) &#x60;every&#x60; week or month into &#x60;seriesIds&#x60; (equal weights) or &#x60;targets&#x60; (seriesId + weightBps summing to 10,000) or a &#x60;basketId&#x60; (with &#x60;rebalance&#x60; to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to &#x60;maxPremiumBps&#x60; over the indicative value. &#x60;practice&#x60; runs it on paper.
 
@@ -9300,8 +9383,9 @@ Start auto-invest: &#x60;amountCents&#x60; ($5-$10,000) &#x60;every&#x60; week o
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketShareAutoInvestRequest : CreateVaultMarketShareAutoInvestRequest =  // CreateVaultMarketShareAutoInvestRequest | 
 try {
-    val result : ListVaultMarketShareAutoInvestItem = apiInstance.createVaultMarketShareAutoInvest()
+    val result : ListVaultMarketShareAutoInvestItem = apiInstance.createVaultMarketShareAutoInvest(createVaultMarketShareAutoInvestRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareAutoInvest")
@@ -9313,7 +9397,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareAutoInvestRequest** | **CreateVaultMarketShareAutoInvestRequest**|  |
 
 ### Return type
 
@@ -9327,7 +9414,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareAutoInvestRun"></a>
@@ -9379,7 +9466,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketShareAutoInvestUpdate"></a>
 # **createVaultMarketShareAutoInvestUpdate**
-> ListVaultMarketShareAutoInvestItem createVaultMarketShareAutoInvestUpdate(id)
+> ListVaultMarketShareAutoInvestItem createVaultMarketShareAutoInvestUpdate(id, createVaultMarketShareAutoInvestUpdateRequest)
 
 Change a plan (amount, cadence, series or weights, cap, rebalance) or set its &#x60;status&#x60; active, paused or cancelled.
 
@@ -9391,8 +9478,9 @@ Change a plan (amount, cadence, series or weights, cap, rebalance) or set its &#
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareAutoInvestUpdateRequest : CreateVaultMarketShareAutoInvestUpdateRequest =  // CreateVaultMarketShareAutoInvestUpdateRequest | 
 try {
-    val result : ListVaultMarketShareAutoInvestItem = apiInstance.createVaultMarketShareAutoInvestUpdate(id)
+    val result : ListVaultMarketShareAutoInvestItem = apiInstance.createVaultMarketShareAutoInvestUpdate(id, createVaultMarketShareAutoInvestUpdateRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareAutoInvestUpdate")
@@ -9408,6 +9496,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareAutoInvestUpdateRequest** | **CreateVaultMarketShareAutoInvestUpdateRequest**|  |
 
 ### Return type
 
@@ -9421,12 +9510,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareBasketBuy"></a>
 # **createVaultMarketShareBasketBuy**
-> CreateVaultMarketShareBasketBuyResponse createVaultMarketShareBasketBuy(id)
+> CreateVaultMarketShareBasketBuyResponse createVaultMarketShareBasketBuy(id, createVaultMarketShareBasketBuyRequest)
 
 Buy a basket once: &#x60;amountCents&#x60; split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to &#x60;maxPremiumBps&#x60;). &#x60;practice&#x60; buys on paper.
 
@@ -9438,8 +9527,9 @@ Buy a basket once: &#x60;amountCents&#x60; split by its live weights into whole 
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareBasketBuyRequest : CreateVaultMarketShareBasketBuyRequest =  // CreateVaultMarketShareBasketBuyRequest | 
 try {
-    val result : CreateVaultMarketShareBasketBuyResponse = apiInstance.createVaultMarketShareBasketBuy(id)
+    val result : CreateVaultMarketShareBasketBuyResponse = apiInstance.createVaultMarketShareBasketBuy(id, createVaultMarketShareBasketBuyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareBasketBuy")
@@ -9455,6 +9545,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareBasketBuyRequest** | **CreateVaultMarketShareBasketBuyRequest**|  |
 
 ### Return type
 
@@ -9468,7 +9559,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareBuyoutFund"></a>
@@ -9520,7 +9611,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketShareBuyoutVote"></a>
 # **createVaultMarketShareBuyoutVote**
-> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareBuyoutVote(id)
+> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareBuyoutVote(id, createVaultMarketShareBuyoutVoteRequest)
 
 Vote &#x60;yes&#x60; or &#x60;no&#x60; on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
 
@@ -9532,8 +9623,9 @@ Vote &#x60;yes&#x60; or &#x60;no&#x60; on a buyout with the shares you held when
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareBuyoutVoteRequest : CreateVaultMarketShareBuyoutVoteRequest =  // CreateVaultMarketShareBuyoutVoteRequest | 
 try {
-    val result : CreateVaultMarketShareBuyoutFundResponse = apiInstance.createVaultMarketShareBuyoutVote(id)
+    val result : CreateVaultMarketShareBuyoutFundResponse = apiInstance.createVaultMarketShareBuyoutVote(id, createVaultMarketShareBuyoutVoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareBuyoutVote")
@@ -9549,6 +9641,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareBuyoutVoteRequest** | **CreateVaultMarketShareBuyoutVoteRequest**|  |
 
 ### Return type
 
@@ -9562,7 +9655,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareBuyoutWithdraw"></a>
@@ -9798,7 +9891,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketShareInvestor"></a>
 # **createVaultMarketShareInvestor**
-> GetVaultMarketShareInvestorResponse createVaultMarketShareInvestor()
+> GetVaultMarketShareInvestorResponse createVaultMarketShareInvestor(createVaultMarketShareInvestorRequest)
 
 Open or update your investor account at the venue: accept the current investor terms (&#x60;acceptTerms&#x60;), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
 
@@ -9809,8 +9902,9 @@ Open or update your investor account at the venue: accept the current investor t
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketShareInvestorRequest : CreateVaultMarketShareInvestorRequest =  // CreateVaultMarketShareInvestorRequest | 
 try {
-    val result : GetVaultMarketShareInvestorResponse = apiInstance.createVaultMarketShareInvestor()
+    val result : GetVaultMarketShareInvestorResponse = apiInstance.createVaultMarketShareInvestor(createVaultMarketShareInvestorRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareInvestor")
@@ -9822,7 +9916,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareInvestorRequest** | **CreateVaultMarketShareInvestorRequest**|  |
 
 ### Return type
 
@@ -9836,7 +9933,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareOrderCancel"></a>
@@ -9978,7 +10075,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketSharePaperSeryOrder"></a>
 # **createVaultMarketSharePaperSeryOrder**
-> CreateVaultMarketSharePaperSeryOrderResponse createVaultMarketSharePaperSeryOrder(id)
+> CreateVaultMarketSharePaperSeryOrderResponse createVaultMarketSharePaperSeryOrder(id, createVaultMarketShareSeryOrderRequest)
 
 Place a practice order (play money) with the same rules as the real share book.
 
@@ -9990,8 +10087,9 @@ Place a practice order (play money) with the same rules as the real share book.
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareSeryOrderRequest : CreateVaultMarketShareSeryOrderRequest =  // CreateVaultMarketShareSeryOrderRequest | 
 try {
-    val result : CreateVaultMarketSharePaperSeryOrderResponse = apiInstance.createVaultMarketSharePaperSeryOrder(id)
+    val result : CreateVaultMarketSharePaperSeryOrderResponse = apiInstance.createVaultMarketSharePaperSeryOrder(id, createVaultMarketShareSeryOrderRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketSharePaperSeryOrder")
@@ -10007,6 +10105,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareSeryOrderRequest** | **CreateVaultMarketShareSeryOrderRequest**|  |
 
 ### Return type
 
@@ -10020,12 +10119,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketSharePaperSerySubscribe"></a>
 # **createVaultMarketSharePaperSerySubscribe**
-> GetVaultMarketSharePaperResponse createVaultMarketSharePaperSerySubscribe(id)
+> GetVaultMarketSharePaperResponse createVaultMarketSharePaperSerySubscribe(id, createVaultMarketSharePaperSerySubscribeRequest)
 
 Subscribe with play money to a practice series’ offering.
 
@@ -10037,8 +10136,9 @@ Subscribe with play money to a practice series’ offering.
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketSharePaperSerySubscribeRequest : CreateVaultMarketSharePaperSerySubscribeRequest =  // CreateVaultMarketSharePaperSerySubscribeRequest | 
 try {
-    val result : GetVaultMarketSharePaperResponse = apiInstance.createVaultMarketSharePaperSerySubscribe(id)
+    val result : GetVaultMarketSharePaperResponse = apiInstance.createVaultMarketSharePaperSerySubscribe(id, createVaultMarketSharePaperSerySubscribeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketSharePaperSerySubscribe")
@@ -10054,6 +10154,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketSharePaperSerySubscribeRequest** | **CreateVaultMarketSharePaperSerySubscribeRequest**|  |
 
 ### Return type
 
@@ -10067,12 +10168,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareRoomHide"></a>
 # **createVaultMarketShareRoomHide**
-> CreateVaultMarketShareRoomHideResponse createVaultMarketShareRoomHide(id)
+> CreateVaultMarketShareRoomHideResponse createVaultMarketShareRoomHide(id, reasonRequest)
 
 Take down one of your own holder-room posts (&#x60;reason&#x60;).
 
@@ -10084,8 +10185,9 @@ Take down one of your own holder-room posts (&#x60;reason&#x60;).
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val reasonRequest : ReasonRequest =  // ReasonRequest | 
 try {
-    val result : CreateVaultMarketShareRoomHideResponse = apiInstance.createVaultMarketShareRoomHide(id)
+    val result : CreateVaultMarketShareRoomHideResponse = apiInstance.createVaultMarketShareRoomHide(id, reasonRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareRoomHide")
@@ -10101,6 +10203,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **reasonRequest** | **ReasonRequest**|  |
 
 ### Return type
 
@@ -10114,12 +10217,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareSery"></a>
 # **createVaultMarketShareSery**
-> ListVaultMarketShareSeriesItem createVaultMarketShareSery()
+> ListVaultMarketShareSeriesItem createVaultMarketShareSery(createVaultMarketShareSeryRequest)
 
 Propose a Vault Shares series for one of your units (&#x60;vaultItemId&#x60;), keeping &#x60;retainedShares&#x60; (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass &#x60;requestId&#x60; to make a retry safe.
 
@@ -10130,8 +10233,9 @@ Propose a Vault Shares series for one of your units (&#x60;vaultItemId&#x60;), k
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketShareSeryRequest : CreateVaultMarketShareSeryRequest =  // CreateVaultMarketShareSeryRequest | 
 try {
-    val result : ListVaultMarketShareSeriesItem = apiInstance.createVaultMarketShareSery()
+    val result : ListVaultMarketShareSeriesItem = apiInstance.createVaultMarketShareSery(createVaultMarketShareSeryRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareSery")
@@ -10143,7 +10247,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketShareSeryRequest** | **CreateVaultMarketShareSeryRequest**|  |
 
 ### Return type
 
@@ -10157,12 +10264,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareSeryBuyout"></a>
 # **createVaultMarketShareSeryBuyout**
-> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareSeryBuyout(id)
+> CreateVaultMarketShareBuyoutFundResponse createVaultMarketShareSeryBuyout(id, createVaultMarketShareSeryBuyoutRequest)
 
 Bid for the whole item (&#x60;offerCents&#x60;, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
 
@@ -10174,8 +10281,9 @@ Bid for the whole item (&#x60;offerCents&#x60;, at least the mark x 1.10). The b
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareSeryBuyoutRequest : CreateVaultMarketShareSeryBuyoutRequest =  // CreateVaultMarketShareSeryBuyoutRequest | 
 try {
-    val result : CreateVaultMarketShareBuyoutFundResponse = apiInstance.createVaultMarketShareSeryBuyout(id)
+    val result : CreateVaultMarketShareBuyoutFundResponse = apiInstance.createVaultMarketShareSeryBuyout(id, createVaultMarketShareSeryBuyoutRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareSeryBuyout")
@@ -10191,6 +10299,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareSeryBuyoutRequest** | **CreateVaultMarketShareSeryBuyoutRequest**|  |
 
 ### Return type
 
@@ -10204,12 +10313,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareSeryGift"></a>
 # **createVaultMarketShareSeryGift**
-> ListVaultMarketShareGiftsItem createVaultMarketShareSeryGift(id)
+> ListVaultMarketShareGiftsItem createVaultMarketShareSeryGift(id, createVaultMarketShareSeryGiftRequest)
 
 Give whole &#x60;shares&#x60; of a series to someone (&#x60;to&#x60;: their @handle, email or user id), with an optional &#x60;message&#x60;. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
 
@@ -10221,8 +10330,9 @@ Give whole &#x60;shares&#x60; of a series to someone (&#x60;to&#x60;: their @han
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareSeryGiftRequest : CreateVaultMarketShareSeryGiftRequest =  // CreateVaultMarketShareSeryGiftRequest | 
 try {
-    val result : ListVaultMarketShareGiftsItem = apiInstance.createVaultMarketShareSeryGift(id)
+    val result : ListVaultMarketShareGiftsItem = apiInstance.createVaultMarketShareSeryGift(id, createVaultMarketShareSeryGiftRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareSeryGift")
@@ -10238,6 +10348,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareSeryGiftRequest** | **CreateVaultMarketShareSeryGiftRequest**|  |
 
 ### Return type
 
@@ -10251,12 +10362,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareSeryOrder"></a>
 # **createVaultMarketShareSeryOrder**
-> ListVaultMarketShareOrdersItem createVaultMarketShareSeryOrder(id)
+> ListVaultMarketShareOrdersItem createVaultMarketShareSeryOrder(id, createVaultMarketShareSeryOrderRequest)
 
 Place an order on a series’ share book: &#x60;side&#x60;, &#x60;type&#x60; limit or market (immediate-or-cancel inside a 10% band), &#x60;tif&#x60; gtc / gtd (&#x60;expiresAt&#x60;) / ioc, whole &#x60;shares&#x60; or a buy’s &#x60;amountCents&#x60; (turned into whole shares at the most it could pay), integer &#x60;limitCents&#x60; a share, &#x60;postOnly&#x60;. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass &#x60;requestId&#x60; to make a retry safe.
 
@@ -10268,8 +10379,9 @@ Place an order on a series’ share book: &#x60;side&#x60;, &#x60;type&#x60; lim
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareSeryOrderRequest : CreateVaultMarketShareSeryOrderRequest =  // CreateVaultMarketShareSeryOrderRequest | 
 try {
-    val result : ListVaultMarketShareOrdersItem = apiInstance.createVaultMarketShareSeryOrder(id)
+    val result : ListVaultMarketShareOrdersItem = apiInstance.createVaultMarketShareSeryOrder(id, createVaultMarketShareSeryOrderRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareSeryOrder")
@@ -10285,6 +10397,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareSeryOrderRequest** | **CreateVaultMarketShareSeryOrderRequest**|  |
 
 ### Return type
 
@@ -10298,12 +10411,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareSeryRecombine"></a>
 # **createVaultMarketShareSeryRecombine**
-> CreateVaultMarketShareSeryRecombineResponse createVaultMarketShareSeryRecombine(id)
+> CreateVaultMarketShareSeryRecombineResponse createVaultMarketShareSeryRecombine(id, createVaultMarketShareSeryRecombineRequest)
 
 You hold every share: take the item back whole. With &#x60;withdraw&#x60;, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
 
@@ -10315,8 +10428,9 @@ You hold every share: take the item back whole. With &#x60;withdraw&#x60;, it sh
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareSeryRecombineRequest : CreateVaultMarketShareSeryRecombineRequest =  // CreateVaultMarketShareSeryRecombineRequest | 
 try {
-    val result : CreateVaultMarketShareSeryRecombineResponse = apiInstance.createVaultMarketShareSeryRecombine(id)
+    val result : CreateVaultMarketShareSeryRecombineResponse = apiInstance.createVaultMarketShareSeryRecombine(id, createVaultMarketShareSeryRecombineRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareSeryRecombine")
@@ -10332,6 +10446,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareSeryRecombineRequest** | **CreateVaultMarketShareSeryRecombineRequest**|  | [optional]
 
 ### Return type
 
@@ -10345,12 +10460,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareSeryRoom"></a>
 # **createVaultMarketShareSeryRoom**
-> CreateVaultMarketShareSeryRoomResponse createVaultMarketShareSeryRoom(id)
+> CreateVaultMarketShareSeryRoomResponse createVaultMarketShareSeryRoom(id, bodyRequest)
 
 Post in the holder room (shareholders only), up to 1,000 characters.
 
@@ -10362,8 +10477,9 @@ Post in the holder room (shareholders only), up to 1,000 characters.
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val bodyRequest : BodyRequest =  // BodyRequest | 
 try {
-    val result : CreateVaultMarketShareSeryRoomResponse = apiInstance.createVaultMarketShareSeryRoom(id)
+    val result : CreateVaultMarketShareSeryRoomResponse = apiInstance.createVaultMarketShareSeryRoom(id, bodyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareSeryRoom")
@@ -10379,6 +10495,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **bodyRequest** | **BodyRequest**|  |
 
 ### Return type
 
@@ -10392,12 +10509,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareSerySubscribe"></a>
 # **createVaultMarketShareSerySubscribe**
-> ListVaultMarketShareSubscriptionsItem createVaultMarketShareSerySubscribe(id)
+> ListVaultMarketShareSubscriptionsItem createVaultMarketShareSerySubscribe(id, createVaultMarketShareSerySubscribeRequest)
 
 Subscribe for whole &#x60;shares&#x60; in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass &#x60;jointVaultId&#x60;. Pass &#x60;requestId&#x60; to make a retry safe.
 
@@ -10409,8 +10526,9 @@ Subscribe for whole &#x60;shares&#x60; in an open offering at its fixed price. T
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareSerySubscribeRequest : CreateVaultMarketShareSerySubscribeRequest =  // CreateVaultMarketShareSerySubscribeRequest | 
 try {
-    val result : ListVaultMarketShareSubscriptionsItem = apiInstance.createVaultMarketShareSerySubscribe(id)
+    val result : ListVaultMarketShareSubscriptionsItem = apiInstance.createVaultMarketShareSerySubscribe(id, createVaultMarketShareSerySubscribeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareSerySubscribe")
@@ -10426,6 +10544,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareSerySubscribeRequest** | **CreateVaultMarketShareSerySubscribeRequest**|  |
 
 ### Return type
 
@@ -10439,12 +10558,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareSeryUnwatch"></a>
 # **createVaultMarketShareSeryUnwatch**
-> CreateVaultMarketShareSeryWatchResponse createVaultMarketShareSeryUnwatch(id)
+> CreateVaultMarketShareSeryWatchResponse createVaultMarketShareSeryUnwatch(id, createVaultMarketShareSeryUnwatchRequest)
 
 Stop being told about a drop (&#x60;kind&#x60; notify) or leave its waitlist (&#x60;kind&#x60; waitlist).
 
@@ -10456,8 +10575,9 @@ Stop being told about a drop (&#x60;kind&#x60; notify) or leave its waitlist (&#
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareSeryUnwatchRequest : CreateVaultMarketShareSeryUnwatchRequest =  // CreateVaultMarketShareSeryUnwatchRequest | 
 try {
-    val result : CreateVaultMarketShareSeryWatchResponse = apiInstance.createVaultMarketShareSeryUnwatch(id)
+    val result : CreateVaultMarketShareSeryWatchResponse = apiInstance.createVaultMarketShareSeryUnwatch(id, createVaultMarketShareSeryUnwatchRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareSeryUnwatch")
@@ -10473,6 +10593,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareSeryUnwatchRequest** | **CreateVaultMarketShareSeryUnwatchRequest**|  | [optional]
 
 ### Return type
 
@@ -10486,12 +10607,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareSeryUpdate"></a>
 # **createVaultMarketShareSeryUpdate**
-> IdResponse createVaultMarketShareSeryUpdate(id)
+> IdResponse createVaultMarketShareSeryUpdate(id, createVaultMarketShareSeryUpdateRequest)
 
 Post an update on your own item’s series (you are its originator): &#x60;kind&#x60; story, provenance, condition, appraisal, exhibition or event, a &#x60;title&#x60;, a &#x60;body&#x60;, an optional https &#x60;mediaUrl&#x60;, &#x60;holdersOnly&#x60;. Holders are told.
 
@@ -10503,8 +10624,9 @@ Post an update on your own item’s series (you are its originator): &#x60;kind&
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareSeryUpdateRequest : CreateVaultMarketShareSeryUpdateRequest =  // CreateVaultMarketShareSeryUpdateRequest | 
 try {
-    val result : IdResponse = apiInstance.createVaultMarketShareSeryUpdate(id)
+    val result : IdResponse = apiInstance.createVaultMarketShareSeryUpdate(id, createVaultMarketShareSeryUpdateRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareSeryUpdate")
@@ -10520,6 +10642,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareSeryUpdateRequest** | **CreateVaultMarketShareSeryUpdateRequest**|  |
 
 ### Return type
 
@@ -10533,12 +10656,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareSeryWatch"></a>
 # **createVaultMarketShareSeryWatch**
-> CreateVaultMarketShareSeryWatchResponse createVaultMarketShareSeryWatch(id)
+> CreateVaultMarketShareSeryWatchResponse createVaultMarketShareSeryWatch(id, createVaultMarketShareSeryWatchRequest)
 
 Ask to be told about a drop (&#x60;kind&#x60; notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (&#x60;kind&#x60; waitlist, with the &#x60;shares&#x60; you want).
 
@@ -10550,8 +10673,9 @@ Ask to be told about a drop (&#x60;kind&#x60; notify: when your early access ope
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareSeryWatchRequest : CreateVaultMarketShareSeryWatchRequest =  // CreateVaultMarketShareSeryWatchRequest | 
 try {
-    val result : CreateVaultMarketShareSeryWatchResponse = apiInstance.createVaultMarketShareSeryWatch(id)
+    val result : CreateVaultMarketShareSeryWatchResponse = apiInstance.createVaultMarketShareSeryWatch(id, createVaultMarketShareSeryWatchRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareSeryWatch")
@@ -10567,6 +10691,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareSeryWatchRequest** | **CreateVaultMarketShareSeryWatchRequest**|  |
 
 ### Return type
 
@@ -10580,7 +10705,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareSeryWithdrawProposal"></a>
@@ -10679,7 +10804,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketShareViewingBook"></a>
 # **createVaultMarketShareViewingBook**
-> CreateVaultMarketShareViewingBookResponse createVaultMarketShareViewingBook(id)
+> CreateVaultMarketShareViewingBookResponse createVaultMarketShareViewingBook(id, createVaultMarketShareViewingBookRequest)
 
 Book a place on a viewing day (shareholders only), with up to the day’s &#x60;guests&#x60;. Bookings close a day before; booking again changes your guests.
 
@@ -10691,8 +10816,9 @@ Book a place on a viewing day (shareholders only), with up to the day’s &#x60;
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketShareViewingBookRequest : CreateVaultMarketShareViewingBookRequest =  // CreateVaultMarketShareViewingBookRequest | 
 try {
-    val result : CreateVaultMarketShareViewingBookResponse = apiInstance.createVaultMarketShareViewingBook(id)
+    val result : CreateVaultMarketShareViewingBookResponse = apiInstance.createVaultMarketShareViewingBook(id, createVaultMarketShareViewingBookRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareViewingBook")
@@ -10708,6 +10834,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketShareViewingBookRequest** | **CreateVaultMarketShareViewingBookRequest**|  | [optional]
 
 ### Return type
 
@@ -10721,7 +10848,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketShareViewingBookingCancel"></a>
@@ -10816,7 +10943,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketSupplyBatchLabel"></a>
 # **createVaultMarketSupplyBatchLabel**
-> GetVaultMarketSupplyBatchResponse createVaultMarketSupplyBatchLabel(id)
+> GetVaultMarketSupplyBatchResponse createVaultMarketSupplyBatchLabel(id, createVaultMarketSupplyBatchLabelRequest)
 
 Buy a box&#39;s prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
 
@@ -10828,8 +10955,9 @@ Buy a box&#39;s prepaid label again after it failed (for example once a ship-fro
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultMarketSupplyBatchLabelRequest : CreateVaultMarketSupplyBatchLabelRequest =  // CreateVaultMarketSupplyBatchLabelRequest | 
 try {
-    val result : GetVaultMarketSupplyBatchResponse = apiInstance.createVaultMarketSupplyBatchLabel(id)
+    val result : GetVaultMarketSupplyBatchResponse = apiInstance.createVaultMarketSupplyBatchLabel(id, createVaultMarketSupplyBatchLabelRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketSupplyBatchLabel")
@@ -10845,6 +10973,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultMarketSupplyBatchLabelRequest** | **CreateVaultMarketSupplyBatchLabelRequest**|  | [optional]
 
 ### Return type
 
@@ -10858,7 +10987,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketSupplyInvite"></a>
@@ -10910,7 +11039,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketSupplySend"></a>
 # **createVaultMarketSupplySend**
-> CreateVaultMarketSupplySendResponse createVaultMarketSupplySend()
+> CreateVaultMarketSupplySendResponse createVaultMarketSupplySend(createVaultMarketSupplySendRequest)
 
 Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
 
@@ -10921,8 +11050,9 @@ Send inventory items matched to a catalogue variant to the vault as one box: eac
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketSupplySendRequest : CreateVaultMarketSupplySendRequest =  // CreateVaultMarketSupplySendRequest | 
 try {
-    val result : CreateVaultMarketSupplySendResponse = apiInstance.createVaultMarketSupplySend()
+    val result : CreateVaultMarketSupplySendResponse = apiInstance.createVaultMarketSupplySend(createVaultMarketSupplySendRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketSupplySend")
@@ -10934,7 +11064,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketSupplySendRequest** | **CreateVaultMarketSupplySendRequest**|  |
 
 ### Return type
 
@@ -10948,12 +11081,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketSupplySendIn"></a>
 # **createVaultMarketSupplySendIn**
-> CreateVaultMarketSupplySendInResponse createVaultMarketSupplySendIn()
+> CreateVaultMarketSupplySendInResponse createVaultMarketSupplySendIn(createVaultMarketSupplySendInRequest)
 
 Send inventory items to the vault: &#x60;method: label&#x60; (one box on a prepaid label) or &#x60;dropoff&#x60; at a partner (&#x60;partnerId&#x60;, from the finder; you get a counter code). Each item can carry its declared value; &#x60;insured&#x60; insures the box for it.
 
@@ -10964,8 +11097,9 @@ Send inventory items to the vault: &#x60;method: label&#x60; (one box on a prepa
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketSupplySendInRequest : CreateVaultMarketSupplySendInRequest =  // CreateVaultMarketSupplySendInRequest | 
 try {
-    val result : CreateVaultMarketSupplySendInResponse = apiInstance.createVaultMarketSupplySendIn()
+    val result : CreateVaultMarketSupplySendInResponse = apiInstance.createVaultMarketSupplySendIn(createVaultMarketSupplySendInRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketSupplySendIn")
@@ -10977,7 +11111,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketSupplySendInRequest** | **CreateVaultMarketSupplySendInRequest**|  |
 
 ### Return type
 
@@ -10991,7 +11128,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketTerm"></a>
@@ -11407,7 +11544,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketValuationStatement"></a>
 # **createVaultMarketValuationStatement**
-> CreateVaultMarketValuationStatementResponse createVaultMarketValuationStatement()
+> CreateVaultMarketValuationStatementResponse createVaultMarketValuationStatement(createVaultMarketValuationStatementRequest)
 
 Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
 
@@ -11418,8 +11555,9 @@ Issue an insurance or appraisal statement for a day: frozen with the sha256 of i
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketValuationStatementRequest : CreateVaultMarketValuationStatementRequest =  // CreateVaultMarketValuationStatementRequest | 
 try {
-    val result : CreateVaultMarketValuationStatementResponse = apiInstance.createVaultMarketValuationStatement()
+    val result : CreateVaultMarketValuationStatementResponse = apiInstance.createVaultMarketValuationStatement(createVaultMarketValuationStatementRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketValuationStatement")
@@ -11431,7 +11569,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketValuationStatementRequest** | **CreateVaultMarketValuationStatementRequest**|  |
 
 ### Return type
 
@@ -11445,7 +11586,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultMarketWatchlist"></a>
@@ -11493,7 +11634,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketWidgetToken"></a>
 # **createVaultMarketWidgetToken**
-> CreateVaultMarketWidgetTokenResponse createVaultMarketWidgetToken()
+> CreateVaultMarketWidgetTokenResponse createVaultMarketWidgetToken(createVaultMarketWidgetTokenRequest)
 
 Mint a widget token for one phone (&#x60;deviceName&#x60;, &#x60;installId&#x60;); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
 
@@ -11504,8 +11645,9 @@ Mint a widget token for one phone (&#x60;deviceName&#x60;, &#x60;installId&#x60;
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultMarketWidgetTokenRequest : CreateVaultMarketWidgetTokenRequest =  // CreateVaultMarketWidgetTokenRequest | 
 try {
-    val result : CreateVaultMarketWidgetTokenResponse = apiInstance.createVaultMarketWidgetToken()
+    val result : CreateVaultMarketWidgetTokenResponse = apiInstance.createVaultMarketWidgetToken(createVaultMarketWidgetTokenRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketWidgetToken")
@@ -11517,7 +11659,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultMarketWidgetTokenRequest** | **CreateVaultMarketWidgetTokenRequest**|  | [optional]
 
 ### Return type
 
@@ -11531,12 +11676,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultReceiptTokenConfirm"></a>
 # **createVaultReceiptTokenConfirm**
-> CreateVaultReceiptTokenConfirmResponse createVaultReceiptTokenConfirm(id)
+> CreateVaultReceiptTokenConfirmResponse createVaultReceiptTokenConfirm(id, createVaultReceiptTokenConfirmRequest)
 
 After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the &#x60;signature&#x60; your wallet returned to record it (kept only if it landed).
 
@@ -11548,8 +11693,9 @@ After your wallet sent the export: read the chain and mark the token live once i
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultReceiptTokenConfirmRequest : CreateVaultReceiptTokenConfirmRequest =  // CreateVaultReceiptTokenConfirmRequest | 
 try {
-    val result : CreateVaultReceiptTokenConfirmResponse = apiInstance.createVaultReceiptTokenConfirm(id)
+    val result : CreateVaultReceiptTokenConfirmResponse = apiInstance.createVaultReceiptTokenConfirm(id, createVaultReceiptTokenConfirmRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultReceiptTokenConfirm")
@@ -11565,6 +11711,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultReceiptTokenConfirmRequest** | **CreateVaultReceiptTokenConfirmRequest**|  | [optional]
 
 ### Return type
 
@@ -11578,12 +11725,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultReceiptTokenExport"></a>
 # **createVaultReceiptTokenExport**
-> CreateVaultReceiptTokenExportResponse createVaultReceiptTokenExport()
+> CreateVaultReceiptTokenExportResponse createVaultReceiptTokenExport(createVaultReceiptTokenExportRequest)
 
 Send one unit (&#x60;vaultItemId&#x60;) warehouse receipt to one of your verified Solana wallets (&#x60;wallet&#x60;) as a token, accepting the current terms (&#x60;acceptTerms&#x60;). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
 
@@ -11594,8 +11741,9 @@ Send one unit (&#x60;vaultItemId&#x60;) warehouse receipt to one of your verifie
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultReceiptTokenExportRequest : CreateVaultReceiptTokenExportRequest =  // CreateVaultReceiptTokenExportRequest | 
 try {
-    val result : CreateVaultReceiptTokenExportResponse = apiInstance.createVaultReceiptTokenExport()
+    val result : CreateVaultReceiptTokenExportResponse = apiInstance.createVaultReceiptTokenExport(createVaultReceiptTokenExportRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultReceiptTokenExport")
@@ -11607,7 +11755,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultReceiptTokenExportRequest** | **CreateVaultReceiptTokenExportRequest**|  |
 
 ### Return type
 
@@ -11621,12 +11772,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultReceiptTokenRedeem"></a>
 # **createVaultReceiptTokenRedeem**
-> CreateVaultReceiptTokenRedeemResponse createVaultReceiptTokenRedeem(id)
+> CreateVaultReceiptTokenRedeemResponse createVaultReceiptTokenRedeem(id, createVaultReceiptTokenRedeemRequest)
 
 Redeem a receipt token held in one of your verified Solana wallets (&#x60;wallet&#x60;): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
 
@@ -11638,8 +11789,9 @@ Redeem a receipt token held in one of your verified Solana wallets (&#x60;wallet
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultReceiptTokenRedeemRequest : CreateVaultReceiptTokenRedeemRequest =  // CreateVaultReceiptTokenRedeemRequest | 
 try {
-    val result : CreateVaultReceiptTokenRedeemResponse = apiInstance.createVaultReceiptTokenRedeem(id)
+    val result : CreateVaultReceiptTokenRedeemResponse = apiInstance.createVaultReceiptTokenRedeem(id, createVaultReceiptTokenRedeemRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultReceiptTokenRedeem")
@@ -11655,6 +11807,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultReceiptTokenRedeemRequest** | **CreateVaultReceiptTokenRedeemRequest**|  |
 
 ### Return type
 
@@ -11668,12 +11821,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultReceiptTokenRedeemConfirm"></a>
 # **createVaultReceiptTokenRedeemConfirm**
-> CreateVaultReceiptTokenRedeemConfirmResponse createVaultReceiptTokenRedeemConfirm(id)
+> CreateVaultReceiptTokenRedeemConfirmResponse createVaultReceiptTokenRedeemConfirm(id, createVaultReceiptTokenConfirmRequest)
 
 After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the &#x60;signature&#x60; to record it.
 
@@ -11685,8 +11838,9 @@ After your wallet sent the redeem: read the chain; once the token is burned the 
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVaultReceiptTokenConfirmRequest : CreateVaultReceiptTokenConfirmRequest =  // CreateVaultReceiptTokenConfirmRequest | 
 try {
-    val result : CreateVaultReceiptTokenRedeemConfirmResponse = apiInstance.createVaultReceiptTokenRedeemConfirm(id)
+    val result : CreateVaultReceiptTokenRedeemConfirmResponse = apiInstance.createVaultReceiptTokenRedeemConfirm(id, createVaultReceiptTokenConfirmRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultReceiptTokenRedeemConfirm")
@@ -11702,6 +11856,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVaultReceiptTokenConfirmRequest** | **CreateVaultReceiptTokenConfirmRequest**|  | [optional]
 
 ### Return type
 
@@ -11715,12 +11870,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVaultReceiptTokenWalletAllow"></a>
 # **createVaultReceiptTokenWalletAllow**
-> CreateVaultReceiptTokenWalletAllowResponse createVaultReceiptTokenWalletAllow()
+> CreateVaultReceiptTokenWalletAllowResponse createVaultReceiptTokenWalletAllow(createVaultReceiptTokenRedeemRequest)
 
 Put one of your verified Solana wallets (&#x60;wallet&#x60;) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
 
@@ -11731,8 +11886,9 @@ Put one of your verified Solana wallets (&#x60;wallet&#x60;) on the receipt-toke
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val createVaultReceiptTokenRedeemRequest : CreateVaultReceiptTokenRedeemRequest =  // CreateVaultReceiptTokenRedeemRequest | 
 try {
-    val result : CreateVaultReceiptTokenWalletAllowResponse = apiInstance.createVaultReceiptTokenWalletAllow()
+    val result : CreateVaultReceiptTokenWalletAllowResponse = apiInstance.createVaultReceiptTokenWalletAllow(createVaultReceiptTokenRedeemRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultReceiptTokenWalletAllow")
@@ -11744,7 +11900,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createVaultReceiptTokenRedeemRequest** | **CreateVaultReceiptTokenRedeemRequest**|  |
 
 ### Return type
 
@@ -11758,7 +11917,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteVaultMarketAgentWatch"></a>
@@ -15424,7 +15583,7 @@ Configure PersonalAccessToken:
 
 <a name="getVaultMarketIndexFeedFunding"></a>
 # **getVaultMarketIndexFeedFunding**
-> GetVaultMarketIndexFeedFundingResponse getVaultMarketIndexFeedFunding(slug)
+> GetVaultMarketIndexFeedFundingResponse getVaultMarketIndexFeedFunding(slug, premiumBps, interestBps)
 
 Reference funding for a perpetual-style future on the index: your premium &#x60;premiumBps&#x60; (TWAP of (impact mid - index)/index) through F &#x3D; P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
 
@@ -15436,8 +15595,10 @@ Reference funding for a perpetual-style future on the index: your premium &#x60;
 
 val apiInstance = VaultMarketsApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val premiumBps : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val interestBps : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetVaultMarketIndexFeedFundingResponse = apiInstance.getVaultMarketIndexFeedFunding(slug)
+    val result : GetVaultMarketIndexFeedFundingResponse = apiInstance.getVaultMarketIndexFeedFunding(slug, premiumBps, interestBps)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#getVaultMarketIndexFeedFunding")
@@ -15453,6 +15614,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **premiumBps** | **java.math.BigDecimal**|  |
+ **interestBps** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -15471,7 +15634,7 @@ Configure PersonalAccessToken:
 
 <a name="getVaultMarketIndexFeedSettlement"></a>
 # **getVaultMarketIndexFeedSettlement**
-> GetVaultMarketIndexFeedSettlementResponse getVaultMarketIndexFeedSettlement(slug)
+> GetVaultMarketIndexFeedSettlementResponse getVaultMarketIndexFeedSettlement(slug, days)
 
 The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
 
@@ -15483,8 +15646,9 @@ The frozen 7-day TWAP settlement series for a licensed index (written once a day
 
 val apiInstance = VaultMarketsApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val days : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetVaultMarketIndexFeedSettlementResponse = apiInstance.getVaultMarketIndexFeedSettlement(slug)
+    val result : GetVaultMarketIndexFeedSettlementResponse = apiInstance.getVaultMarketIndexFeedSettlement(slug, days)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#getVaultMarketIndexFeedSettlement")
@@ -15500,6 +15664,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **days** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -19139,7 +19304,7 @@ Configure PersonalAccessToken:
 
 <a name="getVaultMarketPredictionStream"></a>
 # **getVaultMarketPredictionStream**
-> kotlin.String getVaultMarketPredictionStream()
+> kotlin.String getVaultMarketPredictionStream(markets)
 
 A server-sent event stream for up to 50 markets (&#x60;markets&#x60;&#x3D;id,id): &#x60;ready&#x60;, then &#x60;pm_depth&#x60;, &#x60;pm_trades&#x60;, &#x60;pm_probability&#x60;, &#x60;pm_status&#x60; and &#x60;pm_settlement&#x60;, each carrying its marketId.
 
@@ -19150,8 +19315,9 @@ A server-sent event stream for up to 50 markets (&#x60;markets&#x60;&#x3D;id,id)
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val markets : kotlin.String = markets_example // kotlin.String | 
 try {
-    val result : kotlin.String = apiInstance.getVaultMarketPredictionStream()
+    val result : kotlin.String = apiInstance.getVaultMarketPredictionStream(markets)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#getVaultMarketPredictionStream")
@@ -19163,7 +19329,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **markets** | **kotlin.String**|  |
 
 ### Return type
 
@@ -19534,7 +19703,7 @@ Configure PersonalAccessToken:
 
 <a name="getVaultMarketProStream"></a>
 # **getVaultMarketProStream**
-> kotlin.String getVaultMarketProStream()
+> kotlin.String getVaultMarketProStream(bookKey)
 
 A long-lived text/event-stream for a book key: &#x60;snapshot&#x60; first, then &#x60;depth&#x60;, &#x60;trades&#x60;, &#x60;mark&#x60; and &#x60;halt&#x60; events as they change.
 
@@ -19545,8 +19714,9 @@ A long-lived text/event-stream for a book key: &#x60;snapshot&#x60; first, then 
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val bookKey : kotlin.String = bookKey_example // kotlin.String | 
 try {
-    val result : kotlin.String = apiInstance.getVaultMarketProStream()
+    val result : kotlin.String = apiInstance.getVaultMarketProStream(bookKey)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#getVaultMarketProStream")
@@ -19558,7 +19728,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **bookKey** | **kotlin.String**|  |
 
 ### Return type
 
@@ -23937,7 +24110,7 @@ Configure PersonalAccessToken:
 
 <a name="listVaultMarketGradeToVault"></a>
 # **listVaultMarketGradeToVault**
-> ListVaultMarketGradeToVaultResponse listVaultMarketGradeToVault()
+> ListVaultMarketGradeToVaultResponse listVaultMarketGradeToVault(live)
 
 Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
 
@@ -23948,8 +24121,9 @@ Your Grade to Vault flows, newest first, each brought up to date: its step, the 
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val live : kotlin.String = live_example // kotlin.String | 
 try {
-    val result : ListVaultMarketGradeToVaultResponse = apiInstance.listVaultMarketGradeToVault()
+    val result : ListVaultMarketGradeToVaultResponse = apiInstance.listVaultMarketGradeToVault(live)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#listVaultMarketGradeToVault")
@@ -23961,7 +24135,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **live** | **kotlin.String**|  | [optional] [enum: 0, 1]
 
 ### Return type
 
@@ -24052,6 +24229,49 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListVaultMarketHallLendersResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listVaultMarketHoldingSellSources"></a>
+# **listVaultMarketHoldingSellSources**
+> ListVaultMarketHoldingSellSourcesResponse listVaultMarketHoldingSellSources()
+
+Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (&#x60;valueCents&#x60;, &#x60;valueSource&#x60;), the Crossly listing of its inventory item (&#x60;platformListingId&#x60;, &#x60;listingId&#x60;, &#x60;priceCents&#x60;) and, when it cannot go on the block yet, why (&#x60;blocked&#x60;: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup &#x60;fromVault&#x60;, or POST /api/v1/live-streams/next/lineup.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = VaultMarketsApi()
+try {
+    val result : ListVaultMarketHoldingSellSourcesResponse = apiInstance.listVaultMarketHoldingSellSources()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling VaultMarketsApi#listVaultMarketHoldingSellSources")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling VaultMarketsApi#listVaultMarketHoldingSellSources")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListVaultMarketHoldingSellSourcesResponse**
 
 ### Authorization
 
@@ -26244,7 +26464,7 @@ Configure PersonalAccessToken:
 
 <a name="listVaultMarketPartnerFinder"></a>
 # **listVaultMarketPartnerFinder**
-> ListVaultMarketPartnerFinderResponse listVaultMarketPartnerFinder()
+> ListVaultMarketPartnerFinderResponse listVaultMarketPartnerFinder(postalCode, service)
 
 Vault drop-off partners near a &#x60;postalCode&#x60;, optionally offering a &#x60;service&#x60;: address, hours and services.
 
@@ -26255,8 +26475,10 @@ Vault drop-off partners near a &#x60;postalCode&#x60;, optionally offering a &#x
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val postalCode : kotlin.String = postalCode_example // kotlin.String | 
+val service : kotlin.String = service_example // kotlin.String | 
 try {
-    val result : ListVaultMarketPartnerFinderResponse = apiInstance.listVaultMarketPartnerFinder()
+    val result : ListVaultMarketPartnerFinderResponse = apiInstance.listVaultMarketPartnerFinder(postalCode, service)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#listVaultMarketPartnerFinder")
@@ -26268,7 +26490,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postalCode** | **kotlin.String**|  | [optional]
+ **service** | **kotlin.String**|  | [optional] [enum: consignment, photography, authentication, walk_in, grading_prep]
 
 ### Return type
 
@@ -28469,7 +28695,7 @@ Configure PersonalAccessToken:
 
 <a name="listVaultMarketSupplyDeclaredValues"></a>
 # **listVaultMarketSupplyDeclaredValues**
-> ListVaultMarketSupplyDeclaredValuesResponse listVaultMarketSupplyDeclaredValues()
+> ListVaultMarketSupplyDeclaredValuesResponse listVaultMarketSupplyDeclaredValues(inventoryItemIds)
 
 What each item&#39;s declared value starts at, by your insurance rule (market, cost or price). &#x60;inventoryItemIds&#x60; comma-separated.
 
@@ -28480,8 +28706,9 @@ What each item&#39;s declared value starts at, by your insurance rule (market, c
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val inventoryItemIds : kotlin.String = inventoryItemIds_example // kotlin.String | 
 try {
-    val result : ListVaultMarketSupplyDeclaredValuesResponse = apiInstance.listVaultMarketSupplyDeclaredValues()
+    val result : ListVaultMarketSupplyDeclaredValuesResponse = apiInstance.listVaultMarketSupplyDeclaredValues(inventoryItemIds)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#listVaultMarketSupplyDeclaredValues")
@@ -28493,7 +28720,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -28512,7 +28742,7 @@ Configure PersonalAccessToken:
 
 <a name="listVaultMarketSupplyDeposits"></a>
 # **listVaultMarketSupplyDeposits**
-> ListVaultMarketSupplyDepositsResponse listVaultMarketSupplyDeposits()
+> ListVaultMarketSupplyDepositsResponse listVaultMarketSupplyDeposits(inventoryItemIds)
 
 Your units sent to the vault, newest first, each with its state and its key&#39;s Instant Exit line (\&quot;Instant Exit now: $X (N% of mark)\&quot; or \&quot;No market yet\&quot;). Filter with &#x60;inventoryItemIds&#x60; (comma-separated).
 
@@ -28523,8 +28753,9 @@ Your units sent to the vault, newest first, each with its state and its key&#39;
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val inventoryItemIds : kotlin.String = inventoryItemIds_example // kotlin.String | 
 try {
-    val result : ListVaultMarketSupplyDepositsResponse = apiInstance.listVaultMarketSupplyDeposits()
+    val result : ListVaultMarketSupplyDepositsResponse = apiInstance.listVaultMarketSupplyDeposits(inventoryItemIds)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#listVaultMarketSupplyDeposits")
@@ -28536,7 +28767,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -28555,7 +28789,7 @@ Configure PersonalAccessToken:
 
 <a name="listVaultMarketSupplyEligibility"></a>
 # **listVaultMarketSupplyEligibility**
-> ListVaultMarketSupplyEligibilityResponse listVaultMarketSupplyEligibility()
+> ListVaultMarketSupplyEligibilityResponse listVaultMarketSupplyEligibility(inventoryItemIds, listingId)
 
 Can these inventory items (&#x60;inventoryItemIds&#x60;, comma-separated, or every item linked to &#x60;listingId&#x60;) be sent to the vault now? Each says why not.
 
@@ -28566,8 +28800,10 @@ Can these inventory items (&#x60;inventoryItemIds&#x60;, comma-separated, or eve
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val inventoryItemIds : kotlin.String = inventoryItemIds_example // kotlin.String | 
+val listingId : kotlin.String = listingId_example // kotlin.String | 
 try {
-    val result : ListVaultMarketSupplyEligibilityResponse = apiInstance.listVaultMarketSupplyEligibility()
+    val result : ListVaultMarketSupplyEligibilityResponse = apiInstance.listVaultMarketSupplyEligibility(inventoryItemIds, listingId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#listVaultMarketSupplyEligibility")
@@ -28579,7 +28815,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemIds** | **kotlin.String**|  | [optional]
+ **listingId** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -29200,7 +29440,7 @@ Configure PersonalAccessToken:
 
 <a name="updateVaultMarketAutoBuy"></a>
 # **updateVaultMarketAutoBuy**
-> UpdateVaultMarketAutoBuyResponse updateVaultMarketAutoBuy()
+> UpdateVaultMarketAutoBuyResponse updateVaultMarketAutoBuy(updateVaultMarketAutoBuyRequest)
 
 Set up or change Auto-buy with payouts: &#x60;shareBps&#x60; (1–50%) and the whole want list in order, each with an optional &#x60;maxPriceCents&#x60; (fee included).
 
@@ -29211,8 +29451,9 @@ Set up or change Auto-buy with payouts: &#x60;shareBps&#x60; (1–50%) and the w
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val updateVaultMarketAutoBuyRequest : UpdateVaultMarketAutoBuyRequest =  // UpdateVaultMarketAutoBuyRequest | 
 try {
-    val result : UpdateVaultMarketAutoBuyResponse = apiInstance.updateVaultMarketAutoBuy()
+    val result : UpdateVaultMarketAutoBuyResponse = apiInstance.updateVaultMarketAutoBuy(updateVaultMarketAutoBuyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#updateVaultMarketAutoBuy")
@@ -29224,7 +29465,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketAutoBuyRequest** | **UpdateVaultMarketAutoBuyRequest**|  |
 
 ### Return type
 
@@ -29238,12 +29482,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateVaultMarketBlockAllocation"></a>
 # **updateVaultMarketBlockAllocation**
-> ListVaultMarketBlocksItem updateVaultMarketBlockAllocation(orderId)
+> ListVaultMarketBlocksItem updateVaultMarketBlockAllocation(orderId, updateVaultMarketBlockAllocationRequest)
 
 Post-trade allocation: set or replace the plan for a buy you placed for one of the entity&#39;s sub-accounts (that sub-account leads). Refused once any share has moved.
 
@@ -29255,8 +29499,9 @@ Post-trade allocation: set or replace the plan for a buy you placed for one of t
 
 val apiInstance = VaultMarketsApi()
 val orderId : kotlin.String = orderId_example // kotlin.String | 
+val updateVaultMarketBlockAllocationRequest : UpdateVaultMarketBlockAllocationRequest =  // UpdateVaultMarketBlockAllocationRequest | 
 try {
-    val result : ListVaultMarketBlocksItem = apiInstance.updateVaultMarketBlockAllocation(orderId)
+    val result : ListVaultMarketBlocksItem = apiInstance.updateVaultMarketBlockAllocation(orderId, updateVaultMarketBlockAllocationRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#updateVaultMarketBlockAllocation")
@@ -29272,6 +29517,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **orderId** | **kotlin.String**|  |
+ **updateVaultMarketBlockAllocationRequest** | **UpdateVaultMarketBlockAllocationRequest**|  |
 
 ### Return type
 
@@ -29285,7 +29531,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateVaultMarketChannel"></a>
@@ -29423,7 +29669,7 @@ Configure PersonalAccessToken:
 
 <a name="updateVaultMarketEntityMember"></a>
 # **updateVaultMarketEntityMember**
-> GetVaultMarketEntityByIdResponse updateVaultMarketEntityMember(id, memberId)
+> GetVaultMarketEntityByIdResponse updateVaultMarketEntityMember(id, memberId, updateVaultMarketEntityMemberRequest)
 
 Admin: change a member&#39;s role, limits or sub-accounts. The last admin cannot be demoted.
 
@@ -29436,8 +29682,9 @@ Admin: change a member&#39;s role, limits or sub-accounts. The last admin cannot
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
 val memberId : kotlin.String = memberId_example // kotlin.String | 
+val updateVaultMarketEntityMemberRequest : UpdateVaultMarketEntityMemberRequest =  // UpdateVaultMarketEntityMemberRequest | 
 try {
-    val result : GetVaultMarketEntityByIdResponse = apiInstance.updateVaultMarketEntityMember(id, memberId)
+    val result : GetVaultMarketEntityByIdResponse = apiInstance.updateVaultMarketEntityMember(id, memberId, updateVaultMarketEntityMemberRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#updateVaultMarketEntityMember")
@@ -29454,6 +29701,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
  **memberId** | **kotlin.String**|  |
+ **updateVaultMarketEntityMemberRequest** | **UpdateVaultMarketEntityMemberRequest**|  | [optional]
 
 ### Return type
 
@@ -29467,12 +29715,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateVaultMarketEntitySubaccountLimit"></a>
 # **updateVaultMarketEntitySubaccountLimit**
-> GetVaultMarketEntityByIdResponse updateVaultMarketEntitySubaccountLimit(id, subId)
+> GetVaultMarketEntityByIdResponse updateVaultMarketEntitySubaccountLimit(id, subId, updateVaultMarketEntitySubaccountLimitRequest)
 
 Admin: set a sub-account&#39;s limits (per-order notional, units per key, gross, net, leverage), held to the entity&#39;s caps. &#x60;limits: null&#x60; clears them.
 
@@ -29485,8 +29733,9 @@ Admin: set a sub-account&#39;s limits (per-order notional, units per key, gross,
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
 val subId : kotlin.String = subId_example // kotlin.String | 
+val updateVaultMarketEntitySubaccountLimitRequest : UpdateVaultMarketEntitySubaccountLimitRequest =  // UpdateVaultMarketEntitySubaccountLimitRequest | 
 try {
-    val result : GetVaultMarketEntityByIdResponse = apiInstance.updateVaultMarketEntitySubaccountLimit(id, subId)
+    val result : GetVaultMarketEntityByIdResponse = apiInstance.updateVaultMarketEntitySubaccountLimit(id, subId, updateVaultMarketEntitySubaccountLimitRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#updateVaultMarketEntitySubaccountLimit")
@@ -29503,6 +29752,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
  **subId** | **kotlin.String**|  |
+ **updateVaultMarketEntitySubaccountLimitRequest** | **UpdateVaultMarketEntitySubaccountLimitRequest**|  |
 
 ### Return type
 
@@ -29516,12 +29766,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateVaultMarketEntityUsdElection"></a>
 # **updateVaultMarketEntityUsdElection**
-> GetVaultMarketEntityByIdResponse updateVaultMarketEntityUsdElection(id)
+> GetVaultMarketEntityByIdResponse updateVaultMarketEntityUsdElection(id, updateVaultMarketEntityUsdElectionRequest)
 
 Admin: elect USD for the entity (&#x60;usdOnly&#x60;). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
 
@@ -29533,8 +29783,9 @@ Admin: elect USD for the entity (&#x60;usdOnly&#x60;). Its sub-accounts then pos
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateVaultMarketEntityUsdElectionRequest : UpdateVaultMarketEntityUsdElectionRequest =  // UpdateVaultMarketEntityUsdElectionRequest | 
 try {
-    val result : GetVaultMarketEntityByIdResponse = apiInstance.updateVaultMarketEntityUsdElection(id)
+    val result : GetVaultMarketEntityByIdResponse = apiInstance.updateVaultMarketEntityUsdElection(id, updateVaultMarketEntityUsdElectionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#updateVaultMarketEntityUsdElection")
@@ -29550,6 +29801,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateVaultMarketEntityUsdElectionRequest** | **UpdateVaultMarketEntityUsdElectionRequest**|  |
 
 ### Return type
 
@@ -29563,7 +29815,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateVaultMarketFollowCopyWatch"></a>
@@ -29748,7 +30000,7 @@ Configure PersonalAccessToken:
 
 <a name="updateVaultMarketItemSellFrom"></a>
 # **updateVaultMarketItemSellFrom**
-> GetVaultMarketItemLocationResponse updateVaultMarketItemSellFrom(inventoryItemId)
+> GetVaultMarketItemLocationResponse updateVaultMarketItemSellFrom(inventoryItemId, updateVaultMarketItemSellFromRequest)
 
 Set which unit a sale of this item ships first: &#x60;vault_first&#x60;, &#x60;warehouse_first&#x60; or &#x60;cheapest&#x60; (to ship); null &#x3D; your default. Quantities stay the same on every channel: only who ships changes.
 
@@ -29760,8 +30012,9 @@ Set which unit a sale of this item ships first: &#x60;vault_first&#x60;, &#x60;w
 
 val apiInstance = VaultMarketsApi()
 val inventoryItemId : kotlin.String = inventoryItemId_example // kotlin.String | 
+val updateVaultMarketItemSellFromRequest : UpdateVaultMarketItemSellFromRequest =  // UpdateVaultMarketItemSellFromRequest | 
 try {
-    val result : GetVaultMarketItemLocationResponse = apiInstance.updateVaultMarketItemSellFrom(inventoryItemId)
+    val result : GetVaultMarketItemLocationResponse = apiInstance.updateVaultMarketItemSellFrom(inventoryItemId, updateVaultMarketItemSellFromRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#updateVaultMarketItemSellFrom")
@@ -29777,6 +30030,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **inventoryItemId** | **kotlin.String**|  |
+ **updateVaultMarketItemSellFromRequest** | **UpdateVaultMarketItemSellFromRequest**|  |
 
 ### Return type
 
@@ -29790,7 +30044,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateVaultMarketLendingElection"></a>
@@ -30053,7 +30307,7 @@ Configure PersonalAccessToken:
 
 <a name="updateVaultMarketPartnerMe"></a>
 # **updateVaultMarketPartnerMe**
-> UpdateVaultMarketPartnerMeResponse updateVaultMarketPartnerMe()
+> UpdateVaultMarketPartnerMeResponse updateVaultMarketPartnerMe(updateVaultMarketPartnerMeRequest)
 
 Your drop-off partnership&#39;s finder profile: postal code, opening hours, services and whether you are listed.
 
@@ -30064,8 +30318,9 @@ Your drop-off partnership&#39;s finder profile: postal code, opening hours, serv
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val updateVaultMarketPartnerMeRequest : UpdateVaultMarketPartnerMeRequest =  // UpdateVaultMarketPartnerMeRequest | 
 try {
-    val result : UpdateVaultMarketPartnerMeResponse = apiInstance.updateVaultMarketPartnerMe()
+    val result : UpdateVaultMarketPartnerMeResponse = apiInstance.updateVaultMarketPartnerMe(updateVaultMarketPartnerMeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#updateVaultMarketPartnerMe")
@@ -30077,7 +30332,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketPartnerMeRequest** | **UpdateVaultMarketPartnerMeRequest**|  | [optional]
 
 ### Return type
 
@@ -30091,7 +30349,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateVaultMarketPositionExit"></a>
@@ -30460,7 +30718,7 @@ Configure PersonalAccessToken:
 
 <a name="updateVaultMarketSetting"></a>
 # **updateVaultMarketSetting**
-> GetVaultMarketSettingResponse updateVaultMarketSetting()
+> GetVaultMarketSettingResponse updateVaultMarketSetting(updateVaultMarketSettingRequest)
 
 Change your vault defaults; send only the fields you change.
 
@@ -30471,8 +30729,9 @@ Change your vault defaults; send only the fields you change.
 //import net.crossly.models.*
 
 val apiInstance = VaultMarketsApi()
+val updateVaultMarketSettingRequest : UpdateVaultMarketSettingRequest =  // UpdateVaultMarketSettingRequest | 
 try {
-    val result : GetVaultMarketSettingResponse = apiInstance.updateVaultMarketSetting()
+    val result : GetVaultMarketSettingResponse = apiInstance.updateVaultMarketSetting(updateVaultMarketSettingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#updateVaultMarketSetting")
@@ -30484,7 +30743,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateVaultMarketSettingRequest** | **UpdateVaultMarketSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -30498,7 +30760,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateVaultMarketShareCard"></a>
@@ -30550,7 +30812,7 @@ Configure PersonalAccessToken:
 
 <a name="updateVaultMarketSupplyDeposit"></a>
 # **updateVaultMarketSupplyDeposit**
-> UpdateVaultMarketSupplyDepositResponse updateVaultMarketSupplyDeposit(id)
+> UpdateVaultMarketSupplyDepositResponse updateVaultMarketSupplyDeposit(id, updateVaultMarketSupplyDepositRequest)
 
 Change a deposit&#39;s toggles: &#x60;autoListBps&#x60; (list at that share of the mark once stored; null &#x3D; do not) and &#x60;lendWhenIdle&#x60;.
 
@@ -30562,8 +30824,9 @@ Change a deposit&#39;s toggles: &#x60;autoListBps&#x60; (list at that share of t
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateVaultMarketSupplyDepositRequest : UpdateVaultMarketSupplyDepositRequest =  // UpdateVaultMarketSupplyDepositRequest | 
 try {
-    val result : UpdateVaultMarketSupplyDepositResponse = apiInstance.updateVaultMarketSupplyDeposit(id)
+    val result : UpdateVaultMarketSupplyDepositResponse = apiInstance.updateVaultMarketSupplyDeposit(id, updateVaultMarketSupplyDepositRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#updateVaultMarketSupplyDeposit")
@@ -30579,6 +30842,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateVaultMarketSupplyDepositRequest** | **UpdateVaultMarketSupplyDepositRequest**|  |
 
 ### Return type
 
@@ -30592,7 +30856,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateVaultMarketSupplyRoundUp"></a>

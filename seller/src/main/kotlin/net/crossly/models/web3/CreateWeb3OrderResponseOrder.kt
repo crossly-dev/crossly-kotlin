@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,9 +32,9 @@ import com.squareup.moshi.Json
  * @param createdAt 
  * @param updatedAt 
  * @param status 
- * @param quantity 
  * @param currency 
  * @param kind 
+ * @param quantity 
  * @param marketplace 
  * @param chain 
  * @param contract 
@@ -45,10 +45,10 @@ import com.squareup.moshi.Json
  * @param endTime 
  * @param signature 
  * @param userId 
+ * @param storefrontId 
  * @param inventoryItemId 
  * @param bundle 
  * @param lastCheckedAt 
- * @param storefrontId 
  * @param tokenId 
  * @param externalUrl 
  * @param walletId 
@@ -78,14 +78,14 @@ data class CreateWeb3OrderResponseOrder (
     @Json(name = "status")
     val status: CreateWeb3OrderResponseOrder.Status,
 
-    @Json(name = "quantity")
-    val quantity: java.math.BigDecimal,
-
     @Json(name = "currency")
     val currency: kotlin.String,
 
     @Json(name = "kind")
     val kind: CreateWeb3OrderResponseOrder.Kind,
+
+    @Json(name = "quantity")
+    val quantity: java.math.BigDecimal,
 
     @Json(name = "marketplace")
     val marketplace: kotlin.String,
@@ -117,6 +117,9 @@ data class CreateWeb3OrderResponseOrder (
     @Json(name = "userId")
     val userId: kotlin.String? = null,
 
+    @Json(name = "storefrontId")
+    val storefrontId: kotlin.String? = null,
+
     @Json(name = "inventoryItemId")
     val inventoryItemId: kotlin.String? = null,
 
@@ -125,9 +128,6 @@ data class CreateWeb3OrderResponseOrder (
 
     @Json(name = "lastCheckedAt")
     val lastCheckedAt: java.time.OffsetDateTime? = null,
-
-    @Json(name = "storefrontId")
-    val storefrontId: kotlin.String? = null,
 
     @Json(name = "tokenId")
     val tokenId: kotlin.String? = null,
@@ -173,24 +173,24 @@ data class CreateWeb3OrderResponseOrder (
     /**
      * 
      *
-     * Values: CANCELLED,OPEN,EXPIRED,FILLED,INVALID
+     * Values: EXPIRED,CANCELLED,OPEN,FILLED,INVALID
      */
     enum class Status(val value: kotlin.String) {
+        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
-        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "filled") FILLED("filled"),
         @Json(name = "invalid") INVALID("invalid");
     }
     /**
      * 
      *
-     * Values: BUNDLE,OFFER,LISTING,PRIVATE_LISTING,COLLECTION_OFFER,TRAIT_OFFER
+     * Values: LISTING,BUNDLE,OFFER,PRIVATE_LISTING,COLLECTION_OFFER,TRAIT_OFFER
      */
     enum class Kind(val value: kotlin.String) {
+        @Json(name = "listing") LISTING("listing"),
         @Json(name = "bundle") BUNDLE("bundle"),
         @Json(name = "offer") OFFER("offer"),
-        @Json(name = "listing") LISTING("listing"),
         @Json(name = "private_listing") PRIVATE_LISTING("private_listing"),
         @Json(name = "collection_offer") COLLECTION_OFFER("collection_offer"),
         @Json(name = "trait_offer") TRAIT_OFFER("trait_offer");

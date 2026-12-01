@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,11 +24,17 @@ import java.io.IOException
 
 import net.crossly.models.inbox.CreateInboxConversationBulkResponse
 import net.crossly.models.sandbox.CreateSandboxResetResponse
+import net.crossly.models.sandbox.CreateSandboxSimulateInventoryRequest
+import net.crossly.models.sandbox.CreateSandboxSimulateListingsoldOutRequest
 import net.crossly.models.sandbox.CreateSandboxSimulateListingsoldOutResponse
+import net.crossly.models.sandbox.CreateSandboxSimulateOrderRequest
 import net.crossly.models.sandbox.CreateSandboxSimulateOrderResponse
+import net.crossly.models.sandbox.CreateSandboxSimulateOrderaddressRequest
 import net.crossly.models.sandbox.CreateSandboxSimulateOrderaddressResponse
+import net.crossly.models.sandbox.CreateSandboxSimulateOrdercancelledRequest
 import net.crossly.models.sandbox.CreateSandboxSimulateOrdercancelledResponse
 import net.crossly.models.sandbox.CreateSandboxSimulateOrderdeliveredResponse
+import net.crossly.models.sandbox.CreateSandboxSimulateRefundRequest
 import net.crossly.models.sandbox.CreateSandboxSimulateRefundResponse
 import net.crossly.models.common.Error
 import net.crossly.models.sandbox.GetSandboxResponse
@@ -127,6 +133,7 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Change stock (set, increase or decrease); the new quantity is pushed to every channel.
     * 
+    * @param createSandboxSimulateInventoryRequest  
     * @return CreateInboxConversationBulkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -136,8 +143,8 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSandboxSimulateInventory() : CreateInboxConversationBulkResponse {
-        val localVarResponse = createSandboxSimulateInventoryWithHttpInfo()
+    fun createSandboxSimulateInventory(createSandboxSimulateInventoryRequest: CreateSandboxSimulateInventoryRequest) : CreateInboxConversationBulkResponse {
+        val localVarResponse = createSandboxSimulateInventoryWithHttpInfo(createSandboxSimulateInventoryRequest = createSandboxSimulateInventoryRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInboxConversationBulkResponse
@@ -157,16 +164,17 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Change stock (set, increase or decrease); the new quantity is pushed to every channel.
     * 
+    * @param createSandboxSimulateInventoryRequest  
     * @return ApiResponse<CreateInboxConversationBulkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSandboxSimulateInventoryWithHttpInfo() : ApiResponse<CreateInboxConversationBulkResponse?> {
-        val localVariableConfig = createSandboxSimulateInventoryRequestConfig()
+    fun createSandboxSimulateInventoryWithHttpInfo(createSandboxSimulateInventoryRequest: CreateSandboxSimulateInventoryRequest) : ApiResponse<CreateInboxConversationBulkResponse?> {
+        val localVariableConfig = createSandboxSimulateInventoryRequestConfig(createSandboxSimulateInventoryRequest = createSandboxSimulateInventoryRequest)
 
-        return request<Unit, CreateInboxConversationBulkResponse>(
+        return request<CreateSandboxSimulateInventoryRequest, CreateInboxConversationBulkResponse>(
             localVariableConfig
         )
     }
@@ -174,12 +182,14 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createSandboxSimulateInventory
     *
+    * @param createSandboxSimulateInventoryRequest  
     * @return RequestConfig
     */
-    fun createSandboxSimulateInventoryRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSandboxSimulateInventoryRequestConfig(createSandboxSimulateInventoryRequest: CreateSandboxSimulateInventoryRequest) : RequestConfig<CreateSandboxSimulateInventoryRequest> {
+        val localVariableBody = createSandboxSimulateInventoryRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -194,6 +204,7 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * A listing sells out on a marketplace with no order (stock moves, other channels delist).
     * 
+    * @param createSandboxSimulateListingsoldOutRequest  
     * @return CreateSandboxSimulateListingsoldOutResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -203,8 +214,8 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSandboxSimulateListingSoldOut() : CreateSandboxSimulateListingsoldOutResponse {
-        val localVarResponse = createSandboxSimulateListingSoldOutWithHttpInfo()
+    fun createSandboxSimulateListingSoldOut(createSandboxSimulateListingsoldOutRequest: CreateSandboxSimulateListingsoldOutRequest) : CreateSandboxSimulateListingsoldOutResponse {
+        val localVarResponse = createSandboxSimulateListingSoldOutWithHttpInfo(createSandboxSimulateListingsoldOutRequest = createSandboxSimulateListingsoldOutRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateSandboxSimulateListingsoldOutResponse
@@ -224,16 +235,17 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * A listing sells out on a marketplace with no order (stock moves, other channels delist).
     * 
+    * @param createSandboxSimulateListingsoldOutRequest  
     * @return ApiResponse<CreateSandboxSimulateListingsoldOutResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSandboxSimulateListingSoldOutWithHttpInfo() : ApiResponse<CreateSandboxSimulateListingsoldOutResponse?> {
-        val localVariableConfig = createSandboxSimulateListingSoldOutRequestConfig()
+    fun createSandboxSimulateListingSoldOutWithHttpInfo(createSandboxSimulateListingsoldOutRequest: CreateSandboxSimulateListingsoldOutRequest) : ApiResponse<CreateSandboxSimulateListingsoldOutResponse?> {
+        val localVariableConfig = createSandboxSimulateListingSoldOutRequestConfig(createSandboxSimulateListingsoldOutRequest = createSandboxSimulateListingsoldOutRequest)
 
-        return request<Unit, CreateSandboxSimulateListingsoldOutResponse>(
+        return request<CreateSandboxSimulateListingsoldOutRequest, CreateSandboxSimulateListingsoldOutResponse>(
             localVariableConfig
         )
     }
@@ -241,12 +253,14 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createSandboxSimulateListingSoldOut
     *
+    * @param createSandboxSimulateListingsoldOutRequest  
     * @return RequestConfig
     */
-    fun createSandboxSimulateListingSoldOutRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSandboxSimulateListingSoldOutRequestConfig(createSandboxSimulateListingsoldOutRequest: CreateSandboxSimulateListingsoldOutRequest) : RequestConfig<CreateSandboxSimulateListingsoldOutRequest> {
+        val localVariableBody = createSandboxSimulateListingsoldOutRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -261,6 +275,7 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
     * 
+    * @param createSandboxSimulateOrderRequest  
     * @return CreateSandboxSimulateOrderResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -270,8 +285,8 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSandboxSimulateOrder() : CreateSandboxSimulateOrderResponse {
-        val localVarResponse = createSandboxSimulateOrderWithHttpInfo()
+    fun createSandboxSimulateOrder(createSandboxSimulateOrderRequest: CreateSandboxSimulateOrderRequest) : CreateSandboxSimulateOrderResponse {
+        val localVarResponse = createSandboxSimulateOrderWithHttpInfo(createSandboxSimulateOrderRequest = createSandboxSimulateOrderRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateSandboxSimulateOrderResponse
@@ -291,16 +306,17 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
     * 
+    * @param createSandboxSimulateOrderRequest  
     * @return ApiResponse<CreateSandboxSimulateOrderResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSandboxSimulateOrderWithHttpInfo() : ApiResponse<CreateSandboxSimulateOrderResponse?> {
-        val localVariableConfig = createSandboxSimulateOrderRequestConfig()
+    fun createSandboxSimulateOrderWithHttpInfo(createSandboxSimulateOrderRequest: CreateSandboxSimulateOrderRequest) : ApiResponse<CreateSandboxSimulateOrderResponse?> {
+        val localVariableConfig = createSandboxSimulateOrderRequestConfig(createSandboxSimulateOrderRequest = createSandboxSimulateOrderRequest)
 
-        return request<Unit, CreateSandboxSimulateOrderResponse>(
+        return request<CreateSandboxSimulateOrderRequest, CreateSandboxSimulateOrderResponse>(
             localVariableConfig
         )
     }
@@ -308,12 +324,14 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createSandboxSimulateOrder
     *
+    * @param createSandboxSimulateOrderRequest  
     * @return RequestConfig
     */
-    fun createSandboxSimulateOrderRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSandboxSimulateOrderRequestConfig(createSandboxSimulateOrderRequest: CreateSandboxSimulateOrderRequest) : RequestConfig<CreateSandboxSimulateOrderRequest> {
+        val localVariableBody = createSandboxSimulateOrderRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -328,6 +346,7 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * The buyer address of an order simulated with address \&quot;delayed\&quot; arrives now (order.address_available).
     * 
+    * @param createSandboxSimulateOrderaddressRequest  
     * @return CreateSandboxSimulateOrderaddressResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -337,8 +356,8 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSandboxSimulateOrderAddress() : CreateSandboxSimulateOrderaddressResponse {
-        val localVarResponse = createSandboxSimulateOrderAddressWithHttpInfo()
+    fun createSandboxSimulateOrderAddress(createSandboxSimulateOrderaddressRequest: CreateSandboxSimulateOrderaddressRequest) : CreateSandboxSimulateOrderaddressResponse {
+        val localVarResponse = createSandboxSimulateOrderAddressWithHttpInfo(createSandboxSimulateOrderaddressRequest = createSandboxSimulateOrderaddressRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateSandboxSimulateOrderaddressResponse
@@ -358,16 +377,17 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * The buyer address of an order simulated with address \&quot;delayed\&quot; arrives now (order.address_available).
     * 
+    * @param createSandboxSimulateOrderaddressRequest  
     * @return ApiResponse<CreateSandboxSimulateOrderaddressResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSandboxSimulateOrderAddressWithHttpInfo() : ApiResponse<CreateSandboxSimulateOrderaddressResponse?> {
-        val localVariableConfig = createSandboxSimulateOrderAddressRequestConfig()
+    fun createSandboxSimulateOrderAddressWithHttpInfo(createSandboxSimulateOrderaddressRequest: CreateSandboxSimulateOrderaddressRequest) : ApiResponse<CreateSandboxSimulateOrderaddressResponse?> {
+        val localVariableConfig = createSandboxSimulateOrderAddressRequestConfig(createSandboxSimulateOrderaddressRequest = createSandboxSimulateOrderaddressRequest)
 
-        return request<Unit, CreateSandboxSimulateOrderaddressResponse>(
+        return request<CreateSandboxSimulateOrderaddressRequest, CreateSandboxSimulateOrderaddressResponse>(
             localVariableConfig
         )
     }
@@ -375,12 +395,14 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createSandboxSimulateOrderAddress
     *
+    * @param createSandboxSimulateOrderaddressRequest  
     * @return RequestConfig
     */
-    fun createSandboxSimulateOrderAddressRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSandboxSimulateOrderAddressRequestConfig(createSandboxSimulateOrderaddressRequest: CreateSandboxSimulateOrderaddressRequest) : RequestConfig<CreateSandboxSimulateOrderaddressRequest> {
+        val localVariableBody = createSandboxSimulateOrderaddressRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -395,6 +417,7 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * The buyer or the marketplace cancels an order (order.cancelled).
     * 
+    * @param createSandboxSimulateOrdercancelledRequest  
     * @return CreateSandboxSimulateOrdercancelledResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -404,8 +427,8 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSandboxSimulateOrderCancelled() : CreateSandboxSimulateOrdercancelledResponse {
-        val localVarResponse = createSandboxSimulateOrderCancelledWithHttpInfo()
+    fun createSandboxSimulateOrderCancelled(createSandboxSimulateOrdercancelledRequest: CreateSandboxSimulateOrdercancelledRequest) : CreateSandboxSimulateOrdercancelledResponse {
+        val localVarResponse = createSandboxSimulateOrderCancelledWithHttpInfo(createSandboxSimulateOrdercancelledRequest = createSandboxSimulateOrdercancelledRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateSandboxSimulateOrdercancelledResponse
@@ -425,16 +448,17 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * The buyer or the marketplace cancels an order (order.cancelled).
     * 
+    * @param createSandboxSimulateOrdercancelledRequest  
     * @return ApiResponse<CreateSandboxSimulateOrdercancelledResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSandboxSimulateOrderCancelledWithHttpInfo() : ApiResponse<CreateSandboxSimulateOrdercancelledResponse?> {
-        val localVariableConfig = createSandboxSimulateOrderCancelledRequestConfig()
+    fun createSandboxSimulateOrderCancelledWithHttpInfo(createSandboxSimulateOrdercancelledRequest: CreateSandboxSimulateOrdercancelledRequest) : ApiResponse<CreateSandboxSimulateOrdercancelledResponse?> {
+        val localVariableConfig = createSandboxSimulateOrderCancelledRequestConfig(createSandboxSimulateOrdercancelledRequest = createSandboxSimulateOrdercancelledRequest)
 
-        return request<Unit, CreateSandboxSimulateOrdercancelledResponse>(
+        return request<CreateSandboxSimulateOrdercancelledRequest, CreateSandboxSimulateOrdercancelledResponse>(
             localVariableConfig
         )
     }
@@ -442,12 +466,14 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createSandboxSimulateOrderCancelled
     *
+    * @param createSandboxSimulateOrdercancelledRequest  
     * @return RequestConfig
     */
-    fun createSandboxSimulateOrderCancelledRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSandboxSimulateOrderCancelledRequestConfig(createSandboxSimulateOrdercancelledRequest: CreateSandboxSimulateOrdercancelledRequest) : RequestConfig<CreateSandboxSimulateOrdercancelledRequest> {
+        val localVariableBody = createSandboxSimulateOrdercancelledRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -462,6 +488,7 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * The carrier delivers a shipped order (order.delivered).
     * 
+    * @param createSandboxSimulateOrdercancelledRequest  
     * @return CreateSandboxSimulateOrderdeliveredResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -471,8 +498,8 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSandboxSimulateOrderDelivered() : CreateSandboxSimulateOrderdeliveredResponse {
-        val localVarResponse = createSandboxSimulateOrderDeliveredWithHttpInfo()
+    fun createSandboxSimulateOrderDelivered(createSandboxSimulateOrdercancelledRequest: CreateSandboxSimulateOrdercancelledRequest) : CreateSandboxSimulateOrderdeliveredResponse {
+        val localVarResponse = createSandboxSimulateOrderDeliveredWithHttpInfo(createSandboxSimulateOrdercancelledRequest = createSandboxSimulateOrdercancelledRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateSandboxSimulateOrderdeliveredResponse
@@ -492,16 +519,17 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * The carrier delivers a shipped order (order.delivered).
     * 
+    * @param createSandboxSimulateOrdercancelledRequest  
     * @return ApiResponse<CreateSandboxSimulateOrderdeliveredResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSandboxSimulateOrderDeliveredWithHttpInfo() : ApiResponse<CreateSandboxSimulateOrderdeliveredResponse?> {
-        val localVariableConfig = createSandboxSimulateOrderDeliveredRequestConfig()
+    fun createSandboxSimulateOrderDeliveredWithHttpInfo(createSandboxSimulateOrdercancelledRequest: CreateSandboxSimulateOrdercancelledRequest) : ApiResponse<CreateSandboxSimulateOrderdeliveredResponse?> {
+        val localVariableConfig = createSandboxSimulateOrderDeliveredRequestConfig(createSandboxSimulateOrdercancelledRequest = createSandboxSimulateOrdercancelledRequest)
 
-        return request<Unit, CreateSandboxSimulateOrderdeliveredResponse>(
+        return request<CreateSandboxSimulateOrdercancelledRequest, CreateSandboxSimulateOrderdeliveredResponse>(
             localVariableConfig
         )
     }
@@ -509,12 +537,14 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createSandboxSimulateOrderDelivered
     *
+    * @param createSandboxSimulateOrdercancelledRequest  
     * @return RequestConfig
     */
-    fun createSandboxSimulateOrderDeliveredRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSandboxSimulateOrderDeliveredRequestConfig(createSandboxSimulateOrdercancelledRequest: CreateSandboxSimulateOrdercancelledRequest) : RequestConfig<CreateSandboxSimulateOrdercancelledRequest> {
+        val localVariableBody = createSandboxSimulateOrdercancelledRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -529,6 +559,7 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Refund an order in full or in part (refund.issued).
     * 
+    * @param createSandboxSimulateRefundRequest  
     * @return CreateSandboxSimulateRefundResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -538,8 +569,8 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSandboxSimulateRefund() : CreateSandboxSimulateRefundResponse {
-        val localVarResponse = createSandboxSimulateRefundWithHttpInfo()
+    fun createSandboxSimulateRefund(createSandboxSimulateRefundRequest: CreateSandboxSimulateRefundRequest) : CreateSandboxSimulateRefundResponse {
+        val localVarResponse = createSandboxSimulateRefundWithHttpInfo(createSandboxSimulateRefundRequest = createSandboxSimulateRefundRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateSandboxSimulateRefundResponse
@@ -559,16 +590,17 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Refund an order in full or in part (refund.issued).
     * 
+    * @param createSandboxSimulateRefundRequest  
     * @return ApiResponse<CreateSandboxSimulateRefundResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSandboxSimulateRefundWithHttpInfo() : ApiResponse<CreateSandboxSimulateRefundResponse?> {
-        val localVariableConfig = createSandboxSimulateRefundRequestConfig()
+    fun createSandboxSimulateRefundWithHttpInfo(createSandboxSimulateRefundRequest: CreateSandboxSimulateRefundRequest) : ApiResponse<CreateSandboxSimulateRefundResponse?> {
+        val localVariableConfig = createSandboxSimulateRefundRequestConfig(createSandboxSimulateRefundRequest = createSandboxSimulateRefundRequest)
 
-        return request<Unit, CreateSandboxSimulateRefundResponse>(
+        return request<CreateSandboxSimulateRefundRequest, CreateSandboxSimulateRefundResponse>(
             localVariableConfig
         )
     }
@@ -576,12 +608,14 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createSandboxSimulateRefund
     *
+    * @param createSandboxSimulateRefundRequest  
     * @return RequestConfig
     */
-    fun createSandboxSimulateRefundRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSandboxSimulateRefundRequestConfig(createSandboxSimulateRefundRequest: CreateSandboxSimulateRefundRequest) : RequestConfig<CreateSandboxSimulateRefundRequest> {
+        val localVariableBody = createSandboxSimulateRefundRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -663,6 +697,7 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
     * 
+    * @param limit  (optional)
     * @return ListSandboxEventsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -672,8 +707,8 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSandboxEvents() : ListSandboxEventsResponse {
-        val localVarResponse = listSandboxEventsWithHttpInfo()
+    fun listSandboxEvents(limit: java.math.BigDecimal? = null) : ListSandboxEventsResponse {
+        val localVarResponse = listSandboxEventsWithHttpInfo(limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListSandboxEventsResponse
@@ -693,14 +728,15 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
     * 
+    * @param limit  (optional)
     * @return ApiResponse<ListSandboxEventsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSandboxEventsWithHttpInfo() : ApiResponse<ListSandboxEventsResponse?> {
-        val localVariableConfig = listSandboxEventsRequestConfig()
+    fun listSandboxEventsWithHttpInfo(limit: java.math.BigDecimal? = null) : ApiResponse<ListSandboxEventsResponse?> {
+        val localVariableConfig = listSandboxEventsRequestConfig(limit = limit)
 
         return request<Unit, ListSandboxEventsResponse>(
             localVariableConfig
@@ -710,11 +746,17 @@ class SandboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation listSandboxEvents
     *
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listSandboxEventsRequestConfig() : RequestConfig<Unit> {
+    fun listSandboxEventsRequestConfig(limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 

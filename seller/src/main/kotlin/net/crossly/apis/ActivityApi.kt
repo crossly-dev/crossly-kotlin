@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,7 +26,10 @@ import net.crossly.models.action.CreateActionLogExportRequest
 import net.crossly.models.action.CreateActionLogSearchTranslateRequest
 import net.crossly.models.action.CreateActionLogSearchTranslateResponse
 import net.crossly.models.detected.CreateDetectedEventEventConfirmRequest
-import net.crossly.models.detected.CreateDetectedEventEventUndoResponse
+import net.crossly.models.detected.CreateDetectedEventEventDismissRequest
+import net.crossly.models.detected.CreateDetectedEventEventRejectRequest
+import net.crossly.models.detected.CreateDetectedEventRuleCopyRequest
+import net.crossly.models.detected.CreateDetectedEventRuleCopyResponse
 import net.crossly.models.detected.CreateDetectedEventRulePlaceRequest
 import net.crossly.models.detected.CreateDetectedEventRulePlaceResponse
 import net.crossly.models.detected.CreateDetectedEventRuleReorderRequest
@@ -38,15 +41,22 @@ import net.crossly.models.detected.CreateDetectedEventSimulateImpactRequest
 import net.crossly.models.detected.CreateDetectedEventSimulateImpactResponse
 import net.crossly.models.detected.CreateDetectedEventSimulateRequest
 import net.crossly.models.detected.CreateDetectedEventSimulateResponse
+import net.crossly.models.detected.CreateDetectedEventStartingPointPreviewResponse
 import net.crossly.models.email.CreateEmailEventConfirmRequest
 import net.crossly.models.email.CreateEmailEventConfirmResponse
 import net.crossly.models.event.CreateEventPolicyDecisionConfirmResponse
-import net.crossly.models.common.DeleteStoryResponse
+import net.crossly.models.story.DeleteStoryResponse
+import net.crossly.models.common.DetectedEventEventResponse
 import net.crossly.models.common.Error
 import net.crossly.models.action.GetActionLogExportDownloadResponse
 import net.crossly.models.action.GetActionLogExportResponse
 import net.crossly.models.action.GetActionLogFacetResponse
 import net.crossly.models.detected.GetDetectedEventEventResponse
+import net.crossly.models.detected.GetDetectedEventOverviewResponse
+import net.crossly.models.detected.GetDetectedEventRuleResponse
+import net.crossly.models.detected.GetDetectedEventStartingPointResponse
+import net.crossly.models.email.GetEmailEventPreviewResponse
+import net.crossly.models.email.GetEmailEventResponse
 import net.crossly.models.event.GetEventPolicyResponse
 import net.crossly.models.common.IdStatusResponse
 import net.crossly.models.action.ListActionLogCallsResponse
@@ -55,8 +65,10 @@ import net.crossly.models.action.ListActionLogItem
 import net.crossly.models.action.ListActionLogResponse
 import net.crossly.models.detected.ListDetectedEventEventsResponse
 import net.crossly.models.detected.ListDetectedEventRulesResponse
+import net.crossly.models.detected.ListDetectedEventSituationsResponse
 import net.crossly.models.email.ListEmailEventsResponse
 import net.crossly.models.event.ListEventPolicyDecisionsResponse
+import net.crossly.models.detected.UpdateDetectedEventStartingPointRequest
 import net.crossly.models.event.UpdateEventPolicyRuleRequest
 import net.crossly.models.event.UpdateEventPolicyRuleResponse
 
@@ -226,11 +238,11 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask&#39;s preselected ones. Returns the event. 409 ask_not_open when the event is not waiting.
+    * Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask&#39;s preselected ones. Returns the event. 409 ask_not_open when the event is not waiting. A legacy review decision from before the rules update (History, legacy: true) confirms here too: it runs what its setting would have done, once (item and actions are ignored).
     * 
     * @param id  
     * @param createDetectedEventEventConfirmRequest  
-    * @return CreateDetectedEventEventUndoResponse
+    * @return DetectedEventEventResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -239,11 +251,11 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createDetectedEventEventConfirm(id: java.util.UUID, createDetectedEventEventConfirmRequest: CreateDetectedEventEventConfirmRequest) : CreateDetectedEventEventUndoResponse {
+    fun createDetectedEventEventConfirm(id: java.util.UUID, createDetectedEventEventConfirmRequest: CreateDetectedEventEventConfirmRequest) : DetectedEventEventResponse {
         val localVarResponse = createDetectedEventEventConfirmWithHttpInfo(id = id, createDetectedEventEventConfirmRequest = createDetectedEventEventConfirmRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDetectedEventEventUndoResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DetectedEventEventResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -258,20 +270,20 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask&#39;s preselected ones. Returns the event. 409 ask_not_open when the event is not waiting.
+    * Answer an open ask (canConfirm true): optionally which item it is (itemId, one of the match candidates) and which actions to run instead of the ask&#39;s preselected ones. Returns the event. 409 ask_not_open when the event is not waiting. A legacy review decision from before the rules update (History, legacy: true) confirms here too: it runs what its setting would have done, once (item and actions are ignored).
     * 
     * @param id  
     * @param createDetectedEventEventConfirmRequest  
-    * @return ApiResponse<CreateDetectedEventEventUndoResponse?>
+    * @return ApiResponse<DetectedEventEventResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createDetectedEventEventConfirmWithHttpInfo(id: java.util.UUID, createDetectedEventEventConfirmRequest: CreateDetectedEventEventConfirmRequest) : ApiResponse<CreateDetectedEventEventUndoResponse?> {
+    fun createDetectedEventEventConfirmWithHttpInfo(id: java.util.UUID, createDetectedEventEventConfirmRequest: CreateDetectedEventEventConfirmRequest) : ApiResponse<DetectedEventEventResponse?> {
         val localVariableConfig = createDetectedEventEventConfirmRequestConfig(id = id, createDetectedEventEventConfirmRequest = createDetectedEventEventConfirmRequest)
 
-        return request<CreateDetectedEventEventConfirmRequest, CreateDetectedEventEventUndoResponse>(
+        return request<CreateDetectedEventEventConfirmRequest, DetectedEventEventResponse>(
             localVariableConfig
         )
     }
@@ -300,10 +312,11 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Undo what Crossly did for an event (canUndo true): every executed action&#39;s stored inverse runs, newest first (restore stock, relist, unlink…). Returns the event. 409 nothing_to_undo when nothing is reversible.
+    * Close an open ask without acting (status dismissed): nothing runs and nothing is recorded for the event. reason is kept with it. Returns the event. 409 ask_not_open when the event is not waiting.
     * 
     * @param id  
-    * @return CreateDetectedEventEventUndoResponse
+    * @param createDetectedEventEventDismissRequest  
+    * @return DetectedEventEventResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -312,11 +325,158 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createDetectedEventEventUndo(id: java.util.UUID) : CreateDetectedEventEventUndoResponse {
+    fun createDetectedEventEventDismiss(id: java.util.UUID, createDetectedEventEventDismissRequest: CreateDetectedEventEventDismissRequest) : DetectedEventEventResponse {
+        val localVarResponse = createDetectedEventEventDismissWithHttpInfo(id = id, createDetectedEventEventDismissRequest = createDetectedEventEventDismissRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DetectedEventEventResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Close an open ask without acting (status dismissed): nothing runs and nothing is recorded for the event. reason is kept with it. Returns the event. 409 ask_not_open when the event is not waiting.
+    * 
+    * @param id  
+    * @param createDetectedEventEventDismissRequest  
+    * @return ApiResponse<DetectedEventEventResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDetectedEventEventDismissWithHttpInfo(id: java.util.UUID, createDetectedEventEventDismissRequest: CreateDetectedEventEventDismissRequest) : ApiResponse<DetectedEventEventResponse?> {
+        val localVariableConfig = createDetectedEventEventDismissRequestConfig(id = id, createDetectedEventEventDismissRequest = createDetectedEventEventDismissRequest)
+
+        return request<CreateDetectedEventEventDismissRequest, DetectedEventEventResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDetectedEventEventDismiss
+    *
+    * @param id  
+    * @param createDetectedEventEventDismissRequest  
+    * @return RequestConfig
+    */
+    fun createDetectedEventEventDismissRequestConfig(id: java.util.UUID, createDetectedEventEventDismissRequest: CreateDetectedEventEventDismissRequest) : RequestConfig<CreateDetectedEventEventDismissRequest> {
+        val localVariableBody = createDetectedEventEventDismissRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/detected-events/events/{id}/dismiss".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * \&quot;Not this item\&quot;: drop the suggested match of an open ask (itemId: just that candidate; omitted: every candidate). The ask stays open with the remaining candidates, or asks which item it is. Returns the event.
+    * 
+    * @param id  
+    * @param createDetectedEventEventRejectRequest  
+    * @return DetectedEventEventResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createDetectedEventEventReject(id: java.util.UUID, createDetectedEventEventRejectRequest: CreateDetectedEventEventRejectRequest) : DetectedEventEventResponse {
+        val localVarResponse = createDetectedEventEventRejectWithHttpInfo(id = id, createDetectedEventEventRejectRequest = createDetectedEventEventRejectRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DetectedEventEventResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * \&quot;Not this item\&quot;: drop the suggested match of an open ask (itemId: just that candidate; omitted: every candidate). The ask stays open with the remaining candidates, or asks which item it is. Returns the event.
+    * 
+    * @param id  
+    * @param createDetectedEventEventRejectRequest  
+    * @return ApiResponse<DetectedEventEventResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDetectedEventEventRejectWithHttpInfo(id: java.util.UUID, createDetectedEventEventRejectRequest: CreateDetectedEventEventRejectRequest) : ApiResponse<DetectedEventEventResponse?> {
+        val localVariableConfig = createDetectedEventEventRejectRequestConfig(id = id, createDetectedEventEventRejectRequest = createDetectedEventEventRejectRequest)
+
+        return request<CreateDetectedEventEventRejectRequest, DetectedEventEventResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDetectedEventEventReject
+    *
+    * @param id  
+    * @param createDetectedEventEventRejectRequest  
+    * @return RequestConfig
+    */
+    fun createDetectedEventEventRejectRequestConfig(id: java.util.UUID, createDetectedEventEventRejectRequest: CreateDetectedEventEventRejectRequest) : RequestConfig<CreateDetectedEventEventRejectRequest> {
+        val localVariableBody = createDetectedEventEventRejectRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/detected-events/events/{id}/reject".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Undo what Crossly did for an event (canUndo true): every executed action&#39;s stored inverse runs, newest first (restore stock, relist, unlink…). Returns the event. 409 nothing_to_undo when nothing is reversible.
+    * 
+    * @param id  
+    * @return DetectedEventEventResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createDetectedEventEventUndo(id: java.util.UUID) : DetectedEventEventResponse {
         val localVarResponse = createDetectedEventEventUndoWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDetectedEventEventUndoResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DetectedEventEventResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -334,16 +494,16 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Undo what Crossly did for an event (canUndo true): every executed action&#39;s stored inverse runs, newest first (restore stock, relist, unlink…). Returns the event. 409 nothing_to_undo when nothing is reversible.
     * 
     * @param id  
-    * @return ApiResponse<CreateDetectedEventEventUndoResponse?>
+    * @return ApiResponse<DetectedEventEventResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createDetectedEventEventUndoWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateDetectedEventEventUndoResponse?> {
+    fun createDetectedEventEventUndoWithHttpInfo(id: java.util.UUID) : ApiResponse<DetectedEventEventResponse?> {
         val localVariableConfig = createDetectedEventEventUndoRequestConfig(id = id)
 
-        return request<Unit, CreateDetectedEventEventUndoResponse>(
+        return request<Unit, DetectedEventEventResponse>(
             localVariableConfig
         )
     }
@@ -434,6 +594,80 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/detected-events/rules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Copy one rule (a stored id, or default.&lt;key&gt; for the store&#39;s effective rule of a situation) into other stores of yours, at the same relative position. A target store that already has its own rule for that situation keeps it unless overwrite is true. Returns what was copied (and whether it replaced a rule) and what was skipped, and why.
+    * 
+    * @param ref A rule id, or default.&lt;key&gt; (default:&lt;key&gt; works). 
+    * @param createDetectedEventRuleCopyRequest  
+    * @return CreateDetectedEventRuleCopyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createDetectedEventRuleCopy(ref: kotlin.String, createDetectedEventRuleCopyRequest: CreateDetectedEventRuleCopyRequest) : CreateDetectedEventRuleCopyResponse {
+        val localVarResponse = createDetectedEventRuleCopyWithHttpInfo(ref = ref, createDetectedEventRuleCopyRequest = createDetectedEventRuleCopyRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDetectedEventRuleCopyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Copy one rule (a stored id, or default.&lt;key&gt; for the store&#39;s effective rule of a situation) into other stores of yours, at the same relative position. A target store that already has its own rule for that situation keeps it unless overwrite is true. Returns what was copied (and whether it replaced a rule) and what was skipped, and why.
+    * 
+    * @param ref A rule id, or default.&lt;key&gt; (default:&lt;key&gt; works). 
+    * @param createDetectedEventRuleCopyRequest  
+    * @return ApiResponse<CreateDetectedEventRuleCopyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDetectedEventRuleCopyWithHttpInfo(ref: kotlin.String, createDetectedEventRuleCopyRequest: CreateDetectedEventRuleCopyRequest) : ApiResponse<CreateDetectedEventRuleCopyResponse?> {
+        val localVariableConfig = createDetectedEventRuleCopyRequestConfig(ref = ref, createDetectedEventRuleCopyRequest = createDetectedEventRuleCopyRequest)
+
+        return request<CreateDetectedEventRuleCopyRequest, CreateDetectedEventRuleCopyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDetectedEventRuleCopy
+    *
+    * @param ref A rule id, or default.&lt;key&gt; (default:&lt;key&gt; works). 
+    * @param createDetectedEventRuleCopyRequest  
+    * @return RequestConfig
+    */
+    fun createDetectedEventRuleCopyRequestConfig(ref: kotlin.String, createDetectedEventRuleCopyRequest: CreateDetectedEventRuleCopyRequest) : RequestConfig<CreateDetectedEventRuleCopyRequest> {
+        val localVariableBody = createDetectedEventRuleCopyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/detected-events/rules/{ref}/copy".replace("{"+"ref"+"}", "$ref"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -796,6 +1030,77 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * What applying a starting point would change, nothing saved: per situation its title, the outcome now and after, and whether it would overwrite a default you edited by hand (those are kept: a starting point only rewrites untouched defaults, never your own rules).
+    * 
+    * @param updateDetectedEventStartingPointRequest  
+    * @return CreateDetectedEventStartingPointPreviewResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createDetectedEventStartingPointPreview(updateDetectedEventStartingPointRequest: UpdateDetectedEventStartingPointRequest) : CreateDetectedEventStartingPointPreviewResponse {
+        val localVarResponse = createDetectedEventStartingPointPreviewWithHttpInfo(updateDetectedEventStartingPointRequest = updateDetectedEventStartingPointRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDetectedEventStartingPointPreviewResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * What applying a starting point would change, nothing saved: per situation its title, the outcome now and after, and whether it would overwrite a default you edited by hand (those are kept: a starting point only rewrites untouched defaults, never your own rules).
+    * 
+    * @param updateDetectedEventStartingPointRequest  
+    * @return ApiResponse<CreateDetectedEventStartingPointPreviewResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDetectedEventStartingPointPreviewWithHttpInfo(updateDetectedEventStartingPointRequest: UpdateDetectedEventStartingPointRequest) : ApiResponse<CreateDetectedEventStartingPointPreviewResponse?> {
+        val localVariableConfig = createDetectedEventStartingPointPreviewRequestConfig(updateDetectedEventStartingPointRequest = updateDetectedEventStartingPointRequest)
+
+        return request<UpdateDetectedEventStartingPointRequest, CreateDetectedEventStartingPointPreviewResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDetectedEventStartingPointPreview
+    *
+    * @param updateDetectedEventStartingPointRequest  
+    * @return RequestConfig
+    */
+    fun createDetectedEventStartingPointPreviewRequestConfig(updateDetectedEventStartingPointRequest: UpdateDetectedEventStartingPointRequest) : RequestConfig<UpdateDetectedEventStartingPointRequest> {
+        val localVariableBody = updateDetectedEventStartingPointRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/detected-events/starting-point/preview",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Confirm an email-detected event: re-run it as certain (a possible sale records the sale and delists the item elsewhere). When several listings could be meant, pass platformListingDbId to choose one.
     * 
     * @param id  
@@ -940,7 +1245,77 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell. Returns the new decision. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
+    * Re-process a marketplace email with the current templates (one Crossly did not recognise, could not finish, or ignored). Refused (409) for an email that already changed something, or once its 30-day copy is gone.
+    * 
+    * @param id  
+    * @return GetEmailEventResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createEmailEventReprocess(id: java.util.UUID) : GetEmailEventResponse {
+        val localVarResponse = createEmailEventReprocessWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetEmailEventResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Re-process a marketplace email with the current templates (one Crossly did not recognise, could not finish, or ignored). Refused (409) for an email that already changed something, or once its 30-day copy is gone.
+    * 
+    * @param id  
+    * @return ApiResponse<GetEmailEventResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createEmailEventReprocessWithHttpInfo(id: java.util.UUID) : ApiResponse<GetEmailEventResponse?> {
+        val localVariableConfig = createEmailEventReprocessRequestConfig(id = id)
+
+        return request<Unit, GetEmailEventResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createEmailEventReprocess
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createEmailEventReprocessRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/email-events/{id}/reprocess".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell, once. Returns the decision itself (detail.confirmedAction says what ran; no new decision is written). Prefer POST /api/v1/detected-events/events/{id}/confirm, which takes the same id. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
     * 
     * @param id  
     * @return CreateEventPolicyDecisionConfirmResponse
@@ -952,7 +1327,9 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     fun createEventPolicyDecisionConfirm(id: java.util.UUID) : CreateEventPolicyDecisionConfirmResponse {
+        @Suppress("DEPRECATION")
         val localVarResponse = createEventPolicyDecisionConfirmWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
@@ -971,7 +1348,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell. Returns the new decision. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
+    * Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell, once. Returns the decision itself (detail.confirmedAction says what ran; no new decision is written). Prefer POST /api/v1/detected-events/events/{id}/confirm, which takes the same id. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
     * 
     * @param id  
     * @return ApiResponse<CreateEventPolicyDecisionConfirmResponse?>
@@ -980,7 +1357,9 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     fun createEventPolicyDecisionConfirmWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateEventPolicyDecisionConfirmResponse?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = createEventPolicyDecisionConfirmRequestConfig(id = id)
 
         return request<Unit, CreateEventPolicyDecisionConfirmResponse>(
@@ -994,6 +1373,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param id  
     * @return RequestConfig
     */
+    @Deprecated(message = "This operation is deprecated.")
     fun createEventPolicyDecisionConfirmRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -1092,7 +1472,9 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     fun deleteEventPolicyRule(id: java.util.UUID) : DeleteStoryResponse {
+        @Suppress("DEPRECATION")
         val localVarResponse = deleteEventPolicyRuleWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
@@ -1120,7 +1502,9 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     fun deleteEventPolicyRuleWithHttpInfo(id: java.util.UUID) : ApiResponse<DeleteStoryResponse?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = deleteEventPolicyRuleRequestConfig(id = id)
 
         return request<Unit, DeleteStoryResponse>(
@@ -1134,6 +1518,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param id  
     * @return RequestConfig
     */
+    @Deprecated(message = "This operation is deprecated.")
     fun deleteEventPolicyRuleRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -1497,6 +1882,350 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * What Crossly does today in each situation for the store, computed from the store&#39;s real rules the way the engine decides: per situation its topic, title, the outcome in words, the rule ref that decides it, whether it differs from the recommended default, and narrower rules (one marketplace, account or app) that decide it differently there. Also the headline situations per topic, the starting point (hands_on / balanced / hands_off / custom), how many rules are your own and how many events wait for you. The store is X-Storefront-Id (omitted: the default store).
+    * 
+    * @return GetDetectedEventOverviewResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getDetectedEventOverview() : GetDetectedEventOverviewResponse {
+        val localVarResponse = getDetectedEventOverviewWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDetectedEventOverviewResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * What Crossly does today in each situation for the store, computed from the store&#39;s real rules the way the engine decides: per situation its topic, title, the outcome in words, the rule ref that decides it, whether it differs from the recommended default, and narrower rules (one marketplace, account or app) that decide it differently there. Also the headline situations per topic, the starting point (hands_on / balanced / hands_off / custom), how many rules are your own and how many events wait for you. The store is X-Storefront-Id (omitted: the default store).
+    * 
+    * @return ApiResponse<GetDetectedEventOverviewResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getDetectedEventOverviewWithHttpInfo() : ApiResponse<GetDetectedEventOverviewResponse?> {
+        val localVariableConfig = getDetectedEventOverviewRequestConfig()
+
+        return request<Unit, GetDetectedEventOverviewResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getDetectedEventOverview
+    *
+    * @return RequestConfig
+    */
+    fun getDetectedEventOverviewRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/detected-events/overview",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One detection rule by its ref: a stored rule&#39;s id, or default.&lt;key&gt; for a situation (the store&#39;s effective rule for it: your edit when there is one, else the shipped default). Returns the rule, the situation it decides (topic, title, why it is the default), the choice cards offered for that situation (each a complete rule body, the recommended one first) and which card the rule is (custom when none). A retired key (order.notify, account) opens the key it was split into. 404 when the ref names nothing.
+    * 
+    * @param ref A stored rule id (uuid), or default.&lt;key&gt; for a situation default (default:&lt;key&gt; also works). 
+    * @return GetDetectedEventRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getDetectedEventRule(ref: kotlin.String) : GetDetectedEventRuleResponse {
+        val localVarResponse = getDetectedEventRuleWithHttpInfo(ref = ref)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDetectedEventRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One detection rule by its ref: a stored rule&#39;s id, or default.&lt;key&gt; for a situation (the store&#39;s effective rule for it: your edit when there is one, else the shipped default). Returns the rule, the situation it decides (topic, title, why it is the default), the choice cards offered for that situation (each a complete rule body, the recommended one first) and which card the rule is (custom when none). A retired key (order.notify, account) opens the key it was split into. 404 when the ref names nothing.
+    * 
+    * @param ref A stored rule id (uuid), or default.&lt;key&gt; for a situation default (default:&lt;key&gt; also works). 
+    * @return ApiResponse<GetDetectedEventRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getDetectedEventRuleWithHttpInfo(ref: kotlin.String) : ApiResponse<GetDetectedEventRuleResponse?> {
+        val localVariableConfig = getDetectedEventRuleRequestConfig(ref = ref)
+
+        return request<Unit, GetDetectedEventRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getDetectedEventRule
+    *
+    * @param ref A stored rule id (uuid), or default.&lt;key&gt; for a situation default (default:&lt;key&gt; also works). 
+    * @return RequestConfig
+    */
+    fun getDetectedEventRuleRequestConfig(ref: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/detected-events/rules/{ref}".replace("{"+"ref"+"}", "$ref"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The store&#39;s starting point: hands_on, balanced (recommended), hands_off, or custom once a default was edited by hand. Preview a change with POST starting-point/preview, apply it with PUT starting-point.
+    * 
+    * @return GetDetectedEventStartingPointResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getDetectedEventStartingPoint() : GetDetectedEventStartingPointResponse {
+        val localVarResponse = getDetectedEventStartingPointWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDetectedEventStartingPointResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s starting point: hands_on, balanced (recommended), hands_off, or custom once a default was edited by hand. Preview a change with POST starting-point/preview, apply it with PUT starting-point.
+    * 
+    * @return ApiResponse<GetDetectedEventStartingPointResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getDetectedEventStartingPointWithHttpInfo() : ApiResponse<GetDetectedEventStartingPointResponse?> {
+        val localVariableConfig = getDetectedEventStartingPointRequestConfig()
+
+        return request<Unit, GetDetectedEventStartingPointResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getDetectedEventStartingPoint
+    *
+    * @return RequestConfig
+    */
+    fun getDetectedEventStartingPointRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/detected-events/starting-point",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One marketplace email Crossly read: what it did with it (outcome), the fields the template extracted, and the mailbox it came from.
+    * 
+    * @param id  
+    * @return GetEmailEventResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getEmailEvent(id: java.util.UUID) : GetEmailEventResponse {
+        val localVarResponse = getEmailEventWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetEmailEventResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One marketplace email Crossly read: what it did with it (outcome), the fields the template extracted, and the mailbox it came from.
+    * 
+    * @param id  
+    * @return ApiResponse<GetEmailEventResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getEmailEventWithHttpInfo(id: java.util.UUID) : ApiResponse<GetEmailEventResponse?> {
+        val localVariableConfig = getEmailEventRequestConfig(id = id)
+
+        return request<Unit, GetEmailEventResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getEmailEvent
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getEmailEventRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/email-events/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A marketplace email&#39;s sanitized preview: text only, buyer address lines hidden, links without their query. Crossly keeps each email 30 days; after that this is a 409.
+    * 
+    * @param id  
+    * @return GetEmailEventPreviewResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getEmailEventPreview(id: java.util.UUID) : GetEmailEventPreviewResponse {
+        val localVarResponse = getEmailEventPreviewWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetEmailEventPreviewResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A marketplace email&#39;s sanitized preview: text only, buyer address lines hidden, links without their query. Crossly keeps each email 30 days; after that this is a 409.
+    * 
+    * @param id  
+    * @return ApiResponse<GetEmailEventPreviewResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getEmailEventPreviewWithHttpInfo(id: java.util.UUID) : ApiResponse<GetEmailEventPreviewResponse?> {
+        val localVariableConfig = getEmailEventPreviewRequestConfig(id = id)
+
+        return request<Unit, GetEmailEventPreviewResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getEmailEventPreview
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getEmailEventPreviewRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/email-events/{id}/preview".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * What Crossly does with each detected marketplace event (sale, listing ended, offer, cancellation, label, shipped, delivered, refund, return, payout, message), per who owns the item (crossly, imported, app_managed, other_tool, untracked). Each matrix cell lists the allowed actions and the effective one, with the scope it comes from (app &gt; platform &gt; global &gt; default). Pass platform (or appId) to see the matrix as that platform&#39;s (or app&#39;s) items see it. Also returns the rules, platforms and connected apps.
     * 
     * @param platform  (optional)
@@ -1510,7 +2239,9 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getEventPolicy(platform: kotlin.String?, appId: java.util.UUID?) : GetEventPolicyResponse {
+    @Deprecated(message = "This operation is deprecated.")
+    fun getEventPolicy(platform: kotlin.String? = null, appId: java.util.UUID? = null) : GetEventPolicyResponse {
+        @Suppress("DEPRECATION")
         val localVarResponse = getEventPolicyWithHttpInfo(platform = platform, appId = appId)
 
         return when (localVarResponse.responseType) {
@@ -1539,7 +2270,9 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getEventPolicyWithHttpInfo(platform: kotlin.String?, appId: java.util.UUID?) : ApiResponse<GetEventPolicyResponse?> {
+    @Deprecated(message = "This operation is deprecated.")
+    fun getEventPolicyWithHttpInfo(platform: kotlin.String? = null, appId: java.util.UUID? = null) : ApiResponse<GetEventPolicyResponse?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = getEventPolicyRequestConfig(platform = platform, appId = appId)
 
         return request<Unit, GetEventPolicyResponse>(
@@ -1554,7 +2287,8 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param appId  (optional)
     * @return RequestConfig
     */
-    fun getEventPolicyRequestConfig(platform: kotlin.String?, appId: java.util.UUID?) : RequestConfig<Unit> {
+    @Deprecated(message = "This operation is deprecated.")
+    fun getEventPolicyRequestConfig(platform: kotlin.String? = null, appId: java.util.UUID? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1635,7 +2369,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listActionLog(platform: kotlin.String?, action: kotlin.String?, category: kotlin.String?, area: Area_listActionLog?, status: Status_listActionLog?, source: kotlin.String?, targetType: kotlin.String?, targetId: kotlin.String?, actorUserId: kotlin.String?, q: kotlin.String?, since: java.time.OffsetDateTime?, until: java.time.OffsetDateTime?, at: java.time.OffsetDateTime?, cursor: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?) : ListActionLogResponse {
+    fun listActionLog(platform: kotlin.String? = null, action: kotlin.String? = null, category: kotlin.String? = null, area: Area_listActionLog? = null, status: Status_listActionLog? = null, source: kotlin.String? = null, targetType: kotlin.String? = null, targetId: kotlin.String? = null, actorUserId: kotlin.String? = null, q: kotlin.String? = null, since: java.time.OffsetDateTime? = null, until: java.time.OffsetDateTime? = null, at: java.time.OffsetDateTime? = null, cursor: kotlin.String? = null, limit: kotlin.Int? = null, offset: kotlin.Int? = null) : ListActionLogResponse {
         val localVarResponse = listActionLogWithHttpInfo(platform = platform, action = action, category = category, area = area, status = status, source = source, targetType = targetType, targetId = targetId, actorUserId = actorUserId, q = q, since = since, until = until, at = at, cursor = cursor, limit = limit, offset = offset)
 
         return when (localVarResponse.responseType) {
@@ -1678,7 +2412,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listActionLogWithHttpInfo(platform: kotlin.String?, action: kotlin.String?, category: kotlin.String?, area: Area_listActionLog?, status: Status_listActionLog?, source: kotlin.String?, targetType: kotlin.String?, targetId: kotlin.String?, actorUserId: kotlin.String?, q: kotlin.String?, since: java.time.OffsetDateTime?, until: java.time.OffsetDateTime?, at: java.time.OffsetDateTime?, cursor: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?) : ApiResponse<ListActionLogResponse?> {
+    fun listActionLogWithHttpInfo(platform: kotlin.String? = null, action: kotlin.String? = null, category: kotlin.String? = null, area: Area_listActionLog? = null, status: Status_listActionLog? = null, source: kotlin.String? = null, targetType: kotlin.String? = null, targetId: kotlin.String? = null, actorUserId: kotlin.String? = null, q: kotlin.String? = null, since: java.time.OffsetDateTime? = null, until: java.time.OffsetDateTime? = null, at: java.time.OffsetDateTime? = null, cursor: kotlin.String? = null, limit: kotlin.Int? = null, offset: kotlin.Int? = null) : ApiResponse<ListActionLogResponse?> {
         val localVariableConfig = listActionLogRequestConfig(platform = platform, action = action, category = category, area = area, status = status, source = source, targetType = targetType, targetId = targetId, actorUserId = actorUserId, q = q, since = since, until = until, at = at, cursor = cursor, limit = limit, offset = offset)
 
         return request<Unit, ListActionLogResponse>(
@@ -1707,7 +2441,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param offset Deprecated: use cursor. offset + limit may reach at most 1000 events. (optional)
     * @return RequestConfig
     */
-    fun listActionLogRequestConfig(platform: kotlin.String?, action: kotlin.String?, category: kotlin.String?, area: Area_listActionLog?, status: Status_listActionLog?, source: kotlin.String?, targetType: kotlin.String?, targetId: kotlin.String?, actorUserId: kotlin.String?, q: kotlin.String?, since: java.time.OffsetDateTime?, until: java.time.OffsetDateTime?, at: java.time.OffsetDateTime?, cursor: kotlin.String?, limit: kotlin.Int?, offset: kotlin.Int?) : RequestConfig<Unit> {
+    fun listActionLogRequestConfig(platform: kotlin.String? = null, action: kotlin.String? = null, category: kotlin.String? = null, area: Area_listActionLog? = null, status: Status_listActionLog? = null, source: kotlin.String? = null, targetType: kotlin.String? = null, targetId: kotlin.String? = null, actorUserId: kotlin.String? = null, q: kotlin.String? = null, since: java.time.OffsetDateTime? = null, until: java.time.OffsetDateTime? = null, at: java.time.OffsetDateTime? = null, cursor: kotlin.String? = null, limit: kotlin.Int? = null, offset: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1896,7 +2630,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listActionLogHistogram(platform: kotlin.String?, action: kotlin.String?, category: kotlin.String?, area: Area_listActionLogHistogram?, status: Status_listActionLogHistogram?, source: kotlin.String?, targetType: kotlin.String?, targetId: kotlin.String?, actorUserId: kotlin.String?, q: kotlin.String?, since: java.time.OffsetDateTime?, until: java.time.OffsetDateTime?) : ListActionLogHistogramResponse {
+    fun listActionLogHistogram(platform: kotlin.String? = null, action: kotlin.String? = null, category: kotlin.String? = null, area: Area_listActionLogHistogram? = null, status: Status_listActionLogHistogram? = null, source: kotlin.String? = null, targetType: kotlin.String? = null, targetId: kotlin.String? = null, actorUserId: kotlin.String? = null, q: kotlin.String? = null, since: java.time.OffsetDateTime? = null, until: java.time.OffsetDateTime? = null) : ListActionLogHistogramResponse {
         val localVarResponse = listActionLogHistogramWithHttpInfo(platform = platform, action = action, category = category, area = area, status = status, source = source, targetType = targetType, targetId = targetId, actorUserId = actorUserId, q = q, since = since, until = until)
 
         return when (localVarResponse.responseType) {
@@ -1935,7 +2669,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listActionLogHistogramWithHttpInfo(platform: kotlin.String?, action: kotlin.String?, category: kotlin.String?, area: Area_listActionLogHistogram?, status: Status_listActionLogHistogram?, source: kotlin.String?, targetType: kotlin.String?, targetId: kotlin.String?, actorUserId: kotlin.String?, q: kotlin.String?, since: java.time.OffsetDateTime?, until: java.time.OffsetDateTime?) : ApiResponse<ListActionLogHistogramResponse?> {
+    fun listActionLogHistogramWithHttpInfo(platform: kotlin.String? = null, action: kotlin.String? = null, category: kotlin.String? = null, area: Area_listActionLogHistogram? = null, status: Status_listActionLogHistogram? = null, source: kotlin.String? = null, targetType: kotlin.String? = null, targetId: kotlin.String? = null, actorUserId: kotlin.String? = null, q: kotlin.String? = null, since: java.time.OffsetDateTime? = null, until: java.time.OffsetDateTime? = null) : ApiResponse<ListActionLogHistogramResponse?> {
         val localVariableConfig = listActionLogHistogramRequestConfig(platform = platform, action = action, category = category, area = area, status = status, source = source, targetType = targetType, targetId = targetId, actorUserId = actorUserId, q = q, since = since, until = until)
 
         return request<Unit, ListActionLogHistogramResponse>(
@@ -1960,7 +2694,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param until Exclusive upper bound. (optional)
     * @return RequestConfig
     */
-    fun listActionLogHistogramRequestConfig(platform: kotlin.String?, action: kotlin.String?, category: kotlin.String?, area: Area_listActionLogHistogram?, status: Status_listActionLogHistogram?, source: kotlin.String?, targetType: kotlin.String?, targetId: kotlin.String?, actorUserId: kotlin.String?, q: kotlin.String?, since: java.time.OffsetDateTime?, until: java.time.OffsetDateTime?) : RequestConfig<Unit> {
+    fun listActionLogHistogramRequestConfig(platform: kotlin.String? = null, action: kotlin.String? = null, category: kotlin.String? = null, area: Area_listActionLogHistogram? = null, status: Status_listActionLogHistogram? = null, source: kotlin.String? = null, targetType: kotlin.String? = null, targetId: kotlin.String? = null, actorUserId: kotlin.String? = null, q: kotlin.String? = null, since: java.time.OffsetDateTime? = null, until: java.time.OffsetDateTime? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2014,12 +2748,18 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms statuses and accounts (comma-separated) and since (ISO time).
+    * Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms, statuses, accounts and channels (comma-separated), one item, listing, order or deciding rule, and since (ISO time). statuses&#x3D;asked is what waits for you; dismissed is an ask closed without acting. Rows from before the rules update carry legacy: true and have no actions. Per store: X-Storefront-Id (omitted: the default store, which also keeps events recorded before stores existed).
     * 
     * @param kinds  (optional)
     * @param platforms  (optional)
     * @param accounts Comma-separated platform account ids (scope.account). (optional)
-    * @param statuses Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected (optional)
+    * @param statuses Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected, dismissed (optional)
+    * @param channels Comma-separated, how it was reported: platform_webhook, platform_poll, cookie_poll, health_probe, listing_discovery, app_push, email, extension, manual (optional)
+    * @param itemId Only events about this inventory item. (optional)
+    * @param listingId Only events about this platform listing. (optional)
+    * @param orderId Only events about this order. (optional)
+    * @param ruleId Only events this rule decided (a rule id, or default:&lt;key&gt;). (optional)
+    * @param ownership Comma-separated, who manages the item (crossly, imported, app_managed, other_tool, untracked). (optional)
     * @param since  (optional)
     * @param cursor  (optional)
     * @param limit  (optional)
@@ -2032,8 +2772,8 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listDetectedEventEvents(kinds: kotlin.String?, platforms: kotlin.String?, accounts: kotlin.String?, statuses: kotlin.String?, since: java.time.OffsetDateTime?, cursor: kotlin.String?, limit: kotlin.Int?) : ListDetectedEventEventsResponse {
-        val localVarResponse = listDetectedEventEventsWithHttpInfo(kinds = kinds, platforms = platforms, accounts = accounts, statuses = statuses, since = since, cursor = cursor, limit = limit)
+    fun listDetectedEventEvents(kinds: kotlin.String? = null, platforms: kotlin.String? = null, accounts: kotlin.String? = null, statuses: kotlin.String? = null, channels: kotlin.String? = null, itemId: java.util.UUID? = null, listingId: java.util.UUID? = null, orderId: java.util.UUID? = null, ruleId: kotlin.String? = null, ownership: kotlin.String? = null, since: java.time.OffsetDateTime? = null, cursor: kotlin.String? = null, limit: kotlin.Int? = null) : ListDetectedEventEventsResponse {
+        val localVarResponse = listDetectedEventEventsWithHttpInfo(kinds = kinds, platforms = platforms, accounts = accounts, statuses = statuses, channels = channels, itemId = itemId, listingId = listingId, orderId = orderId, ruleId = ruleId, ownership = ownership, since = since, cursor = cursor, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListDetectedEventEventsResponse
@@ -2051,12 +2791,18 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms statuses and accounts (comma-separated) and since (ISO time).
+    * Every event Crossly detected (sales, order changes, listing changes, offers, messages, account notices), newest first: all its axes, the rule that decided it, its corroborating reports, the plan per target and how each action went, with canConfirm (an open ask) and canUndo. Cursor-paged; filter by kinds, platforms, statuses, accounts and channels (comma-separated), one item, listing, order or deciding rule, and since (ISO time). statuses&#x3D;asked is what waits for you; dismissed is an ask closed without acting. Rows from before the rules update carry legacy: true and have no actions. Per store: X-Storefront-Id (omitted: the default store, which also keeps events recorded before stores existed).
     * 
     * @param kinds  (optional)
     * @param platforms  (optional)
     * @param accounts Comma-separated platform account ids (scope.account). (optional)
-    * @param statuses Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected (optional)
+    * @param statuses Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected, dismissed (optional)
+    * @param channels Comma-separated, how it was reported: platform_webhook, platform_poll, cookie_poll, health_probe, listing_discovery, app_push, email, extension, manual (optional)
+    * @param itemId Only events about this inventory item. (optional)
+    * @param listingId Only events about this platform listing. (optional)
+    * @param orderId Only events about this order. (optional)
+    * @param ruleId Only events this rule decided (a rule id, or default:&lt;key&gt;). (optional)
+    * @param ownership Comma-separated, who manages the item (crossly, imported, app_managed, other_tool, untracked). (optional)
     * @param since  (optional)
     * @param cursor  (optional)
     * @param limit  (optional)
@@ -2066,8 +2812,8 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listDetectedEventEventsWithHttpInfo(kinds: kotlin.String?, platforms: kotlin.String?, accounts: kotlin.String?, statuses: kotlin.String?, since: java.time.OffsetDateTime?, cursor: kotlin.String?, limit: kotlin.Int?) : ApiResponse<ListDetectedEventEventsResponse?> {
-        val localVariableConfig = listDetectedEventEventsRequestConfig(kinds = kinds, platforms = platforms, accounts = accounts, statuses = statuses, since = since, cursor = cursor, limit = limit)
+    fun listDetectedEventEventsWithHttpInfo(kinds: kotlin.String? = null, platforms: kotlin.String? = null, accounts: kotlin.String? = null, statuses: kotlin.String? = null, channels: kotlin.String? = null, itemId: java.util.UUID? = null, listingId: java.util.UUID? = null, orderId: java.util.UUID? = null, ruleId: kotlin.String? = null, ownership: kotlin.String? = null, since: java.time.OffsetDateTime? = null, cursor: kotlin.String? = null, limit: kotlin.Int? = null) : ApiResponse<ListDetectedEventEventsResponse?> {
+        val localVariableConfig = listDetectedEventEventsRequestConfig(kinds = kinds, platforms = platforms, accounts = accounts, statuses = statuses, channels = channels, itemId = itemId, listingId = listingId, orderId = orderId, ruleId = ruleId, ownership = ownership, since = since, cursor = cursor, limit = limit)
 
         return request<Unit, ListDetectedEventEventsResponse>(
             localVariableConfig
@@ -2080,13 +2826,19 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param kinds  (optional)
     * @param platforms  (optional)
     * @param accounts Comma-separated platform account ids (scope.account). (optional)
-    * @param statuses Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected (optional)
+    * @param statuses Comma-separated: acted, held, asked, confirmed, ignored, undone, failed, received, corrected, dismissed (optional)
+    * @param channels Comma-separated, how it was reported: platform_webhook, platform_poll, cookie_poll, health_probe, listing_discovery, app_push, email, extension, manual (optional)
+    * @param itemId Only events about this inventory item. (optional)
+    * @param listingId Only events about this platform listing. (optional)
+    * @param orderId Only events about this order. (optional)
+    * @param ruleId Only events this rule decided (a rule id, or default:&lt;key&gt;). (optional)
+    * @param ownership Comma-separated, who manages the item (crossly, imported, app_managed, other_tool, untracked). (optional)
     * @param since  (optional)
     * @param cursor  (optional)
     * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listDetectedEventEventsRequestConfig(kinds: kotlin.String?, platforms: kotlin.String?, accounts: kotlin.String?, statuses: kotlin.String?, since: java.time.OffsetDateTime?, cursor: kotlin.String?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listDetectedEventEventsRequestConfig(kinds: kotlin.String? = null, platforms: kotlin.String? = null, accounts: kotlin.String? = null, statuses: kotlin.String? = null, channels: kotlin.String? = null, itemId: java.util.UUID? = null, listingId: java.util.UUID? = null, orderId: java.util.UUID? = null, ruleId: kotlin.String? = null, ownership: kotlin.String? = null, since: java.time.OffsetDateTime? = null, cursor: kotlin.String? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2101,6 +2853,24 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
                 }
                 if (statuses != null) {
                     put("statuses", listOf(statuses.toString()))
+                }
+                if (channels != null) {
+                    put("channels", listOf(channels.toString()))
+                }
+                if (itemId != null) {
+                    put("itemId", listOf(itemId.toString()))
+                }
+                if (listingId != null) {
+                    put("listingId", listOf(listingId.toString()))
+                }
+                if (orderId != null) {
+                    put("orderId", listOf(orderId.toString()))
+                }
+                if (ruleId != null) {
+                    put("ruleId", listOf(ruleId.toString()))
+                }
+                if (ownership != null) {
+                    put("ownership", listOf(ownership.toString()))
                 }
                 if (since != null) {
                     put("since", listOf(parseDateToQueryString(since)))
@@ -2192,6 +2962,73 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Every situation Crossly decides (a sale of an item in Crossly, a sale not in Crossly with no match, a return opened, a connection lost…), grouped by topic (sales, orders, listings, buyers, account): its title, whether it is a headline row of the Overview, why the default is what it is, its rule ref (default.&lt;key&gt;) and the choice cards offered for it. To pick a card, PUT its body to the rule default:&lt;key&gt;. The same catalog for every seller; GET overview says what each does today.
+    * 
+    * @return ListDetectedEventSituationsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listDetectedEventSituations() : ListDetectedEventSituationsResponse {
+        val localVarResponse = listDetectedEventSituationsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListDetectedEventSituationsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Every situation Crossly decides (a sale of an item in Crossly, a sale not in Crossly with no match, a return opened, a connection lost…), grouped by topic (sales, orders, listings, buyers, account): its title, whether it is a headline row of the Overview, why the default is what it is, its rule ref (default.&lt;key&gt;) and the choice cards offered for it. To pick a card, PUT its body to the rule default:&lt;key&gt;. The same catalog for every seller; GET overview says what each does today.
+    * 
+    * @return ApiResponse<ListDetectedEventSituationsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listDetectedEventSituationsWithHttpInfo() : ApiResponse<ListDetectedEventSituationsResponse?> {
+        val localVariableConfig = listDetectedEventSituationsRequestConfig()
+
+        return request<Unit, ListDetectedEventSituationsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listDetectedEventSituations
+    *
+    * @return RequestConfig
+    */
+    fun listDetectedEventSituationsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/detected-events/situations",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * enum for parameter status
      */
      enum class Status_listEmailEvents(val value: kotlin.String) {
@@ -2212,7 +3049,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listEmailEvents(status: Status_listEmailEvents?) : ListEmailEventsResponse {
+    fun listEmailEvents(status: Status_listEmailEvents? = null) : ListEmailEventsResponse {
         val localVarResponse = listEmailEventsWithHttpInfo(status = status)
 
         return when (localVarResponse.responseType) {
@@ -2240,7 +3077,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listEmailEventsWithHttpInfo(status: Status_listEmailEvents?) : ApiResponse<ListEmailEventsResponse?> {
+    fun listEmailEventsWithHttpInfo(status: Status_listEmailEvents? = null) : ApiResponse<ListEmailEventsResponse?> {
         val localVariableConfig = listEmailEventsRequestConfig(status = status)
 
         return request<Unit, ListEmailEventsResponse>(
@@ -2254,7 +3091,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param status  (optional, default to needs_review)
     * @return RequestConfig
     */
-    fun listEmailEventsRequestConfig(status: Status_listEmailEvents?) : RequestConfig<Unit> {
+    fun listEmailEventsRequestConfig(status: Status_listEmailEvents? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2333,7 +3170,9 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listEventPolicyDecisions(cursor: kotlin.String?, limit: kotlin.Int?, event: Event_listEventPolicyDecisions?, ownership: Ownership_listEventPolicyDecisions?, platform: kotlin.String?, outcome: Outcome_listEventPolicyDecisions?) : ListEventPolicyDecisionsResponse {
+    @Deprecated(message = "This operation is deprecated.")
+    fun listEventPolicyDecisions(cursor: kotlin.String? = null, limit: kotlin.Int? = null, event: Event_listEventPolicyDecisions? = null, ownership: Ownership_listEventPolicyDecisions? = null, platform: kotlin.String? = null, outcome: Outcome_listEventPolicyDecisions? = null) : ListEventPolicyDecisionsResponse {
+        @Suppress("DEPRECATION")
         val localVarResponse = listEventPolicyDecisionsWithHttpInfo(cursor = cursor, limit = limit, event = event, ownership = ownership, platform = platform, outcome = outcome)
 
         return when (localVarResponse.responseType) {
@@ -2366,7 +3205,9 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listEventPolicyDecisionsWithHttpInfo(cursor: kotlin.String?, limit: kotlin.Int?, event: Event_listEventPolicyDecisions?, ownership: Ownership_listEventPolicyDecisions?, platform: kotlin.String?, outcome: Outcome_listEventPolicyDecisions?) : ApiResponse<ListEventPolicyDecisionsResponse?> {
+    @Deprecated(message = "This operation is deprecated.")
+    fun listEventPolicyDecisionsWithHttpInfo(cursor: kotlin.String? = null, limit: kotlin.Int? = null, event: Event_listEventPolicyDecisions? = null, ownership: Ownership_listEventPolicyDecisions? = null, platform: kotlin.String? = null, outcome: Outcome_listEventPolicyDecisions? = null) : ApiResponse<ListEventPolicyDecisionsResponse?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = listEventPolicyDecisionsRequestConfig(cursor = cursor, limit = limit, event = event, ownership = ownership, platform = platform, outcome = outcome)
 
         return request<Unit, ListEventPolicyDecisionsResponse>(
@@ -2385,7 +3226,8 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param outcome  (optional)
     * @return RequestConfig
     */
-    fun listEventPolicyDecisionsRequestConfig(cursor: kotlin.String?, limit: kotlin.Int?, event: Event_listEventPolicyDecisions?, ownership: Ownership_listEventPolicyDecisions?, platform: kotlin.String?, outcome: Outcome_listEventPolicyDecisions?) : RequestConfig<Unit> {
+    @Deprecated(message = "This operation is deprecated.")
+    fun listEventPolicyDecisionsRequestConfig(cursor: kotlin.String? = null, limit: kotlin.Int? = null, event: Event_listEventPolicyDecisions? = null, ownership: Ownership_listEventPolicyDecisions? = null, platform: kotlin.String? = null, outcome: Outcome_listEventPolicyDecisions? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2495,6 +3337,77 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Apply a starting point to the store: rewrites the store&#39;s untouched default rules as ordinary rules (balanced removes them, so the shipped defaults apply). Defaults you edited and your own rules stay as they are; starting points do not stack. Logged to Activity. Returns the starting point now in effect.
+    * 
+    * @param updateDetectedEventStartingPointRequest  
+    * @return GetDetectedEventStartingPointResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateDetectedEventStartingPoint(updateDetectedEventStartingPointRequest: UpdateDetectedEventStartingPointRequest) : GetDetectedEventStartingPointResponse {
+        val localVarResponse = updateDetectedEventStartingPointWithHttpInfo(updateDetectedEventStartingPointRequest = updateDetectedEventStartingPointRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDetectedEventStartingPointResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Apply a starting point to the store: rewrites the store&#39;s untouched default rules as ordinary rules (balanced removes them, so the shipped defaults apply). Defaults you edited and your own rules stay as they are; starting points do not stack. Logged to Activity. Returns the starting point now in effect.
+    * 
+    * @param updateDetectedEventStartingPointRequest  
+    * @return ApiResponse<GetDetectedEventStartingPointResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateDetectedEventStartingPointWithHttpInfo(updateDetectedEventStartingPointRequest: UpdateDetectedEventStartingPointRequest) : ApiResponse<GetDetectedEventStartingPointResponse?> {
+        val localVariableConfig = updateDetectedEventStartingPointRequestConfig(updateDetectedEventStartingPointRequest = updateDetectedEventStartingPointRequest)
+
+        return request<UpdateDetectedEventStartingPointRequest, GetDetectedEventStartingPointResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateDetectedEventStartingPoint
+    *
+    * @param updateDetectedEventStartingPointRequest  
+    * @return RequestConfig
+    */
+    fun updateDetectedEventStartingPointRequestConfig(updateDetectedEventStartingPointRequest: UpdateDetectedEventStartingPointRequest) : RequestConfig<UpdateDetectedEventStartingPointRequest> {
+        val localVariableBody = updateDetectedEventStartingPointRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/detected-events/starting-point",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Set what Crossly does with one kind of detected event for one kind of item: scope global (scopeValue null), platform (scopeValue &#x3D; platform id) or app (scopeValue &#x3D; OAuth app id, app_managed items only). Replaces the rule for the same cell and scope. The action must be one the matrix allows for that cell; import actions exist only for untracked items.
     * 
     * @param updateEventPolicyRuleRequest  
@@ -2507,7 +3420,9 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     fun updateEventPolicyRule(updateEventPolicyRuleRequest: UpdateEventPolicyRuleRequest) : UpdateEventPolicyRuleResponse {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateEventPolicyRuleWithHttpInfo(updateEventPolicyRuleRequest = updateEventPolicyRuleRequest)
 
         return when (localVarResponse.responseType) {
@@ -2535,7 +3450,9 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     fun updateEventPolicyRuleWithHttpInfo(updateEventPolicyRuleRequest: UpdateEventPolicyRuleRequest) : ApiResponse<UpdateEventPolicyRuleResponse?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateEventPolicyRuleRequestConfig(updateEventPolicyRuleRequest = updateEventPolicyRuleRequest)
 
         return request<UpdateEventPolicyRuleRequest, UpdateEventPolicyRuleResponse>(
@@ -2549,6 +3466,7 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param updateEventPolicyRuleRequest  
     * @return RequestConfig
     */
+    @Deprecated(message = "This operation is deprecated.")
     fun updateEventPolicyRuleRequestConfig(updateEventPolicyRuleRequest: UpdateEventPolicyRuleRequest) : RequestConfig<UpdateEventPolicyRuleRequest> {
         val localVariableBody = updateEventPolicyRuleRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()

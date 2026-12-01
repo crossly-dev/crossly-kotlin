@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,9 +29,9 @@ import com.squareup.moshi.Json
  * @param id 
  * @param createdAt 
  * @param status 
+ * @param sellerUserId 
  * @param buyerUserId 
  * @param reason 
- * @param sellerUserId 
  * @param purchaseId 
  * @param feeCents 
  * @param refundCents 
@@ -40,12 +40,13 @@ import com.squareup.moshi.Json
  * @param carrier 
  * @param shippedAt 
  * @param refundedAt 
+ * @param note 
  * @param receivedAt 
  * @param labelUrl 
  * @param refundStripeId 
- * @param note 
  * @param trackingCode 
  * @param fit 
+ * @param refundStoreCreditCents 
  */
 
 data class ListPolicyReturnsItem (
@@ -59,14 +60,14 @@ data class ListPolicyReturnsItem (
     @Json(name = "status")
     val status: kotlin.String,
 
+    @Json(name = "sellerUserId")
+    val sellerUserId: kotlin.String,
+
     @Json(name = "buyerUserId")
     val buyerUserId: kotlin.String,
 
     @Json(name = "reason")
     val reason: kotlin.String,
-
-    @Json(name = "sellerUserId")
-    val sellerUserId: kotlin.String,
 
     @Json(name = "purchaseId")
     val purchaseId: kotlin.String,
@@ -92,6 +93,9 @@ data class ListPolicyReturnsItem (
     @Json(name = "refundedAt")
     val refundedAt: java.time.OffsetDateTime? = null,
 
+    @Json(name = "note")
+    val note: kotlin.String? = null,
+
     @Json(name = "receivedAt")
     val receivedAt: java.time.OffsetDateTime? = null,
 
@@ -101,14 +105,14 @@ data class ListPolicyReturnsItem (
     @Json(name = "refundStripeId")
     val refundStripeId: kotlin.String? = null,
 
-    @Json(name = "note")
-    val note: kotlin.String? = null,
-
     @Json(name = "trackingCode")
     val trackingCode: kotlin.String? = null,
 
     @Json(name = "fit")
-    val fit: kotlin.String? = null
+    val fit: kotlin.String? = null,
+
+    @Json(name = "refundStoreCreditCents")
+    val refundStoreCreditCents: java.math.BigDecimal? = null
 
 )
 

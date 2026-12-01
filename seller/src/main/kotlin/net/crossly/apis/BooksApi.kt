@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,14 +22,24 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.book.CreateBookExpenseImportResponse
+import net.crossly.models.book.CreateBookExpenseRequest
 import net.crossly.models.book.CreateBookExpenseResponse
-import net.crossly.models.common.DeleteStoryResponse
+import net.crossly.models.book.CreateBookReceiptInboxReceiptAcceptResponse
+import net.crossly.models.book.CreateBookReceiptInboxReceiptDismissResponse
+import net.crossly.models.story.DeleteStoryResponse
 import net.crossly.models.common.Error
 import net.crossly.models.common.GetBook1099kResponse
 import net.crossly.models.book.GetBookExpenseResponse
+import net.crossly.models.book.GetBookNexusResponse
+import net.crossly.models.book.GetBookReceiptInboxReceiptResponse
+import net.crossly.models.book.GetBookReceiptInboxResponse
 import net.crossly.models.book.GetBookResponse
 import net.crossly.models.book.GetBookTaxProfileResponse
 import net.crossly.models.book.GetBookTransactionResponse
+import net.crossly.models.common.UpdateBook1099kRequest
+import net.crossly.models.book.UpdateBookExpenseRequest
+import net.crossly.models.book.UpdateBookTaxProfileRequest
 
 import com.squareup.moshi.Json
 
@@ -57,6 +67,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Log a business expense: date, amountCents, a Schedule C category, vendor, description, receipt link, optionally recurring monthly or yearly.
     * 
+    * @param createBookExpenseRequest  
     * @return CreateBookExpenseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -66,8 +77,8 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBookExpense() : CreateBookExpenseResponse {
-        val localVarResponse = createBookExpenseWithHttpInfo()
+    fun createBookExpense(createBookExpenseRequest: CreateBookExpenseRequest) : CreateBookExpenseResponse {
+        val localVarResponse = createBookExpenseWithHttpInfo(createBookExpenseRequest = createBookExpenseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBookExpenseResponse
@@ -87,16 +98,17 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Log a business expense: date, amountCents, a Schedule C category, vendor, description, receipt link, optionally recurring monthly or yearly.
     * 
+    * @param createBookExpenseRequest  
     * @return ApiResponse<CreateBookExpenseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBookExpenseWithHttpInfo() : ApiResponse<CreateBookExpenseResponse?> {
-        val localVariableConfig = createBookExpenseRequestConfig()
+    fun createBookExpenseWithHttpInfo(createBookExpenseRequest: CreateBookExpenseRequest) : ApiResponse<CreateBookExpenseResponse?> {
+        val localVariableConfig = createBookExpenseRequestConfig(createBookExpenseRequest = createBookExpenseRequest)
 
-        return request<Unit, CreateBookExpenseResponse>(
+        return request<CreateBookExpenseRequest, CreateBookExpenseResponse>(
             localVariableConfig
         )
     }
@@ -104,9 +116,78 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createBookExpense
     *
+    * @param createBookExpenseRequest  
     * @return RequestConfig
     */
-    fun createBookExpenseRequestConfig() : RequestConfig<Unit> {
+    fun createBookExpenseRequestConfig(createBookExpenseRequest: CreateBookExpenseRequest) : RequestConfig<CreateBookExpenseRequest> {
+        val localVariableBody = createBookExpenseRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/books/expenses",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Import expenses from CSV text (&#x60;csv&#x60;; headers date, amount, category, vendor, note). With commit false (default) answers a preview: each row with its errors and whether it repeats an expense already in the books (same date, amount and vendor) or an earlier row; commit true imports the valid new rows as source csv.
+    * 
+    * @return CreateBookExpenseImportResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createBookExpenseImport() : CreateBookExpenseImportResponse {
+        val localVarResponse = createBookExpenseImportWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBookExpenseImportResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Import expenses from CSV text (&#x60;csv&#x60;; headers date, amount, category, vendor, note). With commit false (default) answers a preview: each row with its errors and whether it repeats an expense already in the books (same date, amount and vendor) or an earlier row; commit true imports the valid new rows as source csv.
+    * 
+    * @return ApiResponse<CreateBookExpenseImportResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createBookExpenseImportWithHttpInfo() : ApiResponse<CreateBookExpenseImportResponse?> {
+        val localVariableConfig = createBookExpenseImportRequestConfig()
+
+        return request<Unit, CreateBookExpenseImportResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createBookExpenseImport
+    *
+    * @return RequestConfig
+    */
+    fun createBookExpenseImportRequestConfig() : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -114,7 +195,147 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
 
         return RequestConfig(
             method = RequestMethod.POST,
-            path = "/v1/books/expenses",
+            path = "/v1/books/expenses/import",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Book a pending receipt as one expense (source email, the attachment as its receipt). Fields given (date, amountCents, category, vendor, description) replace the pre-fill. Accepting twice answers the same expense.
+    * 
+    * @param id The receipt id (from GET /v1/books/receipt-inbox/receipts). 
+    * @return CreateBookReceiptInboxReceiptAcceptResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createBookReceiptInboxReceiptAccept(id: java.util.UUID) : CreateBookReceiptInboxReceiptAcceptResponse {
+        val localVarResponse = createBookReceiptInboxReceiptAcceptWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBookReceiptInboxReceiptAcceptResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Book a pending receipt as one expense (source email, the attachment as its receipt). Fields given (date, amountCents, category, vendor, description) replace the pre-fill. Accepting twice answers the same expense.
+    * 
+    * @param id The receipt id (from GET /v1/books/receipt-inbox/receipts). 
+    * @return ApiResponse<CreateBookReceiptInboxReceiptAcceptResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createBookReceiptInboxReceiptAcceptWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBookReceiptInboxReceiptAcceptResponse?> {
+        val localVariableConfig = createBookReceiptInboxReceiptAcceptRequestConfig(id = id)
+
+        return request<Unit, CreateBookReceiptInboxReceiptAcceptResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createBookReceiptInboxReceiptAccept
+    *
+    * @param id The receipt id (from GET /v1/books/receipt-inbox/receipts). 
+    * @return RequestConfig
+    */
+    fun createBookReceiptInboxReceiptAcceptRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/books/receipt-inbox/receipts/{id}/accept".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Dismiss a pending receipt: it never reaches the books.
+    * 
+    * @param id The receipt id (from GET /v1/books/receipt-inbox/receipts). 
+    * @return CreateBookReceiptInboxReceiptDismissResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createBookReceiptInboxReceiptDismiss(id: java.util.UUID) : CreateBookReceiptInboxReceiptDismissResponse {
+        val localVarResponse = createBookReceiptInboxReceiptDismissWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBookReceiptInboxReceiptDismissResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Dismiss a pending receipt: it never reaches the books.
+    * 
+    * @param id The receipt id (from GET /v1/books/receipt-inbox/receipts). 
+    * @return ApiResponse<CreateBookReceiptInboxReceiptDismissResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createBookReceiptInboxReceiptDismissWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBookReceiptInboxReceiptDismissResponse?> {
+        val localVariableConfig = createBookReceiptInboxReceiptDismissRequestConfig(id = id)
+
+        return request<Unit, CreateBookReceiptInboxReceiptDismissResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createBookReceiptInboxReceiptDismiss
+    *
+    * @param id The receipt id (from GET /v1/books/receipt-inbox/receipts). 
+    * @return RequestConfig
+    */
+    fun createBookReceiptInboxReceiptDismissRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/books/receipt-inbox/receipts/{id}/dismiss".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -231,7 +452,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getBook(year: kotlin.Int?, period: Period_getBook?, tz: kotlin.String?) : GetBookResponse {
+    fun getBook(year: kotlin.Int? = null, period: Period_getBook? = null, tz: kotlin.String? = null) : GetBookResponse {
         val localVarResponse = getBookWithHttpInfo(year = year, period = period, tz = tz)
 
         return when (localVarResponse.responseType) {
@@ -261,7 +482,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getBookWithHttpInfo(year: kotlin.Int?, period: Period_getBook?, tz: kotlin.String?) : ApiResponse<GetBookResponse?> {
+    fun getBookWithHttpInfo(year: kotlin.Int? = null, period: Period_getBook? = null, tz: kotlin.String? = null) : ApiResponse<GetBookResponse?> {
         val localVariableConfig = getBookRequestConfig(year = year, period = period, tz = tz)
 
         return request<Unit, GetBookResponse>(
@@ -277,7 +498,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * @param tz IANA zone; default your tax profile zone. (optional)
     * @return RequestConfig
     */
-    fun getBookRequestConfig(year: kotlin.Int?, period: Period_getBook?, tz: kotlin.String?) : RequestConfig<Unit> {
+    fun getBookRequestConfig(year: kotlin.Int? = null, period: Period_getBook? = null, tz: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -316,7 +537,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getBook1099k(year: kotlin.Int?) : GetBook1099kResponse {
+    fun getBook1099k(year: kotlin.Int? = null) : GetBook1099kResponse {
         val localVarResponse = getBook1099kWithHttpInfo(year = year)
 
         return when (localVarResponse.responseType) {
@@ -344,7 +565,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getBook1099kWithHttpInfo(year: kotlin.Int?) : ApiResponse<GetBook1099kResponse?> {
+    fun getBook1099kWithHttpInfo(year: kotlin.Int? = null) : ApiResponse<GetBook1099kResponse?> {
         val localVariableConfig = getBook1099kRequestConfig(year = year)
 
         return request<Unit, GetBook1099kResponse>(
@@ -358,7 +579,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * @param year Tax year. Default the current year. (optional)
     * @return RequestConfig
     */
-    fun getBook1099kRequestConfig(year: kotlin.Int?) : RequestConfig<Unit> {
+    fun getBook1099kRequestConfig(year: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -420,7 +641,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getBookExpense(year: kotlin.Int?, period: Period_getBookExpense?, category: kotlin.String?, page: kotlin.Int?, size: kotlin.Int?) : GetBookExpenseResponse {
+    fun getBookExpense(year: kotlin.Int? = null, period: Period_getBookExpense? = null, category: kotlin.String? = null, page: kotlin.Int? = null, size: kotlin.Int? = null) : GetBookExpenseResponse {
         val localVarResponse = getBookExpenseWithHttpInfo(year = year, period = period, category = category, page = page, size = size)
 
         return when (localVarResponse.responseType) {
@@ -452,7 +673,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getBookExpenseWithHttpInfo(year: kotlin.Int?, period: Period_getBookExpense?, category: kotlin.String?, page: kotlin.Int?, size: kotlin.Int?) : ApiResponse<GetBookExpenseResponse?> {
+    fun getBookExpenseWithHttpInfo(year: kotlin.Int? = null, period: Period_getBookExpense? = null, category: kotlin.String? = null, page: kotlin.Int? = null, size: kotlin.Int? = null) : ApiResponse<GetBookExpenseResponse?> {
         val localVariableConfig = getBookExpenseRequestConfig(year = year, period = period, category = category, page = page, size = size)
 
         return request<Unit, GetBookExpenseResponse>(
@@ -470,7 +691,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * @param size Rows per page, at most 100. Default 25. (optional)
     * @return RequestConfig
     */
-    fun getBookExpenseRequestConfig(year: kotlin.Int?, period: Period_getBookExpense?, category: kotlin.String?, page: kotlin.Int?, size: kotlin.Int?) : RequestConfig<Unit> {
+    fun getBookExpenseRequestConfig(year: kotlin.Int? = null, period: Period_getBookExpense? = null, category: kotlin.String? = null, page: kotlin.Int? = null, size: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -496,6 +717,237 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/books/expenses",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Sales-tax economic nexus for your direct channels (Crossly storefront, wholesale, POS, live, your own web stores): taxable sales and transactions per ship-to state over the trailing 12 months and the calendar year to date, against the state threshold (as of 2026), with progress and status (below, approaching at 80%, over). Marketplace-facilitated sales, exempt (resale certificate) sales and sales outside the US are reported beside the totals, not in them. Money in cents. Not tax advice.
+    * 
+    * @return GetBookNexusResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getBookNexus() : GetBookNexusResponse {
+        val localVarResponse = getBookNexusWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBookNexusResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Sales-tax economic nexus for your direct channels (Crossly storefront, wholesale, POS, live, your own web stores): taxable sales and transactions per ship-to state over the trailing 12 months and the calendar year to date, against the state threshold (as of 2026), with progress and status (below, approaching at 80%, over). Marketplace-facilitated sales, exempt (resale certificate) sales and sales outside the US are reported beside the totals, not in them. Money in cents. Not tax advice.
+    * 
+    * @return ApiResponse<GetBookNexusResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getBookNexusWithHttpInfo() : ApiResponse<GetBookNexusResponse?> {
+        val localVariableConfig = getBookNexusRequestConfig()
+
+        return request<Unit, GetBookNexusResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getBookNexus
+    *
+    * @return RequestConfig
+    */
+    fun getBookNexusRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/books/nexus",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your receipt inbox: the receipts+&lt;token&gt;@email.crossly.net address to email or forward receipts to, whether it is on, how many receipts wait, and when the last one arrived.
+    * 
+    * @return GetBookReceiptInboxResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getBookReceiptInbox() : GetBookReceiptInboxResponse {
+        val localVarResponse = getBookReceiptInboxWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBookReceiptInboxResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your receipt inbox: the receipts+&lt;token&gt;@email.crossly.net address to email or forward receipts to, whether it is on, how many receipts wait, and when the last one arrived.
+    * 
+    * @return ApiResponse<GetBookReceiptInboxResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getBookReceiptInboxWithHttpInfo() : ApiResponse<GetBookReceiptInboxResponse?> {
+        val localVariableConfig = getBookReceiptInboxRequestConfig()
+
+        return request<Unit, GetBookReceiptInboxResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getBookReceiptInbox
+    *
+    * @return RequestConfig
+    */
+    fun getBookReceiptInboxRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/books/receipt-inbox",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_getBookReceiptInboxReceipt(val value: kotlin.String) {
+         @Json(name = "pending") PENDING("pending"),
+         @Json(name = "accepted") ACCEPTED("accepted"),
+         @Json(name = "dismissed") DISMISSED("dismissed"),
+         ;
+     }
+
+    /**
+    * Receipts emailed to your receipt inbox, newest first, with the pre-filled vendor, amount (cents), date, suggested Schedule C category and the attachment link. status pending (default), accepted or dismissed. Paged.
+    * 
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param size  (optional)
+    * @return GetBookReceiptInboxReceiptResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getBookReceiptInboxReceipt(status: Status_getBookReceiptInboxReceipt? = null, page: kotlin.Int? = null, size: kotlin.Int? = null) : GetBookReceiptInboxReceiptResponse {
+        val localVarResponse = getBookReceiptInboxReceiptWithHttpInfo(status = status, page = page, size = size)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBookReceiptInboxReceiptResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Receipts emailed to your receipt inbox, newest first, with the pre-filled vendor, amount (cents), date, suggested Schedule C category and the attachment link. status pending (default), accepted or dismissed. Paged.
+    * 
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param size  (optional)
+    * @return ApiResponse<GetBookReceiptInboxReceiptResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getBookReceiptInboxReceiptWithHttpInfo(status: Status_getBookReceiptInboxReceipt? = null, page: kotlin.Int? = null, size: kotlin.Int? = null) : ApiResponse<GetBookReceiptInboxReceiptResponse?> {
+        val localVariableConfig = getBookReceiptInboxReceiptRequestConfig(status = status, page = page, size = size)
+
+        return request<Unit, GetBookReceiptInboxReceiptResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getBookReceiptInboxReceipt
+    *
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param size  (optional)
+    * @return RequestConfig
+    */
+    fun getBookReceiptInboxReceiptRequestConfig(status: Status_getBookReceiptInboxReceipt? = null, page: kotlin.Int? = null, size: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (size != null) {
+                    put("size", listOf(size.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/books/receipt-inbox/receipts",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -625,7 +1077,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getBookTransaction(year: kotlin.Int?, period: Period_getBookTransaction?, tz: kotlin.String?, platform: kotlin.String?, status: Status_getBookTransaction?, page: kotlin.Int?, size: kotlin.Int?) : GetBookTransactionResponse {
+    fun getBookTransaction(year: kotlin.Int? = null, period: Period_getBookTransaction? = null, tz: kotlin.String? = null, platform: kotlin.String? = null, status: Status_getBookTransaction? = null, page: kotlin.Int? = null, size: kotlin.Int? = null) : GetBookTransactionResponse {
         val localVarResponse = getBookTransactionWithHttpInfo(year = year, period = period, tz = tz, platform = platform, status = status, page = page, size = size)
 
         return when (localVarResponse.responseType) {
@@ -659,7 +1111,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getBookTransactionWithHttpInfo(year: kotlin.Int?, period: Period_getBookTransaction?, tz: kotlin.String?, platform: kotlin.String?, status: Status_getBookTransaction?, page: kotlin.Int?, size: kotlin.Int?) : ApiResponse<GetBookTransactionResponse?> {
+    fun getBookTransactionWithHttpInfo(year: kotlin.Int? = null, period: Period_getBookTransaction? = null, tz: kotlin.String? = null, platform: kotlin.String? = null, status: Status_getBookTransaction? = null, page: kotlin.Int? = null, size: kotlin.Int? = null) : ApiResponse<GetBookTransactionResponse?> {
         val localVariableConfig = getBookTransactionRequestConfig(year = year, period = period, tz = tz, platform = platform, status = status, page = page, size = size)
 
         return request<Unit, GetBookTransactionResponse>(
@@ -679,7 +1131,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * @param size Rows per page, at most 100. Default 50. (optional)
     * @return RequestConfig
     */
-    fun getBookTransactionRequestConfig(year: kotlin.Int?, period: Period_getBookTransaction?, tz: kotlin.String?, platform: kotlin.String?, status: Status_getBookTransaction?, page: kotlin.Int?, size: kotlin.Int?) : RequestConfig<Unit> {
+    fun getBookTransactionRequestConfig(year: kotlin.Int? = null, period: Period_getBookTransaction? = null, tz: kotlin.String? = null, platform: kotlin.String? = null, status: Status_getBookTransaction? = null, page: kotlin.Int? = null, size: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -720,6 +1172,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Record what a marketplace reported on its 1099-K for a year (gross in cents, transactions, notes). Answers the year&#39;s reconciliation, as GET /v1/books/1099k does.
     * 
+    * @param updateBook1099kRequest  
     * @return GetBook1099kResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -729,8 +1182,8 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBook1099k() : GetBook1099kResponse {
-        val localVarResponse = updateBook1099kWithHttpInfo()
+    fun updateBook1099k(updateBook1099kRequest: UpdateBook1099kRequest) : GetBook1099kResponse {
+        val localVarResponse = updateBook1099kWithHttpInfo(updateBook1099kRequest = updateBook1099kRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetBook1099kResponse
@@ -750,16 +1203,17 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Record what a marketplace reported on its 1099-K for a year (gross in cents, transactions, notes). Answers the year&#39;s reconciliation, as GET /v1/books/1099k does.
     * 
+    * @param updateBook1099kRequest  
     * @return ApiResponse<GetBook1099kResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBook1099kWithHttpInfo() : ApiResponse<GetBook1099kResponse?> {
-        val localVariableConfig = updateBook1099kRequestConfig()
+    fun updateBook1099kWithHttpInfo(updateBook1099kRequest: UpdateBook1099kRequest) : ApiResponse<GetBook1099kResponse?> {
+        val localVariableConfig = updateBook1099kRequestConfig(updateBook1099kRequest = updateBook1099kRequest)
 
-        return request<Unit, GetBook1099kResponse>(
+        return request<UpdateBook1099kRequest, GetBook1099kResponse>(
             localVariableConfig
         )
     }
@@ -767,12 +1221,14 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation updateBook1099k
     *
+    * @param updateBook1099kRequest  
     * @return RequestConfig
     */
-    fun updateBook1099kRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBook1099kRequestConfig(updateBook1099kRequest: UpdateBook1099kRequest) : RequestConfig<UpdateBook1099kRequest> {
+        val localVariableBody = updateBook1099kRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -788,6 +1244,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Change a logged expense.
     * 
     * @param id The expense id. 
+    * @param updateBookExpenseRequest  
     * @return CreateBookExpenseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -797,8 +1254,8 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBookExpense(id: java.util.UUID) : CreateBookExpenseResponse {
-        val localVarResponse = updateBookExpenseWithHttpInfo(id = id)
+    fun updateBookExpense(id: java.util.UUID, updateBookExpenseRequest: UpdateBookExpenseRequest) : CreateBookExpenseResponse {
+        val localVarResponse = updateBookExpenseWithHttpInfo(id = id, updateBookExpenseRequest = updateBookExpenseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBookExpenseResponse
@@ -819,16 +1276,17 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Change a logged expense.
     * 
     * @param id The expense id. 
+    * @param updateBookExpenseRequest  
     * @return ApiResponse<CreateBookExpenseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBookExpenseWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBookExpenseResponse?> {
-        val localVariableConfig = updateBookExpenseRequestConfig(id = id)
+    fun updateBookExpenseWithHttpInfo(id: java.util.UUID, updateBookExpenseRequest: UpdateBookExpenseRequest) : ApiResponse<CreateBookExpenseResponse?> {
+        val localVariableConfig = updateBookExpenseRequestConfig(id = id, updateBookExpenseRequest = updateBookExpenseRequest)
 
-        return request<Unit, CreateBookExpenseResponse>(
+        return request<UpdateBookExpenseRequest, CreateBookExpenseResponse>(
             localVariableConfig
         )
     }
@@ -837,12 +1295,14 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation updateBookExpense
     *
     * @param id The expense id. 
+    * @param updateBookExpenseRequest  
     * @return RequestConfig
     */
-    fun updateBookExpenseRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBookExpenseRequestConfig(id: java.util.UUID, updateBookExpenseRequest: UpdateBookExpenseRequest) : RequestConfig<UpdateBookExpenseRequest> {
+        val localVariableBody = updateBookExpenseRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -857,6 +1317,7 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
     * 
+    * @param updateBookTaxProfileRequest  
     * @return GetBookTaxProfileResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -866,8 +1327,8 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBookTaxProfile() : GetBookTaxProfileResponse {
-        val localVarResponse = updateBookTaxProfileWithHttpInfo()
+    fun updateBookTaxProfile(updateBookTaxProfileRequest: UpdateBookTaxProfileRequest) : GetBookTaxProfileResponse {
+        val localVarResponse = updateBookTaxProfileWithHttpInfo(updateBookTaxProfileRequest = updateBookTaxProfileRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetBookTaxProfileResponse
@@ -887,16 +1348,17 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
     * 
+    * @param updateBookTaxProfileRequest  
     * @return ApiResponse<GetBookTaxProfileResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBookTaxProfileWithHttpInfo() : ApiResponse<GetBookTaxProfileResponse?> {
-        val localVariableConfig = updateBookTaxProfileRequestConfig()
+    fun updateBookTaxProfileWithHttpInfo(updateBookTaxProfileRequest: UpdateBookTaxProfileRequest) : ApiResponse<GetBookTaxProfileResponse?> {
+        val localVariableConfig = updateBookTaxProfileRequestConfig(updateBookTaxProfileRequest = updateBookTaxProfileRequest)
 
-        return request<Unit, GetBookTaxProfileResponse>(
+        return request<UpdateBookTaxProfileRequest, GetBookTaxProfileResponse>(
             localVariableConfig
         )
     }
@@ -904,12 +1366,14 @@ class BooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation updateBookTaxProfile
     *
+    * @param updateBookTaxProfileRequest  
     * @return RequestConfig
     */
-    fun updateBookTaxProfileRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBookTaxProfileRequestConfig(updateBookTaxProfileRequest: UpdateBookTaxProfileRequest) : RequestConfig<UpdateBookTaxProfileRequest> {
+        val localVariableBody = updateBookTaxProfileRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

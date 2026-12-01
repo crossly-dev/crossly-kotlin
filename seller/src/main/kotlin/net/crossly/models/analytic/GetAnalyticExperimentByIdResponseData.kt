@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -38,8 +38,8 @@ import com.squareup.moshi.Json
  * @param id 
  * @param name 
  * @param status 
- * @param `field` 
  * @param kind 
+ * @param `field` 
  * @param verdict 
  * @param primaryMetric 
  * @param daysRunning 
@@ -80,11 +80,11 @@ data class GetAnalyticExperimentByIdResponseData (
     @Json(name = "status")
     val status: GetAnalyticExperimentByIdResponseData.Status,
 
-    @Json(name = "field")
-    val `field`: GetAnalyticExperimentByIdResponseData.`Field`,
-
     @Json(name = "kind")
     val kind: GetAnalyticExperimentByIdResponseData.Kind,
+
+    @Json(name = "field")
+    val `field`: GetAnalyticExperimentByIdResponseData.`Field`,
 
     @Json(name = "verdict")
     val verdict: GetAnalyticExperimentByIdResponseData.Verdict,
@@ -138,6 +138,15 @@ data class GetAnalyticExperimentByIdResponseData (
     /**
      * 
      *
+     * Values: SPLIT,SEQUENTIAL
+     */
+    enum class Kind(val value: kotlin.String) {
+        @Json(name = "split") SPLIT("split"),
+        @Json(name = "sequential") SEQUENTIAL("sequential");
+    }
+    /**
+     * 
+     *
      * Values: DESCRIPTION,CATEGORY,SHIPPING,TITLE,PRICE,PHOTOS,MARKETPLACE,OTHER
      */
     enum class `Field`(val value: kotlin.String) {
@@ -149,15 +158,6 @@ data class GetAnalyticExperimentByIdResponseData (
         @Json(name = "photos") PHOTOS("photos"),
         @Json(name = "marketplace") MARKETPLACE("marketplace"),
         @Json(name = "other") OTHER("other");
-    }
-    /**
-     * 
-     *
-     * Values: SPLIT,SEQUENTIAL
-     */
-    enum class Kind(val value: kotlin.String) {
-        @Json(name = "split") SPLIT("split"),
-        @Json(name = "sequential") SEQUENTIAL("sequential");
     }
     /**
      * 

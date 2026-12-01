@@ -8,7 +8,7 @@ Method | HTTP request | Description
 [**createMagicAutoItem**](MagicApi.md#createMagicAutoItem) | **POST** /v1/magic/auto/items | Scan one item and match it automatically (drafts only, never publishes).
 [**createMagicAutoRun**](MagicApi.md#createMagicAutoRun) | **POST** /v1/magic/auto/runs/{runId} | Score a Magic List run automatically; a confident match in auto mode becomes a draft.
 [**createMagicAutoRunSwipe**](MagicApi.md#createMagicAutoRunSwipe) | **POST** /v1/magic/auto/runs/{runId}/swipes | Record a seller swipe session (kept and rejected match keys) for a Magic List run.
-[**createMagicScan**](MagicApi.md#createMagicScan) | **POST** /v1/magic/scan | Run a Magic List image scan.
+[**createMagicScan**](MagicApi.md#createMagicScan) | **POST** /v1/magic/scan | Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
 [**createMagicScanSynthesize**](MagicApi.md#createMagicScanSynthesize) | **POST** /v1/magic/scan/{runId}/synthesize | Synthesize a draft from confirmed matches.
 [**getMagicAutoSetting**](MagicApi.md#getMagicAutoSetting) | **GET** /v1/magic/auto/settings | The seller’s Magic List automated-matching mode.
 [**getMagicDraft**](MagicApi.md#getMagicDraft) | **GET** /v1/magic/drafts/{draftId} | Get a synthesized Magic List draft.
@@ -66,7 +66,7 @@ Configure PersonalAccessToken:
 
 <a name="createMagicAutoItem"></a>
 # **createMagicAutoItem**
-> CreateMagicAutoItemResponse createMagicAutoItem()
+> CreateMagicAutoItemResponse createMagicAutoItem(createMagicAutoItemRequest)
 
 Scan one item and match it automatically (drafts only, never publishes).
 
@@ -77,8 +77,9 @@ Scan one item and match it automatically (drafts only, never publishes).
 //import net.crossly.models.*
 
 val apiInstance = MagicApi()
+val createMagicAutoItemRequest : CreateMagicAutoItemRequest =  // CreateMagicAutoItemRequest | 
 try {
-    val result : CreateMagicAutoItemResponse = apiInstance.createMagicAutoItem()
+    val result : CreateMagicAutoItemResponse = apiInstance.createMagicAutoItem(createMagicAutoItemRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling MagicApi#createMagicAutoItem")
@@ -90,7 +91,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMagicAutoItemRequest** | **CreateMagicAutoItemRequest**|  |
 
 ### Return type
 
@@ -104,12 +108,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createMagicAutoRun"></a>
 # **createMagicAutoRun**
-> CreateMagicAutoRunResponse createMagicAutoRun(runId)
+> CreateMagicAutoRunResponse createMagicAutoRun(runId, createMagicAutoRunRequest)
 
 Score a Magic List run automatically; a confident match in auto mode becomes a draft.
 
@@ -121,8 +125,9 @@ Score a Magic List run automatically; a confident match in auto mode becomes a d
 
 val apiInstance = MagicApi()
 val runId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createMagicAutoRunRequest : CreateMagicAutoRunRequest =  // CreateMagicAutoRunRequest | 
 try {
-    val result : CreateMagicAutoRunResponse = apiInstance.createMagicAutoRun(runId)
+    val result : CreateMagicAutoRunResponse = apiInstance.createMagicAutoRun(runId, createMagicAutoRunRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling MagicApi#createMagicAutoRun")
@@ -138,6 +143,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **runId** | **java.util.UUID**|  |
+ **createMagicAutoRunRequest** | **CreateMagicAutoRunRequest**|  | [optional]
 
 ### Return type
 
@@ -151,12 +157,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createMagicAutoRunSwipe"></a>
 # **createMagicAutoRunSwipe**
-> CreateMagicAutoRunSwipeResponse createMagicAutoRunSwipe(runId)
+> CreateMagicAutoRunSwipeResponse createMagicAutoRunSwipe(runId, createMagicAutoRunSwipeRequest)
 
 Record a seller swipe session (kept and rejected match keys) for a Magic List run.
 
@@ -168,8 +174,9 @@ Record a seller swipe session (kept and rejected match keys) for a Magic List ru
 
 val apiInstance = MagicApi()
 val runId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createMagicAutoRunSwipeRequest : CreateMagicAutoRunSwipeRequest =  // CreateMagicAutoRunSwipeRequest | 
 try {
-    val result : CreateMagicAutoRunSwipeResponse = apiInstance.createMagicAutoRunSwipe(runId)
+    val result : CreateMagicAutoRunSwipeResponse = apiInstance.createMagicAutoRunSwipe(runId, createMagicAutoRunSwipeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling MagicApi#createMagicAutoRunSwipe")
@@ -185,6 +192,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **runId** | **java.util.UUID**|  |
+ **createMagicAutoRunSwipeRequest** | **CreateMagicAutoRunSwipeRequest**|  | [optional]
 
 ### Return type
 
@@ -198,14 +206,14 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createMagicScan"></a>
 # **createMagicScan**
-> CreateMagicScanResponse createMagicScan()
+> CreateMagicScanResponse createMagicScan(createMagicScanRequest)
 
-Run a Magic List image scan.
+Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
 
 ### Example
 ```kotlin
@@ -214,8 +222,9 @@ Run a Magic List image scan.
 //import net.crossly.models.*
 
 val apiInstance = MagicApi()
+val createMagicScanRequest : CreateMagicScanRequest =  // CreateMagicScanRequest | 
 try {
-    val result : CreateMagicScanResponse = apiInstance.createMagicScan()
+    val result : CreateMagicScanResponse = apiInstance.createMagicScan(createMagicScanRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling MagicApi#createMagicScan")
@@ -227,7 +236,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMagicScanRequest** | **CreateMagicScanRequest**|  |
 
 ### Return type
 
@@ -241,12 +253,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createMagicScanSynthesize"></a>
 # **createMagicScanSynthesize**
-> CreateMagicScanSynthesizeResponse createMagicScanSynthesize(runId)
+> CreateMagicScanSynthesizeResponse createMagicScanSynthesize(runId, createMagicScanSynthesizeRequest)
 
 Synthesize a draft from confirmed matches.
 
@@ -258,8 +270,9 @@ Synthesize a draft from confirmed matches.
 
 val apiInstance = MagicApi()
 val runId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createMagicScanSynthesizeRequest : CreateMagicScanSynthesizeRequest =  // CreateMagicScanSynthesizeRequest | 
 try {
-    val result : CreateMagicScanSynthesizeResponse = apiInstance.createMagicScanSynthesize(runId)
+    val result : CreateMagicScanSynthesizeResponse = apiInstance.createMagicScanSynthesize(runId, createMagicScanSynthesizeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling MagicApi#createMagicScanSynthesize")
@@ -275,6 +288,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **runId** | **java.util.UUID**|  |
+ **createMagicScanSynthesizeRequest** | **CreateMagicScanSynthesizeRequest**|  |
 
 ### Return type
 
@@ -288,7 +302,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getMagicAutoSetting"></a>
@@ -475,7 +489,7 @@ Configure PersonalAccessToken:
 
 <a name="updateMagicAutoSetting"></a>
 # **updateMagicAutoSetting**
-> GetMagicAutoSettingResponse updateMagicAutoSetting(updateMagicAutoSettingRequest)
+> GetMagicAutoSettingResponse updateMagicAutoSetting(getMagicAutoSettingResponse)
 
 Set the Magic List automated-matching mode (off | auto | review_all).
 
@@ -486,9 +500,9 @@ Set the Magic List automated-matching mode (off | auto | review_all).
 //import net.crossly.models.*
 
 val apiInstance = MagicApi()
-val updateMagicAutoSettingRequest : UpdateMagicAutoSettingRequest =  // UpdateMagicAutoSettingRequest | 
+val getMagicAutoSettingResponse : GetMagicAutoSettingResponse =  // GetMagicAutoSettingResponse | 
 try {
-    val result : GetMagicAutoSettingResponse = apiInstance.updateMagicAutoSetting(updateMagicAutoSettingRequest)
+    val result : GetMagicAutoSettingResponse = apiInstance.updateMagicAutoSetting(getMagicAutoSettingResponse)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling MagicApi#updateMagicAutoSetting")
@@ -503,7 +517,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **updateMagicAutoSettingRequest** | **UpdateMagicAutoSettingRequest**|  |
+ **getMagicAutoSettingResponse** | **GetMagicAutoSettingResponse**|  |
 
 ### Return type
 

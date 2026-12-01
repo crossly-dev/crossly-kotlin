@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,6 +28,7 @@ import net.crossly.models.network.GetNetworkPoolResponse
 import net.crossly.models.network.GetNetworkPoolSizeResponse
 import net.crossly.models.network.ListNetworkPoolLogResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.network.UpdateNetworkPoolRequest
 
 import com.squareup.moshi.Json
 
@@ -333,7 +334,7 @@ class NetworkApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listNetworkPoolLog(limit: kotlin.Int?) : ListNetworkPoolLogResponse {
+    fun listNetworkPoolLog(limit: kotlin.Int? = null) : ListNetworkPoolLogResponse {
         val localVarResponse = listNetworkPoolLogWithHttpInfo(limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -361,7 +362,7 @@ class NetworkApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listNetworkPoolLogWithHttpInfo(limit: kotlin.Int?) : ApiResponse<ListNetworkPoolLogResponse?> {
+    fun listNetworkPoolLogWithHttpInfo(limit: kotlin.Int? = null) : ApiResponse<ListNetworkPoolLogResponse?> {
         val localVariableConfig = listNetworkPoolLogRequestConfig(limit = limit)
 
         return request<Unit, ListNetworkPoolLogResponse>(
@@ -375,7 +376,7 @@ class NetworkApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * @param limit  (optional, default to 100)
     * @return RequestConfig
     */
-    fun listNetworkPoolLogRequestConfig(limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listNetworkPoolLogRequestConfig(limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -398,6 +399,7 @@ class NetworkApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Update per-action toggles + platforms on pool membership.
     * 
+    * @param updateNetworkPoolRequest  
     * @return OkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -407,8 +409,8 @@ class NetworkApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateNetworkPool() : OkResponse {
-        val localVarResponse = updateNetworkPoolWithHttpInfo()
+    fun updateNetworkPool(updateNetworkPoolRequest: UpdateNetworkPoolRequest) : OkResponse {
+        val localVarResponse = updateNetworkPoolWithHttpInfo(updateNetworkPoolRequest = updateNetworkPoolRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
@@ -428,16 +430,17 @@ class NetworkApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Update per-action toggles + platforms on pool membership.
     * 
+    * @param updateNetworkPoolRequest  
     * @return ApiResponse<OkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateNetworkPoolWithHttpInfo() : ApiResponse<OkResponse?> {
-        val localVariableConfig = updateNetworkPoolRequestConfig()
+    fun updateNetworkPoolWithHttpInfo(updateNetworkPoolRequest: UpdateNetworkPoolRequest) : ApiResponse<OkResponse?> {
+        val localVariableConfig = updateNetworkPoolRequestConfig(updateNetworkPoolRequest = updateNetworkPoolRequest)
 
-        return request<Unit, OkResponse>(
+        return request<UpdateNetworkPoolRequest, OkResponse>(
             localVariableConfig
         )
     }
@@ -445,12 +448,14 @@ class NetworkApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation updateNetworkPool
     *
+    * @param updateNetworkPoolRequest  
     * @return RequestConfig
     */
-    fun updateNetworkPoolRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateNetworkPoolRequestConfig(updateNetworkPoolRequest: UpdateNetworkPoolRequest) : RequestConfig<UpdateNetworkPoolRequest> {
+        val localVariableBody = updateNetworkPoolRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

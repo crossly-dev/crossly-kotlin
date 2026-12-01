@@ -31,6 +31,7 @@ import com.squareup.moshi.Json
  * @param priceCents 
  * @param available 
  * @param pinned 
+ * @param fromVault 
  * @param slug 
  * @param title 
  * @param imageUrl 
@@ -52,6 +53,9 @@ data class ListBuyerLiveStreamLineupItem (
 
     @Json(name = "pinned")
     val pinned: kotlin.Boolean,
+
+    @Json(name = "fromVault")
+    val fromVault: kotlin.Boolean,
 
     @Json(name = "slug")
     val slug: kotlin.String? = null,

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,20 +25,28 @@ import java.io.IOException
 import net.crossly.models.account.CreateAccountCancelDeletionResponse
 import net.crossly.models.account.CreateAccountIdentityVerificationStartRequest
 import net.crossly.models.account.CreateAccountLogoutAllResponse
+import net.crossly.models.account.CreateAccountReconfirmDeletionRequest
 import net.crossly.models.account.CreateAccountReconfirmDeletionResponse
+import net.crossly.models.account.CreateAccountRequestDeletionRequest
 import net.crossly.models.account.CreateAccountRequestDeletionResponse
+import net.crossly.models.common.CreateAuthSessionSignOutRequest
+import net.crossly.models.common.CreateAuthSessionSignOutResponse
 import net.crossly.models.world.CreateWorldMatureVerifyResponse
 import net.crossly.models.common.DeleteAuthSessionResponse
 import net.crossly.models.common.Error
 import net.crossly.models.account.GetAccountClosureChecklistResponse
 import net.crossly.models.account.GetAccountDeletionStatusResponse
 import net.crossly.models.account.GetAccountIdentityVerificationResponse
+import net.crossly.models.account.GetAccountNotificationPreferenceResponse
+import net.crossly.models.account.GetAccountSignInIdentityResponse
 import net.crossly.models.me.GetMeResponse
 import net.crossly.models.common.GetMembershipResponse
 import net.crossly.models.common.ListAuthSessionsResponse
 import net.crossly.models.common.ListConnectedAppsResponse
 import net.crossly.models.common.OkResponse
 import net.crossly.models.common.SuccessResponse
+import net.crossly.models.account.UpdateAccountNotificationPreference2Request
+import net.crossly.models.account.UpdateAccountNotificationPreferenceRequest
 
 import com.squareup.moshi.Json
 
@@ -271,6 +279,7 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Confirm again a deletion paused because the account was in use.
     * 
+    * @param createAccountReconfirmDeletionRequest  (optional)
     * @return CreateAccountReconfirmDeletionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -280,8 +289,8 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAccountReconfirmDeletion() : CreateAccountReconfirmDeletionResponse {
-        val localVarResponse = createAccountReconfirmDeletionWithHttpInfo()
+    fun createAccountReconfirmDeletion(createAccountReconfirmDeletionRequest: CreateAccountReconfirmDeletionRequest? = null) : CreateAccountReconfirmDeletionResponse {
+        val localVarResponse = createAccountReconfirmDeletionWithHttpInfo(createAccountReconfirmDeletionRequest = createAccountReconfirmDeletionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAccountReconfirmDeletionResponse
@@ -301,16 +310,17 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Confirm again a deletion paused because the account was in use.
     * 
+    * @param createAccountReconfirmDeletionRequest  (optional)
     * @return ApiResponse<CreateAccountReconfirmDeletionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAccountReconfirmDeletionWithHttpInfo() : ApiResponse<CreateAccountReconfirmDeletionResponse?> {
-        val localVariableConfig = createAccountReconfirmDeletionRequestConfig()
+    fun createAccountReconfirmDeletionWithHttpInfo(createAccountReconfirmDeletionRequest: CreateAccountReconfirmDeletionRequest? = null) : ApiResponse<CreateAccountReconfirmDeletionResponse?> {
+        val localVariableConfig = createAccountReconfirmDeletionRequestConfig(createAccountReconfirmDeletionRequest = createAccountReconfirmDeletionRequest)
 
-        return request<Unit, CreateAccountReconfirmDeletionResponse>(
+        return request<CreateAccountReconfirmDeletionRequest, CreateAccountReconfirmDeletionResponse>(
             localVariableConfig
         )
     }
@@ -318,12 +328,14 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createAccountReconfirmDeletion
     *
+    * @param createAccountReconfirmDeletionRequest  (optional)
     * @return RequestConfig
     */
-    fun createAccountReconfirmDeletionRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAccountReconfirmDeletionRequestConfig(createAccountReconfirmDeletionRequest: CreateAccountReconfirmDeletionRequest? = null) : RequestConfig<CreateAccountReconfirmDeletionRequest> {
+        val localVariableBody = createAccountReconfirmDeletionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -338,6 +350,7 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Schedule account deletion after a grace period. Requires confirmEmail.
     * 
+    * @param createAccountRequestDeletionRequest  (optional)
     * @return CreateAccountRequestDeletionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -347,8 +360,8 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAccountRequestDeletion() : CreateAccountRequestDeletionResponse {
-        val localVarResponse = createAccountRequestDeletionWithHttpInfo()
+    fun createAccountRequestDeletion(createAccountRequestDeletionRequest: CreateAccountRequestDeletionRequest? = null) : CreateAccountRequestDeletionResponse {
+        val localVarResponse = createAccountRequestDeletionWithHttpInfo(createAccountRequestDeletionRequest = createAccountRequestDeletionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAccountRequestDeletionResponse
@@ -368,16 +381,17 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Schedule account deletion after a grace period. Requires confirmEmail.
     * 
+    * @param createAccountRequestDeletionRequest  (optional)
     * @return ApiResponse<CreateAccountRequestDeletionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAccountRequestDeletionWithHttpInfo() : ApiResponse<CreateAccountRequestDeletionResponse?> {
-        val localVariableConfig = createAccountRequestDeletionRequestConfig()
+    fun createAccountRequestDeletionWithHttpInfo(createAccountRequestDeletionRequest: CreateAccountRequestDeletionRequest? = null) : ApiResponse<CreateAccountRequestDeletionResponse?> {
+        val localVariableConfig = createAccountRequestDeletionRequestConfig(createAccountRequestDeletionRequest = createAccountRequestDeletionRequest)
 
-        return request<Unit, CreateAccountRequestDeletionResponse>(
+        return request<CreateAccountRequestDeletionRequest, CreateAccountRequestDeletionResponse>(
             localVariableConfig
         )
     }
@@ -385,17 +399,90 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createAccountRequestDeletion
     *
+    * @param createAccountRequestDeletionRequest  (optional)
     * @return RequestConfig
     */
-    fun createAccountRequestDeletionRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAccountRequestDeletionRequestConfig(createAccountRequestDeletionRequest: CreateAccountRequestDeletionRequest? = null) : RequestConfig<CreateAccountRequestDeletionRequest> {
+        val localVariableBody = createAccountRequestDeletionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/account/request-deletion",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Sign out several sessions at once.
+    * 
+    * @param createAuthSessionSignOutRequest  
+    * @return CreateAuthSessionSignOutResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAuthSessionSignOut(createAuthSessionSignOutRequest: CreateAuthSessionSignOutRequest) : CreateAuthSessionSignOutResponse {
+        val localVarResponse = createAuthSessionSignOutWithHttpInfo(createAuthSessionSignOutRequest = createAuthSessionSignOutRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAuthSessionSignOutResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Sign out several sessions at once.
+    * 
+    * @param createAuthSessionSignOutRequest  
+    * @return ApiResponse<CreateAuthSessionSignOutResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAuthSessionSignOutWithHttpInfo(createAuthSessionSignOutRequest: CreateAuthSessionSignOutRequest) : ApiResponse<CreateAuthSessionSignOutResponse?> {
+        val localVariableConfig = createAuthSessionSignOutRequestConfig(createAuthSessionSignOutRequest = createAuthSessionSignOutRequest)
+
+        return request<CreateAuthSessionSignOutRequest, CreateAuthSessionSignOutResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAuthSessionSignOut
+    *
+    * @param createAuthSessionSignOutRequest  
+    * @return RequestConfig
+    */
+    fun createAuthSessionSignOutRequestConfig(createAuthSessionSignOutRequest: CreateAuthSessionSignOutRequest) : RequestConfig<CreateAuthSessionSignOutRequest> {
+        val localVariableBody = createAuthSessionSignOutRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/auth/sessions/sign-out",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -811,6 +898,140 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     }
 
     /**
+    * Which notifications reach you, per event and channel (email, push, in-app).
+    * 
+    * @return GetAccountNotificationPreferenceResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAccountNotificationPreference() : GetAccountNotificationPreferenceResponse {
+        val localVarResponse = getAccountNotificationPreferenceWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAccountNotificationPreferenceResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Which notifications reach you, per event and channel (email, push, in-app).
+    * 
+    * @return ApiResponse<GetAccountNotificationPreferenceResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAccountNotificationPreferenceWithHttpInfo() : ApiResponse<GetAccountNotificationPreferenceResponse?> {
+        val localVariableConfig = getAccountNotificationPreferenceRequestConfig()
+
+        return request<Unit, GetAccountNotificationPreferenceResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAccountNotificationPreference
+    *
+    * @return RequestConfig
+    */
+    fun getAccountNotificationPreferenceRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/account/notification-preferences",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * How you sign in (Atlas): linked providers, password, passkeys, two-step.
+    * 
+    * @return GetAccountSignInIdentityResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAccountSignInIdentity() : GetAccountSignInIdentityResponse {
+        val localVarResponse = getAccountSignInIdentityWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAccountSignInIdentityResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * How you sign in (Atlas): linked providers, password, passkeys, two-step.
+    * 
+    * @return ApiResponse<GetAccountSignInIdentityResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAccountSignInIdentityWithHttpInfo() : ApiResponse<GetAccountSignInIdentityResponse?> {
+        val localVariableConfig = getAccountSignInIdentityRequestConfig()
+
+        return request<Unit, GetAccountSignInIdentityResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAccountSignInIdentity
+    *
+    * @return RequestConfig
+    */
+    fun getAccountSignInIdentityRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/account/sign-in-identity",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Identity check — authenticated user + PAT scopes + account state.
     * 
     * @return GetMeResponse
@@ -945,8 +1166,38 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     }
 
     /**
-    * List active browser auth sessions.
+     * enum for parameter status
+     */
+     enum class Status_listAuthSessions(val value: kotlin.String) {
+         @Json(name = "active") ACTIVE("active"),
+         @Json(name = "expired") EXPIRED("expired"),
+         @Json(name = "all") ALL("all"),
+         ;
+     }
+
+    /**
+     * enum for parameter deviceType
+     */
+     enum class DeviceType_listAuthSessions(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "desktop") DESKTOP("desktop"),
+         @Json(name = "mobile") MOBILE("mobile"),
+         @Json(name = "tablet") TABLET("tablet"),
+         @Json(name = "app") APP("app"),
+         @Json(name = "unknown") UNKNOWN("unknown"),
+         ;
+     }
+
+    /**
+    * List, search and filter your sign-in sessions.
     * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param deviceType  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param page  (optional)
+    * @param limit  (optional)
     * @return ListAuthSessionsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -956,8 +1207,8 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listAuthSessions() : ListAuthSessionsResponse {
-        val localVarResponse = listAuthSessionsWithHttpInfo()
+    fun listAuthSessions(q: kotlin.String? = null, status: Status_listAuthSessions? = null, deviceType: DeviceType_listAuthSessions? = null, from: kotlin.String? = null, to: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListAuthSessionsResponse {
+        val localVarResponse = listAuthSessionsWithHttpInfo(q = q, status = status, deviceType = deviceType, from = from, to = to, page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListAuthSessionsResponse
@@ -975,16 +1226,23 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     }
 
     /**
-    * List active browser auth sessions.
+    * List, search and filter your sign-in sessions.
     * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param deviceType  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param page  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListAuthSessionsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listAuthSessionsWithHttpInfo() : ApiResponse<ListAuthSessionsResponse?> {
-        val localVariableConfig = listAuthSessionsRequestConfig()
+    fun listAuthSessionsWithHttpInfo(q: kotlin.String? = null, status: Status_listAuthSessions? = null, deviceType: DeviceType_listAuthSessions? = null, from: kotlin.String? = null, to: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListAuthSessionsResponse?> {
+        val localVariableConfig = listAuthSessionsRequestConfig(q = q, status = status, deviceType = deviceType, from = from, to = to, page = page, limit = limit)
 
         return request<Unit, ListAuthSessionsResponse>(
             localVariableConfig
@@ -994,11 +1252,41 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation listAuthSessions
     *
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param deviceType  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param page  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listAuthSessionsRequestConfig() : RequestConfig<Unit> {
+    fun listAuthSessionsRequestConfig(q: kotlin.String? = null, status: Status_listAuthSessions? = null, deviceType: DeviceType_listAuthSessions? = null, from: kotlin.String? = null, to: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (deviceType != null) {
+                    put("deviceType", listOf(deviceType.toString()))
+                }
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (to != null) {
+                    put("to", listOf(to.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1012,7 +1300,7 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     }
 
     /**
-    * List third-party OAuth apps with access to this account.
+    * List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
     * 
     * @return ListConnectedAppsResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -1042,7 +1330,7 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     }
 
     /**
-    * List third-party OAuth apps with access to this account.
+    * List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
     * 
     * @return ApiResponse<ListConnectedAppsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -1072,6 +1360,148 @@ class AccountApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/connected-apps",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Turn notifications on or off per event and channel (email, push, in-app).
+    * 
+    * @param updateAccountNotificationPreferenceRequest  
+    * @return GetAccountNotificationPreferenceResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateAccountNotificationPreference(updateAccountNotificationPreferenceRequest: UpdateAccountNotificationPreferenceRequest) : GetAccountNotificationPreferenceResponse {
+        val localVarResponse = updateAccountNotificationPreferenceWithHttpInfo(updateAccountNotificationPreferenceRequest = updateAccountNotificationPreferenceRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAccountNotificationPreferenceResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Turn notifications on or off per event and channel (email, push, in-app).
+    * 
+    * @param updateAccountNotificationPreferenceRequest  
+    * @return ApiResponse<GetAccountNotificationPreferenceResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateAccountNotificationPreferenceWithHttpInfo(updateAccountNotificationPreferenceRequest: UpdateAccountNotificationPreferenceRequest) : ApiResponse<GetAccountNotificationPreferenceResponse?> {
+        val localVariableConfig = updateAccountNotificationPreferenceRequestConfig(updateAccountNotificationPreferenceRequest = updateAccountNotificationPreferenceRequest)
+
+        return request<UpdateAccountNotificationPreferenceRequest, GetAccountNotificationPreferenceResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateAccountNotificationPreference
+    *
+    * @param updateAccountNotificationPreferenceRequest  
+    * @return RequestConfig
+    */
+    fun updateAccountNotificationPreferenceRequestConfig(updateAccountNotificationPreferenceRequest: UpdateAccountNotificationPreferenceRequest) : RequestConfig<UpdateAccountNotificationPreferenceRequest> {
+        val localVariableBody = updateAccountNotificationPreferenceRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/account/notification-preferences",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+    * 
+    * @param updateAccountNotificationPreference2Request  
+    * @return GetAccountNotificationPreferenceResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateAccountNotificationPreference2(updateAccountNotificationPreference2Request: UpdateAccountNotificationPreference2Request) : GetAccountNotificationPreferenceResponse {
+        val localVarResponse = updateAccountNotificationPreference2WithHttpInfo(updateAccountNotificationPreference2Request = updateAccountNotificationPreference2Request)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAccountNotificationPreferenceResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+    * 
+    * @param updateAccountNotificationPreference2Request  
+    * @return ApiResponse<GetAccountNotificationPreferenceResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateAccountNotificationPreference2WithHttpInfo(updateAccountNotificationPreference2Request: UpdateAccountNotificationPreference2Request) : ApiResponse<GetAccountNotificationPreferenceResponse?> {
+        val localVariableConfig = updateAccountNotificationPreference2RequestConfig(updateAccountNotificationPreference2Request = updateAccountNotificationPreference2Request)
+
+        return request<UpdateAccountNotificationPreference2Request, GetAccountNotificationPreferenceResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateAccountNotificationPreference2
+    *
+    * @param updateAccountNotificationPreference2Request  
+    * @return RequestConfig
+    */
+    fun updateAccountNotificationPreference2RequestConfig(updateAccountNotificationPreference2Request: UpdateAccountNotificationPreference2Request) : RequestConfig<UpdateAccountNotificationPreference2Request> {
+        val localVariableBody = updateAccountNotificationPreference2Request
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/account/notification-preferences",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,7 +28,9 @@ import com.squareup.moshi.Json
  *
  * @param code Stable across versions — branch on this, not on the message.
  * @param message Human-readable. May change.
- * @param details Optional structured context.
+ * @param retryable Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller's setup or their plan changes. true: retry after Retry-After, or with backoff.
+ * @param docsUrl Where this error code is documented.
+ * @param details Optional structured context. Where the seller must act, `requirements` lists each step as { id, label, url } (url: the absolute link to the page that fixes it).
  */
 
 data class ErrorError (
@@ -41,7 +43,15 @@ data class ErrorError (
     @Json(name = "message")
     val message: kotlin.String,
 
-    /* Optional structured context. */
+    /* Whether the same request can succeed if sent again. false: it gets the same answer until the body, the seller's setup or their plan changes. true: retry after Retry-After, or with backoff. */
+    @Json(name = "retryable")
+    val retryable: kotlin.Boolean? = null,
+
+    /* Where this error code is documented. */
+    @Json(name = "docsUrl")
+    val docsUrl: java.net.URI? = null,
+
+    /* Optional structured context. Where the seller must act, `requirements` lists each step as { id, label, url } (url: the absolute link to the page that fixes it). */
     @Json(name = "details")
     val details: kotlin.Any? = null
 

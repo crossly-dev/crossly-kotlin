@@ -108,11 +108,11 @@ data class GetBuyerVaultMarketShareResponseAutoInvest (
     /**
      * 
      *
-     * Values: MONTHLY,WEEKLY
+     * Values: WEEKLY,MONTHLY
      */
     enum class Every(val value: kotlin.String) {
-        @Json(name = "monthly") MONTHLY("monthly"),
-        @Json(name = "weekly") WEEKLY("weekly");
+        @Json(name = "weekly") WEEKLY("weekly"),
+        @Json(name = "monthly") MONTHLY("monthly");
     }
     /**
      * 

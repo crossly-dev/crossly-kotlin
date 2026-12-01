@@ -62,7 +62,7 @@ Configure PersonalAccessToken:
 
 <a name="createBulkBatchIdentify"></a>
 # **createBulkBatchIdentify**
-> CreateBulkBatchIdentifyResponse createBulkBatchIdentify(id)
+> CreateBulkBatchIdentifyResponse createBulkBatchIdentify(id, createBulkBatchIdentifyRequest)
 
 Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
 
@@ -74,8 +74,9 @@ Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs i
 
 val apiInstance = BulkBatchesApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createBulkBatchIdentifyRequest : CreateBulkBatchIdentifyRequest =  // CreateBulkBatchIdentifyRequest | 
 try {
-    val result : CreateBulkBatchIdentifyResponse = apiInstance.createBulkBatchIdentify(id)
+    val result : CreateBulkBatchIdentifyResponse = apiInstance.createBulkBatchIdentify(id, createBulkBatchIdentifyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BulkBatchesApi#createBulkBatchIdentify")
@@ -91,6 +92,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createBulkBatchIdentifyRequest** | **CreateBulkBatchIdentifyRequest**|  | [optional]
 
 ### Return type
 
@@ -104,12 +106,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBulkBatchItem"></a>
 # **createBulkBatchItem**
-> CreateBulkBatchItemResponse createBulkBatchItem(id)
+> CreateBulkBatchItemResponse createBulkBatchItem(id, createBulkBatchItemRequest)
 
 Append one item (every photo of it, primary first).
 
@@ -121,8 +123,9 @@ Append one item (every photo of it, primary first).
 
 val apiInstance = BulkBatchesApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createBulkBatchItemRequest : CreateBulkBatchItemRequest =  // CreateBulkBatchItemRequest | 
 try {
-    val result : CreateBulkBatchItemResponse = apiInstance.createBulkBatchItem(id)
+    val result : CreateBulkBatchItemResponse = apiInstance.createBulkBatchItem(id, createBulkBatchItemRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BulkBatchesApi#createBulkBatchItem")
@@ -138,6 +141,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createBulkBatchItemRequest** | **CreateBulkBatchItemRequest**|  |
 
 ### Return type
 
@@ -151,12 +155,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBulkBatchItemBulk"></a>
 # **createBulkBatchItemBulk**
-> UpdatedResponse createBulkBatchItemBulk(id)
+> UpdatedResponse createBulkBatchItemBulk(id, createBulkBatchItemBulkRequest)
 
 Set price/quantity/condition/status on many items.
 
@@ -168,8 +172,9 @@ Set price/quantity/condition/status on many items.
 
 val apiInstance = BulkBatchesApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createBulkBatchItemBulkRequest : CreateBulkBatchItemBulkRequest =  // CreateBulkBatchItemBulkRequest | 
 try {
-    val result : UpdatedResponse = apiInstance.createBulkBatchItemBulk(id)
+    val result : UpdatedResponse = apiInstance.createBulkBatchItemBulk(id, createBulkBatchItemBulkRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BulkBatchesApi#createBulkBatchItemBulk")
@@ -185,6 +190,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createBulkBatchItemBulkRequest** | **CreateBulkBatchItemBulkRequest**|  |
 
 ### Return type
 
@@ -198,12 +204,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBulkBatchPublish"></a>
 # **createBulkBatchPublish**
-> CreateBulkBatchPublishResponse createBulkBatchPublish(id)
+> CreateBulkBatchPublishResponse createBulkBatchPublish(id, createBulkBatchPublishRequest)
 
 Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
 
@@ -215,8 +221,9 @@ Publish reviewed items: drafts only (default) or live on destinations; adds quan
 
 val apiInstance = BulkBatchesApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createBulkBatchPublishRequest : CreateBulkBatchPublishRequest =  // CreateBulkBatchPublishRequest | 
 try {
-    val result : CreateBulkBatchPublishResponse = apiInstance.createBulkBatchPublish(id)
+    val result : CreateBulkBatchPublishResponse = apiInstance.createBulkBatchPublish(id, createBulkBatchPublishRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BulkBatchesApi#createBulkBatchPublish")
@@ -232,6 +239,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createBulkBatchPublishRequest** | **CreateBulkBatchPublishRequest**|  | [optional]
 
 ### Return type
 
@@ -245,7 +253,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteBulkBatch"></a>
@@ -438,7 +446,7 @@ Configure PersonalAccessToken:
 
 <a name="updateBulkBatch"></a>
 # **updateBulkBatch**
-> ListBulkBatchesItem updateBulkBatch(id)
+> ListBulkBatchesItem updateBulkBatch(id, updateBulkBatchRequest)
 
 Change batch settings, or set stage \&quot;identify\&quot; when capture is done.
 
@@ -450,8 +458,9 @@ Change batch settings, or set stage \&quot;identify\&quot; when capture is done.
 
 val apiInstance = BulkBatchesApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateBulkBatchRequest : UpdateBulkBatchRequest =  // UpdateBulkBatchRequest | 
 try {
-    val result : ListBulkBatchesItem = apiInstance.updateBulkBatch(id)
+    val result : ListBulkBatchesItem = apiInstance.updateBulkBatch(id, updateBulkBatchRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BulkBatchesApi#updateBulkBatch")
@@ -467,6 +476,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updateBulkBatchRequest** | **UpdateBulkBatchRequest**|  |
 
 ### Return type
 
@@ -480,12 +490,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateBulkBatchItem"></a>
 # **updateBulkBatchItem**
-> CreateBulkBatchItemResponse updateBulkBatchItem(id)
+> CreateBulkBatchItemResponse updateBulkBatchItem(id, updateBulkBatchItemRequest)
 
 Correct one item (match, title, price, photos…).
 
@@ -497,8 +507,9 @@ Correct one item (match, title, price, photos…).
 
 val apiInstance = BulkBatchesApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateBulkBatchItemRequest : UpdateBulkBatchItemRequest =  // UpdateBulkBatchItemRequest | 
 try {
-    val result : CreateBulkBatchItemResponse = apiInstance.updateBulkBatchItem(id)
+    val result : CreateBulkBatchItemResponse = apiInstance.updateBulkBatchItem(id, updateBulkBatchItemRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BulkBatchesApi#updateBulkBatchItem")
@@ -514,6 +525,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updateBulkBatchItemRequest** | **UpdateBulkBatchItemRequest**|  |
 
 ### Return type
 
@@ -527,6 +539,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

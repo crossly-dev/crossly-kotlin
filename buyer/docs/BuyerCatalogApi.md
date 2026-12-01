@@ -28,7 +28,7 @@ Method | HTTP request | Description
 
 <a name="createBuyerIdentify"></a>
 # **createBuyerIdentify**
-> CreateBuyerIdentifyResponse createBuyerIdentify()
+> CreateBuyerIdentifyResponse createBuyerIdentify(createBuyerIdentifyRequest)
 
 Identify a held object and return a HUD-ready answer.
 
@@ -41,8 +41,9 @@ The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolv
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerCatalogApi()
+val createBuyerIdentifyRequest : CreateBuyerIdentifyRequest =  // CreateBuyerIdentifyRequest | 
 try {
-    val result : CreateBuyerIdentifyResponse = apiInstance.createBuyerIdentify()
+    val result : CreateBuyerIdentifyResponse = apiInstance.createBuyerIdentify(createBuyerIdentifyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerCatalogApi#createBuyerIdentify")
@@ -54,7 +55,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerIdentifyRequest** | **CreateBuyerIdentifyRequest**|  |
 
 ### Return type
 
@@ -68,12 +72,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerLockon"></a>
 # **createBuyerLockon**
-> CreateBuyerLockonResponse createBuyerLockon()
+> CreateBuyerLockonResponse createBuyerLockon(createBuyerLockonRequest)
 
 Lock on to an object the buyer is holding.
 
@@ -86,8 +90,9 @@ Open this when on-device tracking acquires an object, then post observations to 
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerCatalogApi()
+val createBuyerLockonRequest : CreateBuyerLockonRequest =  // CreateBuyerLockonRequest | 
 try {
-    val result : CreateBuyerLockonResponse = apiInstance.createBuyerLockon()
+    val result : CreateBuyerLockonResponse = apiInstance.createBuyerLockon(createBuyerLockonRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerCatalogApi#createBuyerLockon")
@@ -99,7 +104,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerLockonRequest** | **CreateBuyerLockonRequest**|  |
 
 ### Return type
 
@@ -113,12 +121,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerLockonConfirm"></a>
 # **createBuyerLockonConfirm**
-> CreateBuyerLockonConfirmResponse createBuyerLockonConfirm(id)
+> CreateBuyerLockonConfirmResponse createBuyerLockonConfirm(id, createBuyerLockonConfirmRequest)
 
 The buyer picked one of the candidates.
 
@@ -132,8 +140,9 @@ Promotes a text match to a CONFIRMED identity — the strongest evidence in the 
 
 val apiInstance = BuyerCatalogApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createBuyerLockonConfirmRequest : CreateBuyerLockonConfirmRequest =  // CreateBuyerLockonConfirmRequest | 
 try {
-    val result : CreateBuyerLockonConfirmResponse = apiInstance.createBuyerLockonConfirm(id)
+    val result : CreateBuyerLockonConfirmResponse = apiInstance.createBuyerLockonConfirm(id, createBuyerLockonConfirmRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerCatalogApi#createBuyerLockonConfirm")
@@ -149,6 +158,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createBuyerLockonConfirmRequest** | **CreateBuyerLockonConfirmRequest**|  |
 
 ### Return type
 
@@ -162,12 +172,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerLockonObserve"></a>
 # **createBuyerLockonObserve**
-> CreateBuyerLockonConfirmResponse createBuyerLockonObserve(id)
+> CreateBuyerLockonConfirmResponse createBuyerLockonObserve(id, createBuyerLockonObserveRequest)
 
 Add what this frame revealed, and get the current best answer.
 
@@ -181,8 +191,9 @@ Send only what you LEARNED: a decoded barcode, newly-read OCR text, or a frame w
 
 val apiInstance = BuyerCatalogApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createBuyerLockonObserveRequest : CreateBuyerLockonObserveRequest =  // CreateBuyerLockonObserveRequest | 
 try {
-    val result : CreateBuyerLockonConfirmResponse = apiInstance.createBuyerLockonObserve(id)
+    val result : CreateBuyerLockonConfirmResponse = apiInstance.createBuyerLockonObserve(id, createBuyerLockonObserveRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerCatalogApi#createBuyerLockonObserve")
@@ -198,6 +209,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createBuyerLockonObserveRequest** | **CreateBuyerLockonObserveRequest**|  | [optional]
 
 ### Return type
 
@@ -211,12 +223,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerScan"></a>
 # **createBuyerScan**
-> CreateBuyerScanResponse createBuyerScan()
+> CreateBuyerScanResponse createBuyerScan(createBuyerScanRequest)
 
 Identify a physical item and find the cheapest place to buy it.
 
@@ -229,8 +241,9 @@ Send a barcode identifier OR a photo. A BARCODE establishes identity, so the res
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerCatalogApi()
+val createBuyerScanRequest : CreateBuyerScanRequest =  // CreateBuyerScanRequest | 
 try {
-    val result : CreateBuyerScanResponse = apiInstance.createBuyerScan()
+    val result : CreateBuyerScanResponse = apiInstance.createBuyerScan(createBuyerScanRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerCatalogApi#createBuyerScan")
@@ -242,7 +255,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerScanRequest** | **CreateBuyerScanRequest**|  |
 
 ### Return type
 
@@ -256,12 +272,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerScanSession"></a>
 # **createBuyerScanSession**
-> CreateBuyerScanSessionResponse createBuyerScanSession()
+> CreateBuyerScanSessionResponse createBuyerScanSession(createBuyerScanSessionRequest)
 
 Open a Live Shop session.
 
@@ -274,8 +290,9 @@ Call this when the glasses connect, then pass the returned id as &#x60;sessionId
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerCatalogApi()
+val createBuyerScanSessionRequest : CreateBuyerScanSessionRequest =  // CreateBuyerScanSessionRequest | 
 try {
-    val result : CreateBuyerScanSessionResponse = apiInstance.createBuyerScanSession()
+    val result : CreateBuyerScanSessionResponse = apiInstance.createBuyerScanSession(createBuyerScanSessionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerCatalogApi#createBuyerScanSession")
@@ -287,7 +304,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBuyerScanSessionRequest** | **CreateBuyerScanSessionRequest**|  | [optional]
 
 ### Return type
 
@@ -301,7 +321,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerScanSessionEnd"></a>
@@ -353,7 +373,7 @@ Configure BuyerOAuth:
 
 <a name="getBuyerAnywhere"></a>
 # **getBuyerAnywhere**
-> GetBuyerAnywhereResponse getBuyerAnywhere()
+> GetBuyerAnywhereResponse getBuyerAnywhere(ns, `value`, pagePriceCents, currency)
 
 Cheapest source for an item — Crossly first, then other retailers.
 
@@ -366,8 +386,12 @@ Answers with a VERDICT, not a list: crossly_best, offsite_cheaper, offsite_only 
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerCatalogApi()
+val ns : kotlin.String = ns_example // kotlin.String | An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \"cheaper elsewhere\" is a claim about a different product.  The ALLOW-LIST, not a free string. `compare.ts` explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue's provenance. Reusing the same list here keeps the two from drifting.
+val `value` : kotlin.String = `value`_example // kotlin.String | 
+val pagePriceCents : java.math.BigDecimal = 8.14 // java.math.BigDecimal | What the buyer is looking at, so \"cheaper\" means cheaper than THAT.
+val currency : kotlin.String = currency_example // kotlin.String | 
 try {
-    val result : GetBuyerAnywhereResponse = apiInstance.getBuyerAnywhere()
+    val result : GetBuyerAnywhereResponse = apiInstance.getBuyerAnywhere(ns, `value`, pagePriceCents, currency)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerCatalogApi#getBuyerAnywhere")
@@ -379,7 +403,13 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ns** | **kotlin.String**| An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. | [enum: discogs, tcgplayer, gtin, style_code, lego_set, asin]
+ **&#x60;value&#x60;** | **kotlin.String**|  |
+ **pagePriceCents** | **java.math.BigDecimal**| What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. | [optional]
+ **currency** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -745,7 +775,7 @@ Configure BuyerOAuth:
 
 <a name="listBuyerCatalogBrowse"></a>
 # **listBuyerCatalogBrowse**
-> ListBuyerCatalogBrowseResponse listBuyerCatalogBrowse(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit)
+> ListBuyerCatalogBrowseResponse listBuyerCatalogBrowse(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, brand, condition, category, subcategory, freeShipping, localPickup, deals, state, zip)
 
 Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
 
@@ -770,8 +800,17 @@ val minPriceCents : kotlin.Int = 56 // kotlin.Int | Lowest price, in cents.
 val maxPriceCents : kotlin.Int = 56 // kotlin.Int | Highest price, in cents.
 val page : kotlin.Int = 56 // kotlin.Int | 1-indexed page.
 val limit : kotlin.Int = 56 // kotlin.Int | Rows per page.
+val brand : kotlin.String = brand_example // kotlin.String | 
+val condition : kotlin.String = condition_example // kotlin.String | 
+val category : kotlin.String = category_example // kotlin.String | 
+val subcategory : kotlin.String = subcategory_example // kotlin.String | 
+val freeShipping : kotlin.String = freeShipping_example // kotlin.String | 
+val localPickup : kotlin.String = localPickup_example // kotlin.String | 
+val deals : kotlin.String = deals_example // kotlin.String | 
+val state : kotlin.String = state_example // kotlin.String | 
+val zip : kotlin.String = zip_example // kotlin.String | 
 try {
-    val result : ListBuyerCatalogBrowseResponse = apiInstance.listBuyerCatalogBrowse(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit)
+    val result : ListBuyerCatalogBrowseResponse = apiInstance.listBuyerCatalogBrowse(q, format, returns, sold, size, color, shipsTo, sort, minPriceCents, maxPriceCents, page, limit, brand, condition, category, subcategory, freeShipping, localPickup, deals, state, zip)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerCatalogApi#listBuyerCatalogBrowse")
@@ -798,6 +837,15 @@ Name | Type | Description  | Notes
  **maxPriceCents** | **kotlin.Int**| Highest price, in cents. | [optional]
  **page** | **kotlin.Int**| 1-indexed page. | [optional] [default to 1]
  **limit** | **kotlin.Int**| Rows per page. | [optional] [default to 24]
+ **brand** | **kotlin.String**|  | [optional]
+ **condition** | **kotlin.String**|  | [optional]
+ **category** | **kotlin.String**|  | [optional]
+ **subcategory** | **kotlin.String**|  | [optional]
+ **freeShipping** | **kotlin.String**|  | [optional] [enum: true, false]
+ **localPickup** | **kotlin.String**|  | [optional] [enum: true, false]
+ **deals** | **kotlin.String**|  | [optional] [enum: true, false]
+ **state** | **kotlin.String**|  | [optional]
+ **zip** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -865,7 +913,7 @@ Configure BuyerOAuth:
 
 <a name="listBuyerCatalogSearch"></a>
 # **listBuyerCatalogSearch**
-> ListBuyerCatalogSearchResponse listBuyerCatalogSearch()
+> ListBuyerCatalogSearchResponse listBuyerCatalogSearch(q, brand, category, condition, seller, minPriceCents, maxPriceCents, listedAfter, inStockOnly, sort, limit, cursor)
 
 Search the Crossly catalogue.
 
@@ -878,8 +926,20 @@ Keyset-paginated. Pass the &#x60;nextCursor&#x60; you were given back as &#x60;c
 //import net.crossly.buyer.models.*
 
 val apiInstance = BuyerCatalogApi()
+val q : kotlin.String = q_example // kotlin.String | 
+val brand : kotlin.String = brand_example // kotlin.String | 
+val category : kotlin.String = category_example // kotlin.String | 
+val condition : kotlin.String = condition_example // kotlin.String | 
+val seller : kotlin.String = seller_example // kotlin.String | 
+val minPriceCents : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val maxPriceCents : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val listedAfter : kotlin.String = listedAfter_example // kotlin.String | 
+val inStockOnly : kotlin.String = inStockOnly_example // kotlin.String | 
+val sort : kotlin.String = sort_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val cursor : kotlin.String = cursor_example // kotlin.String | 
 try {
-    val result : ListBuyerCatalogSearchResponse = apiInstance.listBuyerCatalogSearch()
+    val result : ListBuyerCatalogSearchResponse = apiInstance.listBuyerCatalogSearch(q, brand, category, condition, seller, minPriceCents, maxPriceCents, listedAfter, inStockOnly, sort, limit, cursor)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerCatalogApi#listBuyerCatalogSearch")
@@ -891,7 +951,21 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **kotlin.String**|  | [optional]
+ **brand** | **kotlin.String**|  | [optional]
+ **category** | **kotlin.String**|  | [optional]
+ **condition** | **kotlin.String**|  | [optional]
+ **seller** | **kotlin.String**|  | [optional]
+ **minPriceCents** | **java.math.BigDecimal**|  | [optional]
+ **maxPriceCents** | **java.math.BigDecimal**|  | [optional]
+ **listedAfter** | **kotlin.String**|  | [optional]
+ **inStockOnly** | **kotlin.String**|  | [optional] [enum: true, false]
+ **sort** | **kotlin.String**|  | [optional] [enum: newest, price_low, price_high]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **cursor** | **kotlin.String**|  | [optional]
 
 ### Return type
 

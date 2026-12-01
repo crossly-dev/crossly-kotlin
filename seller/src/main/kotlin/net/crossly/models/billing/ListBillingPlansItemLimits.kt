@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,10 +29,12 @@ import com.squareup.moshi.Json
  * @param emailSaleDetection 
  * @param bulkActions 
  * @param teamMode 
+ * @param includedAccounts Connection addresses (region slots) included before the extra-account add-on.
  * @param itemsPerMonth 
  * @param crosspostsPerMonth 
  * @param automationRules 
  * @param aiEnhancements 
+ * @param visionCallsPerMonth Magic List photo identifications a month.
  */
 
 data class ListBillingPlansItemLimits (
@@ -46,6 +48,10 @@ data class ListBillingPlansItemLimits (
     @Json(name = "teamMode")
     val teamMode: kotlin.Boolean,
 
+    /* Connection addresses (region slots) included before the extra-account add-on. */
+    @Json(name = "includedAccounts")
+    val includedAccounts: java.math.BigDecimal,
+
     @Json(name = "itemsPerMonth")
     val itemsPerMonth: java.math.BigDecimal? = null,
 
@@ -56,7 +62,11 @@ data class ListBillingPlansItemLimits (
     val automationRules: java.math.BigDecimal? = null,
 
     @Json(name = "aiEnhancements")
-    val aiEnhancements: java.math.BigDecimal? = null
+    val aiEnhancements: java.math.BigDecimal? = null,
+
+    /* Magic List photo identifications a month. */
+    @Json(name = "visionCallsPerMonth")
+    val visionCallsPerMonth: java.math.BigDecimal? = null
 
 )
 

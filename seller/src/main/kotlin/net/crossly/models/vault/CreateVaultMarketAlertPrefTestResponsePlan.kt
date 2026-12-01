@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,8 +28,8 @@ import com.squareup.moshi.Json
  *
  * @param email 
  * @param push 
- * @param webhook 
  * @param telegram 
+ * @param webhook 
  * @param terminal 
  */
 
@@ -41,11 +41,11 @@ data class CreateVaultMarketAlertPrefTestResponsePlan (
     @Json(name = "push")
     val push: CreateVaultMarketAlertPrefTestResponsePlan.Push,
 
-    @Json(name = "webhook")
-    val webhook: CreateVaultMarketAlertPrefTestResponsePlan.Webhook,
-
     @Json(name = "telegram")
     val telegram: CreateVaultMarketAlertPrefTestResponsePlan.Telegram,
+
+    @Json(name = "webhook")
+    val webhook: CreateVaultMarketAlertPrefTestResponsePlan.Webhook,
 
     @Json(name = "terminal")
     val terminal: CreateVaultMarketAlertPrefTestResponsePlan.Terminal
@@ -55,55 +55,55 @@ data class CreateVaultMarketAlertPrefTestResponsePlan (
     /**
      * 
      *
-     * Values: UNAVAILABLE,OFF,SEND,QUIET
+     * Values: OFF,UNAVAILABLE,SEND,QUIET
      */
     enum class Email(val value: kotlin.String) {
-        @Json(name = "unavailable") UNAVAILABLE("unavailable"),
         @Json(name = "off") OFF("off"),
+        @Json(name = "unavailable") UNAVAILABLE("unavailable"),
         @Json(name = "send") SEND("send"),
         @Json(name = "quiet") QUIET("quiet");
     }
     /**
      * 
      *
-     * Values: UNAVAILABLE,OFF,SEND,QUIET
+     * Values: OFF,UNAVAILABLE,SEND,QUIET
      */
     enum class Push(val value: kotlin.String) {
-        @Json(name = "unavailable") UNAVAILABLE("unavailable"),
         @Json(name = "off") OFF("off"),
+        @Json(name = "unavailable") UNAVAILABLE("unavailable"),
         @Json(name = "send") SEND("send"),
         @Json(name = "quiet") QUIET("quiet");
     }
     /**
      * 
      *
-     * Values: UNAVAILABLE,OFF,SEND,QUIET
-     */
-    enum class Webhook(val value: kotlin.String) {
-        @Json(name = "unavailable") UNAVAILABLE("unavailable"),
-        @Json(name = "off") OFF("off"),
-        @Json(name = "send") SEND("send"),
-        @Json(name = "quiet") QUIET("quiet");
-    }
-    /**
-     * 
-     *
-     * Values: UNAVAILABLE,OFF,SEND,QUIET
+     * Values: OFF,UNAVAILABLE,SEND,QUIET
      */
     enum class Telegram(val value: kotlin.String) {
-        @Json(name = "unavailable") UNAVAILABLE("unavailable"),
         @Json(name = "off") OFF("off"),
+        @Json(name = "unavailable") UNAVAILABLE("unavailable"),
         @Json(name = "send") SEND("send"),
         @Json(name = "quiet") QUIET("quiet");
     }
     /**
      * 
      *
-     * Values: UNAVAILABLE,OFF,SEND,QUIET
+     * Values: OFF,UNAVAILABLE,SEND,QUIET
+     */
+    enum class Webhook(val value: kotlin.String) {
+        @Json(name = "off") OFF("off"),
+        @Json(name = "unavailable") UNAVAILABLE("unavailable"),
+        @Json(name = "send") SEND("send"),
+        @Json(name = "quiet") QUIET("quiet");
+    }
+    /**
+     * 
+     *
+     * Values: OFF,UNAVAILABLE,SEND,QUIET
      */
     enum class Terminal(val value: kotlin.String) {
-        @Json(name = "unavailable") UNAVAILABLE("unavailable"),
         @Json(name = "off") OFF("off"),
+        @Json(name = "unavailable") UNAVAILABLE("unavailable"),
         @Json(name = "send") SEND("send"),
         @Json(name = "quiet") QUIET("quiet");
     }

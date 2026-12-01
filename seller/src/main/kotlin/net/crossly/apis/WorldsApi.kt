@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,25 +22,51 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.inventory.CreateInventoryCsvImportRequest
+import net.crossly.models.world.CreateWorldExperienceAccessRequest
 import net.crossly.models.world.CreateWorldExperienceAlertAckResponse
+import net.crossly.models.world.CreateWorldExperienceAnalyticQueryRequest
 import net.crossly.models.world.CreateWorldExperienceAnalyticQueryResponse
+import net.crossly.models.world.CreateWorldExperienceBanRequest
+import net.crossly.models.world.CreateWorldExperienceConfigRollbackRequest
+import net.crossly.models.world.CreateWorldExperienceEventRequest
+import net.crossly.models.world.CreateWorldExperienceExperimentRequest
+import net.crossly.models.world.CreateWorldExperienceExperimentShipRequest
+import net.crossly.models.world.CreateWorldExperienceJoinRequest
 import net.crossly.models.world.CreateWorldExperienceJoinResponse
+import net.crossly.models.world.CreateWorldExperienceLocalizationImportResponse
 import net.crossly.models.world.CreateWorldExperienceModerationAppealResponse
+import net.crossly.models.world.CreateWorldExperiencePlaceCheckRequest
 import net.crossly.models.world.CreateWorldExperiencePlaceCheckResponse
+import net.crossly.models.world.CreateWorldExperiencePlacePublishRequest
+import net.crossly.models.world.CreateWorldExperiencePlaceRequest
 import net.crossly.models.world.CreateWorldExperiencePlaceTestResponse
+import net.crossly.models.world.CreateWorldExperiencePlaceVersionRequest
+import net.crossly.models.world.CreateWorldExperiencePlaytesterRequest
 import net.crossly.models.world.CreateWorldExperiencePlaytesterResponse
+import net.crossly.models.world.CreateWorldExperiencePublishRolloutRequest
+import net.crossly.models.world.CreateWorldExperienceRequest
+import net.crossly.models.world.CreateWorldExperienceReservedServerRequest
 import net.crossly.models.world.CreateWorldExperienceReservedServerResponse
 import net.crossly.models.world.CreateWorldExperienceResponse
+import net.crossly.models.world.CreateWorldExperienceServerShutdownRequest
 import net.crossly.models.world.CreateWorldExperienceServerShutdownResponse
+import net.crossly.models.world.CreateWorldExperienceTransferRequestRequest
+import net.crossly.models.world.CreateWorldMatureVerifyRequest
 import net.crossly.models.world.CreateWorldMatureVerifyResponse
+import net.crossly.models.world.CreateWorldParentalAcceptRequest
+import net.crossly.models.world.CreateWorldParentalChildrenPinRequest
 import net.crossly.models.world.CreateWorldParentalChildrenPinResponse
-import net.crossly.models.world.CreateWorldParentalChildrenUnlinkResponse
+import net.crossly.models.world.CreateWorldParentalChildrenUnlinkRequest
 import net.crossly.models.world.CreateWorldParentalInviteResponse
+import net.crossly.models.world.CreateWorldRatingComputeRequest
 import net.crossly.models.world.CreateWorldRatingComputeResponse
 import net.crossly.models.world.CreateWorldReportResponse
 import net.crossly.models.dao.DeleteDaoProposalResponse
+import net.crossly.models.discord.DeleteDiscordResponse
 import net.crossly.models.spatial.DeleteSpatialSceneGrantResponse
 import net.crossly.models.world.DeleteWorldExperienceBanResponse
+import net.crossly.models.world.DeleteWorldExperienceRequest
 import net.crossly.models.world.DeleteWorldExperienceResponse
 import net.crossly.models.common.Error
 import net.crossly.models.world.GetWorldChartResponse
@@ -92,12 +118,32 @@ import net.crossly.models.world.ListWorldRegionsResponse
 import net.crossly.models.world.ListWorldShopListingsResponse
 import net.crossly.models.world.ListWorldTransferRequestsResponse
 import net.crossly.models.world.ListWorldTransparencyResponse
+import net.crossly.models.common.ReasonRequest2
+import net.crossly.models.brand.UpdateBrandDropListingRequest
+import net.crossly.models.world.UpdateWorldExperienceAccessLimitRequest
+import net.crossly.models.world.UpdateWorldExperienceAlertSettingRequest
+import net.crossly.models.world.UpdateWorldExperienceChatSettingRequest
+import net.crossly.models.world.UpdateWorldExperienceConfigRequest
+import net.crossly.models.world.UpdateWorldExperienceConfigValueRequest
+import net.crossly.models.world.UpdateWorldExperienceEventRequest
+import net.crossly.models.world.UpdateWorldExperienceExperimentRequest
+import net.crossly.models.world.UpdateWorldExperienceLocalizationRequest
 import net.crossly.models.world.UpdateWorldExperienceMaturityResponse
+import net.crossly.models.world.UpdateWorldExperiencePlaceDraftRequest
+import net.crossly.models.world.UpdateWorldExperiencePlaceVersionNoteRequest
 import net.crossly.models.world.UpdateWorldExperiencePlaceVersionNoteResponse
+import net.crossly.models.world.UpdateWorldExperiencePublishRequest
+import net.crossly.models.world.UpdateWorldExperienceRequest
 import net.crossly.models.world.UpdateWorldExperienceShowcaseResponse
+import net.crossly.models.world.UpdateWorldFavoriteRequest
+import net.crossly.models.world.UpdateWorldMatureRequest
+import net.crossly.models.world.UpdateWorldMePrefRequest
+import net.crossly.models.world.UpdateWorldParentalChildrenRequest
+import net.crossly.models.world.UpdateWorldVoteRequest
 import net.crossly.models.common.WorldExperienceConfigResponse
 import net.crossly.models.common.WorldExperienceEventResponse
 import net.crossly.models.common.WorldExperienceExperimentResponse
+import net.crossly.models.common.WorldExperienceLocalizationResponse
 import net.crossly.models.common.WorldExperiencePlaceResponse
 import net.crossly.models.common.WorldExperiencePlaceVersionResponse
 import net.crossly.models.common.WorldExperienceResponse
@@ -133,6 +179,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Create an experience with a start place (no version yet). Counts against the plan&#39;s experience limit.
     * 
+    * @param createWorldExperienceRequest  (optional)
     * @return CreateWorldExperienceResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -142,8 +189,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperience() : CreateWorldExperienceResponse {
-        val localVarResponse = createWorldExperienceWithHttpInfo()
+    fun createWorldExperience(createWorldExperienceRequest: CreateWorldExperienceRequest? = null) : CreateWorldExperienceResponse {
+        val localVarResponse = createWorldExperienceWithHttpInfo(createWorldExperienceRequest = createWorldExperienceRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperienceResponse
@@ -163,16 +210,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Create an experience with a start place (no version yet). Counts against the plan&#39;s experience limit.
     * 
+    * @param createWorldExperienceRequest  (optional)
     * @return ApiResponse<CreateWorldExperienceResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceWithHttpInfo() : ApiResponse<CreateWorldExperienceResponse?> {
-        val localVariableConfig = createWorldExperienceRequestConfig()
+    fun createWorldExperienceWithHttpInfo(createWorldExperienceRequest: CreateWorldExperienceRequest? = null) : ApiResponse<CreateWorldExperienceResponse?> {
+        val localVariableConfig = createWorldExperienceRequestConfig(createWorldExperienceRequest = createWorldExperienceRequest)
 
-        return request<Unit, CreateWorldExperienceResponse>(
+        return request<CreateWorldExperienceRequest, CreateWorldExperienceResponse>(
             localVariableConfig
         )
     }
@@ -180,12 +228,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createWorldExperience
     *
+    * @param createWorldExperienceRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceRequestConfig(createWorldExperienceRequest: CreateWorldExperienceRequest? = null) : RequestConfig<CreateWorldExperienceRequest> {
+        val localVariableBody = createWorldExperienceRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -201,6 +251,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Who can play: private, friends, unlisted or public (public/unlisted need a reviewed publish).
     * 
     * @param experienceId  
+    * @param createWorldExperienceAccessRequest  (optional)
     * @return WorldExperienceResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -210,8 +261,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceAccess(experienceId: kotlin.String) : WorldExperienceResponse {
-        val localVarResponse = createWorldExperienceAccessWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceAccess(experienceId: kotlin.String, createWorldExperienceAccessRequest: CreateWorldExperienceAccessRequest? = null) : WorldExperienceResponse {
+        val localVarResponse = createWorldExperienceAccessWithHttpInfo(experienceId = experienceId, createWorldExperienceAccessRequest = createWorldExperienceAccessRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceResponse
@@ -232,16 +283,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Who can play: private, friends, unlisted or public (public/unlisted need a reviewed publish).
     * 
     * @param experienceId  
+    * @param createWorldExperienceAccessRequest  (optional)
     * @return ApiResponse<WorldExperienceResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceAccessWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldExperienceResponse?> {
-        val localVariableConfig = createWorldExperienceAccessRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceAccessWithHttpInfo(experienceId: kotlin.String, createWorldExperienceAccessRequest: CreateWorldExperienceAccessRequest? = null) : ApiResponse<WorldExperienceResponse?> {
+        val localVariableConfig = createWorldExperienceAccessRequestConfig(experienceId = experienceId, createWorldExperienceAccessRequest = createWorldExperienceAccessRequest)
 
-        return request<Unit, WorldExperienceResponse>(
+        return request<CreateWorldExperienceAccessRequest, WorldExperienceResponse>(
             localVariableConfig
         )
     }
@@ -250,12 +302,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldExperienceAccess
     *
     * @param experienceId  
+    * @param createWorldExperienceAccessRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceAccessRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceAccessRequestConfig(experienceId: kotlin.String, createWorldExperienceAccessRequest: CreateWorldExperienceAccessRequest? = null) : RequestConfig<CreateWorldExperienceAccessRequest> {
+        val localVariableBody = createWorldExperienceAccessRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -344,6 +398,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Query one custom event over ≤ 31 days: count, sum, avg or players, by day or hour, optionally grouped by a field. Groups under 50 players are suppressed.
     * 
     * @param experienceId  
+    * @param createWorldExperienceAnalyticQueryRequest  (optional)
     * @return CreateWorldExperienceAnalyticQueryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -353,8 +408,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceAnalyticQuery(experienceId: kotlin.String) : CreateWorldExperienceAnalyticQueryResponse {
-        val localVarResponse = createWorldExperienceAnalyticQueryWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceAnalyticQuery(experienceId: kotlin.String, createWorldExperienceAnalyticQueryRequest: CreateWorldExperienceAnalyticQueryRequest? = null) : CreateWorldExperienceAnalyticQueryResponse {
+        val localVarResponse = createWorldExperienceAnalyticQueryWithHttpInfo(experienceId = experienceId, createWorldExperienceAnalyticQueryRequest = createWorldExperienceAnalyticQueryRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperienceAnalyticQueryResponse
@@ -375,16 +430,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Query one custom event over ≤ 31 days: count, sum, avg or players, by day or hour, optionally grouped by a field. Groups under 50 players are suppressed.
     * 
     * @param experienceId  
+    * @param createWorldExperienceAnalyticQueryRequest  (optional)
     * @return ApiResponse<CreateWorldExperienceAnalyticQueryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceAnalyticQueryWithHttpInfo(experienceId: kotlin.String) : ApiResponse<CreateWorldExperienceAnalyticQueryResponse?> {
-        val localVariableConfig = createWorldExperienceAnalyticQueryRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceAnalyticQueryWithHttpInfo(experienceId: kotlin.String, createWorldExperienceAnalyticQueryRequest: CreateWorldExperienceAnalyticQueryRequest? = null) : ApiResponse<CreateWorldExperienceAnalyticQueryResponse?> {
+        val localVariableConfig = createWorldExperienceAnalyticQueryRequestConfig(experienceId = experienceId, createWorldExperienceAnalyticQueryRequest = createWorldExperienceAnalyticQueryRequest)
 
-        return request<Unit, CreateWorldExperienceAnalyticQueryResponse>(
+        return request<CreateWorldExperienceAnalyticQueryRequest, CreateWorldExperienceAnalyticQueryResponse>(
             localVariableConfig
         )
     }
@@ -393,12 +449,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldExperienceAnalyticQuery
     *
     * @param experienceId  
+    * @param createWorldExperienceAnalyticQueryRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceAnalyticQueryRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceAnalyticQueryRequestConfig(experienceId: kotlin.String, createWorldExperienceAnalyticQueryRequest: CreateWorldExperienceAnalyticQueryRequest? = null) : RequestConfig<CreateWorldExperienceAnalyticQueryRequest> {
+        val localVariableBody = createWorldExperienceAnalyticQueryRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -484,6 +542,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Ban a player from your experience: { sub, duration (seconds, null &#x3D; permanent), reason, displayReason?, applyToAlts? }. Enforced at join and on every running server.
     * 
     * @param experienceId  
+    * @param createWorldExperienceBanRequest  (optional)
     * @return GetWorldExperienceBanResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -493,8 +552,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceBan(experienceId: kotlin.String) : GetWorldExperienceBanResponse {
-        val localVarResponse = createWorldExperienceBanWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceBan(experienceId: kotlin.String, createWorldExperienceBanRequest: CreateWorldExperienceBanRequest? = null) : GetWorldExperienceBanResponse {
+        val localVarResponse = createWorldExperienceBanWithHttpInfo(experienceId = experienceId, createWorldExperienceBanRequest = createWorldExperienceBanRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldExperienceBanResponse
@@ -515,16 +574,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Ban a player from your experience: { sub, duration (seconds, null &#x3D; permanent), reason, displayReason?, applyToAlts? }. Enforced at join and on every running server.
     * 
     * @param experienceId  
+    * @param createWorldExperienceBanRequest  (optional)
     * @return ApiResponse<GetWorldExperienceBanResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceBanWithHttpInfo(experienceId: kotlin.String) : ApiResponse<GetWorldExperienceBanResponse?> {
-        val localVariableConfig = createWorldExperienceBanRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceBanWithHttpInfo(experienceId: kotlin.String, createWorldExperienceBanRequest: CreateWorldExperienceBanRequest? = null) : ApiResponse<GetWorldExperienceBanResponse?> {
+        val localVariableConfig = createWorldExperienceBanRequestConfig(experienceId = experienceId, createWorldExperienceBanRequest = createWorldExperienceBanRequest)
 
-        return request<Unit, GetWorldExperienceBanResponse>(
+        return request<CreateWorldExperienceBanRequest, GetWorldExperienceBanResponse>(
             localVariableConfig
         )
     }
@@ -533,12 +593,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldExperienceBan
     *
     * @param experienceId  
+    * @param createWorldExperienceBanRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceBanRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceBanRequestConfig(experienceId: kotlin.String, createWorldExperienceBanRequest: CreateWorldExperienceBanRequest? = null) : RequestConfig<CreateWorldExperienceBanRequest> {
+        val localVariableBody = createWorldExperienceBanRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -624,6 +686,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Instant rollback: an earlier version becomes the newest one.
     * 
     * @param experienceId  
+    * @param createWorldExperienceConfigRollbackRequest  (optional)
     * @return WorldExperienceConfigResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -633,8 +696,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceConfigRollback(experienceId: kotlin.String) : WorldExperienceConfigResponse {
-        val localVarResponse = createWorldExperienceConfigRollbackWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceConfigRollback(experienceId: kotlin.String, createWorldExperienceConfigRollbackRequest: CreateWorldExperienceConfigRollbackRequest? = null) : WorldExperienceConfigResponse {
+        val localVarResponse = createWorldExperienceConfigRollbackWithHttpInfo(experienceId = experienceId, createWorldExperienceConfigRollbackRequest = createWorldExperienceConfigRollbackRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceConfigResponse
@@ -655,16 +718,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Instant rollback: an earlier version becomes the newest one.
     * 
     * @param experienceId  
+    * @param createWorldExperienceConfigRollbackRequest  (optional)
     * @return ApiResponse<WorldExperienceConfigResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceConfigRollbackWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldExperienceConfigResponse?> {
-        val localVariableConfig = createWorldExperienceConfigRollbackRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceConfigRollbackWithHttpInfo(experienceId: kotlin.String, createWorldExperienceConfigRollbackRequest: CreateWorldExperienceConfigRollbackRequest? = null) : ApiResponse<WorldExperienceConfigResponse?> {
+        val localVariableConfig = createWorldExperienceConfigRollbackRequestConfig(experienceId = experienceId, createWorldExperienceConfigRollbackRequest = createWorldExperienceConfigRollbackRequest)
 
-        return request<Unit, WorldExperienceConfigResponse>(
+        return request<CreateWorldExperienceConfigRollbackRequest, WorldExperienceConfigResponse>(
             localVariableConfig
         )
     }
@@ -673,12 +737,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldExperienceConfigRollback
     *
     * @param experienceId  
+    * @param createWorldExperienceConfigRollbackRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceConfigRollbackRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceConfigRollbackRequestConfig(experienceId: kotlin.String, createWorldExperienceConfigRollbackRequest: CreateWorldExperienceConfigRollbackRequest? = null) : RequestConfig<CreateWorldExperienceConfigRollbackRequest> {
+        val localVariableBody = createWorldExperienceConfigRollbackRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -694,6 +760,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Schedule a live event: start and end, config values while live, an optional Messaging topic the platform publishes to at start and end.
     * 
     * @param experienceId  
+    * @param createWorldExperienceEventRequest  (optional)
     * @return WorldExperienceEventResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -703,8 +770,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceEvent(experienceId: kotlin.String) : WorldExperienceEventResponse {
-        val localVarResponse = createWorldExperienceEventWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceEvent(experienceId: kotlin.String, createWorldExperienceEventRequest: CreateWorldExperienceEventRequest? = null) : WorldExperienceEventResponse {
+        val localVarResponse = createWorldExperienceEventWithHttpInfo(experienceId = experienceId, createWorldExperienceEventRequest = createWorldExperienceEventRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceEventResponse
@@ -725,16 +792,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Schedule a live event: start and end, config values while live, an optional Messaging topic the platform publishes to at start and end.
     * 
     * @param experienceId  
+    * @param createWorldExperienceEventRequest  (optional)
     * @return ApiResponse<WorldExperienceEventResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceEventWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldExperienceEventResponse?> {
-        val localVariableConfig = createWorldExperienceEventRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceEventWithHttpInfo(experienceId: kotlin.String, createWorldExperienceEventRequest: CreateWorldExperienceEventRequest? = null) : ApiResponse<WorldExperienceEventResponse?> {
+        val localVariableConfig = createWorldExperienceEventRequestConfig(experienceId = experienceId, createWorldExperienceEventRequest = createWorldExperienceEventRequest)
 
-        return request<Unit, WorldExperienceEventResponse>(
+        return request<CreateWorldExperienceEventRequest, WorldExperienceEventResponse>(
             localVariableConfig
         )
     }
@@ -743,12 +811,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldExperienceEvent
     *
     * @param experienceId  
+    * @param createWorldExperienceEventRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceEventRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceEventRequestConfig(experienceId: kotlin.String, createWorldExperienceEventRequest: CreateWorldExperienceEventRequest? = null) : RequestConfig<CreateWorldExperienceEventRequest> {
+        val localVariableBody = createWorldExperienceEventRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -837,6 +907,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Create a draft experiment: 2–5 variants of config values with traffic weights (+ holdout &#x3D; 100), targeting, a primary metric and guardrails, minimum 7 days.
     * 
     * @param experienceId  
+    * @param createWorldExperienceExperimentRequest  (optional)
     * @return WorldExperienceExperimentResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -846,8 +917,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceExperiment(experienceId: kotlin.String) : WorldExperienceExperimentResponse {
-        val localVarResponse = createWorldExperienceExperimentWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceExperiment(experienceId: kotlin.String, createWorldExperienceExperimentRequest: CreateWorldExperienceExperimentRequest? = null) : WorldExperienceExperimentResponse {
+        val localVarResponse = createWorldExperienceExperimentWithHttpInfo(experienceId = experienceId, createWorldExperienceExperimentRequest = createWorldExperienceExperimentRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceExperimentResponse
@@ -868,16 +939,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Create a draft experiment: 2–5 variants of config values with traffic weights (+ holdout &#x3D; 100), targeting, a primary metric and guardrails, minimum 7 days.
     * 
     * @param experienceId  
+    * @param createWorldExperienceExperimentRequest  (optional)
     * @return ApiResponse<WorldExperienceExperimentResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceExperimentWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldExperienceExperimentResponse?> {
-        val localVariableConfig = createWorldExperienceExperimentRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceExperimentWithHttpInfo(experienceId: kotlin.String, createWorldExperienceExperimentRequest: CreateWorldExperienceExperimentRequest? = null) : ApiResponse<WorldExperienceExperimentResponse?> {
+        val localVariableConfig = createWorldExperienceExperimentRequestConfig(experienceId = experienceId, createWorldExperienceExperimentRequest = createWorldExperienceExperimentRequest)
 
-        return request<Unit, WorldExperienceExperimentResponse>(
+        return request<CreateWorldExperienceExperimentRequest, WorldExperienceExperimentResponse>(
             localVariableConfig
         )
     }
@@ -886,12 +958,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldExperienceExperiment
     *
     * @param experienceId  
+    * @param createWorldExperienceExperimentRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceExperimentRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceExperimentRequestConfig(experienceId: kotlin.String, createWorldExperienceExperimentRequest: CreateWorldExperienceExperimentRequest? = null) : RequestConfig<CreateWorldExperienceExperimentRequest> {
+        val localVariableBody = createWorldExperienceExperimentRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -908,6 +982,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param experimentId  
+    * @param createWorldExperienceExperimentShipRequest  (optional)
     * @return WorldExperienceExperimentResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -917,8 +992,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceExperimentShip(experienceId: kotlin.String, experimentId: kotlin.String) : WorldExperienceExperimentResponse {
-        val localVarResponse = createWorldExperienceExperimentShipWithHttpInfo(experienceId = experienceId, experimentId = experimentId)
+    fun createWorldExperienceExperimentShip(experienceId: kotlin.String, experimentId: kotlin.String, createWorldExperienceExperimentShipRequest: CreateWorldExperienceExperimentShipRequest? = null) : WorldExperienceExperimentResponse {
+        val localVarResponse = createWorldExperienceExperimentShipWithHttpInfo(experienceId = experienceId, experimentId = experimentId, createWorldExperienceExperimentShipRequest = createWorldExperienceExperimentShipRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceExperimentResponse
@@ -940,16 +1015,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param experimentId  
+    * @param createWorldExperienceExperimentShipRequest  (optional)
     * @return ApiResponse<WorldExperienceExperimentResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceExperimentShipWithHttpInfo(experienceId: kotlin.String, experimentId: kotlin.String) : ApiResponse<WorldExperienceExperimentResponse?> {
-        val localVariableConfig = createWorldExperienceExperimentShipRequestConfig(experienceId = experienceId, experimentId = experimentId)
+    fun createWorldExperienceExperimentShipWithHttpInfo(experienceId: kotlin.String, experimentId: kotlin.String, createWorldExperienceExperimentShipRequest: CreateWorldExperienceExperimentShipRequest? = null) : ApiResponse<WorldExperienceExperimentResponse?> {
+        val localVariableConfig = createWorldExperienceExperimentShipRequestConfig(experienceId = experienceId, experimentId = experimentId, createWorldExperienceExperimentShipRequest = createWorldExperienceExperimentShipRequest)
 
-        return request<Unit, WorldExperienceExperimentResponse>(
+        return request<CreateWorldExperienceExperimentShipRequest, WorldExperienceExperimentResponse>(
             localVariableConfig
         )
     }
@@ -959,12 +1035,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param experimentId  
+    * @param createWorldExperienceExperimentShipRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceExperimentShipRequestConfig(experienceId: kotlin.String, experimentId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceExperimentShipRequestConfig(experienceId: kotlin.String, experimentId: kotlin.String, createWorldExperienceExperimentShipRequest: CreateWorldExperienceExperimentShipRequest? = null) : RequestConfig<CreateWorldExperienceExperimentShipRequest> {
+        val localVariableBody = createWorldExperienceExperimentShipRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1054,6 +1132,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param experimentId  
+    * @param reasonRequest2  (optional)
     * @return WorldExperienceExperimentResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1063,8 +1142,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceExperimentStop(experienceId: kotlin.String, experimentId: kotlin.String) : WorldExperienceExperimentResponse {
-        val localVarResponse = createWorldExperienceExperimentStopWithHttpInfo(experienceId = experienceId, experimentId = experimentId)
+    fun createWorldExperienceExperimentStop(experienceId: kotlin.String, experimentId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : WorldExperienceExperimentResponse {
+        val localVarResponse = createWorldExperienceExperimentStopWithHttpInfo(experienceId = experienceId, experimentId = experimentId, reasonRequest2 = reasonRequest2)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceExperimentResponse
@@ -1086,16 +1165,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param experimentId  
+    * @param reasonRequest2  (optional)
     * @return ApiResponse<WorldExperienceExperimentResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceExperimentStopWithHttpInfo(experienceId: kotlin.String, experimentId: kotlin.String) : ApiResponse<WorldExperienceExperimentResponse?> {
-        val localVariableConfig = createWorldExperienceExperimentStopRequestConfig(experienceId = experienceId, experimentId = experimentId)
+    fun createWorldExperienceExperimentStopWithHttpInfo(experienceId: kotlin.String, experimentId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : ApiResponse<WorldExperienceExperimentResponse?> {
+        val localVariableConfig = createWorldExperienceExperimentStopRequestConfig(experienceId = experienceId, experimentId = experimentId, reasonRequest2 = reasonRequest2)
 
-        return request<Unit, WorldExperienceExperimentResponse>(
+        return request<ReasonRequest2, WorldExperienceExperimentResponse>(
             localVariableConfig
         )
     }
@@ -1105,12 +1185,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param experimentId  
+    * @param reasonRequest2  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceExperimentStopRequestConfig(experienceId: kotlin.String, experimentId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceExperimentStopRequestConfig(experienceId: kotlin.String, experimentId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : RequestConfig<ReasonRequest2> {
+        val localVariableBody = reasonRequest2
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1126,6 +1208,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Join as the token&#39;s owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
     * 
     * @param experienceId  
+    * @param createWorldExperienceJoinRequest  (optional)
     * @return CreateWorldExperienceJoinResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1135,8 +1218,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceJoin(experienceId: kotlin.String) : CreateWorldExperienceJoinResponse {
-        val localVarResponse = createWorldExperienceJoinWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceJoin(experienceId: kotlin.String, createWorldExperienceJoinRequest: CreateWorldExperienceJoinRequest? = null) : CreateWorldExperienceJoinResponse {
+        val localVarResponse = createWorldExperienceJoinWithHttpInfo(experienceId = experienceId, createWorldExperienceJoinRequest = createWorldExperienceJoinRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperienceJoinResponse
@@ -1157,16 +1240,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Join as the token&#39;s owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
     * 
     * @param experienceId  
+    * @param createWorldExperienceJoinRequest  (optional)
     * @return ApiResponse<CreateWorldExperienceJoinResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceJoinWithHttpInfo(experienceId: kotlin.String) : ApiResponse<CreateWorldExperienceJoinResponse?> {
-        val localVariableConfig = createWorldExperienceJoinRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceJoinWithHttpInfo(experienceId: kotlin.String, createWorldExperienceJoinRequest: CreateWorldExperienceJoinRequest? = null) : ApiResponse<CreateWorldExperienceJoinResponse?> {
+        val localVariableConfig = createWorldExperienceJoinRequestConfig(experienceId = experienceId, createWorldExperienceJoinRequest = createWorldExperienceJoinRequest)
 
-        return request<Unit, CreateWorldExperienceJoinResponse>(
+        return request<CreateWorldExperienceJoinRequest, CreateWorldExperienceJoinResponse>(
             localVariableConfig
         )
     }
@@ -1175,17 +1259,93 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldExperienceJoin
     *
     * @param experienceId  
+    * @param createWorldExperienceJoinRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceJoinRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceJoinRequestConfig(experienceId: kotlin.String, createWorldExperienceJoinRequest: CreateWorldExperienceJoinRequest? = null) : RequestConfig<CreateWorldExperienceJoinRequest> {
+        val localVariableBody = createWorldExperienceJoinRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/worlds/experiences/{experienceId}/join".replace("{"+"experienceId"+"}", "$experienceId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Import a sheet: { csv } with a \&quot;key\&quot; column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
+    * 
+    * @param experienceId  
+    * @param createInventoryCsvImportRequest  (optional)
+    * @return CreateWorldExperienceLocalizationImportResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createWorldExperienceLocalizationImport(experienceId: kotlin.String, createInventoryCsvImportRequest: CreateInventoryCsvImportRequest? = null) : CreateWorldExperienceLocalizationImportResponse {
+        val localVarResponse = createWorldExperienceLocalizationImportWithHttpInfo(experienceId = experienceId, createInventoryCsvImportRequest = createInventoryCsvImportRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperienceLocalizationImportResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Import a sheet: { csv } with a \&quot;key\&quot; column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
+    * 
+    * @param experienceId  
+    * @param createInventoryCsvImportRequest  (optional)
+    * @return ApiResponse<CreateWorldExperienceLocalizationImportResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createWorldExperienceLocalizationImportWithHttpInfo(experienceId: kotlin.String, createInventoryCsvImportRequest: CreateInventoryCsvImportRequest? = null) : ApiResponse<CreateWorldExperienceLocalizationImportResponse?> {
+        val localVariableConfig = createWorldExperienceLocalizationImportRequestConfig(experienceId = experienceId, createInventoryCsvImportRequest = createInventoryCsvImportRequest)
+
+        return request<CreateInventoryCsvImportRequest, CreateWorldExperienceLocalizationImportResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createWorldExperienceLocalizationImport
+    *
+    * @param experienceId  
+    * @param createInventoryCsvImportRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createWorldExperienceLocalizationImportRequestConfig(experienceId: kotlin.String, createInventoryCsvImportRequest: CreateInventoryCsvImportRequest? = null) : RequestConfig<CreateInventoryCsvImportRequest> {
+        val localVariableBody = createInventoryCsvImportRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/worlds/experiences/{experienceId}/localization/import".replace("{"+"experienceId"+"}", "$experienceId"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1336,6 +1496,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Add a place (at most 10 per experience in P1).
     * 
     * @param experienceId  
+    * @param createWorldExperiencePlaceRequest  (optional)
     * @return WorldExperiencePlaceResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1345,8 +1506,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperiencePlace(experienceId: kotlin.String) : WorldExperiencePlaceResponse {
-        val localVarResponse = createWorldExperiencePlaceWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperiencePlace(experienceId: kotlin.String, createWorldExperiencePlaceRequest: CreateWorldExperiencePlaceRequest? = null) : WorldExperiencePlaceResponse {
+        val localVarResponse = createWorldExperiencePlaceWithHttpInfo(experienceId = experienceId, createWorldExperiencePlaceRequest = createWorldExperiencePlaceRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperiencePlaceResponse
@@ -1367,16 +1528,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Add a place (at most 10 per experience in P1).
     * 
     * @param experienceId  
+    * @param createWorldExperiencePlaceRequest  (optional)
     * @return ApiResponse<WorldExperiencePlaceResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperiencePlaceWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldExperiencePlaceResponse?> {
-        val localVariableConfig = createWorldExperiencePlaceRequestConfig(experienceId = experienceId)
+    fun createWorldExperiencePlaceWithHttpInfo(experienceId: kotlin.String, createWorldExperiencePlaceRequest: CreateWorldExperiencePlaceRequest? = null) : ApiResponse<WorldExperiencePlaceResponse?> {
+        val localVariableConfig = createWorldExperiencePlaceRequestConfig(experienceId = experienceId, createWorldExperiencePlaceRequest = createWorldExperiencePlaceRequest)
 
-        return request<Unit, WorldExperiencePlaceResponse>(
+        return request<CreateWorldExperiencePlaceRequest, WorldExperiencePlaceResponse>(
             localVariableConfig
         )
     }
@@ -1385,12 +1547,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldExperiencePlace
     *
     * @param experienceId  
+    * @param createWorldExperiencePlaceRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperiencePlaceRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperiencePlaceRequestConfig(experienceId: kotlin.String, createWorldExperiencePlaceRequest: CreateWorldExperiencePlaceRequest? = null) : RequestConfig<CreateWorldExperiencePlaceRequest> {
+        val localVariableBody = createWorldExperiencePlaceRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1407,6 +1571,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlaceCheckRequest  (optional)
     * @return CreateWorldExperiencePlaceCheckResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1416,8 +1581,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperiencePlaceCheck(experienceId: kotlin.String, placeId: kotlin.String) : CreateWorldExperiencePlaceCheckResponse {
-        val localVarResponse = createWorldExperiencePlaceCheckWithHttpInfo(experienceId = experienceId, placeId = placeId)
+    fun createWorldExperiencePlaceCheck(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlaceCheckRequest: CreateWorldExperiencePlaceCheckRequest? = null) : CreateWorldExperiencePlaceCheckResponse {
+        val localVarResponse = createWorldExperiencePlaceCheckWithHttpInfo(experienceId = experienceId, placeId = placeId, createWorldExperiencePlaceCheckRequest = createWorldExperiencePlaceCheckRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperiencePlaceCheckResponse
@@ -1439,16 +1604,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlaceCheckRequest  (optional)
     * @return ApiResponse<CreateWorldExperiencePlaceCheckResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperiencePlaceCheckWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String) : ApiResponse<CreateWorldExperiencePlaceCheckResponse?> {
-        val localVariableConfig = createWorldExperiencePlaceCheckRequestConfig(experienceId = experienceId, placeId = placeId)
+    fun createWorldExperiencePlaceCheckWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlaceCheckRequest: CreateWorldExperiencePlaceCheckRequest? = null) : ApiResponse<CreateWorldExperiencePlaceCheckResponse?> {
+        val localVariableConfig = createWorldExperiencePlaceCheckRequestConfig(experienceId = experienceId, placeId = placeId, createWorldExperiencePlaceCheckRequest = createWorldExperiencePlaceCheckRequest)
 
-        return request<Unit, CreateWorldExperiencePlaceCheckResponse>(
+        return request<CreateWorldExperiencePlaceCheckRequest, CreateWorldExperiencePlaceCheckResponse>(
             localVariableConfig
         )
     }
@@ -1458,12 +1624,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlaceCheckRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperiencePlaceCheckRequestConfig(experienceId: kotlin.String, placeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperiencePlaceCheckRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlaceCheckRequest: CreateWorldExperiencePlaceCheckRequest? = null) : RequestConfig<CreateWorldExperiencePlaceCheckRequest> {
+        val localVariableBody = createWorldExperiencePlaceCheckRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1480,6 +1648,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlacePublishRequest  (optional)
     * @return WorldExperienceResponse2
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1489,8 +1658,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperiencePlacePublish(experienceId: kotlin.String, placeId: kotlin.String) : WorldExperienceResponse2 {
-        val localVarResponse = createWorldExperiencePlacePublishWithHttpInfo(experienceId = experienceId, placeId = placeId)
+    fun createWorldExperiencePlacePublish(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlacePublishRequest: CreateWorldExperiencePlacePublishRequest? = null) : WorldExperienceResponse2 {
+        val localVarResponse = createWorldExperiencePlacePublishWithHttpInfo(experienceId = experienceId, placeId = placeId, createWorldExperiencePlacePublishRequest = createWorldExperiencePlacePublishRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceResponse2
@@ -1512,16 +1681,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlacePublishRequest  (optional)
     * @return ApiResponse<WorldExperienceResponse2?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperiencePlacePublishWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String) : ApiResponse<WorldExperienceResponse2?> {
-        val localVariableConfig = createWorldExperiencePlacePublishRequestConfig(experienceId = experienceId, placeId = placeId)
+    fun createWorldExperiencePlacePublishWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlacePublishRequest: CreateWorldExperiencePlacePublishRequest? = null) : ApiResponse<WorldExperienceResponse2?> {
+        val localVariableConfig = createWorldExperiencePlacePublishRequestConfig(experienceId = experienceId, placeId = placeId, createWorldExperiencePlacePublishRequest = createWorldExperiencePlacePublishRequest)
 
-        return request<Unit, WorldExperienceResponse2>(
+        return request<CreateWorldExperiencePlacePublishRequest, WorldExperienceResponse2>(
             localVariableConfig
         )
     }
@@ -1531,12 +1701,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlacePublishRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperiencePlacePublishRequestConfig(experienceId: kotlin.String, placeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperiencePlacePublishRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlacePublishRequest: CreateWorldExperiencePlacePublishRequest? = null) : RequestConfig<CreateWorldExperiencePlacePublishRequest> {
+        val localVariableBody = createWorldExperiencePlacePublishRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1699,6 +1871,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlaceVersionRequest  (optional)
     * @return WorldExperiencePlaceVersionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1708,8 +1881,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperiencePlaceVersion(experienceId: kotlin.String, placeId: kotlin.String) : WorldExperiencePlaceVersionResponse {
-        val localVarResponse = createWorldExperiencePlaceVersionWithHttpInfo(experienceId = experienceId, placeId = placeId)
+    fun createWorldExperiencePlaceVersion(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlaceVersionRequest: CreateWorldExperiencePlaceVersionRequest? = null) : WorldExperiencePlaceVersionResponse {
+        val localVarResponse = createWorldExperiencePlaceVersionWithHttpInfo(experienceId = experienceId, placeId = placeId, createWorldExperiencePlaceVersionRequest = createWorldExperiencePlaceVersionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperiencePlaceVersionResponse
@@ -1731,16 +1904,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlaceVersionRequest  (optional)
     * @return ApiResponse<WorldExperiencePlaceVersionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperiencePlaceVersionWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String) : ApiResponse<WorldExperiencePlaceVersionResponse?> {
-        val localVariableConfig = createWorldExperiencePlaceVersionRequestConfig(experienceId = experienceId, placeId = placeId)
+    fun createWorldExperiencePlaceVersionWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlaceVersionRequest: CreateWorldExperiencePlaceVersionRequest? = null) : ApiResponse<WorldExperiencePlaceVersionResponse?> {
+        val localVariableConfig = createWorldExperiencePlaceVersionRequestConfig(experienceId = experienceId, placeId = placeId, createWorldExperiencePlaceVersionRequest = createWorldExperiencePlaceVersionRequest)
 
-        return request<Unit, WorldExperiencePlaceVersionResponse>(
+        return request<CreateWorldExperiencePlaceVersionRequest, WorldExperiencePlaceVersionResponse>(
             localVariableConfig
         )
     }
@@ -1750,12 +1924,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlaceVersionRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperiencePlaceVersionRequestConfig(experienceId: kotlin.String, placeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperiencePlaceVersionRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlaceVersionRequest: CreateWorldExperiencePlaceVersionRequest? = null) : RequestConfig<CreateWorldExperiencePlaceVersionRequest> {
+        val localVariableBody = createWorldExperiencePlaceVersionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1923,6 +2099,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Add a playtester by Crossly handle (max 200 per game).
     * 
     * @param experienceId  
+    * @param createWorldExperiencePlaytesterRequest  (optional)
     * @return CreateWorldExperiencePlaytesterResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1932,8 +2109,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperiencePlaytester(experienceId: kotlin.String) : CreateWorldExperiencePlaytesterResponse {
-        val localVarResponse = createWorldExperiencePlaytesterWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperiencePlaytester(experienceId: kotlin.String, createWorldExperiencePlaytesterRequest: CreateWorldExperiencePlaytesterRequest? = null) : CreateWorldExperiencePlaytesterResponse {
+        val localVarResponse = createWorldExperiencePlaytesterWithHttpInfo(experienceId = experienceId, createWorldExperiencePlaytesterRequest = createWorldExperiencePlaytesterRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperiencePlaytesterResponse
@@ -1954,16 +2131,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Add a playtester by Crossly handle (max 200 per game).
     * 
     * @param experienceId  
+    * @param createWorldExperiencePlaytesterRequest  (optional)
     * @return ApiResponse<CreateWorldExperiencePlaytesterResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperiencePlaytesterWithHttpInfo(experienceId: kotlin.String) : ApiResponse<CreateWorldExperiencePlaytesterResponse?> {
-        val localVariableConfig = createWorldExperiencePlaytesterRequestConfig(experienceId = experienceId)
+    fun createWorldExperiencePlaytesterWithHttpInfo(experienceId: kotlin.String, createWorldExperiencePlaytesterRequest: CreateWorldExperiencePlaytesterRequest? = null) : ApiResponse<CreateWorldExperiencePlaytesterResponse?> {
+        val localVariableConfig = createWorldExperiencePlaytesterRequestConfig(experienceId = experienceId, createWorldExperiencePlaytesterRequest = createWorldExperiencePlaytesterRequest)
 
-        return request<Unit, CreateWorldExperiencePlaytesterResponse>(
+        return request<CreateWorldExperiencePlaytesterRequest, CreateWorldExperiencePlaytesterResponse>(
             localVariableConfig
         )
     }
@@ -1972,12 +2150,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldExperiencePlaytester
     *
     * @param experienceId  
+    * @param createWorldExperiencePlaytesterRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperiencePlaytesterRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperiencePlaytesterRequestConfig(experienceId: kotlin.String, createWorldExperiencePlaytesterRequest: CreateWorldExperiencePlaytesterRequest? = null) : RequestConfig<CreateWorldExperiencePlaytesterRequest> {
+        val localVariableBody = createWorldExperiencePlaytesterRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2067,6 +2247,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param requestId  
+    * @param reasonRequest2  (optional)
     * @return WorldExperienceResponse2
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2076,8 +2257,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperiencePublishHalt(experienceId: kotlin.String, requestId: kotlin.String) : WorldExperienceResponse2 {
-        val localVarResponse = createWorldExperiencePublishHaltWithHttpInfo(experienceId = experienceId, requestId = requestId)
+    fun createWorldExperiencePublishHalt(experienceId: kotlin.String, requestId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : WorldExperienceResponse2 {
+        val localVarResponse = createWorldExperiencePublishHaltWithHttpInfo(experienceId = experienceId, requestId = requestId, reasonRequest2 = reasonRequest2)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceResponse2
@@ -2099,16 +2280,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param requestId  
+    * @param reasonRequest2  (optional)
     * @return ApiResponse<WorldExperienceResponse2?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperiencePublishHaltWithHttpInfo(experienceId: kotlin.String, requestId: kotlin.String) : ApiResponse<WorldExperienceResponse2?> {
-        val localVariableConfig = createWorldExperiencePublishHaltRequestConfig(experienceId = experienceId, requestId = requestId)
+    fun createWorldExperiencePublishHaltWithHttpInfo(experienceId: kotlin.String, requestId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : ApiResponse<WorldExperienceResponse2?> {
+        val localVariableConfig = createWorldExperiencePublishHaltRequestConfig(experienceId = experienceId, requestId = requestId, reasonRequest2 = reasonRequest2)
 
-        return request<Unit, WorldExperienceResponse2>(
+        return request<ReasonRequest2, WorldExperienceResponse2>(
             localVariableConfig
         )
     }
@@ -2118,12 +2300,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param requestId  
+    * @param reasonRequest2  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperiencePublishHaltRequestConfig(experienceId: kotlin.String, requestId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperiencePublishHaltRequestConfig(experienceId: kotlin.String, requestId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : RequestConfig<ReasonRequest2> {
+        val localVariableBody = reasonRequest2
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2140,6 +2324,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param requestId  
+    * @param createWorldExperiencePublishRolloutRequest  (optional)
     * @return WorldExperienceResponse2
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2149,8 +2334,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperiencePublishRollout(experienceId: kotlin.String, requestId: kotlin.String) : WorldExperienceResponse2 {
-        val localVarResponse = createWorldExperiencePublishRolloutWithHttpInfo(experienceId = experienceId, requestId = requestId)
+    fun createWorldExperiencePublishRollout(experienceId: kotlin.String, requestId: kotlin.String, createWorldExperiencePublishRolloutRequest: CreateWorldExperiencePublishRolloutRequest? = null) : WorldExperienceResponse2 {
+        val localVarResponse = createWorldExperiencePublishRolloutWithHttpInfo(experienceId = experienceId, requestId = requestId, createWorldExperiencePublishRolloutRequest = createWorldExperiencePublishRolloutRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceResponse2
@@ -2172,16 +2357,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param requestId  
+    * @param createWorldExperiencePublishRolloutRequest  (optional)
     * @return ApiResponse<WorldExperienceResponse2?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperiencePublishRolloutWithHttpInfo(experienceId: kotlin.String, requestId: kotlin.String) : ApiResponse<WorldExperienceResponse2?> {
-        val localVariableConfig = createWorldExperiencePublishRolloutRequestConfig(experienceId = experienceId, requestId = requestId)
+    fun createWorldExperiencePublishRolloutWithHttpInfo(experienceId: kotlin.String, requestId: kotlin.String, createWorldExperiencePublishRolloutRequest: CreateWorldExperiencePublishRolloutRequest? = null) : ApiResponse<WorldExperienceResponse2?> {
+        val localVariableConfig = createWorldExperiencePublishRolloutRequestConfig(experienceId = experienceId, requestId = requestId, createWorldExperiencePublishRolloutRequest = createWorldExperiencePublishRolloutRequest)
 
-        return request<Unit, WorldExperienceResponse2>(
+        return request<CreateWorldExperiencePublishRolloutRequest, WorldExperienceResponse2>(
             localVariableConfig
         )
     }
@@ -2191,12 +2377,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param requestId  
+    * @param createWorldExperiencePublishRolloutRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperiencePublishRolloutRequestConfig(experienceId: kotlin.String, requestId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperiencePublishRolloutRequestConfig(experienceId: kotlin.String, requestId: kotlin.String, createWorldExperiencePublishRolloutRequest: CreateWorldExperiencePublishRolloutRequest? = null) : RequestConfig<CreateWorldExperiencePublishRolloutRequest> {
+        val localVariableBody = createWorldExperiencePublishRolloutRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2285,6 +2473,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * An access code for a reserved server of a place (teleports, matches, tournaments). The code is shown once.
     * 
     * @param experienceId  
+    * @param createWorldExperienceReservedServerRequest  (optional)
     * @return CreateWorldExperienceReservedServerResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2294,8 +2483,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceReservedServer(experienceId: kotlin.String) : CreateWorldExperienceReservedServerResponse {
-        val localVarResponse = createWorldExperienceReservedServerWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceReservedServer(experienceId: kotlin.String, createWorldExperienceReservedServerRequest: CreateWorldExperienceReservedServerRequest? = null) : CreateWorldExperienceReservedServerResponse {
+        val localVarResponse = createWorldExperienceReservedServerWithHttpInfo(experienceId = experienceId, createWorldExperienceReservedServerRequest = createWorldExperienceReservedServerRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperienceReservedServerResponse
@@ -2316,16 +2505,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * An access code for a reserved server of a place (teleports, matches, tournaments). The code is shown once.
     * 
     * @param experienceId  
+    * @param createWorldExperienceReservedServerRequest  (optional)
     * @return ApiResponse<CreateWorldExperienceReservedServerResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceReservedServerWithHttpInfo(experienceId: kotlin.String) : ApiResponse<CreateWorldExperienceReservedServerResponse?> {
-        val localVariableConfig = createWorldExperienceReservedServerRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceReservedServerWithHttpInfo(experienceId: kotlin.String, createWorldExperienceReservedServerRequest: CreateWorldExperienceReservedServerRequest? = null) : ApiResponse<CreateWorldExperienceReservedServerResponse?> {
+        val localVariableConfig = createWorldExperienceReservedServerRequestConfig(experienceId = experienceId, createWorldExperienceReservedServerRequest = createWorldExperienceReservedServerRequest)
 
-        return request<Unit, CreateWorldExperienceReservedServerResponse>(
+        return request<CreateWorldExperienceReservedServerRequest, CreateWorldExperienceReservedServerResponse>(
             localVariableConfig
         )
     }
@@ -2334,12 +2524,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldExperienceReservedServer
     *
     * @param experienceId  
+    * @param createWorldExperienceReservedServerRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceReservedServerRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceReservedServerRequestConfig(experienceId: kotlin.String, createWorldExperienceReservedServerRequest: CreateWorldExperienceReservedServerRequest? = null) : RequestConfig<CreateWorldExperienceReservedServerRequest> {
+        val localVariableBody = createWorldExperienceReservedServerRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2425,6 +2617,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Shut down servers: mode soft (default) teleports players to fresh servers of the current version first; hard stops now. scope all | outdated (only servers not on a served version).
     * 
     * @param experienceId  
+    * @param createWorldExperienceServerShutdownRequest  (optional)
     * @return CreateWorldExperienceServerShutdownResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2434,8 +2627,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceServerShutdown(experienceId: kotlin.String) : CreateWorldExperienceServerShutdownResponse {
-        val localVarResponse = createWorldExperienceServerShutdownWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceServerShutdown(experienceId: kotlin.String, createWorldExperienceServerShutdownRequest: CreateWorldExperienceServerShutdownRequest? = null) : CreateWorldExperienceServerShutdownResponse {
+        val localVarResponse = createWorldExperienceServerShutdownWithHttpInfo(experienceId = experienceId, createWorldExperienceServerShutdownRequest = createWorldExperienceServerShutdownRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperienceServerShutdownResponse
@@ -2456,16 +2649,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Shut down servers: mode soft (default) teleports players to fresh servers of the current version first; hard stops now. scope all | outdated (only servers not on a served version).
     * 
     * @param experienceId  
+    * @param createWorldExperienceServerShutdownRequest  (optional)
     * @return ApiResponse<CreateWorldExperienceServerShutdownResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceServerShutdownWithHttpInfo(experienceId: kotlin.String) : ApiResponse<CreateWorldExperienceServerShutdownResponse?> {
-        val localVariableConfig = createWorldExperienceServerShutdownRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceServerShutdownWithHttpInfo(experienceId: kotlin.String, createWorldExperienceServerShutdownRequest: CreateWorldExperienceServerShutdownRequest? = null) : ApiResponse<CreateWorldExperienceServerShutdownResponse?> {
+        val localVariableConfig = createWorldExperienceServerShutdownRequestConfig(experienceId = experienceId, createWorldExperienceServerShutdownRequest = createWorldExperienceServerShutdownRequest)
 
-        return request<Unit, CreateWorldExperienceServerShutdownResponse>(
+        return request<CreateWorldExperienceServerShutdownRequest, CreateWorldExperienceServerShutdownResponse>(
             localVariableConfig
         )
     }
@@ -2474,12 +2668,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldExperienceServerShutdown
     *
     * @param experienceId  
+    * @param createWorldExperienceServerShutdownRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceServerShutdownRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceServerShutdownRequestConfig(experienceId: kotlin.String, createWorldExperienceServerShutdownRequest: CreateWorldExperienceServerShutdownRequest? = null) : RequestConfig<CreateWorldExperienceServerShutdownRequest> {
+        val localVariableBody = createWorldExperienceServerShutdownRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2495,6 +2691,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Ask another Crossly account (handle or email) to take over a 3D game you own. One waiting request per game; it expires after 14 days.
     * 
     * @param experienceId  
+    * @param createWorldExperienceTransferRequestRequest  (optional)
     * @return WorldResponse2
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2504,8 +2701,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceTransferRequest(experienceId: kotlin.String) : WorldResponse2 {
-        val localVarResponse = createWorldExperienceTransferRequestWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceTransferRequest(experienceId: kotlin.String, createWorldExperienceTransferRequestRequest: CreateWorldExperienceTransferRequestRequest? = null) : WorldResponse2 {
+        val localVarResponse = createWorldExperienceTransferRequestWithHttpInfo(experienceId = experienceId, createWorldExperienceTransferRequestRequest = createWorldExperienceTransferRequestRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldResponse2
@@ -2526,16 +2723,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Ask another Crossly account (handle or email) to take over a 3D game you own. One waiting request per game; it expires after 14 days.
     * 
     * @param experienceId  
+    * @param createWorldExperienceTransferRequestRequest  (optional)
     * @return ApiResponse<WorldResponse2?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceTransferRequestWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldResponse2?> {
-        val localVariableConfig = createWorldExperienceTransferRequestRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceTransferRequestWithHttpInfo(experienceId: kotlin.String, createWorldExperienceTransferRequestRequest: CreateWorldExperienceTransferRequestRequest? = null) : ApiResponse<WorldResponse2?> {
+        val localVariableConfig = createWorldExperienceTransferRequestRequestConfig(experienceId = experienceId, createWorldExperienceTransferRequestRequest = createWorldExperienceTransferRequestRequest)
 
-        return request<Unit, WorldResponse2>(
+        return request<CreateWorldExperienceTransferRequestRequest, WorldResponse2>(
             localVariableConfig
         )
     }
@@ -2544,12 +2742,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldExperienceTransferRequest
     *
     * @param experienceId  
+    * @param createWorldExperienceTransferRequestRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceTransferRequestRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceTransferRequestRequestConfig(experienceId: kotlin.String, createWorldExperienceTransferRequestRequest: CreateWorldExperienceTransferRequestRequest? = null) : RequestConfig<CreateWorldExperienceTransferRequestRequest> {
+        val localVariableBody = createWorldExperienceTransferRequestRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2564,6 +2764,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Start the ID check Mature needs (Stripe Identity: photo ID + selfie; the date of birth is read off the ID). Returns a hosted URL and client secret, or alreadyVerified.
     * 
+    * @param createWorldMatureVerifyRequest  (optional)
     * @return CreateWorldMatureVerifyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2573,8 +2774,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldMatureVerify() : CreateWorldMatureVerifyResponse {
-        val localVarResponse = createWorldMatureVerifyWithHttpInfo()
+    fun createWorldMatureVerify(createWorldMatureVerifyRequest: CreateWorldMatureVerifyRequest? = null) : CreateWorldMatureVerifyResponse {
+        val localVarResponse = createWorldMatureVerifyWithHttpInfo(createWorldMatureVerifyRequest = createWorldMatureVerifyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldMatureVerifyResponse
@@ -2594,16 +2795,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Start the ID check Mature needs (Stripe Identity: photo ID + selfie; the date of birth is read off the ID). Returns a hosted URL and client secret, or alreadyVerified.
     * 
+    * @param createWorldMatureVerifyRequest  (optional)
     * @return ApiResponse<CreateWorldMatureVerifyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldMatureVerifyWithHttpInfo() : ApiResponse<CreateWorldMatureVerifyResponse?> {
-        val localVariableConfig = createWorldMatureVerifyRequestConfig()
+    fun createWorldMatureVerifyWithHttpInfo(createWorldMatureVerifyRequest: CreateWorldMatureVerifyRequest? = null) : ApiResponse<CreateWorldMatureVerifyResponse?> {
+        val localVariableConfig = createWorldMatureVerifyRequestConfig(createWorldMatureVerifyRequest = createWorldMatureVerifyRequest)
 
-        return request<Unit, CreateWorldMatureVerifyResponse>(
+        return request<CreateWorldMatureVerifyRequest, CreateWorldMatureVerifyResponse>(
             localVariableConfig
         )
     }
@@ -2611,12 +2813,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createWorldMatureVerify
     *
+    * @param createWorldMatureVerifyRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldMatureVerifyRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldMatureVerifyRequestConfig(createWorldMatureVerifyRequest: CreateWorldMatureVerifyRequest? = null) : RequestConfig<CreateWorldMatureVerifyRequest> {
+        val localVariableBody = createWorldMatureVerifyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2631,6 +2835,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Accept a child&#39;s invite as the parent: { code, pin }. The parent must be an ID-verified adult (18+ by the date of birth on the ID). The PIN protects every later change.
     * 
+    * @param createWorldParentalAcceptRequest  (optional)
     * @return WorldParentalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2640,8 +2845,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldParentalAccept() : WorldParentalResponse {
-        val localVarResponse = createWorldParentalAcceptWithHttpInfo()
+    fun createWorldParentalAccept(createWorldParentalAcceptRequest: CreateWorldParentalAcceptRequest? = null) : WorldParentalResponse {
+        val localVarResponse = createWorldParentalAcceptWithHttpInfo(createWorldParentalAcceptRequest = createWorldParentalAcceptRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldParentalResponse
@@ -2661,16 +2866,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Accept a child&#39;s invite as the parent: { code, pin }. The parent must be an ID-verified adult (18+ by the date of birth on the ID). The PIN protects every later change.
     * 
+    * @param createWorldParentalAcceptRequest  (optional)
     * @return ApiResponse<WorldParentalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldParentalAcceptWithHttpInfo() : ApiResponse<WorldParentalResponse?> {
-        val localVariableConfig = createWorldParentalAcceptRequestConfig()
+    fun createWorldParentalAcceptWithHttpInfo(createWorldParentalAcceptRequest: CreateWorldParentalAcceptRequest? = null) : ApiResponse<WorldParentalResponse?> {
+        val localVariableConfig = createWorldParentalAcceptRequestConfig(createWorldParentalAcceptRequest = createWorldParentalAcceptRequest)
 
-        return request<Unit, WorldParentalResponse>(
+        return request<CreateWorldParentalAcceptRequest, WorldParentalResponse>(
             localVariableConfig
         )
     }
@@ -2678,12 +2884,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createWorldParentalAccept
     *
+    * @param createWorldParentalAcceptRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldParentalAcceptRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldParentalAcceptRequestConfig(createWorldParentalAcceptRequest: CreateWorldParentalAcceptRequest? = null) : RequestConfig<CreateWorldParentalAcceptRequest> {
+        val localVariableBody = createWorldParentalAcceptRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2699,6 +2907,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Change the parent PIN: { pin, newPin } (4-8 digits). Five wrong PINs lock changes for 15 minutes.
     * 
     * @param childId  
+    * @param createWorldParentalChildrenPinRequest  (optional)
     * @return CreateWorldParentalChildrenPinResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2708,8 +2917,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldParentalChildrenPin(childId: kotlin.String) : CreateWorldParentalChildrenPinResponse {
-        val localVarResponse = createWorldParentalChildrenPinWithHttpInfo(childId = childId)
+    fun createWorldParentalChildrenPin(childId: kotlin.String, createWorldParentalChildrenPinRequest: CreateWorldParentalChildrenPinRequest? = null) : CreateWorldParentalChildrenPinResponse {
+        val localVarResponse = createWorldParentalChildrenPinWithHttpInfo(childId = childId, createWorldParentalChildrenPinRequest = createWorldParentalChildrenPinRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldParentalChildrenPinResponse
@@ -2730,16 +2939,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Change the parent PIN: { pin, newPin } (4-8 digits). Five wrong PINs lock changes for 15 minutes.
     * 
     * @param childId  
+    * @param createWorldParentalChildrenPinRequest  (optional)
     * @return ApiResponse<CreateWorldParentalChildrenPinResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldParentalChildrenPinWithHttpInfo(childId: kotlin.String) : ApiResponse<CreateWorldParentalChildrenPinResponse?> {
-        val localVariableConfig = createWorldParentalChildrenPinRequestConfig(childId = childId)
+    fun createWorldParentalChildrenPinWithHttpInfo(childId: kotlin.String, createWorldParentalChildrenPinRequest: CreateWorldParentalChildrenPinRequest? = null) : ApiResponse<CreateWorldParentalChildrenPinResponse?> {
+        val localVariableConfig = createWorldParentalChildrenPinRequestConfig(childId = childId, createWorldParentalChildrenPinRequest = createWorldParentalChildrenPinRequest)
 
-        return request<Unit, CreateWorldParentalChildrenPinResponse>(
+        return request<CreateWorldParentalChildrenPinRequest, CreateWorldParentalChildrenPinResponse>(
             localVariableConfig
         )
     }
@@ -2748,12 +2958,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldParentalChildrenPin
     *
     * @param childId  
+    * @param createWorldParentalChildrenPinRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldParentalChildrenPinRequestConfig(childId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldParentalChildrenPinRequestConfig(childId: kotlin.String, createWorldParentalChildrenPinRequest: CreateWorldParentalChildrenPinRequest? = null) : RequestConfig<CreateWorldParentalChildrenPinRequest> {
+        val localVariableBody = createWorldParentalChildrenPinRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2769,7 +2981,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Remove the parent link (and its limits) with your PIN: { pin }.
     * 
     * @param childId  
-    * @return CreateWorldParentalChildrenUnlinkResponse
+    * @param createWorldParentalChildrenUnlinkRequest  (optional)
+    * @return DeleteDiscordResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -2778,11 +2991,11 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldParentalChildrenUnlink(childId: kotlin.String) : CreateWorldParentalChildrenUnlinkResponse {
-        val localVarResponse = createWorldParentalChildrenUnlinkWithHttpInfo(childId = childId)
+    fun createWorldParentalChildrenUnlink(childId: kotlin.String, createWorldParentalChildrenUnlinkRequest: CreateWorldParentalChildrenUnlinkRequest? = null) : DeleteDiscordResponse {
+        val localVarResponse = createWorldParentalChildrenUnlinkWithHttpInfo(childId = childId, createWorldParentalChildrenUnlinkRequest = createWorldParentalChildrenUnlinkRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldParentalChildrenUnlinkResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteDiscordResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -2800,16 +3013,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Remove the parent link (and its limits) with your PIN: { pin }.
     * 
     * @param childId  
-    * @return ApiResponse<CreateWorldParentalChildrenUnlinkResponse?>
+    * @param createWorldParentalChildrenUnlinkRequest  (optional)
+    * @return ApiResponse<DeleteDiscordResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldParentalChildrenUnlinkWithHttpInfo(childId: kotlin.String) : ApiResponse<CreateWorldParentalChildrenUnlinkResponse?> {
-        val localVariableConfig = createWorldParentalChildrenUnlinkRequestConfig(childId = childId)
+    fun createWorldParentalChildrenUnlinkWithHttpInfo(childId: kotlin.String, createWorldParentalChildrenUnlinkRequest: CreateWorldParentalChildrenUnlinkRequest? = null) : ApiResponse<DeleteDiscordResponse?> {
+        val localVariableConfig = createWorldParentalChildrenUnlinkRequestConfig(childId = childId, createWorldParentalChildrenUnlinkRequest = createWorldParentalChildrenUnlinkRequest)
 
-        return request<Unit, CreateWorldParentalChildrenUnlinkResponse>(
+        return request<CreateWorldParentalChildrenUnlinkRequest, DeleteDiscordResponse>(
             localVariableConfig
         )
     }
@@ -2818,12 +3032,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createWorldParentalChildrenUnlink
     *
     * @param childId  
+    * @param createWorldParentalChildrenUnlinkRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldParentalChildrenUnlinkRequestConfig(childId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldParentalChildrenUnlinkRequestConfig(childId: kotlin.String, createWorldParentalChildrenUnlinkRequest: CreateWorldParentalChildrenUnlinkRequest? = null) : RequestConfig<CreateWorldParentalChildrenUnlinkRequest> {
+        val localVariableBody = createWorldParentalChildrenUnlinkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2905,6 +3121,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Rate a set of questionnaire answers exactly as publishing does: { answers } → rating (null when refused), reasons, content descriptors, interactive notices and refusals.
     * 
+    * @param createWorldRatingComputeRequest  (optional)
     * @return CreateWorldRatingComputeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2914,8 +3131,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldRatingCompute() : CreateWorldRatingComputeResponse {
-        val localVarResponse = createWorldRatingComputeWithHttpInfo()
+    fun createWorldRatingCompute(createWorldRatingComputeRequest: CreateWorldRatingComputeRequest? = null) : CreateWorldRatingComputeResponse {
+        val localVarResponse = createWorldRatingComputeWithHttpInfo(createWorldRatingComputeRequest = createWorldRatingComputeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldRatingComputeResponse
@@ -2935,16 +3152,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Rate a set of questionnaire answers exactly as publishing does: { answers } → rating (null when refused), reasons, content descriptors, interactive notices and refusals.
     * 
+    * @param createWorldRatingComputeRequest  (optional)
     * @return ApiResponse<CreateWorldRatingComputeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldRatingComputeWithHttpInfo() : ApiResponse<CreateWorldRatingComputeResponse?> {
-        val localVariableConfig = createWorldRatingComputeRequestConfig()
+    fun createWorldRatingComputeWithHttpInfo(createWorldRatingComputeRequest: CreateWorldRatingComputeRequest? = null) : ApiResponse<CreateWorldRatingComputeResponse?> {
+        val localVariableConfig = createWorldRatingComputeRequestConfig(createWorldRatingComputeRequest = createWorldRatingComputeRequest)
 
-        return request<Unit, CreateWorldRatingComputeResponse>(
+        return request<CreateWorldRatingComputeRequest, CreateWorldRatingComputeResponse>(
             localVariableConfig
         )
     }
@@ -2952,12 +3170,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createWorldRatingCompute
     *
+    * @param createWorldRatingComputeRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldRatingComputeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldRatingComputeRequestConfig(createWorldRatingComputeRequest: CreateWorldRatingComputeRequest? = null) : RequestConfig<CreateWorldRatingComputeRequest> {
+        val localVariableBody = createWorldRatingComputeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3250,6 +3470,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Delete a game (a tombstone, restorable for 30 days). Body { confirmName } &#x3D; the game&#39;s name.
     * 
     * @param experienceId  
+    * @param deleteWorldExperienceRequest  (optional)
     * @return DeleteWorldExperienceResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3259,8 +3480,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteWorldExperience(experienceId: kotlin.String) : DeleteWorldExperienceResponse {
-        val localVarResponse = deleteWorldExperienceWithHttpInfo(experienceId = experienceId)
+    fun deleteWorldExperience(experienceId: kotlin.String, deleteWorldExperienceRequest: DeleteWorldExperienceRequest? = null) : DeleteWorldExperienceResponse {
+        val localVarResponse = deleteWorldExperienceWithHttpInfo(experienceId = experienceId, deleteWorldExperienceRequest = deleteWorldExperienceRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteWorldExperienceResponse
@@ -3281,16 +3502,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Delete a game (a tombstone, restorable for 30 days). Body { confirmName } &#x3D; the game&#39;s name.
     * 
     * @param experienceId  
+    * @param deleteWorldExperienceRequest  (optional)
     * @return ApiResponse<DeleteWorldExperienceResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteWorldExperienceWithHttpInfo(experienceId: kotlin.String) : ApiResponse<DeleteWorldExperienceResponse?> {
-        val localVariableConfig = deleteWorldExperienceRequestConfig(experienceId = experienceId)
+    fun deleteWorldExperienceWithHttpInfo(experienceId: kotlin.String, deleteWorldExperienceRequest: DeleteWorldExperienceRequest? = null) : ApiResponse<DeleteWorldExperienceResponse?> {
+        val localVariableConfig = deleteWorldExperienceRequestConfig(experienceId = experienceId, deleteWorldExperienceRequest = deleteWorldExperienceRequest)
 
-        return request<Unit, DeleteWorldExperienceResponse>(
+        return request<DeleteWorldExperienceRequest, DeleteWorldExperienceResponse>(
             localVariableConfig
         )
     }
@@ -3299,12 +3521,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation deleteWorldExperience
     *
     * @param experienceId  
+    * @param deleteWorldExperienceRequest  (optional)
     * @return RequestConfig
     */
-    fun deleteWorldExperienceRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun deleteWorldExperienceRequestConfig(experienceId: kotlin.String, deleteWorldExperienceRequest: DeleteWorldExperienceRequest? = null) : RequestConfig<DeleteWorldExperienceRequest> {
+        val localVariableBody = deleteWorldExperienceRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3383,6 +3607,79 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
         return RequestConfig(
             method = RequestMethod.DELETE,
             path = "/v1/worlds/experiences/{experienceId}/bans/{sub}".replace("{"+"experienceId"+"}", "$experienceId").replace("{"+"sub"+"}", "$sub"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Remove one language (its name, description and strings).
+    * 
+    * @param experienceId  
+    * @param locale  
+    * @return WorldExperienceLocalizationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteWorldExperienceLocalization(experienceId: kotlin.String, locale: kotlin.String) : WorldExperienceLocalizationResponse {
+        val localVarResponse = deleteWorldExperienceLocalizationWithHttpInfo(experienceId = experienceId, locale = locale)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceLocalizationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Remove one language (its name, description and strings).
+    * 
+    * @param experienceId  
+    * @param locale  
+    * @return ApiResponse<WorldExperienceLocalizationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteWorldExperienceLocalizationWithHttpInfo(experienceId: kotlin.String, locale: kotlin.String) : ApiResponse<WorldExperienceLocalizationResponse?> {
+        val localVariableConfig = deleteWorldExperienceLocalizationRequestConfig(experienceId = experienceId, locale = locale)
+
+        return request<Unit, WorldExperienceLocalizationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteWorldExperienceLocalization
+    *
+    * @param experienceId  
+    * @param locale  
+    * @return RequestConfig
+    */
+    fun deleteWorldExperienceLocalizationRequestConfig(experienceId: kotlin.String, locale: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/worlds/experiences/{experienceId}/localization/{locale}".replace("{"+"experienceId"+"}", "$experienceId").replace("{"+"locale"+"}", "$locale"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -3530,9 +3827,30 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+     * enum for parameter genre
+     */
+     enum class Genre_getWorldChart(val value: kotlin.String) {
+         @Json(name = "shopping") SHOPPING("shopping"),
+         @Json(name = "other") OTHER("other"),
+         @Json(name = "social") SOCIAL("social"),
+         @Json(name = "strategy") STRATEGY("strategy"),
+         @Json(name = "hangout") HANGOUT("hangout"),
+         @Json(name = "simulation") SIMULATION("simulation"),
+         @Json(name = "obby") OBBY("obby"),
+         @Json(name = "adventure") ADVENTURE("adventure"),
+         @Json(name = "roleplay") ROLEPLAY("roleplay"),
+         @Json(name = "sports") SPORTS("sports"),
+         @Json(name = "arcade") ARCADE("arcade"),
+         @Json(name = "card_games") CARD_GAMES("card_games"),
+         ;
+     }
+
+    /**
     * A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre&#x3D; cuts it to one genre. Organic only: nothing paid.
     * 
     * @param chart  
+    * @param genre  (optional)
+    * @param limit  (optional)
     * @return GetWorldChartResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3542,8 +3860,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWorldChart(chart: kotlin.String) : GetWorldChartResponse {
-        val localVarResponse = getWorldChartWithHttpInfo(chart = chart)
+    fun getWorldChart(chart: kotlin.String, genre: Genre_getWorldChart? = null, limit: java.math.BigDecimal? = null) : GetWorldChartResponse {
+        val localVarResponse = getWorldChartWithHttpInfo(chart = chart, genre = genre, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldChartResponse
@@ -3564,14 +3882,16 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre&#x3D; cuts it to one genre. Organic only: nothing paid.
     * 
     * @param chart  
+    * @param genre  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<GetWorldChartResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWorldChartWithHttpInfo(chart: kotlin.String) : ApiResponse<GetWorldChartResponse?> {
-        val localVariableConfig = getWorldChartRequestConfig(chart = chart)
+    fun getWorldChartWithHttpInfo(chart: kotlin.String, genre: Genre_getWorldChart? = null, limit: java.math.BigDecimal? = null) : ApiResponse<GetWorldChartResponse?> {
+        val localVariableConfig = getWorldChartRequestConfig(chart = chart, genre = genre, limit = limit)
 
         return request<Unit, GetWorldChartResponse>(
             localVariableConfig
@@ -3582,11 +3902,21 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation getWorldChart
     *
     * @param chart  
+    * @param genre  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun getWorldChartRequestConfig(chart: kotlin.String) : RequestConfig<Unit> {
+    fun getWorldChartRequestConfig(chart: kotlin.String, genre: Genre_getWorldChart? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (genre != null) {
+                    put("genre", listOf(genre.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -3951,6 +4281,11 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param report  
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param segment  (optional)
+    * @param funnel  (optional)
+    * @param currency  (optional)
     * @return GetWorldExperienceAnalyticResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3960,8 +4295,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWorldExperienceAnalytic(experienceId: kotlin.String, report: kotlin.String) : GetWorldExperienceAnalyticResponse {
-        val localVarResponse = getWorldExperienceAnalyticWithHttpInfo(experienceId = experienceId, report = report)
+    fun getWorldExperienceAnalytic(experienceId: kotlin.String, report: kotlin.String, from: kotlin.String? = null, to: kotlin.String? = null, segment: kotlin.String? = null, funnel: kotlin.String? = null, currency: kotlin.String? = null) : GetWorldExperienceAnalyticResponse {
+        val localVarResponse = getWorldExperienceAnalyticWithHttpInfo(experienceId = experienceId, report = report, from = from, to = to, segment = segment, funnel = funnel, currency = currency)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldExperienceAnalyticResponse
@@ -3983,14 +4318,19 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param report  
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param segment  (optional)
+    * @param funnel  (optional)
+    * @param currency  (optional)
     * @return ApiResponse<GetWorldExperienceAnalyticResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWorldExperienceAnalyticWithHttpInfo(experienceId: kotlin.String, report: kotlin.String) : ApiResponse<GetWorldExperienceAnalyticResponse?> {
-        val localVariableConfig = getWorldExperienceAnalyticRequestConfig(experienceId = experienceId, report = report)
+    fun getWorldExperienceAnalyticWithHttpInfo(experienceId: kotlin.String, report: kotlin.String, from: kotlin.String? = null, to: kotlin.String? = null, segment: kotlin.String? = null, funnel: kotlin.String? = null, currency: kotlin.String? = null) : ApiResponse<GetWorldExperienceAnalyticResponse?> {
+        val localVariableConfig = getWorldExperienceAnalyticRequestConfig(experienceId = experienceId, report = report, from = from, to = to, segment = segment, funnel = funnel, currency = currency)
 
         return request<Unit, GetWorldExperienceAnalyticResponse>(
             localVariableConfig
@@ -4002,11 +4342,33 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param report  
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param segment  (optional)
+    * @param funnel  (optional)
+    * @param currency  (optional)
     * @return RequestConfig
     */
-    fun getWorldExperienceAnalyticRequestConfig(experienceId: kotlin.String, report: kotlin.String) : RequestConfig<Unit> {
+    fun getWorldExperienceAnalyticRequestConfig(experienceId: kotlin.String, report: kotlin.String, from: kotlin.String? = null, to: kotlin.String? = null, segment: kotlin.String? = null, funnel: kotlin.String? = null, currency: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (to != null) {
+                    put("to", listOf(to.toString()))
+                }
+                if (segment != null) {
+                    put("segment", listOf(segment.toString()))
+                }
+                if (funnel != null) {
+                    put("funnel", listOf(funnel.toString()))
+                }
+                if (currency != null) {
+                    put("currency", listOf(currency.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -4299,6 +4661,154 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/worlds/experiences/{experienceId}/experiments/{experimentId}".replace("{"+"experienceId"+"}", "$experienceId").replace("{"+"experimentId"+"}", "$experimentId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A game&#39;s translations: per language its name, description and in-game strings (key -&gt; text), the English source (the game&#39;s Details and string table) and what each language still misses.
+    * 
+    * @param experienceId  
+    * @return WorldExperienceLocalizationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getWorldExperienceLocalization(experienceId: kotlin.String) : WorldExperienceLocalizationResponse {
+        val localVarResponse = getWorldExperienceLocalizationWithHttpInfo(experienceId = experienceId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceLocalizationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A game&#39;s translations: per language its name, description and in-game strings (key -&gt; text), the English source (the game&#39;s Details and string table) and what each language still misses.
+    * 
+    * @param experienceId  
+    * @return ApiResponse<WorldExperienceLocalizationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getWorldExperienceLocalizationWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldExperienceLocalizationResponse?> {
+        val localVariableConfig = getWorldExperienceLocalizationRequestConfig(experienceId = experienceId)
+
+        return request<Unit, WorldExperienceLocalizationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getWorldExperienceLocalization
+    *
+    * @param experienceId  
+    * @return RequestConfig
+    */
+    fun getWorldExperienceLocalizationRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/worlds/experiences/{experienceId}/localization".replace("{"+"experienceId"+"}", "$experienceId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The game&#39;s translations as one CSV sheet (key, en, then each language; ?locales&#x3D;es,fr picks the columns).
+    * 
+    * @param experienceId  
+    * @param locales  (optional)
+    * @return kotlin.String
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getWorldExperienceLocalizationExport(experienceId: kotlin.String, locales: kotlin.String? = null) : kotlin.String {
+        val localVarResponse = getWorldExperienceLocalizationExportWithHttpInfo(experienceId = experienceId, locales = locales)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.String
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The game&#39;s translations as one CSV sheet (key, en, then each language; ?locales&#x3D;es,fr picks the columns).
+    * 
+    * @param experienceId  
+    * @param locales  (optional)
+    * @return ApiResponse<kotlin.String?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getWorldExperienceLocalizationExportWithHttpInfo(experienceId: kotlin.String, locales: kotlin.String? = null) : ApiResponse<kotlin.String?> {
+        val localVariableConfig = getWorldExperienceLocalizationExportRequestConfig(experienceId = experienceId, locales = locales)
+
+        return request<Unit, kotlin.String>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getWorldExperienceLocalizationExport
+    *
+    * @param experienceId  
+    * @param locales  (optional)
+    * @return RequestConfig
+    */
+    fun getWorldExperienceLocalizationExportRequestConfig(experienceId: kotlin.String, locales: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (locales != null) {
+                    put("locales", listOf(locales.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/worlds/experiences/{experienceId}/localization/export".replace("{"+"experienceId"+"}", "$experienceId"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -5496,6 +6006,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * One linked account with ?days&#x3D; (1-90) of playtime per experience.
     * 
     * @param childId  
+    * @param days  (optional)
     * @return WorldParentalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5505,8 +6016,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWorldParentalChildren(childId: kotlin.String) : WorldParentalResponse {
-        val localVarResponse = getWorldParentalChildrenWithHttpInfo(childId = childId)
+    fun getWorldParentalChildren(childId: kotlin.String, days: java.math.BigDecimal? = null) : WorldParentalResponse {
+        val localVarResponse = getWorldParentalChildrenWithHttpInfo(childId = childId, days = days)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldParentalResponse
@@ -5527,14 +6038,15 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * One linked account with ?days&#x3D; (1-90) of playtime per experience.
     * 
     * @param childId  
+    * @param days  (optional)
     * @return ApiResponse<WorldParentalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWorldParentalChildrenWithHttpInfo(childId: kotlin.String) : ApiResponse<WorldParentalResponse?> {
-        val localVariableConfig = getWorldParentalChildrenRequestConfig(childId = childId)
+    fun getWorldParentalChildrenWithHttpInfo(childId: kotlin.String, days: java.math.BigDecimal? = null) : ApiResponse<WorldParentalResponse?> {
+        val localVariableConfig = getWorldParentalChildrenRequestConfig(childId = childId, days = days)
 
         return request<Unit, WorldParentalResponse>(
             localVariableConfig
@@ -5545,11 +6057,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation getWorldParentalChildren
     *
     * @param childId  
+    * @param days  (optional)
     * @return RequestConfig
     */
-    fun getWorldParentalChildrenRequestConfig(childId: kotlin.String) : RequestConfig<Unit> {
+    fun getWorldParentalChildrenRequestConfig(childId: kotlin.String, days: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (days != null) {
+                    put("days", listOf(days.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -5831,8 +6349,79 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+     * enum for parameter genre
+     */
+     enum class Genre_getWorldSearch(val value: kotlin.String) {
+         @Json(name = "shopping") SHOPPING("shopping"),
+         @Json(name = "other") OTHER("other"),
+         @Json(name = "social") SOCIAL("social"),
+         @Json(name = "strategy") STRATEGY("strategy"),
+         @Json(name = "hangout") HANGOUT("hangout"),
+         @Json(name = "simulation") SIMULATION("simulation"),
+         @Json(name = "obby") OBBY("obby"),
+         @Json(name = "adventure") ADVENTURE("adventure"),
+         @Json(name = "roleplay") ROLEPLAY("roleplay"),
+         @Json(name = "sports") SPORTS("sports"),
+         @Json(name = "arcade") ARCADE("arcade"),
+         @Json(name = "card_games") CARD_GAMES("card_games"),
+         ;
+     }
+
+    /**
+     * enum for parameter rating
+     */
+     enum class Rating_getWorldSearch(val value: kotlin.String) {
+         @Json(name = "everyone") EVERYONE("everyone"),
+         @Json(name = "teen") TEEN("teen"),
+         @Json(name = "mature") MATURE("mature"),
+         ;
+     }
+
+    /**
+     * enum for parameter device
+     */
+     enum class Device_getWorldSearch(val value: kotlin.String) {
+         @Json(name = "desktop") DESKTOP("desktop"),
+         @Json(name = "tablet") TABLET("tablet"),
+         @Json(name = "phone") PHONE("phone"),
+         @Json(name = "vr") VR("vr"),
+         ;
+     }
+
+    /**
+     * enum for parameter live
+     */
+     enum class Live_getWorldSearch(val value: kotlin.String) {
+         @Json(name = "0") _0("0"),
+         @Json(name = "1") _1("1"),
+         @Json(name = "true") TRUE("true"),
+         @Json(name = "false") FALSE("false"),
+         ;
+     }
+
+    /**
+     * enum for parameter friends
+     */
+     enum class Friends_getWorldSearch(val value: kotlin.String) {
+         @Json(name = "0") _0("0"),
+         @Json(name = "1") _1("1"),
+         @Json(name = "true") TRUE("true"),
+         @Json(name = "false") FALSE("false"),
+         ;
+     }
+
+    /**
     * Search experiences by title, creator, tags and genre (typo-tolerant, synonyms such as obby / obstacle). Filters: genre, rating (everyone keeps to Everyone), device, players (one server holds at least N), minThumbs (percent), live, friends. No results suggests a chart.
     * 
+    * @param q  (optional)
+    * @param genre  (optional)
+    * @param rating  (optional)
+    * @param device  (optional)
+    * @param players  (optional)
+    * @param minThumbs  (optional)
+    * @param live  (optional)
+    * @param friends  (optional)
+    * @param limit  (optional)
     * @return GetWorldSearchResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5842,8 +6431,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWorldSearch() : GetWorldSearchResponse {
-        val localVarResponse = getWorldSearchWithHttpInfo()
+    fun getWorldSearch(q: kotlin.String? = null, genre: Genre_getWorldSearch? = null, rating: Rating_getWorldSearch? = null, device: Device_getWorldSearch? = null, players: java.math.BigDecimal? = null, minThumbs: java.math.BigDecimal? = null, live: Live_getWorldSearch? = null, friends: Friends_getWorldSearch? = null, limit: java.math.BigDecimal? = null) : GetWorldSearchResponse {
+        val localVarResponse = getWorldSearchWithHttpInfo(q = q, genre = genre, rating = rating, device = device, players = players, minThumbs = minThumbs, live = live, friends = friends, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldSearchResponse
@@ -5863,14 +6452,23 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Search experiences by title, creator, tags and genre (typo-tolerant, synonyms such as obby / obstacle). Filters: genre, rating (everyone keeps to Everyone), device, players (one server holds at least N), minThumbs (percent), live, friends. No results suggests a chart.
     * 
+    * @param q  (optional)
+    * @param genre  (optional)
+    * @param rating  (optional)
+    * @param device  (optional)
+    * @param players  (optional)
+    * @param minThumbs  (optional)
+    * @param live  (optional)
+    * @param friends  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<GetWorldSearchResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWorldSearchWithHttpInfo() : ApiResponse<GetWorldSearchResponse?> {
-        val localVariableConfig = getWorldSearchRequestConfig()
+    fun getWorldSearchWithHttpInfo(q: kotlin.String? = null, genre: Genre_getWorldSearch? = null, rating: Rating_getWorldSearch? = null, device: Device_getWorldSearch? = null, players: java.math.BigDecimal? = null, minThumbs: java.math.BigDecimal? = null, live: Live_getWorldSearch? = null, friends: Friends_getWorldSearch? = null, limit: java.math.BigDecimal? = null) : ApiResponse<GetWorldSearchResponse?> {
+        val localVariableConfig = getWorldSearchRequestConfig(q = q, genre = genre, rating = rating, device = device, players = players, minThumbs = minThumbs, live = live, friends = friends, limit = limit)
 
         return request<Unit, GetWorldSearchResponse>(
             localVariableConfig
@@ -5880,11 +6478,49 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation getWorldSearch
     *
+    * @param q  (optional)
+    * @param genre  (optional)
+    * @param rating  (optional)
+    * @param device  (optional)
+    * @param players  (optional)
+    * @param minThumbs  (optional)
+    * @param live  (optional)
+    * @param friends  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun getWorldSearchRequestConfig() : RequestConfig<Unit> {
+    fun getWorldSearchRequestConfig(q: kotlin.String? = null, genre: Genre_getWorldSearch? = null, rating: Rating_getWorldSearch? = null, device: Device_getWorldSearch? = null, players: java.math.BigDecimal? = null, minThumbs: java.math.BigDecimal? = null, live: Live_getWorldSearch? = null, friends: Friends_getWorldSearch? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (genre != null) {
+                    put("genre", listOf(genre.toString()))
+                }
+                if (rating != null) {
+                    put("rating", listOf(rating.toString()))
+                }
+                if (device != null) {
+                    put("device", listOf(device.toString()))
+                }
+                if (players != null) {
+                    put("players", listOf(players.toString()))
+                }
+                if (minThumbs != null) {
+                    put("minThumbs", listOf(minThumbs.toString()))
+                }
+                if (live != null) {
+                    put("live", listOf(live.toString()))
+                }
+                if (friends != null) {
+                    put("friends", listOf(friends.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6108,6 +6744,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Alerts that fired, newest first.
     * 
     * @param experienceId  
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return ListWorldExperienceAlertsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6117,8 +6755,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldExperienceAlerts(experienceId: kotlin.String) : ListWorldExperienceAlertsResponse {
-        val localVarResponse = listWorldExperienceAlertsWithHttpInfo(experienceId = experienceId)
+    fun listWorldExperienceAlerts(experienceId: kotlin.String, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : ListWorldExperienceAlertsResponse {
+        val localVarResponse = listWorldExperienceAlertsWithHttpInfo(experienceId = experienceId, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldExperienceAlertsResponse
@@ -6139,14 +6777,16 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Alerts that fired, newest first.
     * 
     * @param experienceId  
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return ApiResponse<ListWorldExperienceAlertsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldExperienceAlertsWithHttpInfo(experienceId: kotlin.String) : ApiResponse<ListWorldExperienceAlertsResponse?> {
-        val localVariableConfig = listWorldExperienceAlertsRequestConfig(experienceId = experienceId)
+    fun listWorldExperienceAlertsWithHttpInfo(experienceId: kotlin.String, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : ApiResponse<ListWorldExperienceAlertsResponse?> {
+        val localVariableConfig = listWorldExperienceAlertsRequestConfig(experienceId = experienceId, limit = limit, cursor = cursor)
 
         return request<Unit, ListWorldExperienceAlertsResponse>(
             localVariableConfig
@@ -6157,11 +6797,21 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation listWorldExperienceAlerts
     *
     * @param experienceId  
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return RequestConfig
     */
-    fun listWorldExperienceAlertsRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
+    fun listWorldExperienceAlertsRequestConfig(experienceId: kotlin.String, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6178,6 +6828,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * The live-ops audit log: every config, experiment, event and alert change, who made it, when.
     * 
     * @param experienceId  
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return ListWorldExperienceAuditResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6187,8 +6839,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldExperienceAudit(experienceId: kotlin.String) : ListWorldExperienceAuditResponse {
-        val localVarResponse = listWorldExperienceAuditWithHttpInfo(experienceId = experienceId)
+    fun listWorldExperienceAudit(experienceId: kotlin.String, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : ListWorldExperienceAuditResponse {
+        val localVarResponse = listWorldExperienceAuditWithHttpInfo(experienceId = experienceId, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldExperienceAuditResponse
@@ -6209,14 +6861,16 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * The live-ops audit log: every config, experiment, event and alert change, who made it, when.
     * 
     * @param experienceId  
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return ApiResponse<ListWorldExperienceAuditResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldExperienceAuditWithHttpInfo(experienceId: kotlin.String) : ApiResponse<ListWorldExperienceAuditResponse?> {
-        val localVariableConfig = listWorldExperienceAuditRequestConfig(experienceId = experienceId)
+    fun listWorldExperienceAuditWithHttpInfo(experienceId: kotlin.String, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : ApiResponse<ListWorldExperienceAuditResponse?> {
+        val localVariableConfig = listWorldExperienceAuditRequestConfig(experienceId = experienceId, limit = limit, cursor = cursor)
 
         return request<Unit, ListWorldExperienceAuditResponse>(
             localVariableConfig
@@ -6227,11 +6881,21 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation listWorldExperienceAudit
     *
     * @param experienceId  
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return RequestConfig
     */
-    fun listWorldExperienceAuditRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
+    fun listWorldExperienceAuditRequestConfig(experienceId: kotlin.String, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6248,6 +6912,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Players banned from your experience (by pairwise sub), oldest first (cursor).
     * 
     * @param experienceId  
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ListWorldExperienceBansResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6257,8 +6923,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldExperienceBans(experienceId: kotlin.String) : ListWorldExperienceBansResponse {
-        val localVarResponse = listWorldExperienceBansWithHttpInfo(experienceId = experienceId)
+    fun listWorldExperienceBans(experienceId: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListWorldExperienceBansResponse {
+        val localVarResponse = listWorldExperienceBansWithHttpInfo(experienceId = experienceId, cursor = cursor, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldExperienceBansResponse
@@ -6279,14 +6945,16 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Players banned from your experience (by pairwise sub), oldest first (cursor).
     * 
     * @param experienceId  
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListWorldExperienceBansResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldExperienceBansWithHttpInfo(experienceId: kotlin.String) : ApiResponse<ListWorldExperienceBansResponse?> {
-        val localVariableConfig = listWorldExperienceBansRequestConfig(experienceId = experienceId)
+    fun listWorldExperienceBansWithHttpInfo(experienceId: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListWorldExperienceBansResponse?> {
+        val localVariableConfig = listWorldExperienceBansRequestConfig(experienceId = experienceId, cursor = cursor, limit = limit)
 
         return request<Unit, ListWorldExperienceBansResponse>(
             localVariableConfig
@@ -6297,11 +6965,21 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation listWorldExperienceBans
     *
     * @param experienceId  
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listWorldExperienceBansRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
+    fun listWorldExperienceBansRequestConfig(experienceId: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6318,6 +6996,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Config history, newest first: who changed which keys, when.
     * 
     * @param experienceId  
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return ListWorldExperienceConfigVersionsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6327,8 +7007,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldExperienceConfigVersions(experienceId: kotlin.String) : ListWorldExperienceConfigVersionsResponse {
-        val localVarResponse = listWorldExperienceConfigVersionsWithHttpInfo(experienceId = experienceId)
+    fun listWorldExperienceConfigVersions(experienceId: kotlin.String, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : ListWorldExperienceConfigVersionsResponse {
+        val localVarResponse = listWorldExperienceConfigVersionsWithHttpInfo(experienceId = experienceId, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldExperienceConfigVersionsResponse
@@ -6349,14 +7029,16 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Config history, newest first: who changed which keys, when.
     * 
     * @param experienceId  
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return ApiResponse<ListWorldExperienceConfigVersionsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldExperienceConfigVersionsWithHttpInfo(experienceId: kotlin.String) : ApiResponse<ListWorldExperienceConfigVersionsResponse?> {
-        val localVariableConfig = listWorldExperienceConfigVersionsRequestConfig(experienceId = experienceId)
+    fun listWorldExperienceConfigVersionsWithHttpInfo(experienceId: kotlin.String, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : ApiResponse<ListWorldExperienceConfigVersionsResponse?> {
+        val localVariableConfig = listWorldExperienceConfigVersionsRequestConfig(experienceId = experienceId, limit = limit, cursor = cursor)
 
         return request<Unit, ListWorldExperienceConfigVersionsResponse>(
             localVariableConfig
@@ -6367,11 +7049,21 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation listWorldExperienceConfigVersions
     *
     * @param experienceId  
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return RequestConfig
     */
-    fun listWorldExperienceConfigVersionsRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
+    fun listWorldExperienceConfigVersionsRequestConfig(experienceId: kotlin.String, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6388,6 +7080,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Scheduled and live events (?includeEnded&#x3D;true for history).
     * 
     * @param experienceId  
+    * @param includeEnded  (optional)
     * @return ListWorldExperienceEventsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6397,8 +7090,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldExperienceEvents(experienceId: kotlin.String) : ListWorldExperienceEventsResponse {
-        val localVarResponse = listWorldExperienceEventsWithHttpInfo(experienceId = experienceId)
+    fun listWorldExperienceEvents(experienceId: kotlin.String, includeEnded: kotlin.Boolean? = null) : ListWorldExperienceEventsResponse {
+        val localVarResponse = listWorldExperienceEventsWithHttpInfo(experienceId = experienceId, includeEnded = includeEnded)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldExperienceEventsResponse
@@ -6419,14 +7112,15 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Scheduled and live events (?includeEnded&#x3D;true for history).
     * 
     * @param experienceId  
+    * @param includeEnded  (optional)
     * @return ApiResponse<ListWorldExperienceEventsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldExperienceEventsWithHttpInfo(experienceId: kotlin.String) : ApiResponse<ListWorldExperienceEventsResponse?> {
-        val localVariableConfig = listWorldExperienceEventsRequestConfig(experienceId = experienceId)
+    fun listWorldExperienceEventsWithHttpInfo(experienceId: kotlin.String, includeEnded: kotlin.Boolean? = null) : ApiResponse<ListWorldExperienceEventsResponse?> {
+        val localVariableConfig = listWorldExperienceEventsRequestConfig(experienceId = experienceId, includeEnded = includeEnded)
 
         return request<Unit, ListWorldExperienceEventsResponse>(
             localVariableConfig
@@ -6437,11 +7131,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation listWorldExperienceEvents
     *
     * @param experienceId  
+    * @param includeEnded  (optional)
     * @return RequestConfig
     */
-    fun listWorldExperienceEventsRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
+    fun listWorldExperienceEventsRequestConfig(experienceId: kotlin.String, includeEnded: kotlin.Boolean? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (includeEnded != null) {
+                    put("includeEnded", listOf(includeEnded.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6528,6 +7228,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Reports about your experience, newest first (cursor). Reporter identity, account ids and other players&#39; words are removed.
     * 
     * @param experienceId  
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ListWorldExperienceModerationReportsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6537,8 +7239,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldExperienceModerationReports(experienceId: kotlin.String) : ListWorldExperienceModerationReportsResponse {
-        val localVarResponse = listWorldExperienceModerationReportsWithHttpInfo(experienceId = experienceId)
+    fun listWorldExperienceModerationReports(experienceId: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListWorldExperienceModerationReportsResponse {
+        val localVarResponse = listWorldExperienceModerationReportsWithHttpInfo(experienceId = experienceId, cursor = cursor, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldExperienceModerationReportsResponse
@@ -6559,14 +7261,16 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Reports about your experience, newest first (cursor). Reporter identity, account ids and other players&#39; words are removed.
     * 
     * @param experienceId  
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListWorldExperienceModerationReportsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldExperienceModerationReportsWithHttpInfo(experienceId: kotlin.String) : ApiResponse<ListWorldExperienceModerationReportsResponse?> {
-        val localVariableConfig = listWorldExperienceModerationReportsRequestConfig(experienceId = experienceId)
+    fun listWorldExperienceModerationReportsWithHttpInfo(experienceId: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListWorldExperienceModerationReportsResponse?> {
+        val localVariableConfig = listWorldExperienceModerationReportsRequestConfig(experienceId = experienceId, cursor = cursor, limit = limit)
 
         return request<Unit, ListWorldExperienceModerationReportsResponse>(
             localVariableConfig
@@ -6577,11 +7281,21 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation listWorldExperienceModerationReports
     *
     * @param experienceId  
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listWorldExperienceModerationReportsRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
+    fun listWorldExperienceModerationReportsRequestConfig(experienceId: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6953,6 +7667,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Your experiences, newest first; cursor-paged (?cursor&#x3D;&amp;limit&#x3D;).
     * 
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ListWorldExperiencesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6962,8 +7678,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldExperiences() : ListWorldExperiencesResponse {
-        val localVarResponse = listWorldExperiencesWithHttpInfo()
+    fun listWorldExperiences(cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListWorldExperiencesResponse {
+        val localVarResponse = listWorldExperiencesWithHttpInfo(cursor = cursor, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldExperiencesResponse
@@ -6983,14 +7699,16 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Your experiences, newest first; cursor-paged (?cursor&#x3D;&amp;limit&#x3D;).
     * 
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListWorldExperiencesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldExperiencesWithHttpInfo() : ApiResponse<ListWorldExperiencesResponse?> {
-        val localVariableConfig = listWorldExperiencesRequestConfig()
+    fun listWorldExperiencesWithHttpInfo(cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListWorldExperiencesResponse?> {
+        val localVariableConfig = listWorldExperiencesRequestConfig(cursor = cursor, limit = limit)
 
         return request<Unit, ListWorldExperiencesResponse>(
             localVariableConfig
@@ -7000,11 +7718,21 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation listWorldExperiences
     *
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listWorldExperiencesRequestConfig() : RequestConfig<Unit> {
+    fun listWorldExperiencesRequestConfig(cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -7085,8 +7813,75 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listWorldGameMine(val value: kotlin.String) {
+         @Json(name = "active") ACTIVE("active"),
+         @Json(name = "all") ALL("all"),
+         @Json(name = "draft") DRAFT("draft"),
+         @Json(name = "archived") ARCHIVED("archived"),
+         @Json(name = "private") PRIVATE("private"),
+         @Json(name = "unlisted") UNLISTED("unlisted"),
+         @Json(name = "public") PUBLIC("public"),
+         @Json(name = "in_review") IN_REVIEW("in_review"),
+         @Json(name = "changes_requested") CHANGES_REQUESTED("changes_requested"),
+         @Json(name = "friends") FRIENDS("friends"),
+         @Json(name = "deleted") DELETED("deleted"),
+         ;
+     }
+
+    /**
+     * enum for parameter engine
+     */
+     enum class Engine_listWorldGameMine(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "world") WORLD("world"),
+         @Json(name = "classic") CLASSIC("classic"),
+         ;
+     }
+
+    /**
+     * enum for parameter owner
+     */
+     enum class Owner_listWorldGameMine(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "shared") SHARED("shared"),
+         @Json(name = "mine") MINE("mine"),
+         ;
+     }
+
+    /**
+     * enum for parameter flag
+     */
+     enum class Flag_listWorldGameMine(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "reports") REPORTS("reports"),
+         ;
+     }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class Sort_listWorldGameMine(val value: kotlin.String) {
+         @Json(name = "name") NAME("name"),
+         @Json(name = "revenue") REVENUE("revenue"),
+         @Json(name = "created") CREATED("created"),
+         @Json(name = "updated") UPDATED("updated"),
+         @Json(name = "players") PLAYERS("players"),
+         ;
+     }
+
+    /**
     * Every game you own or collaborate on, 3D worlds and Classic, filtered (?q&amp;status&amp;engine&amp;genre&amp;template&amp;owner&amp;flag&amp;sort; sort&#x3D;revenue &#x3D; highest earning first). Each row carries revenueCents: your creator-ledger earnings from it in USD cents (null for Classic).
     * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param engine  (optional)
+    * @param genre  (optional)
+    * @param template  (optional)
+    * @param owner  (optional)
+    * @param flag  (optional)
+    * @param sort  (optional)
     * @return ListWorldGameMineResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7096,8 +7891,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldGameMine() : ListWorldGameMineResponse {
-        val localVarResponse = listWorldGameMineWithHttpInfo()
+    fun listWorldGameMine(q: kotlin.String? = null, status: Status_listWorldGameMine? = null, engine: Engine_listWorldGameMine? = null, genre: kotlin.String? = null, template: kotlin.String? = null, owner: Owner_listWorldGameMine? = null, flag: Flag_listWorldGameMine? = null, sort: Sort_listWorldGameMine? = null) : ListWorldGameMineResponse {
+        val localVarResponse = listWorldGameMineWithHttpInfo(q = q, status = status, engine = engine, genre = genre, template = template, owner = owner, flag = flag, sort = sort)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldGameMineResponse
@@ -7117,14 +7912,22 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Every game you own or collaborate on, 3D worlds and Classic, filtered (?q&amp;status&amp;engine&amp;genre&amp;template&amp;owner&amp;flag&amp;sort; sort&#x3D;revenue &#x3D; highest earning first). Each row carries revenueCents: your creator-ledger earnings from it in USD cents (null for Classic).
     * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param engine  (optional)
+    * @param genre  (optional)
+    * @param template  (optional)
+    * @param owner  (optional)
+    * @param flag  (optional)
+    * @param sort  (optional)
     * @return ApiResponse<ListWorldGameMineResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldGameMineWithHttpInfo() : ApiResponse<ListWorldGameMineResponse?> {
-        val localVariableConfig = listWorldGameMineRequestConfig()
+    fun listWorldGameMineWithHttpInfo(q: kotlin.String? = null, status: Status_listWorldGameMine? = null, engine: Engine_listWorldGameMine? = null, genre: kotlin.String? = null, template: kotlin.String? = null, owner: Owner_listWorldGameMine? = null, flag: Flag_listWorldGameMine? = null, sort: Sort_listWorldGameMine? = null) : ApiResponse<ListWorldGameMineResponse?> {
+        val localVariableConfig = listWorldGameMineRequestConfig(q = q, status = status, engine = engine, genre = genre, template = template, owner = owner, flag = flag, sort = sort)
 
         return request<Unit, ListWorldGameMineResponse>(
             localVariableConfig
@@ -7134,11 +7937,45 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation listWorldGameMine
     *
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param engine  (optional)
+    * @param genre  (optional)
+    * @param template  (optional)
+    * @param owner  (optional)
+    * @param flag  (optional)
+    * @param sort  (optional)
     * @return RequestConfig
     */
-    fun listWorldGameMineRequestConfig() : RequestConfig<Unit> {
+    fun listWorldGameMineRequestConfig(q: kotlin.String? = null, status: Status_listWorldGameMine? = null, engine: Engine_listWorldGameMine? = null, genre: kotlin.String? = null, template: kotlin.String? = null, owner: Owner_listWorldGameMine? = null, flag: Flag_listWorldGameMine? = null, sort: Sort_listWorldGameMine? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (engine != null) {
+                    put("engine", listOf(engine.toString()))
+                }
+                if (genre != null) {
+                    put("genre", listOf(genre.toString()))
+                }
+                if (template != null) {
+                    put("template", listOf(template.toString()))
+                }
+                if (owner != null) {
+                    put("owner", listOf(owner.toString()))
+                }
+                if (flag != null) {
+                    put("flag", listOf(flag.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -7355,6 +8192,9 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Your live Crossly listings a game can show and sell (shop objects bind to their id).
     * 
+    * @param q  (optional)
+    * @param limit  (optional)
+    * @param experienceId  (optional)
     * @return ListWorldShopListingsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7364,8 +8204,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldShopListings() : ListWorldShopListingsResponse {
-        val localVarResponse = listWorldShopListingsWithHttpInfo()
+    fun listWorldShopListings(q: kotlin.String? = null, limit: java.math.BigDecimal? = null, experienceId: kotlin.String? = null) : ListWorldShopListingsResponse {
+        val localVarResponse = listWorldShopListingsWithHttpInfo(q = q, limit = limit, experienceId = experienceId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldShopListingsResponse
@@ -7385,14 +8225,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Your live Crossly listings a game can show and sell (shop objects bind to their id).
     * 
+    * @param q  (optional)
+    * @param limit  (optional)
+    * @param experienceId  (optional)
     * @return ApiResponse<ListWorldShopListingsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldShopListingsWithHttpInfo() : ApiResponse<ListWorldShopListingsResponse?> {
-        val localVariableConfig = listWorldShopListingsRequestConfig()
+    fun listWorldShopListingsWithHttpInfo(q: kotlin.String? = null, limit: java.math.BigDecimal? = null, experienceId: kotlin.String? = null) : ApiResponse<ListWorldShopListingsResponse?> {
+        val localVariableConfig = listWorldShopListingsRequestConfig(q = q, limit = limit, experienceId = experienceId)
 
         return request<Unit, ListWorldShopListingsResponse>(
             localVariableConfig
@@ -7402,11 +8245,25 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation listWorldShopListings
     *
+    * @param q  (optional)
+    * @param limit  (optional)
+    * @param experienceId  (optional)
     * @return RequestConfig
     */
-    fun listWorldShopListingsRequestConfig() : RequestConfig<Unit> {
+    fun listWorldShopListingsRequestConfig(q: kotlin.String? = null, limit: java.math.BigDecimal? = null, experienceId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (experienceId != null) {
+                    put("experienceId", listOf(experienceId.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -7420,8 +8277,34 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+     * enum for parameter direction
+     */
+     enum class Direction_listWorldTransferRequests(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "incoming") INCOMING("incoming"),
+         @Json(name = "outgoing") OUTGOING("outgoing"),
+         ;
+     }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listWorldTransferRequests(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "expired") EXPIRED("expired"),
+         @Json(name = "pending") PENDING("pending"),
+         @Json(name = "cancelled") CANCELLED("cancelled"),
+         @Json(name = "accepted") ACCEPTED("accepted"),
+         @Json(name = "declined") DECLINED("declined"),
+         ;
+     }
+
+    /**
     * Ownership transfer requests you were asked (incoming) or sent (outgoing), newest first (?direction&amp;status&amp;experienceId).
     * 
+    * @param direction  (optional)
+    * @param status  (optional)
+    * @param experienceId  (optional)
     * @return ListWorldTransferRequestsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7431,8 +8314,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldTransferRequests() : ListWorldTransferRequestsResponse {
-        val localVarResponse = listWorldTransferRequestsWithHttpInfo()
+    fun listWorldTransferRequests(direction: Direction_listWorldTransferRequests? = null, status: Status_listWorldTransferRequests? = null, experienceId: kotlin.String? = null) : ListWorldTransferRequestsResponse {
+        val localVarResponse = listWorldTransferRequestsWithHttpInfo(direction = direction, status = status, experienceId = experienceId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldTransferRequestsResponse
@@ -7452,14 +8335,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Ownership transfer requests you were asked (incoming) or sent (outgoing), newest first (?direction&amp;status&amp;experienceId).
     * 
+    * @param direction  (optional)
+    * @param status  (optional)
+    * @param experienceId  (optional)
     * @return ApiResponse<ListWorldTransferRequestsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldTransferRequestsWithHttpInfo() : ApiResponse<ListWorldTransferRequestsResponse?> {
-        val localVariableConfig = listWorldTransferRequestsRequestConfig()
+    fun listWorldTransferRequestsWithHttpInfo(direction: Direction_listWorldTransferRequests? = null, status: Status_listWorldTransferRequests? = null, experienceId: kotlin.String? = null) : ApiResponse<ListWorldTransferRequestsResponse?> {
+        val localVariableConfig = listWorldTransferRequestsRequestConfig(direction = direction, status = status, experienceId = experienceId)
 
         return request<Unit, ListWorldTransferRequestsResponse>(
             localVariableConfig
@@ -7469,11 +8355,25 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation listWorldTransferRequests
     *
+    * @param direction  (optional)
+    * @param status  (optional)
+    * @param experienceId  (optional)
     * @return RequestConfig
     */
-    fun listWorldTransferRequestsRequestConfig() : RequestConfig<Unit> {
+    fun listWorldTransferRequestsRequestConfig(direction: Direction_listWorldTransferRequests? = null, status: Status_listWorldTransferRequests? = null, experienceId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (direction != null) {
+                    put("direction", listOf(direction.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (experienceId != null) {
+                    put("experienceId", listOf(experienceId.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -7557,6 +8457,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Edit name, description, genre, rating or icon.
     * 
     * @param experienceId  
+    * @param updateWorldExperienceRequest  (optional)
     * @return WorldExperienceResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7566,8 +8467,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperience(experienceId: kotlin.String) : WorldExperienceResponse {
-        val localVarResponse = updateWorldExperienceWithHttpInfo(experienceId = experienceId)
+    fun updateWorldExperience(experienceId: kotlin.String, updateWorldExperienceRequest: UpdateWorldExperienceRequest? = null) : WorldExperienceResponse {
+        val localVarResponse = updateWorldExperienceWithHttpInfo(experienceId = experienceId, updateWorldExperienceRequest = updateWorldExperienceRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceResponse
@@ -7588,16 +8489,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Edit name, description, genre, rating or icon.
     * 
     * @param experienceId  
+    * @param updateWorldExperienceRequest  (optional)
     * @return ApiResponse<WorldExperienceResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldExperienceResponse?> {
-        val localVariableConfig = updateWorldExperienceRequestConfig(experienceId = experienceId)
+    fun updateWorldExperienceWithHttpInfo(experienceId: kotlin.String, updateWorldExperienceRequest: UpdateWorldExperienceRequest? = null) : ApiResponse<WorldExperienceResponse?> {
+        val localVariableConfig = updateWorldExperienceRequestConfig(experienceId = experienceId, updateWorldExperienceRequest = updateWorldExperienceRequest)
 
-        return request<Unit, WorldExperienceResponse>(
+        return request<UpdateWorldExperienceRequest, WorldExperienceResponse>(
             localVariableConfig
         )
     }
@@ -7606,12 +8508,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation updateWorldExperience
     *
     * @param experienceId  
+    * @param updateWorldExperienceRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceRequestConfig(experienceId: kotlin.String, updateWorldExperienceRequest: UpdateWorldExperienceRequest? = null) : RequestConfig<UpdateWorldExperienceRequest> {
+        val localVariableBody = updateWorldExperienceRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -7627,6 +8531,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Limit who can play: { crewOnly } (only members of the owner&#39;s crew), { countryMode: all|allow|block, countries: [&#39;US&#39;, ...] }. The owner and team are never limited.
     * 
     * @param experienceId  
+    * @param updateWorldExperienceAccessLimitRequest  (optional)
     * @return GetWorldExperienceAccessLimitResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7636,8 +8541,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceAccessLimit(experienceId: kotlin.String) : GetWorldExperienceAccessLimitResponse {
-        val localVarResponse = updateWorldExperienceAccessLimitWithHttpInfo(experienceId = experienceId)
+    fun updateWorldExperienceAccessLimit(experienceId: kotlin.String, updateWorldExperienceAccessLimitRequest: UpdateWorldExperienceAccessLimitRequest? = null) : GetWorldExperienceAccessLimitResponse {
+        val localVarResponse = updateWorldExperienceAccessLimitWithHttpInfo(experienceId = experienceId, updateWorldExperienceAccessLimitRequest = updateWorldExperienceAccessLimitRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldExperienceAccessLimitResponse
@@ -7658,16 +8563,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Limit who can play: { crewOnly } (only members of the owner&#39;s crew), { countryMode: all|allow|block, countries: [&#39;US&#39;, ...] }. The owner and team are never limited.
     * 
     * @param experienceId  
+    * @param updateWorldExperienceAccessLimitRequest  (optional)
     * @return ApiResponse<GetWorldExperienceAccessLimitResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceAccessLimitWithHttpInfo(experienceId: kotlin.String) : ApiResponse<GetWorldExperienceAccessLimitResponse?> {
-        val localVariableConfig = updateWorldExperienceAccessLimitRequestConfig(experienceId = experienceId)
+    fun updateWorldExperienceAccessLimitWithHttpInfo(experienceId: kotlin.String, updateWorldExperienceAccessLimitRequest: UpdateWorldExperienceAccessLimitRequest? = null) : ApiResponse<GetWorldExperienceAccessLimitResponse?> {
+        val localVariableConfig = updateWorldExperienceAccessLimitRequestConfig(experienceId = experienceId, updateWorldExperienceAccessLimitRequest = updateWorldExperienceAccessLimitRequest)
 
-        return request<Unit, GetWorldExperienceAccessLimitResponse>(
+        return request<UpdateWorldExperienceAccessLimitRequest, GetWorldExperienceAccessLimitResponse>(
             localVariableConfig
         )
     }
@@ -7676,12 +8582,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation updateWorldExperienceAccessLimit
     *
     * @param experienceId  
+    * @param updateWorldExperienceAccessLimitRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceAccessLimitRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceAccessLimitRequestConfig(experienceId: kotlin.String, updateWorldExperienceAccessLimitRequest: UpdateWorldExperienceAccessLimitRequest? = null) : RequestConfig<UpdateWorldExperienceAccessLimitRequest> {
+        val localVariableBody = updateWorldExperienceAccessLimitRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -7697,6 +8605,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Change alert rules and quiet hours.
     * 
     * @param experienceId  
+    * @param updateWorldExperienceAlertSettingRequest  (optional)
     * @return GetWorldExperienceAlertSettingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7706,8 +8615,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceAlertSetting(experienceId: kotlin.String) : GetWorldExperienceAlertSettingResponse {
-        val localVarResponse = updateWorldExperienceAlertSettingWithHttpInfo(experienceId = experienceId)
+    fun updateWorldExperienceAlertSetting(experienceId: kotlin.String, updateWorldExperienceAlertSettingRequest: UpdateWorldExperienceAlertSettingRequest? = null) : GetWorldExperienceAlertSettingResponse {
+        val localVarResponse = updateWorldExperienceAlertSettingWithHttpInfo(experienceId = experienceId, updateWorldExperienceAlertSettingRequest = updateWorldExperienceAlertSettingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldExperienceAlertSettingResponse
@@ -7728,16 +8637,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Change alert rules and quiet hours.
     * 
     * @param experienceId  
+    * @param updateWorldExperienceAlertSettingRequest  (optional)
     * @return ApiResponse<GetWorldExperienceAlertSettingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceAlertSettingWithHttpInfo(experienceId: kotlin.String) : ApiResponse<GetWorldExperienceAlertSettingResponse?> {
-        val localVariableConfig = updateWorldExperienceAlertSettingRequestConfig(experienceId = experienceId)
+    fun updateWorldExperienceAlertSettingWithHttpInfo(experienceId: kotlin.String, updateWorldExperienceAlertSettingRequest: UpdateWorldExperienceAlertSettingRequest? = null) : ApiResponse<GetWorldExperienceAlertSettingResponse?> {
+        val localVariableConfig = updateWorldExperienceAlertSettingRequestConfig(experienceId = experienceId, updateWorldExperienceAlertSettingRequest = updateWorldExperienceAlertSettingRequest)
 
-        return request<Unit, GetWorldExperienceAlertSettingResponse>(
+        return request<UpdateWorldExperienceAlertSettingRequest, GetWorldExperienceAlertSettingResponse>(
             localVariableConfig
         )
     }
@@ -7746,12 +8656,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation updateWorldExperienceAlertSetting
     *
     * @param experienceId  
+    * @param updateWorldExperienceAlertSettingRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceAlertSettingRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceAlertSettingRequestConfig(experienceId: kotlin.String, updateWorldExperienceAlertSettingRequest: UpdateWorldExperienceAlertSettingRequest? = null) : RequestConfig<UpdateWorldExperienceAlertSettingRequest> {
+        val localVariableBody = updateWorldExperienceAlertSettingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -7767,6 +8679,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Turn text chat off or use the strict filter for everyone (never looser than the platform).
     * 
     * @param experienceId  
+    * @param updateWorldExperienceChatSettingRequest  (optional)
     * @return GetWorldExperienceChatSettingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7776,8 +8689,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceChatSetting(experienceId: kotlin.String) : GetWorldExperienceChatSettingResponse {
-        val localVarResponse = updateWorldExperienceChatSettingWithHttpInfo(experienceId = experienceId)
+    fun updateWorldExperienceChatSetting(experienceId: kotlin.String, updateWorldExperienceChatSettingRequest: UpdateWorldExperienceChatSettingRequest? = null) : GetWorldExperienceChatSettingResponse {
+        val localVarResponse = updateWorldExperienceChatSettingWithHttpInfo(experienceId = experienceId, updateWorldExperienceChatSettingRequest = updateWorldExperienceChatSettingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldExperienceChatSettingResponse
@@ -7798,16 +8711,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Turn text chat off or use the strict filter for everyone (never looser than the platform).
     * 
     * @param experienceId  
+    * @param updateWorldExperienceChatSettingRequest  (optional)
     * @return ApiResponse<GetWorldExperienceChatSettingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceChatSettingWithHttpInfo(experienceId: kotlin.String) : ApiResponse<GetWorldExperienceChatSettingResponse?> {
-        val localVariableConfig = updateWorldExperienceChatSettingRequestConfig(experienceId = experienceId)
+    fun updateWorldExperienceChatSettingWithHttpInfo(experienceId: kotlin.String, updateWorldExperienceChatSettingRequest: UpdateWorldExperienceChatSettingRequest? = null) : ApiResponse<GetWorldExperienceChatSettingResponse?> {
+        val localVariableConfig = updateWorldExperienceChatSettingRequestConfig(experienceId = experienceId, updateWorldExperienceChatSettingRequest = updateWorldExperienceChatSettingRequest)
 
-        return request<Unit, GetWorldExperienceChatSettingResponse>(
+        return request<UpdateWorldExperienceChatSettingRequest, GetWorldExperienceChatSettingResponse>(
             localVariableConfig
         )
     }
@@ -7816,12 +8730,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation updateWorldExperienceChatSetting
     *
     * @param experienceId  
+    * @param updateWorldExperienceChatSettingRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceChatSettingRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceChatSettingRequestConfig(experienceId: kotlin.String, updateWorldExperienceChatSettingRequest: UpdateWorldExperienceChatSettingRequest? = null) : RequestConfig<UpdateWorldExperienceChatSettingRequest> {
+        val localVariableBody = updateWorldExperienceChatSettingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -7837,6 +8753,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Save the whole config document. Running servers get it within seconds (ConfigService.Changed). baseVersion guards against overwriting a newer save (409).
     * 
     * @param experienceId  
+    * @param updateWorldExperienceConfigRequest  (optional)
     * @return WorldExperienceConfigResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7846,8 +8763,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceConfig(experienceId: kotlin.String) : WorldExperienceConfigResponse {
-        val localVarResponse = updateWorldExperienceConfigWithHttpInfo(experienceId = experienceId)
+    fun updateWorldExperienceConfig(experienceId: kotlin.String, updateWorldExperienceConfigRequest: UpdateWorldExperienceConfigRequest? = null) : WorldExperienceConfigResponse {
+        val localVarResponse = updateWorldExperienceConfigWithHttpInfo(experienceId = experienceId, updateWorldExperienceConfigRequest = updateWorldExperienceConfigRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceConfigResponse
@@ -7868,16 +8785,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Save the whole config document. Running servers get it within seconds (ConfigService.Changed). baseVersion guards against overwriting a newer save (409).
     * 
     * @param experienceId  
+    * @param updateWorldExperienceConfigRequest  (optional)
     * @return ApiResponse<WorldExperienceConfigResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceConfigWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldExperienceConfigResponse?> {
-        val localVariableConfig = updateWorldExperienceConfigRequestConfig(experienceId = experienceId)
+    fun updateWorldExperienceConfigWithHttpInfo(experienceId: kotlin.String, updateWorldExperienceConfigRequest: UpdateWorldExperienceConfigRequest? = null) : ApiResponse<WorldExperienceConfigResponse?> {
+        val localVariableConfig = updateWorldExperienceConfigRequestConfig(experienceId = experienceId, updateWorldExperienceConfigRequest = updateWorldExperienceConfigRequest)
 
-        return request<Unit, WorldExperienceConfigResponse>(
+        return request<UpdateWorldExperienceConfigRequest, WorldExperienceConfigResponse>(
             localVariableConfig
         )
     }
@@ -7886,12 +8804,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation updateWorldExperienceConfig
     *
     * @param experienceId  
+    * @param updateWorldExperienceConfigRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceConfigRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceConfigRequestConfig(experienceId: kotlin.String, updateWorldExperienceConfigRequest: UpdateWorldExperienceConfigRequest? = null) : RequestConfig<UpdateWorldExperienceConfigRequest> {
+        val localVariableBody = updateWorldExperienceConfigRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -7907,6 +8827,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Set and/or remove individual config keys.
     * 
     * @param experienceId  
+    * @param updateWorldExperienceConfigValueRequest  (optional)
     * @return WorldExperienceConfigResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7916,8 +8837,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceConfigValue(experienceId: kotlin.String) : WorldExperienceConfigResponse {
-        val localVarResponse = updateWorldExperienceConfigValueWithHttpInfo(experienceId = experienceId)
+    fun updateWorldExperienceConfigValue(experienceId: kotlin.String, updateWorldExperienceConfigValueRequest: UpdateWorldExperienceConfigValueRequest? = null) : WorldExperienceConfigResponse {
+        val localVarResponse = updateWorldExperienceConfigValueWithHttpInfo(experienceId = experienceId, updateWorldExperienceConfigValueRequest = updateWorldExperienceConfigValueRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceConfigResponse
@@ -7938,16 +8859,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Set and/or remove individual config keys.
     * 
     * @param experienceId  
+    * @param updateWorldExperienceConfigValueRequest  (optional)
     * @return ApiResponse<WorldExperienceConfigResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceConfigValueWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldExperienceConfigResponse?> {
-        val localVariableConfig = updateWorldExperienceConfigValueRequestConfig(experienceId = experienceId)
+    fun updateWorldExperienceConfigValueWithHttpInfo(experienceId: kotlin.String, updateWorldExperienceConfigValueRequest: UpdateWorldExperienceConfigValueRequest? = null) : ApiResponse<WorldExperienceConfigResponse?> {
+        val localVariableConfig = updateWorldExperienceConfigValueRequestConfig(experienceId = experienceId, updateWorldExperienceConfigValueRequest = updateWorldExperienceConfigValueRequest)
 
-        return request<Unit, WorldExperienceConfigResponse>(
+        return request<UpdateWorldExperienceConfigValueRequest, WorldExperienceConfigResponse>(
             localVariableConfig
         )
     }
@@ -7956,12 +8878,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation updateWorldExperienceConfigValue
     *
     * @param experienceId  
+    * @param updateWorldExperienceConfigValueRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceConfigValueRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceConfigValueRequestConfig(experienceId: kotlin.String, updateWorldExperienceConfigValueRequest: UpdateWorldExperienceConfigValueRequest? = null) : RequestConfig<UpdateWorldExperienceConfigValueRequest> {
+        val localVariableBody = updateWorldExperienceConfigValueRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -7978,6 +8902,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param eventId  
+    * @param updateWorldExperienceEventRequest  (optional)
     * @return WorldExperienceEventResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7987,8 +8912,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceEvent(experienceId: kotlin.String, eventId: kotlin.String) : WorldExperienceEventResponse {
-        val localVarResponse = updateWorldExperienceEventWithHttpInfo(experienceId = experienceId, eventId = eventId)
+    fun updateWorldExperienceEvent(experienceId: kotlin.String, eventId: kotlin.String, updateWorldExperienceEventRequest: UpdateWorldExperienceEventRequest? = null) : WorldExperienceEventResponse {
+        val localVarResponse = updateWorldExperienceEventWithHttpInfo(experienceId = experienceId, eventId = eventId, updateWorldExperienceEventRequest = updateWorldExperienceEventRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceEventResponse
@@ -8010,16 +8935,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param eventId  
+    * @param updateWorldExperienceEventRequest  (optional)
     * @return ApiResponse<WorldExperienceEventResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceEventWithHttpInfo(experienceId: kotlin.String, eventId: kotlin.String) : ApiResponse<WorldExperienceEventResponse?> {
-        val localVariableConfig = updateWorldExperienceEventRequestConfig(experienceId = experienceId, eventId = eventId)
+    fun updateWorldExperienceEventWithHttpInfo(experienceId: kotlin.String, eventId: kotlin.String, updateWorldExperienceEventRequest: UpdateWorldExperienceEventRequest? = null) : ApiResponse<WorldExperienceEventResponse?> {
+        val localVariableConfig = updateWorldExperienceEventRequestConfig(experienceId = experienceId, eventId = eventId, updateWorldExperienceEventRequest = updateWorldExperienceEventRequest)
 
-        return request<Unit, WorldExperienceEventResponse>(
+        return request<UpdateWorldExperienceEventRequest, WorldExperienceEventResponse>(
             localVariableConfig
         )
     }
@@ -8029,12 +8955,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param eventId  
+    * @param updateWorldExperienceEventRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceEventRequestConfig(experienceId: kotlin.String, eventId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceEventRequestConfig(experienceId: kotlin.String, eventId: kotlin.String, updateWorldExperienceEventRequest: UpdateWorldExperienceEventRequest? = null) : RequestConfig<UpdateWorldExperienceEventRequest> {
+        val localVariableBody = updateWorldExperienceEventRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8051,6 +8979,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param experimentId  
+    * @param updateWorldExperienceExperimentRequest  (optional)
     * @return WorldExperienceExperimentResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8060,8 +8989,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceExperiment(experienceId: kotlin.String, experimentId: kotlin.String) : WorldExperienceExperimentResponse {
-        val localVarResponse = updateWorldExperienceExperimentWithHttpInfo(experienceId = experienceId, experimentId = experimentId)
+    fun updateWorldExperienceExperiment(experienceId: kotlin.String, experimentId: kotlin.String, updateWorldExperienceExperimentRequest: UpdateWorldExperienceExperimentRequest? = null) : WorldExperienceExperimentResponse {
+        val localVarResponse = updateWorldExperienceExperimentWithHttpInfo(experienceId = experienceId, experimentId = experimentId, updateWorldExperienceExperimentRequest = updateWorldExperienceExperimentRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceExperimentResponse
@@ -8083,16 +9012,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param experimentId  
+    * @param updateWorldExperienceExperimentRequest  (optional)
     * @return ApiResponse<WorldExperienceExperimentResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceExperimentWithHttpInfo(experienceId: kotlin.String, experimentId: kotlin.String) : ApiResponse<WorldExperienceExperimentResponse?> {
-        val localVariableConfig = updateWorldExperienceExperimentRequestConfig(experienceId = experienceId, experimentId = experimentId)
+    fun updateWorldExperienceExperimentWithHttpInfo(experienceId: kotlin.String, experimentId: kotlin.String, updateWorldExperienceExperimentRequest: UpdateWorldExperienceExperimentRequest? = null) : ApiResponse<WorldExperienceExperimentResponse?> {
+        val localVariableConfig = updateWorldExperienceExperimentRequestConfig(experienceId = experienceId, experimentId = experimentId, updateWorldExperienceExperimentRequest = updateWorldExperienceExperimentRequest)
 
-        return request<Unit, WorldExperienceExperimentResponse>(
+        return request<UpdateWorldExperienceExperimentRequest, WorldExperienceExperimentResponse>(
             localVariableConfig
         )
     }
@@ -8102,12 +9032,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param experimentId  
+    * @param updateWorldExperienceExperimentRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceExperimentRequestConfig(experienceId: kotlin.String, experimentId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceExperimentRequestConfig(experienceId: kotlin.String, experimentId: kotlin.String, updateWorldExperienceExperimentRequest: UpdateWorldExperienceExperimentRequest? = null) : RequestConfig<UpdateWorldExperienceExperimentRequest> {
+        val localVariableBody = updateWorldExperienceExperimentRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8120,9 +9052,84 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * Save languages: { locales: { es: { name, description, strings: { \&quot;shop.title\&quot;: \&quot;Tienda\&quot; } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
+    * 
+    * @param experienceId  
+    * @param updateWorldExperienceLocalizationRequest  (optional)
+    * @return WorldExperienceLocalizationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateWorldExperienceLocalization(experienceId: kotlin.String, updateWorldExperienceLocalizationRequest: UpdateWorldExperienceLocalizationRequest? = null) : WorldExperienceLocalizationResponse {
+        val localVarResponse = updateWorldExperienceLocalizationWithHttpInfo(experienceId = experienceId, updateWorldExperienceLocalizationRequest = updateWorldExperienceLocalizationRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceLocalizationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Save languages: { locales: { es: { name, description, strings: { \&quot;shop.title\&quot;: \&quot;Tienda\&quot; } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
+    * 
+    * @param experienceId  
+    * @param updateWorldExperienceLocalizationRequest  (optional)
+    * @return ApiResponse<WorldExperienceLocalizationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateWorldExperienceLocalizationWithHttpInfo(experienceId: kotlin.String, updateWorldExperienceLocalizationRequest: UpdateWorldExperienceLocalizationRequest? = null) : ApiResponse<WorldExperienceLocalizationResponse?> {
+        val localVariableConfig = updateWorldExperienceLocalizationRequestConfig(experienceId = experienceId, updateWorldExperienceLocalizationRequest = updateWorldExperienceLocalizationRequest)
+
+        return request<UpdateWorldExperienceLocalizationRequest, WorldExperienceLocalizationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateWorldExperienceLocalization
+    *
+    * @param experienceId  
+    * @param updateWorldExperienceLocalizationRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateWorldExperienceLocalizationRequestConfig(experienceId: kotlin.String, updateWorldExperienceLocalizationRequest: UpdateWorldExperienceLocalizationRequest? = null) : RequestConfig<UpdateWorldExperienceLocalizationRequest> {
+        val localVariableBody = updateWorldExperienceLocalizationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/worlds/experiences/{experienceId}/localization".replace("{"+"experienceId"+"}", "$experienceId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
     * 
     * @param experienceId  
+    * @param createWorldRatingComputeRequest  (optional)
     * @return UpdateWorldExperienceMaturityResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8132,8 +9139,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceMaturity(experienceId: kotlin.String) : UpdateWorldExperienceMaturityResponse {
-        val localVarResponse = updateWorldExperienceMaturityWithHttpInfo(experienceId = experienceId)
+    fun updateWorldExperienceMaturity(experienceId: kotlin.String, createWorldRatingComputeRequest: CreateWorldRatingComputeRequest? = null) : UpdateWorldExperienceMaturityResponse {
+        val localVarResponse = updateWorldExperienceMaturityWithHttpInfo(experienceId = experienceId, createWorldRatingComputeRequest = createWorldRatingComputeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWorldExperienceMaturityResponse
@@ -8154,16 +9161,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
     * 
     * @param experienceId  
+    * @param createWorldRatingComputeRequest  (optional)
     * @return ApiResponse<UpdateWorldExperienceMaturityResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceMaturityWithHttpInfo(experienceId: kotlin.String) : ApiResponse<UpdateWorldExperienceMaturityResponse?> {
-        val localVariableConfig = updateWorldExperienceMaturityRequestConfig(experienceId = experienceId)
+    fun updateWorldExperienceMaturityWithHttpInfo(experienceId: kotlin.String, createWorldRatingComputeRequest: CreateWorldRatingComputeRequest? = null) : ApiResponse<UpdateWorldExperienceMaturityResponse?> {
+        val localVariableConfig = updateWorldExperienceMaturityRequestConfig(experienceId = experienceId, createWorldRatingComputeRequest = createWorldRatingComputeRequest)
 
-        return request<Unit, UpdateWorldExperienceMaturityResponse>(
+        return request<CreateWorldRatingComputeRequest, UpdateWorldExperienceMaturityResponse>(
             localVariableConfig
         )
     }
@@ -8172,12 +9180,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation updateWorldExperienceMaturity
     *
     * @param experienceId  
+    * @param createWorldRatingComputeRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceMaturityRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceMaturityRequestConfig(experienceId: kotlin.String, createWorldRatingComputeRequest: CreateWorldRatingComputeRequest? = null) : RequestConfig<CreateWorldRatingComputeRequest> {
+        val localVariableBody = createWorldRatingComputeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8194,6 +9204,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlaceRequest  (optional)
     * @return WorldExperiencePlaceResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8203,8 +9214,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperiencePlace(experienceId: kotlin.String, placeId: kotlin.String) : WorldExperiencePlaceResponse {
-        val localVarResponse = updateWorldExperiencePlaceWithHttpInfo(experienceId = experienceId, placeId = placeId)
+    fun updateWorldExperiencePlace(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlaceRequest: CreateWorldExperiencePlaceRequest? = null) : WorldExperiencePlaceResponse {
+        val localVarResponse = updateWorldExperiencePlaceWithHttpInfo(experienceId = experienceId, placeId = placeId, createWorldExperiencePlaceRequest = createWorldExperiencePlaceRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperiencePlaceResponse
@@ -8226,16 +9237,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlaceRequest  (optional)
     * @return ApiResponse<WorldExperiencePlaceResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperiencePlaceWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String) : ApiResponse<WorldExperiencePlaceResponse?> {
-        val localVariableConfig = updateWorldExperiencePlaceRequestConfig(experienceId = experienceId, placeId = placeId)
+    fun updateWorldExperiencePlaceWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlaceRequest: CreateWorldExperiencePlaceRequest? = null) : ApiResponse<WorldExperiencePlaceResponse?> {
+        val localVariableConfig = updateWorldExperiencePlaceRequestConfig(experienceId = experienceId, placeId = placeId, createWorldExperiencePlaceRequest = createWorldExperiencePlaceRequest)
 
-        return request<Unit, WorldExperiencePlaceResponse>(
+        return request<CreateWorldExperiencePlaceRequest, WorldExperiencePlaceResponse>(
             localVariableConfig
         )
     }
@@ -8245,12 +9257,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlaceRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperiencePlaceRequestConfig(experienceId: kotlin.String, placeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperiencePlaceRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlaceRequest: CreateWorldExperiencePlaceRequest? = null) : RequestConfig<CreateWorldExperiencePlaceRequest> {
+        val localVariableBody = createWorldExperiencePlaceRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8267,6 +9281,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param placeId  
+    * @param updateWorldExperiencePlaceDraftRequest  (optional)
     * @return GetWorldExperiencePlaceDraftResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8276,8 +9291,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperiencePlaceDraft(experienceId: kotlin.String, placeId: kotlin.String) : GetWorldExperiencePlaceDraftResponse {
-        val localVarResponse = updateWorldExperiencePlaceDraftWithHttpInfo(experienceId = experienceId, placeId = placeId)
+    fun updateWorldExperiencePlaceDraft(experienceId: kotlin.String, placeId: kotlin.String, updateWorldExperiencePlaceDraftRequest: UpdateWorldExperiencePlaceDraftRequest? = null) : GetWorldExperiencePlaceDraftResponse {
+        val localVarResponse = updateWorldExperiencePlaceDraftWithHttpInfo(experienceId = experienceId, placeId = placeId, updateWorldExperiencePlaceDraftRequest = updateWorldExperiencePlaceDraftRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldExperiencePlaceDraftResponse
@@ -8299,16 +9314,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param placeId  
+    * @param updateWorldExperiencePlaceDraftRequest  (optional)
     * @return ApiResponse<GetWorldExperiencePlaceDraftResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperiencePlaceDraftWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String) : ApiResponse<GetWorldExperiencePlaceDraftResponse?> {
-        val localVariableConfig = updateWorldExperiencePlaceDraftRequestConfig(experienceId = experienceId, placeId = placeId)
+    fun updateWorldExperiencePlaceDraftWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, updateWorldExperiencePlaceDraftRequest: UpdateWorldExperiencePlaceDraftRequest? = null) : ApiResponse<GetWorldExperiencePlaceDraftResponse?> {
+        val localVariableConfig = updateWorldExperiencePlaceDraftRequestConfig(experienceId = experienceId, placeId = placeId, updateWorldExperiencePlaceDraftRequest = updateWorldExperiencePlaceDraftRequest)
 
-        return request<Unit, GetWorldExperiencePlaceDraftResponse>(
+        return request<UpdateWorldExperiencePlaceDraftRequest, GetWorldExperiencePlaceDraftResponse>(
             localVariableConfig
         )
     }
@@ -8318,12 +9334,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param placeId  
+    * @param updateWorldExperiencePlaceDraftRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperiencePlaceDraftRequestConfig(experienceId: kotlin.String, placeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperiencePlaceDraftRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, updateWorldExperiencePlaceDraftRequest: UpdateWorldExperiencePlaceDraftRequest? = null) : RequestConfig<UpdateWorldExperiencePlaceDraftRequest> {
+        val localVariableBody = updateWorldExperiencePlaceDraftRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8341,6 +9359,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param experienceId  
     * @param placeId  
     * @param versionId  
+    * @param updateWorldExperiencePlaceVersionNoteRequest  (optional)
     * @return UpdateWorldExperiencePlaceVersionNoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8350,8 +9369,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperiencePlaceVersionNote(experienceId: kotlin.String, placeId: kotlin.String, versionId: kotlin.String) : UpdateWorldExperiencePlaceVersionNoteResponse {
-        val localVarResponse = updateWorldExperiencePlaceVersionNoteWithHttpInfo(experienceId = experienceId, placeId = placeId, versionId = versionId)
+    fun updateWorldExperiencePlaceVersionNote(experienceId: kotlin.String, placeId: kotlin.String, versionId: kotlin.String, updateWorldExperiencePlaceVersionNoteRequest: UpdateWorldExperiencePlaceVersionNoteRequest? = null) : UpdateWorldExperiencePlaceVersionNoteResponse {
+        val localVarResponse = updateWorldExperiencePlaceVersionNoteWithHttpInfo(experienceId = experienceId, placeId = placeId, versionId = versionId, updateWorldExperiencePlaceVersionNoteRequest = updateWorldExperiencePlaceVersionNoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWorldExperiencePlaceVersionNoteResponse
@@ -8374,16 +9393,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param experienceId  
     * @param placeId  
     * @param versionId  
+    * @param updateWorldExperiencePlaceVersionNoteRequest  (optional)
     * @return ApiResponse<UpdateWorldExperiencePlaceVersionNoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperiencePlaceVersionNoteWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, versionId: kotlin.String) : ApiResponse<UpdateWorldExperiencePlaceVersionNoteResponse?> {
-        val localVariableConfig = updateWorldExperiencePlaceVersionNoteRequestConfig(experienceId = experienceId, placeId = placeId, versionId = versionId)
+    fun updateWorldExperiencePlaceVersionNoteWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, versionId: kotlin.String, updateWorldExperiencePlaceVersionNoteRequest: UpdateWorldExperiencePlaceVersionNoteRequest? = null) : ApiResponse<UpdateWorldExperiencePlaceVersionNoteResponse?> {
+        val localVariableConfig = updateWorldExperiencePlaceVersionNoteRequestConfig(experienceId = experienceId, placeId = placeId, versionId = versionId, updateWorldExperiencePlaceVersionNoteRequest = updateWorldExperiencePlaceVersionNoteRequest)
 
-        return request<Unit, UpdateWorldExperiencePlaceVersionNoteResponse>(
+        return request<UpdateWorldExperiencePlaceVersionNoteRequest, UpdateWorldExperiencePlaceVersionNoteResponse>(
             localVariableConfig
         )
     }
@@ -8394,12 +9414,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param experienceId  
     * @param placeId  
     * @param versionId  
+    * @param updateWorldExperiencePlaceVersionNoteRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperiencePlaceVersionNoteRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, versionId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperiencePlaceVersionNoteRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, versionId: kotlin.String, updateWorldExperiencePlaceVersionNoteRequest: UpdateWorldExperiencePlaceVersionNoteRequest? = null) : RequestConfig<UpdateWorldExperiencePlaceVersionNoteRequest> {
+        val localVariableBody = updateWorldExperiencePlaceVersionNoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8416,6 +9438,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param requestId  
+    * @param updateWorldExperiencePublishRequest  (optional)
     * @return WorldExperienceResponse2
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8425,8 +9448,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperiencePublish(experienceId: kotlin.String, requestId: kotlin.String) : WorldExperienceResponse2 {
-        val localVarResponse = updateWorldExperiencePublishWithHttpInfo(experienceId = experienceId, requestId = requestId)
+    fun updateWorldExperiencePublish(experienceId: kotlin.String, requestId: kotlin.String, updateWorldExperiencePublishRequest: UpdateWorldExperiencePublishRequest? = null) : WorldExperienceResponse2 {
+        val localVarResponse = updateWorldExperiencePublishWithHttpInfo(experienceId = experienceId, requestId = requestId, updateWorldExperiencePublishRequest = updateWorldExperiencePublishRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceResponse2
@@ -8448,16 +9471,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param experienceId  
     * @param requestId  
+    * @param updateWorldExperiencePublishRequest  (optional)
     * @return ApiResponse<WorldExperienceResponse2?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperiencePublishWithHttpInfo(experienceId: kotlin.String, requestId: kotlin.String) : ApiResponse<WorldExperienceResponse2?> {
-        val localVariableConfig = updateWorldExperiencePublishRequestConfig(experienceId = experienceId, requestId = requestId)
+    fun updateWorldExperiencePublishWithHttpInfo(experienceId: kotlin.String, requestId: kotlin.String, updateWorldExperiencePublishRequest: UpdateWorldExperiencePublishRequest? = null) : ApiResponse<WorldExperienceResponse2?> {
+        val localVariableConfig = updateWorldExperiencePublishRequestConfig(experienceId = experienceId, requestId = requestId, updateWorldExperiencePublishRequest = updateWorldExperiencePublishRequest)
 
-        return request<Unit, WorldExperienceResponse2>(
+        return request<UpdateWorldExperiencePublishRequest, WorldExperienceResponse2>(
             localVariableConfig
         )
     }
@@ -8467,12 +9491,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param experienceId  
     * @param requestId  
+    * @param updateWorldExperiencePublishRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperiencePublishRequestConfig(experienceId: kotlin.String, requestId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperiencePublishRequestConfig(experienceId: kotlin.String, requestId: kotlin.String, updateWorldExperiencePublishRequest: UpdateWorldExperiencePublishRequest? = null) : RequestConfig<UpdateWorldExperiencePublishRequest> {
+        val localVariableBody = updateWorldExperiencePublishRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8488,6 +9514,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Set the showcased listings: { listingIds } (Crossly shop slugs of the owner&#39;s live listings, max 12, in order).
     * 
     * @param experienceId  
+    * @param updateBrandDropListingRequest  (optional)
     * @return UpdateWorldExperienceShowcaseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8497,8 +9524,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceShowcase(experienceId: kotlin.String) : UpdateWorldExperienceShowcaseResponse {
-        val localVarResponse = updateWorldExperienceShowcaseWithHttpInfo(experienceId = experienceId)
+    fun updateWorldExperienceShowcase(experienceId: kotlin.String, updateBrandDropListingRequest: UpdateBrandDropListingRequest? = null) : UpdateWorldExperienceShowcaseResponse {
+        val localVarResponse = updateWorldExperienceShowcaseWithHttpInfo(experienceId = experienceId, updateBrandDropListingRequest = updateBrandDropListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWorldExperienceShowcaseResponse
@@ -8519,16 +9546,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Set the showcased listings: { listingIds } (Crossly shop slugs of the owner&#39;s live listings, max 12, in order).
     * 
     * @param experienceId  
+    * @param updateBrandDropListingRequest  (optional)
     * @return ApiResponse<UpdateWorldExperienceShowcaseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceShowcaseWithHttpInfo(experienceId: kotlin.String) : ApiResponse<UpdateWorldExperienceShowcaseResponse?> {
-        val localVariableConfig = updateWorldExperienceShowcaseRequestConfig(experienceId = experienceId)
+    fun updateWorldExperienceShowcaseWithHttpInfo(experienceId: kotlin.String, updateBrandDropListingRequest: UpdateBrandDropListingRequest? = null) : ApiResponse<UpdateWorldExperienceShowcaseResponse?> {
+        val localVariableConfig = updateWorldExperienceShowcaseRequestConfig(experienceId = experienceId, updateBrandDropListingRequest = updateBrandDropListingRequest)
 
-        return request<Unit, UpdateWorldExperienceShowcaseResponse>(
+        return request<UpdateBrandDropListingRequest, UpdateWorldExperienceShowcaseResponse>(
             localVariableConfig
         )
     }
@@ -8537,12 +9565,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation updateWorldExperienceShowcase
     *
     * @param experienceId  
+    * @param updateBrandDropListingRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceShowcaseRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceShowcaseRequestConfig(experienceId: kotlin.String, updateBrandDropListingRequest: UpdateBrandDropListingRequest? = null) : RequestConfig<UpdateBrandDropListingRequest> {
+        val localVariableBody = updateBrandDropListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8557,6 +9587,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Favourite or un-favourite an experience (idempotent).
     * 
+    * @param updateWorldFavoriteRequest  (optional)
     * @return WorldResponse3
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8566,8 +9597,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldFavorite() : WorldResponse3 {
-        val localVarResponse = updateWorldFavoriteWithHttpInfo()
+    fun updateWorldFavorite(updateWorldFavoriteRequest: UpdateWorldFavoriteRequest? = null) : WorldResponse3 {
+        val localVarResponse = updateWorldFavoriteWithHttpInfo(updateWorldFavoriteRequest = updateWorldFavoriteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldResponse3
@@ -8587,16 +9618,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Favourite or un-favourite an experience (idempotent).
     * 
+    * @param updateWorldFavoriteRequest  (optional)
     * @return ApiResponse<WorldResponse3?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldFavoriteWithHttpInfo() : ApiResponse<WorldResponse3?> {
-        val localVariableConfig = updateWorldFavoriteRequestConfig()
+    fun updateWorldFavoriteWithHttpInfo(updateWorldFavoriteRequest: UpdateWorldFavoriteRequest? = null) : ApiResponse<WorldResponse3?> {
+        val localVariableConfig = updateWorldFavoriteRequestConfig(updateWorldFavoriteRequest = updateWorldFavoriteRequest)
 
-        return request<Unit, WorldResponse3>(
+        return request<UpdateWorldFavoriteRequest, WorldResponse3>(
             localVariableConfig
         )
     }
@@ -8604,12 +9636,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation updateWorldFavorite
     *
+    * @param updateWorldFavoriteRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldFavoriteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldFavoriteRequestConfig(updateWorldFavoriteRequest: UpdateWorldFavoriteRequest? = null) : RequestConfig<UpdateWorldFavoriteRequest> {
+        val localVariableBody = updateWorldFavoriteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8624,6 +9658,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Switch \&quot;Show Mature experiences\&quot; on or off: { showMature }. On is refused while a final step blocks (too young, region, parental controls, safety hold); it never skips the ID check.
     * 
+    * @param updateWorldMatureRequest  (optional)
     * @return GetWorldMatureResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8633,8 +9668,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldMature() : GetWorldMatureResponse {
-        val localVarResponse = updateWorldMatureWithHttpInfo()
+    fun updateWorldMature(updateWorldMatureRequest: UpdateWorldMatureRequest? = null) : GetWorldMatureResponse {
+        val localVarResponse = updateWorldMatureWithHttpInfo(updateWorldMatureRequest = updateWorldMatureRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldMatureResponse
@@ -8654,16 +9689,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Switch \&quot;Show Mature experiences\&quot; on or off: { showMature }. On is refused while a final step blocks (too young, region, parental controls, safety hold); it never skips the ID check.
     * 
+    * @param updateWorldMatureRequest  (optional)
     * @return ApiResponse<GetWorldMatureResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldMatureWithHttpInfo() : ApiResponse<GetWorldMatureResponse?> {
-        val localVariableConfig = updateWorldMatureRequestConfig()
+    fun updateWorldMatureWithHttpInfo(updateWorldMatureRequest: UpdateWorldMatureRequest? = null) : ApiResponse<GetWorldMatureResponse?> {
+        val localVariableConfig = updateWorldMatureRequestConfig(updateWorldMatureRequest = updateWorldMatureRequest)
 
-        return request<Unit, GetWorldMatureResponse>(
+        return request<UpdateWorldMatureRequest, GetWorldMatureResponse>(
             localVariableConfig
         )
     }
@@ -8671,12 +9707,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation updateWorldMature
     *
+    * @param updateWorldMatureRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldMatureRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldMatureRequestConfig(updateWorldMatureRequest: UpdateWorldMatureRequest? = null) : RequestConfig<UpdateWorldMatureRequest> {
+        val localVariableBody = updateWorldMatureRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8691,6 +9729,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Set your Crossly Carnival choices.
     * 
+    * @param updateWorldMePrefRequest  (optional)
     * @return GetWorldMePrefResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8700,8 +9739,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldMePref() : GetWorldMePrefResponse {
-        val localVarResponse = updateWorldMePrefWithHttpInfo()
+    fun updateWorldMePref(updateWorldMePrefRequest: UpdateWorldMePrefRequest? = null) : GetWorldMePrefResponse {
+        val localVarResponse = updateWorldMePrefWithHttpInfo(updateWorldMePrefRequest = updateWorldMePrefRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldMePrefResponse
@@ -8721,16 +9760,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Set your Crossly Carnival choices.
     * 
+    * @param updateWorldMePrefRequest  (optional)
     * @return ApiResponse<GetWorldMePrefResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldMePrefWithHttpInfo() : ApiResponse<GetWorldMePrefResponse?> {
-        val localVariableConfig = updateWorldMePrefRequestConfig()
+    fun updateWorldMePrefWithHttpInfo(updateWorldMePrefRequest: UpdateWorldMePrefRequest? = null) : ApiResponse<GetWorldMePrefResponse?> {
+        val localVariableConfig = updateWorldMePrefRequestConfig(updateWorldMePrefRequest = updateWorldMePrefRequest)
 
-        return request<Unit, GetWorldMePrefResponse>(
+        return request<UpdateWorldMePrefRequest, GetWorldMePrefResponse>(
             localVariableConfig
         )
     }
@@ -8738,12 +9778,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation updateWorldMePref
     *
+    * @param updateWorldMePrefRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldMePrefRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldMePrefRequestConfig(updateWorldMePrefRequest: UpdateWorldMePrefRequest? = null) : RequestConfig<UpdateWorldMePrefRequest> {
+        val localVariableBody = updateWorldMePrefRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8759,6 +9801,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Change a linked account&#39;s limits with your PIN: { pin, settings: { maxRating: everyone|teen, chat: on|friends|off, monthlySpendLimitCents (0 &#x3D; no purchases, null &#x3D; no limit) } }. Enforced server-side at join, chat, the purchase prompt and checkout.
     * 
     * @param childId  
+    * @param updateWorldParentalChildrenRequest  (optional)
     * @return WorldParentalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8768,8 +9811,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldParentalChildren(childId: kotlin.String) : WorldParentalResponse {
-        val localVarResponse = updateWorldParentalChildrenWithHttpInfo(childId = childId)
+    fun updateWorldParentalChildren(childId: kotlin.String, updateWorldParentalChildrenRequest: UpdateWorldParentalChildrenRequest? = null) : WorldParentalResponse {
+        val localVarResponse = updateWorldParentalChildrenWithHttpInfo(childId = childId, updateWorldParentalChildrenRequest = updateWorldParentalChildrenRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldParentalResponse
@@ -8790,16 +9833,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Change a linked account&#39;s limits with your PIN: { pin, settings: { maxRating: everyone|teen, chat: on|friends|off, monthlySpendLimitCents (0 &#x3D; no purchases, null &#x3D; no limit) } }. Enforced server-side at join, chat, the purchase prompt and checkout.
     * 
     * @param childId  
+    * @param updateWorldParentalChildrenRequest  (optional)
     * @return ApiResponse<WorldParentalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldParentalChildrenWithHttpInfo(childId: kotlin.String) : ApiResponse<WorldParentalResponse?> {
-        val localVariableConfig = updateWorldParentalChildrenRequestConfig(childId = childId)
+    fun updateWorldParentalChildrenWithHttpInfo(childId: kotlin.String, updateWorldParentalChildrenRequest: UpdateWorldParentalChildrenRequest? = null) : ApiResponse<WorldParentalResponse?> {
+        val localVariableConfig = updateWorldParentalChildrenRequestConfig(childId = childId, updateWorldParentalChildrenRequest = updateWorldParentalChildrenRequest)
 
-        return request<Unit, WorldParentalResponse>(
+        return request<UpdateWorldParentalChildrenRequest, WorldParentalResponse>(
             localVariableConfig
         )
     }
@@ -8808,12 +9852,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation updateWorldParentalChildren
     *
     * @param childId  
+    * @param updateWorldParentalChildrenRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldParentalChildrenRequestConfig(childId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldParentalChildrenRequestConfig(childId: kotlin.String, updateWorldParentalChildrenRequest: UpdateWorldParentalChildrenRequest? = null) : RequestConfig<UpdateWorldParentalChildrenRequest> {
+        val localVariableBody = updateWorldParentalChildrenRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8828,6 +9874,7 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Thumbs up, down, or null to withdraw: one vote per player per experience, counted only after 10 minutes of play (403 vote_needs_playtime before). A light ranking signal.
     * 
+    * @param updateWorldVoteRequest  (optional)
     * @return WorldResponse3
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8837,8 +9884,8 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldVote() : WorldResponse3 {
-        val localVarResponse = updateWorldVoteWithHttpInfo()
+    fun updateWorldVote(updateWorldVoteRequest: UpdateWorldVoteRequest? = null) : WorldResponse3 {
+        val localVarResponse = updateWorldVoteWithHttpInfo(updateWorldVoteRequest = updateWorldVoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldResponse3
@@ -8858,16 +9905,17 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Thumbs up, down, or null to withdraw: one vote per player per experience, counted only after 10 minutes of play (403 vote_needs_playtime before). A light ranking signal.
     * 
+    * @param updateWorldVoteRequest  (optional)
     * @return ApiResponse<WorldResponse3?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldVoteWithHttpInfo() : ApiResponse<WorldResponse3?> {
-        val localVariableConfig = updateWorldVoteRequestConfig()
+    fun updateWorldVoteWithHttpInfo(updateWorldVoteRequest: UpdateWorldVoteRequest? = null) : ApiResponse<WorldResponse3?> {
+        val localVariableConfig = updateWorldVoteRequestConfig(updateWorldVoteRequest = updateWorldVoteRequest)
 
-        return request<Unit, WorldResponse3>(
+        return request<UpdateWorldVoteRequest, WorldResponse3>(
             localVariableConfig
         )
     }
@@ -8875,12 +9923,14 @@ class WorldsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation updateWorldVote
     *
+    * @param updateWorldVoteRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldVoteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldVoteRequestConfig(updateWorldVoteRequest: UpdateWorldVoteRequest? = null) : RequestConfig<UpdateWorldVoteRequest> {
+        val localVariableBody = updateWorldVoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

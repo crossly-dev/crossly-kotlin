@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,7 +20,7 @@
 
 package net.crossly.models.world
 
-import net.crossly.models.common.FromTo2
+import net.crossly.models.listing.CreateListingTagRenameRequest
 import net.crossly.models.world.GetWorldExperienceAnalyticResponseDataOneOf1ByPlatformItem
 import net.crossly.models.world.GetWorldExperienceAnalyticResponseDataOneOf1ByRegionItem
 import net.crossly.models.world.GetWorldExperienceAnalyticResponseDataOneOf1BySourceItem
@@ -83,7 +83,7 @@ import com.squareup.moshi.Json
 data class GetWorldExperienceAnalyticResponseData (
 
     @Json(name = "range")
-    val range: FromTo2,
+    val range: CreateListingTagRenameRequest,
 
     @Json(name = "live")
     val live: GetWorldExperienceAnalyticResponseDataOneOfLive? = null,
@@ -110,7 +110,7 @@ data class GetWorldExperienceAnalyticResponseData (
     val alerts: kotlin.collections.List<GetWorldExperienceAnalyticResponseDataOneOfAlerts>? = null,
 
     @Json(name = "rawRange")
-    val rawRange: FromTo2? = null,
+    val rawRange: CreateListingTagRenameRequest? = null,
 
     @Json(name = "sessionLength")
     val sessionLength: kotlin.collections.List<GetWorldExperienceAnalyticResponseDataOneOf1SessionLength>? = null,

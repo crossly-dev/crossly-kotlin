@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,6 +22,7 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.common.CreatePatRequest
 import net.crossly.models.common.CreatePatResponse
 import net.crossly.models.common.Error
 import net.crossly.models.common.GetPatScopeResponse
@@ -54,6 +55,7 @@ class PATApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Mint a new PAT. Full token returned ONCE — store it on the client.
     * 
+    * @param createPatRequest  
     * @return CreatePatResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +65,8 @@ class PATApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createPat() : CreatePatResponse {
-        val localVarResponse = createPatWithHttpInfo()
+    fun createPat(createPatRequest: CreatePatRequest) : CreatePatResponse {
+        val localVarResponse = createPatWithHttpInfo(createPatRequest = createPatRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatePatResponse
@@ -84,16 +86,17 @@ class PATApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Mint a new PAT. Full token returned ONCE — store it on the client.
     * 
+    * @param createPatRequest  
     * @return ApiResponse<CreatePatResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createPatWithHttpInfo() : ApiResponse<CreatePatResponse?> {
-        val localVariableConfig = createPatRequestConfig()
+    fun createPatWithHttpInfo(createPatRequest: CreatePatRequest) : ApiResponse<CreatePatResponse?> {
+        val localVariableConfig = createPatRequestConfig(createPatRequest = createPatRequest)
 
-        return request<Unit, CreatePatResponse>(
+        return request<CreatePatRequest, CreatePatResponse>(
             localVariableConfig
         )
     }
@@ -101,12 +104,14 @@ class PATApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createPat
     *
+    * @param createPatRequest  
     * @return RequestConfig
     */
-    fun createPatRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createPatRequestConfig(createPatRequest: CreatePatRequest) : RequestConfig<CreatePatRequest> {
+        val localVariableBody = createPatRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -256,7 +261,7 @@ class PATApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * List the caller&#39;s PATs (preview only).
+    * List the caller&#39;s PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
     * 
     * @return ListPatResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -286,7 +291,7 @@ class PATApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * List the caller&#39;s PATs (preview only).
+    * List the caller&#39;s PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
     * 
     * @return ApiResponse<ListPatResponse?>
     * @throws IllegalStateException If the request is not correctly configured

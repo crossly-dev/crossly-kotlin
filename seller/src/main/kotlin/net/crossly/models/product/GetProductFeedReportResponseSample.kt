@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -35,9 +35,13 @@ import com.squareup.moshi.Json
  * @param quantity 
  * @param condition 
  * @param identifierExists 
+ * @param customLabels custom_label_0..4 (mapping or per-item override).
+ * @param shipping Per-item shipping rates, already in the feed's currency (\"4.95 USD\").
+ * @param tags The listing's tags and dates, for generic feeds.
+ * @param extra Values a field mapping produced for columns that have no typed field (generic feeds).
  * @param issues 
  * @param imageLink 
- * @param price \"12.50 USD\".
+ * @param price \"12.50 USD\" (or the feed's currency).
  * @param salePrice 
  * @param salePriceEffectiveDate ISO 8601 interval \"start/end\" when a sale runs.
  * @param brand 
@@ -46,11 +50,14 @@ import com.squareup.moshi.Json
  * @param googleProductCategory Google's taxonomy id when our category maps to one.
  * @param productType Our own category path, \"Main > Sub > Leaf\".
  * @param itemGroupId 
+ * @param sku 
  * @param color 
  * @param propertySize 
  * @param material 
  * @param gender 
  * @param shippingWeight \"1.5 lb\".
+ * @param publishedAt 
+ * @param updatedAt 
  */
 
 data class GetProductFeedReportResponseSample (
@@ -82,13 +89,29 @@ data class GetProductFeedReportResponseSample (
     @Json(name = "identifierExists")
     val identifierExists: kotlin.Boolean,
 
+    /* custom_label_0..4 (mapping or per-item override). */
+    @Json(name = "customLabels")
+    val customLabels: kotlin.collections.List<kotlin.String>,
+
+    /* Per-item shipping rates, already in the feed's currency (\"4.95 USD\"). */
+    @Json(name = "shipping")
+    val shipping: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>,
+
+    /* The listing's tags and dates, for generic feeds. */
+    @Json(name = "tags")
+    val tags: kotlin.collections.List<kotlin.String>,
+
+    /* Values a field mapping produced for columns that have no typed field (generic feeds). */
+    @Json(name = "extra")
+    val extra: kotlin.collections.Map<kotlin.String, kotlin.Any>,
+
     @Json(name = "issues")
     val issues: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>,
 
     @Json(name = "imageLink")
     val imageLink: kotlin.String? = null,
 
-    /* \"12.50 USD\". */
+    /* \"12.50 USD\" (or the feed's currency). */
     @Json(name = "price")
     val price: kotlin.String? = null,
 
@@ -119,6 +142,9 @@ data class GetProductFeedReportResponseSample (
     @Json(name = "itemGroupId")
     val itemGroupId: kotlin.String? = null,
 
+    @Json(name = "sku")
+    val sku: kotlin.String? = null,
+
     @Json(name = "color")
     val color: kotlin.String? = null,
 
@@ -133,7 +159,13 @@ data class GetProductFeedReportResponseSample (
 
     /* \"1.5 lb\". */
     @Json(name = "shippingWeight")
-    val shippingWeight: kotlin.String? = null
+    val shippingWeight: kotlin.String? = null,
+
+    @Json(name = "publishedAt")
+    val publishedAt: kotlin.String? = null,
+
+    @Json(name = "updatedAt")
+    val updatedAt: kotlin.String? = null
 
 ) {
 

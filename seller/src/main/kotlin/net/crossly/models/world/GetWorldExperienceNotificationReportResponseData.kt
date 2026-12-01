@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,7 +20,7 @@
 
 package net.crossly.models.world
 
-import net.crossly.models.world.GetWorldExperienceNotificationReportResponseDataByReason
+import net.crossly.models.listing.CreateListingBulkAutomationResponseDataSkippedWhy
 import net.crossly.models.world.GetWorldExperienceNotificationReportResponseDataByTemplate
 
 import com.squareup.moshi.Json
@@ -48,7 +48,7 @@ data class GetWorldExperienceNotificationReportResponseData (
     val suppressed: java.math.BigDecimal,
 
     @Json(name = "byReason")
-    val byReason: kotlin.collections.List<GetWorldExperienceNotificationReportResponseDataByReason>,
+    val byReason: kotlin.collections.List<CreateListingBulkAutomationResponseDataSkippedWhy>,
 
     @Json(name = "byTemplate")
     val byTemplate: kotlin.collections.List<GetWorldExperienceNotificationReportResponseDataByTemplate>,

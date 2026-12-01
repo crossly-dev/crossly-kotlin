@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,6 +22,8 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.common.BodyRequest
+import net.crossly.models.grading.CreateGradingSubmissionShippedRequest
 import net.crossly.models.vault.CreateVaultLendResponse
 import net.crossly.models.vault.CreateVaultMarketAdminMarkResponse
 import net.crossly.models.vault.CreateVaultMarketAdvanceRelistResponse
@@ -33,21 +35,31 @@ import net.crossly.models.vault.CreateVaultMarketAuctionLotResponse
 import net.crossly.models.vault.CreateVaultMarketAutoBuyPauseResponse
 import net.crossly.models.vault.CreateVaultMarketAutoBuyResumeResponse
 import net.crossly.models.vault.CreateVaultMarketBlockAllocateResponse
+import net.crossly.models.vault.CreateVaultMarketBlockRequest
 import net.crossly.models.vault.CreateVaultMarketCollectionWorthWatchResponse
 import net.crossly.models.vault.CreateVaultMarketCreatorAttributionResponse
 import net.crossly.models.vault.CreateVaultMarketCreatorCohostInviteRespondResponse
 import net.crossly.models.vault.CreateVaultMarketCreditRepayResponse
+import net.crossly.models.vault.CreateVaultMarketDcmLinkRequest
 import net.crossly.models.vault.CreateVaultMarketDcmLinkResponse
+import net.crossly.models.vault.CreateVaultMarketDcmUnlinkRequest
 import net.crossly.models.vault.CreateVaultMarketDcmUnlinkResponse
 import net.crossly.models.vault.CreateVaultMarketDealerApplyResponse
 import net.crossly.models.vault.CreateVaultMarketDealerPoolPreviewResponse
 import net.crossly.models.vault.CreateVaultMarketDepositResponse
 import net.crossly.models.vault.CreateVaultMarketDonationResponse
+import net.crossly.models.vault.CreateVaultMarketEntityHaltRequest
 import net.crossly.models.vault.CreateVaultMarketEntityHaltResponse
 import net.crossly.models.vault.CreateVaultMarketEntityKybResponse
+import net.crossly.models.vault.CreateVaultMarketEntityMemberRequest
+import net.crossly.models.vault.CreateVaultMarketEntityRequest
 import net.crossly.models.vault.CreateVaultMarketEntityResponse
+import net.crossly.models.vault.CreateVaultMarketEntitySubaccountRequest
 import net.crossly.models.vault.CreateVaultMarketFollowCopyWatchAlertReadResponse
 import net.crossly.models.vault.CreateVaultMarketGiftResponse
+import net.crossly.models.vault.CreateVaultMarketGradeToVaultBookRequest
+import net.crossly.models.vault.CreateVaultMarketGradeToVaultListRequest
+import net.crossly.models.vault.CreateVaultMarketGradeToVaultRequest
 import net.crossly.models.vault.CreateVaultMarketGradingResponse
 import net.crossly.models.vault.CreateVaultMarketHallLoanCreditResponse
 import net.crossly.models.vault.CreateVaultMarketHallLoanOptOutResponse
@@ -73,22 +85,32 @@ import net.crossly.models.vault.CreateVaultMarketLongResponse
 import net.crossly.models.vault.CreateVaultMarketMmLpResponse
 import net.crossly.models.vault.CreateVaultMarketMmMassCancelResponse
 import net.crossly.models.vault.CreateVaultMarketOpeningWaitlistResponse
+import net.crossly.models.vault.CreateVaultMarketOptionComboRequest
 import net.crossly.models.vault.CreateVaultMarketOptionComboResponse
 import net.crossly.models.vault.CreateVaultMarketOptionComboRfqAcceptResponse
 import net.crossly.models.vault.CreateVaultMarketOptionComboRfqResponse
 import net.crossly.models.vault.CreateVaultMarketOptionCoveredCallReleaseResponse
+import net.crossly.models.vault.CreateVaultMarketOptionCoveredCallRequest
 import net.crossly.models.vault.CreateVaultMarketOptionCoveredCallResponse
 import net.crossly.models.vault.CreateVaultMarketOptionMmHeartbeatResponse
 import net.crossly.models.vault.CreateVaultMarketOptionMmQuoteResponse
 import net.crossly.models.vault.CreateVaultMarketOptionOrderCancelResponse
+import net.crossly.models.vault.CreateVaultMarketOptionOrderRequest
 import net.crossly.models.vault.CreateVaultMarketOptionOrderResponse
 import net.crossly.models.vault.CreateVaultMarketOptionPracticeComboResponse
 import net.crossly.models.vault.CreateVaultMarketOptionPracticeOrderResponse
+import net.crossly.models.vault.CreateVaultMarketOptionQuoteRequest
 import net.crossly.models.vault.CreateVaultMarketOptionQuoteResponse
 import net.crossly.models.vault.CreateVaultMarketOptionRfqAcceptResponse
 import net.crossly.models.vault.CreateVaultMarketOptionRfqRespondResponse
+import net.crossly.models.vault.CreateVaultMarketOptionRollRequest
 import net.crossly.models.vault.CreateVaultMarketOptionRollResponse
 import net.crossly.models.vault.CreateVaultMarketOptionStrategyPreviewResponse
+import net.crossly.models.vault.CreateVaultMarketP2pLoanRefiAuctionRequest
+import net.crossly.models.vault.CreateVaultMarketP2pLoanRefinanceRequest
+import net.crossly.models.vault.CreateVaultMarketP2pLoanRepayRequest
+import net.crossly.models.vault.CreateVaultMarketP2pOfferRequest
+import net.crossly.models.vault.CreateVaultMarketP2pOfferTakeRequest
 import net.crossly.models.vault.CreateVaultMarketPaperMissionMarkCheckResponse
 import net.crossly.models.vault.CreateVaultMarketPaperOrderCancelResponse
 import net.crossly.models.vault.CreateVaultMarketPaperOrderResponse
@@ -98,6 +120,7 @@ import net.crossly.models.vault.CreateVaultMarketPartnerBatchResponse
 import net.crossly.models.vault.CreateVaultMarketPoolStakeResponse
 import net.crossly.models.vault.CreateVaultMarketPoolStakeUnstakeResponse
 import net.crossly.models.vault.CreateVaultMarketPortfolioMarginEnrollResponse
+import net.crossly.models.vault.CreateVaultMarketPortfolioMarginLeaveRequest
 import net.crossly.models.vault.CreateVaultMarketPortfolioMarginLeaveResponse
 import net.crossly.models.vault.CreateVaultMarketPortfolioMarginWhatIfResponse
 import net.crossly.models.vault.CreateVaultMarketPositionCloseResponse
@@ -125,7 +148,9 @@ import net.crossly.models.vault.CreateVaultMarketPredictionTermResponse
 import net.crossly.models.vault.CreateVaultMarketPriceWidgetPreviewResponse
 import net.crossly.models.vault.CreateVaultMarketProBracketResponse
 import net.crossly.models.vault.CreateVaultMarketProOcoResponse
+import net.crossly.models.vault.CreateVaultMarketProOrderCancelAllRequest
 import net.crossly.models.vault.CreateVaultMarketProOrderCancelAllResponse
+import net.crossly.models.vault.CreateVaultMarketProOrderRequest
 import net.crossly.models.vault.CreateVaultMarketProOrderResponse
 import net.crossly.models.vault.CreateVaultMarketProQuoteResponse
 import net.crossly.models.vault.CreateVaultMarketProTrailingStopResponse
@@ -133,29 +158,54 @@ import net.crossly.models.vault.CreateVaultMarketProfileFollowResponse
 import net.crossly.models.vault.CreateVaultMarketRfqAcceptResponse
 import net.crossly.models.vault.CreateVaultMarketRfqRespondResponse
 import net.crossly.models.vault.CreateVaultMarketRfqResponse
+import net.crossly.models.vault.CreateVaultMarketShareAutoInvestRequest
 import net.crossly.models.vault.CreateVaultMarketShareAutoInvestRunResponse
+import net.crossly.models.vault.CreateVaultMarketShareAutoInvestUpdateRequest
+import net.crossly.models.vault.CreateVaultMarketShareBasketBuyRequest
 import net.crossly.models.vault.CreateVaultMarketShareBasketBuyResponse
 import net.crossly.models.vault.CreateVaultMarketShareBuyoutFundResponse
+import net.crossly.models.vault.CreateVaultMarketShareBuyoutVoteRequest
+import net.crossly.models.vault.CreateVaultMarketShareInvestorRequest
 import net.crossly.models.vault.CreateVaultMarketSharePaperSeryOrderResponse
+import net.crossly.models.vault.CreateVaultMarketSharePaperSerySubscribeRequest
 import net.crossly.models.vault.CreateVaultMarketShareRoomHideResponse
+import net.crossly.models.vault.CreateVaultMarketShareSeryBuyoutRequest
+import net.crossly.models.vault.CreateVaultMarketShareSeryGiftRequest
+import net.crossly.models.vault.CreateVaultMarketShareSeryOrderRequest
+import net.crossly.models.vault.CreateVaultMarketShareSeryRecombineRequest
 import net.crossly.models.vault.CreateVaultMarketShareSeryRecombineResponse
+import net.crossly.models.vault.CreateVaultMarketShareSeryRequest
 import net.crossly.models.vault.CreateVaultMarketShareSeryRoomResponse
+import net.crossly.models.vault.CreateVaultMarketShareSerySubscribeRequest
+import net.crossly.models.vault.CreateVaultMarketShareSeryUnwatchRequest
+import net.crossly.models.vault.CreateVaultMarketShareSeryUpdateRequest
+import net.crossly.models.vault.CreateVaultMarketShareSeryWatchRequest
 import net.crossly.models.vault.CreateVaultMarketShareSeryWatchResponse
+import net.crossly.models.vault.CreateVaultMarketShareViewingBookRequest
 import net.crossly.models.vault.CreateVaultMarketShareViewingBookResponse
 import net.crossly.models.vault.CreateVaultMarketShareViewingBookingCancelResponse
+import net.crossly.models.vault.CreateVaultMarketSupplyBatchLabelRequest
+import net.crossly.models.vault.CreateVaultMarketSupplySendInRequest
 import net.crossly.models.vault.CreateVaultMarketSupplySendInResponse
+import net.crossly.models.vault.CreateVaultMarketSupplySendRequest
 import net.crossly.models.vault.CreateVaultMarketSupplySendResponse
 import net.crossly.models.vault.CreateVaultMarketTodClaimObjectResponse
 import net.crossly.models.vault.CreateVaultMarketTodMyClaimDocumentResponse
 import net.crossly.models.vault.CreateVaultMarketTodMyClaimResponse
+import net.crossly.models.vault.CreateVaultMarketValuationStatementRequest
 import net.crossly.models.vault.CreateVaultMarketValuationStatementResponse
 import net.crossly.models.vault.CreateVaultMarketWatchlistResponse
+import net.crossly.models.vault.CreateVaultMarketWidgetTokenRequest
 import net.crossly.models.vault.CreateVaultMarketWidgetTokenResponse
+import net.crossly.models.vault.CreateVaultReceiptTokenConfirmRequest
 import net.crossly.models.vault.CreateVaultReceiptTokenConfirmResponse
+import net.crossly.models.vault.CreateVaultReceiptTokenExportRequest
 import net.crossly.models.vault.CreateVaultReceiptTokenExportResponse
 import net.crossly.models.vault.CreateVaultReceiptTokenRedeemConfirmResponse
+import net.crossly.models.vault.CreateVaultReceiptTokenRedeemRequest
 import net.crossly.models.vault.CreateVaultReceiptTokenRedeemResponse
 import net.crossly.models.vault.CreateVaultReceiptTokenWalletAllowResponse
+import net.crossly.models.world.CreateWorldSpaceRequestByUserIdRequest
 import net.crossly.models.vault.DeleteVaultMarketAutoBuyResponse
 import net.crossly.models.vault.DeleteVaultMarketFollowCopyWatchResponse
 import net.crossly.models.vault.DeleteVaultMarketOpeningWaitlistResponse
@@ -403,6 +453,7 @@ import net.crossly.models.vault.ListVaultMarketGradeToVaultItem
 import net.crossly.models.vault.ListVaultMarketGradeToVaultResponse
 import net.crossly.models.vault.ListVaultMarketGradingResponse
 import net.crossly.models.vault.ListVaultMarketHallLendersResponse
+import net.crossly.models.vault.ListVaultMarketHoldingSellSourcesResponse
 import net.crossly.models.vault.ListVaultMarketHoldingsResponse
 import net.crossly.models.vault.ListVaultMarketIndexCommitteeMinutesResponse
 import net.crossly.models.vault.ListVaultMarketIndexComplaintsResponse
@@ -534,14 +585,24 @@ import net.crossly.models.vault.ListVaultReceiptTokensResponse
 import net.crossly.models.vault.ListVaultReceiptsResponse
 import net.crossly.models.vault.ListVaultUnitListResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.common.ReasonRequest
 import net.crossly.models.common.StatusResponse
 import net.crossly.models.common.TermsVersionResponse
+import net.crossly.models.vault.UpdateVaultMarketAutoBuyRequest
 import net.crossly.models.vault.UpdateVaultMarketAutoBuyResponse
+import net.crossly.models.vault.UpdateVaultMarketBlockAllocationRequest
+import net.crossly.models.vault.UpdateVaultMarketEntityMemberRequest
+import net.crossly.models.vault.UpdateVaultMarketEntitySubaccountLimitRequest
+import net.crossly.models.vault.UpdateVaultMarketEntityUsdElectionRequest
 import net.crossly.models.vault.UpdateVaultMarketHomeUnitResponse
+import net.crossly.models.vault.UpdateVaultMarketItemSellFromRequest
 import net.crossly.models.vault.UpdateVaultMarketOfferAlertResponse
 import net.crossly.models.vault.UpdateVaultMarketPaperLeaderboardResponse
+import net.crossly.models.vault.UpdateVaultMarketPartnerMeRequest
 import net.crossly.models.vault.UpdateVaultMarketPartnerMeResponse
 import net.crossly.models.vault.UpdateVaultMarketPositionExitResponse
+import net.crossly.models.vault.UpdateVaultMarketSettingRequest
+import net.crossly.models.vault.UpdateVaultMarketSupplyDepositRequest
 import net.crossly.models.vault.UpdateVaultMarketSupplyDepositResponse
 import net.crossly.models.vault.UpdateVaultMarketTodBeneficiaryResponse
 import net.crossly.models.vault.UpdateVaultMarketTodDesignationResponse
@@ -1526,6 +1587,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Place a block buy for an entity: one order booked to the first sub-account in &#x60;plan&#x60; (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share&#39;s cash moves between the entity&#39;s own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
     * 
+    * @param createVaultMarketBlockRequest  
     * @return ListVaultMarketBlocksItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1535,8 +1597,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketBlock() : ListVaultMarketBlocksItem {
-        val localVarResponse = createVaultMarketBlockWithHttpInfo()
+    fun createVaultMarketBlock(createVaultMarketBlockRequest: CreateVaultMarketBlockRequest) : ListVaultMarketBlocksItem {
+        val localVarResponse = createVaultMarketBlockWithHttpInfo(createVaultMarketBlockRequest = createVaultMarketBlockRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketBlocksItem
@@ -1556,16 +1618,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Place a block buy for an entity: one order booked to the first sub-account in &#x60;plan&#x60; (it pays from its custodian account), split across every sub-account in the plan at the average price, fees included, once it is done and the custodian confirmed each payment. Each share&#39;s cash moves between the entity&#39;s own custodian accounts; its units move only after that settles. Every sub-account must be one you may trade, and its share must fit its limits.
     * 
+    * @param createVaultMarketBlockRequest  
     * @return ApiResponse<ListVaultMarketBlocksItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketBlockWithHttpInfo() : ApiResponse<ListVaultMarketBlocksItem?> {
-        val localVariableConfig = createVaultMarketBlockRequestConfig()
+    fun createVaultMarketBlockWithHttpInfo(createVaultMarketBlockRequest: CreateVaultMarketBlockRequest) : ApiResponse<ListVaultMarketBlocksItem?> {
+        val localVariableConfig = createVaultMarketBlockRequestConfig(createVaultMarketBlockRequest = createVaultMarketBlockRequest)
 
-        return request<Unit, ListVaultMarketBlocksItem>(
+        return request<CreateVaultMarketBlockRequest, ListVaultMarketBlocksItem>(
             localVariableConfig
         )
     }
@@ -1573,12 +1636,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketBlock
     *
+    * @param createVaultMarketBlockRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketBlockRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketBlockRequestConfig(createVaultMarketBlockRequest: CreateVaultMarketBlockRequest) : RequestConfig<CreateVaultMarketBlockRequest> {
+        val localVariableBody = createVaultMarketBlockRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2071,6 +2136,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Link a partner exchange account to your account (or to a firm sub-account you manage, &#x60;subaccountId&#x60;) so Crossly can show its positions: &#x60;accountRef&#x60; (the account id there) and &#x60;code&#x60; (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
     * 
+    * @param createVaultMarketDcmLinkRequest  
     * @return CreateVaultMarketDcmLinkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2080,8 +2146,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketDcmLink() : CreateVaultMarketDcmLinkResponse {
-        val localVarResponse = createVaultMarketDcmLinkWithHttpInfo()
+    fun createVaultMarketDcmLink(createVaultMarketDcmLinkRequest: CreateVaultMarketDcmLinkRequest) : CreateVaultMarketDcmLinkResponse {
+        val localVarResponse = createVaultMarketDcmLinkWithHttpInfo(createVaultMarketDcmLinkRequest = createVaultMarketDcmLinkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketDcmLinkResponse
@@ -2101,16 +2167,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Link a partner exchange account to your account (or to a firm sub-account you manage, &#x60;subaccountId&#x60;) so Crossly can show its positions: &#x60;accountRef&#x60; (the account id there) and &#x60;code&#x60; (the one-time link code it gave you). The partner must confirm the code; the code is never stored. Read-only: Crossly never trades on it.
     * 
+    * @param createVaultMarketDcmLinkRequest  
     * @return ApiResponse<CreateVaultMarketDcmLinkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketDcmLinkWithHttpInfo() : ApiResponse<CreateVaultMarketDcmLinkResponse?> {
-        val localVariableConfig = createVaultMarketDcmLinkRequestConfig()
+    fun createVaultMarketDcmLinkWithHttpInfo(createVaultMarketDcmLinkRequest: CreateVaultMarketDcmLinkRequest) : ApiResponse<CreateVaultMarketDcmLinkResponse?> {
+        val localVariableConfig = createVaultMarketDcmLinkRequestConfig(createVaultMarketDcmLinkRequest = createVaultMarketDcmLinkRequest)
 
-        return request<Unit, CreateVaultMarketDcmLinkResponse>(
+        return request<CreateVaultMarketDcmLinkRequest, CreateVaultMarketDcmLinkResponse>(
             localVariableConfig
         )
     }
@@ -2118,12 +2185,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketDcmLink
     *
+    * @param createVaultMarketDcmLinkRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketDcmLinkRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketDcmLinkRequestConfig(createVaultMarketDcmLinkRequest: CreateVaultMarketDcmLinkRequest) : RequestConfig<CreateVaultMarketDcmLinkRequest> {
+        val localVariableBody = createVaultMarketDcmLinkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2138,6 +2207,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Unlink the partner exchange account from your account (or the firm sub-account &#x60;subaccountId&#x60;): Crossly stops reading it and its hedges leave portfolio margin.
     * 
+    * @param createVaultMarketDcmUnlinkRequest  (optional)
     * @return CreateVaultMarketDcmUnlinkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2147,8 +2217,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketDcmUnlink() : CreateVaultMarketDcmUnlinkResponse {
-        val localVarResponse = createVaultMarketDcmUnlinkWithHttpInfo()
+    fun createVaultMarketDcmUnlink(createVaultMarketDcmUnlinkRequest: CreateVaultMarketDcmUnlinkRequest? = null) : CreateVaultMarketDcmUnlinkResponse {
+        val localVarResponse = createVaultMarketDcmUnlinkWithHttpInfo(createVaultMarketDcmUnlinkRequest = createVaultMarketDcmUnlinkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketDcmUnlinkResponse
@@ -2168,16 +2238,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Unlink the partner exchange account from your account (or the firm sub-account &#x60;subaccountId&#x60;): Crossly stops reading it and its hedges leave portfolio margin.
     * 
+    * @param createVaultMarketDcmUnlinkRequest  (optional)
     * @return ApiResponse<CreateVaultMarketDcmUnlinkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketDcmUnlinkWithHttpInfo() : ApiResponse<CreateVaultMarketDcmUnlinkResponse?> {
-        val localVariableConfig = createVaultMarketDcmUnlinkRequestConfig()
+    fun createVaultMarketDcmUnlinkWithHttpInfo(createVaultMarketDcmUnlinkRequest: CreateVaultMarketDcmUnlinkRequest? = null) : ApiResponse<CreateVaultMarketDcmUnlinkResponse?> {
+        val localVariableConfig = createVaultMarketDcmUnlinkRequestConfig(createVaultMarketDcmUnlinkRequest = createVaultMarketDcmUnlinkRequest)
 
-        return request<Unit, CreateVaultMarketDcmUnlinkResponse>(
+        return request<CreateVaultMarketDcmUnlinkRequest, CreateVaultMarketDcmUnlinkResponse>(
             localVariableConfig
         )
     }
@@ -2185,12 +2256,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketDcmUnlink
     *
+    * @param createVaultMarketDcmUnlinkRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketDcmUnlinkRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketDcmUnlinkRequestConfig(createVaultMarketDcmUnlinkRequest: CreateVaultMarketDcmUnlinkRequest? = null) : RequestConfig<CreateVaultMarketDcmUnlinkRequest> {
+        val localVariableBody = createVaultMarketDcmUnlinkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2677,6 +2750,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
     * 
+    * @param createVaultMarketEntityRequest  
     * @return CreateVaultMarketEntityResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2686,8 +2760,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketEntity() : CreateVaultMarketEntityResponse {
-        val localVarResponse = createVaultMarketEntityWithHttpInfo()
+    fun createVaultMarketEntity(createVaultMarketEntityRequest: CreateVaultMarketEntityRequest) : CreateVaultMarketEntityResponse {
+        val localVarResponse = createVaultMarketEntityWithHttpInfo(createVaultMarketEntityRequest = createVaultMarketEntityRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketEntityResponse
@@ -2707,16 +2781,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
     * 
+    * @param createVaultMarketEntityRequest  
     * @return ApiResponse<CreateVaultMarketEntityResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketEntityWithHttpInfo() : ApiResponse<CreateVaultMarketEntityResponse?> {
-        val localVariableConfig = createVaultMarketEntityRequestConfig()
+    fun createVaultMarketEntityWithHttpInfo(createVaultMarketEntityRequest: CreateVaultMarketEntityRequest) : ApiResponse<CreateVaultMarketEntityResponse?> {
+        val localVariableConfig = createVaultMarketEntityRequestConfig(createVaultMarketEntityRequest = createVaultMarketEntityRequest)
 
-        return request<Unit, CreateVaultMarketEntityResponse>(
+        return request<CreateVaultMarketEntityRequest, CreateVaultMarketEntityResponse>(
             localVariableConfig
         )
     }
@@ -2724,12 +2799,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketEntity
     *
+    * @param createVaultMarketEntityRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketEntityRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketEntityRequestConfig(createVaultMarketEntityRequest: CreateVaultMarketEntityRequest) : RequestConfig<CreateVaultMarketEntityRequest> {
+        val localVariableBody = createVaultMarketEntityRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2815,6 +2892,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Admin or risk: the firm kill switch. Halts the entity (no &#x60;subaccountId&#x60;) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
     * 
     * @param id  
+    * @param createVaultMarketEntityHaltRequest  
     * @return CreateVaultMarketEntityHaltResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2824,8 +2902,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketEntityHalt(id: kotlin.String) : CreateVaultMarketEntityHaltResponse {
-        val localVarResponse = createVaultMarketEntityHaltWithHttpInfo(id = id)
+    fun createVaultMarketEntityHalt(id: kotlin.String, createVaultMarketEntityHaltRequest: CreateVaultMarketEntityHaltRequest) : CreateVaultMarketEntityHaltResponse {
+        val localVarResponse = createVaultMarketEntityHaltWithHttpInfo(id = id, createVaultMarketEntityHaltRequest = createVaultMarketEntityHaltRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketEntityHaltResponse
@@ -2846,16 +2924,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Admin or risk: the firm kill switch. Halts the entity (no &#x60;subaccountId&#x60;) or one sub-account: open orders on it are cancelled and no new ones are placed until cleared.
     * 
     * @param id  
+    * @param createVaultMarketEntityHaltRequest  
     * @return ApiResponse<CreateVaultMarketEntityHaltResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketEntityHaltWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultMarketEntityHaltResponse?> {
-        val localVariableConfig = createVaultMarketEntityHaltRequestConfig(id = id)
+    fun createVaultMarketEntityHaltWithHttpInfo(id: kotlin.String, createVaultMarketEntityHaltRequest: CreateVaultMarketEntityHaltRequest) : ApiResponse<CreateVaultMarketEntityHaltResponse?> {
+        val localVariableConfig = createVaultMarketEntityHaltRequestConfig(id = id, createVaultMarketEntityHaltRequest = createVaultMarketEntityHaltRequest)
 
-        return request<Unit, CreateVaultMarketEntityHaltResponse>(
+        return request<CreateVaultMarketEntityHaltRequest, CreateVaultMarketEntityHaltResponse>(
             localVariableConfig
         )
     }
@@ -2864,12 +2943,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketEntityHalt
     *
     * @param id  
+    * @param createVaultMarketEntityHaltRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketEntityHaltRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketEntityHaltRequestConfig(id: kotlin.String, createVaultMarketEntityHaltRequest: CreateVaultMarketEntityHaltRequest) : RequestConfig<CreateVaultMarketEntityHaltRequest> {
+        val localVariableBody = createVaultMarketEntityHaltRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2958,6 +3039,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Accept or decline an invitation (&#x60;accept&#x60;). Trading, admin and risk roles need a verified ID to accept.
     * 
     * @param id  
+    * @param createWorldSpaceRequestByUserIdRequest  
     * @return GetVaultMarketEntityResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2967,8 +3049,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketEntityInvitation(id: kotlin.String) : GetVaultMarketEntityResponse {
-        val localVarResponse = createVaultMarketEntityInvitationWithHttpInfo(id = id)
+    fun createVaultMarketEntityInvitation(id: kotlin.String, createWorldSpaceRequestByUserIdRequest: CreateWorldSpaceRequestByUserIdRequest) : GetVaultMarketEntityResponse {
+        val localVarResponse = createVaultMarketEntityInvitationWithHttpInfo(id = id, createWorldSpaceRequestByUserIdRequest = createWorldSpaceRequestByUserIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketEntityResponse
@@ -2989,16 +3071,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Accept or decline an invitation (&#x60;accept&#x60;). Trading, admin and risk roles need a verified ID to accept.
     * 
     * @param id  
+    * @param createWorldSpaceRequestByUserIdRequest  
     * @return ApiResponse<GetVaultMarketEntityResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketEntityInvitationWithHttpInfo(id: kotlin.String) : ApiResponse<GetVaultMarketEntityResponse?> {
-        val localVariableConfig = createVaultMarketEntityInvitationRequestConfig(id = id)
+    fun createVaultMarketEntityInvitationWithHttpInfo(id: kotlin.String, createWorldSpaceRequestByUserIdRequest: CreateWorldSpaceRequestByUserIdRequest) : ApiResponse<GetVaultMarketEntityResponse?> {
+        val localVariableConfig = createVaultMarketEntityInvitationRequestConfig(id = id, createWorldSpaceRequestByUserIdRequest = createWorldSpaceRequestByUserIdRequest)
 
-        return request<Unit, GetVaultMarketEntityResponse>(
+        return request<CreateWorldSpaceRequestByUserIdRequest, GetVaultMarketEntityResponse>(
             localVariableConfig
         )
     }
@@ -3007,12 +3090,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketEntityInvitation
     *
     * @param id  
+    * @param createWorldSpaceRequestByUserIdRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketEntityInvitationRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketEntityInvitationRequestConfig(id: kotlin.String, createWorldSpaceRequestByUserIdRequest: CreateWorldSpaceRequestByUserIdRequest) : RequestConfig<CreateWorldSpaceRequestByUserIdRequest> {
+        val localVariableBody = createWorldSpaceRequestByUserIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3098,6 +3183,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
     * 
     * @param id  
+    * @param createVaultMarketEntityMemberRequest  
     * @return GetVaultMarketEntityByIdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3107,8 +3193,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketEntityMember(id: kotlin.String) : GetVaultMarketEntityByIdResponse {
-        val localVarResponse = createVaultMarketEntityMemberWithHttpInfo(id = id)
+    fun createVaultMarketEntityMember(id: kotlin.String, createVaultMarketEntityMemberRequest: CreateVaultMarketEntityMemberRequest) : GetVaultMarketEntityByIdResponse {
+        val localVarResponse = createVaultMarketEntityMemberWithHttpInfo(id = id, createVaultMarketEntityMemberRequest = createVaultMarketEntityMemberRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketEntityByIdResponse
@@ -3129,16 +3215,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
     * 
     * @param id  
+    * @param createVaultMarketEntityMemberRequest  
     * @return ApiResponse<GetVaultMarketEntityByIdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketEntityMemberWithHttpInfo(id: kotlin.String) : ApiResponse<GetVaultMarketEntityByIdResponse?> {
-        val localVariableConfig = createVaultMarketEntityMemberRequestConfig(id = id)
+    fun createVaultMarketEntityMemberWithHttpInfo(id: kotlin.String, createVaultMarketEntityMemberRequest: CreateVaultMarketEntityMemberRequest) : ApiResponse<GetVaultMarketEntityByIdResponse?> {
+        val localVariableConfig = createVaultMarketEntityMemberRequestConfig(id = id, createVaultMarketEntityMemberRequest = createVaultMarketEntityMemberRequest)
 
-        return request<Unit, GetVaultMarketEntityByIdResponse>(
+        return request<CreateVaultMarketEntityMemberRequest, GetVaultMarketEntityByIdResponse>(
             localVariableConfig
         )
     }
@@ -3147,12 +3234,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketEntityMember
     *
     * @param id  
+    * @param createVaultMarketEntityMemberRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketEntityMemberRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketEntityMemberRequestConfig(id: kotlin.String, createVaultMarketEntityMemberRequest: CreateVaultMarketEntityMemberRequest) : RequestConfig<CreateVaultMarketEntityMemberRequest> {
+        val localVariableBody = createVaultMarketEntityMemberRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3168,6 +3257,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity&#39;s caps.
     * 
     * @param id  
+    * @param createVaultMarketEntitySubaccountRequest  
     * @return GetVaultMarketEntityByIdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3177,8 +3267,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketEntitySubaccount(id: kotlin.String) : GetVaultMarketEntityByIdResponse {
-        val localVarResponse = createVaultMarketEntitySubaccountWithHttpInfo(id = id)
+    fun createVaultMarketEntitySubaccount(id: kotlin.String, createVaultMarketEntitySubaccountRequest: CreateVaultMarketEntitySubaccountRequest) : GetVaultMarketEntityByIdResponse {
+        val localVarResponse = createVaultMarketEntitySubaccountWithHttpInfo(id = id, createVaultMarketEntitySubaccountRequest = createVaultMarketEntitySubaccountRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketEntityByIdResponse
@@ -3199,16 +3289,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Admin: open a sub-account once the custodian approved the entity; its limits are held to the entity&#39;s caps.
     * 
     * @param id  
+    * @param createVaultMarketEntitySubaccountRequest  
     * @return ApiResponse<GetVaultMarketEntityByIdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketEntitySubaccountWithHttpInfo(id: kotlin.String) : ApiResponse<GetVaultMarketEntityByIdResponse?> {
-        val localVariableConfig = createVaultMarketEntitySubaccountRequestConfig(id = id)
+    fun createVaultMarketEntitySubaccountWithHttpInfo(id: kotlin.String, createVaultMarketEntitySubaccountRequest: CreateVaultMarketEntitySubaccountRequest) : ApiResponse<GetVaultMarketEntityByIdResponse?> {
+        val localVariableConfig = createVaultMarketEntitySubaccountRequestConfig(id = id, createVaultMarketEntitySubaccountRequest = createVaultMarketEntitySubaccountRequest)
 
-        return request<Unit, GetVaultMarketEntityByIdResponse>(
+        return request<CreateVaultMarketEntitySubaccountRequest, GetVaultMarketEntityByIdResponse>(
             localVariableConfig
         )
     }
@@ -3217,12 +3308,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketEntitySubaccount
     *
     * @param id  
+    * @param createVaultMarketEntitySubaccountRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketEntitySubaccountRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketEntitySubaccountRequestConfig(id: kotlin.String, createVaultMarketEntitySubaccountRequest: CreateVaultMarketEntitySubaccountRequest) : RequestConfig<CreateVaultMarketEntitySubaccountRequest> {
+        val localVariableBody = createVaultMarketEntitySubaccountRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3654,6 +3747,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Start Grade to Vault on one item (&#x60;source&#x60; inventory or vault_unit). With &#x60;runId&#x60; the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
     * 
+    * @param createVaultMarketGradeToVaultRequest  (optional)
     * @return ListVaultMarketGradeToVaultItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3663,8 +3757,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketGradeToVault() : ListVaultMarketGradeToVaultItem {
-        val localVarResponse = createVaultMarketGradeToVaultWithHttpInfo()
+    fun createVaultMarketGradeToVault(createVaultMarketGradeToVaultRequest: CreateVaultMarketGradeToVaultRequest? = null) : ListVaultMarketGradeToVaultItem {
+        val localVarResponse = createVaultMarketGradeToVaultWithHttpInfo(createVaultMarketGradeToVaultRequest = createVaultMarketGradeToVaultRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketGradeToVaultItem
@@ -3684,16 +3778,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Start Grade to Vault on one item (&#x60;source&#x60; inventory or vault_unit). With &#x60;runId&#x60; the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
     * 
+    * @param createVaultMarketGradeToVaultRequest  (optional)
     * @return ApiResponse<ListVaultMarketGradeToVaultItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketGradeToVaultWithHttpInfo() : ApiResponse<ListVaultMarketGradeToVaultItem?> {
-        val localVariableConfig = createVaultMarketGradeToVaultRequestConfig()
+    fun createVaultMarketGradeToVaultWithHttpInfo(createVaultMarketGradeToVaultRequest: CreateVaultMarketGradeToVaultRequest? = null) : ApiResponse<ListVaultMarketGradeToVaultItem?> {
+        val localVariableConfig = createVaultMarketGradeToVaultRequestConfig(createVaultMarketGradeToVaultRequest = createVaultMarketGradeToVaultRequest)
 
-        return request<Unit, ListVaultMarketGradeToVaultItem>(
+        return request<CreateVaultMarketGradeToVaultRequest, ListVaultMarketGradeToVaultItem>(
             localVariableConfig
         )
     }
@@ -3701,12 +3796,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketGradeToVault
     *
+    * @param createVaultMarketGradeToVaultRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketGradeToVaultRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketGradeToVaultRequestConfig(createVaultMarketGradeToVaultRequest: CreateVaultMarketGradeToVaultRequest? = null) : RequestConfig<CreateVaultMarketGradeToVaultRequest> {
+        val localVariableBody = createVaultMarketGradeToVaultRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3722,6 +3819,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Book (or re-book) the grading slot of a flow still at \&quot;picked\&quot;. Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
     * 
     * @param id  
+    * @param createVaultMarketGradeToVaultBookRequest  (optional)
     * @return ListVaultMarketGradeToVaultItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3731,8 +3829,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketGradeToVaultBook(id: kotlin.String) : ListVaultMarketGradeToVaultItem {
-        val localVarResponse = createVaultMarketGradeToVaultBookWithHttpInfo(id = id)
+    fun createVaultMarketGradeToVaultBook(id: kotlin.String, createVaultMarketGradeToVaultBookRequest: CreateVaultMarketGradeToVaultBookRequest? = null) : ListVaultMarketGradeToVaultItem {
+        val localVarResponse = createVaultMarketGradeToVaultBookWithHttpInfo(id = id, createVaultMarketGradeToVaultBookRequest = createVaultMarketGradeToVaultBookRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketGradeToVaultItem
@@ -3753,16 +3851,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Book (or re-book) the grading slot of a flow still at \&quot;picked\&quot;. Answers 503 naming GRADING_HUB_ADDRESS when runs are not open.
     * 
     * @param id  
+    * @param createVaultMarketGradeToVaultBookRequest  (optional)
     * @return ApiResponse<ListVaultMarketGradeToVaultItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketGradeToVaultBookWithHttpInfo(id: kotlin.String) : ApiResponse<ListVaultMarketGradeToVaultItem?> {
-        val localVariableConfig = createVaultMarketGradeToVaultBookRequestConfig(id = id)
+    fun createVaultMarketGradeToVaultBookWithHttpInfo(id: kotlin.String, createVaultMarketGradeToVaultBookRequest: CreateVaultMarketGradeToVaultBookRequest? = null) : ApiResponse<ListVaultMarketGradeToVaultItem?> {
+        val localVariableConfig = createVaultMarketGradeToVaultBookRequestConfig(id = id, createVaultMarketGradeToVaultBookRequest = createVaultMarketGradeToVaultBookRequest)
 
-        return request<Unit, ListVaultMarketGradeToVaultItem>(
+        return request<CreateVaultMarketGradeToVaultBookRequest, ListVaultMarketGradeToVaultItem>(
             localVariableConfig
         )
     }
@@ -3771,12 +3870,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketGradeToVaultBook
     *
     * @param id  
+    * @param createVaultMarketGradeToVaultBookRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketGradeToVaultBookRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketGradeToVaultBookRequestConfig(id: kotlin.String, createVaultMarketGradeToVaultBookRequest: CreateVaultMarketGradeToVaultBookRequest? = null) : RequestConfig<CreateVaultMarketGradeToVaultBookRequest> {
+        val localVariableBody = createVaultMarketGradeToVaultBookRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3932,6 +4033,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Confirm the price for the grade the unit came back with (&#x60;confirm: true&#x60;, &#x60;gradeKey&#x60; must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
     * 
     * @param id  
+    * @param createVaultMarketGradeToVaultListRequest  (optional)
     * @return ListVaultMarketGradeToVaultItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3941,8 +4043,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketGradeToVaultList(id: kotlin.String) : ListVaultMarketGradeToVaultItem {
-        val localVarResponse = createVaultMarketGradeToVaultListWithHttpInfo(id = id)
+    fun createVaultMarketGradeToVaultList(id: kotlin.String, createVaultMarketGradeToVaultListRequest: CreateVaultMarketGradeToVaultListRequest? = null) : ListVaultMarketGradeToVaultItem {
+        val localVarResponse = createVaultMarketGradeToVaultListWithHttpInfo(id = id, createVaultMarketGradeToVaultListRequest = createVaultMarketGradeToVaultListRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketGradeToVaultItem
@@ -3963,16 +4065,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Confirm the price for the grade the unit came back with (&#x60;confirm: true&#x60;, &#x60;gradeKey&#x60; must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
     * 
     * @param id  
+    * @param createVaultMarketGradeToVaultListRequest  (optional)
     * @return ApiResponse<ListVaultMarketGradeToVaultItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketGradeToVaultListWithHttpInfo(id: kotlin.String) : ApiResponse<ListVaultMarketGradeToVaultItem?> {
-        val localVariableConfig = createVaultMarketGradeToVaultListRequestConfig(id = id)
+    fun createVaultMarketGradeToVaultListWithHttpInfo(id: kotlin.String, createVaultMarketGradeToVaultListRequest: CreateVaultMarketGradeToVaultListRequest? = null) : ApiResponse<ListVaultMarketGradeToVaultItem?> {
+        val localVariableConfig = createVaultMarketGradeToVaultListRequestConfig(id = id, createVaultMarketGradeToVaultListRequest = createVaultMarketGradeToVaultListRequest)
 
-        return request<Unit, ListVaultMarketGradeToVaultItem>(
+        return request<CreateVaultMarketGradeToVaultListRequest, ListVaultMarketGradeToVaultItem>(
             localVariableConfig
         )
     }
@@ -3981,12 +4084,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketGradeToVaultList
     *
     * @param id  
+    * @param createVaultMarketGradeToVaultListRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketGradeToVaultListRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketGradeToVaultListRequestConfig(id: kotlin.String, createVaultMarketGradeToVaultListRequest: CreateVaultMarketGradeToVaultListRequest? = null) : RequestConfig<CreateVaultMarketGradeToVaultListRequest> {
+        val localVariableBody = createVaultMarketGradeToVaultListRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -4002,6 +4107,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * You mailed the card to the grading hub (an inventory card, once its run locked).
     * 
     * @param id  
+    * @param createGradingSubmissionShippedRequest  (optional)
     * @return ListVaultMarketGradeToVaultItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4011,8 +4117,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketGradeToVaultShipped(id: kotlin.String) : ListVaultMarketGradeToVaultItem {
-        val localVarResponse = createVaultMarketGradeToVaultShippedWithHttpInfo(id = id)
+    fun createVaultMarketGradeToVaultShipped(id: kotlin.String, createGradingSubmissionShippedRequest: CreateGradingSubmissionShippedRequest? = null) : ListVaultMarketGradeToVaultItem {
+        val localVarResponse = createVaultMarketGradeToVaultShippedWithHttpInfo(id = id, createGradingSubmissionShippedRequest = createGradingSubmissionShippedRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketGradeToVaultItem
@@ -4033,16 +4139,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * You mailed the card to the grading hub (an inventory card, once its run locked).
     * 
     * @param id  
+    * @param createGradingSubmissionShippedRequest  (optional)
     * @return ApiResponse<ListVaultMarketGradeToVaultItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketGradeToVaultShippedWithHttpInfo(id: kotlin.String) : ApiResponse<ListVaultMarketGradeToVaultItem?> {
-        val localVariableConfig = createVaultMarketGradeToVaultShippedRequestConfig(id = id)
+    fun createVaultMarketGradeToVaultShippedWithHttpInfo(id: kotlin.String, createGradingSubmissionShippedRequest: CreateGradingSubmissionShippedRequest? = null) : ApiResponse<ListVaultMarketGradeToVaultItem?> {
+        val localVariableConfig = createVaultMarketGradeToVaultShippedRequestConfig(id = id, createGradingSubmissionShippedRequest = createGradingSubmissionShippedRequest)
 
-        return request<Unit, ListVaultMarketGradeToVaultItem>(
+        return request<CreateGradingSubmissionShippedRequest, ListVaultMarketGradeToVaultItem>(
             localVariableConfig
         )
     }
@@ -4051,12 +4158,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketGradeToVaultShipped
     *
     * @param id  
+    * @param createGradingSubmissionShippedRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketGradeToVaultShippedRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketGradeToVaultShippedRequestConfig(id: kotlin.String, createGradingSubmissionShippedRequest: CreateGradingSubmissionShippedRequest? = null) : RequestConfig<CreateGradingSubmissionShippedRequest> {
+        val localVariableBody = createGradingSubmissionShippedRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -6841,6 +6950,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs&#39; own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
     * 
+    * @param createVaultMarketOptionComboRequest  
     * @return CreateVaultMarketOptionComboResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6850,8 +6960,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketOptionCombo() : CreateVaultMarketOptionComboResponse {
-        val localVarResponse = createVaultMarketOptionComboWithHttpInfo()
+    fun createVaultMarketOptionCombo(createVaultMarketOptionComboRequest: CreateVaultMarketOptionComboRequest) : CreateVaultMarketOptionComboResponse {
+        val localVarResponse = createVaultMarketOptionComboWithHttpInfo(createVaultMarketOptionComboRequest = createVaultMarketOptionComboRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketOptionComboResponse
@@ -6871,16 +6981,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Place a strategy: 2 to 4 legs on one underlying with ratios, a quantity (units, three decimals) and ONE signed net limit per unit (+ the most you pay, - the least credit you take). Margined on the combined scenario loss of all its legs; matched against the combo book, then the legs&#39; own books; every leg fills at once or none does. Crossly venue only (409 combos_self_venue_only on the partner venue).
     * 
+    * @param createVaultMarketOptionComboRequest  
     * @return ApiResponse<CreateVaultMarketOptionComboResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketOptionComboWithHttpInfo() : ApiResponse<CreateVaultMarketOptionComboResponse?> {
-        val localVariableConfig = createVaultMarketOptionComboRequestConfig()
+    fun createVaultMarketOptionComboWithHttpInfo(createVaultMarketOptionComboRequest: CreateVaultMarketOptionComboRequest) : ApiResponse<CreateVaultMarketOptionComboResponse?> {
+        val localVariableConfig = createVaultMarketOptionComboRequestConfig(createVaultMarketOptionComboRequest = createVaultMarketOptionComboRequest)
 
-        return request<Unit, CreateVaultMarketOptionComboResponse>(
+        return request<CreateVaultMarketOptionComboRequest, CreateVaultMarketOptionComboResponse>(
             localVariableConfig
         )
     }
@@ -6888,12 +6999,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketOptionCombo
     *
+    * @param createVaultMarketOptionComboRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketOptionComboRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketOptionComboRequestConfig(createVaultMarketOptionComboRequest: CreateVaultMarketOptionComboRequest) : RequestConfig<CreateVaultMarketOptionComboRequest> {
+        val localVariableBody = createVaultMarketOptionComboRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -7325,6 +7438,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Write a covered call: lock a stored vault unit (&#x60;vaultItemId&#x60;) as collateral and sell up to one call on its own key (&#x60;contractId&#x60;, &#x60;quantity&#x60; &lt;&#x3D; 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
     * 
+    * @param createVaultMarketOptionCoveredCallRequest  
     * @return CreateVaultMarketOptionCoveredCallResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7334,8 +7448,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketOptionCoveredCall() : CreateVaultMarketOptionCoveredCallResponse {
-        val localVarResponse = createVaultMarketOptionCoveredCallWithHttpInfo()
+    fun createVaultMarketOptionCoveredCall(createVaultMarketOptionCoveredCallRequest: CreateVaultMarketOptionCoveredCallRequest) : CreateVaultMarketOptionCoveredCallResponse {
+        val localVarResponse = createVaultMarketOptionCoveredCallWithHttpInfo(createVaultMarketOptionCoveredCallRequest = createVaultMarketOptionCoveredCallRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketOptionCoveredCallResponse
@@ -7355,16 +7469,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Write a covered call: lock a stored vault unit (&#x60;vaultItemId&#x60;) as collateral and sell up to one call on its own key (&#x60;contractId&#x60;, &#x60;quantity&#x60; &lt;&#x3D; 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
     * 
+    * @param createVaultMarketOptionCoveredCallRequest  
     * @return ApiResponse<CreateVaultMarketOptionCoveredCallResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketOptionCoveredCallWithHttpInfo() : ApiResponse<CreateVaultMarketOptionCoveredCallResponse?> {
-        val localVariableConfig = createVaultMarketOptionCoveredCallRequestConfig()
+    fun createVaultMarketOptionCoveredCallWithHttpInfo(createVaultMarketOptionCoveredCallRequest: CreateVaultMarketOptionCoveredCallRequest) : ApiResponse<CreateVaultMarketOptionCoveredCallResponse?> {
+        val localVariableConfig = createVaultMarketOptionCoveredCallRequestConfig(createVaultMarketOptionCoveredCallRequest = createVaultMarketOptionCoveredCallRequest)
 
-        return request<Unit, CreateVaultMarketOptionCoveredCallResponse>(
+        return request<CreateVaultMarketOptionCoveredCallRequest, CreateVaultMarketOptionCoveredCallResponse>(
             localVariableConfig
         )
     }
@@ -7372,12 +7487,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketOptionCoveredCall
     *
+    * @param createVaultMarketOptionCoveredCallRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketOptionCoveredCallRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketOptionCoveredCallRequestConfig(createVaultMarketOptionCoveredCallRequest: CreateVaultMarketOptionCoveredCallRequest) : RequestConfig<CreateVaultMarketOptionCoveredCallRequest> {
+        val localVariableBody = createVaultMarketOptionCoveredCallRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -7663,6 +7780,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Place an options order: &#x60;contractId&#x60;, &#x60;side&#x60;, &#x60;quantity&#x60; in contracts (three decimals), a &#x60;priceCents&#x60; or an &#x60;iv&#x60; (&#x60;quoteMode&#x60;), &#x60;tif&#x60; gtc / gtd (with &#x60;expiresAt&#x60;) / ioc, &#x60;postOnly&#x60;. Idempotent on &#x60;clientOrderId&#x60;. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its &#x60;termsVersion&#x60;). &#x60;subaccountId&#x60; trades for a firm sub-account you may trade.
     * 
+    * @param createVaultMarketOptionOrderRequest  
     * @return CreateVaultMarketOptionOrderResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7672,8 +7790,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketOptionOrder() : CreateVaultMarketOptionOrderResponse {
-        val localVarResponse = createVaultMarketOptionOrderWithHttpInfo()
+    fun createVaultMarketOptionOrder(createVaultMarketOptionOrderRequest: CreateVaultMarketOptionOrderRequest) : CreateVaultMarketOptionOrderResponse {
+        val localVarResponse = createVaultMarketOptionOrderWithHttpInfo(createVaultMarketOptionOrderRequest = createVaultMarketOptionOrderRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketOptionOrderResponse
@@ -7693,16 +7811,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Place an options order: &#x60;contractId&#x60;, &#x60;side&#x60;, &#x60;quantity&#x60; in contracts (three decimals), a &#x60;priceCents&#x60; or an &#x60;iv&#x60; (&#x60;quoteMode&#x60;), &#x60;tif&#x60; gtc / gtd (with &#x60;expiresAt&#x60;) / ioc, &#x60;postOnly&#x60;. Idempotent on &#x60;clientOrderId&#x60;. On the Crossly venue it matches price-time with self-trade prevention after a scenario-margin check; on the partner venue it routes to the partner (accept its &#x60;termsVersion&#x60;). &#x60;subaccountId&#x60; trades for a firm sub-account you may trade.
     * 
+    * @param createVaultMarketOptionOrderRequest  
     * @return ApiResponse<CreateVaultMarketOptionOrderResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketOptionOrderWithHttpInfo() : ApiResponse<CreateVaultMarketOptionOrderResponse?> {
-        val localVariableConfig = createVaultMarketOptionOrderRequestConfig()
+    fun createVaultMarketOptionOrderWithHttpInfo(createVaultMarketOptionOrderRequest: CreateVaultMarketOptionOrderRequest) : ApiResponse<CreateVaultMarketOptionOrderResponse?> {
+        val localVariableConfig = createVaultMarketOptionOrderRequestConfig(createVaultMarketOptionOrderRequest = createVaultMarketOptionOrderRequest)
 
-        return request<Unit, CreateVaultMarketOptionOrderResponse>(
+        return request<CreateVaultMarketOptionOrderRequest, CreateVaultMarketOptionOrderResponse>(
             localVariableConfig
         )
     }
@@ -7710,12 +7829,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketOptionOrder
     *
+    * @param createVaultMarketOptionOrderRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketOptionOrderRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketOptionOrderRequestConfig(createVaultMarketOptionOrderRequest: CreateVaultMarketOptionOrderRequest) : RequestConfig<CreateVaultMarketOptionOrderRequest> {
+        val localVariableBody = createVaultMarketOptionOrderRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8071,6 +8192,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Price a ticket without placing it: give a price per contract or an implied vol (&#x60;quoteMode&#x60;), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
     * 
+    * @param createVaultMarketOptionQuoteRequest  
     * @return CreateVaultMarketOptionQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8080,8 +8202,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketOptionQuote() : CreateVaultMarketOptionQuoteResponse {
-        val localVarResponse = createVaultMarketOptionQuoteWithHttpInfo()
+    fun createVaultMarketOptionQuote(createVaultMarketOptionQuoteRequest: CreateVaultMarketOptionQuoteRequest) : CreateVaultMarketOptionQuoteResponse {
+        val localVarResponse = createVaultMarketOptionQuoteWithHttpInfo(createVaultMarketOptionQuoteRequest = createVaultMarketOptionQuoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketOptionQuoteResponse
@@ -8101,16 +8223,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Price a ticket without placing it: give a price per contract or an implied vol (&#x60;quoteMode&#x60;), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
     * 
+    * @param createVaultMarketOptionQuoteRequest  
     * @return ApiResponse<CreateVaultMarketOptionQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketOptionQuoteWithHttpInfo() : ApiResponse<CreateVaultMarketOptionQuoteResponse?> {
-        val localVariableConfig = createVaultMarketOptionQuoteRequestConfig()
+    fun createVaultMarketOptionQuoteWithHttpInfo(createVaultMarketOptionQuoteRequest: CreateVaultMarketOptionQuoteRequest) : ApiResponse<CreateVaultMarketOptionQuoteResponse?> {
+        val localVariableConfig = createVaultMarketOptionQuoteRequestConfig(createVaultMarketOptionQuoteRequest = createVaultMarketOptionQuoteRequest)
 
-        return request<Unit, CreateVaultMarketOptionQuoteResponse>(
+        return request<CreateVaultMarketOptionQuoteRequest, CreateVaultMarketOptionQuoteResponse>(
             localVariableConfig
         )
     }
@@ -8118,12 +8241,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketOptionQuote
     *
+    * @param createVaultMarketOptionQuoteRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketOptionQuoteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketOptionQuoteRequestConfig(createVaultMarketOptionQuoteRequest: CreateVaultMarketOptionQuoteRequest) : RequestConfig<CreateVaultMarketOptionQuoteRequest> {
+        val localVariableBody = createVaultMarketOptionQuoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8485,6 +8610,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. &#x60;practice&#x60; rolls a practice position.
     * 
+    * @param createVaultMarketOptionRollRequest  
     * @return CreateVaultMarketOptionRollResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8494,8 +8620,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketOptionRoll() : CreateVaultMarketOptionRollResponse {
-        val localVarResponse = createVaultMarketOptionRollWithHttpInfo()
+    fun createVaultMarketOptionRoll(createVaultMarketOptionRollRequest: CreateVaultMarketOptionRollRequest) : CreateVaultMarketOptionRollResponse {
+        val localVarResponse = createVaultMarketOptionRollWithHttpInfo(createVaultMarketOptionRollRequest = createVaultMarketOptionRollRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketOptionRollResponse
@@ -8515,16 +8641,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Roll a position to another contract as one strategy order at one net price (+ you pay, - you receive): the close and the open fill together or not at all. &#x60;practice&#x60; rolls a practice position.
     * 
+    * @param createVaultMarketOptionRollRequest  
     * @return ApiResponse<CreateVaultMarketOptionRollResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketOptionRollWithHttpInfo() : ApiResponse<CreateVaultMarketOptionRollResponse?> {
-        val localVariableConfig = createVaultMarketOptionRollRequestConfig()
+    fun createVaultMarketOptionRollWithHttpInfo(createVaultMarketOptionRollRequest: CreateVaultMarketOptionRollRequest) : ApiResponse<CreateVaultMarketOptionRollResponse?> {
+        val localVariableConfig = createVaultMarketOptionRollRequestConfig(createVaultMarketOptionRollRequest = createVaultMarketOptionRollRequest)
 
-        return request<Unit, CreateVaultMarketOptionRollResponse>(
+        return request<CreateVaultMarketOptionRollRequest, CreateVaultMarketOptionRollResponse>(
             localVariableConfig
         )
     }
@@ -8532,12 +8659,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketOptionRoll
     *
+    * @param createVaultMarketOptionRollRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketOptionRollRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketOptionRollRequestConfig(createVaultMarketOptionRollRequest: CreateVaultMarketOptionRollRequest) : RequestConfig<CreateVaultMarketOptionRollRequest> {
+        val localVariableBody = createVaultMarketOptionRollRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8760,6 +8889,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Borrower: look for a cheaper lender. A refinancing auction runs for &#x60;hours&#x60; (1-72, default 24); the rate a new lender gets climbs from &#x60;startAprBps&#x60; (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
     * 
     * @param id  
+    * @param createVaultMarketP2pLoanRefiAuctionRequest  (optional)
     * @return GetVaultMarketP2pLoanResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8769,8 +8899,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketP2pLoanRefiAuction(id: kotlin.String) : GetVaultMarketP2pLoanResponse {
-        val localVarResponse = createVaultMarketP2pLoanRefiAuctionWithHttpInfo(id = id)
+    fun createVaultMarketP2pLoanRefiAuction(id: kotlin.String, createVaultMarketP2pLoanRefiAuctionRequest: CreateVaultMarketP2pLoanRefiAuctionRequest? = null) : GetVaultMarketP2pLoanResponse {
+        val localVarResponse = createVaultMarketP2pLoanRefiAuctionWithHttpInfo(id = id, createVaultMarketP2pLoanRefiAuctionRequest = createVaultMarketP2pLoanRefiAuctionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketP2pLoanResponse
@@ -8791,16 +8921,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Borrower: look for a cheaper lender. A refinancing auction runs for &#x60;hours&#x60; (1-72, default 24); the rate a new lender gets climbs from &#x60;startAprBps&#x60; (default half the loan rate) to just under the loan rate now. The first lender to take it pays your lender off and the loan carries on at that lower rate. Nobody by the end: nothing changes.
     * 
     * @param id  
+    * @param createVaultMarketP2pLoanRefiAuctionRequest  (optional)
     * @return ApiResponse<GetVaultMarketP2pLoanResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketP2pLoanRefiAuctionWithHttpInfo(id: kotlin.String) : ApiResponse<GetVaultMarketP2pLoanResponse?> {
-        val localVariableConfig = createVaultMarketP2pLoanRefiAuctionRequestConfig(id = id)
+    fun createVaultMarketP2pLoanRefiAuctionWithHttpInfo(id: kotlin.String, createVaultMarketP2pLoanRefiAuctionRequest: CreateVaultMarketP2pLoanRefiAuctionRequest? = null) : ApiResponse<GetVaultMarketP2pLoanResponse?> {
+        val localVariableConfig = createVaultMarketP2pLoanRefiAuctionRequestConfig(id = id, createVaultMarketP2pLoanRefiAuctionRequest = createVaultMarketP2pLoanRefiAuctionRequest)
 
-        return request<Unit, GetVaultMarketP2pLoanResponse>(
+        return request<CreateVaultMarketP2pLoanRefiAuctionRequest, GetVaultMarketP2pLoanResponse>(
             localVariableConfig
         )
     }
@@ -8809,12 +8940,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketP2pLoanRefiAuction
     *
     * @param id  
+    * @param createVaultMarketP2pLoanRefiAuctionRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketP2pLoanRefiAuctionRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketP2pLoanRefiAuctionRequestConfig(id: kotlin.String, createVaultMarketP2pLoanRefiAuctionRequest: CreateVaultMarketP2pLoanRefiAuctionRequest? = null) : RequestConfig<CreateVaultMarketP2pLoanRefiAuctionRequest> {
+        val localVariableBody = createVaultMarketP2pLoanRefiAuctionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8900,6 +9033,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above &#x60;maxPayoffCents&#x60;), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass &#x60;requestId&#x60; to make a retry safe.
     * 
     * @param id  
+    * @param createVaultMarketP2pLoanRefinanceRequest  (optional)
     * @return GetVaultMarketP2pLoanResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8909,8 +9043,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketP2pLoanRefinance(id: kotlin.String) : GetVaultMarketP2pLoanResponse {
-        val localVarResponse = createVaultMarketP2pLoanRefinanceWithHttpInfo(id = id)
+    fun createVaultMarketP2pLoanRefinance(id: kotlin.String, createVaultMarketP2pLoanRefinanceRequest: CreateVaultMarketP2pLoanRefinanceRequest? = null) : GetVaultMarketP2pLoanResponse {
+        val localVarResponse = createVaultMarketP2pLoanRefinanceWithHttpInfo(id = id, createVaultMarketP2pLoanRefinanceRequest = createVaultMarketP2pLoanRefinanceRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketP2pLoanResponse
@@ -8931,16 +9065,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Take over a loan in a refinancing auction (a lender call or a borrower search for a cheaper lender): you pay the old lender everything owed now (refused above &#x60;maxPayoffCents&#x60;), which becomes your loan to the same borrower at the auction rate now. Needs a verified ID, an active account and the current lending terms. Pass &#x60;requestId&#x60; to make a retry safe.
     * 
     * @param id  
+    * @param createVaultMarketP2pLoanRefinanceRequest  (optional)
     * @return ApiResponse<GetVaultMarketP2pLoanResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketP2pLoanRefinanceWithHttpInfo(id: kotlin.String) : ApiResponse<GetVaultMarketP2pLoanResponse?> {
-        val localVariableConfig = createVaultMarketP2pLoanRefinanceRequestConfig(id = id)
+    fun createVaultMarketP2pLoanRefinanceWithHttpInfo(id: kotlin.String, createVaultMarketP2pLoanRefinanceRequest: CreateVaultMarketP2pLoanRefinanceRequest? = null) : ApiResponse<GetVaultMarketP2pLoanResponse?> {
+        val localVariableConfig = createVaultMarketP2pLoanRefinanceRequestConfig(id = id, createVaultMarketP2pLoanRefinanceRequest = createVaultMarketP2pLoanRefinanceRequest)
 
-        return request<Unit, GetVaultMarketP2pLoanResponse>(
+        return request<CreateVaultMarketP2pLoanRefinanceRequest, GetVaultMarketP2pLoanResponse>(
             localVariableConfig
         )
     }
@@ -8949,12 +9084,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketP2pLoanRefinance
     *
     * @param id  
+    * @param createVaultMarketP2pLoanRefinanceRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketP2pLoanRefinanceRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketP2pLoanRefinanceRequestConfig(id: kotlin.String, createVaultMarketP2pLoanRefinanceRequest: CreateVaultMarketP2pLoanRefinanceRequest? = null) : RequestConfig<CreateVaultMarketP2pLoanRefinanceRequest> {
+        val localVariableBody = createVaultMarketP2pLoanRefinanceRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8970,6 +9107,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Borrower: repay from your custodian account to the lender. Without &#x60;amountCents&#x60;, in full (principal plus interest to the second; the unit is free once the custodian has it). With &#x60;amountCents&#x60; below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass &#x60;requestId&#x60; to make a retry safe.
     * 
     * @param id  
+    * @param createVaultMarketP2pLoanRepayRequest  (optional)
     * @return GetVaultMarketP2pLoanResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8979,8 +9117,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketP2pLoanRepay(id: kotlin.String) : GetVaultMarketP2pLoanResponse {
-        val localVarResponse = createVaultMarketP2pLoanRepayWithHttpInfo(id = id)
+    fun createVaultMarketP2pLoanRepay(id: kotlin.String, createVaultMarketP2pLoanRepayRequest: CreateVaultMarketP2pLoanRepayRequest? = null) : GetVaultMarketP2pLoanResponse {
+        val localVarResponse = createVaultMarketP2pLoanRepayWithHttpInfo(id = id, createVaultMarketP2pLoanRepayRequest = createVaultMarketP2pLoanRepayRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketP2pLoanResponse
@@ -9001,16 +9139,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Borrower: repay from your custodian account to the lender. Without &#x60;amountCents&#x60;, in full (principal plus interest to the second; the unit is free once the custodian has it). With &#x60;amountCents&#x60; below what is owed, a part payment: interest first, then principal, at least the interest owed now and at least $1; the loan stays open on the principal left. Pass &#x60;requestId&#x60; to make a retry safe.
     * 
     * @param id  
+    * @param createVaultMarketP2pLoanRepayRequest  (optional)
     * @return ApiResponse<GetVaultMarketP2pLoanResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketP2pLoanRepayWithHttpInfo(id: kotlin.String) : ApiResponse<GetVaultMarketP2pLoanResponse?> {
-        val localVariableConfig = createVaultMarketP2pLoanRepayRequestConfig(id = id)
+    fun createVaultMarketP2pLoanRepayWithHttpInfo(id: kotlin.String, createVaultMarketP2pLoanRepayRequest: CreateVaultMarketP2pLoanRepayRequest? = null) : ApiResponse<GetVaultMarketP2pLoanResponse?> {
+        val localVariableConfig = createVaultMarketP2pLoanRepayRequestConfig(id = id, createVaultMarketP2pLoanRepayRequest = createVaultMarketP2pLoanRepayRequest)
 
-        return request<Unit, GetVaultMarketP2pLoanResponse>(
+        return request<CreateVaultMarketP2pLoanRepayRequest, GetVaultMarketP2pLoanResponse>(
             localVariableConfig
         )
     }
@@ -9019,12 +9158,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketP2pLoanRepay
     *
     * @param id  
+    * @param createVaultMarketP2pLoanRepayRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketP2pLoanRepayRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketP2pLoanRepayRequestConfig(id: kotlin.String, createVaultMarketP2pLoanRepayRequest: CreateVaultMarketP2pLoanRepayRequest? = null) : RequestConfig<CreateVaultMarketP2pLoanRepayRequest> {
+        val localVariableBody = createVaultMarketP2pLoanRepayRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -9039,6 +9180,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Offer to lend: &#x60;principalCents&#x60; per loan at &#x60;aprBps&#x60; a year against an item (&#x60;bookKey&#x60;) or one unit (&#x60;vaultItemId&#x60;), for up to &#x60;maxLoans&#x60; loans, lasting &#x60;expiresInDays&#x60; (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
     * 
+    * @param createVaultMarketP2pOfferRequest  
     * @return ListVaultMarketP2pOffersItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -9048,8 +9190,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketP2pOffer() : ListVaultMarketP2pOffersItem {
-        val localVarResponse = createVaultMarketP2pOfferWithHttpInfo()
+    fun createVaultMarketP2pOffer(createVaultMarketP2pOfferRequest: CreateVaultMarketP2pOfferRequest) : ListVaultMarketP2pOffersItem {
+        val localVarResponse = createVaultMarketP2pOfferWithHttpInfo(createVaultMarketP2pOfferRequest = createVaultMarketP2pOfferRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketP2pOffersItem
@@ -9069,16 +9211,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Offer to lend: &#x60;principalCents&#x60; per loan at &#x60;aprBps&#x60; a year against an item (&#x60;bookKey&#x60;) or one unit (&#x60;vaultItemId&#x60;), for up to &#x60;maxLoans&#x60; loans, lasting &#x60;expiresInDays&#x60; (default 90). Nothing is held: the custodian pays from your own account when a borrower takes it. Needs a verified ID, an active account and the current lending terms.
     * 
+    * @param createVaultMarketP2pOfferRequest  
     * @return ApiResponse<ListVaultMarketP2pOffersItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketP2pOfferWithHttpInfo() : ApiResponse<ListVaultMarketP2pOffersItem?> {
-        val localVariableConfig = createVaultMarketP2pOfferRequestConfig()
+    fun createVaultMarketP2pOfferWithHttpInfo(createVaultMarketP2pOfferRequest: CreateVaultMarketP2pOfferRequest) : ApiResponse<ListVaultMarketP2pOffersItem?> {
+        val localVariableConfig = createVaultMarketP2pOfferRequestConfig(createVaultMarketP2pOfferRequest = createVaultMarketP2pOfferRequest)
 
-        return request<Unit, ListVaultMarketP2pOffersItem>(
+        return request<CreateVaultMarketP2pOfferRequest, ListVaultMarketP2pOffersItem>(
             localVariableConfig
         )
     }
@@ -9086,12 +9229,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketP2pOffer
     *
+    * @param createVaultMarketP2pOfferRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketP2pOfferRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketP2pOfferRequestConfig(createVaultMarketP2pOfferRequest: CreateVaultMarketP2pOfferRequest) : RequestConfig<CreateVaultMarketP2pOfferRequest> {
+        val localVariableBody = createVaultMarketP2pOfferRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -9177,6 +9322,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Borrow: take an offer against one of your stored vault units (&#x60;vaultItemId&#x60;). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass &#x60;requestId&#x60; to make a retry safe.
     * 
     * @param id  
+    * @param createVaultMarketP2pOfferTakeRequest  
     * @return GetVaultMarketP2pLoanResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -9186,8 +9332,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketP2pOfferTake(id: kotlin.String) : GetVaultMarketP2pLoanResponse {
-        val localVarResponse = createVaultMarketP2pOfferTakeWithHttpInfo(id = id)
+    fun createVaultMarketP2pOfferTake(id: kotlin.String, createVaultMarketP2pOfferTakeRequest: CreateVaultMarketP2pOfferTakeRequest) : GetVaultMarketP2pLoanResponse {
+        val localVarResponse = createVaultMarketP2pOfferTakeWithHttpInfo(id = id, createVaultMarketP2pOfferTakeRequest = createVaultMarketP2pOfferTakeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketP2pLoanResponse
@@ -9208,16 +9354,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Borrow: take an offer against one of your stored vault units (&#x60;vaultItemId&#x60;). The unit is pledged (no listing, lending or withdrawal) and the principal is paid into your custodian account. Interest accrues by the second; repay any time. Pass &#x60;requestId&#x60; to make a retry safe.
     * 
     * @param id  
+    * @param createVaultMarketP2pOfferTakeRequest  
     * @return ApiResponse<GetVaultMarketP2pLoanResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketP2pOfferTakeWithHttpInfo(id: kotlin.String) : ApiResponse<GetVaultMarketP2pLoanResponse?> {
-        val localVariableConfig = createVaultMarketP2pOfferTakeRequestConfig(id = id)
+    fun createVaultMarketP2pOfferTakeWithHttpInfo(id: kotlin.String, createVaultMarketP2pOfferTakeRequest: CreateVaultMarketP2pOfferTakeRequest) : ApiResponse<GetVaultMarketP2pLoanResponse?> {
+        val localVariableConfig = createVaultMarketP2pOfferTakeRequestConfig(id = id, createVaultMarketP2pOfferTakeRequest = createVaultMarketP2pOfferTakeRequest)
 
-        return request<Unit, GetVaultMarketP2pLoanResponse>(
+        return request<CreateVaultMarketP2pOfferTakeRequest, GetVaultMarketP2pLoanResponse>(
             localVariableConfig
         )
     }
@@ -9226,12 +9373,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketP2pOfferTake
     *
     * @param id  
+    * @param createVaultMarketP2pOfferTakeRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketP2pOfferTakeRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketP2pOfferTakeRequestConfig(id: kotlin.String, createVaultMarketP2pOfferTakeRequest: CreateVaultMarketP2pOfferTakeRequest) : RequestConfig<CreateVaultMarketP2pOfferTakeRequest> {
+        val localVariableBody = createVaultMarketP2pOfferTakeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -9788,6 +9937,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
     * 
+    * @param createVaultMarketPortfolioMarginLeaveRequest  
     * @return CreateVaultMarketPortfolioMarginEnrollResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -9797,8 +9947,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketPortfolioMarginEnroll() : CreateVaultMarketPortfolioMarginEnrollResponse {
-        val localVarResponse = createVaultMarketPortfolioMarginEnrollWithHttpInfo()
+    fun createVaultMarketPortfolioMarginEnroll(createVaultMarketPortfolioMarginLeaveRequest: CreateVaultMarketPortfolioMarginLeaveRequest) : CreateVaultMarketPortfolioMarginEnrollResponse {
+        val localVarResponse = createVaultMarketPortfolioMarginEnrollWithHttpInfo(createVaultMarketPortfolioMarginLeaveRequest = createVaultMarketPortfolioMarginLeaveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketPortfolioMarginEnrollResponse
@@ -9818,16 +9968,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Admin: put a firm sub-account under portfolio margin. Needs VAULT_LEVERAGE_VENUE, your ID, an ECP-attested entity that passed KYB, and the minimum equity. Its positions are then margined on the whole account, recalculated every 5 minutes; calls and auctions are unchanged. Audited.
     * 
+    * @param createVaultMarketPortfolioMarginLeaveRequest  
     * @return ApiResponse<CreateVaultMarketPortfolioMarginEnrollResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketPortfolioMarginEnrollWithHttpInfo() : ApiResponse<CreateVaultMarketPortfolioMarginEnrollResponse?> {
-        val localVariableConfig = createVaultMarketPortfolioMarginEnrollRequestConfig()
+    fun createVaultMarketPortfolioMarginEnrollWithHttpInfo(createVaultMarketPortfolioMarginLeaveRequest: CreateVaultMarketPortfolioMarginLeaveRequest) : ApiResponse<CreateVaultMarketPortfolioMarginEnrollResponse?> {
+        val localVariableConfig = createVaultMarketPortfolioMarginEnrollRequestConfig(createVaultMarketPortfolioMarginLeaveRequest = createVaultMarketPortfolioMarginLeaveRequest)
 
-        return request<Unit, CreateVaultMarketPortfolioMarginEnrollResponse>(
+        return request<CreateVaultMarketPortfolioMarginLeaveRequest, CreateVaultMarketPortfolioMarginEnrollResponse>(
             localVariableConfig
         )
     }
@@ -9835,12 +9986,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketPortfolioMarginEnroll
     *
+    * @param createVaultMarketPortfolioMarginLeaveRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketPortfolioMarginEnrollRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketPortfolioMarginEnrollRequestConfig(createVaultMarketPortfolioMarginLeaveRequest: CreateVaultMarketPortfolioMarginLeaveRequest) : RequestConfig<CreateVaultMarketPortfolioMarginLeaveRequest> {
+        val localVariableBody = createVaultMarketPortfolioMarginLeaveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -9855,6 +10008,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
     * 
+    * @param createVaultMarketPortfolioMarginLeaveRequest  
     * @return CreateVaultMarketPortfolioMarginLeaveResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -9864,8 +10018,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketPortfolioMarginLeave() : CreateVaultMarketPortfolioMarginLeaveResponse {
-        val localVarResponse = createVaultMarketPortfolioMarginLeaveWithHttpInfo()
+    fun createVaultMarketPortfolioMarginLeave(createVaultMarketPortfolioMarginLeaveRequest: CreateVaultMarketPortfolioMarginLeaveRequest) : CreateVaultMarketPortfolioMarginLeaveResponse {
+        val localVarResponse = createVaultMarketPortfolioMarginLeaveWithHttpInfo(createVaultMarketPortfolioMarginLeaveRequest = createVaultMarketPortfolioMarginLeaveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketPortfolioMarginLeaveResponse
@@ -9885,16 +10039,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Admin: take a firm sub-account off portfolio margin. Each position is then held to its own tier floors again and may be called at once. Audited.
     * 
+    * @param createVaultMarketPortfolioMarginLeaveRequest  
     * @return ApiResponse<CreateVaultMarketPortfolioMarginLeaveResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketPortfolioMarginLeaveWithHttpInfo() : ApiResponse<CreateVaultMarketPortfolioMarginLeaveResponse?> {
-        val localVariableConfig = createVaultMarketPortfolioMarginLeaveRequestConfig()
+    fun createVaultMarketPortfolioMarginLeaveWithHttpInfo(createVaultMarketPortfolioMarginLeaveRequest: CreateVaultMarketPortfolioMarginLeaveRequest) : ApiResponse<CreateVaultMarketPortfolioMarginLeaveResponse?> {
+        val localVariableConfig = createVaultMarketPortfolioMarginLeaveRequestConfig(createVaultMarketPortfolioMarginLeaveRequest = createVaultMarketPortfolioMarginLeaveRequest)
 
-        return request<Unit, CreateVaultMarketPortfolioMarginLeaveResponse>(
+        return request<CreateVaultMarketPortfolioMarginLeaveRequest, CreateVaultMarketPortfolioMarginLeaveResponse>(
             localVariableConfig
         )
     }
@@ -9902,12 +10057,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketPortfolioMarginLeave
     *
+    * @param createVaultMarketPortfolioMarginLeaveRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketPortfolioMarginLeaveRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketPortfolioMarginLeaveRequestConfig(createVaultMarketPortfolioMarginLeaveRequest: CreateVaultMarketPortfolioMarginLeaveRequest) : RequestConfig<CreateVaultMarketPortfolioMarginLeaveRequest> {
+        val localVariableBody = createVaultMarketPortfolioMarginLeaveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -12510,6 +12667,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg &#x60;displayQuantity&#x60;; a TWAP or VWAP algo over a window. Idempotent on &#x60;clientOrderId&#x60;. &#x60;subaccountId&#x60; trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
     * 
+    * @param createVaultMarketProOrderRequest  
     * @return CreateVaultMarketProOrderResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -12519,8 +12677,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketProOrder() : CreateVaultMarketProOrderResponse {
-        val localVarResponse = createVaultMarketProOrderWithHttpInfo()
+    fun createVaultMarketProOrder(createVaultMarketProOrderRequest: CreateVaultMarketProOrderRequest) : CreateVaultMarketProOrderResponse {
+        val localVarResponse = createVaultMarketProOrderWithHttpInfo(createVaultMarketProOrderRequest = createVaultMarketProOrderRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketProOrderResponse
@@ -12540,16 +12698,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Place an order on a vault book: limit, market (protected, IOC), stop or stop-limit; GTC, GTD, IOC or FOK; post-only; an iceberg &#x60;displayQuantity&#x60;; a TWAP or VWAP algo over a window. Idempotent on &#x60;clientOrderId&#x60;. &#x60;subaccountId&#x60; trades for a firm sub-account you may trade (your role, its KYB, its limits, no firm halt; buys pay from its custodian account and land in it).
     * 
+    * @param createVaultMarketProOrderRequest  
     * @return ApiResponse<CreateVaultMarketProOrderResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketProOrderWithHttpInfo() : ApiResponse<CreateVaultMarketProOrderResponse?> {
-        val localVariableConfig = createVaultMarketProOrderRequestConfig()
+    fun createVaultMarketProOrderWithHttpInfo(createVaultMarketProOrderRequest: CreateVaultMarketProOrderRequest) : ApiResponse<CreateVaultMarketProOrderResponse?> {
+        val localVariableConfig = createVaultMarketProOrderRequestConfig(createVaultMarketProOrderRequest = createVaultMarketProOrderRequest)
 
-        return request<Unit, CreateVaultMarketProOrderResponse>(
+        return request<CreateVaultMarketProOrderRequest, CreateVaultMarketProOrderResponse>(
             localVariableConfig
         )
     }
@@ -12557,12 +12716,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketProOrder
     *
+    * @param createVaultMarketProOrderRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketProOrderRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketProOrderRequestConfig(createVaultMarketProOrderRequest: CreateVaultMarketProOrderRequest) : RequestConfig<CreateVaultMarketProOrderRequest> {
+        val localVariableBody = createVaultMarketProOrderRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -12647,6 +12808,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Cancel every open order, or every one on a book key. Returns &#x60;{ cancelled }&#x60;.
     * 
+    * @param createVaultMarketProOrderCancelAllRequest  (optional)
     * @return CreateVaultMarketProOrderCancelAllResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -12656,8 +12818,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketProOrderCancelAll() : CreateVaultMarketProOrderCancelAllResponse {
-        val localVarResponse = createVaultMarketProOrderCancelAllWithHttpInfo()
+    fun createVaultMarketProOrderCancelAll(createVaultMarketProOrderCancelAllRequest: CreateVaultMarketProOrderCancelAllRequest? = null) : CreateVaultMarketProOrderCancelAllResponse {
+        val localVarResponse = createVaultMarketProOrderCancelAllWithHttpInfo(createVaultMarketProOrderCancelAllRequest = createVaultMarketProOrderCancelAllRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketProOrderCancelAllResponse
@@ -12677,16 +12839,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Cancel every open order, or every one on a book key. Returns &#x60;{ cancelled }&#x60;.
     * 
+    * @param createVaultMarketProOrderCancelAllRequest  (optional)
     * @return ApiResponse<CreateVaultMarketProOrderCancelAllResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketProOrderCancelAllWithHttpInfo() : ApiResponse<CreateVaultMarketProOrderCancelAllResponse?> {
-        val localVariableConfig = createVaultMarketProOrderCancelAllRequestConfig()
+    fun createVaultMarketProOrderCancelAllWithHttpInfo(createVaultMarketProOrderCancelAllRequest: CreateVaultMarketProOrderCancelAllRequest? = null) : ApiResponse<CreateVaultMarketProOrderCancelAllResponse?> {
+        val localVariableConfig = createVaultMarketProOrderCancelAllRequestConfig(createVaultMarketProOrderCancelAllRequest = createVaultMarketProOrderCancelAllRequest)
 
-        return request<Unit, CreateVaultMarketProOrderCancelAllResponse>(
+        return request<CreateVaultMarketProOrderCancelAllRequest, CreateVaultMarketProOrderCancelAllResponse>(
             localVariableConfig
         )
     }
@@ -12694,12 +12857,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketProOrderCancelAll
     *
+    * @param createVaultMarketProOrderCancelAllRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketProOrderCancelAllRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketProOrderCancelAllRequestConfig(createVaultMarketProOrderCancelAllRequest: CreateVaultMarketProOrderCancelAllRequest? = null) : RequestConfig<CreateVaultMarketProOrderCancelAllRequest> {
+        val localVariableBody = createVaultMarketProOrderCancelAllRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -13676,6 +13841,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Start auto-invest: &#x60;amountCents&#x60; ($5-$10,000) &#x60;every&#x60; week or month into &#x60;seriesIds&#x60; (equal weights) or &#x60;targets&#x60; (seriesId + weightBps summing to 10,000) or a &#x60;basketId&#x60; (with &#x60;rebalance&#x60; to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to &#x60;maxPremiumBps&#x60; over the indicative value. &#x60;practice&#x60; runs it on paper.
     * 
+    * @param createVaultMarketShareAutoInvestRequest  
     * @return ListVaultMarketShareAutoInvestItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -13685,8 +13851,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareAutoInvest() : ListVaultMarketShareAutoInvestItem {
-        val localVarResponse = createVaultMarketShareAutoInvestWithHttpInfo()
+    fun createVaultMarketShareAutoInvest(createVaultMarketShareAutoInvestRequest: CreateVaultMarketShareAutoInvestRequest) : ListVaultMarketShareAutoInvestItem {
+        val localVarResponse = createVaultMarketShareAutoInvestWithHttpInfo(createVaultMarketShareAutoInvestRequest = createVaultMarketShareAutoInvestRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketShareAutoInvestItem
@@ -13706,16 +13872,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Start auto-invest: &#x60;amountCents&#x60; ($5-$10,000) &#x60;every&#x60; week or month into &#x60;seriesIds&#x60; (equal weights) or &#x60;targets&#x60; (seriesId + weightBps summing to 10,000) or a &#x60;basketId&#x60; (with &#x60;rebalance&#x60; to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to &#x60;maxPremiumBps&#x60; over the indicative value. &#x60;practice&#x60; runs it on paper.
     * 
+    * @param createVaultMarketShareAutoInvestRequest  
     * @return ApiResponse<ListVaultMarketShareAutoInvestItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareAutoInvestWithHttpInfo() : ApiResponse<ListVaultMarketShareAutoInvestItem?> {
-        val localVariableConfig = createVaultMarketShareAutoInvestRequestConfig()
+    fun createVaultMarketShareAutoInvestWithHttpInfo(createVaultMarketShareAutoInvestRequest: CreateVaultMarketShareAutoInvestRequest) : ApiResponse<ListVaultMarketShareAutoInvestItem?> {
+        val localVariableConfig = createVaultMarketShareAutoInvestRequestConfig(createVaultMarketShareAutoInvestRequest = createVaultMarketShareAutoInvestRequest)
 
-        return request<Unit, ListVaultMarketShareAutoInvestItem>(
+        return request<CreateVaultMarketShareAutoInvestRequest, ListVaultMarketShareAutoInvestItem>(
             localVariableConfig
         )
     }
@@ -13723,12 +13890,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketShareAutoInvest
     *
+    * @param createVaultMarketShareAutoInvestRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareAutoInvestRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareAutoInvestRequestConfig(createVaultMarketShareAutoInvestRequest: CreateVaultMarketShareAutoInvestRequest) : RequestConfig<CreateVaultMarketShareAutoInvestRequest> {
+        val localVariableBody = createVaultMarketShareAutoInvestRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -13814,6 +13983,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Change a plan (amount, cadence, series or weights, cap, rebalance) or set its &#x60;status&#x60; active, paused or cancelled.
     * 
     * @param id  
+    * @param createVaultMarketShareAutoInvestUpdateRequest  
     * @return ListVaultMarketShareAutoInvestItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -13823,8 +13993,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareAutoInvestUpdate(id: kotlin.String) : ListVaultMarketShareAutoInvestItem {
-        val localVarResponse = createVaultMarketShareAutoInvestUpdateWithHttpInfo(id = id)
+    fun createVaultMarketShareAutoInvestUpdate(id: kotlin.String, createVaultMarketShareAutoInvestUpdateRequest: CreateVaultMarketShareAutoInvestUpdateRequest) : ListVaultMarketShareAutoInvestItem {
+        val localVarResponse = createVaultMarketShareAutoInvestUpdateWithHttpInfo(id = id, createVaultMarketShareAutoInvestUpdateRequest = createVaultMarketShareAutoInvestUpdateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketShareAutoInvestItem
@@ -13845,16 +14015,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Change a plan (amount, cadence, series or weights, cap, rebalance) or set its &#x60;status&#x60; active, paused or cancelled.
     * 
     * @param id  
+    * @param createVaultMarketShareAutoInvestUpdateRequest  
     * @return ApiResponse<ListVaultMarketShareAutoInvestItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareAutoInvestUpdateWithHttpInfo(id: kotlin.String) : ApiResponse<ListVaultMarketShareAutoInvestItem?> {
-        val localVariableConfig = createVaultMarketShareAutoInvestUpdateRequestConfig(id = id)
+    fun createVaultMarketShareAutoInvestUpdateWithHttpInfo(id: kotlin.String, createVaultMarketShareAutoInvestUpdateRequest: CreateVaultMarketShareAutoInvestUpdateRequest) : ApiResponse<ListVaultMarketShareAutoInvestItem?> {
+        val localVariableConfig = createVaultMarketShareAutoInvestUpdateRequestConfig(id = id, createVaultMarketShareAutoInvestUpdateRequest = createVaultMarketShareAutoInvestUpdateRequest)
 
-        return request<Unit, ListVaultMarketShareAutoInvestItem>(
+        return request<CreateVaultMarketShareAutoInvestUpdateRequest, ListVaultMarketShareAutoInvestItem>(
             localVariableConfig
         )
     }
@@ -13863,12 +14034,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareAutoInvestUpdate
     *
     * @param id  
+    * @param createVaultMarketShareAutoInvestUpdateRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareAutoInvestUpdateRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareAutoInvestUpdateRequestConfig(id: kotlin.String, createVaultMarketShareAutoInvestUpdateRequest: CreateVaultMarketShareAutoInvestUpdateRequest) : RequestConfig<CreateVaultMarketShareAutoInvestUpdateRequest> {
+        val localVariableBody = createVaultMarketShareAutoInvestUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -13884,6 +14057,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Buy a basket once: &#x60;amountCents&#x60; split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to &#x60;maxPremiumBps&#x60;). &#x60;practice&#x60; buys on paper.
     * 
     * @param id  
+    * @param createVaultMarketShareBasketBuyRequest  
     * @return CreateVaultMarketShareBasketBuyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -13893,8 +14067,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareBasketBuy(id: kotlin.String) : CreateVaultMarketShareBasketBuyResponse {
-        val localVarResponse = createVaultMarketShareBasketBuyWithHttpInfo(id = id)
+    fun createVaultMarketShareBasketBuy(id: kotlin.String, createVaultMarketShareBasketBuyRequest: CreateVaultMarketShareBasketBuyRequest) : CreateVaultMarketShareBasketBuyResponse {
+        val localVarResponse = createVaultMarketShareBasketBuyWithHttpInfo(id = id, createVaultMarketShareBasketBuyRequest = createVaultMarketShareBasketBuyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketShareBasketBuyResponse
@@ -13915,16 +14089,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Buy a basket once: &#x60;amountCents&#x60; split by its live weights into whole shares of each series, in your own name (offerings subscribed, trading books at the best ask up to &#x60;maxPremiumBps&#x60;). &#x60;practice&#x60; buys on paper.
     * 
     * @param id  
+    * @param createVaultMarketShareBasketBuyRequest  
     * @return ApiResponse<CreateVaultMarketShareBasketBuyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareBasketBuyWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultMarketShareBasketBuyResponse?> {
-        val localVariableConfig = createVaultMarketShareBasketBuyRequestConfig(id = id)
+    fun createVaultMarketShareBasketBuyWithHttpInfo(id: kotlin.String, createVaultMarketShareBasketBuyRequest: CreateVaultMarketShareBasketBuyRequest) : ApiResponse<CreateVaultMarketShareBasketBuyResponse?> {
+        val localVariableConfig = createVaultMarketShareBasketBuyRequestConfig(id = id, createVaultMarketShareBasketBuyRequest = createVaultMarketShareBasketBuyRequest)
 
-        return request<Unit, CreateVaultMarketShareBasketBuyResponse>(
+        return request<CreateVaultMarketShareBasketBuyRequest, CreateVaultMarketShareBasketBuyResponse>(
             localVariableConfig
         )
     }
@@ -13933,12 +14108,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareBasketBuy
     *
     * @param id  
+    * @param createVaultMarketShareBasketBuyRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareBasketBuyRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareBasketBuyRequestConfig(id: kotlin.String, createVaultMarketShareBasketBuyRequest: CreateVaultMarketShareBasketBuyRequest) : RequestConfig<CreateVaultMarketShareBasketBuyRequest> {
+        val localVariableBody = createVaultMarketShareBasketBuyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -14024,6 +14201,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Vote &#x60;yes&#x60; or &#x60;no&#x60; on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
     * 
     * @param id  
+    * @param createVaultMarketShareBuyoutVoteRequest  
     * @return CreateVaultMarketShareBuyoutFundResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -14033,8 +14211,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareBuyoutVote(id: kotlin.String) : CreateVaultMarketShareBuyoutFundResponse {
-        val localVarResponse = createVaultMarketShareBuyoutVoteWithHttpInfo(id = id)
+    fun createVaultMarketShareBuyoutVote(id: kotlin.String, createVaultMarketShareBuyoutVoteRequest: CreateVaultMarketShareBuyoutVoteRequest) : CreateVaultMarketShareBuyoutFundResponse {
+        val localVarResponse = createVaultMarketShareBuyoutVoteWithHttpInfo(id = id, createVaultMarketShareBuyoutVoteRequest = createVaultMarketShareBuyoutVoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketShareBuyoutFundResponse
@@ -14055,16 +14233,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Vote &#x60;yes&#x60; or &#x60;no&#x60; on a buyout with the shares you held when the vote opened. You can change your vote while it is open.
     * 
     * @param id  
+    * @param createVaultMarketShareBuyoutVoteRequest  
     * @return ApiResponse<CreateVaultMarketShareBuyoutFundResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareBuyoutVoteWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultMarketShareBuyoutFundResponse?> {
-        val localVariableConfig = createVaultMarketShareBuyoutVoteRequestConfig(id = id)
+    fun createVaultMarketShareBuyoutVoteWithHttpInfo(id: kotlin.String, createVaultMarketShareBuyoutVoteRequest: CreateVaultMarketShareBuyoutVoteRequest) : ApiResponse<CreateVaultMarketShareBuyoutFundResponse?> {
+        val localVariableConfig = createVaultMarketShareBuyoutVoteRequestConfig(id = id, createVaultMarketShareBuyoutVoteRequest = createVaultMarketShareBuyoutVoteRequest)
 
-        return request<Unit, CreateVaultMarketShareBuyoutFundResponse>(
+        return request<CreateVaultMarketShareBuyoutVoteRequest, CreateVaultMarketShareBuyoutFundResponse>(
             localVariableConfig
         )
     }
@@ -14073,12 +14252,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareBuyoutVote
     *
     * @param id  
+    * @param createVaultMarketShareBuyoutVoteRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareBuyoutVoteRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareBuyoutVoteRequestConfig(id: kotlin.String, createVaultMarketShareBuyoutVoteRequest: CreateVaultMarketShareBuyoutVoteRequest) : RequestConfig<CreateVaultMarketShareBuyoutVoteRequest> {
+        val localVariableBody = createVaultMarketShareBuyoutVoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -14440,6 +14621,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Open or update your investor account at the venue: accept the current investor terms (&#x60;acceptTerms&#x60;), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
     * 
+    * @param createVaultMarketShareInvestorRequest  
     * @return GetVaultMarketShareInvestorResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -14449,8 +14631,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareInvestor() : GetVaultMarketShareInvestorResponse {
-        val localVarResponse = createVaultMarketShareInvestorWithHttpInfo()
+    fun createVaultMarketShareInvestor(createVaultMarketShareInvestorRequest: CreateVaultMarketShareInvestorRequest) : GetVaultMarketShareInvestorResponse {
+        val localVarResponse = createVaultMarketShareInvestorWithHttpInfo(createVaultMarketShareInvestorRequest = createVaultMarketShareInvestorRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketShareInvestorResponse
@@ -14470,16 +14652,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Open or update your investor account at the venue: accept the current investor terms (&#x60;acceptTerms&#x60;), and state accredited status or your annual income and net worth for the Reg A+ limit. Needs a verified ID.
     * 
+    * @param createVaultMarketShareInvestorRequest  
     * @return ApiResponse<GetVaultMarketShareInvestorResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareInvestorWithHttpInfo() : ApiResponse<GetVaultMarketShareInvestorResponse?> {
-        val localVariableConfig = createVaultMarketShareInvestorRequestConfig()
+    fun createVaultMarketShareInvestorWithHttpInfo(createVaultMarketShareInvestorRequest: CreateVaultMarketShareInvestorRequest) : ApiResponse<GetVaultMarketShareInvestorResponse?> {
+        val localVariableConfig = createVaultMarketShareInvestorRequestConfig(createVaultMarketShareInvestorRequest = createVaultMarketShareInvestorRequest)
 
-        return request<Unit, GetVaultMarketShareInvestorResponse>(
+        return request<CreateVaultMarketShareInvestorRequest, GetVaultMarketShareInvestorResponse>(
             localVariableConfig
         )
     }
@@ -14487,12 +14670,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketShareInvestor
     *
+    * @param createVaultMarketShareInvestorRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareInvestorRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareInvestorRequestConfig(createVaultMarketShareInvestorRequest: CreateVaultMarketShareInvestorRequest) : RequestConfig<CreateVaultMarketShareInvestorRequest> {
+        val localVariableBody = createVaultMarketShareInvestorRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -14715,6 +14900,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Place a practice order (play money) with the same rules as the real share book.
     * 
     * @param id  
+    * @param createVaultMarketShareSeryOrderRequest  
     * @return CreateVaultMarketSharePaperSeryOrderResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -14724,8 +14910,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketSharePaperSeryOrder(id: kotlin.String) : CreateVaultMarketSharePaperSeryOrderResponse {
-        val localVarResponse = createVaultMarketSharePaperSeryOrderWithHttpInfo(id = id)
+    fun createVaultMarketSharePaperSeryOrder(id: kotlin.String, createVaultMarketShareSeryOrderRequest: CreateVaultMarketShareSeryOrderRequest) : CreateVaultMarketSharePaperSeryOrderResponse {
+        val localVarResponse = createVaultMarketSharePaperSeryOrderWithHttpInfo(id = id, createVaultMarketShareSeryOrderRequest = createVaultMarketShareSeryOrderRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketSharePaperSeryOrderResponse
@@ -14746,16 +14932,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Place a practice order (play money) with the same rules as the real share book.
     * 
     * @param id  
+    * @param createVaultMarketShareSeryOrderRequest  
     * @return ApiResponse<CreateVaultMarketSharePaperSeryOrderResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketSharePaperSeryOrderWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultMarketSharePaperSeryOrderResponse?> {
-        val localVariableConfig = createVaultMarketSharePaperSeryOrderRequestConfig(id = id)
+    fun createVaultMarketSharePaperSeryOrderWithHttpInfo(id: kotlin.String, createVaultMarketShareSeryOrderRequest: CreateVaultMarketShareSeryOrderRequest) : ApiResponse<CreateVaultMarketSharePaperSeryOrderResponse?> {
+        val localVariableConfig = createVaultMarketSharePaperSeryOrderRequestConfig(id = id, createVaultMarketShareSeryOrderRequest = createVaultMarketShareSeryOrderRequest)
 
-        return request<Unit, CreateVaultMarketSharePaperSeryOrderResponse>(
+        return request<CreateVaultMarketShareSeryOrderRequest, CreateVaultMarketSharePaperSeryOrderResponse>(
             localVariableConfig
         )
     }
@@ -14764,12 +14951,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketSharePaperSeryOrder
     *
     * @param id  
+    * @param createVaultMarketShareSeryOrderRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketSharePaperSeryOrderRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketSharePaperSeryOrderRequestConfig(id: kotlin.String, createVaultMarketShareSeryOrderRequest: CreateVaultMarketShareSeryOrderRequest) : RequestConfig<CreateVaultMarketShareSeryOrderRequest> {
+        val localVariableBody = createVaultMarketShareSeryOrderRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -14785,6 +14974,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Subscribe with play money to a practice series’ offering.
     * 
     * @param id  
+    * @param createVaultMarketSharePaperSerySubscribeRequest  
     * @return GetVaultMarketSharePaperResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -14794,8 +14984,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketSharePaperSerySubscribe(id: kotlin.String) : GetVaultMarketSharePaperResponse {
-        val localVarResponse = createVaultMarketSharePaperSerySubscribeWithHttpInfo(id = id)
+    fun createVaultMarketSharePaperSerySubscribe(id: kotlin.String, createVaultMarketSharePaperSerySubscribeRequest: CreateVaultMarketSharePaperSerySubscribeRequest) : GetVaultMarketSharePaperResponse {
+        val localVarResponse = createVaultMarketSharePaperSerySubscribeWithHttpInfo(id = id, createVaultMarketSharePaperSerySubscribeRequest = createVaultMarketSharePaperSerySubscribeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketSharePaperResponse
@@ -14816,16 +15006,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Subscribe with play money to a practice series’ offering.
     * 
     * @param id  
+    * @param createVaultMarketSharePaperSerySubscribeRequest  
     * @return ApiResponse<GetVaultMarketSharePaperResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketSharePaperSerySubscribeWithHttpInfo(id: kotlin.String) : ApiResponse<GetVaultMarketSharePaperResponse?> {
-        val localVariableConfig = createVaultMarketSharePaperSerySubscribeRequestConfig(id = id)
+    fun createVaultMarketSharePaperSerySubscribeWithHttpInfo(id: kotlin.String, createVaultMarketSharePaperSerySubscribeRequest: CreateVaultMarketSharePaperSerySubscribeRequest) : ApiResponse<GetVaultMarketSharePaperResponse?> {
+        val localVariableConfig = createVaultMarketSharePaperSerySubscribeRequestConfig(id = id, createVaultMarketSharePaperSerySubscribeRequest = createVaultMarketSharePaperSerySubscribeRequest)
 
-        return request<Unit, GetVaultMarketSharePaperResponse>(
+        return request<CreateVaultMarketSharePaperSerySubscribeRequest, GetVaultMarketSharePaperResponse>(
             localVariableConfig
         )
     }
@@ -14834,12 +15025,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketSharePaperSerySubscribe
     *
     * @param id  
+    * @param createVaultMarketSharePaperSerySubscribeRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketSharePaperSerySubscribeRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketSharePaperSerySubscribeRequestConfig(id: kotlin.String, createVaultMarketSharePaperSerySubscribeRequest: CreateVaultMarketSharePaperSerySubscribeRequest) : RequestConfig<CreateVaultMarketSharePaperSerySubscribeRequest> {
+        val localVariableBody = createVaultMarketSharePaperSerySubscribeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -14855,6 +15048,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Take down one of your own holder-room posts (&#x60;reason&#x60;).
     * 
     * @param id  
+    * @param reasonRequest  
     * @return CreateVaultMarketShareRoomHideResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -14864,8 +15058,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareRoomHide(id: kotlin.String) : CreateVaultMarketShareRoomHideResponse {
-        val localVarResponse = createVaultMarketShareRoomHideWithHttpInfo(id = id)
+    fun createVaultMarketShareRoomHide(id: kotlin.String, reasonRequest: ReasonRequest) : CreateVaultMarketShareRoomHideResponse {
+        val localVarResponse = createVaultMarketShareRoomHideWithHttpInfo(id = id, reasonRequest = reasonRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketShareRoomHideResponse
@@ -14886,16 +15080,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Take down one of your own holder-room posts (&#x60;reason&#x60;).
     * 
     * @param id  
+    * @param reasonRequest  
     * @return ApiResponse<CreateVaultMarketShareRoomHideResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareRoomHideWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultMarketShareRoomHideResponse?> {
-        val localVariableConfig = createVaultMarketShareRoomHideRequestConfig(id = id)
+    fun createVaultMarketShareRoomHideWithHttpInfo(id: kotlin.String, reasonRequest: ReasonRequest) : ApiResponse<CreateVaultMarketShareRoomHideResponse?> {
+        val localVariableConfig = createVaultMarketShareRoomHideRequestConfig(id = id, reasonRequest = reasonRequest)
 
-        return request<Unit, CreateVaultMarketShareRoomHideResponse>(
+        return request<ReasonRequest, CreateVaultMarketShareRoomHideResponse>(
             localVariableConfig
         )
     }
@@ -14904,12 +15099,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareRoomHide
     *
     * @param id  
+    * @param reasonRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareRoomHideRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareRoomHideRequestConfig(id: kotlin.String, reasonRequest: ReasonRequest) : RequestConfig<ReasonRequest> {
+        val localVariableBody = reasonRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -14924,6 +15121,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Propose a Vault Shares series for one of your units (&#x60;vaultItemId&#x60;), keeping &#x60;retainedShares&#x60; (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass &#x60;requestId&#x60; to make a retry safe.
     * 
+    * @param createVaultMarketShareSeryRequest  
     * @return ListVaultMarketShareSeriesItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -14933,8 +15131,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareSery() : ListVaultMarketShareSeriesItem {
-        val localVarResponse = createVaultMarketShareSeryWithHttpInfo()
+    fun createVaultMarketShareSery(createVaultMarketShareSeryRequest: CreateVaultMarketShareSeryRequest) : ListVaultMarketShareSeriesItem {
+        val localVarResponse = createVaultMarketShareSeryWithHttpInfo(createVaultMarketShareSeryRequest = createVaultMarketShareSeryRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketShareSeriesItem
@@ -14954,16 +15152,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Propose a Vault Shares series for one of your units (&#x60;vaultItemId&#x60;), keeping &#x60;retainedShares&#x60; (0-50%), with an optional minimum raise, offering length (7-60 days) and reserve. Ops then qualify it, attach the offering circular and open the offering. With no venue it is a practice series. Pass &#x60;requestId&#x60; to make a retry safe.
     * 
+    * @param createVaultMarketShareSeryRequest  
     * @return ApiResponse<ListVaultMarketShareSeriesItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareSeryWithHttpInfo() : ApiResponse<ListVaultMarketShareSeriesItem?> {
-        val localVariableConfig = createVaultMarketShareSeryRequestConfig()
+    fun createVaultMarketShareSeryWithHttpInfo(createVaultMarketShareSeryRequest: CreateVaultMarketShareSeryRequest) : ApiResponse<ListVaultMarketShareSeriesItem?> {
+        val localVariableConfig = createVaultMarketShareSeryRequestConfig(createVaultMarketShareSeryRequest = createVaultMarketShareSeryRequest)
 
-        return request<Unit, ListVaultMarketShareSeriesItem>(
+        return request<CreateVaultMarketShareSeryRequest, ListVaultMarketShareSeriesItem>(
             localVariableConfig
         )
     }
@@ -14971,12 +15170,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketShareSery
     *
+    * @param createVaultMarketShareSeryRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareSeryRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareSeryRequestConfig(createVaultMarketShareSeryRequest: CreateVaultMarketShareSeryRequest) : RequestConfig<CreateVaultMarketShareSeryRequest> {
+        val localVariableBody = createVaultMarketShareSeryRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -14992,6 +15193,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Bid for the whole item (&#x60;offerCents&#x60;, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
     * 
     * @param id  
+    * @param createVaultMarketShareSeryBuyoutRequest  
     * @return CreateVaultMarketShareBuyoutFundResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -15001,8 +15203,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareSeryBuyout(id: kotlin.String) : CreateVaultMarketShareBuyoutFundResponse {
-        val localVarResponse = createVaultMarketShareSeryBuyoutWithHttpInfo(id = id)
+    fun createVaultMarketShareSeryBuyout(id: kotlin.String, createVaultMarketShareSeryBuyoutRequest: CreateVaultMarketShareSeryBuyoutRequest) : CreateVaultMarketShareBuyoutFundResponse {
+        val localVarResponse = createVaultMarketShareSeryBuyoutWithHttpInfo(id = id, createVaultMarketShareSeryBuyoutRequest = createVaultMarketShareSeryBuyoutRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketShareBuyoutFundResponse
@@ -15023,16 +15225,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Bid for the whole item (&#x60;offerCents&#x60;, at least the mark x 1.10). The bid is escrowed at the venue, then holders vote by shares: two-thirds yes accepts, a majority against rejects, 14 days with no majority against accepts. Accepted, the item is yours and the price is paid out pro rata after storage and insurance.
     * 
     * @param id  
+    * @param createVaultMarketShareSeryBuyoutRequest  
     * @return ApiResponse<CreateVaultMarketShareBuyoutFundResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareSeryBuyoutWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultMarketShareBuyoutFundResponse?> {
-        val localVariableConfig = createVaultMarketShareSeryBuyoutRequestConfig(id = id)
+    fun createVaultMarketShareSeryBuyoutWithHttpInfo(id: kotlin.String, createVaultMarketShareSeryBuyoutRequest: CreateVaultMarketShareSeryBuyoutRequest) : ApiResponse<CreateVaultMarketShareBuyoutFundResponse?> {
+        val localVariableConfig = createVaultMarketShareSeryBuyoutRequestConfig(id = id, createVaultMarketShareSeryBuyoutRequest = createVaultMarketShareSeryBuyoutRequest)
 
-        return request<Unit, CreateVaultMarketShareBuyoutFundResponse>(
+        return request<CreateVaultMarketShareSeryBuyoutRequest, CreateVaultMarketShareBuyoutFundResponse>(
             localVariableConfig
         )
     }
@@ -15041,12 +15244,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareSeryBuyout
     *
     * @param id  
+    * @param createVaultMarketShareSeryBuyoutRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareSeryBuyoutRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareSeryBuyoutRequestConfig(id: kotlin.String, createVaultMarketShareSeryBuyoutRequest: CreateVaultMarketShareSeryBuyoutRequest) : RequestConfig<CreateVaultMarketShareSeryBuyoutRequest> {
+        val localVariableBody = createVaultMarketShareSeryBuyoutRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -15062,6 +15267,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Give whole &#x60;shares&#x60; of a series to someone (&#x60;to&#x60;: their @handle, email or user id), with an optional &#x60;message&#x60;. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
     * 
     * @param id  
+    * @param createVaultMarketShareSeryGiftRequest  
     * @return ListVaultMarketShareGiftsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -15071,8 +15277,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareSeryGift(id: kotlin.String) : ListVaultMarketShareGiftsItem {
-        val localVarResponse = createVaultMarketShareSeryGiftWithHttpInfo(id = id)
+    fun createVaultMarketShareSeryGift(id: kotlin.String, createVaultMarketShareSeryGiftRequest: CreateVaultMarketShareSeryGiftRequest) : ListVaultMarketShareGiftsItem {
+        val localVarResponse = createVaultMarketShareSeryGiftWithHttpInfo(id = id, createVaultMarketShareSeryGiftRequest = createVaultMarketShareSeryGiftRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketShareGiftsItem
@@ -15093,16 +15299,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Give whole &#x60;shares&#x60; of a series to someone (&#x60;to&#x60;: their @handle, email or user id), with an optional &#x60;message&#x60;. The shares are set aside until they accept (14 days). On acceptance the broker-dealer or transfer agent verifies them and moves the shares on the register: no money moves, and your cost basis and holding date carry over.
     * 
     * @param id  
+    * @param createVaultMarketShareSeryGiftRequest  
     * @return ApiResponse<ListVaultMarketShareGiftsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareSeryGiftWithHttpInfo(id: kotlin.String) : ApiResponse<ListVaultMarketShareGiftsItem?> {
-        val localVariableConfig = createVaultMarketShareSeryGiftRequestConfig(id = id)
+    fun createVaultMarketShareSeryGiftWithHttpInfo(id: kotlin.String, createVaultMarketShareSeryGiftRequest: CreateVaultMarketShareSeryGiftRequest) : ApiResponse<ListVaultMarketShareGiftsItem?> {
+        val localVariableConfig = createVaultMarketShareSeryGiftRequestConfig(id = id, createVaultMarketShareSeryGiftRequest = createVaultMarketShareSeryGiftRequest)
 
-        return request<Unit, ListVaultMarketShareGiftsItem>(
+        return request<CreateVaultMarketShareSeryGiftRequest, ListVaultMarketShareGiftsItem>(
             localVariableConfig
         )
     }
@@ -15111,12 +15318,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareSeryGift
     *
     * @param id  
+    * @param createVaultMarketShareSeryGiftRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareSeryGiftRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareSeryGiftRequestConfig(id: kotlin.String, createVaultMarketShareSeryGiftRequest: CreateVaultMarketShareSeryGiftRequest) : RequestConfig<CreateVaultMarketShareSeryGiftRequest> {
+        val localVariableBody = createVaultMarketShareSeryGiftRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -15132,6 +15341,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Place an order on a series’ share book: &#x60;side&#x60;, &#x60;type&#x60; limit or market (immediate-or-cancel inside a 10% band), &#x60;tif&#x60; gtc / gtd (&#x60;expiresAt&#x60;) / ioc, whole &#x60;shares&#x60; or a buy’s &#x60;amountCents&#x60; (turned into whole shares at the most it could pay), integer &#x60;limitCents&#x60; a share, &#x60;postOnly&#x60;. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass &#x60;requestId&#x60; to make a retry safe.
     * 
     * @param id  
+    * @param createVaultMarketShareSeryOrderRequest  
     * @return ListVaultMarketShareOrdersItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -15141,8 +15351,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareSeryOrder(id: kotlin.String) : ListVaultMarketShareOrdersItem {
-        val localVarResponse = createVaultMarketShareSeryOrderWithHttpInfo(id = id)
+    fun createVaultMarketShareSeryOrder(id: kotlin.String, createVaultMarketShareSeryOrderRequest: CreateVaultMarketShareSeryOrderRequest) : ListVaultMarketShareOrdersItem {
+        val localVarResponse = createVaultMarketShareSeryOrderWithHttpInfo(id = id, createVaultMarketShareSeryOrderRequest = createVaultMarketShareSeryOrderRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketShareOrdersItem
@@ -15163,16 +15373,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Place an order on a series’ share book: &#x60;side&#x60;, &#x60;type&#x60; limit or market (immediate-or-cancel inside a 10% band), &#x60;tif&#x60; gtc / gtd (&#x60;expiresAt&#x60;) / ioc, whole &#x60;shares&#x60; or a buy’s &#x60;amountCents&#x60; (turned into whole shares at the most it could pay), integer &#x60;limitCents&#x60; a share, &#x60;postOnly&#x60;. Fees: maker 0, taker 100 bps plus the broker-dealer pass-through. Self-trades are prevented. Pass &#x60;requestId&#x60; to make a retry safe.
     * 
     * @param id  
+    * @param createVaultMarketShareSeryOrderRequest  
     * @return ApiResponse<ListVaultMarketShareOrdersItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareSeryOrderWithHttpInfo(id: kotlin.String) : ApiResponse<ListVaultMarketShareOrdersItem?> {
-        val localVariableConfig = createVaultMarketShareSeryOrderRequestConfig(id = id)
+    fun createVaultMarketShareSeryOrderWithHttpInfo(id: kotlin.String, createVaultMarketShareSeryOrderRequest: CreateVaultMarketShareSeryOrderRequest) : ApiResponse<ListVaultMarketShareOrdersItem?> {
+        val localVariableConfig = createVaultMarketShareSeryOrderRequestConfig(id = id, createVaultMarketShareSeryOrderRequest = createVaultMarketShareSeryOrderRequest)
 
-        return request<Unit, ListVaultMarketShareOrdersItem>(
+        return request<CreateVaultMarketShareSeryOrderRequest, ListVaultMarketShareOrdersItem>(
             localVariableConfig
         )
     }
@@ -15181,12 +15392,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareSeryOrder
     *
     * @param id  
+    * @param createVaultMarketShareSeryOrderRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareSeryOrderRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareSeryOrderRequestConfig(id: kotlin.String, createVaultMarketShareSeryOrderRequest: CreateVaultMarketShareSeryOrderRequest) : RequestConfig<CreateVaultMarketShareSeryOrderRequest> {
+        val localVariableBody = createVaultMarketShareSeryOrderRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -15202,6 +15415,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * You hold every share: take the item back whole. With &#x60;withdraw&#x60;, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
     * 
     * @param id  
+    * @param createVaultMarketShareSeryRecombineRequest  (optional)
     * @return CreateVaultMarketShareSeryRecombineResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -15211,8 +15425,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareSeryRecombine(id: kotlin.String) : CreateVaultMarketShareSeryRecombineResponse {
-        val localVarResponse = createVaultMarketShareSeryRecombineWithHttpInfo(id = id)
+    fun createVaultMarketShareSeryRecombine(id: kotlin.String, createVaultMarketShareSeryRecombineRequest: CreateVaultMarketShareSeryRecombineRequest? = null) : CreateVaultMarketShareSeryRecombineResponse {
+        val localVarResponse = createVaultMarketShareSeryRecombineWithHttpInfo(id = id, createVaultMarketShareSeryRecombineRequest = createVaultMarketShareSeryRecombineRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketShareSeryRecombineResponse
@@ -15233,16 +15447,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * You hold every share: take the item back whole. With &#x60;withdraw&#x60;, it ships home at once (any receipt token is burned as it leaves). Storage and insurance the series owed stay with the unit.
     * 
     * @param id  
+    * @param createVaultMarketShareSeryRecombineRequest  (optional)
     * @return ApiResponse<CreateVaultMarketShareSeryRecombineResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareSeryRecombineWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultMarketShareSeryRecombineResponse?> {
-        val localVariableConfig = createVaultMarketShareSeryRecombineRequestConfig(id = id)
+    fun createVaultMarketShareSeryRecombineWithHttpInfo(id: kotlin.String, createVaultMarketShareSeryRecombineRequest: CreateVaultMarketShareSeryRecombineRequest? = null) : ApiResponse<CreateVaultMarketShareSeryRecombineResponse?> {
+        val localVariableConfig = createVaultMarketShareSeryRecombineRequestConfig(id = id, createVaultMarketShareSeryRecombineRequest = createVaultMarketShareSeryRecombineRequest)
 
-        return request<Unit, CreateVaultMarketShareSeryRecombineResponse>(
+        return request<CreateVaultMarketShareSeryRecombineRequest, CreateVaultMarketShareSeryRecombineResponse>(
             localVariableConfig
         )
     }
@@ -15251,12 +15466,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareSeryRecombine
     *
     * @param id  
+    * @param createVaultMarketShareSeryRecombineRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketShareSeryRecombineRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareSeryRecombineRequestConfig(id: kotlin.String, createVaultMarketShareSeryRecombineRequest: CreateVaultMarketShareSeryRecombineRequest? = null) : RequestConfig<CreateVaultMarketShareSeryRecombineRequest> {
+        val localVariableBody = createVaultMarketShareSeryRecombineRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -15272,6 +15489,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Post in the holder room (shareholders only), up to 1,000 characters.
     * 
     * @param id  
+    * @param bodyRequest  
     * @return CreateVaultMarketShareSeryRoomResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -15281,8 +15499,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareSeryRoom(id: kotlin.String) : CreateVaultMarketShareSeryRoomResponse {
-        val localVarResponse = createVaultMarketShareSeryRoomWithHttpInfo(id = id)
+    fun createVaultMarketShareSeryRoom(id: kotlin.String, bodyRequest: BodyRequest) : CreateVaultMarketShareSeryRoomResponse {
+        val localVarResponse = createVaultMarketShareSeryRoomWithHttpInfo(id = id, bodyRequest = bodyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketShareSeryRoomResponse
@@ -15303,16 +15521,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Post in the holder room (shareholders only), up to 1,000 characters.
     * 
     * @param id  
+    * @param bodyRequest  
     * @return ApiResponse<CreateVaultMarketShareSeryRoomResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareSeryRoomWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultMarketShareSeryRoomResponse?> {
-        val localVariableConfig = createVaultMarketShareSeryRoomRequestConfig(id = id)
+    fun createVaultMarketShareSeryRoomWithHttpInfo(id: kotlin.String, bodyRequest: BodyRequest) : ApiResponse<CreateVaultMarketShareSeryRoomResponse?> {
+        val localVariableConfig = createVaultMarketShareSeryRoomRequestConfig(id = id, bodyRequest = bodyRequest)
 
-        return request<Unit, CreateVaultMarketShareSeryRoomResponse>(
+        return request<BodyRequest, CreateVaultMarketShareSeryRoomResponse>(
             localVariableConfig
         )
     }
@@ -15321,12 +15540,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareSeryRoom
     *
     * @param id  
+    * @param bodyRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareSeryRoomRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareSeryRoomRequestConfig(id: kotlin.String, bodyRequest: BodyRequest) : RequestConfig<BodyRequest> {
+        val localVariableBody = bodyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -15342,6 +15563,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Subscribe for whole &#x60;shares&#x60; in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass &#x60;jointVaultId&#x60;. Pass &#x60;requestId&#x60; to make a retry safe.
     * 
     * @param id  
+    * @param createVaultMarketShareSerySubscribeRequest  
     * @return ListVaultMarketShareSubscriptionsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -15351,8 +15573,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareSerySubscribe(id: kotlin.String) : ListVaultMarketShareSubscriptionsItem {
-        val localVarResponse = createVaultMarketShareSerySubscribeWithHttpInfo(id = id)
+    fun createVaultMarketShareSerySubscribe(id: kotlin.String, createVaultMarketShareSerySubscribeRequest: CreateVaultMarketShareSerySubscribeRequest) : ListVaultMarketShareSubscriptionsItem {
+        val localVarResponse = createVaultMarketShareSerySubscribeWithHttpInfo(id = id, createVaultMarketShareSerySubscribeRequest = createVaultMarketShareSerySubscribeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketShareSubscriptionsItem
@@ -15373,16 +15595,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Subscribe for whole &#x60;shares&#x60; in an open offering at its fixed price. The money goes into the venue’s escrow in your own name and is refunded if the offering misses its minimum. Reg A+ limits apply. A joint vault member with trade rights may pass &#x60;jointVaultId&#x60;. Pass &#x60;requestId&#x60; to make a retry safe.
     * 
     * @param id  
+    * @param createVaultMarketShareSerySubscribeRequest  
     * @return ApiResponse<ListVaultMarketShareSubscriptionsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareSerySubscribeWithHttpInfo(id: kotlin.String) : ApiResponse<ListVaultMarketShareSubscriptionsItem?> {
-        val localVariableConfig = createVaultMarketShareSerySubscribeRequestConfig(id = id)
+    fun createVaultMarketShareSerySubscribeWithHttpInfo(id: kotlin.String, createVaultMarketShareSerySubscribeRequest: CreateVaultMarketShareSerySubscribeRequest) : ApiResponse<ListVaultMarketShareSubscriptionsItem?> {
+        val localVariableConfig = createVaultMarketShareSerySubscribeRequestConfig(id = id, createVaultMarketShareSerySubscribeRequest = createVaultMarketShareSerySubscribeRequest)
 
-        return request<Unit, ListVaultMarketShareSubscriptionsItem>(
+        return request<CreateVaultMarketShareSerySubscribeRequest, ListVaultMarketShareSubscriptionsItem>(
             localVariableConfig
         )
     }
@@ -15391,12 +15614,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareSerySubscribe
     *
     * @param id  
+    * @param createVaultMarketShareSerySubscribeRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareSerySubscribeRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareSerySubscribeRequestConfig(id: kotlin.String, createVaultMarketShareSerySubscribeRequest: CreateVaultMarketShareSerySubscribeRequest) : RequestConfig<CreateVaultMarketShareSerySubscribeRequest> {
+        val localVariableBody = createVaultMarketShareSerySubscribeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -15412,6 +15637,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Stop being told about a drop (&#x60;kind&#x60; notify) or leave its waitlist (&#x60;kind&#x60; waitlist).
     * 
     * @param id  
+    * @param createVaultMarketShareSeryUnwatchRequest  (optional)
     * @return CreateVaultMarketShareSeryWatchResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -15421,8 +15647,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareSeryUnwatch(id: kotlin.String) : CreateVaultMarketShareSeryWatchResponse {
-        val localVarResponse = createVaultMarketShareSeryUnwatchWithHttpInfo(id = id)
+    fun createVaultMarketShareSeryUnwatch(id: kotlin.String, createVaultMarketShareSeryUnwatchRequest: CreateVaultMarketShareSeryUnwatchRequest? = null) : CreateVaultMarketShareSeryWatchResponse {
+        val localVarResponse = createVaultMarketShareSeryUnwatchWithHttpInfo(id = id, createVaultMarketShareSeryUnwatchRequest = createVaultMarketShareSeryUnwatchRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketShareSeryWatchResponse
@@ -15443,16 +15669,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Stop being told about a drop (&#x60;kind&#x60; notify) or leave its waitlist (&#x60;kind&#x60; waitlist).
     * 
     * @param id  
+    * @param createVaultMarketShareSeryUnwatchRequest  (optional)
     * @return ApiResponse<CreateVaultMarketShareSeryWatchResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareSeryUnwatchWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultMarketShareSeryWatchResponse?> {
-        val localVariableConfig = createVaultMarketShareSeryUnwatchRequestConfig(id = id)
+    fun createVaultMarketShareSeryUnwatchWithHttpInfo(id: kotlin.String, createVaultMarketShareSeryUnwatchRequest: CreateVaultMarketShareSeryUnwatchRequest? = null) : ApiResponse<CreateVaultMarketShareSeryWatchResponse?> {
+        val localVariableConfig = createVaultMarketShareSeryUnwatchRequestConfig(id = id, createVaultMarketShareSeryUnwatchRequest = createVaultMarketShareSeryUnwatchRequest)
 
-        return request<Unit, CreateVaultMarketShareSeryWatchResponse>(
+        return request<CreateVaultMarketShareSeryUnwatchRequest, CreateVaultMarketShareSeryWatchResponse>(
             localVariableConfig
         )
     }
@@ -15461,12 +15688,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareSeryUnwatch
     *
     * @param id  
+    * @param createVaultMarketShareSeryUnwatchRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketShareSeryUnwatchRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareSeryUnwatchRequestConfig(id: kotlin.String, createVaultMarketShareSeryUnwatchRequest: CreateVaultMarketShareSeryUnwatchRequest? = null) : RequestConfig<CreateVaultMarketShareSeryUnwatchRequest> {
+        val localVariableBody = createVaultMarketShareSeryUnwatchRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -15482,6 +15711,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Post an update on your own item’s series (you are its originator): &#x60;kind&#x60; story, provenance, condition, appraisal, exhibition or event, a &#x60;title&#x60;, a &#x60;body&#x60;, an optional https &#x60;mediaUrl&#x60;, &#x60;holdersOnly&#x60;. Holders are told.
     * 
     * @param id  
+    * @param createVaultMarketShareSeryUpdateRequest  
     * @return IdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -15491,8 +15721,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareSeryUpdate(id: kotlin.String) : IdResponse {
-        val localVarResponse = createVaultMarketShareSeryUpdateWithHttpInfo(id = id)
+    fun createVaultMarketShareSeryUpdate(id: kotlin.String, createVaultMarketShareSeryUpdateRequest: CreateVaultMarketShareSeryUpdateRequest) : IdResponse {
+        val localVarResponse = createVaultMarketShareSeryUpdateWithHttpInfo(id = id, createVaultMarketShareSeryUpdateRequest = createVaultMarketShareSeryUpdateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as IdResponse
@@ -15513,16 +15743,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Post an update on your own item’s series (you are its originator): &#x60;kind&#x60; story, provenance, condition, appraisal, exhibition or event, a &#x60;title&#x60;, a &#x60;body&#x60;, an optional https &#x60;mediaUrl&#x60;, &#x60;holdersOnly&#x60;. Holders are told.
     * 
     * @param id  
+    * @param createVaultMarketShareSeryUpdateRequest  
     * @return ApiResponse<IdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareSeryUpdateWithHttpInfo(id: kotlin.String) : ApiResponse<IdResponse?> {
-        val localVariableConfig = createVaultMarketShareSeryUpdateRequestConfig(id = id)
+    fun createVaultMarketShareSeryUpdateWithHttpInfo(id: kotlin.String, createVaultMarketShareSeryUpdateRequest: CreateVaultMarketShareSeryUpdateRequest) : ApiResponse<IdResponse?> {
+        val localVariableConfig = createVaultMarketShareSeryUpdateRequestConfig(id = id, createVaultMarketShareSeryUpdateRequest = createVaultMarketShareSeryUpdateRequest)
 
-        return request<Unit, IdResponse>(
+        return request<CreateVaultMarketShareSeryUpdateRequest, IdResponse>(
             localVariableConfig
         )
     }
@@ -15531,12 +15762,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareSeryUpdate
     *
     * @param id  
+    * @param createVaultMarketShareSeryUpdateRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareSeryUpdateRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareSeryUpdateRequestConfig(id: kotlin.String, createVaultMarketShareSeryUpdateRequest: CreateVaultMarketShareSeryUpdateRequest) : RequestConfig<CreateVaultMarketShareSeryUpdateRequest> {
+        val localVariableBody = createVaultMarketShareSeryUpdateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -15552,6 +15785,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Ask to be told about a drop (&#x60;kind&#x60; notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (&#x60;kind&#x60; waitlist, with the &#x60;shares&#x60; you want).
     * 
     * @param id  
+    * @param createVaultMarketShareSeryWatchRequest  
     * @return CreateVaultMarketShareSeryWatchResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -15561,8 +15795,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareSeryWatch(id: kotlin.String) : CreateVaultMarketShareSeryWatchResponse {
-        val localVarResponse = createVaultMarketShareSeryWatchWithHttpInfo(id = id)
+    fun createVaultMarketShareSeryWatch(id: kotlin.String, createVaultMarketShareSeryWatchRequest: CreateVaultMarketShareSeryWatchRequest) : CreateVaultMarketShareSeryWatchResponse {
+        val localVarResponse = createVaultMarketShareSeryWatchWithHttpInfo(id = id, createVaultMarketShareSeryWatchRequest = createVaultMarketShareSeryWatchRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketShareSeryWatchResponse
@@ -15583,16 +15817,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Ask to be told about a drop (&#x60;kind&#x60; notify: when your early access opens and when it opens to everyone) or join the waitlist of a sold-out first-come offering (&#x60;kind&#x60; waitlist, with the &#x60;shares&#x60; you want).
     * 
     * @param id  
+    * @param createVaultMarketShareSeryWatchRequest  
     * @return ApiResponse<CreateVaultMarketShareSeryWatchResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareSeryWatchWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultMarketShareSeryWatchResponse?> {
-        val localVariableConfig = createVaultMarketShareSeryWatchRequestConfig(id = id)
+    fun createVaultMarketShareSeryWatchWithHttpInfo(id: kotlin.String, createVaultMarketShareSeryWatchRequest: CreateVaultMarketShareSeryWatchRequest) : ApiResponse<CreateVaultMarketShareSeryWatchResponse?> {
+        val localVariableConfig = createVaultMarketShareSeryWatchRequestConfig(id = id, createVaultMarketShareSeryWatchRequest = createVaultMarketShareSeryWatchRequest)
 
-        return request<Unit, CreateVaultMarketShareSeryWatchResponse>(
+        return request<CreateVaultMarketShareSeryWatchRequest, CreateVaultMarketShareSeryWatchResponse>(
             localVariableConfig
         )
     }
@@ -15601,12 +15836,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareSeryWatch
     *
     * @param id  
+    * @param createVaultMarketShareSeryWatchRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketShareSeryWatchRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareSeryWatchRequestConfig(id: kotlin.String, createVaultMarketShareSeryWatchRequest: CreateVaultMarketShareSeryWatchRequest) : RequestConfig<CreateVaultMarketShareSeryWatchRequest> {
+        val localVariableBody = createVaultMarketShareSeryWatchRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -15762,6 +15999,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Book a place on a viewing day (shareholders only), with up to the day’s &#x60;guests&#x60;. Bookings close a day before; booking again changes your guests.
     * 
     * @param id  
+    * @param createVaultMarketShareViewingBookRequest  (optional)
     * @return CreateVaultMarketShareViewingBookResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -15771,8 +16009,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareViewingBook(id: kotlin.String) : CreateVaultMarketShareViewingBookResponse {
-        val localVarResponse = createVaultMarketShareViewingBookWithHttpInfo(id = id)
+    fun createVaultMarketShareViewingBook(id: kotlin.String, createVaultMarketShareViewingBookRequest: CreateVaultMarketShareViewingBookRequest? = null) : CreateVaultMarketShareViewingBookResponse {
+        val localVarResponse = createVaultMarketShareViewingBookWithHttpInfo(id = id, createVaultMarketShareViewingBookRequest = createVaultMarketShareViewingBookRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketShareViewingBookResponse
@@ -15793,16 +16031,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Book a place on a viewing day (shareholders only), with up to the day’s &#x60;guests&#x60;. Bookings close a day before; booking again changes your guests.
     * 
     * @param id  
+    * @param createVaultMarketShareViewingBookRequest  (optional)
     * @return ApiResponse<CreateVaultMarketShareViewingBookResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareViewingBookWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultMarketShareViewingBookResponse?> {
-        val localVariableConfig = createVaultMarketShareViewingBookRequestConfig(id = id)
+    fun createVaultMarketShareViewingBookWithHttpInfo(id: kotlin.String, createVaultMarketShareViewingBookRequest: CreateVaultMarketShareViewingBookRequest? = null) : ApiResponse<CreateVaultMarketShareViewingBookResponse?> {
+        val localVariableConfig = createVaultMarketShareViewingBookRequestConfig(id = id, createVaultMarketShareViewingBookRequest = createVaultMarketShareViewingBookRequest)
 
-        return request<Unit, CreateVaultMarketShareViewingBookResponse>(
+        return request<CreateVaultMarketShareViewingBookRequest, CreateVaultMarketShareViewingBookResponse>(
             localVariableConfig
         )
     }
@@ -15811,12 +16050,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareViewingBook
     *
     * @param id  
+    * @param createVaultMarketShareViewingBookRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketShareViewingBookRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketShareViewingBookRequestConfig(id: kotlin.String, createVaultMarketShareViewingBookRequest: CreateVaultMarketShareViewingBookRequest? = null) : RequestConfig<CreateVaultMarketShareViewingBookRequest> {
+        val localVariableBody = createVaultMarketShareViewingBookRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -15969,6 +16210,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Buy a box&#39;s prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
     * 
     * @param id  
+    * @param createVaultMarketSupplyBatchLabelRequest  (optional)
     * @return GetVaultMarketSupplyBatchResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -15978,8 +16220,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketSupplyBatchLabel(id: kotlin.String) : GetVaultMarketSupplyBatchResponse {
-        val localVarResponse = createVaultMarketSupplyBatchLabelWithHttpInfo(id = id)
+    fun createVaultMarketSupplyBatchLabel(id: kotlin.String, createVaultMarketSupplyBatchLabelRequest: CreateVaultMarketSupplyBatchLabelRequest? = null) : GetVaultMarketSupplyBatchResponse {
+        val localVarResponse = createVaultMarketSupplyBatchLabelWithHttpInfo(id = id, createVaultMarketSupplyBatchLabelRequest = createVaultMarketSupplyBatchLabelRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketSupplyBatchResponse
@@ -16000,16 +16242,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Buy a box&#39;s prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
     * 
     * @param id  
+    * @param createVaultMarketSupplyBatchLabelRequest  (optional)
     * @return ApiResponse<GetVaultMarketSupplyBatchResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketSupplyBatchLabelWithHttpInfo(id: kotlin.String) : ApiResponse<GetVaultMarketSupplyBatchResponse?> {
-        val localVariableConfig = createVaultMarketSupplyBatchLabelRequestConfig(id = id)
+    fun createVaultMarketSupplyBatchLabelWithHttpInfo(id: kotlin.String, createVaultMarketSupplyBatchLabelRequest: CreateVaultMarketSupplyBatchLabelRequest? = null) : ApiResponse<GetVaultMarketSupplyBatchResponse?> {
+        val localVariableConfig = createVaultMarketSupplyBatchLabelRequestConfig(id = id, createVaultMarketSupplyBatchLabelRequest = createVaultMarketSupplyBatchLabelRequest)
 
-        return request<Unit, GetVaultMarketSupplyBatchResponse>(
+        return request<CreateVaultMarketSupplyBatchLabelRequest, GetVaultMarketSupplyBatchResponse>(
             localVariableConfig
         )
     }
@@ -16018,12 +16261,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketSupplyBatchLabel
     *
     * @param id  
+    * @param createVaultMarketSupplyBatchLabelRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketSupplyBatchLabelRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketSupplyBatchLabelRequestConfig(id: kotlin.String, createVaultMarketSupplyBatchLabelRequest: CreateVaultMarketSupplyBatchLabelRequest? = null) : RequestConfig<CreateVaultMarketSupplyBatchLabelRequest> {
+        val localVariableBody = createVaultMarketSupplyBatchLabelRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -16108,6 +16353,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
     * 
+    * @param createVaultMarketSupplySendRequest  
     * @return CreateVaultMarketSupplySendResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -16117,8 +16363,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketSupplySend() : CreateVaultMarketSupplySendResponse {
-        val localVarResponse = createVaultMarketSupplySendWithHttpInfo()
+    fun createVaultMarketSupplySend(createVaultMarketSupplySendRequest: CreateVaultMarketSupplySendRequest) : CreateVaultMarketSupplySendResponse {
+        val localVarResponse = createVaultMarketSupplySendWithHttpInfo(createVaultMarketSupplySendRequest = createVaultMarketSupplySendRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketSupplySendResponse
@@ -16138,16 +16384,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Send inventory items matched to a catalogue variant to the vault as one box: each becomes an inbound vault unit, and the box gets one prepaid inbound label (a PDF to print). Optional: auto-list each unit in the vault book at a share of the mark once stored, and lend when idle. Items that cannot go say why. Crosslisted listings stay live.
     * 
+    * @param createVaultMarketSupplySendRequest  
     * @return ApiResponse<CreateVaultMarketSupplySendResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketSupplySendWithHttpInfo() : ApiResponse<CreateVaultMarketSupplySendResponse?> {
-        val localVariableConfig = createVaultMarketSupplySendRequestConfig()
+    fun createVaultMarketSupplySendWithHttpInfo(createVaultMarketSupplySendRequest: CreateVaultMarketSupplySendRequest) : ApiResponse<CreateVaultMarketSupplySendResponse?> {
+        val localVariableConfig = createVaultMarketSupplySendRequestConfig(createVaultMarketSupplySendRequest = createVaultMarketSupplySendRequest)
 
-        return request<Unit, CreateVaultMarketSupplySendResponse>(
+        return request<CreateVaultMarketSupplySendRequest, CreateVaultMarketSupplySendResponse>(
             localVariableConfig
         )
     }
@@ -16155,12 +16402,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketSupplySend
     *
+    * @param createVaultMarketSupplySendRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketSupplySendRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketSupplySendRequestConfig(createVaultMarketSupplySendRequest: CreateVaultMarketSupplySendRequest) : RequestConfig<CreateVaultMarketSupplySendRequest> {
+        val localVariableBody = createVaultMarketSupplySendRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -16175,6 +16424,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Send inventory items to the vault: &#x60;method: label&#x60; (one box on a prepaid label) or &#x60;dropoff&#x60; at a partner (&#x60;partnerId&#x60;, from the finder; you get a counter code). Each item can carry its declared value; &#x60;insured&#x60; insures the box for it.
     * 
+    * @param createVaultMarketSupplySendInRequest  
     * @return CreateVaultMarketSupplySendInResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -16184,8 +16434,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketSupplySendIn() : CreateVaultMarketSupplySendInResponse {
-        val localVarResponse = createVaultMarketSupplySendInWithHttpInfo()
+    fun createVaultMarketSupplySendIn(createVaultMarketSupplySendInRequest: CreateVaultMarketSupplySendInRequest) : CreateVaultMarketSupplySendInResponse {
+        val localVarResponse = createVaultMarketSupplySendInWithHttpInfo(createVaultMarketSupplySendInRequest = createVaultMarketSupplySendInRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketSupplySendInResponse
@@ -16205,16 +16455,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Send inventory items to the vault: &#x60;method: label&#x60; (one box on a prepaid label) or &#x60;dropoff&#x60; at a partner (&#x60;partnerId&#x60;, from the finder; you get a counter code). Each item can carry its declared value; &#x60;insured&#x60; insures the box for it.
     * 
+    * @param createVaultMarketSupplySendInRequest  
     * @return ApiResponse<CreateVaultMarketSupplySendInResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketSupplySendInWithHttpInfo() : ApiResponse<CreateVaultMarketSupplySendInResponse?> {
-        val localVariableConfig = createVaultMarketSupplySendInRequestConfig()
+    fun createVaultMarketSupplySendInWithHttpInfo(createVaultMarketSupplySendInRequest: CreateVaultMarketSupplySendInRequest) : ApiResponse<CreateVaultMarketSupplySendInResponse?> {
+        val localVariableConfig = createVaultMarketSupplySendInRequestConfig(createVaultMarketSupplySendInRequest = createVaultMarketSupplySendInRequest)
 
-        return request<Unit, CreateVaultMarketSupplySendInResponse>(
+        return request<CreateVaultMarketSupplySendInRequest, CreateVaultMarketSupplySendInResponse>(
             localVariableConfig
         )
     }
@@ -16222,12 +16473,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketSupplySendIn
     *
+    * @param createVaultMarketSupplySendInRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketSupplySendInRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketSupplySendInRequestConfig(createVaultMarketSupplySendInRequest: CreateVaultMarketSupplySendInRequest) : RequestConfig<CreateVaultMarketSupplySendInRequest> {
+        val localVariableBody = createVaultMarketSupplySendInRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -16863,6 +17116,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
     * 
+    * @param createVaultMarketValuationStatementRequest  
     * @return CreateVaultMarketValuationStatementResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -16872,8 +17126,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketValuationStatement() : CreateVaultMarketValuationStatementResponse {
-        val localVarResponse = createVaultMarketValuationStatementWithHttpInfo()
+    fun createVaultMarketValuationStatement(createVaultMarketValuationStatementRequest: CreateVaultMarketValuationStatementRequest) : CreateVaultMarketValuationStatementResponse {
+        val localVarResponse = createVaultMarketValuationStatementWithHttpInfo(createVaultMarketValuationStatementRequest = createVaultMarketValuationStatementRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketValuationStatementResponse
@@ -16893,16 +17147,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
     * 
+    * @param createVaultMarketValuationStatementRequest  
     * @return ApiResponse<CreateVaultMarketValuationStatementResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketValuationStatementWithHttpInfo() : ApiResponse<CreateVaultMarketValuationStatementResponse?> {
-        val localVariableConfig = createVaultMarketValuationStatementRequestConfig()
+    fun createVaultMarketValuationStatementWithHttpInfo(createVaultMarketValuationStatementRequest: CreateVaultMarketValuationStatementRequest) : ApiResponse<CreateVaultMarketValuationStatementResponse?> {
+        val localVariableConfig = createVaultMarketValuationStatementRequestConfig(createVaultMarketValuationStatementRequest = createVaultMarketValuationStatementRequest)
 
-        return request<Unit, CreateVaultMarketValuationStatementResponse>(
+        return request<CreateVaultMarketValuationStatementRequest, CreateVaultMarketValuationStatementResponse>(
             localVariableConfig
         )
     }
@@ -16910,12 +17165,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketValuationStatement
     *
+    * @param createVaultMarketValuationStatementRequest  
     * @return RequestConfig
     */
-    fun createVaultMarketValuationStatementRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketValuationStatementRequestConfig(createVaultMarketValuationStatementRequest: CreateVaultMarketValuationStatementRequest) : RequestConfig<CreateVaultMarketValuationStatementRequest> {
+        val localVariableBody = createVaultMarketValuationStatementRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -16997,6 +17254,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Mint a widget token for one phone (&#x60;deviceName&#x60;, &#x60;installId&#x60;); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
     * 
+    * @param createVaultMarketWidgetTokenRequest  (optional)
     * @return CreateVaultMarketWidgetTokenResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -17006,8 +17264,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketWidgetToken() : CreateVaultMarketWidgetTokenResponse {
-        val localVarResponse = createVaultMarketWidgetTokenWithHttpInfo()
+    fun createVaultMarketWidgetToken(createVaultMarketWidgetTokenRequest: CreateVaultMarketWidgetTokenRequest? = null) : CreateVaultMarketWidgetTokenResponse {
+        val localVarResponse = createVaultMarketWidgetTokenWithHttpInfo(createVaultMarketWidgetTokenRequest = createVaultMarketWidgetTokenRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketWidgetTokenResponse
@@ -17027,16 +17285,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Mint a widget token for one phone (&#x60;deviceName&#x60;, &#x60;installId&#x60;); minting again with the same pair replaces that phone token. The token reads the widget summary and nothing else, and is returned once. At most five phones.
     * 
+    * @param createVaultMarketWidgetTokenRequest  (optional)
     * @return ApiResponse<CreateVaultMarketWidgetTokenResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketWidgetTokenWithHttpInfo() : ApiResponse<CreateVaultMarketWidgetTokenResponse?> {
-        val localVariableConfig = createVaultMarketWidgetTokenRequestConfig()
+    fun createVaultMarketWidgetTokenWithHttpInfo(createVaultMarketWidgetTokenRequest: CreateVaultMarketWidgetTokenRequest? = null) : ApiResponse<CreateVaultMarketWidgetTokenResponse?> {
+        val localVariableConfig = createVaultMarketWidgetTokenRequestConfig(createVaultMarketWidgetTokenRequest = createVaultMarketWidgetTokenRequest)
 
-        return request<Unit, CreateVaultMarketWidgetTokenResponse>(
+        return request<CreateVaultMarketWidgetTokenRequest, CreateVaultMarketWidgetTokenResponse>(
             localVariableConfig
         )
     }
@@ -17044,12 +17303,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultMarketWidgetToken
     *
+    * @param createVaultMarketWidgetTokenRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketWidgetTokenRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketWidgetTokenRequestConfig(createVaultMarketWidgetTokenRequest: CreateVaultMarketWidgetTokenRequest? = null) : RequestConfig<CreateVaultMarketWidgetTokenRequest> {
+        val localVariableBody = createVaultMarketWidgetTokenRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -17065,6 +17326,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the &#x60;signature&#x60; your wallet returned to record it (kept only if it landed).
     * 
     * @param id  
+    * @param createVaultReceiptTokenConfirmRequest  (optional)
     * @return CreateVaultReceiptTokenConfirmResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -17074,8 +17336,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultReceiptTokenConfirm(id: kotlin.String) : CreateVaultReceiptTokenConfirmResponse {
-        val localVarResponse = createVaultReceiptTokenConfirmWithHttpInfo(id = id)
+    fun createVaultReceiptTokenConfirm(id: kotlin.String, createVaultReceiptTokenConfirmRequest: CreateVaultReceiptTokenConfirmRequest? = null) : CreateVaultReceiptTokenConfirmResponse {
+        val localVarResponse = createVaultReceiptTokenConfirmWithHttpInfo(id = id, createVaultReceiptTokenConfirmRequest = createVaultReceiptTokenConfirmRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultReceiptTokenConfirmResponse
@@ -17096,16 +17358,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * After your wallet sent the export: read the chain and mark the token live once its one token exists. Pass the &#x60;signature&#x60; your wallet returned to record it (kept only if it landed).
     * 
     * @param id  
+    * @param createVaultReceiptTokenConfirmRequest  (optional)
     * @return ApiResponse<CreateVaultReceiptTokenConfirmResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultReceiptTokenConfirmWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultReceiptTokenConfirmResponse?> {
-        val localVariableConfig = createVaultReceiptTokenConfirmRequestConfig(id = id)
+    fun createVaultReceiptTokenConfirmWithHttpInfo(id: kotlin.String, createVaultReceiptTokenConfirmRequest: CreateVaultReceiptTokenConfirmRequest? = null) : ApiResponse<CreateVaultReceiptTokenConfirmResponse?> {
+        val localVariableConfig = createVaultReceiptTokenConfirmRequestConfig(id = id, createVaultReceiptTokenConfirmRequest = createVaultReceiptTokenConfirmRequest)
 
-        return request<Unit, CreateVaultReceiptTokenConfirmResponse>(
+        return request<CreateVaultReceiptTokenConfirmRequest, CreateVaultReceiptTokenConfirmResponse>(
             localVariableConfig
         )
     }
@@ -17114,12 +17377,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultReceiptTokenConfirm
     *
     * @param id  
+    * @param createVaultReceiptTokenConfirmRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultReceiptTokenConfirmRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultReceiptTokenConfirmRequestConfig(id: kotlin.String, createVaultReceiptTokenConfirmRequest: CreateVaultReceiptTokenConfirmRequest? = null) : RequestConfig<CreateVaultReceiptTokenConfirmRequest> {
+        val localVariableBody = createVaultReceiptTokenConfirmRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -17134,6 +17399,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Send one unit (&#x60;vaultItemId&#x60;) warehouse receipt to one of your verified Solana wallets (&#x60;wallet&#x60;) as a token, accepting the current terms (&#x60;acceptTerms&#x60;). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
     * 
+    * @param createVaultReceiptTokenExportRequest  
     * @return CreateVaultReceiptTokenExportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -17143,8 +17409,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultReceiptTokenExport() : CreateVaultReceiptTokenExportResponse {
-        val localVarResponse = createVaultReceiptTokenExportWithHttpInfo()
+    fun createVaultReceiptTokenExport(createVaultReceiptTokenExportRequest: CreateVaultReceiptTokenExportRequest) : CreateVaultReceiptTokenExportResponse {
+        val localVarResponse = createVaultReceiptTokenExportWithHttpInfo(createVaultReceiptTokenExportRequest = createVaultReceiptTokenExportRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultReceiptTokenExportResponse
@@ -17164,16 +17430,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Send one unit (&#x60;vaultItemId&#x60;) warehouse receipt to one of your verified Solana wallets (&#x60;wallet&#x60;) as a token, accepting the current terms (&#x60;acceptTerms&#x60;). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
     * 
+    * @param createVaultReceiptTokenExportRequest  
     * @return ApiResponse<CreateVaultReceiptTokenExportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultReceiptTokenExportWithHttpInfo() : ApiResponse<CreateVaultReceiptTokenExportResponse?> {
-        val localVariableConfig = createVaultReceiptTokenExportRequestConfig()
+    fun createVaultReceiptTokenExportWithHttpInfo(createVaultReceiptTokenExportRequest: CreateVaultReceiptTokenExportRequest) : ApiResponse<CreateVaultReceiptTokenExportResponse?> {
+        val localVariableConfig = createVaultReceiptTokenExportRequestConfig(createVaultReceiptTokenExportRequest = createVaultReceiptTokenExportRequest)
 
-        return request<Unit, CreateVaultReceiptTokenExportResponse>(
+        return request<CreateVaultReceiptTokenExportRequest, CreateVaultReceiptTokenExportResponse>(
             localVariableConfig
         )
     }
@@ -17181,12 +17448,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultReceiptTokenExport
     *
+    * @param createVaultReceiptTokenExportRequest  
     * @return RequestConfig
     */
-    fun createVaultReceiptTokenExportRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultReceiptTokenExportRequestConfig(createVaultReceiptTokenExportRequest: CreateVaultReceiptTokenExportRequest) : RequestConfig<CreateVaultReceiptTokenExportRequest> {
+        val localVariableBody = createVaultReceiptTokenExportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -17202,6 +17471,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Redeem a receipt token held in one of your verified Solana wallets (&#x60;wallet&#x60;): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
     * 
     * @param id  
+    * @param createVaultReceiptTokenRedeemRequest  
     * @return CreateVaultReceiptTokenRedeemResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -17211,8 +17481,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultReceiptTokenRedeem(id: kotlin.String) : CreateVaultReceiptTokenRedeemResponse {
-        val localVarResponse = createVaultReceiptTokenRedeemWithHttpInfo(id = id)
+    fun createVaultReceiptTokenRedeem(id: kotlin.String, createVaultReceiptTokenRedeemRequest: CreateVaultReceiptTokenRedeemRequest) : CreateVaultReceiptTokenRedeemResponse {
+        val localVarResponse = createVaultReceiptTokenRedeemWithHttpInfo(id = id, createVaultReceiptTokenRedeemRequest = createVaultReceiptTokenRedeemRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultReceiptTokenRedeemResponse
@@ -17233,16 +17503,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Redeem a receipt token held in one of your verified Solana wallets (&#x60;wallet&#x60;): returns an unsigned base64 burn your wallet signs and sends (it also closes the token account and returns its rent to you). Once it lands, call redeem/confirm and the unit is yours in the vault. Refused while the token is frozen.
     * 
     * @param id  
+    * @param createVaultReceiptTokenRedeemRequest  
     * @return ApiResponse<CreateVaultReceiptTokenRedeemResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultReceiptTokenRedeemWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultReceiptTokenRedeemResponse?> {
-        val localVariableConfig = createVaultReceiptTokenRedeemRequestConfig(id = id)
+    fun createVaultReceiptTokenRedeemWithHttpInfo(id: kotlin.String, createVaultReceiptTokenRedeemRequest: CreateVaultReceiptTokenRedeemRequest) : ApiResponse<CreateVaultReceiptTokenRedeemResponse?> {
+        val localVariableConfig = createVaultReceiptTokenRedeemRequestConfig(id = id, createVaultReceiptTokenRedeemRequest = createVaultReceiptTokenRedeemRequest)
 
-        return request<Unit, CreateVaultReceiptTokenRedeemResponse>(
+        return request<CreateVaultReceiptTokenRedeemRequest, CreateVaultReceiptTokenRedeemResponse>(
             localVariableConfig
         )
     }
@@ -17251,12 +17522,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultReceiptTokenRedeem
     *
     * @param id  
+    * @param createVaultReceiptTokenRedeemRequest  
     * @return RequestConfig
     */
-    fun createVaultReceiptTokenRedeemRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultReceiptTokenRedeemRequestConfig(id: kotlin.String, createVaultReceiptTokenRedeemRequest: CreateVaultReceiptTokenRedeemRequest) : RequestConfig<CreateVaultReceiptTokenRedeemRequest> {
+        val localVariableBody = createVaultReceiptTokenRedeemRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -17272,6 +17545,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the &#x60;signature&#x60; to record it.
     * 
     * @param id  
+    * @param createVaultReceiptTokenConfirmRequest  (optional)
     * @return CreateVaultReceiptTokenRedeemConfirmResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -17281,8 +17555,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultReceiptTokenRedeemConfirm(id: kotlin.String) : CreateVaultReceiptTokenRedeemConfirmResponse {
-        val localVarResponse = createVaultReceiptTokenRedeemConfirmWithHttpInfo(id = id)
+    fun createVaultReceiptTokenRedeemConfirm(id: kotlin.String, createVaultReceiptTokenConfirmRequest: CreateVaultReceiptTokenConfirmRequest? = null) : CreateVaultReceiptTokenRedeemConfirmResponse {
+        val localVarResponse = createVaultReceiptTokenRedeemConfirmWithHttpInfo(id = id, createVaultReceiptTokenConfirmRequest = createVaultReceiptTokenConfirmRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultReceiptTokenRedeemConfirmResponse
@@ -17303,16 +17577,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * After your wallet sent the redeem: read the chain; once the token is burned the unit moves into your vault (if it was not yours already). Pass the &#x60;signature&#x60; to record it.
     * 
     * @param id  
+    * @param createVaultReceiptTokenConfirmRequest  (optional)
     * @return ApiResponse<CreateVaultReceiptTokenRedeemConfirmResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultReceiptTokenRedeemConfirmWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultReceiptTokenRedeemConfirmResponse?> {
-        val localVariableConfig = createVaultReceiptTokenRedeemConfirmRequestConfig(id = id)
+    fun createVaultReceiptTokenRedeemConfirmWithHttpInfo(id: kotlin.String, createVaultReceiptTokenConfirmRequest: CreateVaultReceiptTokenConfirmRequest? = null) : ApiResponse<CreateVaultReceiptTokenRedeemConfirmResponse?> {
+        val localVariableConfig = createVaultReceiptTokenRedeemConfirmRequestConfig(id = id, createVaultReceiptTokenConfirmRequest = createVaultReceiptTokenConfirmRequest)
 
-        return request<Unit, CreateVaultReceiptTokenRedeemConfirmResponse>(
+        return request<CreateVaultReceiptTokenConfirmRequest, CreateVaultReceiptTokenRedeemConfirmResponse>(
             localVariableConfig
         )
     }
@@ -17321,12 +17596,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultReceiptTokenRedeemConfirm
     *
     * @param id  
+    * @param createVaultReceiptTokenConfirmRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultReceiptTokenRedeemConfirmRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultReceiptTokenRedeemConfirmRequestConfig(id: kotlin.String, createVaultReceiptTokenConfirmRequest: CreateVaultReceiptTokenConfirmRequest? = null) : RequestConfig<CreateVaultReceiptTokenConfirmRequest> {
+        val localVariableBody = createVaultReceiptTokenConfirmRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -17341,6 +17618,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Put one of your verified Solana wallets (&#x60;wallet&#x60;) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
     * 
+    * @param createVaultReceiptTokenRedeemRequest  
     * @return CreateVaultReceiptTokenWalletAllowResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -17350,8 +17628,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultReceiptTokenWalletAllow() : CreateVaultReceiptTokenWalletAllowResponse {
-        val localVarResponse = createVaultReceiptTokenWalletAllowWithHttpInfo()
+    fun createVaultReceiptTokenWalletAllow(createVaultReceiptTokenRedeemRequest: CreateVaultReceiptTokenRedeemRequest) : CreateVaultReceiptTokenWalletAllowResponse {
+        val localVarResponse = createVaultReceiptTokenWalletAllowWithHttpInfo(createVaultReceiptTokenRedeemRequest = createVaultReceiptTokenRedeemRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultReceiptTokenWalletAllowResponse
@@ -17371,16 +17649,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Put one of your verified Solana wallets (&#x60;wallet&#x60;) on the receipt-token allow-list so it can hold and receive receipt tokens. Returns a base64 transaction already signed by the receipts authority: the wallet pays the small rent (about 0.001 SOL) and must sign and send it within about two minutes. Needs a verified ID and a wallet that passes the sanctions screen.
     * 
+    * @param createVaultReceiptTokenRedeemRequest  
     * @return ApiResponse<CreateVaultReceiptTokenWalletAllowResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultReceiptTokenWalletAllowWithHttpInfo() : ApiResponse<CreateVaultReceiptTokenWalletAllowResponse?> {
-        val localVariableConfig = createVaultReceiptTokenWalletAllowRequestConfig()
+    fun createVaultReceiptTokenWalletAllowWithHttpInfo(createVaultReceiptTokenRedeemRequest: CreateVaultReceiptTokenRedeemRequest) : ApiResponse<CreateVaultReceiptTokenWalletAllowResponse?> {
+        val localVariableConfig = createVaultReceiptTokenWalletAllowRequestConfig(createVaultReceiptTokenRedeemRequest = createVaultReceiptTokenRedeemRequest)
 
-        return request<Unit, CreateVaultReceiptTokenWalletAllowResponse>(
+        return request<CreateVaultReceiptTokenRedeemRequest, CreateVaultReceiptTokenWalletAllowResponse>(
             localVariableConfig
         )
     }
@@ -17388,12 +17667,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createVaultReceiptTokenWalletAllow
     *
+    * @param createVaultReceiptTokenRedeemRequest  
     * @return RequestConfig
     */
-    fun createVaultReceiptTokenWalletAllowRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultReceiptTokenWalletAllowRequestConfig(createVaultReceiptTokenRedeemRequest: CreateVaultReceiptTokenRedeemRequest) : RequestConfig<CreateVaultReceiptTokenRedeemRequest> {
+        val localVariableBody = createVaultReceiptTokenRedeemRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -22978,6 +23259,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Reference funding for a perpetual-style future on the index: your premium &#x60;premiumBps&#x60; (TWAP of (impact mid - index)/index) through F &#x3D; P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
     * 
     * @param slug  
+    * @param premiumBps  
+    * @param interestBps  (optional)
     * @return GetVaultMarketIndexFeedFundingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -22987,8 +23270,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getVaultMarketIndexFeedFunding(slug: kotlin.String) : GetVaultMarketIndexFeedFundingResponse {
-        val localVarResponse = getVaultMarketIndexFeedFundingWithHttpInfo(slug = slug)
+    fun getVaultMarketIndexFeedFunding(slug: kotlin.String, premiumBps: java.math.BigDecimal, interestBps: java.math.BigDecimal? = null) : GetVaultMarketIndexFeedFundingResponse {
+        val localVarResponse = getVaultMarketIndexFeedFundingWithHttpInfo(slug = slug, premiumBps = premiumBps, interestBps = interestBps)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketIndexFeedFundingResponse
@@ -23009,14 +23292,16 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Reference funding for a perpetual-style future on the index: your premium &#x60;premiumBps&#x60; (TWAP of (impact mid - index)/index) through F &#x3D; P + clamp(I - P, ±0.05%) per 8 h, |F| capped at 0.5%/day, with the index level it is relative to. The partner DCM computes and settles funding; this is the reference math.
     * 
     * @param slug  
+    * @param premiumBps  
+    * @param interestBps  (optional)
     * @return ApiResponse<GetVaultMarketIndexFeedFundingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getVaultMarketIndexFeedFundingWithHttpInfo(slug: kotlin.String) : ApiResponse<GetVaultMarketIndexFeedFundingResponse?> {
-        val localVariableConfig = getVaultMarketIndexFeedFundingRequestConfig(slug = slug)
+    fun getVaultMarketIndexFeedFundingWithHttpInfo(slug: kotlin.String, premiumBps: java.math.BigDecimal, interestBps: java.math.BigDecimal? = null) : ApiResponse<GetVaultMarketIndexFeedFundingResponse?> {
+        val localVariableConfig = getVaultMarketIndexFeedFundingRequestConfig(slug = slug, premiumBps = premiumBps, interestBps = interestBps)
 
         return request<Unit, GetVaultMarketIndexFeedFundingResponse>(
             localVariableConfig
@@ -23027,11 +23312,19 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation getVaultMarketIndexFeedFunding
     *
     * @param slug  
+    * @param premiumBps  
+    * @param interestBps  (optional)
     * @return RequestConfig
     */
-    fun getVaultMarketIndexFeedFundingRequestConfig(slug: kotlin.String) : RequestConfig<Unit> {
+    fun getVaultMarketIndexFeedFundingRequestConfig(slug: kotlin.String, premiumBps: java.math.BigDecimal, interestBps: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("premiumBps", listOf(premiumBps.toString()))
+                if (interestBps != null) {
+                    put("interestBps", listOf(interestBps.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -23048,6 +23341,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
     * 
     * @param slug  
+    * @param days  (optional)
     * @return GetVaultMarketIndexFeedSettlementResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -23057,8 +23351,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getVaultMarketIndexFeedSettlement(slug: kotlin.String) : GetVaultMarketIndexFeedSettlementResponse {
-        val localVarResponse = getVaultMarketIndexFeedSettlementWithHttpInfo(slug = slug)
+    fun getVaultMarketIndexFeedSettlement(slug: kotlin.String, days: java.math.BigDecimal? = null) : GetVaultMarketIndexFeedSettlementResponse {
+        val localVarResponse = getVaultMarketIndexFeedSettlementWithHttpInfo(slug = slug, days = days)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketIndexFeedSettlementResponse
@@ -23079,14 +23373,15 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * The frozen 7-day TWAP settlement series for a licensed index (written once a day, never restated), with the closes behind each value. Signed like the feed.
     * 
     * @param slug  
+    * @param days  (optional)
     * @return ApiResponse<GetVaultMarketIndexFeedSettlementResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getVaultMarketIndexFeedSettlementWithHttpInfo(slug: kotlin.String) : ApiResponse<GetVaultMarketIndexFeedSettlementResponse?> {
-        val localVariableConfig = getVaultMarketIndexFeedSettlementRequestConfig(slug = slug)
+    fun getVaultMarketIndexFeedSettlementWithHttpInfo(slug: kotlin.String, days: java.math.BigDecimal? = null) : ApiResponse<GetVaultMarketIndexFeedSettlementResponse?> {
+        val localVariableConfig = getVaultMarketIndexFeedSettlementRequestConfig(slug = slug, days = days)
 
         return request<Unit, GetVaultMarketIndexFeedSettlementResponse>(
             localVariableConfig
@@ -23097,11 +23392,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation getVaultMarketIndexFeedSettlement
     *
     * @param slug  
+    * @param days  (optional)
     * @return RequestConfig
     */
-    fun getVaultMarketIndexFeedSettlementRequestConfig(slug: kotlin.String) : RequestConfig<Unit> {
+    fun getVaultMarketIndexFeedSettlementRequestConfig(slug: kotlin.String, days: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (days != null) {
+                    put("days", listOf(days.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -28652,6 +28953,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * A server-sent event stream for up to 50 markets (&#x60;markets&#x60;&#x3D;id,id): &#x60;ready&#x60;, then &#x60;pm_depth&#x60;, &#x60;pm_trades&#x60;, &#x60;pm_probability&#x60;, &#x60;pm_status&#x60; and &#x60;pm_settlement&#x60;, each carrying its marketId.
     * 
+    * @param markets  
     * @return kotlin.String
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -28661,8 +28963,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getVaultMarketPredictionStream() : kotlin.String {
-        val localVarResponse = getVaultMarketPredictionStreamWithHttpInfo()
+    fun getVaultMarketPredictionStream(markets: kotlin.String) : kotlin.String {
+        val localVarResponse = getVaultMarketPredictionStreamWithHttpInfo(markets = markets)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.String
@@ -28682,14 +28984,15 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * A server-sent event stream for up to 50 markets (&#x60;markets&#x60;&#x3D;id,id): &#x60;ready&#x60;, then &#x60;pm_depth&#x60;, &#x60;pm_trades&#x60;, &#x60;pm_probability&#x60;, &#x60;pm_status&#x60; and &#x60;pm_settlement&#x60;, each carrying its marketId.
     * 
+    * @param markets  
     * @return ApiResponse<kotlin.String?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getVaultMarketPredictionStreamWithHttpInfo() : ApiResponse<kotlin.String?> {
-        val localVariableConfig = getVaultMarketPredictionStreamRequestConfig()
+    fun getVaultMarketPredictionStreamWithHttpInfo(markets: kotlin.String) : ApiResponse<kotlin.String?> {
+        val localVariableConfig = getVaultMarketPredictionStreamRequestConfig(markets = markets)
 
         return request<Unit, kotlin.String>(
             localVariableConfig
@@ -28699,11 +29002,15 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation getVaultMarketPredictionStream
     *
+    * @param markets  
     * @return RequestConfig
     */
-    fun getVaultMarketPredictionStreamRequestConfig() : RequestConfig<Unit> {
+    fun getVaultMarketPredictionStreamRequestConfig(markets: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("markets", listOf(markets.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -29261,6 +29568,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * A long-lived text/event-stream for a book key: &#x60;snapshot&#x60; first, then &#x60;depth&#x60;, &#x60;trades&#x60;, &#x60;mark&#x60; and &#x60;halt&#x60; events as they change.
     * 
+    * @param bookKey  
     * @return kotlin.String
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -29270,8 +29578,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getVaultMarketProStream() : kotlin.String {
-        val localVarResponse = getVaultMarketProStreamWithHttpInfo()
+    fun getVaultMarketProStream(bookKey: kotlin.String) : kotlin.String {
+        val localVarResponse = getVaultMarketProStreamWithHttpInfo(bookKey = bookKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.String
@@ -29291,14 +29599,15 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * A long-lived text/event-stream for a book key: &#x60;snapshot&#x60; first, then &#x60;depth&#x60;, &#x60;trades&#x60;, &#x60;mark&#x60; and &#x60;halt&#x60; events as they change.
     * 
+    * @param bookKey  
     * @return ApiResponse<kotlin.String?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getVaultMarketProStreamWithHttpInfo() : ApiResponse<kotlin.String?> {
-        val localVariableConfig = getVaultMarketProStreamRequestConfig()
+    fun getVaultMarketProStreamWithHttpInfo(bookKey: kotlin.String) : ApiResponse<kotlin.String?> {
+        val localVariableConfig = getVaultMarketProStreamRequestConfig(bookKey = bookKey)
 
         return request<Unit, kotlin.String>(
             localVariableConfig
@@ -29308,11 +29617,15 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation getVaultMarketProStream
     *
+    * @param bookKey  
     * @return RequestConfig
     */
-    fun getVaultMarketProStreamRequestConfig() : RequestConfig<Unit> {
+    fun getVaultMarketProStreamRequestConfig(bookKey: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("bookKey", listOf(bookKey.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -36003,8 +36316,18 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
+     * enum for parameter live
+     */
+     enum class Live_listVaultMarketGradeToVault(val value: kotlin.String) {
+         @Json(name = "0") _0("0"),
+         @Json(name = "1") _1("1"),
+         ;
+     }
+
+    /**
     * Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
     * 
+    * @param live  (optional)
     * @return ListVaultMarketGradeToVaultResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -36014,8 +36337,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listVaultMarketGradeToVault() : ListVaultMarketGradeToVaultResponse {
-        val localVarResponse = listVaultMarketGradeToVaultWithHttpInfo()
+    fun listVaultMarketGradeToVault(live: Live_listVaultMarketGradeToVault? = null) : ListVaultMarketGradeToVaultResponse {
+        val localVarResponse = listVaultMarketGradeToVaultWithHttpInfo(live = live)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketGradeToVaultResponse
@@ -36035,14 +36358,15 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Your Grade to Vault flows, newest first, each brought up to date: its step, the grading submission, the unit, the grade, the market for it, and the ask once listed. &#x60;live&#x3D;1&#x60; for those still going.
     * 
+    * @param live  (optional)
     * @return ApiResponse<ListVaultMarketGradeToVaultResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listVaultMarketGradeToVaultWithHttpInfo() : ApiResponse<ListVaultMarketGradeToVaultResponse?> {
-        val localVariableConfig = listVaultMarketGradeToVaultRequestConfig()
+    fun listVaultMarketGradeToVaultWithHttpInfo(live: Live_listVaultMarketGradeToVault? = null) : ApiResponse<ListVaultMarketGradeToVaultResponse?> {
+        val localVariableConfig = listVaultMarketGradeToVaultRequestConfig(live = live)
 
         return request<Unit, ListVaultMarketGradeToVaultResponse>(
             localVariableConfig
@@ -36052,11 +36376,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation listVaultMarketGradeToVault
     *
+    * @param live  (optional)
     * @return RequestConfig
     */
-    fun listVaultMarketGradeToVaultRequestConfig() : RequestConfig<Unit> {
+    fun listVaultMarketGradeToVaultRequestConfig(live: Live_listVaultMarketGradeToVault? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (live != null) {
+                    put("live", listOf(live.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -36197,6 +36527,73 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/vault-markets/hall/lenders",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (&#x60;valueCents&#x60;, &#x60;valueSource&#x60;), the Crossly listing of its inventory item (&#x60;platformListingId&#x60;, &#x60;listingId&#x60;, &#x60;priceCents&#x60;) and, when it cannot go on the block yet, why (&#x60;blocked&#x60;: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup &#x60;fromVault&#x60;, or POST /api/v1/live-streams/next/lineup.
+    * 
+    * @return ListVaultMarketHoldingSellSourcesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listVaultMarketHoldingSellSources() : ListVaultMarketHoldingSellSourcesResponse {
+        val localVarResponse = listVaultMarketHoldingSellSourcesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketHoldingSellSourcesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your vault holdings a live show or a drop can sell straight from the vault: each unit with what it is worth (&#x60;valueCents&#x60;, &#x60;valueSource&#x60;), the Crossly listing of its inventory item (&#x60;platformListingId&#x60;, &#x60;listingId&#x60;, &#x60;priceCents&#x60;) and, when it cannot go on the block yet, why (&#x60;blocked&#x60;: not_sent_in | not_on_shelf | no_crossly_listing). Put one in a lineup with PUT /api/v1/live-streams/:id/lineup &#x60;fromVault&#x60;, or POST /api/v1/live-streams/next/lineup.
+    * 
+    * @return ApiResponse<ListVaultMarketHoldingSellSourcesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listVaultMarketHoldingSellSourcesWithHttpInfo() : ApiResponse<ListVaultMarketHoldingSellSourcesResponse?> {
+        val localVariableConfig = listVaultMarketHoldingSellSourcesRequestConfig()
+
+        return request<Unit, ListVaultMarketHoldingSellSourcesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listVaultMarketHoldingSellSources
+    *
+    * @return RequestConfig
+    */
+    fun listVaultMarketHoldingSellSourcesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/vault-markets/holdings/sell-sources",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -39575,8 +39972,22 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
+     * enum for parameter service
+     */
+     enum class Service_listVaultMarketPartnerFinder(val value: kotlin.String) {
+         @Json(name = "consignment") CONSIGNMENT("consignment"),
+         @Json(name = "photography") PHOTOGRAPHY("photography"),
+         @Json(name = "authentication") AUTHENTICATION("authentication"),
+         @Json(name = "walk_in") WALK_IN("walk_in"),
+         @Json(name = "grading_prep") GRADING_PREP("grading_prep"),
+         ;
+     }
+
+    /**
     * Vault drop-off partners near a &#x60;postalCode&#x60;, optionally offering a &#x60;service&#x60;: address, hours and services.
     * 
+    * @param postalCode  (optional)
+    * @param service  (optional)
     * @return ListVaultMarketPartnerFinderResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -39586,8 +39997,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listVaultMarketPartnerFinder() : ListVaultMarketPartnerFinderResponse {
-        val localVarResponse = listVaultMarketPartnerFinderWithHttpInfo()
+    fun listVaultMarketPartnerFinder(postalCode: kotlin.String? = null, service: Service_listVaultMarketPartnerFinder? = null) : ListVaultMarketPartnerFinderResponse {
+        val localVarResponse = listVaultMarketPartnerFinderWithHttpInfo(postalCode = postalCode, service = service)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketPartnerFinderResponse
@@ -39607,14 +40018,16 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Vault drop-off partners near a &#x60;postalCode&#x60;, optionally offering a &#x60;service&#x60;: address, hours and services.
     * 
+    * @param postalCode  (optional)
+    * @param service  (optional)
     * @return ApiResponse<ListVaultMarketPartnerFinderResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listVaultMarketPartnerFinderWithHttpInfo() : ApiResponse<ListVaultMarketPartnerFinderResponse?> {
-        val localVariableConfig = listVaultMarketPartnerFinderRequestConfig()
+    fun listVaultMarketPartnerFinderWithHttpInfo(postalCode: kotlin.String? = null, service: Service_listVaultMarketPartnerFinder? = null) : ApiResponse<ListVaultMarketPartnerFinderResponse?> {
+        val localVariableConfig = listVaultMarketPartnerFinderRequestConfig(postalCode = postalCode, service = service)
 
         return request<Unit, ListVaultMarketPartnerFinderResponse>(
             localVariableConfig
@@ -39624,11 +40037,21 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation listVaultMarketPartnerFinder
     *
+    * @param postalCode  (optional)
+    * @param service  (optional)
     * @return RequestConfig
     */
-    fun listVaultMarketPartnerFinderRequestConfig() : RequestConfig<Unit> {
+    fun listVaultMarketPartnerFinderRequestConfig(postalCode: kotlin.String? = null, service: Service_listVaultMarketPartnerFinder? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (postalCode != null) {
+                    put("postalCode", listOf(postalCode.toString()))
+                }
+                if (service != null) {
+                    put("service", listOf(service.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -43018,6 +43441,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * What each item&#39;s declared value starts at, by your insurance rule (market, cost or price). &#x60;inventoryItemIds&#x60; comma-separated.
     * 
+    * @param inventoryItemIds  (optional)
     * @return ListVaultMarketSupplyDeclaredValuesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -43027,8 +43451,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listVaultMarketSupplyDeclaredValues() : ListVaultMarketSupplyDeclaredValuesResponse {
-        val localVarResponse = listVaultMarketSupplyDeclaredValuesWithHttpInfo()
+    fun listVaultMarketSupplyDeclaredValues(inventoryItemIds: kotlin.String? = null) : ListVaultMarketSupplyDeclaredValuesResponse {
+        val localVarResponse = listVaultMarketSupplyDeclaredValuesWithHttpInfo(inventoryItemIds = inventoryItemIds)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketSupplyDeclaredValuesResponse
@@ -43048,14 +43472,15 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * What each item&#39;s declared value starts at, by your insurance rule (market, cost or price). &#x60;inventoryItemIds&#x60; comma-separated.
     * 
+    * @param inventoryItemIds  (optional)
     * @return ApiResponse<ListVaultMarketSupplyDeclaredValuesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listVaultMarketSupplyDeclaredValuesWithHttpInfo() : ApiResponse<ListVaultMarketSupplyDeclaredValuesResponse?> {
-        val localVariableConfig = listVaultMarketSupplyDeclaredValuesRequestConfig()
+    fun listVaultMarketSupplyDeclaredValuesWithHttpInfo(inventoryItemIds: kotlin.String? = null) : ApiResponse<ListVaultMarketSupplyDeclaredValuesResponse?> {
+        val localVariableConfig = listVaultMarketSupplyDeclaredValuesRequestConfig(inventoryItemIds = inventoryItemIds)
 
         return request<Unit, ListVaultMarketSupplyDeclaredValuesResponse>(
             localVariableConfig
@@ -43065,11 +43490,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation listVaultMarketSupplyDeclaredValues
     *
+    * @param inventoryItemIds  (optional)
     * @return RequestConfig
     */
-    fun listVaultMarketSupplyDeclaredValuesRequestConfig() : RequestConfig<Unit> {
+    fun listVaultMarketSupplyDeclaredValuesRequestConfig(inventoryItemIds: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (inventoryItemIds != null) {
+                    put("inventoryItemIds", listOf(inventoryItemIds.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -43085,6 +43516,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Your units sent to the vault, newest first, each with its state and its key&#39;s Instant Exit line (\&quot;Instant Exit now: $X (N% of mark)\&quot; or \&quot;No market yet\&quot;). Filter with &#x60;inventoryItemIds&#x60; (comma-separated).
     * 
+    * @param inventoryItemIds  (optional)
     * @return ListVaultMarketSupplyDepositsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -43094,8 +43526,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listVaultMarketSupplyDeposits() : ListVaultMarketSupplyDepositsResponse {
-        val localVarResponse = listVaultMarketSupplyDepositsWithHttpInfo()
+    fun listVaultMarketSupplyDeposits(inventoryItemIds: kotlin.String? = null) : ListVaultMarketSupplyDepositsResponse {
+        val localVarResponse = listVaultMarketSupplyDepositsWithHttpInfo(inventoryItemIds = inventoryItemIds)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketSupplyDepositsResponse
@@ -43115,14 +43547,15 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Your units sent to the vault, newest first, each with its state and its key&#39;s Instant Exit line (\&quot;Instant Exit now: $X (N% of mark)\&quot; or \&quot;No market yet\&quot;). Filter with &#x60;inventoryItemIds&#x60; (comma-separated).
     * 
+    * @param inventoryItemIds  (optional)
     * @return ApiResponse<ListVaultMarketSupplyDepositsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listVaultMarketSupplyDepositsWithHttpInfo() : ApiResponse<ListVaultMarketSupplyDepositsResponse?> {
-        val localVariableConfig = listVaultMarketSupplyDepositsRequestConfig()
+    fun listVaultMarketSupplyDepositsWithHttpInfo(inventoryItemIds: kotlin.String? = null) : ApiResponse<ListVaultMarketSupplyDepositsResponse?> {
+        val localVariableConfig = listVaultMarketSupplyDepositsRequestConfig(inventoryItemIds = inventoryItemIds)
 
         return request<Unit, ListVaultMarketSupplyDepositsResponse>(
             localVariableConfig
@@ -43132,11 +43565,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation listVaultMarketSupplyDeposits
     *
+    * @param inventoryItemIds  (optional)
     * @return RequestConfig
     */
-    fun listVaultMarketSupplyDepositsRequestConfig() : RequestConfig<Unit> {
+    fun listVaultMarketSupplyDepositsRequestConfig(inventoryItemIds: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (inventoryItemIds != null) {
+                    put("inventoryItemIds", listOf(inventoryItemIds.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -43152,6 +43591,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Can these inventory items (&#x60;inventoryItemIds&#x60;, comma-separated, or every item linked to &#x60;listingId&#x60;) be sent to the vault now? Each says why not.
     * 
+    * @param inventoryItemIds  (optional)
+    * @param listingId  (optional)
     * @return ListVaultMarketSupplyEligibilityResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -43161,8 +43602,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listVaultMarketSupplyEligibility() : ListVaultMarketSupplyEligibilityResponse {
-        val localVarResponse = listVaultMarketSupplyEligibilityWithHttpInfo()
+    fun listVaultMarketSupplyEligibility(inventoryItemIds: kotlin.String? = null, listingId: kotlin.String? = null) : ListVaultMarketSupplyEligibilityResponse {
+        val localVarResponse = listVaultMarketSupplyEligibilityWithHttpInfo(inventoryItemIds = inventoryItemIds, listingId = listingId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketSupplyEligibilityResponse
@@ -43182,14 +43623,16 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Can these inventory items (&#x60;inventoryItemIds&#x60;, comma-separated, or every item linked to &#x60;listingId&#x60;) be sent to the vault now? Each says why not.
     * 
+    * @param inventoryItemIds  (optional)
+    * @param listingId  (optional)
     * @return ApiResponse<ListVaultMarketSupplyEligibilityResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listVaultMarketSupplyEligibilityWithHttpInfo() : ApiResponse<ListVaultMarketSupplyEligibilityResponse?> {
-        val localVariableConfig = listVaultMarketSupplyEligibilityRequestConfig()
+    fun listVaultMarketSupplyEligibilityWithHttpInfo(inventoryItemIds: kotlin.String? = null, listingId: kotlin.String? = null) : ApiResponse<ListVaultMarketSupplyEligibilityResponse?> {
+        val localVariableConfig = listVaultMarketSupplyEligibilityRequestConfig(inventoryItemIds = inventoryItemIds, listingId = listingId)
 
         return request<Unit, ListVaultMarketSupplyEligibilityResponse>(
             localVariableConfig
@@ -43199,11 +43642,21 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation listVaultMarketSupplyEligibility
     *
+    * @param inventoryItemIds  (optional)
+    * @param listingId  (optional)
     * @return RequestConfig
     */
-    fun listVaultMarketSupplyEligibilityRequestConfig() : RequestConfig<Unit> {
+    fun listVaultMarketSupplyEligibilityRequestConfig(inventoryItemIds: kotlin.String? = null, listingId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (inventoryItemIds != null) {
+                    put("inventoryItemIds", listOf(inventoryItemIds.toString()))
+                }
+                if (listingId != null) {
+                    put("listingId", listOf(listingId.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -44157,6 +44610,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Set up or change Auto-buy with payouts: &#x60;shareBps&#x60; (1–50%) and the whole want list in order, each with an optional &#x60;maxPriceCents&#x60; (fee included).
     * 
+    * @param updateVaultMarketAutoBuyRequest  
     * @return UpdateVaultMarketAutoBuyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -44166,8 +44620,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateVaultMarketAutoBuy() : UpdateVaultMarketAutoBuyResponse {
-        val localVarResponse = updateVaultMarketAutoBuyWithHttpInfo()
+    fun updateVaultMarketAutoBuy(updateVaultMarketAutoBuyRequest: UpdateVaultMarketAutoBuyRequest) : UpdateVaultMarketAutoBuyResponse {
+        val localVarResponse = updateVaultMarketAutoBuyWithHttpInfo(updateVaultMarketAutoBuyRequest = updateVaultMarketAutoBuyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateVaultMarketAutoBuyResponse
@@ -44187,16 +44641,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Set up or change Auto-buy with payouts: &#x60;shareBps&#x60; (1–50%) and the whole want list in order, each with an optional &#x60;maxPriceCents&#x60; (fee included).
     * 
+    * @param updateVaultMarketAutoBuyRequest  
     * @return ApiResponse<UpdateVaultMarketAutoBuyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateVaultMarketAutoBuyWithHttpInfo() : ApiResponse<UpdateVaultMarketAutoBuyResponse?> {
-        val localVariableConfig = updateVaultMarketAutoBuyRequestConfig()
+    fun updateVaultMarketAutoBuyWithHttpInfo(updateVaultMarketAutoBuyRequest: UpdateVaultMarketAutoBuyRequest) : ApiResponse<UpdateVaultMarketAutoBuyResponse?> {
+        val localVariableConfig = updateVaultMarketAutoBuyRequestConfig(updateVaultMarketAutoBuyRequest = updateVaultMarketAutoBuyRequest)
 
-        return request<Unit, UpdateVaultMarketAutoBuyResponse>(
+        return request<UpdateVaultMarketAutoBuyRequest, UpdateVaultMarketAutoBuyResponse>(
             localVariableConfig
         )
     }
@@ -44204,12 +44659,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation updateVaultMarketAutoBuy
     *
+    * @param updateVaultMarketAutoBuyRequest  
     * @return RequestConfig
     */
-    fun updateVaultMarketAutoBuyRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateVaultMarketAutoBuyRequestConfig(updateVaultMarketAutoBuyRequest: UpdateVaultMarketAutoBuyRequest) : RequestConfig<UpdateVaultMarketAutoBuyRequest> {
+        val localVariableBody = updateVaultMarketAutoBuyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -44225,6 +44682,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Post-trade allocation: set or replace the plan for a buy you placed for one of the entity&#39;s sub-accounts (that sub-account leads). Refused once any share has moved.
     * 
     * @param orderId  
+    * @param updateVaultMarketBlockAllocationRequest  
     * @return ListVaultMarketBlocksItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -44234,8 +44692,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateVaultMarketBlockAllocation(orderId: kotlin.String) : ListVaultMarketBlocksItem {
-        val localVarResponse = updateVaultMarketBlockAllocationWithHttpInfo(orderId = orderId)
+    fun updateVaultMarketBlockAllocation(orderId: kotlin.String, updateVaultMarketBlockAllocationRequest: UpdateVaultMarketBlockAllocationRequest) : ListVaultMarketBlocksItem {
+        val localVarResponse = updateVaultMarketBlockAllocationWithHttpInfo(orderId = orderId, updateVaultMarketBlockAllocationRequest = updateVaultMarketBlockAllocationRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketBlocksItem
@@ -44256,16 +44714,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Post-trade allocation: set or replace the plan for a buy you placed for one of the entity&#39;s sub-accounts (that sub-account leads). Refused once any share has moved.
     * 
     * @param orderId  
+    * @param updateVaultMarketBlockAllocationRequest  
     * @return ApiResponse<ListVaultMarketBlocksItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateVaultMarketBlockAllocationWithHttpInfo(orderId: kotlin.String) : ApiResponse<ListVaultMarketBlocksItem?> {
-        val localVariableConfig = updateVaultMarketBlockAllocationRequestConfig(orderId = orderId)
+    fun updateVaultMarketBlockAllocationWithHttpInfo(orderId: kotlin.String, updateVaultMarketBlockAllocationRequest: UpdateVaultMarketBlockAllocationRequest) : ApiResponse<ListVaultMarketBlocksItem?> {
+        val localVariableConfig = updateVaultMarketBlockAllocationRequestConfig(orderId = orderId, updateVaultMarketBlockAllocationRequest = updateVaultMarketBlockAllocationRequest)
 
-        return request<Unit, ListVaultMarketBlocksItem>(
+        return request<UpdateVaultMarketBlockAllocationRequest, ListVaultMarketBlocksItem>(
             localVariableConfig
         )
     }
@@ -44274,12 +44733,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation updateVaultMarketBlockAllocation
     *
     * @param orderId  
+    * @param updateVaultMarketBlockAllocationRequest  
     * @return RequestConfig
     */
-    fun updateVaultMarketBlockAllocationRequestConfig(orderId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateVaultMarketBlockAllocationRequestConfig(orderId: kotlin.String, updateVaultMarketBlockAllocationRequest: UpdateVaultMarketBlockAllocationRequest) : RequestConfig<UpdateVaultMarketBlockAllocationRequest> {
+        val localVariableBody = updateVaultMarketBlockAllocationRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -44500,6 +44961,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * 
     * @param id  
     * @param memberId  
+    * @param updateVaultMarketEntityMemberRequest  (optional)
     * @return GetVaultMarketEntityByIdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -44509,8 +44971,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateVaultMarketEntityMember(id: kotlin.String, memberId: kotlin.String) : GetVaultMarketEntityByIdResponse {
-        val localVarResponse = updateVaultMarketEntityMemberWithHttpInfo(id = id, memberId = memberId)
+    fun updateVaultMarketEntityMember(id: kotlin.String, memberId: kotlin.String, updateVaultMarketEntityMemberRequest: UpdateVaultMarketEntityMemberRequest? = null) : GetVaultMarketEntityByIdResponse {
+        val localVarResponse = updateVaultMarketEntityMemberWithHttpInfo(id = id, memberId = memberId, updateVaultMarketEntityMemberRequest = updateVaultMarketEntityMemberRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketEntityByIdResponse
@@ -44532,16 +44994,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * 
     * @param id  
     * @param memberId  
+    * @param updateVaultMarketEntityMemberRequest  (optional)
     * @return ApiResponse<GetVaultMarketEntityByIdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateVaultMarketEntityMemberWithHttpInfo(id: kotlin.String, memberId: kotlin.String) : ApiResponse<GetVaultMarketEntityByIdResponse?> {
-        val localVariableConfig = updateVaultMarketEntityMemberRequestConfig(id = id, memberId = memberId)
+    fun updateVaultMarketEntityMemberWithHttpInfo(id: kotlin.String, memberId: kotlin.String, updateVaultMarketEntityMemberRequest: UpdateVaultMarketEntityMemberRequest? = null) : ApiResponse<GetVaultMarketEntityByIdResponse?> {
+        val localVariableConfig = updateVaultMarketEntityMemberRequestConfig(id = id, memberId = memberId, updateVaultMarketEntityMemberRequest = updateVaultMarketEntityMemberRequest)
 
-        return request<Unit, GetVaultMarketEntityByIdResponse>(
+        return request<UpdateVaultMarketEntityMemberRequest, GetVaultMarketEntityByIdResponse>(
             localVariableConfig
         )
     }
@@ -44551,12 +45014,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     *
     * @param id  
     * @param memberId  
+    * @param updateVaultMarketEntityMemberRequest  (optional)
     * @return RequestConfig
     */
-    fun updateVaultMarketEntityMemberRequestConfig(id: kotlin.String, memberId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateVaultMarketEntityMemberRequestConfig(id: kotlin.String, memberId: kotlin.String, updateVaultMarketEntityMemberRequest: UpdateVaultMarketEntityMemberRequest? = null) : RequestConfig<UpdateVaultMarketEntityMemberRequest> {
+        val localVariableBody = updateVaultMarketEntityMemberRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -44573,6 +45038,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * 
     * @param id  
     * @param subId  
+    * @param updateVaultMarketEntitySubaccountLimitRequest  
     * @return GetVaultMarketEntityByIdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -44582,8 +45048,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateVaultMarketEntitySubaccountLimit(id: kotlin.String, subId: kotlin.String) : GetVaultMarketEntityByIdResponse {
-        val localVarResponse = updateVaultMarketEntitySubaccountLimitWithHttpInfo(id = id, subId = subId)
+    fun updateVaultMarketEntitySubaccountLimit(id: kotlin.String, subId: kotlin.String, updateVaultMarketEntitySubaccountLimitRequest: UpdateVaultMarketEntitySubaccountLimitRequest) : GetVaultMarketEntityByIdResponse {
+        val localVarResponse = updateVaultMarketEntitySubaccountLimitWithHttpInfo(id = id, subId = subId, updateVaultMarketEntitySubaccountLimitRequest = updateVaultMarketEntitySubaccountLimitRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketEntityByIdResponse
@@ -44605,16 +45071,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * 
     * @param id  
     * @param subId  
+    * @param updateVaultMarketEntitySubaccountLimitRequest  
     * @return ApiResponse<GetVaultMarketEntityByIdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateVaultMarketEntitySubaccountLimitWithHttpInfo(id: kotlin.String, subId: kotlin.String) : ApiResponse<GetVaultMarketEntityByIdResponse?> {
-        val localVariableConfig = updateVaultMarketEntitySubaccountLimitRequestConfig(id = id, subId = subId)
+    fun updateVaultMarketEntitySubaccountLimitWithHttpInfo(id: kotlin.String, subId: kotlin.String, updateVaultMarketEntitySubaccountLimitRequest: UpdateVaultMarketEntitySubaccountLimitRequest) : ApiResponse<GetVaultMarketEntityByIdResponse?> {
+        val localVariableConfig = updateVaultMarketEntitySubaccountLimitRequestConfig(id = id, subId = subId, updateVaultMarketEntitySubaccountLimitRequest = updateVaultMarketEntitySubaccountLimitRequest)
 
-        return request<Unit, GetVaultMarketEntityByIdResponse>(
+        return request<UpdateVaultMarketEntitySubaccountLimitRequest, GetVaultMarketEntityByIdResponse>(
             localVariableConfig
         )
     }
@@ -44624,12 +45091,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     *
     * @param id  
     * @param subId  
+    * @param updateVaultMarketEntitySubaccountLimitRequest  
     * @return RequestConfig
     */
-    fun updateVaultMarketEntitySubaccountLimitRequestConfig(id: kotlin.String, subId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateVaultMarketEntitySubaccountLimitRequestConfig(id: kotlin.String, subId: kotlin.String, updateVaultMarketEntitySubaccountLimitRequest: UpdateVaultMarketEntitySubaccountLimitRequest) : RequestConfig<UpdateVaultMarketEntitySubaccountLimitRequest> {
+        val localVariableBody = updateVaultMarketEntitySubaccountLimitRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -44645,6 +45114,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Admin: elect USD for the entity (&#x60;usdOnly&#x60;). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
     * 
     * @param id  
+    * @param updateVaultMarketEntityUsdElectionRequest  
     * @return GetVaultMarketEntityByIdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -44654,8 +45124,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateVaultMarketEntityUsdElection(id: kotlin.String) : GetVaultMarketEntityByIdResponse {
-        val localVarResponse = updateVaultMarketEntityUsdElectionWithHttpInfo(id = id)
+    fun updateVaultMarketEntityUsdElection(id: kotlin.String, updateVaultMarketEntityUsdElectionRequest: UpdateVaultMarketEntityUsdElectionRequest) : GetVaultMarketEntityByIdResponse {
+        val localVarResponse = updateVaultMarketEntityUsdElectionWithHttpInfo(id = id, updateVaultMarketEntityUsdElectionRequest = updateVaultMarketEntityUsdElectionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketEntityByIdResponse
@@ -44676,16 +45146,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Admin: elect USD for the entity (&#x60;usdOnly&#x60;). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
     * 
     * @param id  
+    * @param updateVaultMarketEntityUsdElectionRequest  
     * @return ApiResponse<GetVaultMarketEntityByIdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateVaultMarketEntityUsdElectionWithHttpInfo(id: kotlin.String) : ApiResponse<GetVaultMarketEntityByIdResponse?> {
-        val localVariableConfig = updateVaultMarketEntityUsdElectionRequestConfig(id = id)
+    fun updateVaultMarketEntityUsdElectionWithHttpInfo(id: kotlin.String, updateVaultMarketEntityUsdElectionRequest: UpdateVaultMarketEntityUsdElectionRequest) : ApiResponse<GetVaultMarketEntityByIdResponse?> {
+        val localVariableConfig = updateVaultMarketEntityUsdElectionRequestConfig(id = id, updateVaultMarketEntityUsdElectionRequest = updateVaultMarketEntityUsdElectionRequest)
 
-        return request<Unit, GetVaultMarketEntityByIdResponse>(
+        return request<UpdateVaultMarketEntityUsdElectionRequest, GetVaultMarketEntityByIdResponse>(
             localVariableConfig
         )
     }
@@ -44694,12 +45165,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation updateVaultMarketEntityUsdElection
     *
     * @param id  
+    * @param updateVaultMarketEntityUsdElectionRequest  
     * @return RequestConfig
     */
-    fun updateVaultMarketEntityUsdElectionRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateVaultMarketEntityUsdElectionRequestConfig(id: kotlin.String, updateVaultMarketEntityUsdElectionRequest: UpdateVaultMarketEntityUsdElectionRequest) : RequestConfig<UpdateVaultMarketEntityUsdElectionRequest> {
+        val localVariableBody = updateVaultMarketEntityUsdElectionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -44989,6 +45462,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Set which unit a sale of this item ships first: &#x60;vault_first&#x60;, &#x60;warehouse_first&#x60; or &#x60;cheapest&#x60; (to ship); null &#x3D; your default. Quantities stay the same on every channel: only who ships changes.
     * 
     * @param inventoryItemId  
+    * @param updateVaultMarketItemSellFromRequest  
     * @return GetVaultMarketItemLocationResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -44998,8 +45472,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateVaultMarketItemSellFrom(inventoryItemId: kotlin.String) : GetVaultMarketItemLocationResponse {
-        val localVarResponse = updateVaultMarketItemSellFromWithHttpInfo(inventoryItemId = inventoryItemId)
+    fun updateVaultMarketItemSellFrom(inventoryItemId: kotlin.String, updateVaultMarketItemSellFromRequest: UpdateVaultMarketItemSellFromRequest) : GetVaultMarketItemLocationResponse {
+        val localVarResponse = updateVaultMarketItemSellFromWithHttpInfo(inventoryItemId = inventoryItemId, updateVaultMarketItemSellFromRequest = updateVaultMarketItemSellFromRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketItemLocationResponse
@@ -45020,16 +45494,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Set which unit a sale of this item ships first: &#x60;vault_first&#x60;, &#x60;warehouse_first&#x60; or &#x60;cheapest&#x60; (to ship); null &#x3D; your default. Quantities stay the same on every channel: only who ships changes.
     * 
     * @param inventoryItemId  
+    * @param updateVaultMarketItemSellFromRequest  
     * @return ApiResponse<GetVaultMarketItemLocationResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateVaultMarketItemSellFromWithHttpInfo(inventoryItemId: kotlin.String) : ApiResponse<GetVaultMarketItemLocationResponse?> {
-        val localVariableConfig = updateVaultMarketItemSellFromRequestConfig(inventoryItemId = inventoryItemId)
+    fun updateVaultMarketItemSellFromWithHttpInfo(inventoryItemId: kotlin.String, updateVaultMarketItemSellFromRequest: UpdateVaultMarketItemSellFromRequest) : ApiResponse<GetVaultMarketItemLocationResponse?> {
+        val localVariableConfig = updateVaultMarketItemSellFromRequestConfig(inventoryItemId = inventoryItemId, updateVaultMarketItemSellFromRequest = updateVaultMarketItemSellFromRequest)
 
-        return request<Unit, GetVaultMarketItemLocationResponse>(
+        return request<UpdateVaultMarketItemSellFromRequest, GetVaultMarketItemLocationResponse>(
             localVariableConfig
         )
     }
@@ -45038,12 +45513,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation updateVaultMarketItemSellFrom
     *
     * @param inventoryItemId  
+    * @param updateVaultMarketItemSellFromRequest  
     * @return RequestConfig
     */
-    fun updateVaultMarketItemSellFromRequestConfig(inventoryItemId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateVaultMarketItemSellFromRequestConfig(inventoryItemId: kotlin.String, updateVaultMarketItemSellFromRequest: UpdateVaultMarketItemSellFromRequest) : RequestConfig<UpdateVaultMarketItemSellFromRequest> {
+        val localVariableBody = updateVaultMarketItemSellFromRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -45460,6 +45937,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Your drop-off partnership&#39;s finder profile: postal code, opening hours, services and whether you are listed.
     * 
+    * @param updateVaultMarketPartnerMeRequest  (optional)
     * @return UpdateVaultMarketPartnerMeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -45469,8 +45947,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateVaultMarketPartnerMe() : UpdateVaultMarketPartnerMeResponse {
-        val localVarResponse = updateVaultMarketPartnerMeWithHttpInfo()
+    fun updateVaultMarketPartnerMe(updateVaultMarketPartnerMeRequest: UpdateVaultMarketPartnerMeRequest? = null) : UpdateVaultMarketPartnerMeResponse {
+        val localVarResponse = updateVaultMarketPartnerMeWithHttpInfo(updateVaultMarketPartnerMeRequest = updateVaultMarketPartnerMeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateVaultMarketPartnerMeResponse
@@ -45490,16 +45968,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Your drop-off partnership&#39;s finder profile: postal code, opening hours, services and whether you are listed.
     * 
+    * @param updateVaultMarketPartnerMeRequest  (optional)
     * @return ApiResponse<UpdateVaultMarketPartnerMeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateVaultMarketPartnerMeWithHttpInfo() : ApiResponse<UpdateVaultMarketPartnerMeResponse?> {
-        val localVariableConfig = updateVaultMarketPartnerMeRequestConfig()
+    fun updateVaultMarketPartnerMeWithHttpInfo(updateVaultMarketPartnerMeRequest: UpdateVaultMarketPartnerMeRequest? = null) : ApiResponse<UpdateVaultMarketPartnerMeResponse?> {
+        val localVariableConfig = updateVaultMarketPartnerMeRequestConfig(updateVaultMarketPartnerMeRequest = updateVaultMarketPartnerMeRequest)
 
-        return request<Unit, UpdateVaultMarketPartnerMeResponse>(
+        return request<UpdateVaultMarketPartnerMeRequest, UpdateVaultMarketPartnerMeResponse>(
             localVariableConfig
         )
     }
@@ -45507,12 +45986,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation updateVaultMarketPartnerMe
     *
+    * @param updateVaultMarketPartnerMeRequest  (optional)
     * @return RequestConfig
     */
-    fun updateVaultMarketPartnerMeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateVaultMarketPartnerMeRequestConfig(updateVaultMarketPartnerMeRequest: UpdateVaultMarketPartnerMeRequest? = null) : RequestConfig<UpdateVaultMarketPartnerMeRequest> {
+        val localVariableBody = updateVaultMarketPartnerMeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -46078,6 +46559,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Change your vault defaults; send only the fields you change.
     * 
+    * @param updateVaultMarketSettingRequest  (optional)
     * @return GetVaultMarketSettingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -46087,8 +46569,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateVaultMarketSetting() : GetVaultMarketSettingResponse {
-        val localVarResponse = updateVaultMarketSettingWithHttpInfo()
+    fun updateVaultMarketSetting(updateVaultMarketSettingRequest: UpdateVaultMarketSettingRequest? = null) : GetVaultMarketSettingResponse {
+        val localVarResponse = updateVaultMarketSettingWithHttpInfo(updateVaultMarketSettingRequest = updateVaultMarketSettingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetVaultMarketSettingResponse
@@ -46108,16 +46590,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Change your vault defaults; send only the fields you change.
     * 
+    * @param updateVaultMarketSettingRequest  (optional)
     * @return ApiResponse<GetVaultMarketSettingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateVaultMarketSettingWithHttpInfo() : ApiResponse<GetVaultMarketSettingResponse?> {
-        val localVariableConfig = updateVaultMarketSettingRequestConfig()
+    fun updateVaultMarketSettingWithHttpInfo(updateVaultMarketSettingRequest: UpdateVaultMarketSettingRequest? = null) : ApiResponse<GetVaultMarketSettingResponse?> {
+        val localVariableConfig = updateVaultMarketSettingRequestConfig(updateVaultMarketSettingRequest = updateVaultMarketSettingRequest)
 
-        return request<Unit, GetVaultMarketSettingResponse>(
+        return request<UpdateVaultMarketSettingRequest, GetVaultMarketSettingResponse>(
             localVariableConfig
         )
     }
@@ -46125,12 +46608,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation updateVaultMarketSetting
     *
+    * @param updateVaultMarketSettingRequest  (optional)
     * @return RequestConfig
     */
-    fun updateVaultMarketSettingRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateVaultMarketSettingRequestConfig(updateVaultMarketSettingRequest: UpdateVaultMarketSettingRequest? = null) : RequestConfig<UpdateVaultMarketSettingRequest> {
+        val localVariableBody = updateVaultMarketSettingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -46216,6 +46701,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Change a deposit&#39;s toggles: &#x60;autoListBps&#x60; (list at that share of the mark once stored; null &#x3D; do not) and &#x60;lendWhenIdle&#x60;.
     * 
     * @param id  
+    * @param updateVaultMarketSupplyDepositRequest  
     * @return UpdateVaultMarketSupplyDepositResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -46225,8 +46711,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateVaultMarketSupplyDeposit(id: kotlin.String) : UpdateVaultMarketSupplyDepositResponse {
-        val localVarResponse = updateVaultMarketSupplyDepositWithHttpInfo(id = id)
+    fun updateVaultMarketSupplyDeposit(id: kotlin.String, updateVaultMarketSupplyDepositRequest: UpdateVaultMarketSupplyDepositRequest) : UpdateVaultMarketSupplyDepositResponse {
+        val localVarResponse = updateVaultMarketSupplyDepositWithHttpInfo(id = id, updateVaultMarketSupplyDepositRequest = updateVaultMarketSupplyDepositRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateVaultMarketSupplyDepositResponse
@@ -46247,16 +46733,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Change a deposit&#39;s toggles: &#x60;autoListBps&#x60; (list at that share of the mark once stored; null &#x3D; do not) and &#x60;lendWhenIdle&#x60;.
     * 
     * @param id  
+    * @param updateVaultMarketSupplyDepositRequest  
     * @return ApiResponse<UpdateVaultMarketSupplyDepositResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateVaultMarketSupplyDepositWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateVaultMarketSupplyDepositResponse?> {
-        val localVariableConfig = updateVaultMarketSupplyDepositRequestConfig(id = id)
+    fun updateVaultMarketSupplyDepositWithHttpInfo(id: kotlin.String, updateVaultMarketSupplyDepositRequest: UpdateVaultMarketSupplyDepositRequest) : ApiResponse<UpdateVaultMarketSupplyDepositResponse?> {
+        val localVariableConfig = updateVaultMarketSupplyDepositRequestConfig(id = id, updateVaultMarketSupplyDepositRequest = updateVaultMarketSupplyDepositRequest)
 
-        return request<Unit, UpdateVaultMarketSupplyDepositResponse>(
+        return request<UpdateVaultMarketSupplyDepositRequest, UpdateVaultMarketSupplyDepositResponse>(
             localVariableConfig
         )
     }
@@ -46265,12 +46752,14 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation updateVaultMarketSupplyDeposit
     *
     * @param id  
+    * @param updateVaultMarketSupplyDepositRequest  
     * @return RequestConfig
     */
-    fun updateVaultMarketSupplyDepositRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateVaultMarketSupplyDepositRequestConfig(id: kotlin.String, updateVaultMarketSupplyDepositRequest: UpdateVaultMarketSupplyDepositRequest) : RequestConfig<UpdateVaultMarketSupplyDepositRequest> {
+        val localVariableBody = updateVaultMarketSupplyDepositRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

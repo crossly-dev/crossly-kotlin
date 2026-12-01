@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -40,16 +40,16 @@ import com.squareup.moshi.Json
  * @param id 
  * @param createdAt 
  * @param status 
+ * @param role 
  * @param title 
  * @param endsAt 
- * @param role 
+ * @param visibility 
  * @param target 
  * @param startsAt 
  * @param timezone 
- * @param visibility 
  * @param recurrence 
- * @param pay 
  * @param checkIn 
+ * @param pay 
  * @param noShow 
  * @param requiredBadges 
  * @param maxStaff 
@@ -78,14 +78,17 @@ data class ListWorldJobBoardItem (
     @Json(name = "status")
     val status: ListWorldJobBoardItem.Status,
 
+    @Json(name = "role")
+    val role: kotlin.String,
+
     @Json(name = "title")
     val title: kotlin.String,
 
     @Json(name = "endsAt")
     val endsAt: kotlin.String,
 
-    @Json(name = "role")
-    val role: kotlin.String,
+    @Json(name = "visibility")
+    val visibility: ListWorldJobBoardItem.Visibility,
 
     @Json(name = "target")
     val target: WorldStaffPostingResponseDataTarget,
@@ -96,17 +99,14 @@ data class ListWorldJobBoardItem (
     @Json(name = "timezone")
     val timezone: kotlin.String,
 
-    @Json(name = "visibility")
-    val visibility: ListWorldJobBoardItem.Visibility,
-
     @Json(name = "recurrence")
     val recurrence: WorldStaffPostingResponseDataRecurrence,
 
-    @Json(name = "pay")
-    val pay: WorldStaffPostingResponseDataPay,
-
     @Json(name = "checkIn")
     val checkIn: WorldStaffPostingResponseDataCheckIn,
+
+    @Json(name = "pay")
+    val pay: WorldStaffPostingResponseDataPay,
 
     @Json(name = "noShow")
     val noShow: PenaltyRepStrikesToBlock,
@@ -150,11 +150,11 @@ data class ListWorldJobBoardItem (
     /**
      * 
      *
-     * Values: PUBLIC,PRIVATE
+     * Values: PRIVATE,PUBLIC
      */
     enum class Visibility(val value: kotlin.String) {
-        @Json(name = "public") PUBLIC("public"),
-        @Json(name = "private") PRIVATE("private");
+        @Json(name = "private") PRIVATE("private"),
+        @Json(name = "public") PUBLIC("public");
     }
 }
 

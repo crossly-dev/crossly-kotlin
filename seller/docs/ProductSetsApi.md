@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 <a name="createProductSet"></a>
 # **createProductSet**
-> ListProductSetsItem createProductSet()
+> ListProductSetsItem createProductSet(createProductSetRequest)
 
 Create a product set (filters, explicit picks, or both).
 
@@ -27,8 +27,9 @@ Create a product set (filters, explicit picks, or both).
 //import net.crossly.models.*
 
 val apiInstance = ProductSetsApi()
+val createProductSetRequest : CreateProductSetRequest =  // CreateProductSetRequest | 
 try {
-    val result : ListProductSetsItem = apiInstance.createProductSet()
+    val result : ListProductSetsItem = apiInstance.createProductSet(createProductSetRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductSetsApi#createProductSet")
@@ -40,7 +41,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createProductSetRequest** | **CreateProductSetRequest**|  |
 
 ### Return type
 
@@ -54,12 +58,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createProductSetBulk"></a>
 # **createProductSetBulk**
-> CreateProductSetBulkResponse createProductSetBulk(id)
+> CreateProductSetBulkResponse createProductSetBulk(id, createProductSetBulkRequest)
 
 Run a bulk action (delist / relist / check-status) against the set&#39;s current members.
 
@@ -71,8 +75,9 @@ Run a bulk action (delist / relist / check-status) against the set&#39;s current
 
 val apiInstance = ProductSetsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createProductSetBulkRequest : CreateProductSetBulkRequest =  // CreateProductSetBulkRequest | 
 try {
-    val result : CreateProductSetBulkResponse = apiInstance.createProductSetBulk(id)
+    val result : CreateProductSetBulkResponse = apiInstance.createProductSetBulk(id, createProductSetBulkRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductSetsApi#createProductSetBulk")
@@ -88,6 +93,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createProductSetBulkRequest** | **CreateProductSetBulkRequest**|  |
 
 ### Return type
 
@@ -101,12 +107,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createProductSetMember"></a>
 # **createProductSetMember**
-> ListProductSetsItem createProductSetMember(id)
+> ListProductSetsItem createProductSetMember(id, createProductSetMemberRequest)
 
 Add / exclude / remove explicit picks for a set.
 
@@ -118,8 +124,9 @@ Add / exclude / remove explicit picks for a set.
 
 val apiInstance = ProductSetsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createProductSetMemberRequest : CreateProductSetMemberRequest =  // CreateProductSetMemberRequest | 
 try {
-    val result : ListProductSetsItem = apiInstance.createProductSetMember(id)
+    val result : ListProductSetsItem = apiInstance.createProductSetMember(id, createProductSetMemberRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductSetsApi#createProductSetMember")
@@ -135,6 +142,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createProductSetMemberRequest** | **CreateProductSetMemberRequest**|  |
 
 ### Return type
 
@@ -148,7 +156,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteProductSet"></a>
@@ -341,7 +349,7 @@ Configure PersonalAccessToken:
 
 <a name="updateProductSet"></a>
 # **updateProductSet**
-> ListProductSetsItem updateProductSet(id)
+> ListProductSetsItem updateProductSet(id, updateProductSetRequest)
 
 Update a set: rename, description, or replace its filters.
 
@@ -353,8 +361,9 @@ Update a set: rename, description, or replace its filters.
 
 val apiInstance = ProductSetsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateProductSetRequest : UpdateProductSetRequest =  // UpdateProductSetRequest | 
 try {
-    val result : ListProductSetsItem = apiInstance.updateProductSet(id)
+    val result : ListProductSetsItem = apiInstance.updateProductSet(id, updateProductSetRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductSetsApi#updateProductSet")
@@ -370,6 +379,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updateProductSetRequest** | **UpdateProductSetRequest**|  |
 
 ### Return type
 
@@ -383,6 +393,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -51,12 +51,12 @@ data class GetWorldAttendantResponseDataAttendantPersonality (
     /**
      * 
      *
-     * Values: FRIENDLY,FORMAL,PLAYFUL,EXPERT,CALM
+     * Values: FRIENDLY,PLAYFUL,FORMAL,EXPERT,CALM
      */
     enum class Tone(val value: kotlin.String) {
         @Json(name = "friendly") FRIENDLY("friendly"),
-        @Json(name = "formal") FORMAL("formal"),
         @Json(name = "playful") PLAYFUL("playful"),
+        @Json(name = "formal") FORMAL("formal"),
         @Json(name = "expert") EXPERT("expert"),
         @Json(name = "calm") CALM("calm");
     }

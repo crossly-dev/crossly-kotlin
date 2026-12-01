@@ -24,7 +24,7 @@ import net.crossly.buyer.models.lockon.CreateBuyerLockonConfirmResponseAlternate
 import net.crossly.buyer.models.lockon.CreateBuyerLockonConfirmResponseCoupon
 import net.crossly.buyer.models.lockon.CreateBuyerLockonConfirmResponseCrossly
 import net.crossly.buyer.models.lockon.CreateBuyerLockonConfirmResponseOffsite
-import net.crossly.buyer.models.scan.CreateBuyerScanResponseIdentifier
+import net.crossly.buyer.models.common.NsValue
 
 import com.squareup.moshi.Json
 
@@ -67,7 +67,7 @@ data class CreateBuyerScanResponse (
     val confidence: java.math.BigDecimal,
 
     @Json(name = "identifier")
-    val identifier: CreateBuyerScanResponseIdentifier,
+    val identifier: NsValue,
 
     @Json(name = "visualMatches")
     val visualMatches: kotlin.collections.List<kotlin.Any>,

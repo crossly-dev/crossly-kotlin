@@ -200,7 +200,7 @@ Configure PersonalAccessToken:
 
 <a name="updateSourceSync"></a>
 # **updateSourceSync**
-> ListSourceSyncItem updateSourceSync(platform)
+> ListSourceSyncItem updateSourceSync(platform, updateSourceSyncRequest)
 
 Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
 
@@ -212,8 +212,9 @@ Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion
 
 val apiInstance = SourceSyncApi()
 val platform : kotlin.String = platform_example // kotlin.String | 
+val updateSourceSyncRequest : UpdateSourceSyncRequest =  // UpdateSourceSyncRequest | 
 try {
-    val result : ListSourceSyncItem = apiInstance.updateSourceSync(platform)
+    val result : ListSourceSyncItem = apiInstance.updateSourceSync(platform, updateSourceSyncRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SourceSyncApi#updateSourceSync")
@@ -229,6 +230,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **kotlin.String**|  | [enum: shopify, woocommerce, bigcommerce, wix, squarespace, lightspeed_r, lightspeed_x, square]
+ **updateSourceSyncRequest** | **UpdateSourceSyncRequest**|  | [optional]
 
 ### Return type
 
@@ -242,7 +244,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateSourceSyncLocation"></a>

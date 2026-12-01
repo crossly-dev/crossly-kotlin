@@ -30,7 +30,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperienceAssetMesh"></a>
 # **createWorldExperienceAssetMesh**
-> CreateWorldExperienceAssetMeshResponse createWorldExperienceAssetMesh(experienceId)
+> CreateWorldExperienceAssetMeshResponse createWorldExperienceAssetMesh(experienceId, createWorldExperienceAssetMeshRequest)
 
 Import a .glb (base64) as a MeshPart: safety parse + budgets, stored on the Crossly CDN, a phone LOD over 5k triangles, collision Box or convex Hull. Returns the asset and the MeshPart node; with placeId it is inserted into that place through its co-editing session.
 
@@ -42,8 +42,9 @@ Import a .glb (base64) as a MeshPart: safety parse + budgets, stored on the Cros
 
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceAssetMeshRequest : CreateWorldExperienceAssetMeshRequest =  // CreateWorldExperienceAssetMeshRequest | 
 try {
-    val result : CreateWorldExperienceAssetMeshResponse = apiInstance.createWorldExperienceAssetMesh(experienceId)
+    val result : CreateWorldExperienceAssetMeshResponse = apiInstance.createWorldExperienceAssetMesh(experienceId, createWorldExperienceAssetMeshRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#createWorldExperienceAssetMesh")
@@ -59,6 +60,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceAssetMeshRequest** | **CreateWorldExperienceAssetMeshRequest**|  | [optional]
 
 ### Return type
 
@@ -72,12 +74,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceAssetMeshCheck"></a>
 # **createWorldExperienceAssetMeshCheck**
-> CreateWorldExperienceAssetMeshCheckResponse createWorldExperienceAssetMeshCheck(experienceId)
+> CreateWorldExperienceAssetMeshCheckResponse createWorldExperienceAssetMeshCheck(experienceId, createWorldExperienceAssetMeshCheckRequest)
 
 Check a .glb (base64) for import without storing it: the budget report per device, plain-English errors with a fix list, whether a phone LOD will be made, mesh bounds and hull points.
 
@@ -89,8 +91,9 @@ Check a .glb (base64) for import without storing it: the budget report per devic
 
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceAssetMeshCheckRequest : CreateWorldExperienceAssetMeshCheckRequest =  // CreateWorldExperienceAssetMeshCheckRequest | 
 try {
-    val result : CreateWorldExperienceAssetMeshCheckResponse = apiInstance.createWorldExperienceAssetMeshCheck(experienceId)
+    val result : CreateWorldExperienceAssetMeshCheckResponse = apiInstance.createWorldExperienceAssetMeshCheck(experienceId, createWorldExperienceAssetMeshCheckRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#createWorldExperienceAssetMeshCheck")
@@ -106,6 +109,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceAssetMeshCheckRequest** | **CreateWorldExperienceAssetMeshCheckRequest**|  | [optional]
 
 ### Return type
 
@@ -119,12 +123,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlaceAssistant"></a>
 # **createWorldExperiencePlaceAssistant**
-> CreateWorldExperiencePlaceAssistantResponse createWorldExperiencePlaceAssistant(experienceId, placeId)
+> CreateWorldExperiencePlaceAssistantResponse createWorldExperiencePlaceAssistant(experienceId, placeId, createWorldExperiencePlaceAssistantRequest)
 
 Ask the Studio Assistant (mode explain | edit | build): returns an explanation and a proposed change set (scripts, inserts, edits) checked against your role and linted. Nothing is applied.
 
@@ -137,8 +141,9 @@ Ask the Studio Assistant (mode explain | edit | build): returns an explanation a
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val createWorldExperiencePlaceAssistantRequest : CreateWorldExperiencePlaceAssistantRequest =  // CreateWorldExperiencePlaceAssistantRequest | 
 try {
-    val result : CreateWorldExperiencePlaceAssistantResponse = apiInstance.createWorldExperiencePlaceAssistant(experienceId, placeId)
+    val result : CreateWorldExperiencePlaceAssistantResponse = apiInstance.createWorldExperiencePlaceAssistant(experienceId, placeId, createWorldExperiencePlaceAssistantRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#createWorldExperiencePlaceAssistant")
@@ -155,6 +160,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **createWorldExperiencePlaceAssistantRequest** | **CreateWorldExperiencePlaceAssistantRequest**|  | [optional]
 
 ### Return type
 
@@ -168,12 +174,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlaceAssistantApply"></a>
 # **createWorldExperiencePlaceAssistantApply**
-> CreateWorldExperiencePlaceAssistantApplyResponse createWorldExperiencePlaceAssistantApply(experienceId, placeId)
+> CreateWorldExperiencePlaceAssistantApplyResponse createWorldExperiencePlaceAssistantApply(experienceId, placeId, createWorldExperiencePlaceAssistantApplyRequest)
 
 Apply accepted Assistant changes to the place as one co-editing batch (activity via assistant, revertible). Re-checked against the place as it is now.
 
@@ -186,8 +192,9 @@ Apply accepted Assistant changes to the place as one co-editing batch (activity 
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val createWorldExperiencePlaceAssistantApplyRequest : CreateWorldExperiencePlaceAssistantApplyRequest =  // CreateWorldExperiencePlaceAssistantApplyRequest | 
 try {
-    val result : CreateWorldExperiencePlaceAssistantApplyResponse = apiInstance.createWorldExperiencePlaceAssistantApply(experienceId, placeId)
+    val result : CreateWorldExperiencePlaceAssistantApplyResponse = apiInstance.createWorldExperiencePlaceAssistantApply(experienceId, placeId, createWorldExperiencePlaceAssistantApplyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#createWorldExperiencePlaceAssistantApply")
@@ -204,6 +211,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **createWorldExperiencePlaceAssistantApplyRequest** | **CreateWorldExperiencePlaceAssistantApplyRequest**|  | [optional]
 
 ### Return type
 
@@ -217,12 +225,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlaceStudioEdit"></a>
 # **createWorldExperiencePlaceStudioEdit**
-> CreateWorldExperiencePlaceStudioEditResponse createWorldExperiencePlaceStudioEdit(experienceId, placeId)
+> CreateWorldExperiencePlaceStudioEditResponse createWorldExperiencePlaceStudioEdit(experienceId, placeId, createWorldExperiencePlaceStudioEditRequest)
 
 Apply set / insert / move / delete steps by path as ONE batch through Team Create (live in every open Studio, one revertible activity entry). All-or-nothing: any bad step refuses the batch with every problem listed.
 
@@ -235,8 +243,9 @@ Apply set / insert / move / delete steps by path as ONE batch through Team Creat
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val createWorldExperiencePlaceStudioEditRequest : CreateWorldExperiencePlaceStudioEditRequest =  // CreateWorldExperiencePlaceStudioEditRequest | 
 try {
-    val result : CreateWorldExperiencePlaceStudioEditResponse = apiInstance.createWorldExperiencePlaceStudioEdit(experienceId, placeId)
+    val result : CreateWorldExperiencePlaceStudioEditResponse = apiInstance.createWorldExperiencePlaceStudioEdit(experienceId, placeId, createWorldExperiencePlaceStudioEditRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#createWorldExperiencePlaceStudioEdit")
@@ -253,6 +262,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **createWorldExperiencePlaceStudioEditRequest** | **CreateWorldExperiencePlaceStudioEditRequest**|  | [optional]
 
 ### Return type
 
@@ -266,12 +276,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlaceStudioInsertAsset"></a>
 # **createWorldExperiencePlaceStudioInsertAsset**
-> CreateWorldExperiencePlaceStudioInsertAssetResponse createWorldExperiencePlaceStudioInsertAsset(experienceId, placeId)
+> CreateWorldExperiencePlaceStudioInsertAssetResponse createWorldExperiencePlaceStudioInsertAsset(experienceId, placeId, createWorldExperiencePlaceStudioInsertAssetRequest)
 
 Insert a Toolbox asset under a path (default Workspace; ServerScripts for scripts). Paid assets need the experience owner&#39;s licence.
 
@@ -284,8 +294,9 @@ Insert a Toolbox asset under a path (default Workspace; ServerScripts for script
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val createWorldExperiencePlaceStudioInsertAssetRequest : CreateWorldExperiencePlaceStudioInsertAssetRequest =  // CreateWorldExperiencePlaceStudioInsertAssetRequest | 
 try {
-    val result : CreateWorldExperiencePlaceStudioInsertAssetResponse = apiInstance.createWorldExperiencePlaceStudioInsertAsset(experienceId, placeId)
+    val result : CreateWorldExperiencePlaceStudioInsertAssetResponse = apiInstance.createWorldExperiencePlaceStudioInsertAsset(experienceId, placeId, createWorldExperiencePlaceStudioInsertAssetRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#createWorldExperiencePlaceStudioInsertAsset")
@@ -302,6 +313,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **createWorldExperiencePlaceStudioInsertAssetRequest** | **CreateWorldExperiencePlaceStudioInsertAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -315,7 +327,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlaceStudioPlaytest"></a>
@@ -418,7 +430,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperiencePlaceStudioPublish"></a>
 # **createWorldExperiencePlaceStudioPublish**
-> CreateWorldExperiencePlaceStudioPublishResponse createWorldExperiencePlaceStudioPublish(experienceId, placeId)
+> CreateWorldExperiencePlaceStudioPublishResponse createWorldExperiencePlaceStudioPublish(experienceId, placeId, createWorldExperiencePlaceStudioPublishRequest)
 
 Prepare a publish from the live session: checks, details, rating answers, access. Never submits and never acknowledges the money review — the person does (or submit_worlds_publish).
 
@@ -431,8 +443,9 @@ Prepare a publish from the live session: checks, details, rating answers, access
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val createWorldExperiencePlaceStudioPublishRequest : CreateWorldExperiencePlaceStudioPublishRequest =  // CreateWorldExperiencePlaceStudioPublishRequest | 
 try {
-    val result : CreateWorldExperiencePlaceStudioPublishResponse = apiInstance.createWorldExperiencePlaceStudioPublish(experienceId, placeId)
+    val result : CreateWorldExperiencePlaceStudioPublishResponse = apiInstance.createWorldExperiencePlaceStudioPublish(experienceId, placeId, createWorldExperiencePlaceStudioPublishRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#createWorldExperiencePlaceStudioPublish")
@@ -449,6 +462,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **createWorldExperiencePlaceStudioPublishRequest** | **CreateWorldExperiencePlaceStudioPublishRequest**|  | [optional]
 
 ### Return type
 
@@ -462,12 +476,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlaceStudioScriptCommit"></a>
 # **createWorldExperiencePlaceStudioScriptCommit**
-> CreateWorldExperiencePlaceStudioScriptCommitResponse createWorldExperiencePlaceStudioScriptCommit(experienceId, placeId)
+> CreateWorldExperiencePlaceStudioScriptCommitResponse createWorldExperiencePlaceStudioScriptCommit(experienceId, placeId, createWorldExperiencePlaceStudioScriptCommitRequest)
 
 Commit your draft with a three-way merge onto the script as it is now (collaborators&#39; edits kept). 409 merge_conflict carries merged text with conflict blocks and theirs.
 
@@ -480,8 +494,9 @@ Commit your draft with a three-way merge onto the script as it is now (collabora
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val createWorldExperiencePlaceStudioScriptCommitRequest : CreateWorldExperiencePlaceStudioScriptCommitRequest =  // CreateWorldExperiencePlaceStudioScriptCommitRequest | 
 try {
-    val result : CreateWorldExperiencePlaceStudioScriptCommitResponse = apiInstance.createWorldExperiencePlaceStudioScriptCommit(experienceId, placeId)
+    val result : CreateWorldExperiencePlaceStudioScriptCommitResponse = apiInstance.createWorldExperiencePlaceStudioScriptCommit(experienceId, placeId, createWorldExperiencePlaceStudioScriptCommitRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#createWorldExperiencePlaceStudioScriptCommit")
@@ -498,6 +513,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **createWorldExperiencePlaceStudioScriptCommitRequest** | **CreateWorldExperiencePlaceStudioScriptCommitRequest**|  | [optional]
 
 ### Return type
 
@@ -511,12 +527,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteWorldExperiencePlaceStudioScript"></a>
 # **deleteWorldExperiencePlaceStudioScript**
-> DeleteWorldExperiencePlaceCollabScriptResponse deleteWorldExperiencePlaceStudioScript(experienceId, placeId)
+> DeleteWorldExperiencePlaceCollabScriptResponse deleteWorldExperiencePlaceStudioScript(experienceId, placeId, nodePath)
 
 Discard your draft of a script.
 
@@ -529,8 +545,9 @@ Discard your draft of a script.
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val nodePath : kotlin.String = nodePath_example // kotlin.String | 
 try {
-    val result : DeleteWorldExperiencePlaceCollabScriptResponse = apiInstance.deleteWorldExperiencePlaceStudioScript(experienceId, placeId)
+    val result : DeleteWorldExperiencePlaceCollabScriptResponse = apiInstance.deleteWorldExperiencePlaceStudioScript(experienceId, placeId, nodePath)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#deleteWorldExperiencePlaceStudioScript")
@@ -547,6 +564,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **nodePath** | **kotlin.String**|  |
 
 ### Return type
 
@@ -608,7 +626,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldExperiencePlaceStudioFind"></a>
 # **getWorldExperiencePlaceStudioFind**
-> GetWorldExperiencePlaceStudioFindResponse getWorldExperiencePlaceStudioFind(experienceId, placeId)
+> GetWorldExperiencePlaceStudioFindResponse getWorldExperiencePlaceStudioFind(experienceId, placeId, name, propertyClass, tag, limit)
 
 Find instances by name (contains), exact class and/or tag.
 
@@ -621,8 +639,12 @@ Find instances by name (contains), exact class and/or tag.
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val name : kotlin.String = name_example // kotlin.String | 
+val propertyClass : kotlin.String = propertyClass_example // kotlin.String | 
+val tag : kotlin.String = tag_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetWorldExperiencePlaceStudioFindResponse = apiInstance.getWorldExperiencePlaceStudioFind(experienceId, placeId)
+    val result : GetWorldExperiencePlaceStudioFindResponse = apiInstance.getWorldExperiencePlaceStudioFind(experienceId, placeId, name, propertyClass, tag, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#getWorldExperiencePlaceStudioFind")
@@ -639,6 +661,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **name** | **kotlin.String**|  | [optional]
+ **propertyClass** | **kotlin.String**|  | [optional]
+ **tag** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -657,7 +683,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldExperiencePlaceStudioInstance"></a>
 # **getWorldExperiencePlaceStudioInstance**
-> GetWorldExperiencePlaceStudioInstanceResponse getWorldExperiencePlaceStudioInstance(experienceId, placeId)
+> GetWorldExperiencePlaceStudioInstanceResponse getWorldExperiencePlaceStudioInstance(experienceId, placeId, nodePath, id)
 
 One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
 
@@ -670,8 +696,10 @@ One instance by path (or session id): class, properties, attributes, tags, child
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val nodePath : kotlin.String = nodePath_example // kotlin.String | 
+val id : kotlin.String = id_example // kotlin.String | 
 try {
-    val result : GetWorldExperiencePlaceStudioInstanceResponse = apiInstance.getWorldExperiencePlaceStudioInstance(experienceId, placeId)
+    val result : GetWorldExperiencePlaceStudioInstanceResponse = apiInstance.getWorldExperiencePlaceStudioInstance(experienceId, placeId, nodePath, id)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#getWorldExperiencePlaceStudioInstance")
@@ -688,6 +716,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **nodePath** | **kotlin.String**|  | [optional]
+ **id** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -706,7 +736,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldExperiencePlaceStudioOutput"></a>
 # **getWorldExperiencePlaceStudioOutput**
-> GetWorldExperiencePlaceStudioOutputResponse getWorldExperiencePlaceStudioOutput(experienceId, placeId)
+> GetWorldExperiencePlaceStudioOutputResponse getWorldExperiencePlaceStudioOutput(experienceId, placeId, since, serverId, level, scope, limit)
 
 Server Output (print, warnings, errors) after a cursor: every line of cloud tests, errors of live servers (scope&#x3D;all). Kept 24 hours.
 
@@ -719,8 +749,13 @@ Server Output (print, warnings, errors) after a cursor: every line of cloud test
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val since : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val serverId : kotlin.String = serverId_example // kotlin.String | 
+val level : kotlin.String = level_example // kotlin.String | 
+val scope : kotlin.String = scope_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetWorldExperiencePlaceStudioOutputResponse = apiInstance.getWorldExperiencePlaceStudioOutput(experienceId, placeId)
+    val result : GetWorldExperiencePlaceStudioOutputResponse = apiInstance.getWorldExperiencePlaceStudioOutput(experienceId, placeId, since, serverId, level, scope, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#getWorldExperiencePlaceStudioOutput")
@@ -737,6 +772,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **since** | **java.math.BigDecimal**|  | [optional]
+ **serverId** | **kotlin.String**|  | [optional]
+ **level** | **kotlin.String**|  | [optional] [enum: info, error, warn]
+ **scope** | **kotlin.String**|  | [optional] [enum: all, test]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -804,7 +844,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldExperiencePlaceStudioScript"></a>
 # **getWorldExperiencePlaceStudioScript**
-> GetWorldExperiencePlaceStudioScriptResponse getWorldExperiencePlaceStudioScript(experienceId, placeId)
+> GetWorldExperiencePlaceStudioScriptResponse getWorldExperiencePlaceStudioScript(experienceId, placeId, nodePath)
 
 A script&#39;s current source, your draft of it (if any, with whether someone committed since) and the lint of each.
 
@@ -817,8 +857,9 @@ A script&#39;s current source, your draft of it (if any, with whether someone co
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val nodePath : kotlin.String = nodePath_example // kotlin.String | 
 try {
-    val result : GetWorldExperiencePlaceStudioScriptResponse = apiInstance.getWorldExperiencePlaceStudioScript(experienceId, placeId)
+    val result : GetWorldExperiencePlaceStudioScriptResponse = apiInstance.getWorldExperiencePlaceStudioScript(experienceId, placeId, nodePath)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#getWorldExperiencePlaceStudioScript")
@@ -835,6 +876,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **nodePath** | **kotlin.String**|  |
 
 ### Return type
 
@@ -853,7 +895,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldExperiencePlaceStudioSnapshot"></a>
 # **getWorldExperiencePlaceStudioSnapshot**
-> GetWorldExperiencePlaceStudioSnapshotResponse getWorldExperiencePlaceStudioSnapshot(experienceId, placeId)
+> GetWorldExperiencePlaceStudioSnapshotResponse getWorldExperiencePlaceStudioSnapshot(experienceId, placeId, nodePath, view, labels)
 
 A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
 
@@ -866,8 +908,11 @@ A plan (top) or front drawing of the parts under a path as SVG, with bounds, spa
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val nodePath : kotlin.String = nodePath_example // kotlin.String | 
+val view : kotlin.String = view_example // kotlin.String | 
+val labels : kotlin.Boolean = true // kotlin.Boolean | 
 try {
-    val result : GetWorldExperiencePlaceStudioSnapshotResponse = apiInstance.getWorldExperiencePlaceStudioSnapshot(experienceId, placeId)
+    val result : GetWorldExperiencePlaceStudioSnapshotResponse = apiInstance.getWorldExperiencePlaceStudioSnapshot(experienceId, placeId, nodePath, view, labels)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#getWorldExperiencePlaceStudioSnapshot")
@@ -884,6 +929,9 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **nodePath** | **kotlin.String**|  | [optional]
+ **view** | **kotlin.String**|  | [optional] [enum: top, front]
+ **labels** | **kotlin.Boolean**|  | [optional]
 
 ### Return type
 
@@ -902,7 +950,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldExperiencePlaceStudioTree"></a>
 # **getWorldExperiencePlaceStudioTree**
-> GetWorldExperiencePlaceStudioTreeResponse getWorldExperiencePlaceStudioTree(experienceId, placeId)
+> GetWorldExperiencePlaceStudioTreeResponse getWorldExperiencePlaceStudioTree(experienceId, placeId, nodePath, depth)
 
 The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
 
@@ -915,8 +963,10 @@ The live instance tree (what every open Studio shows) by dotted path, depth leve
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val nodePath : kotlin.String = nodePath_example // kotlin.String | 
+val depth : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetWorldExperiencePlaceStudioTreeResponse = apiInstance.getWorldExperiencePlaceStudioTree(experienceId, placeId)
+    val result : GetWorldExperiencePlaceStudioTreeResponse = apiInstance.getWorldExperiencePlaceStudioTree(experienceId, placeId, nodePath, depth)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#getWorldExperiencePlaceStudioTree")
@@ -933,6 +983,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **nodePath** | **kotlin.String**|  | [optional]
+ **depth** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -951,7 +1003,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldStudioClass"></a>
 # **getWorldStudioClass**
-> GetWorldStudioClassResponse getWorldStudioClass()
+> GetWorldStudioClassResponse getWorldStudioClass(name)
 
 The engine&#39;s class table: insertable classes, services, and for ?name&#x3D; one class with every property, its type, default and the exact JSON a place (and a studio edit) takes.
 
@@ -962,8 +1014,9 @@ The engine&#39;s class table: insertable classes, services, and for ?name&#x3D; 
 //import net.crossly.models.*
 
 val apiInstance = WorldsStudioApi()
+val name : kotlin.String = name_example // kotlin.String | 
 try {
-    val result : GetWorldStudioClassResponse = apiInstance.getWorldStudioClass()
+    val result : GetWorldStudioClassResponse = apiInstance.getWorldStudioClass(name)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#getWorldStudioClass")
@@ -975,7 +1028,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **name** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -994,7 +1050,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperienceAssets"></a>
 # **listWorldExperienceAssets**
-> ListWorldExperienceAssetsResponse listWorldExperienceAssets(experienceId)
+> ListWorldExperienceAssetsResponse listWorldExperienceAssets(experienceId, limit)
 
 Meshes imported into this experience, newest first: paths, phone LOD, bounds, hull size, budget report, moderation (pending until a reviewed publish uses them) and a URL you can load now.
 
@@ -1006,8 +1062,9 @@ Meshes imported into this experience, newest first: paths, phone LOD, bounds, hu
 
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWorldExperienceAssetsResponse = apiInstance.listWorldExperienceAssets(experienceId)
+    val result : ListWorldExperienceAssetsResponse = apiInstance.listWorldExperienceAssets(experienceId, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#listWorldExperienceAssets")
@@ -1023,6 +1080,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -1041,7 +1099,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldExperiencePlaceStudioScript"></a>
 # **updateWorldExperiencePlaceStudioScript**
-> UpdateWorldExperiencePlaceStudioScriptResponse updateWorldExperiencePlaceStudioScript(experienceId, placeId)
+> UpdateWorldExperiencePlaceStudioScriptResponse updateWorldExperiencePlaceStudioScript(experienceId, placeId, updateWorldExperiencePlaceStudioScriptRequest)
 
 Save your draft of a script (the place does not change until you commit). Returns lint and the diff from the current source.
 
@@ -1054,8 +1112,9 @@ Save your draft of a script (the place does not change until you commit). Return
 val apiInstance = WorldsStudioApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val updateWorldExperiencePlaceStudioScriptRequest : UpdateWorldExperiencePlaceStudioScriptRequest =  // UpdateWorldExperiencePlaceStudioScriptRequest | 
 try {
-    val result : UpdateWorldExperiencePlaceStudioScriptResponse = apiInstance.updateWorldExperiencePlaceStudioScript(experienceId, placeId)
+    val result : UpdateWorldExperiencePlaceStudioScriptResponse = apiInstance.updateWorldExperiencePlaceStudioScript(experienceId, placeId, updateWorldExperiencePlaceStudioScriptRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsStudioApi#updateWorldExperiencePlaceStudioScript")
@@ -1072,6 +1131,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **updateWorldExperiencePlaceStudioScriptRequest** | **UpdateWorldExperiencePlaceStudioScriptRequest**|  | [optional]
 
 ### Return type
 
@@ -1085,6 +1145,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

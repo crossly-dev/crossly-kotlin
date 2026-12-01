@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -139,12 +139,12 @@ data class GetWorldPolicyMeResponseData (
     /**
      * 
      *
-     * Values: VERIFIED,STANDARD,OFF,STRICT
+     * Values: OFF,VERIFIED,STANDARD,STRICT
      */
     enum class ChatLevel(val value: kotlin.String) {
+        @Json(name = "off") OFF("off"),
         @Json(name = "verified") VERIFIED("verified"),
         @Json(name = "standard") STANDARD("standard"),
-        @Json(name = "off") OFF("off"),
         @Json(name = "strict") STRICT("strict");
     }
     /**
@@ -160,13 +160,13 @@ data class GetWorldPolicyMeResponseData (
     /**
      * 
      *
-     * Values: UNKNOWN,UNDER13,_13TO17,ADULT
+     * Values: UNKNOWN,ADULT,UNDER13,_13TO17
      */
     enum class AgeBand(val value: kotlin.String) {
         @Json(name = "unknown") UNKNOWN("unknown"),
+        @Json(name = "adult") ADULT("adult"),
         @Json(name = "under13") UNDER13("under13"),
-        @Json(name = "13to17") _13TO17("13to17"),
-        @Json(name = "adult") ADULT("adult");
+        @Json(name = "13to17") _13TO17("13to17");
     }
 }
 

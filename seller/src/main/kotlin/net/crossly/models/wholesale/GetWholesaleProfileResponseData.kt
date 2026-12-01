@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -46,14 +46,14 @@ import com.squareup.moshi.Json
  * @param invoiceSettingsResolved 
  * @param storefrontId 
  * @param minOrderQuantity 
- * @param minOrderCents 
  * @param contactEmail 
+ * @param minOrderCents 
  * @param tagline 
  * @param logoUrl 
  * @param bannerUrl 
  * @param returnPolicy 
- * @param returnPresetId 
  * @param shippingPresetId 
+ * @param returnPresetId 
  * @param paymentPresetId 
  * @param shipsFromRegion 
  * @param directoryBlurb 
@@ -122,11 +122,11 @@ data class GetWholesaleProfileResponseData (
     @Json(name = "minOrderQuantity")
     val minOrderQuantity: java.math.BigDecimal? = null,
 
-    @Json(name = "minOrderCents")
-    val minOrderCents: java.math.BigDecimal? = null,
-
     @Json(name = "contactEmail")
     val contactEmail: kotlin.String? = null,
+
+    @Json(name = "minOrderCents")
+    val minOrderCents: java.math.BigDecimal? = null,
 
     @Json(name = "tagline")
     val tagline: kotlin.String? = null,
@@ -140,11 +140,11 @@ data class GetWholesaleProfileResponseData (
     @Json(name = "returnPolicy")
     val returnPolicy: kotlin.String? = null,
 
-    @Json(name = "returnPresetId")
-    val returnPresetId: kotlin.String? = null,
-
     @Json(name = "shippingPresetId")
     val shippingPresetId: kotlin.String? = null,
+
+    @Json(name = "returnPresetId")
+    val returnPresetId: kotlin.String? = null,
 
     @Json(name = "paymentPresetId")
     val paymentPresetId: kotlin.String? = null,

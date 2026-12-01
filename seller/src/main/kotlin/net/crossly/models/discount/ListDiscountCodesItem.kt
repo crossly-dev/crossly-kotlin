@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -122,13 +122,13 @@ data class ListDiscountCodesItem (
     /**
      * 
      *
-     * Values: ACTIVE,PAUSED,ARCHIVED,EXPIRED,SCHEDULED,EXHAUSTED
+     * Values: ACTIVE,EXPIRED,PAUSED,ARCHIVED,SCHEDULED,EXHAUSTED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "active") ACTIVE("active"),
+        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "paused") PAUSED("paused"),
         @Json(name = "archived") ARCHIVED("archived"),
-        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "scheduled") SCHEDULED("scheduled"),
         @Json(name = "exhausted") EXHAUSTED("exhausted");
     }

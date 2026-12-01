@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -41,6 +41,7 @@ import com.squareup.moshi.Json
  * @param templateId Template the workflow was created from, for \"update available\" and analytics.
  * @param lastRunAt 
  * @param lastRunStatus 
+ * @param managedBy The surface that owns the graph ('offer-rules': an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null = drawn by the seller.
  */
 
 data class WorkflowResponseDataWorkflow (
@@ -88,7 +89,11 @@ data class WorkflowResponseDataWorkflow (
     val lastRunAt: kotlin.String? = null,
 
     @Json(name = "lastRunStatus")
-    val lastRunStatus: WorkflowResponseDataWorkflow.LastRunStatus? = null
+    val lastRunStatus: WorkflowResponseDataWorkflow.LastRunStatus? = null,
+
+    /* The surface that owns the graph ('offer-rules': an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null = drawn by the seller. */
+    @Json(name = "managedBy")
+    val managedBy: kotlin.String? = null
 
 ) {
 

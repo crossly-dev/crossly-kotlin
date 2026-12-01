@@ -22,10 +22,12 @@ package net.crossly.buyer.apis
 
 import java.io.IOException
 
+import net.crossly.buyer.models.monitor.CreateBuyerMonitorRequest
 import net.crossly.buyer.models.common.Error
-import net.crossly.buyer.models.common.ListBuyerMonitorMatchesResponse
-import net.crossly.buyer.models.common.ListBuyerMonitorsItem
-import net.crossly.buyer.models.common.ListBuyerMonitorsResponse
+import net.crossly.buyer.models.monitor.ListBuyerMonitorMatchesResponse
+import net.crossly.buyer.models.monitor.ListBuyerMonitorsItem
+import net.crossly.buyer.models.monitor.ListBuyerMonitorsResponse
+import net.crossly.buyer.models.monitor.UpdateBuyerMonitorRequest
 
 import com.squareup.moshi.Json
 
@@ -53,6 +55,7 @@ class BuyerMonitorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Watch a search, and be told when it matches.
     * Works immediately — there is no review step. The signing secret is returned ONCE, here; it is never readable again. The first sweep SEEDS without firing: a restock alert created while the item is already in stock has not observed a restock, and a new-listing monitor would otherwise deliver the entire back catalogue.
+    * @param createBuyerMonitorRequest  
     * @return ListBuyerMonitorsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -62,8 +65,8 @@ class BuyerMonitorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerMonitor() : ListBuyerMonitorsItem {
-        val localVarResponse = createBuyerMonitorWithHttpInfo()
+    fun createBuyerMonitor(createBuyerMonitorRequest: CreateBuyerMonitorRequest) : ListBuyerMonitorsItem {
+        val localVarResponse = createBuyerMonitorWithHttpInfo(createBuyerMonitorRequest = createBuyerMonitorRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListBuyerMonitorsItem
@@ -83,16 +86,17 @@ class BuyerMonitorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Watch a search, and be told when it matches.
     * Works immediately — there is no review step. The signing secret is returned ONCE, here; it is never readable again. The first sweep SEEDS without firing: a restock alert created while the item is already in stock has not observed a restock, and a new-listing monitor would otherwise deliver the entire back catalogue.
+    * @param createBuyerMonitorRequest  
     * @return ApiResponse<ListBuyerMonitorsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerMonitorWithHttpInfo() : ApiResponse<ListBuyerMonitorsItem?> {
-        val localVariableConfig = createBuyerMonitorRequestConfig()
+    fun createBuyerMonitorWithHttpInfo(createBuyerMonitorRequest: CreateBuyerMonitorRequest) : ApiResponse<ListBuyerMonitorsItem?> {
+        val localVariableConfig = createBuyerMonitorRequestConfig(createBuyerMonitorRequest = createBuyerMonitorRequest)
 
-        return request<Unit, ListBuyerMonitorsItem>(
+        return request<CreateBuyerMonitorRequest, ListBuyerMonitorsItem>(
             localVariableConfig
         )
     }
@@ -100,12 +104,14 @@ class BuyerMonitorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * To obtain the request config of the operation createBuyerMonitor
     *
+    * @param createBuyerMonitorRequest  
     * @return RequestConfig
     */
-    fun createBuyerMonitorRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerMonitorRequestConfig(createBuyerMonitorRequest: CreateBuyerMonitorRequest) : RequestConfig<CreateBuyerMonitorRequest> {
+        val localVariableBody = createBuyerMonitorRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -326,6 +332,7 @@ class BuyerMonitorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Pause, resume or rename a monitor.
     * 
     * @param id  
+    * @param updateBuyerMonitorRequest  (optional)
     * @return ListBuyerMonitorsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -335,8 +342,8 @@ class BuyerMonitorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBuyerMonitor(id: java.util.UUID) : ListBuyerMonitorsItem {
-        val localVarResponse = updateBuyerMonitorWithHttpInfo(id = id)
+    fun updateBuyerMonitor(id: java.util.UUID, updateBuyerMonitorRequest: UpdateBuyerMonitorRequest? = null) : ListBuyerMonitorsItem {
+        val localVarResponse = updateBuyerMonitorWithHttpInfo(id = id, updateBuyerMonitorRequest = updateBuyerMonitorRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListBuyerMonitorsItem
@@ -357,16 +364,17 @@ class BuyerMonitorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Pause, resume or rename a monitor.
     * 
     * @param id  
+    * @param updateBuyerMonitorRequest  (optional)
     * @return ApiResponse<ListBuyerMonitorsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBuyerMonitorWithHttpInfo(id: java.util.UUID) : ApiResponse<ListBuyerMonitorsItem?> {
-        val localVariableConfig = updateBuyerMonitorRequestConfig(id = id)
+    fun updateBuyerMonitorWithHttpInfo(id: java.util.UUID, updateBuyerMonitorRequest: UpdateBuyerMonitorRequest? = null) : ApiResponse<ListBuyerMonitorsItem?> {
+        val localVariableConfig = updateBuyerMonitorRequestConfig(id = id, updateBuyerMonitorRequest = updateBuyerMonitorRequest)
 
-        return request<Unit, ListBuyerMonitorsItem>(
+        return request<UpdateBuyerMonitorRequest, ListBuyerMonitorsItem>(
             localVariableConfig
         )
     }
@@ -375,12 +383,14 @@ class BuyerMonitorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation updateBuyerMonitor
     *
     * @param id  
+    * @param updateBuyerMonitorRequest  (optional)
     * @return RequestConfig
     */
-    fun updateBuyerMonitorRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBuyerMonitorRequestConfig(id: java.util.UUID, updateBuyerMonitorRequest: UpdateBuyerMonitorRequest? = null) : RequestConfig<UpdateBuyerMonitorRequest> {
+        val localVariableBody = updateBuyerMonitorRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

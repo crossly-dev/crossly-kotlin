@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -33,19 +33,19 @@ import com.squareup.moshi.Json
  * @param updatedAt 
  * @param slug 
  * @param sellerUserId 
- * @param listed 
  * @param visibility 
+ * @param listed 
  * @param autoApprove 
  * @param requiresBusinessVerification 
  * @param directoryCategories 
  * @param description 
- * @param listedAt 
  * @param storefrontId 
+ * @param listedAt 
  * @param minOrderQuantity 
  * @param coverImageUrl 
  * @param minOrderCents 
- * @param returnPresetId 
  * @param shippingPresetId 
+ * @param returnPresetId 
  * @param paymentPresetId 
  * @param shipsFromRegion 
  * @param directoryBlurb 
@@ -82,11 +82,11 @@ data class CreateWholesaleCatalogResponseData (
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String,
 
-    @Json(name = "listed")
-    val listed: kotlin.Boolean,
-
     @Json(name = "visibility")
     val visibility: kotlin.String,
+
+    @Json(name = "listed")
+    val listed: kotlin.Boolean,
 
     @Json(name = "autoApprove")
     val autoApprove: kotlin.String,
@@ -100,11 +100,11 @@ data class CreateWholesaleCatalogResponseData (
     @Json(name = "description")
     val description: kotlin.String? = null,
 
-    @Json(name = "listedAt")
-    val listedAt: java.time.OffsetDateTime? = null,
-
     @Json(name = "storefrontId")
     val storefrontId: kotlin.String? = null,
+
+    @Json(name = "listedAt")
+    val listedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "minOrderQuantity")
     val minOrderQuantity: java.math.BigDecimal? = null,
@@ -115,11 +115,11 @@ data class CreateWholesaleCatalogResponseData (
     @Json(name = "minOrderCents")
     val minOrderCents: java.math.BigDecimal? = null,
 
-    @Json(name = "returnPresetId")
-    val returnPresetId: kotlin.String? = null,
-
     @Json(name = "shippingPresetId")
     val shippingPresetId: kotlin.String? = null,
+
+    @Json(name = "returnPresetId")
+    val returnPresetId: kotlin.String? = null,
 
     @Json(name = "paymentPresetId")
     val paymentPresetId: kotlin.String? = null,

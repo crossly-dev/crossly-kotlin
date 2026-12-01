@@ -4,17 +4,17 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**createSavedView**](SavedViewsApi.md#createSavedView) | **POST** /v1/saved-views | Create a saved view preset.
-[**deleteSavedView**](SavedViewsApi.md#deleteSavedView) | **DELETE** /v1/saved-views/{id} | Delete a saved view preset.
-[**listSavedViews**](SavedViewsApi.md#listSavedViews) | **GET** /v1/saved-views | List the seller&#39;s saved view presets.
-[**updateSavedView**](SavedViewsApi.md#updateSavedView) | **PATCH** /v1/saved-views/{id} | Update a saved view preset.
+[**createSavedView**](SavedViewsApi.md#createSavedView) | **POST** /v1/saved-views | Create a saved view in the store (private or shared, optionally pinned).
+[**deleteSavedView**](SavedViewsApi.md#deleteSavedView) | **DELETE** /v1/saved-views/{id} | Delete a saved view.
+[**listSavedViews**](SavedViewsApi.md#listSavedViews) | **GET** /v1/saved-views | List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
+[**updateSavedView**](SavedViewsApi.md#updateSavedView) | **PATCH** /v1/saved-views/{id} | Update a saved view, or set it as your default.
 
 
 <a name="createSavedView"></a>
 # **createSavedView**
-> ListSavedViewsItem createSavedView()
+> ListSavedViewsItem createSavedView(createSavedViewRequest)
 
-Create a saved view preset.
+Create a saved view in the store (private or shared, optionally pinned).
 
 ### Example
 ```kotlin
@@ -23,8 +23,9 @@ Create a saved view preset.
 //import net.crossly.models.*
 
 val apiInstance = SavedViewsApi()
+val createSavedViewRequest : CreateSavedViewRequest =  // CreateSavedViewRequest | 
 try {
-    val result : ListSavedViewsItem = apiInstance.createSavedView()
+    val result : ListSavedViewsItem = apiInstance.createSavedView(createSavedViewRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SavedViewsApi#createSavedView")
@@ -36,7 +37,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSavedViewRequest** | **CreateSavedViewRequest**|  |
 
 ### Return type
 
@@ -50,14 +54,14 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteSavedView"></a>
 # **deleteSavedView**
 > OkResponse deleteSavedView(id)
 
-Delete a saved view preset.
+Delete a saved view.
 
 ### Example
 ```kotlin
@@ -104,7 +108,7 @@ Configure PersonalAccessToken:
 # **listSavedViews**
 > ListSavedViewsResponse listSavedViews(resource)
 
-List the seller&#39;s saved view presets.
+List the seller&#39;s saved views in the store (private ones of the caller + the store&#39;s shared ones).
 
 ### Example
 ```kotlin
@@ -149,9 +153,9 @@ Configure PersonalAccessToken:
 
 <a name="updateSavedView"></a>
 # **updateSavedView**
-> ListSavedViewsItem updateSavedView(id)
+> ListSavedViewsItem updateSavedView(id, updateSavedViewRequest)
 
-Update a saved view preset.
+Update a saved view, or set it as your default.
 
 ### Example
 ```kotlin
@@ -161,8 +165,9 @@ Update a saved view preset.
 
 val apiInstance = SavedViewsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateSavedViewRequest : UpdateSavedViewRequest =  // UpdateSavedViewRequest | 
 try {
-    val result : ListSavedViewsItem = apiInstance.updateSavedView(id)
+    val result : ListSavedViewsItem = apiInstance.updateSavedView(id, updateSavedViewRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SavedViewsApi#updateSavedView")
@@ -178,6 +183,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updateSavedViewRequest** | **UpdateSavedViewRequest**|  |
 
 ### Return type
 
@@ -191,6 +197,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

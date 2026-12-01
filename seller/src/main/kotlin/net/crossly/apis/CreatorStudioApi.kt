@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,11 +22,22 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.creator.CreateCreatorCardGamePublishResponse
+import net.crossly.models.creator.CreateCreatorCardSetArtRequest
 import net.crossly.models.creator.CreateCreatorCardSetPublishResponse
+import net.crossly.models.creator.CreateCreatorCardSetRequest
+import net.crossly.models.creator.CreateCreatorCreationSubmitRequest
 import net.crossly.models.creator.CreateCreatorCreationSubmitResponse
 import net.crossly.models.creator.CreateCreatorImportCommitResponse
+import net.crossly.models.creator.CreateCreatorImportRequest
+import net.crossly.models.creator.CreateCreatorItemModelCheckRequest
 import net.crossly.models.creator.CreateCreatorItemModelCheckResponse
+import net.crossly.models.creator.CreateCreatorItemModelRequest
 import net.crossly.models.creator.CreateCreatorItemPreviewResponse
+import net.crossly.models.creator.CreateCreatorItemWearableRequest
+import net.crossly.models.creator.CreateCreatorItemWearableSubmitRequest
+import net.crossly.models.creator.CreateCreatorReviewReplyRequest
+import net.crossly.models.common.CreatorCardGameResponse
 import net.crossly.models.common.CreatorCardSetResponse
 import net.crossly.models.common.CreatorItemModelResponse
 import net.crossly.models.common.CreatorItemWearableResponse
@@ -43,6 +54,7 @@ import net.crossly.models.creator.GetCreatorItemTemplateResponse
 import net.crossly.models.creator.GetCreatorMintingResponse
 import net.crossly.models.creator.GetCreatorOverviewResponse
 import net.crossly.models.creator.GetCreatorTemplateResponse
+import net.crossly.models.creator.ListCreatorCardGamesResponse
 import net.crossly.models.creator.ListCreatorCardSetsResponse
 import net.crossly.models.creator.ListCreatorCreationReviewsResponse
 import net.crossly.models.creator.ListCreatorCreationsResponse
@@ -52,6 +64,9 @@ import net.crossly.models.creator.ListCreatorItemModelsResponse
 import net.crossly.models.creator.ListCreatorItemWearablesResponse
 import net.crossly.models.creator.ListCreatorItemsResponse
 import net.crossly.models.creator.ListCreatorReviewsResponse
+import net.crossly.models.common.ReasonRequest
+import net.crossly.models.common.ReasonRequest2
+import net.crossly.models.creator.UpdateCreatorItemWearableRequest
 
 import com.squareup.moshi.Json
 
@@ -77,8 +92,216 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     }
 
     /**
+    * Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+    * 
+    * @return CreatorCardGameResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createCreatorCardGame() : CreatorCardGameResponse {
+        val localVarResponse = createCreatorCardGameWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorCardGameResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+    * 
+    * @return ApiResponse<CreatorCardGameResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createCreatorCardGameWithHttpInfo() : ApiResponse<CreatorCardGameResponse?> {
+        val localVariableConfig = createCreatorCardGameRequestConfig()
+
+        return request<Unit, CreatorCardGameResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createCreatorCardGame
+    *
+    * @return RequestConfig
+    */
+    fun createCreatorCardGameRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/creator/cards/games",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+    * 
+    * @param id  
+    * @return CreatorCardGameResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createCreatorCardGameCheck(id: kotlin.String) : CreatorCardGameResponse {
+        val localVarResponse = createCreatorCardGameCheckWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorCardGameResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+    * 
+    * @param id  
+    * @return ApiResponse<CreatorCardGameResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createCreatorCardGameCheckWithHttpInfo(id: kotlin.String) : ApiResponse<CreatorCardGameResponse?> {
+        val localVariableConfig = createCreatorCardGameCheckRequestConfig(id = id)
+
+        return request<Unit, CreatorCardGameResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createCreatorCardGameCheck
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createCreatorCardGameCheckRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/creator/cards/games/{id}/check".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+    * 
+    * @param id  
+    * @return CreateCreatorCardGamePublishResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createCreatorCardGamePublish(id: kotlin.String) : CreateCreatorCardGamePublishResponse {
+        val localVarResponse = createCreatorCardGamePublishWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCreatorCardGamePublishResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+    * 
+    * @param id  
+    * @return ApiResponse<CreateCreatorCardGamePublishResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createCreatorCardGamePublishWithHttpInfo(id: kotlin.String) : ApiResponse<CreateCreatorCardGamePublishResponse?> {
+        val localVariableConfig = createCreatorCardGamePublishRequestConfig(id = id)
+
+        return request<Unit, CreateCreatorCardGamePublishResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createCreatorCardGamePublish
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createCreatorCardGamePublishRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/creator/cards/games/{id}/publish".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
     * 
+    * @param createCreatorCardSetRequest  (optional)
     * @return CreatorCardSetResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -88,8 +311,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorCardSet() : CreatorCardSetResponse {
-        val localVarResponse = createCreatorCardSetWithHttpInfo()
+    fun createCreatorCardSet(createCreatorCardSetRequest: CreateCreatorCardSetRequest? = null) : CreatorCardSetResponse {
+        val localVarResponse = createCreatorCardSetWithHttpInfo(createCreatorCardSetRequest = createCreatorCardSetRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorCardSetResponse
@@ -109,16 +332,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
     * 
+    * @param createCreatorCardSetRequest  (optional)
     * @return ApiResponse<CreatorCardSetResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorCardSetWithHttpInfo() : ApiResponse<CreatorCardSetResponse?> {
-        val localVariableConfig = createCreatorCardSetRequestConfig()
+    fun createCreatorCardSetWithHttpInfo(createCreatorCardSetRequest: CreateCreatorCardSetRequest? = null) : ApiResponse<CreatorCardSetResponse?> {
+        val localVariableConfig = createCreatorCardSetRequestConfig(createCreatorCardSetRequest = createCreatorCardSetRequest)
 
-        return request<Unit, CreatorCardSetResponse>(
+        return request<CreateCreatorCardSetRequest, CreatorCardSetResponse>(
             localVariableConfig
         )
     }
@@ -126,12 +350,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * To obtain the request config of the operation createCreatorCardSet
     *
+    * @param createCreatorCardSetRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorCardSetRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorCardSetRequestConfig(createCreatorCardSetRequest: CreateCreatorCardSetRequest? = null) : RequestConfig<CreateCreatorCardSetRequest> {
+        val localVariableBody = createCreatorCardSetRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -148,6 +374,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * 
     * @param id  
     * @param slug  
+    * @param createCreatorCardSetArtRequest  (optional)
     * @return CreatorCardSetResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -157,8 +384,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorCardSetArt(id: kotlin.String, slug: kotlin.String) : CreatorCardSetResponse {
-        val localVarResponse = createCreatorCardSetArtWithHttpInfo(id = id, slug = slug)
+    fun createCreatorCardSetArt(id: kotlin.String, slug: kotlin.String, createCreatorCardSetArtRequest: CreateCreatorCardSetArtRequest? = null) : CreatorCardSetResponse {
+        val localVarResponse = createCreatorCardSetArtWithHttpInfo(id = id, slug = slug, createCreatorCardSetArtRequest = createCreatorCardSetArtRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorCardSetResponse
@@ -180,16 +407,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * 
     * @param id  
     * @param slug  
+    * @param createCreatorCardSetArtRequest  (optional)
     * @return ApiResponse<CreatorCardSetResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorCardSetArtWithHttpInfo(id: kotlin.String, slug: kotlin.String) : ApiResponse<CreatorCardSetResponse?> {
-        val localVariableConfig = createCreatorCardSetArtRequestConfig(id = id, slug = slug)
+    fun createCreatorCardSetArtWithHttpInfo(id: kotlin.String, slug: kotlin.String, createCreatorCardSetArtRequest: CreateCreatorCardSetArtRequest? = null) : ApiResponse<CreatorCardSetResponse?> {
+        val localVariableConfig = createCreatorCardSetArtRequestConfig(id = id, slug = slug, createCreatorCardSetArtRequest = createCreatorCardSetArtRequest)
 
-        return request<Unit, CreatorCardSetResponse>(
+        return request<CreateCreatorCardSetArtRequest, CreatorCardSetResponse>(
             localVariableConfig
         )
     }
@@ -199,12 +427,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     *
     * @param id  
     * @param slug  
+    * @param createCreatorCardSetArtRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorCardSetArtRequestConfig(id: kotlin.String, slug: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorCardSetArtRequestConfig(id: kotlin.String, slug: kotlin.String, createCreatorCardSetArtRequest: CreateCreatorCardSetArtRequest? = null) : RequestConfig<CreateCreatorCardSetArtRequest> {
+        val localVariableBody = createCreatorCardSetArtRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -361,6 +591,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * 
     * @param format  
     * @param id  
+    * @param createCreatorCreationSubmitRequest  (optional)
     * @return CreateCreatorCreationSubmitResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -370,8 +601,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorCreationSubmit(format: kotlin.String, id: kotlin.String) : CreateCreatorCreationSubmitResponse {
-        val localVarResponse = createCreatorCreationSubmitWithHttpInfo(format = format, id = id)
+    fun createCreatorCreationSubmit(format: kotlin.String, id: kotlin.String, createCreatorCreationSubmitRequest: CreateCreatorCreationSubmitRequest? = null) : CreateCreatorCreationSubmitResponse {
+        val localVarResponse = createCreatorCreationSubmitWithHttpInfo(format = format, id = id, createCreatorCreationSubmitRequest = createCreatorCreationSubmitRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCreatorCreationSubmitResponse
@@ -393,16 +624,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * 
     * @param format  
     * @param id  
+    * @param createCreatorCreationSubmitRequest  (optional)
     * @return ApiResponse<CreateCreatorCreationSubmitResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorCreationSubmitWithHttpInfo(format: kotlin.String, id: kotlin.String) : ApiResponse<CreateCreatorCreationSubmitResponse?> {
-        val localVariableConfig = createCreatorCreationSubmitRequestConfig(format = format, id = id)
+    fun createCreatorCreationSubmitWithHttpInfo(format: kotlin.String, id: kotlin.String, createCreatorCreationSubmitRequest: CreateCreatorCreationSubmitRequest? = null) : ApiResponse<CreateCreatorCreationSubmitResponse?> {
+        val localVariableConfig = createCreatorCreationSubmitRequestConfig(format = format, id = id, createCreatorCreationSubmitRequest = createCreatorCreationSubmitRequest)
 
-        return request<Unit, CreateCreatorCreationSubmitResponse>(
+        return request<CreateCreatorCreationSubmitRequest, CreateCreatorCreationSubmitResponse>(
             localVariableConfig
         )
     }
@@ -412,12 +644,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     *
     * @param format  
     * @param id  
+    * @param createCreatorCreationSubmitRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorCreationSubmitRequestConfig(format: kotlin.String, id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorCreationSubmitRequestConfig(format: kotlin.String, id: kotlin.String, createCreatorCreationSubmitRequest: CreateCreatorCreationSubmitRequest? = null) : RequestConfig<CreateCreatorCreationSubmitRequest> {
+        val localVariableBody = createCreatorCreationSubmitRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -432,6 +666,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
     * 
+    * @param createCreatorImportRequest  (optional)
     * @return GetCreatorImportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -441,8 +676,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorImport() : GetCreatorImportResponse {
-        val localVarResponse = createCreatorImportWithHttpInfo()
+    fun createCreatorImport(createCreatorImportRequest: CreateCreatorImportRequest? = null) : GetCreatorImportResponse {
+        val localVarResponse = createCreatorImportWithHttpInfo(createCreatorImportRequest = createCreatorImportRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetCreatorImportResponse
@@ -462,16 +697,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
     * 
+    * @param createCreatorImportRequest  (optional)
     * @return ApiResponse<GetCreatorImportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorImportWithHttpInfo() : ApiResponse<GetCreatorImportResponse?> {
-        val localVariableConfig = createCreatorImportRequestConfig()
+    fun createCreatorImportWithHttpInfo(createCreatorImportRequest: CreateCreatorImportRequest? = null) : ApiResponse<GetCreatorImportResponse?> {
+        val localVariableConfig = createCreatorImportRequestConfig(createCreatorImportRequest = createCreatorImportRequest)
 
-        return request<Unit, GetCreatorImportResponse>(
+        return request<CreateCreatorImportRequest, GetCreatorImportResponse>(
             localVariableConfig
         )
     }
@@ -479,12 +715,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * To obtain the request config of the operation createCreatorImport
     *
+    * @param createCreatorImportRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorImportRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorImportRequestConfig(createCreatorImportRequest: CreateCreatorImportRequest? = null) : RequestConfig<CreateCreatorImportRequest> {
+        val localVariableBody = createCreatorImportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -569,6 +807,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
     * 
+    * @param createCreatorItemModelRequest  (optional)
     * @return CreatorItemModelResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -578,8 +817,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorItemModel() : CreatorItemModelResponse {
-        val localVarResponse = createCreatorItemModelWithHttpInfo()
+    fun createCreatorItemModel(createCreatorItemModelRequest: CreateCreatorItemModelRequest? = null) : CreatorItemModelResponse {
+        val localVarResponse = createCreatorItemModelWithHttpInfo(createCreatorItemModelRequest = createCreatorItemModelRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorItemModelResponse
@@ -599,16 +838,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
     * 
+    * @param createCreatorItemModelRequest  (optional)
     * @return ApiResponse<CreatorItemModelResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorItemModelWithHttpInfo() : ApiResponse<CreatorItemModelResponse?> {
-        val localVariableConfig = createCreatorItemModelRequestConfig()
+    fun createCreatorItemModelWithHttpInfo(createCreatorItemModelRequest: CreateCreatorItemModelRequest? = null) : ApiResponse<CreatorItemModelResponse?> {
+        val localVariableConfig = createCreatorItemModelRequestConfig(createCreatorItemModelRequest = createCreatorItemModelRequest)
 
-        return request<Unit, CreatorItemModelResponse>(
+        return request<CreateCreatorItemModelRequest, CreatorItemModelResponse>(
             localVariableConfig
         )
     }
@@ -616,12 +856,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * To obtain the request config of the operation createCreatorItemModel
     *
+    * @param createCreatorItemModelRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorItemModelRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorItemModelRequestConfig(createCreatorItemModelRequest: CreateCreatorItemModelRequest? = null) : RequestConfig<CreateCreatorItemModelRequest> {
+        val localVariableBody = createCreatorItemModelRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -636,6 +878,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
     * 
+    * @param createCreatorItemModelCheckRequest  (optional)
     * @return CreateCreatorItemModelCheckResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -645,8 +888,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorItemModelCheck() : CreateCreatorItemModelCheckResponse {
-        val localVarResponse = createCreatorItemModelCheckWithHttpInfo()
+    fun createCreatorItemModelCheck(createCreatorItemModelCheckRequest: CreateCreatorItemModelCheckRequest? = null) : CreateCreatorItemModelCheckResponse {
+        val localVarResponse = createCreatorItemModelCheckWithHttpInfo(createCreatorItemModelCheckRequest = createCreatorItemModelCheckRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCreatorItemModelCheckResponse
@@ -666,16 +909,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
     * 
+    * @param createCreatorItemModelCheckRequest  (optional)
     * @return ApiResponse<CreateCreatorItemModelCheckResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorItemModelCheckWithHttpInfo() : ApiResponse<CreateCreatorItemModelCheckResponse?> {
-        val localVariableConfig = createCreatorItemModelCheckRequestConfig()
+    fun createCreatorItemModelCheckWithHttpInfo(createCreatorItemModelCheckRequest: CreateCreatorItemModelCheckRequest? = null) : ApiResponse<CreateCreatorItemModelCheckResponse?> {
+        val localVariableConfig = createCreatorItemModelCheckRequestConfig(createCreatorItemModelCheckRequest = createCreatorItemModelCheckRequest)
 
-        return request<Unit, CreateCreatorItemModelCheckResponse>(
+        return request<CreateCreatorItemModelCheckRequest, CreateCreatorItemModelCheckResponse>(
             localVariableConfig
         )
     }
@@ -683,12 +927,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * To obtain the request config of the operation createCreatorItemModelCheck
     *
+    * @param createCreatorItemModelCheckRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorItemModelCheckRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorItemModelCheckRequestConfig(createCreatorItemModelCheckRequest: CreateCreatorItemModelCheckRequest? = null) : RequestConfig<CreateCreatorItemModelCheckRequest> {
+        val localVariableBody = createCreatorItemModelCheckRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -773,6 +1019,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
     * 
+    * @param createCreatorCardSetArtRequest  (optional)
     * @return CreateCreatorItemPreviewResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -782,8 +1029,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorItemPreview() : CreateCreatorItemPreviewResponse {
-        val localVarResponse = createCreatorItemPreviewWithHttpInfo()
+    fun createCreatorItemPreview(createCreatorCardSetArtRequest: CreateCreatorCardSetArtRequest? = null) : CreateCreatorItemPreviewResponse {
+        val localVarResponse = createCreatorItemPreviewWithHttpInfo(createCreatorCardSetArtRequest = createCreatorCardSetArtRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCreatorItemPreviewResponse
@@ -803,16 +1050,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
     * 
+    * @param createCreatorCardSetArtRequest  (optional)
     * @return ApiResponse<CreateCreatorItemPreviewResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorItemPreviewWithHttpInfo() : ApiResponse<CreateCreatorItemPreviewResponse?> {
-        val localVariableConfig = createCreatorItemPreviewRequestConfig()
+    fun createCreatorItemPreviewWithHttpInfo(createCreatorCardSetArtRequest: CreateCreatorCardSetArtRequest? = null) : ApiResponse<CreateCreatorItemPreviewResponse?> {
+        val localVariableConfig = createCreatorItemPreviewRequestConfig(createCreatorCardSetArtRequest = createCreatorCardSetArtRequest)
 
-        return request<Unit, CreateCreatorItemPreviewResponse>(
+        return request<CreateCreatorCardSetArtRequest, CreateCreatorItemPreviewResponse>(
             localVariableConfig
         )
     }
@@ -820,12 +1068,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * To obtain the request config of the operation createCreatorItemPreview
     *
+    * @param createCreatorCardSetArtRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorItemPreviewRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorItemPreviewRequestConfig(createCreatorCardSetArtRequest: CreateCreatorCardSetArtRequest? = null) : RequestConfig<CreateCreatorCardSetArtRequest> {
+        val localVariableBody = createCreatorCardSetArtRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -840,6 +1090,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
     * 
+    * @param createCreatorItemWearableRequest  (optional)
     * @return CreatorItemWearableResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -849,8 +1100,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorItemWearable() : CreatorItemWearableResponse {
-        val localVarResponse = createCreatorItemWearableWithHttpInfo()
+    fun createCreatorItemWearable(createCreatorItemWearableRequest: CreateCreatorItemWearableRequest? = null) : CreatorItemWearableResponse {
+        val localVarResponse = createCreatorItemWearableWithHttpInfo(createCreatorItemWearableRequest = createCreatorItemWearableRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorItemWearableResponse
@@ -870,16 +1121,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
     * 
+    * @param createCreatorItemWearableRequest  (optional)
     * @return ApiResponse<CreatorItemWearableResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorItemWearableWithHttpInfo() : ApiResponse<CreatorItemWearableResponse?> {
-        val localVariableConfig = createCreatorItemWearableRequestConfig()
+    fun createCreatorItemWearableWithHttpInfo(createCreatorItemWearableRequest: CreateCreatorItemWearableRequest? = null) : ApiResponse<CreatorItemWearableResponse?> {
+        val localVariableConfig = createCreatorItemWearableRequestConfig(createCreatorItemWearableRequest = createCreatorItemWearableRequest)
 
-        return request<Unit, CreatorItemWearableResponse>(
+        return request<CreateCreatorItemWearableRequest, CreatorItemWearableResponse>(
             localVariableConfig
         )
     }
@@ -887,12 +1139,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * To obtain the request config of the operation createCreatorItemWearable
     *
+    * @param createCreatorItemWearableRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorItemWearableRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorItemWearableRequestConfig(createCreatorItemWearableRequest: CreateCreatorItemWearableRequest? = null) : RequestConfig<CreateCreatorItemWearableRequest> {
+        val localVariableBody = createCreatorItemWearableRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -908,6 +1162,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
     * 
     * @param id  
+    * @param createCreatorItemWearableSubmitRequest  (optional)
     * @return CreatorItemWearableResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -917,8 +1172,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorItemWearableSubmit(id: kotlin.String) : CreatorItemWearableResponse {
-        val localVarResponse = createCreatorItemWearableSubmitWithHttpInfo(id = id)
+    fun createCreatorItemWearableSubmit(id: kotlin.String, createCreatorItemWearableSubmitRequest: CreateCreatorItemWearableSubmitRequest? = null) : CreatorItemWearableResponse {
+        val localVarResponse = createCreatorItemWearableSubmitWithHttpInfo(id = id, createCreatorItemWearableSubmitRequest = createCreatorItemWearableSubmitRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorItemWearableResponse
@@ -939,16 +1194,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
     * 
     * @param id  
+    * @param createCreatorItemWearableSubmitRequest  (optional)
     * @return ApiResponse<CreatorItemWearableResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorItemWearableSubmitWithHttpInfo(id: kotlin.String) : ApiResponse<CreatorItemWearableResponse?> {
-        val localVariableConfig = createCreatorItemWearableSubmitRequestConfig(id = id)
+    fun createCreatorItemWearableSubmitWithHttpInfo(id: kotlin.String, createCreatorItemWearableSubmitRequest: CreateCreatorItemWearableSubmitRequest? = null) : ApiResponse<CreatorItemWearableResponse?> {
+        val localVariableConfig = createCreatorItemWearableSubmitRequestConfig(id = id, createCreatorItemWearableSubmitRequest = createCreatorItemWearableSubmitRequest)
 
-        return request<Unit, CreatorItemWearableResponse>(
+        return request<CreateCreatorItemWearableSubmitRequest, CreatorItemWearableResponse>(
             localVariableConfig
         )
     }
@@ -957,12 +1213,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation createCreatorItemWearableSubmit
     *
     * @param id  
+    * @param createCreatorItemWearableSubmitRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorItemWearableSubmitRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorItemWearableSubmitRequestConfig(id: kotlin.String, createCreatorItemWearableSubmitRequest: CreateCreatorItemWearableSubmitRequest? = null) : RequestConfig<CreateCreatorItemWearableSubmitRequest> {
+        val localVariableBody = createCreatorItemWearableSubmitRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -978,6 +1236,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Hide a buyer review from your public page (it is kept, and its rating still counts).
     * 
     * @param reviewId  
+    * @param reasonRequest2  (optional)
     * @return CreatorReviewResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -987,8 +1246,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorReviewHide(reviewId: kotlin.String) : CreatorReviewResponse {
-        val localVarResponse = createCreatorReviewHideWithHttpInfo(reviewId = reviewId)
+    fun createCreatorReviewHide(reviewId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : CreatorReviewResponse {
+        val localVarResponse = createCreatorReviewHideWithHttpInfo(reviewId = reviewId, reasonRequest2 = reasonRequest2)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorReviewResponse
@@ -1009,16 +1268,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Hide a buyer review from your public page (it is kept, and its rating still counts).
     * 
     * @param reviewId  
+    * @param reasonRequest2  (optional)
     * @return ApiResponse<CreatorReviewResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorReviewHideWithHttpInfo(reviewId: kotlin.String) : ApiResponse<CreatorReviewResponse?> {
-        val localVariableConfig = createCreatorReviewHideRequestConfig(reviewId = reviewId)
+    fun createCreatorReviewHideWithHttpInfo(reviewId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : ApiResponse<CreatorReviewResponse?> {
+        val localVariableConfig = createCreatorReviewHideRequestConfig(reviewId = reviewId, reasonRequest2 = reasonRequest2)
 
-        return request<Unit, CreatorReviewResponse>(
+        return request<ReasonRequest2, CreatorReviewResponse>(
             localVariableConfig
         )
     }
@@ -1027,12 +1287,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation createCreatorReviewHide
     *
     * @param reviewId  
+    * @param reasonRequest2  (optional)
     * @return RequestConfig
     */
-    fun createCreatorReviewHideRequestConfig(reviewId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorReviewHideRequestConfig(reviewId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : RequestConfig<ReasonRequest2> {
+        val localVariableBody = reasonRequest2
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1048,6 +1310,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Reply to a buyer review of your creation (or change your reply).
     * 
     * @param reviewId  
+    * @param createCreatorReviewReplyRequest  (optional)
     * @return CreatorReviewResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1057,8 +1320,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorReviewReply(reviewId: kotlin.String) : CreatorReviewResponse {
-        val localVarResponse = createCreatorReviewReplyWithHttpInfo(reviewId = reviewId)
+    fun createCreatorReviewReply(reviewId: kotlin.String, createCreatorReviewReplyRequest: CreateCreatorReviewReplyRequest? = null) : CreatorReviewResponse {
+        val localVarResponse = createCreatorReviewReplyWithHttpInfo(reviewId = reviewId, createCreatorReviewReplyRequest = createCreatorReviewReplyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorReviewResponse
@@ -1079,16 +1342,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Reply to a buyer review of your creation (or change your reply).
     * 
     * @param reviewId  
+    * @param createCreatorReviewReplyRequest  (optional)
     * @return ApiResponse<CreatorReviewResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorReviewReplyWithHttpInfo(reviewId: kotlin.String) : ApiResponse<CreatorReviewResponse?> {
-        val localVariableConfig = createCreatorReviewReplyRequestConfig(reviewId = reviewId)
+    fun createCreatorReviewReplyWithHttpInfo(reviewId: kotlin.String, createCreatorReviewReplyRequest: CreateCreatorReviewReplyRequest? = null) : ApiResponse<CreatorReviewResponse?> {
+        val localVariableConfig = createCreatorReviewReplyRequestConfig(reviewId = reviewId, createCreatorReviewReplyRequest = createCreatorReviewReplyRequest)
 
-        return request<Unit, CreatorReviewResponse>(
+        return request<CreateCreatorReviewReplyRequest, CreatorReviewResponse>(
             localVariableConfig
         )
     }
@@ -1097,12 +1361,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation createCreatorReviewReply
     *
     * @param reviewId  
+    * @param createCreatorReviewReplyRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorReviewReplyRequestConfig(reviewId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorReviewReplyRequestConfig(reviewId: kotlin.String, createCreatorReviewReplyRequest: CreateCreatorReviewReplyRequest? = null) : RequestConfig<CreateCreatorReviewReplyRequest> {
+        val localVariableBody = createCreatorReviewReplyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1118,6 +1384,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Report a buyer review to Crossly (abuse, spam, not a real buyer).
     * 
     * @param reviewId  
+    * @param reasonRequest  (optional)
     * @return CreatorReviewResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1127,8 +1394,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorReviewReport(reviewId: kotlin.String) : CreatorReviewResponse {
-        val localVarResponse = createCreatorReviewReportWithHttpInfo(reviewId = reviewId)
+    fun createCreatorReviewReport(reviewId: kotlin.String, reasonRequest: ReasonRequest? = null) : CreatorReviewResponse {
+        val localVarResponse = createCreatorReviewReportWithHttpInfo(reviewId = reviewId, reasonRequest = reasonRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorReviewResponse
@@ -1149,16 +1416,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Report a buyer review to Crossly (abuse, spam, not a real buyer).
     * 
     * @param reviewId  
+    * @param reasonRequest  (optional)
     * @return ApiResponse<CreatorReviewResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorReviewReportWithHttpInfo(reviewId: kotlin.String) : ApiResponse<CreatorReviewResponse?> {
-        val localVariableConfig = createCreatorReviewReportRequestConfig(reviewId = reviewId)
+    fun createCreatorReviewReportWithHttpInfo(reviewId: kotlin.String, reasonRequest: ReasonRequest? = null) : ApiResponse<CreatorReviewResponse?> {
+        val localVariableConfig = createCreatorReviewReportRequestConfig(reviewId = reviewId, reasonRequest = reasonRequest)
 
-        return request<Unit, CreatorReviewResponse>(
+        return request<ReasonRequest, CreatorReviewResponse>(
             localVariableConfig
         )
     }
@@ -1167,12 +1435,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation createCreatorReviewReport
     *
     * @param reviewId  
+    * @param reasonRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorReviewReportRequestConfig(reviewId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCreatorReviewReportRequestConfig(reviewId: kotlin.String, reasonRequest: ReasonRequest? = null) : RequestConfig<ReasonRequest> {
+        val localVariableBody = reasonRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1248,6 +1518,74 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/creator/reviews/{reviewId}/unhide".replace("{"+"reviewId"+"}", "$reviewId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Delete a composed card game that was never published.
+    * 
+    * @param id  
+    * @return void
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteCreatorCardGame(id: kotlin.String) : Unit {
+        val localVarResponse = deleteCreatorCardGameWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> Unit
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Delete a composed card game that was never published.
+    * 
+    * @param id  
+    * @return ApiResponse<Unit?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteCreatorCardGameWithHttpInfo(id: kotlin.String) : ApiResponse<Unit?> {
+        val localVariableConfig = deleteCreatorCardGameRequestConfig(id = id)
+
+        return request<Unit, Unit>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteCreatorCardGame
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteCreatorCardGameRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/creator/cards/games/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1452,6 +1790,76 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
         return RequestConfig(
             method = RequestMethod.DELETE,
             path = "/v1/creator/items/wearables/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One composed card game with its check: issues by field and conformance problems.
+    * 
+    * @param id  
+    * @return CreatorCardGameResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getCreatorCardGame(id: kotlin.String) : CreatorCardGameResponse {
+        val localVarResponse = getCreatorCardGameWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorCardGameResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One composed card game with its check: issues by field and conformance problems.
+    * 
+    * @param id  
+    * @return ApiResponse<CreatorCardGameResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getCreatorCardGameWithHttpInfo(id: kotlin.String) : ApiResponse<CreatorCardGameResponse?> {
+        val localVariableConfig = getCreatorCardGameRequestConfig(id = id)
+
+        return request<Unit, CreatorCardGameResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getCreatorCardGame
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getCreatorCardGameRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/creator/cards/games/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1972,7 +2380,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getCreatorEarningExport(format: Format_getCreatorEarningExport?, rail: Rail_getCreatorEarningExport?, source: Source_getCreatorEarningExport?, state: State_getCreatorEarningExport?, group: Group_getCreatorEarningExport?, gameId: java.util.UUID?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : kotlin.String {
+    fun getCreatorEarningExport(format: Format_getCreatorEarningExport? = null, rail: Rail_getCreatorEarningExport? = null, source: Source_getCreatorEarningExport? = null, state: State_getCreatorEarningExport? = null, group: Group_getCreatorEarningExport? = null, gameId: java.util.UUID? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null) : kotlin.String {
         val localVarResponse = getCreatorEarningExportWithHttpInfo(format = format, rail = rail, source = source, state = state, group = group, gameId = gameId, from = from, to = to)
 
         return when (localVarResponse.responseType) {
@@ -2007,7 +2415,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getCreatorEarningExportWithHttpInfo(format: Format_getCreatorEarningExport?, rail: Rail_getCreatorEarningExport?, source: Source_getCreatorEarningExport?, state: State_getCreatorEarningExport?, group: Group_getCreatorEarningExport?, gameId: java.util.UUID?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : ApiResponse<kotlin.String?> {
+    fun getCreatorEarningExportWithHttpInfo(format: Format_getCreatorEarningExport? = null, rail: Rail_getCreatorEarningExport? = null, source: Source_getCreatorEarningExport? = null, state: State_getCreatorEarningExport? = null, group: Group_getCreatorEarningExport? = null, gameId: java.util.UUID? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null) : ApiResponse<kotlin.String?> {
         val localVariableConfig = getCreatorEarningExportRequestConfig(format = format, rail = rail, source = source, state = state, group = group, gameId = gameId, from = from, to = to)
 
         return request<Unit, kotlin.String>(
@@ -2028,7 +2436,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * @param to  (optional)
     * @return RequestConfig
     */
-    fun getCreatorEarningExportRequestConfig(format: Format_getCreatorEarningExport?, rail: Rail_getCreatorEarningExport?, source: Source_getCreatorEarningExport?, state: State_getCreatorEarningExport?, group: Group_getCreatorEarningExport?, gameId: java.util.UUID?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : RequestConfig<Unit> {
+    fun getCreatorEarningExportRequestConfig(format: Format_getCreatorEarningExport? = null, rail: Rail_getCreatorEarningExport? = null, source: Source_getCreatorEarningExport? = null, state: State_getCreatorEarningExport? = null, group: Group_getCreatorEarningExport? = null, gameId: java.util.UUID? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2688,6 +3096,73 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     }
 
     /**
+    * Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+    * 
+    * @return ListCreatorCardGamesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listCreatorCardGames() : ListCreatorCardGamesResponse {
+        val localVarResponse = listCreatorCardGamesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListCreatorCardGamesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+    * 
+    * @return ApiResponse<ListCreatorCardGamesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listCreatorCardGamesWithHttpInfo() : ApiResponse<ListCreatorCardGamesResponse?> {
+        val localVariableConfig = listCreatorCardGamesRequestConfig()
+
+        return request<Unit, ListCreatorCardGamesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listCreatorCardGames
+    *
+    * @return RequestConfig
+    */
+    fun listCreatorCardGamesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/creator/cards/games",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
     * 
     * @return ListCreatorCardSetsResponse
@@ -2759,6 +3234,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * 
     * @param format  
     * @param id  
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ListCreatorCreationReviewsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2768,8 +3245,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCreatorCreationReviews(format: kotlin.String, id: kotlin.String) : ListCreatorCreationReviewsResponse {
-        val localVarResponse = listCreatorCreationReviewsWithHttpInfo(format = format, id = id)
+    fun listCreatorCreationReviews(format: kotlin.String, id: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListCreatorCreationReviewsResponse {
+        val localVarResponse = listCreatorCreationReviewsWithHttpInfo(format = format, id = id, cursor = cursor, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCreatorCreationReviewsResponse
@@ -2791,14 +3268,16 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * 
     * @param format  
     * @param id  
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListCreatorCreationReviewsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCreatorCreationReviewsWithHttpInfo(format: kotlin.String, id: kotlin.String) : ApiResponse<ListCreatorCreationReviewsResponse?> {
-        val localVariableConfig = listCreatorCreationReviewsRequestConfig(format = format, id = id)
+    fun listCreatorCreationReviewsWithHttpInfo(format: kotlin.String, id: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListCreatorCreationReviewsResponse?> {
+        val localVariableConfig = listCreatorCreationReviewsRequestConfig(format = format, id = id, cursor = cursor, limit = limit)
 
         return request<Unit, ListCreatorCreationReviewsResponse>(
             localVariableConfig
@@ -2810,11 +3289,21 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     *
     * @param format  
     * @param id  
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listCreatorCreationReviewsRequestConfig(format: kotlin.String, id: kotlin.String) : RequestConfig<Unit> {
+    fun listCreatorCreationReviewsRequestConfig(format: kotlin.String, id: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -2828,8 +3317,53 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     }
 
     /**
+     * enum for parameter kind
+     */
+     enum class Kind_listCreatorCreations(val value: kotlin.String) {
+         @Json(name = "item") ITEM("item"),
+         @Json(name = "decor") DECOR("decor"),
+         @Json(name = "interactive") INTERACTIVE("interactive"),
+         @Json(name = "card") CARD("card"),
+         @Json(name = "game") GAME("game"),
+         ;
+     }
+
+    /**
+     * enum for parameter format
+     */
+     enum class Format_listCreatorCreations(val value: kotlin.String) {
+         @Json(name = "wearable") WEARABLE("wearable"),
+         @Json(name = "model") MODEL("model"),
+         @Json(name = "decor") DECOR("decor"),
+         @Json(name = "interactive") INTERACTIVE("interactive"),
+         @Json(name = "card") CARD("card"),
+         @Json(name = "classic_game") CLASSIC_GAME("classic_game"),
+         @Json(name = "card_game") CARD_GAME("card_game"),
+         ;
+     }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listCreatorCreations(val value: kotlin.String) {
+         @Json(name = "draft") DRAFT("draft"),
+         @Json(name = "live") LIVE("live"),
+         @Json(name = "paused") PAUSED("paused"),
+         @Json(name = "in_review") IN_REVIEW("in_review"),
+         @Json(name = "changes_requested") CHANGES_REQUESTED("changes_requested"),
+         @Json(name = "rejected") REJECTED("rejected"),
+         @Json(name = "retired") RETIRED("retired"),
+         ;
+     }
+
+    /**
     * Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
     * 
+    * @param kind  (optional)
+    * @param format  (optional)
+    * @param status  (optional)
+    * @param collection  (optional)
+    * @param q  (optional)
     * @return ListCreatorCreationsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2839,8 +3373,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCreatorCreations() : ListCreatorCreationsResponse {
-        val localVarResponse = listCreatorCreationsWithHttpInfo()
+    fun listCreatorCreations(kind: Kind_listCreatorCreations? = null, format: Format_listCreatorCreations? = null, status: Status_listCreatorCreations? = null, collection: kotlin.String? = null, q: kotlin.String? = null) : ListCreatorCreationsResponse {
+        val localVarResponse = listCreatorCreationsWithHttpInfo(kind = kind, format = format, status = status, collection = collection, q = q)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCreatorCreationsResponse
@@ -2860,14 +3394,19 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
     * 
+    * @param kind  (optional)
+    * @param format  (optional)
+    * @param status  (optional)
+    * @param collection  (optional)
+    * @param q  (optional)
     * @return ApiResponse<ListCreatorCreationsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCreatorCreationsWithHttpInfo() : ApiResponse<ListCreatorCreationsResponse?> {
-        val localVariableConfig = listCreatorCreationsRequestConfig()
+    fun listCreatorCreationsWithHttpInfo(kind: Kind_listCreatorCreations? = null, format: Format_listCreatorCreations? = null, status: Status_listCreatorCreations? = null, collection: kotlin.String? = null, q: kotlin.String? = null) : ApiResponse<ListCreatorCreationsResponse?> {
+        val localVariableConfig = listCreatorCreationsRequestConfig(kind = kind, format = format, status = status, collection = collection, q = q)
 
         return request<Unit, ListCreatorCreationsResponse>(
             localVariableConfig
@@ -2877,11 +3416,33 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * To obtain the request config of the operation listCreatorCreations
     *
+    * @param kind  (optional)
+    * @param format  (optional)
+    * @param status  (optional)
+    * @param collection  (optional)
+    * @param q  (optional)
     * @return RequestConfig
     */
-    fun listCreatorCreationsRequestConfig() : RequestConfig<Unit> {
+    fun listCreatorCreationsRequestConfig(kind: Kind_listCreatorCreations? = null, format: Format_listCreatorCreations? = null, status: Status_listCreatorCreations? = null, collection: kotlin.String? = null, q: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (kind != null) {
+                    put("kind", listOf(kind.toString()))
+                }
+                if (format != null) {
+                    put("format", listOf(format.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (collection != null) {
+                    put("collection", listOf(collection.toString()))
+                }
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -2948,7 +3509,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCreatorEarningTrend(bucket: Bucket_listCreatorEarningTrend?, rail: Rail_listCreatorEarningTrend?, group: Group_listCreatorEarningTrend?, gameId: java.util.UUID?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : ListCreatorEarningTrendResponse {
+    fun listCreatorEarningTrend(bucket: Bucket_listCreatorEarningTrend? = null, rail: Rail_listCreatorEarningTrend? = null, group: Group_listCreatorEarningTrend? = null, gameId: java.util.UUID? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null) : ListCreatorEarningTrendResponse {
         val localVarResponse = listCreatorEarningTrendWithHttpInfo(bucket = bucket, rail = rail, group = group, gameId = gameId, from = from, to = to)
 
         return when (localVarResponse.responseType) {
@@ -2981,7 +3542,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCreatorEarningTrendWithHttpInfo(bucket: Bucket_listCreatorEarningTrend?, rail: Rail_listCreatorEarningTrend?, group: Group_listCreatorEarningTrend?, gameId: java.util.UUID?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : ApiResponse<ListCreatorEarningTrendResponse?> {
+    fun listCreatorEarningTrendWithHttpInfo(bucket: Bucket_listCreatorEarningTrend? = null, rail: Rail_listCreatorEarningTrend? = null, group: Group_listCreatorEarningTrend? = null, gameId: java.util.UUID? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null) : ApiResponse<ListCreatorEarningTrendResponse?> {
         val localVariableConfig = listCreatorEarningTrendRequestConfig(bucket = bucket, rail = rail, group = group, gameId = gameId, from = from, to = to)
 
         return request<Unit, ListCreatorEarningTrendResponse>(
@@ -3000,7 +3561,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * @param to  (optional)
     * @return RequestConfig
     */
-    fun listCreatorEarningTrendRequestConfig(bucket: Bucket_listCreatorEarningTrend?, rail: Rail_listCreatorEarningTrend?, group: Group_listCreatorEarningTrend?, gameId: java.util.UUID?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?) : RequestConfig<Unit> {
+    fun listCreatorEarningTrendRequestConfig(bucket: Bucket_listCreatorEarningTrend? = null, rail: Rail_listCreatorEarningTrend? = null, group: Group_listCreatorEarningTrend? = null, gameId: java.util.UUID? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -3115,7 +3676,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCreatorEarnings(rail: Rail_listCreatorEarnings?, source: Source_listCreatorEarnings?, group: Group_listCreatorEarnings?, gameId: java.util.UUID?, state: State_listCreatorEarnings?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, cursor: kotlin.String?, limit: kotlin.Int?) : ListCreatorEarningsResponse {
+    fun listCreatorEarnings(rail: Rail_listCreatorEarnings? = null, source: Source_listCreatorEarnings? = null, group: Group_listCreatorEarnings? = null, gameId: java.util.UUID? = null, state: State_listCreatorEarnings? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, cursor: kotlin.String? = null, limit: kotlin.Int? = null) : ListCreatorEarningsResponse {
         val localVarResponse = listCreatorEarningsWithHttpInfo(rail = rail, source = source, group = group, gameId = gameId, state = state, from = from, to = to, cursor = cursor, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -3151,7 +3712,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCreatorEarningsWithHttpInfo(rail: Rail_listCreatorEarnings?, source: Source_listCreatorEarnings?, group: Group_listCreatorEarnings?, gameId: java.util.UUID?, state: State_listCreatorEarnings?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, cursor: kotlin.String?, limit: kotlin.Int?) : ApiResponse<ListCreatorEarningsResponse?> {
+    fun listCreatorEarningsWithHttpInfo(rail: Rail_listCreatorEarnings? = null, source: Source_listCreatorEarnings? = null, group: Group_listCreatorEarnings? = null, gameId: java.util.UUID? = null, state: State_listCreatorEarnings? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, cursor: kotlin.String? = null, limit: kotlin.Int? = null) : ApiResponse<ListCreatorEarningsResponse?> {
         val localVariableConfig = listCreatorEarningsRequestConfig(rail = rail, source = source, group = group, gameId = gameId, state = state, from = from, to = to, cursor = cursor, limit = limit)
 
         return request<Unit, ListCreatorEarningsResponse>(
@@ -3173,7 +3734,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listCreatorEarningsRequestConfig(rail: Rail_listCreatorEarnings?, source: Source_listCreatorEarnings?, group: Group_listCreatorEarnings?, gameId: java.util.UUID?, state: State_listCreatorEarnings?, from: java.time.OffsetDateTime?, to: java.time.OffsetDateTime?, cursor: kotlin.String?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listCreatorEarningsRequestConfig(rail: Rail_listCreatorEarnings? = null, source: Source_listCreatorEarnings? = null, group: Group_listCreatorEarnings? = null, gameId: java.util.UUID? = null, state: State_listCreatorEarnings? = null, from: java.time.OffsetDateTime? = null, to: java.time.OffsetDateTime? = null, cursor: kotlin.String? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -3402,7 +3963,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCreatorItems(kind: Kind_listCreatorItems?, status: Status_listCreatorItems?, rail: Rail_listCreatorItems?) : ListCreatorItemsResponse {
+    fun listCreatorItems(kind: Kind_listCreatorItems? = null, status: Status_listCreatorItems? = null, rail: Rail_listCreatorItems? = null) : ListCreatorItemsResponse {
         val localVarResponse = listCreatorItemsWithHttpInfo(kind = kind, status = status, rail = rail)
 
         return when (localVarResponse.responseType) {
@@ -3432,7 +3993,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCreatorItemsWithHttpInfo(kind: Kind_listCreatorItems?, status: Status_listCreatorItems?, rail: Rail_listCreatorItems?) : ApiResponse<ListCreatorItemsResponse?> {
+    fun listCreatorItemsWithHttpInfo(kind: Kind_listCreatorItems? = null, status: Status_listCreatorItems? = null, rail: Rail_listCreatorItems? = null) : ApiResponse<ListCreatorItemsResponse?> {
         val localVariableConfig = listCreatorItemsRequestConfig(kind = kind, status = status, rail = rail)
 
         return request<Unit, ListCreatorItemsResponse>(
@@ -3448,7 +4009,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * @param rail  (optional)
     * @return RequestConfig
     */
-    fun listCreatorItemsRequestConfig(kind: Kind_listCreatorItems?, status: Status_listCreatorItems?, rail: Rail_listCreatorItems?) : RequestConfig<Unit> {
+    fun listCreatorItemsRequestConfig(kind: Kind_listCreatorItems? = null, status: Status_listCreatorItems? = null, rail: Rail_listCreatorItems? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -3484,6 +4045,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
          @Json(name = "card_game") CARD_GAME("card_game"),
          @Json(name = "model") MODEL("model"),
          @Json(name = "toolbox") TOOLBOX("toolbox"),
+         @Json(name = "notification") NOTIFICATION("notification"),
+         @Json(name = "game_media") GAME_MEDIA("game_media"),
          ;
      }
 
@@ -3514,7 +4077,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCreatorReviews(kind: Kind_listCreatorReviews?, state: State_listCreatorReviews?, limit: kotlin.Int?) : ListCreatorReviewsResponse {
+    fun listCreatorReviews(kind: Kind_listCreatorReviews? = null, state: State_listCreatorReviews? = null, limit: kotlin.Int? = null) : ListCreatorReviewsResponse {
         val localVarResponse = listCreatorReviewsWithHttpInfo(kind = kind, state = state, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -3544,7 +4107,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCreatorReviewsWithHttpInfo(kind: Kind_listCreatorReviews?, state: State_listCreatorReviews?, limit: kotlin.Int?) : ApiResponse<ListCreatorReviewsResponse?> {
+    fun listCreatorReviewsWithHttpInfo(kind: Kind_listCreatorReviews? = null, state: State_listCreatorReviews? = null, limit: kotlin.Int? = null) : ApiResponse<ListCreatorReviewsResponse?> {
         val localVariableConfig = listCreatorReviewsRequestConfig(kind = kind, state = state, limit = limit)
 
         return request<Unit, ListCreatorReviewsResponse>(
@@ -3560,7 +4123,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listCreatorReviewsRequestConfig(kind: Kind_listCreatorReviews?, state: State_listCreatorReviews?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listCreatorReviewsRequestConfig(kind: Kind_listCreatorReviews? = null, state: State_listCreatorReviews? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -3580,6 +4143,76 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/creator/reviews",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+    * 
+    * @param id  
+    * @return CreatorCardGameResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateCreatorCardGame(id: kotlin.String) : CreatorCardGameResponse {
+        val localVarResponse = updateCreatorCardGameWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorCardGameResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+    * 
+    * @param id  
+    * @return ApiResponse<CreatorCardGameResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateCreatorCardGameWithHttpInfo(id: kotlin.String) : ApiResponse<CreatorCardGameResponse?> {
+        val localVariableConfig = updateCreatorCardGameRequestConfig(id = id)
+
+        return request<Unit, CreatorCardGameResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateCreatorCardGame
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun updateCreatorCardGameRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/creator/cards/games/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -3730,6 +4363,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
     * 
     * @param id  
+    * @param updateCreatorItemWearableRequest  (optional)
     * @return CreatorItemWearableResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3739,8 +4373,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateCreatorItemWearable(id: kotlin.String) : CreatorItemWearableResponse {
-        val localVarResponse = updateCreatorItemWearableWithHttpInfo(id = id)
+    fun updateCreatorItemWearable(id: kotlin.String, updateCreatorItemWearableRequest: UpdateCreatorItemWearableRequest? = null) : CreatorItemWearableResponse {
+        val localVarResponse = updateCreatorItemWearableWithHttpInfo(id = id, updateCreatorItemWearableRequest = updateCreatorItemWearableRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorItemWearableResponse
@@ -3761,16 +4395,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
     * 
     * @param id  
+    * @param updateCreatorItemWearableRequest  (optional)
     * @return ApiResponse<CreatorItemWearableResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateCreatorItemWearableWithHttpInfo(id: kotlin.String) : ApiResponse<CreatorItemWearableResponse?> {
-        val localVariableConfig = updateCreatorItemWearableRequestConfig(id = id)
+    fun updateCreatorItemWearableWithHttpInfo(id: kotlin.String, updateCreatorItemWearableRequest: UpdateCreatorItemWearableRequest? = null) : ApiResponse<CreatorItemWearableResponse?> {
+        val localVariableConfig = updateCreatorItemWearableRequestConfig(id = id, updateCreatorItemWearableRequest = updateCreatorItemWearableRequest)
 
-        return request<Unit, CreatorItemWearableResponse>(
+        return request<UpdateCreatorItemWearableRequest, CreatorItemWearableResponse>(
             localVariableConfig
         )
     }
@@ -3779,12 +4414,14 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation updateCreatorItemWearable
     *
     * @param id  
+    * @param updateCreatorItemWearableRequest  (optional)
     * @return RequestConfig
     */
-    fun updateCreatorItemWearableRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateCreatorItemWearableRequestConfig(id: kotlin.String, updateCreatorItemWearableRequest: UpdateCreatorItemWearableRequest? = null) : RequestConfig<UpdateCreatorItemWearableRequest> {
+        val localVariableBody = updateCreatorItemWearableRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

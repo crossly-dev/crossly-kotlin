@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,6 +22,7 @@ package net.crossly.models.common
 
 import net.crossly.models.common.StorefrontResponse2DataDraftTemplates
 import net.crossly.models.common.StorefrontResponse2DataDraftTheme
+import net.crossly.models.common.StorefrontResponse2DataDraftTracking
 import net.crossly.models.common.StorefrontResponse3DataDraftAnnouncement
 import net.crossly.models.common.StorefrontResponse3DataDraftFooter
 import net.crossly.models.common.StorefrontResponse3DataDraftHeader
@@ -40,6 +41,7 @@ import com.squareup.moshi.Json
  * @param footer 
  * @param popup 
  * @param seo 
+ * @param tracking 
  * @param pages 
  * @param templates 
  */
@@ -66,6 +68,9 @@ data class StorefrontResponse2DataPublished (
 
     @Json(name = "seo")
     val seo: StorefrontResponse3DataDraftSeo,
+
+    @Json(name = "tracking")
+    val tracking: StorefrontResponse2DataDraftTracking,
 
     @Json(name = "pages")
     val pages: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>,

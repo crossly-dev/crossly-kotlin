@@ -150,7 +150,7 @@ Configure PersonalAccessToken:
 
 <a name="updatePriceRule"></a>
 # **updatePriceRule**
-> ListPriceRulesItem updatePriceRule()
+> ListPriceRulesItem updatePriceRule(updatePriceRuleRequest)
 
 Create or replace the price rule for a platform (and optional account / category).
 
@@ -161,8 +161,9 @@ Create or replace the price rule for a platform (and optional account / category
 //import net.crossly.models.*
 
 val apiInstance = PriceRulesApi()
+val updatePriceRuleRequest : UpdatePriceRuleRequest =  // UpdatePriceRuleRequest | 
 try {
-    val result : ListPriceRulesItem = apiInstance.updatePriceRule()
+    val result : ListPriceRulesItem = apiInstance.updatePriceRule(updatePriceRuleRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling PriceRulesApi#updatePriceRule")
@@ -174,7 +175,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updatePriceRuleRequest** | **UpdatePriceRuleRequest**|  |
 
 ### Return type
 
@@ -188,12 +192,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updatePriceRuleById"></a>
 # **updatePriceRuleById**
-> ListPriceRulesItem updatePriceRuleById(id)
+> ListPriceRulesItem updatePriceRuleById(id, updatePriceRuleByIdRequest)
 
 Update a price rule.
 
@@ -205,8 +209,9 @@ Update a price rule.
 
 val apiInstance = PriceRulesApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updatePriceRuleByIdRequest : UpdatePriceRuleByIdRequest =  // UpdatePriceRuleByIdRequest | 
 try {
-    val result : ListPriceRulesItem = apiInstance.updatePriceRuleById(id)
+    val result : ListPriceRulesItem = apiInstance.updatePriceRuleById(id, updatePriceRuleByIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling PriceRulesApi#updatePriceRuleById")
@@ -222,6 +227,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updatePriceRuleByIdRequest** | **UpdatePriceRuleByIdRequest**|  |
 
 ### Return type
 
@@ -235,6 +241,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

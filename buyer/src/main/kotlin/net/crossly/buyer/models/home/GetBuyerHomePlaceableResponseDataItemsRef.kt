@@ -43,13 +43,13 @@ data class GetBuyerHomePlaceableResponseDataItemsRef (
     /**
      * 
      *
-     * Values: INVENTORY,VAULT,PORTAL,TOKEN,PURCHASE,NFT,PORTFOLIO
+     * Values: VAULT,TOKEN,INVENTORY,PORTAL,PURCHASE,NFT,PORTFOLIO
      */
     enum class Kind(val value: kotlin.String) {
-        @Json(name = "inventory") INVENTORY("inventory"),
         @Json(name = "vault") VAULT("vault"),
-        @Json(name = "portal") PORTAL("portal"),
         @Json(name = "token") TOKEN("token"),
+        @Json(name = "inventory") INVENTORY("inventory"),
+        @Json(name = "portal") PORTAL("portal"),
         @Json(name = "purchase") PURCHASE("purchase"),
         @Json(name = "nft") NFT("nft"),
         @Json(name = "portfolio") PORTFOLIO("portfolio");

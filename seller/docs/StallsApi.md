@@ -212,7 +212,7 @@ Configure PersonalAccessToken:
 
 <a name="getStallStreetAerial"></a>
 # **getStallStreetAerial**
-> GetStallStreetAerialResponse getStallStreetAerial(slug)
+> GetStallStreetAerialResponse getStallStreetAerial(slug, from, days)
 
 A street from above for booking: every spot with its owner, booth size, counter capacity and price, the street events, and who is booked on each date.
 
@@ -224,8 +224,10 @@ A street from above for booking: every spot with its owner, booth size, counter 
 
 val apiInstance = StallsApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val from : kotlin.String = from_example // kotlin.String | 
+val days : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetStallStreetAerialResponse = apiInstance.getStallStreetAerial(slug)
+    val result : GetStallStreetAerialResponse = apiInstance.getStallStreetAerial(slug, from, days)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling StallsApi#getStallStreetAerial")
@@ -241,6 +243,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **from** | **kotlin.String**|  | [optional]
+ **days** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -439,7 +443,7 @@ Configure PersonalAccessToken:
 
 <a name="updateStallBooking"></a>
 # **updateStallBooking**
-> CreateStallBookResponse updateStallBooking(id)
+> CreateStallBookResponse updateStallBooking(id, updateStallBookingRequest)
 
 Change a booked stall before or while it is up: listingIds (up to 6 of your live listings), awning { colour, pattern }, booth { canopy, pattern, lights, counter, piece } (premium values need holding), sign, attendant.
 
@@ -451,8 +455,9 @@ Change a booked stall before or while it is up: listingIds (up to 6 of your live
 
 val apiInstance = StallsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateStallBookingRequest : UpdateStallBookingRequest =  // UpdateStallBookingRequest | 
 try {
-    val result : CreateStallBookResponse = apiInstance.updateStallBooking(id)
+    val result : CreateStallBookResponse = apiInstance.updateStallBooking(id, updateStallBookingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling StallsApi#updateStallBooking")
@@ -468,6 +473,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateStallBookingRequest** | **UpdateStallBookingRequest**|  | [optional]
 
 ### Return type
 
@@ -481,6 +487,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

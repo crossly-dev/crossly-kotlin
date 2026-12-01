@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -61,14 +61,14 @@ data class ListListingAdPlatformsItemPrograms (
     /**
      * 
      *
-     * Values: NONE,PROMOTED_LISTING_RATE,CPC_CAMPAIGN,BUMP,BOOST
+     * Values: NONE,BUMP,BOOST,PROMOTED_LISTING_RATE,CPC_CAMPAIGN
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "none") NONE("none"),
-        @Json(name = "promoted_listing_rate") PROMOTED_LISTING_RATE("promoted_listing_rate"),
-        @Json(name = "cpc_campaign") CPC_CAMPAIGN("cpc_campaign"),
         @Json(name = "bump") BUMP("bump"),
-        @Json(name = "boost") BOOST("boost");
+        @Json(name = "boost") BOOST("boost"),
+        @Json(name = "promoted_listing_rate") PROMOTED_LISTING_RATE("promoted_listing_rate"),
+        @Json(name = "cpc_campaign") CPC_CAMPAIGN("cpc_campaign");
     }
     /**
      * `listing` = each listing is added on its own; `shop` = one shop-wide program the seller turns on (Poshmark Recurring Boost).

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,10 +22,20 @@ package net.crossly.apis
 
 import java.io.IOException
 
-import net.crossly.models.common.CreateOfferRespondRequest
-import net.crossly.models.common.CreateOfferRespondResponse
+import net.crossly.models.offer.CreateOfferRespondRequest
+import net.crossly.models.offer.CreateOfferRespondResponse
+import net.crossly.models.offer.CreateOfferRuleCopyRequest
+import net.crossly.models.offer.CreateOfferRuleCopyResponse
+import net.crossly.models.offer.CreateOfferRuleRequest
+import net.crossly.models.offer.CreateOfferRuleResponse
+import net.crossly.models.story.DeleteStoryResponse
 import net.crossly.models.common.Error
-import net.crossly.models.common.GetOfferResponse
+import net.crossly.models.listing.GetListingOfferFloorResponse
+import net.crossly.models.offer.GetOfferResponse
+import net.crossly.models.offer.GetOfferRuleResponse
+import net.crossly.models.offer.ListOfferRuleActivityResponse
+import net.crossly.models.offer.ListOfferRulesResponse
+import net.crossly.models.offer.UpdateOfferRuleRequest
 
 import com.squareup.moshi.Json
 
@@ -51,7 +61,7 @@ class OffersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
-    * Accept, decline, or counter a buyer offer on a Crossly marketplace listing.
+    * Accept, decline, or counter a buyer offer on a Crossly marketplace listing. The response carries floorCents and floorSource (listing | item | break_even | null): your floor for that listing, null for a bundle.
     * 
     * @param id Offer UUID. 
     * @param createOfferRespondRequest  
@@ -83,7 +93,7 @@ class OffersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
-    * Accept, decline, or counter a buyer offer on a Crossly marketplace listing.
+    * Accept, decline, or counter a buyer offer on a Crossly marketplace listing. The response carries floorCents and floorSource (listing | item | break_even | null): your floor for that listing, null for a bundle.
     * 
     * @param id Offer UUID. 
     * @param createOfferRespondRequest  
@@ -125,6 +135,297 @@ class OffersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * Make offer rules for a marketplace.
+    * Bands are price ranges in cents (&#x60;toCents&#x60; exclusive, null &#x3D; unlimited on the last band) with a discount each; &#x60;basis&#x60; \&quot;original\&quot; prices the band and the offer off the listing&#39;s first recorded price. Every offer respects the seller&#39;s offer floor. 400 with the reason when bands overlap, a follow-up comes sooner than the marketplace allows or the total discount is too deep; 409 &#x60;offer_rule_set_exists&#x60; when the marketplace already has rules in this store; 402 at the plan&#39;s automation limit.
+    * @param createOfferRuleRequest  (optional)
+    * @return CreateOfferRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOfferRule(createOfferRuleRequest: CreateOfferRuleRequest? = null) : CreateOfferRuleResponse {
+        val localVarResponse = createOfferRuleWithHttpInfo(createOfferRuleRequest = createOfferRuleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOfferRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Make offer rules for a marketplace.
+    * Bands are price ranges in cents (&#x60;toCents&#x60; exclusive, null &#x3D; unlimited on the last band) with a discount each; &#x60;basis&#x60; \&quot;original\&quot; prices the band and the offer off the listing&#39;s first recorded price. Every offer respects the seller&#39;s offer floor. 400 with the reason when bands overlap, a follow-up comes sooner than the marketplace allows or the total discount is too deep; 409 &#x60;offer_rule_set_exists&#x60; when the marketplace already has rules in this store; 402 at the plan&#39;s automation limit.
+    * @param createOfferRuleRequest  (optional)
+    * @return ApiResponse<CreateOfferRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOfferRuleWithHttpInfo(createOfferRuleRequest: CreateOfferRuleRequest? = null) : ApiResponse<CreateOfferRuleResponse?> {
+        val localVariableConfig = createOfferRuleRequestConfig(createOfferRuleRequest = createOfferRuleRequest)
+
+        return request<CreateOfferRuleRequest, CreateOfferRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOfferRule
+    *
+    * @param createOfferRuleRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createOfferRuleRequestConfig(createOfferRuleRequest: CreateOfferRuleRequest? = null) : RequestConfig<CreateOfferRuleRequest> {
+        val localVariableBody = createOfferRuleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/offer-rules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Copy offer rules to other marketplaces.
+    * Each platform reports &#x60;created&#x60; (new rules, off), &#x60;updated&#x60; (with overwrite), &#x60;exists&#x60;, &#x60;unsupported&#x60; or &#x60;invalid&#x60; (with the reason: e.g. a follow-up sooner than that marketplace allows).
+    * @param id  
+    * @param createOfferRuleCopyRequest  (optional)
+    * @return CreateOfferRuleCopyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOfferRuleCopy(id: kotlin.String, createOfferRuleCopyRequest: CreateOfferRuleCopyRequest? = null) : CreateOfferRuleCopyResponse {
+        val localVarResponse = createOfferRuleCopyWithHttpInfo(id = id, createOfferRuleCopyRequest = createOfferRuleCopyRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOfferRuleCopyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Copy offer rules to other marketplaces.
+    * Each platform reports &#x60;created&#x60; (new rules, off), &#x60;updated&#x60; (with overwrite), &#x60;exists&#x60;, &#x60;unsupported&#x60; or &#x60;invalid&#x60; (with the reason: e.g. a follow-up sooner than that marketplace allows).
+    * @param id  
+    * @param createOfferRuleCopyRequest  (optional)
+    * @return ApiResponse<CreateOfferRuleCopyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOfferRuleCopyWithHttpInfo(id: kotlin.String, createOfferRuleCopyRequest: CreateOfferRuleCopyRequest? = null) : ApiResponse<CreateOfferRuleCopyResponse?> {
+        val localVariableConfig = createOfferRuleCopyRequestConfig(id = id, createOfferRuleCopyRequest = createOfferRuleCopyRequest)
+
+        return request<CreateOfferRuleCopyRequest, CreateOfferRuleCopyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOfferRuleCopy
+    *
+    * @param id  
+    * @param createOfferRuleCopyRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createOfferRuleCopyRequestConfig(id: kotlin.String, createOfferRuleCopyRequest: CreateOfferRuleCopyRequest? = null) : RequestConfig<CreateOfferRuleCopyRequest> {
+        val localVariableBody = createOfferRuleCopyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/offer-rules/{id}/copy".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Remove offer rules. Their past runs stay in the workflow history.
+    * 
+    * @param id  
+    * @return DeleteStoryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteOfferRule(id: kotlin.String) : DeleteStoryResponse {
+        val localVarResponse = deleteOfferRuleWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteStoryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Remove offer rules. Their past runs stay in the workflow history.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteStoryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteOfferRuleWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteStoryResponse?> {
+        val localVariableConfig = deleteOfferRuleRequestConfig(id = id)
+
+        return request<Unit, DeleteStoryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteOfferRule
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteOfferRuleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/offer-rules/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The lowest price an offer may be accepted or countered at for this listing on a platform: grossCents, origin (listing | item | break_even | null), text, and the same as floorCents + floorSource.
+    * 
+    * @param id  
+    * @param platform  
+    * @return GetListingOfferFloorResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getListingOfferFloor(id: java.util.UUID, platform: kotlin.String) : GetListingOfferFloorResponse {
+        val localVarResponse = getListingOfferFloorWithHttpInfo(id = id, platform = platform)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetListingOfferFloorResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The lowest price an offer may be accepted or countered at for this listing on a platform: grossCents, origin (listing | item | break_even | null), text, and the same as floorCents + floorSource.
+    * 
+    * @param id  
+    * @param platform  
+    * @return ApiResponse<GetListingOfferFloorResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getListingOfferFloorWithHttpInfo(id: java.util.UUID, platform: kotlin.String) : ApiResponse<GetListingOfferFloorResponse?> {
+        val localVariableConfig = getListingOfferFloorRequestConfig(id = id, platform = platform)
+
+        return request<Unit, GetListingOfferFloorResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getListingOfferFloor
+    *
+    * @param id  
+    * @param platform  
+    * @return RequestConfig
+    */
+    fun getListingOfferFloorRequestConfig(id: java.util.UUID, platform: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("platform", listOf(platform.toString()))
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/{id}/offer-floor".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * enum for parameter status
      */
      enum class Status_getOffer(val value: kotlin.String) {
@@ -151,7 +452,7 @@ class OffersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getOffer(status: Status_getOffer?, limit: kotlin.Int?) : GetOfferResponse {
+    fun getOffer(status: Status_getOffer? = null, limit: kotlin.Int? = null) : GetOfferResponse {
         val localVarResponse = getOfferWithHttpInfo(status = status, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -180,7 +481,7 @@ class OffersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getOfferWithHttpInfo(status: Status_getOffer?, limit: kotlin.Int?) : ApiResponse<GetOfferResponse?> {
+    fun getOfferWithHttpInfo(status: Status_getOffer? = null, limit: kotlin.Int? = null) : ApiResponse<GetOfferResponse?> {
         val localVariableConfig = getOfferRequestConfig(status = status, limit = limit)
 
         return request<Unit, GetOfferResponse>(
@@ -195,7 +496,7 @@ class OffersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param limit  (optional, default to 50)
     * @return RequestConfig
     */
-    fun getOfferRequestConfig(status: Status_getOffer?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun getOfferRequestConfig(status: Status_getOffer? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -212,6 +513,298 @@ class OffersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/offers",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One offer rule set.
+    * 
+    * @param id  
+    * @return GetOfferRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getOfferRule(id: kotlin.String) : GetOfferRuleResponse {
+        val localVarResponse = getOfferRuleWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetOfferRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One offer rule set.
+    * 
+    * @param id  
+    * @return ApiResponse<GetOfferRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getOfferRuleWithHttpInfo(id: kotlin.String) : ApiResponse<GetOfferRuleResponse?> {
+        val localVariableConfig = getOfferRuleRequestConfig(id = id)
+
+        return request<Unit, GetOfferRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getOfferRule
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getOfferRuleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/offer-rules/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * What the offer rules did, newest first: one row per like or watch, with the offer sent or why it was skipped.
+    * &#x60;outcome&#x60; is sent, skipped, waiting or failed; &#x60;step&#x60; names the check that decided it and &#x60;reason&#x60; says why in plain words (an excluded condition, outside every band, under the floor, offered recently…).
+    * @param ruleSetId  (optional)
+    * @param limit  (optional)
+    * @return ListOfferRuleActivityResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listOfferRuleActivity(ruleSetId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListOfferRuleActivityResponse {
+        val localVarResponse = listOfferRuleActivityWithHttpInfo(ruleSetId = ruleSetId, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListOfferRuleActivityResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * What the offer rules did, newest first: one row per like or watch, with the offer sent or why it was skipped.
+    * &#x60;outcome&#x60; is sent, skipped, waiting or failed; &#x60;step&#x60; names the check that decided it and &#x60;reason&#x60; says why in plain words (an excluded condition, outside every band, under the floor, offered recently…).
+    * @param ruleSetId  (optional)
+    * @param limit  (optional)
+    * @return ApiResponse<ListOfferRuleActivityResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listOfferRuleActivityWithHttpInfo(ruleSetId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListOfferRuleActivityResponse?> {
+        val localVariableConfig = listOfferRuleActivityRequestConfig(ruleSetId = ruleSetId, limit = limit)
+
+        return request<Unit, ListOfferRuleActivityResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listOfferRuleActivity
+    *
+    * @param ruleSetId  (optional)
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun listOfferRuleActivityRequestConfig(ruleSetId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (ruleSetId != null) {
+                    put("ruleSetId", listOf(ruleSetId.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/offer-rules/activity",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List offer rules: one rule set per marketplace with its price bands, exclusions, delay and follow-ups.
+    * &#x60;active&#x60; is the rule set&#39;s workflow switch. &#x60;meta.platforms&#x60; lists the marketplaces a rule set can be made for, who it offers to there (&#x60;likers&#x60; or &#x60;watchers&#x60;), the shortest follow-up gap and the deepest total discount.
+    * @return ListOfferRulesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listOfferRules() : ListOfferRulesResponse {
+        val localVarResponse = listOfferRulesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListOfferRulesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List offer rules: one rule set per marketplace with its price bands, exclusions, delay and follow-ups.
+    * &#x60;active&#x60; is the rule set&#39;s workflow switch. &#x60;meta.platforms&#x60; lists the marketplaces a rule set can be made for, who it offers to there (&#x60;likers&#x60; or &#x60;watchers&#x60;), the shortest follow-up gap and the deepest total discount.
+    * @return ApiResponse<ListOfferRulesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listOfferRulesWithHttpInfo() : ApiResponse<ListOfferRulesResponse?> {
+        val localVariableConfig = listOfferRulesRequestConfig()
+
+        return request<Unit, ListOfferRulesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listOfferRules
+    *
+    * @return RequestConfig
+    */
+    fun listOfferRulesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/offer-rules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change offer rules (name, the whole config) or turn them on / off with &#x60;active&#x60;.
+    * 
+    * @param id  
+    * @param updateOfferRuleRequest  (optional)
+    * @return CreateOfferRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateOfferRule(id: kotlin.String, updateOfferRuleRequest: UpdateOfferRuleRequest? = null) : CreateOfferRuleResponse {
+        val localVarResponse = updateOfferRuleWithHttpInfo(id = id, updateOfferRuleRequest = updateOfferRuleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOfferRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change offer rules (name, the whole config) or turn them on / off with &#x60;active&#x60;.
+    * 
+    * @param id  
+    * @param updateOfferRuleRequest  (optional)
+    * @return ApiResponse<CreateOfferRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateOfferRuleWithHttpInfo(id: kotlin.String, updateOfferRuleRequest: UpdateOfferRuleRequest? = null) : ApiResponse<CreateOfferRuleResponse?> {
+        val localVariableConfig = updateOfferRuleRequestConfig(id = id, updateOfferRuleRequest = updateOfferRuleRequest)
+
+        return request<UpdateOfferRuleRequest, CreateOfferRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateOfferRule
+    *
+    * @param id  
+    * @param updateOfferRuleRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateOfferRuleRequestConfig(id: kotlin.String, updateOfferRuleRequest: UpdateOfferRuleRequest? = null) : RequestConfig<UpdateOfferRuleRequest> {
+        val localVariableBody = updateOfferRuleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/offer-rules/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,9 +21,9 @@
 package net.crossly.models.magic
 
 import net.crossly.models.bulk.CreateBulkBatchItemResponseGrading
-import net.crossly.models.magic.CreateMagicScanSynthesizeResponsePayloadCategory
-import net.crossly.models.magic.CreateMagicScanSynthesizeResponsePayloadDimensions
 import net.crossly.models.magic.CreateMagicScanSynthesizeResponsePayloadSectionApplicability
+import net.crossly.models.me.CreateMeTemplateRequestCategoryPath
+import net.crossly.models.me.CreateMeTemplateRequestDimensions
 
 import com.squareup.moshi.Json
 
@@ -115,7 +115,7 @@ data class CreateMagicScanSynthesizeResponsePayload (
     val weightOz: java.math.BigDecimal? = null,
 
     @Json(name = "dimensions")
-    val dimensions: CreateMagicScanSynthesizeResponsePayloadDimensions? = null,
+    val dimensions: CreateMeTemplateRequestDimensions? = null,
 
     /* Echoed user-selected price (cents). Set on every synthesize call so the master form's defaultPrice input gets populated regardless of which path (AI or heuristic) generated the rest. */
     @Json(name = "priceCents")
@@ -156,14 +156,14 @@ data class CreateMagicScanSynthesizeResponsePayload (
     val costBasisCents: java.math.BigDecimal? = null,
 
     @Json(name = "chosenDimensions")
-    val chosenDimensions: CreateMagicScanSynthesizeResponsePayloadDimensions? = null,
+    val chosenDimensions: CreateMeTemplateRequestDimensions? = null,
 
     /* Every photo the seller uploaded for the source scan, primary first. The NewListingPage hydrator drops these straight into the form's images state so the seller doesn't have to re-upload. */
     @Json(name = "imageUrls")
     val imageUrls: kotlin.collections.List<kotlin.String>? = null,
 
     @Json(name = "category")
-    val category: CreateMagicScanSynthesizeResponsePayloadCategory? = null,
+    val category: CreateMeTemplateRequestCategoryPath? = null,
 
     /* eBay item-specifics: Department/Gender/Style/Pattern/Type. These drive the eBay-required aspects on the form's Item Details section. Mostly only eBay matches have them. */
     @Json(name = "department")
@@ -217,13 +217,13 @@ data class CreateMagicScanSynthesizeResponsePayload (
     /**
      * Master form enum value — one of new/like_new/good/fair/poor. The heuristic synth maps eBay/Mercari/Poshmark condition strings into this canonical form so the UI's <Select> finds a match.
      *
-     * Values: NEW,GOOD,FAIR,LIKE_NEW,POOR,REFURBISHED
+     * Values: NEW,GOOD,LIKE_NEW,FAIR,POOR,REFURBISHED
      */
     enum class Condition(val value: kotlin.String) {
         @Json(name = "new") NEW("new"),
         @Json(name = "good") GOOD("good"),
-        @Json(name = "fair") FAIR("fair"),
         @Json(name = "like_new") LIKE_NEW("like_new"),
+        @Json(name = "fair") FAIR("fair"),
         @Json(name = "poor") POOR("poor"),
         @Json(name = "refurbished") REFURBISHED("refurbished");
     }

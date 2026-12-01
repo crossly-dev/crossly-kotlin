@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,8 +25,12 @@ import java.io.IOException
 import net.crossly.models.billing.CreateBillingUpgradeRequest
 import net.crossly.models.billing.CreateBillingUpgradeResponse
 import net.crossly.models.common.Error
+import net.crossly.models.billing.GetBillingUsagePolicyResponse
+import net.crossly.models.billing.GetBillingUsageResponse
 import net.crossly.models.billing.ListBillingAppAllowancesResponse
+import net.crossly.models.billing.ListBillingInvoicesResponse
 import net.crossly.models.billing.ListBillingPlansResponse
+import net.crossly.models.billing.UpdateBillingUsagePolicyRequest
 
 import com.squareup.moshi.Json
 
@@ -52,8 +56,8 @@ class BillingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     }
 
     /**
-    * Start an upgrade to a higher plan.
-    * Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner.
+    * Start an upgrade of a store&#39;s plan.
+    * Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner. Every store has its own plan: the store is &#x60;X-Storefront-Id&#x60; (omitted: the default store). A store already on a plan answers 409 (change it in Billing); a store sharing a grandfathered plan can pass &#x60;separate: true&#x60; to take its own.
     * @param createBillingUpgradeRequest  
     * @return CreateBillingUpgradeResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -83,8 +87,8 @@ class BillingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     }
 
     /**
-    * Start an upgrade to a higher plan.
-    * Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner.
+    * Start an upgrade of a store&#39;s plan.
+    * Returns a Stripe Checkout URL. Nothing is charged by this call — a person completes the payment. Downgrades and cancellation are not available to a token at all; they stay with the account owner. Every store has its own plan: the store is &#x60;X-Storefront-Id&#x60; (omitted: the default store). A store already on a plan answers 409 (change it in Billing); a store sharing a grandfathered plan can pass &#x60;separate: true&#x60; to take its own.
     * @param createBillingUpgradeRequest  
     * @return ApiResponse<CreateBillingUpgradeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -116,6 +120,140 @@ class BillingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/billing/upgrade",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A store&#39;s plan and its usage against the plan&#39;s limits (used of limit, per metered limit).
+    * The store is &#x60;X-Storefront-Id&#x60; (omitted: the default store). &#x60;pooled&#x60; is true when one plan covers several stores and its limits are shared by them; &#x60;used&#x60; is then the sum across those stores. A null &#x60;limit&#x60; means no cap. &#x60;upgradeTier&#x60; is the cheapest plan that raises a limit; &#x60;resetsAt&#x60; is when a monthly count starts again (null for a standing count). A teammate&#39;s token needs a billing grant on that store.
+    * @return GetBillingUsageResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getBillingUsage() : GetBillingUsageResponse {
+        val localVarResponse = getBillingUsageWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBillingUsageResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A store&#39;s plan and its usage against the plan&#39;s limits (used of limit, per metered limit).
+    * The store is &#x60;X-Storefront-Id&#x60; (omitted: the default store). &#x60;pooled&#x60; is true when one plan covers several stores and its limits are shared by them; &#x60;used&#x60; is then the sum across those stores. A null &#x60;limit&#x60; means no cap. &#x60;upgradeTier&#x60; is the cheapest plan that raises a limit; &#x60;resetsAt&#x60; is when a monthly count starts again (null for a standing count). A teammate&#39;s token needs a billing grant on that store.
+    * @return ApiResponse<GetBillingUsageResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getBillingUsageWithHttpInfo() : ApiResponse<GetBillingUsageResponse?> {
+        val localVariableConfig = getBillingUsageRequestConfig()
+
+        return request<Unit, GetBillingUsageResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getBillingUsage
+    *
+    * @return RequestConfig
+    */
+    fun getBillingUsageRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/billing/usage",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A store&#39;s usage policy: what happens at 100% of a monthly plan limit.
+    * &#x60;atLimit&#x60; is &#x60;notify&#x60; (tell me only, the default) or &#x60;pause_low_priority&#x60; (workflows tagged &#x60;low-priority&#x60; wait until the monthly count resets or the limit goes up). &#x60;pausedUntil&#x60; is set while they are held, with the limit that caused it in &#x60;pausedBy&#x60;. The store is &#x60;X-Storefront-Id&#x60; (omitted: the default store).
+    * @return GetBillingUsagePolicyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getBillingUsagePolicy() : GetBillingUsagePolicyResponse {
+        val localVarResponse = getBillingUsagePolicyWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBillingUsagePolicyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A store&#39;s usage policy: what happens at 100% of a monthly plan limit.
+    * &#x60;atLimit&#x60; is &#x60;notify&#x60; (tell me only, the default) or &#x60;pause_low_priority&#x60; (workflows tagged &#x60;low-priority&#x60; wait until the monthly count resets or the limit goes up). &#x60;pausedUntil&#x60; is set while they are held, with the limit that caused it in &#x60;pausedBy&#x60;. The store is &#x60;X-Storefront-Id&#x60; (omitted: the default store).
+    * @return ApiResponse<GetBillingUsagePolicyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getBillingUsagePolicyWithHttpInfo() : ApiResponse<GetBillingUsagePolicyResponse?> {
+        val localVariableConfig = getBillingUsagePolicyRequestConfig()
+
+        return request<Unit, GetBillingUsagePolicyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getBillingUsagePolicy
+    *
+    * @return RequestConfig
+    */
+    fun getBillingUsagePolicyRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/billing/usage-policy",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -190,6 +328,135 @@ class BillingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listBillingInvoices(val value: kotlin.String) {
+         @Json(name = "draft") DRAFT("draft"),
+         @Json(name = "open") OPEN("open"),
+         @Json(name = "paid") PAID("paid"),
+         @Json(name = "uncollectible") UNCOLLECTIBLE("uncollectible"),
+         @Json(name = "void") VOID("void"),
+         ;
+     }
+
+    /**
+    * List a store&#39;s plan invoices, newest first, with search and filters.
+    * The store is &#x60;X-Storefront-Id&#x60; (omitted: the default store). Filters: &#x60;status&#x60;, &#x60;from&#x60;/&#x60;to&#x60; (YYYY-MM-DD, inclusive, UTC), &#x60;min&#x60;/&#x60;max&#x60; (amount in cents), &#x60;q&#x60; (part of the invoice number). Paged by &#x60;cursor&#x60;: pass &#x60;pagination.nextCursor&#x60; (also in &#x60;meta.nextCursor&#x60;) of the previous page; null means the last page. Amounts are cents in &#x60;currency&#x60;.
+    * @param cursor  (optional)
+    * @param status  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param min  (optional)
+    * @param max  (optional)
+    * @param q  (optional)
+    * @param limit  (optional, default to 25)
+    * @return ListBillingInvoicesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listBillingInvoices(cursor: kotlin.String? = null, status: Status_listBillingInvoices? = null, from: kotlin.String? = null, to: kotlin.String? = null, min: kotlin.Int? = null, max: kotlin.Int? = null, q: kotlin.String? = null, limit: kotlin.Int? = null) : ListBillingInvoicesResponse {
+        val localVarResponse = listBillingInvoicesWithHttpInfo(cursor = cursor, status = status, from = from, to = to, min = min, max = max, q = q, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListBillingInvoicesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List a store&#39;s plan invoices, newest first, with search and filters.
+    * The store is &#x60;X-Storefront-Id&#x60; (omitted: the default store). Filters: &#x60;status&#x60;, &#x60;from&#x60;/&#x60;to&#x60; (YYYY-MM-DD, inclusive, UTC), &#x60;min&#x60;/&#x60;max&#x60; (amount in cents), &#x60;q&#x60; (part of the invoice number). Paged by &#x60;cursor&#x60;: pass &#x60;pagination.nextCursor&#x60; (also in &#x60;meta.nextCursor&#x60;) of the previous page; null means the last page. Amounts are cents in &#x60;currency&#x60;.
+    * @param cursor  (optional)
+    * @param status  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param min  (optional)
+    * @param max  (optional)
+    * @param q  (optional)
+    * @param limit  (optional, default to 25)
+    * @return ApiResponse<ListBillingInvoicesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listBillingInvoicesWithHttpInfo(cursor: kotlin.String? = null, status: Status_listBillingInvoices? = null, from: kotlin.String? = null, to: kotlin.String? = null, min: kotlin.Int? = null, max: kotlin.Int? = null, q: kotlin.String? = null, limit: kotlin.Int? = null) : ApiResponse<ListBillingInvoicesResponse?> {
+        val localVariableConfig = listBillingInvoicesRequestConfig(cursor = cursor, status = status, from = from, to = to, min = min, max = max, q = q, limit = limit)
+
+        return request<Unit, ListBillingInvoicesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listBillingInvoices
+    *
+    * @param cursor  (optional)
+    * @param status  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param min  (optional)
+    * @param max  (optional)
+    * @param q  (optional)
+    * @param limit  (optional, default to 25)
+    * @return RequestConfig
+    */
+    fun listBillingInvoicesRequestConfig(cursor: kotlin.String? = null, status: Status_listBillingInvoices? = null, from: kotlin.String? = null, to: kotlin.String? = null, min: kotlin.Int? = null, max: kotlin.Int? = null, q: kotlin.String? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (to != null) {
+                    put("to", listOf(to.toString()))
+                }
+                if (min != null) {
+                    put("min", listOf(min.toString()))
+                }
+                if (max != null) {
+                    put("max", listOf(max.toString()))
+                }
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/billing/invoices",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * List the plans with their prices, limits and features.
     * Prices are the Stripe Prices checkout charges (whole USD). A null limit means no cap.
     * @return ListBillingPlansResponse
@@ -250,6 +517,77 @@ class BillingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/billing/plans",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set a store&#39;s usage policy: what happens at 100% of a monthly plan limit.
+    * &#x60;notify&#x60; tells the seller only (75%, 90% and 100% notices and the &#x60;billing.usage_threshold&#x60; event); &#x60;pause_low_priority&#x60; also holds workflows tagged &#x60;low-priority&#x60; until the count resets on the 1st or the limit goes up. Switching to &#x60;notify&#x60; releases a hold at once. The store is &#x60;X-Storefront-Id&#x60;.
+    * @param updateBillingUsagePolicyRequest  
+    * @return GetBillingUsagePolicyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateBillingUsagePolicy(updateBillingUsagePolicyRequest: UpdateBillingUsagePolicyRequest) : GetBillingUsagePolicyResponse {
+        val localVarResponse = updateBillingUsagePolicyWithHttpInfo(updateBillingUsagePolicyRequest = updateBillingUsagePolicyRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBillingUsagePolicyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set a store&#39;s usage policy: what happens at 100% of a monthly plan limit.
+    * &#x60;notify&#x60; tells the seller only (75%, 90% and 100% notices and the &#x60;billing.usage_threshold&#x60; event); &#x60;pause_low_priority&#x60; also holds workflows tagged &#x60;low-priority&#x60; until the count resets on the 1st or the limit goes up. Switching to &#x60;notify&#x60; releases a hold at once. The store is &#x60;X-Storefront-Id&#x60;.
+    * @param updateBillingUsagePolicyRequest  
+    * @return ApiResponse<GetBillingUsagePolicyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateBillingUsagePolicyWithHttpInfo(updateBillingUsagePolicyRequest: UpdateBillingUsagePolicyRequest) : ApiResponse<GetBillingUsagePolicyResponse?> {
+        val localVariableConfig = updateBillingUsagePolicyRequestConfig(updateBillingUsagePolicyRequest = updateBillingUsagePolicyRequest)
+
+        return request<UpdateBillingUsagePolicyRequest, GetBillingUsagePolicyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateBillingUsagePolicy
+    *
+    * @param updateBillingUsagePolicyRequest  
+    * @return RequestConfig
+    */
+    fun updateBillingUsagePolicyRequestConfig(updateBillingUsagePolicyRequest: UpdateBillingUsagePolicyRequest) : RequestConfig<UpdateBillingUsagePolicyRequest> {
+        val localVariableBody = updateBillingUsagePolicyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/billing/usage-policy",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

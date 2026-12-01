@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,10 +21,10 @@
 package net.crossly.models.product
 
 import net.crossly.models.product.ListProductFeedsItemFilters
+import net.crossly.models.product.ListProductFeedsItemFormatLabels
 import net.crossly.models.product.ListProductFeedsItemFormatsItem
 import net.crossly.models.product.ListProductFeedsItemLastStats
 import net.crossly.models.product.ListProductFeedsItemSettings
-import net.crossly.models.product.ListProductFeedsItemUrls
 
 import com.squareup.moshi.Json
 
@@ -34,19 +34,24 @@ import com.squareup.moshi.Json
  * @param id 
  * @param channel 
  * @param channelLabel 
+ * @param kind 
  * @param name 
  * @param format 
  * @param formats 
+ * @param formatLabels 
  * @param enabled 
  * @param url 
  * @param urls 
  * @param destination 
+ * @param recommendedSchedule 
  * @param filters 
  * @param settings 
  * @param fetchCount 
  * @param createdAt 
  * @param updatedAt 
+ * @param storefrontId 
  * @param tokenRotatedAt 
+ * @param previousUrlExpiresAt While the previous URL still answers (a rotation's grace window), its end.
  * @param lastFetchedAt 
  * @param lastFetchedBy 
  * @param lastItemCount 
@@ -64,6 +69,9 @@ data class ListProductFeedsItem (
     @Json(name = "channelLabel")
     val channelLabel: kotlin.String,
 
+    @Json(name = "kind")
+    val kind: ListProductFeedsItem.Kind,
+
     @Json(name = "name")
     val name: kotlin.String,
 
@@ -73,6 +81,9 @@ data class ListProductFeedsItem (
     @Json(name = "formats")
     val formats: kotlin.collections.List<ListProductFeedsItemFormatsItem>,
 
+    @Json(name = "formatLabels")
+    val formatLabels: ListProductFeedsItemFormatLabels,
+
     @Json(name = "enabled")
     val enabled: kotlin.Boolean,
 
@@ -80,10 +91,13 @@ data class ListProductFeedsItem (
     val url: kotlin.String,
 
     @Json(name = "urls")
-    val urls: ListProductFeedsItemUrls,
+    val urls: ListProductFeedsItemFormatLabels,
 
     @Json(name = "destination")
     val destination: kotlin.String,
+
+    @Json(name = "recommendedSchedule")
+    val recommendedSchedule: kotlin.String,
 
     @Json(name = "filters")
     val filters: ListProductFeedsItemFilters,
@@ -100,8 +114,15 @@ data class ListProductFeedsItem (
     @Json(name = "updatedAt")
     val updatedAt: kotlin.String,
 
+    @Json(name = "storefrontId")
+    val storefrontId: kotlin.String? = null,
+
     @Json(name = "tokenRotatedAt")
     val tokenRotatedAt: kotlin.String? = null,
+
+    /* While the previous URL still answers (a rotation's grace window), its end. */
+    @Json(name = "previousUrlExpiresAt")
+    val previousUrlExpiresAt: kotlin.String? = null,
 
     @Json(name = "lastFetchedAt")
     val lastFetchedAt: kotlin.String? = null,
@@ -120,22 +141,39 @@ data class ListProductFeedsItem (
     /**
      * 
      *
-     * Values: GOOGLE,META,TIKTOK
+     * Values: JSON,GOOGLE,CSV,TIKTOK,META,PINTEREST,BING,SNAPCHAT,RSS
      */
     enum class Channel(val value: kotlin.String) {
+        @Json(name = "json") JSON("json"),
         @Json(name = "google") GOOGLE("google"),
+        @Json(name = "csv") CSV("csv"),
+        @Json(name = "tiktok") TIKTOK("tiktok"),
         @Json(name = "meta") META("meta"),
-        @Json(name = "tiktok") TIKTOK("tiktok");
+        @Json(name = "pinterest") PINTEREST("pinterest"),
+        @Json(name = "bing") BING("bing"),
+        @Json(name = "snapchat") SNAPCHAT("snapchat"),
+        @Json(name = "rss") RSS("rss");
     }
     /**
      * 
      *
-     * Values: XML,TSV,CSV
+     * Values: MARKETPLACE,GENERIC
+     */
+    enum class Kind(val value: kotlin.String) {
+        @Json(name = "marketplace") MARKETPLACE("marketplace"),
+        @Json(name = "generic") GENERIC("generic");
+    }
+    /**
+     * 
+     *
+     * Values: JSON,CSV,XML,TSV,ATOM
      */
     enum class Format(val value: kotlin.String) {
+        @Json(name = "json") JSON("json"),
+        @Json(name = "csv") CSV("csv"),
         @Json(name = "xml") XML("xml"),
         @Json(name = "tsv") TSV("tsv"),
-        @Json(name = "csv") CSV("csv");
+        @Json(name = "atom") ATOM("atom");
     }
 }
 

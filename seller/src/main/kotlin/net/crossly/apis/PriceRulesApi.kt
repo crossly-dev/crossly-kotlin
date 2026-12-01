@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,11 +22,13 @@ package net.crossly.apis
 
 import java.io.IOException
 
-import net.crossly.models.common.CreatePriceRulePreviewResponse
+import net.crossly.models.price.CreatePriceRulePreviewResponse
 import net.crossly.models.common.Error
-import net.crossly.models.common.ListPriceRulesItem
-import net.crossly.models.common.ListPriceRulesResponse
+import net.crossly.models.price.ListPriceRulesItem
+import net.crossly.models.price.ListPriceRulesResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.price.UpdatePriceRuleByIdRequest
+import net.crossly.models.price.UpdatePriceRuleRequest
 
 import com.squareup.moshi.Json
 
@@ -201,7 +203,7 @@ class PriceRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listPriceRules(platform: kotlin.String?) : ListPriceRulesResponse {
+    fun listPriceRules(platform: kotlin.String? = null) : ListPriceRulesResponse {
         val localVarResponse = listPriceRulesWithHttpInfo(platform = platform)
 
         return when (localVarResponse.responseType) {
@@ -229,7 +231,7 @@ class PriceRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listPriceRulesWithHttpInfo(platform: kotlin.String?) : ApiResponse<ListPriceRulesResponse?> {
+    fun listPriceRulesWithHttpInfo(platform: kotlin.String? = null) : ApiResponse<ListPriceRulesResponse?> {
         val localVariableConfig = listPriceRulesRequestConfig(platform = platform)
 
         return request<Unit, ListPriceRulesResponse>(
@@ -243,7 +245,7 @@ class PriceRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @param platform  (optional)
     * @return RequestConfig
     */
-    fun listPriceRulesRequestConfig(platform: kotlin.String?) : RequestConfig<Unit> {
+    fun listPriceRulesRequestConfig(platform: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -266,6 +268,7 @@ class PriceRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Create or replace the price rule for a platform (and optional account / category).
     * 
+    * @param updatePriceRuleRequest  
     * @return ListPriceRulesItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -275,8 +278,8 @@ class PriceRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updatePriceRule() : ListPriceRulesItem {
-        val localVarResponse = updatePriceRuleWithHttpInfo()
+    fun updatePriceRule(updatePriceRuleRequest: UpdatePriceRuleRequest) : ListPriceRulesItem {
+        val localVarResponse = updatePriceRuleWithHttpInfo(updatePriceRuleRequest = updatePriceRuleRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListPriceRulesItem
@@ -296,16 +299,17 @@ class PriceRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Create or replace the price rule for a platform (and optional account / category).
     * 
+    * @param updatePriceRuleRequest  
     * @return ApiResponse<ListPriceRulesItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updatePriceRuleWithHttpInfo() : ApiResponse<ListPriceRulesItem?> {
-        val localVariableConfig = updatePriceRuleRequestConfig()
+    fun updatePriceRuleWithHttpInfo(updatePriceRuleRequest: UpdatePriceRuleRequest) : ApiResponse<ListPriceRulesItem?> {
+        val localVariableConfig = updatePriceRuleRequestConfig(updatePriceRuleRequest = updatePriceRuleRequest)
 
-        return request<Unit, ListPriceRulesItem>(
+        return request<UpdatePriceRuleRequest, ListPriceRulesItem>(
             localVariableConfig
         )
     }
@@ -313,12 +317,14 @@ class PriceRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation updatePriceRule
     *
+    * @param updatePriceRuleRequest  
     * @return RequestConfig
     */
-    fun updatePriceRuleRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updatePriceRuleRequestConfig(updatePriceRuleRequest: UpdatePriceRuleRequest) : RequestConfig<UpdatePriceRuleRequest> {
+        val localVariableBody = updatePriceRuleRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -334,6 +340,7 @@ class PriceRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Update a price rule.
     * 
     * @param id  
+    * @param updatePriceRuleByIdRequest  
     * @return ListPriceRulesItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -343,8 +350,8 @@ class PriceRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updatePriceRuleById(id: java.util.UUID) : ListPriceRulesItem {
-        val localVarResponse = updatePriceRuleByIdWithHttpInfo(id = id)
+    fun updatePriceRuleById(id: java.util.UUID, updatePriceRuleByIdRequest: UpdatePriceRuleByIdRequest) : ListPriceRulesItem {
+        val localVarResponse = updatePriceRuleByIdWithHttpInfo(id = id, updatePriceRuleByIdRequest = updatePriceRuleByIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListPriceRulesItem
@@ -365,16 +372,17 @@ class PriceRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Update a price rule.
     * 
     * @param id  
+    * @param updatePriceRuleByIdRequest  
     * @return ApiResponse<ListPriceRulesItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updatePriceRuleByIdWithHttpInfo(id: java.util.UUID) : ApiResponse<ListPriceRulesItem?> {
-        val localVariableConfig = updatePriceRuleByIdRequestConfig(id = id)
+    fun updatePriceRuleByIdWithHttpInfo(id: java.util.UUID, updatePriceRuleByIdRequest: UpdatePriceRuleByIdRequest) : ApiResponse<ListPriceRulesItem?> {
+        val localVariableConfig = updatePriceRuleByIdRequestConfig(id = id, updatePriceRuleByIdRequest = updatePriceRuleByIdRequest)
 
-        return request<Unit, ListPriceRulesItem>(
+        return request<UpdatePriceRuleByIdRequest, ListPriceRulesItem>(
             localVariableConfig
         )
     }
@@ -383,12 +391,14 @@ class PriceRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation updatePriceRuleById
     *
     * @param id  
+    * @param updatePriceRuleByIdRequest  
     * @return RequestConfig
     */
-    fun updatePriceRuleByIdRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updatePriceRuleByIdRequestConfig(id: java.util.UUID, updatePriceRuleByIdRequest: UpdatePriceRuleByIdRequest) : RequestConfig<UpdatePriceRuleByIdRequest> {
+        val localVariableBody = updatePriceRuleByIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

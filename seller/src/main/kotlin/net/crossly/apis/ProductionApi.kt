@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,10 +22,17 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.production.CreateProductionCandidateAcceptRequest
 import net.crossly.models.production.CreateProductionCandidateAcceptResponse
+import net.crossly.models.production.CreateProductionCandidateVoteRequest
 import net.crossly.models.production.CreateProductionCandidateVoteResponse
+import net.crossly.models.production.CreateProductionDesignBriefRequest
+import net.crossly.models.production.CreateProductionDesignConsentRequest
+import net.crossly.models.production.CreateProductionDesignSpecRequest
 import net.crossly.models.production.CreateProductionDesignSpecResponse
+import net.crossly.models.production.CreateProductionEstimateRequest
 import net.crossly.models.production.CreateProductionEstimateResponse
+import net.crossly.models.production.CreateProductionRunPurchaseRequest
 import net.crossly.models.production.CreateProductionRunPurchaseResponse
 import net.crossly.models.common.CreateReceiptRelistResponse
 import net.crossly.models.common.Error
@@ -39,6 +46,7 @@ import net.crossly.models.production.GetProductionPoReconcileResponse
 import net.crossly.models.production.GetProductionPoResponse
 import net.crossly.models.production.GetProductionRunResponse
 import net.crossly.models.shop.GetShopListingProvenanceResponse
+import net.crossly.models.production.UpdateProductionPoRequest
 import net.crossly.models.production.UpdateProductionPoResponse
 
 import com.squareup.moshi.Json
@@ -68,6 +76,7 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Accept a graduated design&#39;s production terms (edition size, cost, holder access).
     * 
     * @param id  
+    * @param createProductionCandidateAcceptRequest  
     * @return CreateProductionCandidateAcceptResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -77,8 +86,8 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createProductionCandidateAccept(id: kotlin.String) : CreateProductionCandidateAcceptResponse {
-        val localVarResponse = createProductionCandidateAcceptWithHttpInfo(id = id)
+    fun createProductionCandidateAccept(id: kotlin.String, createProductionCandidateAcceptRequest: CreateProductionCandidateAcceptRequest) : CreateProductionCandidateAcceptResponse {
+        val localVarResponse = createProductionCandidateAcceptWithHttpInfo(id = id, createProductionCandidateAcceptRequest = createProductionCandidateAcceptRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateProductionCandidateAcceptResponse
@@ -99,16 +108,17 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Accept a graduated design&#39;s production terms (edition size, cost, holder access).
     * 
     * @param id  
+    * @param createProductionCandidateAcceptRequest  
     * @return ApiResponse<CreateProductionCandidateAcceptResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createProductionCandidateAcceptWithHttpInfo(id: kotlin.String) : ApiResponse<CreateProductionCandidateAcceptResponse?> {
-        val localVariableConfig = createProductionCandidateAcceptRequestConfig(id = id)
+    fun createProductionCandidateAcceptWithHttpInfo(id: kotlin.String, createProductionCandidateAcceptRequest: CreateProductionCandidateAcceptRequest) : ApiResponse<CreateProductionCandidateAcceptResponse?> {
+        val localVariableConfig = createProductionCandidateAcceptRequestConfig(id = id, createProductionCandidateAcceptRequest = createProductionCandidateAcceptRequest)
 
-        return request<Unit, CreateProductionCandidateAcceptResponse>(
+        return request<CreateProductionCandidateAcceptRequest, CreateProductionCandidateAcceptResponse>(
             localVariableConfig
         )
     }
@@ -117,12 +127,14 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createProductionCandidateAccept
     *
     * @param id  
+    * @param createProductionCandidateAcceptRequest  
     * @return RequestConfig
     */
-    fun createProductionCandidateAcceptRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createProductionCandidateAcceptRequestConfig(id: kotlin.String, createProductionCandidateAcceptRequest: CreateProductionCandidateAcceptRequest) : RequestConfig<CreateProductionCandidateAcceptRequest> {
+        val localVariableBody = createProductionCandidateAcceptRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -208,6 +220,7 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
     * 
     * @param id  
+    * @param createProductionCandidateVoteRequest  (optional)
     * @return CreateProductionCandidateVoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -217,8 +230,8 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createProductionCandidateVote(id: kotlin.String) : CreateProductionCandidateVoteResponse {
-        val localVarResponse = createProductionCandidateVoteWithHttpInfo(id = id)
+    fun createProductionCandidateVote(id: kotlin.String, createProductionCandidateVoteRequest: CreateProductionCandidateVoteRequest? = null) : CreateProductionCandidateVoteResponse {
+        val localVarResponse = createProductionCandidateVoteWithHttpInfo(id = id, createProductionCandidateVoteRequest = createProductionCandidateVoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateProductionCandidateVoteResponse
@@ -239,16 +252,17 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
     * 
     * @param id  
+    * @param createProductionCandidateVoteRequest  (optional)
     * @return ApiResponse<CreateProductionCandidateVoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createProductionCandidateVoteWithHttpInfo(id: kotlin.String) : ApiResponse<CreateProductionCandidateVoteResponse?> {
-        val localVariableConfig = createProductionCandidateVoteRequestConfig(id = id)
+    fun createProductionCandidateVoteWithHttpInfo(id: kotlin.String, createProductionCandidateVoteRequest: CreateProductionCandidateVoteRequest? = null) : ApiResponse<CreateProductionCandidateVoteResponse?> {
+        val localVariableConfig = createProductionCandidateVoteRequestConfig(id = id, createProductionCandidateVoteRequest = createProductionCandidateVoteRequest)
 
-        return request<Unit, CreateProductionCandidateVoteResponse>(
+        return request<CreateProductionCandidateVoteRequest, CreateProductionCandidateVoteResponse>(
             localVariableConfig
         )
     }
@@ -257,12 +271,14 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createProductionCandidateVote
     *
     * @param id  
+    * @param createProductionCandidateVoteRequest  (optional)
     * @return RequestConfig
     */
-    fun createProductionCandidateVoteRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createProductionCandidateVoteRequestConfig(id: kotlin.String, createProductionCandidateVoteRequest: CreateProductionCandidateVoteRequest? = null) : RequestConfig<CreateProductionCandidateVoteRequest> {
+        val localVariableBody = createProductionCandidateVoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -278,6 +294,7 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Set a design&#39;s production brief (materials, finish, box, reference images).
     * 
     * @param cosmeticId  
+    * @param createProductionDesignBriefRequest  
     * @return CreateProductionDesignSpecResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -287,8 +304,8 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createProductionDesignBrief(cosmeticId: kotlin.String) : CreateProductionDesignSpecResponse {
-        val localVarResponse = createProductionDesignBriefWithHttpInfo(cosmeticId = cosmeticId)
+    fun createProductionDesignBrief(cosmeticId: kotlin.String, createProductionDesignBriefRequest: CreateProductionDesignBriefRequest) : CreateProductionDesignSpecResponse {
+        val localVarResponse = createProductionDesignBriefWithHttpInfo(cosmeticId = cosmeticId, createProductionDesignBriefRequest = createProductionDesignBriefRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateProductionDesignSpecResponse
@@ -309,16 +326,17 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Set a design&#39;s production brief (materials, finish, box, reference images).
     * 
     * @param cosmeticId  
+    * @param createProductionDesignBriefRequest  
     * @return ApiResponse<CreateProductionDesignSpecResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createProductionDesignBriefWithHttpInfo(cosmeticId: kotlin.String) : ApiResponse<CreateProductionDesignSpecResponse?> {
-        val localVariableConfig = createProductionDesignBriefRequestConfig(cosmeticId = cosmeticId)
+    fun createProductionDesignBriefWithHttpInfo(cosmeticId: kotlin.String, createProductionDesignBriefRequest: CreateProductionDesignBriefRequest) : ApiResponse<CreateProductionDesignSpecResponse?> {
+        val localVariableConfig = createProductionDesignBriefRequestConfig(cosmeticId = cosmeticId, createProductionDesignBriefRequest = createProductionDesignBriefRequest)
 
-        return request<Unit, CreateProductionDesignSpecResponse>(
+        return request<CreateProductionDesignBriefRequest, CreateProductionDesignSpecResponse>(
             localVariableConfig
         )
     }
@@ -327,12 +345,14 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createProductionDesignBrief
     *
     * @param cosmeticId  
+    * @param createProductionDesignBriefRequest  
     * @return RequestConfig
     */
-    fun createProductionDesignBriefRequestConfig(cosmeticId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createProductionDesignBriefRequestConfig(cosmeticId: kotlin.String, createProductionDesignBriefRequest: CreateProductionDesignBriefRequest) : RequestConfig<CreateProductionDesignBriefRequest> {
+        val localVariableBody = createProductionDesignBriefRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -348,6 +368,7 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Opt a design in or out of physical production.
     * 
     * @param cosmeticId  
+    * @param createProductionDesignConsentRequest  
     * @return CreateProductionDesignSpecResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -357,8 +378,8 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createProductionDesignConsent(cosmeticId: kotlin.String) : CreateProductionDesignSpecResponse {
-        val localVarResponse = createProductionDesignConsentWithHttpInfo(cosmeticId = cosmeticId)
+    fun createProductionDesignConsent(cosmeticId: kotlin.String, createProductionDesignConsentRequest: CreateProductionDesignConsentRequest) : CreateProductionDesignSpecResponse {
+        val localVarResponse = createProductionDesignConsentWithHttpInfo(cosmeticId = cosmeticId, createProductionDesignConsentRequest = createProductionDesignConsentRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateProductionDesignSpecResponse
@@ -379,16 +400,17 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Opt a design in or out of physical production.
     * 
     * @param cosmeticId  
+    * @param createProductionDesignConsentRequest  
     * @return ApiResponse<CreateProductionDesignSpecResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createProductionDesignConsentWithHttpInfo(cosmeticId: kotlin.String) : ApiResponse<CreateProductionDesignSpecResponse?> {
-        val localVariableConfig = createProductionDesignConsentRequestConfig(cosmeticId = cosmeticId)
+    fun createProductionDesignConsentWithHttpInfo(cosmeticId: kotlin.String, createProductionDesignConsentRequest: CreateProductionDesignConsentRequest) : ApiResponse<CreateProductionDesignSpecResponse?> {
+        val localVariableConfig = createProductionDesignConsentRequestConfig(cosmeticId = cosmeticId, createProductionDesignConsentRequest = createProductionDesignConsentRequest)
 
-        return request<Unit, CreateProductionDesignSpecResponse>(
+        return request<CreateProductionDesignConsentRequest, CreateProductionDesignSpecResponse>(
             localVariableConfig
         )
     }
@@ -397,12 +419,14 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createProductionDesignConsent
     *
     * @param cosmeticId  
+    * @param createProductionDesignConsentRequest  
     * @return RequestConfig
     */
-    fun createProductionDesignConsentRequestConfig(cosmeticId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createProductionDesignConsentRequestConfig(cosmeticId: kotlin.String, createProductionDesignConsentRequest: CreateProductionDesignConsentRequest) : RequestConfig<CreateProductionDesignConsentRequest> {
+        val localVariableBody = createProductionDesignConsentRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -418,6 +442,7 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Set a design&#39;s production spec (category, materials, complexity, packaging).
     * 
     * @param cosmeticId  
+    * @param createProductionDesignSpecRequest  
     * @return CreateProductionDesignSpecResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -427,8 +452,8 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createProductionDesignSpec(cosmeticId: kotlin.String) : CreateProductionDesignSpecResponse {
-        val localVarResponse = createProductionDesignSpecWithHttpInfo(cosmeticId = cosmeticId)
+    fun createProductionDesignSpec(cosmeticId: kotlin.String, createProductionDesignSpecRequest: CreateProductionDesignSpecRequest) : CreateProductionDesignSpecResponse {
+        val localVarResponse = createProductionDesignSpecWithHttpInfo(cosmeticId = cosmeticId, createProductionDesignSpecRequest = createProductionDesignSpecRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateProductionDesignSpecResponse
@@ -449,16 +474,17 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Set a design&#39;s production spec (category, materials, complexity, packaging).
     * 
     * @param cosmeticId  
+    * @param createProductionDesignSpecRequest  
     * @return ApiResponse<CreateProductionDesignSpecResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createProductionDesignSpecWithHttpInfo(cosmeticId: kotlin.String) : ApiResponse<CreateProductionDesignSpecResponse?> {
-        val localVariableConfig = createProductionDesignSpecRequestConfig(cosmeticId = cosmeticId)
+    fun createProductionDesignSpecWithHttpInfo(cosmeticId: kotlin.String, createProductionDesignSpecRequest: CreateProductionDesignSpecRequest) : ApiResponse<CreateProductionDesignSpecResponse?> {
+        val localVariableConfig = createProductionDesignSpecRequestConfig(cosmeticId = cosmeticId, createProductionDesignSpecRequest = createProductionDesignSpecRequest)
 
-        return request<Unit, CreateProductionDesignSpecResponse>(
+        return request<CreateProductionDesignSpecRequest, CreateProductionDesignSpecResponse>(
             localVariableConfig
         )
     }
@@ -467,12 +493,14 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createProductionDesignSpec
     *
     * @param cosmeticId  
+    * @param createProductionDesignSpecRequest  
     * @return RequestConfig
     */
-    fun createProductionDesignSpecRequestConfig(cosmeticId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createProductionDesignSpecRequestConfig(cosmeticId: kotlin.String, createProductionDesignSpecRequest: CreateProductionDesignSpecRequest) : RequestConfig<CreateProductionDesignSpecRequest> {
+        val localVariableBody = createProductionDesignSpecRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -487,6 +515,7 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safety).
     * 
+    * @param createProductionEstimateRequest  
     * @return CreateProductionEstimateResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -496,8 +525,8 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createProductionEstimate() : CreateProductionEstimateResponse {
-        val localVarResponse = createProductionEstimateWithHttpInfo()
+    fun createProductionEstimate(createProductionEstimateRequest: CreateProductionEstimateRequest) : CreateProductionEstimateResponse {
+        val localVarResponse = createProductionEstimateWithHttpInfo(createProductionEstimateRequest = createProductionEstimateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateProductionEstimateResponse
@@ -517,16 +546,17 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safety).
     * 
+    * @param createProductionEstimateRequest  
     * @return ApiResponse<CreateProductionEstimateResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createProductionEstimateWithHttpInfo() : ApiResponse<CreateProductionEstimateResponse?> {
-        val localVariableConfig = createProductionEstimateRequestConfig()
+    fun createProductionEstimateWithHttpInfo(createProductionEstimateRequest: CreateProductionEstimateRequest) : ApiResponse<CreateProductionEstimateResponse?> {
+        val localVariableConfig = createProductionEstimateRequestConfig(createProductionEstimateRequest = createProductionEstimateRequest)
 
-        return request<Unit, CreateProductionEstimateResponse>(
+        return request<CreateProductionEstimateRequest, CreateProductionEstimateResponse>(
             localVariableConfig
         )
     }
@@ -534,12 +564,14 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createProductionEstimate
     *
+    * @param createProductionEstimateRequest  
     * @return RequestConfig
     */
-    fun createProductionEstimateRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createProductionEstimateRequestConfig(createProductionEstimateRequest: CreateProductionEstimateRequest) : RequestConfig<CreateProductionEstimateRequest> {
+        val localVariableBody = createProductionEstimateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -555,6 +587,7 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Buy a limited-edition unit of a physical run (holder pricing applies).
     * 
     * @param id  
+    * @param createProductionRunPurchaseRequest  (optional)
     * @return CreateProductionRunPurchaseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -564,8 +597,8 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createProductionRunPurchase(id: kotlin.String) : CreateProductionRunPurchaseResponse {
-        val localVarResponse = createProductionRunPurchaseWithHttpInfo(id = id)
+    fun createProductionRunPurchase(id: kotlin.String, createProductionRunPurchaseRequest: CreateProductionRunPurchaseRequest? = null) : CreateProductionRunPurchaseResponse {
+        val localVarResponse = createProductionRunPurchaseWithHttpInfo(id = id, createProductionRunPurchaseRequest = createProductionRunPurchaseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateProductionRunPurchaseResponse
@@ -586,16 +619,17 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Buy a limited-edition unit of a physical run (holder pricing applies).
     * 
     * @param id  
+    * @param createProductionRunPurchaseRequest  (optional)
     * @return ApiResponse<CreateProductionRunPurchaseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createProductionRunPurchaseWithHttpInfo(id: kotlin.String) : ApiResponse<CreateProductionRunPurchaseResponse?> {
-        val localVariableConfig = createProductionRunPurchaseRequestConfig(id = id)
+    fun createProductionRunPurchaseWithHttpInfo(id: kotlin.String, createProductionRunPurchaseRequest: CreateProductionRunPurchaseRequest? = null) : ApiResponse<CreateProductionRunPurchaseResponse?> {
+        val localVariableConfig = createProductionRunPurchaseRequestConfig(id = id, createProductionRunPurchaseRequest = createProductionRunPurchaseRequest)
 
-        return request<Unit, CreateProductionRunPurchaseResponse>(
+        return request<CreateProductionRunPurchaseRequest, CreateProductionRunPurchaseResponse>(
             localVariableConfig
         )
     }
@@ -604,12 +638,14 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createProductionRunPurchase
     *
     * @param id  
+    * @param createProductionRunPurchaseRequest  (optional)
     * @return RequestConfig
     */
-    fun createProductionRunPurchaseRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createProductionRunPurchaseRequestConfig(id: kotlin.String, createProductionRunPurchaseRequest: CreateProductionRunPurchaseRequest? = null) : RequestConfig<CreateProductionRunPurchaseRequest> {
+        val localVariableBody = createProductionRunPurchaseRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1109,7 +1145,7 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getProductionPo(candidateId: kotlin.String?) : GetProductionPoResponse {
+    fun getProductionPo(candidateId: kotlin.String? = null) : GetProductionPoResponse {
         val localVarResponse = getProductionPoWithHttpInfo(candidateId = candidateId)
 
         return when (localVarResponse.responseType) {
@@ -1137,7 +1173,7 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getProductionPoWithHttpInfo(candidateId: kotlin.String?) : ApiResponse<GetProductionPoResponse?> {
+    fun getProductionPoWithHttpInfo(candidateId: kotlin.String? = null) : ApiResponse<GetProductionPoResponse?> {
         val localVariableConfig = getProductionPoRequestConfig(candidateId = candidateId)
 
         return request<Unit, GetProductionPoResponse>(
@@ -1151,7 +1187,7 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @param candidateId  (optional)
     * @return RequestConfig
     */
-    fun getProductionPoRequestConfig(candidateId: kotlin.String?) : RequestConfig<Unit> {
+    fun getProductionPoRequestConfig(candidateId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1382,6 +1418,7 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
     * 
     * @param poId  
+    * @param updateProductionPoRequest  
     * @return UpdateProductionPoResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1391,8 +1428,8 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateProductionPo(poId: kotlin.String) : UpdateProductionPoResponse {
-        val localVarResponse = updateProductionPoWithHttpInfo(poId = poId)
+    fun updateProductionPo(poId: kotlin.String, updateProductionPoRequest: UpdateProductionPoRequest) : UpdateProductionPoResponse {
+        val localVarResponse = updateProductionPoWithHttpInfo(poId = poId, updateProductionPoRequest = updateProductionPoRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateProductionPoResponse
@@ -1413,16 +1450,17 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
     * 
     * @param poId  
+    * @param updateProductionPoRequest  
     * @return ApiResponse<UpdateProductionPoResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateProductionPoWithHttpInfo(poId: kotlin.String) : ApiResponse<UpdateProductionPoResponse?> {
-        val localVariableConfig = updateProductionPoRequestConfig(poId = poId)
+    fun updateProductionPoWithHttpInfo(poId: kotlin.String, updateProductionPoRequest: UpdateProductionPoRequest) : ApiResponse<UpdateProductionPoResponse?> {
+        val localVariableConfig = updateProductionPoRequestConfig(poId = poId, updateProductionPoRequest = updateProductionPoRequest)
 
-        return request<Unit, UpdateProductionPoResponse>(
+        return request<UpdateProductionPoRequest, UpdateProductionPoResponse>(
             localVariableConfig
         )
     }
@@ -1431,12 +1469,14 @@ class ProductionApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation updateProductionPo
     *
     * @param poId  
+    * @param updateProductionPoRequest  
     * @return RequestConfig
     */
-    fun updateProductionPoRequestConfig(poId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateProductionPoRequestConfig(poId: kotlin.String, updateProductionPoRequest: UpdateProductionPoRequest) : RequestConfig<UpdateProductionPoRequest> {
+        val localVariableBody = updateProductionPoRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

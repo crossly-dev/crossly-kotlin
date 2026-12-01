@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -87,10 +87,11 @@ data class GetAnalyticSegmentByKeyResponseData (
     /**
      * 
      *
-     * Values: BRAND,CATEGORY,SOURCE,CONDITION,SIZE,DEPARTMENT,SUBCATEGORY,PRICE_BAND,AGE_BAND
+     * Values: BRAND,LABEL,CATEGORY,SOURCE,CONDITION,SIZE,DEPARTMENT,SUBCATEGORY,PRICE_BAND,AGE_BAND,TAG,BUYER_REGION
      */
     enum class Dim(val value: kotlin.String) {
         @Json(name = "brand") BRAND("brand"),
+        @Json(name = "label") LABEL("label"),
         @Json(name = "category") CATEGORY("category"),
         @Json(name = "source") SOURCE("source"),
         @Json(name = "condition") CONDITION("condition"),
@@ -98,7 +99,9 @@ data class GetAnalyticSegmentByKeyResponseData (
         @Json(name = "department") DEPARTMENT("department"),
         @Json(name = "subcategory") SUBCATEGORY("subcategory"),
         @Json(name = "priceBand") PRICE_BAND("priceBand"),
-        @Json(name = "ageBand") AGE_BAND("ageBand");
+        @Json(name = "ageBand") AGE_BAND("ageBand"),
+        @Json(name = "tag") TAG("tag"),
+        @Json(name = "buyer_region") BUYER_REGION("buyer_region");
     }
 }
 

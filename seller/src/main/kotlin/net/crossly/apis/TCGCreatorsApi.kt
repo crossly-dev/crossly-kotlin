@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,7 +24,9 @@ import java.io.IOException
 
 import net.crossly.models.tcg.CreateTcgCreatorGameCheckResponse
 import net.crossly.models.tcg.CreateTcgCreatorGamePackOpenResponse
+import net.crossly.models.tcg.CreateTcgCreatorGameRequest
 import net.crossly.models.tcg.CreateTcgCreatorGameResponse
+import net.crossly.models.tcg.CreateTcgCreatorGameStarterRequest
 import net.crossly.models.tcg.CreateTcgStarterResponse
 import net.crossly.models.common.Error
 import net.crossly.models.tcg.GetTcgCreatorGameCollectionResponse
@@ -61,6 +63,7 @@ class TCGCreatorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     /**
     * Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
     * 
+    * @param createTcgCreatorGameRequest  
     * @return CreateTcgCreatorGameResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -70,8 +73,8 @@ class TCGCreatorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgCreatorGame() : CreateTcgCreatorGameResponse {
-        val localVarResponse = createTcgCreatorGameWithHttpInfo()
+    fun createTcgCreatorGame(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest) : CreateTcgCreatorGameResponse {
+        val localVarResponse = createTcgCreatorGameWithHttpInfo(createTcgCreatorGameRequest = createTcgCreatorGameRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTcgCreatorGameResponse
@@ -91,16 +94,17 @@ class TCGCreatorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     /**
     * Submit a card-game package version for review: game.json, cards.json, rules/game.js, thumb.png, art/_*.png as { path, base64 }. Checked, conformance-run, art quarantined, then reviewed by a person.
     * 
+    * @param createTcgCreatorGameRequest  
     * @return ApiResponse<CreateTcgCreatorGameResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgCreatorGameWithHttpInfo() : ApiResponse<CreateTcgCreatorGameResponse?> {
-        val localVariableConfig = createTcgCreatorGameRequestConfig()
+    fun createTcgCreatorGameWithHttpInfo(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest) : ApiResponse<CreateTcgCreatorGameResponse?> {
+        val localVariableConfig = createTcgCreatorGameRequestConfig(createTcgCreatorGameRequest = createTcgCreatorGameRequest)
 
-        return request<Unit, CreateTcgCreatorGameResponse>(
+        return request<CreateTcgCreatorGameRequest, CreateTcgCreatorGameResponse>(
             localVariableConfig
         )
     }
@@ -108,12 +112,14 @@ class TCGCreatorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     /**
     * To obtain the request config of the operation createTcgCreatorGame
     *
+    * @param createTcgCreatorGameRequest  
     * @return RequestConfig
     */
-    fun createTcgCreatorGameRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgCreatorGameRequestConfig(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest) : RequestConfig<CreateTcgCreatorGameRequest> {
+        val localVariableBody = createTcgCreatorGameRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -128,6 +134,7 @@ class TCGCreatorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     /**
     * Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
     * 
+    * @param createTcgCreatorGameRequest  
     * @return CreateTcgCreatorGameCheckResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -137,8 +144,8 @@ class TCGCreatorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgCreatorGameCheck() : CreateTcgCreatorGameCheckResponse {
-        val localVarResponse = createTcgCreatorGameCheckWithHttpInfo()
+    fun createTcgCreatorGameCheck(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest) : CreateTcgCreatorGameCheckResponse {
+        val localVarResponse = createTcgCreatorGameCheckWithHttpInfo(createTcgCreatorGameRequest = createTcgCreatorGameRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTcgCreatorGameCheckResponse
@@ -158,16 +165,17 @@ class TCGCreatorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     /**
     * Check a card-game package exactly as a submission is checked -- the static report and bot games played against your rules in the sandbox -- storing nothing. Files as { path, base64 }.
     * 
+    * @param createTcgCreatorGameRequest  
     * @return ApiResponse<CreateTcgCreatorGameCheckResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgCreatorGameCheckWithHttpInfo() : ApiResponse<CreateTcgCreatorGameCheckResponse?> {
-        val localVariableConfig = createTcgCreatorGameCheckRequestConfig()
+    fun createTcgCreatorGameCheckWithHttpInfo(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest) : ApiResponse<CreateTcgCreatorGameCheckResponse?> {
+        val localVariableConfig = createTcgCreatorGameCheckRequestConfig(createTcgCreatorGameRequest = createTcgCreatorGameRequest)
 
-        return request<Unit, CreateTcgCreatorGameCheckResponse>(
+        return request<CreateTcgCreatorGameRequest, CreateTcgCreatorGameCheckResponse>(
             localVariableConfig
         )
     }
@@ -175,12 +183,14 @@ class TCGCreatorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     /**
     * To obtain the request config of the operation createTcgCreatorGameCheck
     *
+    * @param createTcgCreatorGameRequest  
     * @return RequestConfig
     */
-    fun createTcgCreatorGameCheckRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgCreatorGameCheckRequestConfig(createTcgCreatorGameRequest: CreateTcgCreatorGameRequest) : RequestConfig<CreateTcgCreatorGameRequest> {
+        val localVariableBody = createTcgCreatorGameRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -269,6 +279,7 @@ class TCGCreatorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Claim a creator game&#39;s free starter deck by its key (once per account; account-bound, never tradeable).
     * 
     * @param id  
+    * @param createTcgCreatorGameStarterRequest  (optional)
     * @return CreateTcgStarterResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -278,8 +289,8 @@ class TCGCreatorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgCreatorGameStarter(id: kotlin.String) : CreateTcgStarterResponse {
-        val localVarResponse = createTcgCreatorGameStarterWithHttpInfo(id = id)
+    fun createTcgCreatorGameStarter(id: kotlin.String, createTcgCreatorGameStarterRequest: CreateTcgCreatorGameStarterRequest? = null) : CreateTcgStarterResponse {
+        val localVarResponse = createTcgCreatorGameStarterWithHttpInfo(id = id, createTcgCreatorGameStarterRequest = createTcgCreatorGameStarterRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTcgStarterResponse
@@ -300,16 +311,17 @@ class TCGCreatorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Claim a creator game&#39;s free starter deck by its key (once per account; account-bound, never tradeable).
     * 
     * @param id  
+    * @param createTcgCreatorGameStarterRequest  (optional)
     * @return ApiResponse<CreateTcgStarterResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgCreatorGameStarterWithHttpInfo(id: kotlin.String) : ApiResponse<CreateTcgStarterResponse?> {
-        val localVariableConfig = createTcgCreatorGameStarterRequestConfig(id = id)
+    fun createTcgCreatorGameStarterWithHttpInfo(id: kotlin.String, createTcgCreatorGameStarterRequest: CreateTcgCreatorGameStarterRequest? = null) : ApiResponse<CreateTcgStarterResponse?> {
+        val localVariableConfig = createTcgCreatorGameStarterRequestConfig(id = id, createTcgCreatorGameStarterRequest = createTcgCreatorGameStarterRequest)
 
-        return request<Unit, CreateTcgStarterResponse>(
+        return request<CreateTcgCreatorGameStarterRequest, CreateTcgStarterResponse>(
             localVariableConfig
         )
     }
@@ -318,12 +330,14 @@ class TCGCreatorsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation createTcgCreatorGameStarter
     *
     * @param id  
+    * @param createTcgCreatorGameStarterRequest  (optional)
     * @return RequestConfig
     */
-    fun createTcgCreatorGameStarterRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgCreatorGameStarterRequestConfig(id: kotlin.String, createTcgCreatorGameStarterRequest: CreateTcgCreatorGameStarterRequest? = null) : RequestConfig<CreateTcgCreatorGameStarterRequest> {
+        val localVariableBody = createTcgCreatorGameStarterRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

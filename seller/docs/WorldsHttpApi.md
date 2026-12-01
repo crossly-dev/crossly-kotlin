@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperienceHttpDomain"></a>
 # **createWorldExperienceHttpDomain**
-> CreateWorldExperienceHttpDomainResponse createWorldExperienceHttpDomain(experienceId)
+> CreateWorldExperienceHttpDomainResponse createWorldExperienceHttpDomain(experienceId, createWorldExperienceHttpDomainRequest)
 
 Declare a domain server scripts may call (example.com or *.example.com). It is reviewed by a person before it works.
 
@@ -25,8 +25,9 @@ Declare a domain server scripts may call (example.com or *.example.com). It is r
 
 val apiInstance = WorldsHttpApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceHttpDomainRequest : CreateWorldExperienceHttpDomainRequest =  // CreateWorldExperienceHttpDomainRequest | 
 try {
-    val result : CreateWorldExperienceHttpDomainResponse = apiInstance.createWorldExperienceHttpDomain(experienceId)
+    val result : CreateWorldExperienceHttpDomainResponse = apiInstance.createWorldExperienceHttpDomain(experienceId, createWorldExperienceHttpDomainRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsHttpApi#createWorldExperienceHttpDomain")
@@ -42,6 +43,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceHttpDomainRequest** | **CreateWorldExperienceHttpDomainRequest**|  | [optional]
 
 ### Return type
 
@@ -55,7 +57,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteWorldExperienceHttpDomain"></a>
@@ -205,7 +207,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldExperienceHttpSecret"></a>
 # **updateWorldExperienceHttpSecret**
-> UpdateWorldExperienceHttpSecretResponse updateWorldExperienceHttpSecret(experienceId, name)
+> UpdateWorldExperienceHttpSecretResponse updateWorldExperienceHttpSecret(experienceId, name, updateWorldExperienceHttpSecretRequest)
 
 Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\&quot;NAME\&quot;); the value is never returned.
 
@@ -218,8 +220,9 @@ Set a secret (UPPER_SNAKE name). Scripts reference it as Http.secret(\&quot;NAME
 val apiInstance = WorldsHttpApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val name : kotlin.String = name_example // kotlin.String | 
+val updateWorldExperienceHttpSecretRequest : UpdateWorldExperienceHttpSecretRequest =  // UpdateWorldExperienceHttpSecretRequest | 
 try {
-    val result : UpdateWorldExperienceHttpSecretResponse = apiInstance.updateWorldExperienceHttpSecret(experienceId, name)
+    val result : UpdateWorldExperienceHttpSecretResponse = apiInstance.updateWorldExperienceHttpSecret(experienceId, name, updateWorldExperienceHttpSecretRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsHttpApi#updateWorldExperienceHttpSecret")
@@ -236,6 +239,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **name** | **kotlin.String**|  |
+ **updateWorldExperienceHttpSecretRequest** | **UpdateWorldExperienceHttpSecretRequest**|  | [optional]
 
 ### Return type
 
@@ -249,6 +253,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

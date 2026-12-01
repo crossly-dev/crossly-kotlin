@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -43,6 +43,10 @@ import com.squareup.moshi.Json
  * @param ruleName 
  * @param candidateTitles 
  * @param title 
+ * @param legacy A legacy event_policy_decisions row shown in History (read-only, no actions).
+ * @param dismissedAt Dismiss on an ask (status dismissed).
+ * @param orderId orders.id the event is about (1460).
+ * @param listingId listings.id (the master listing, not the platform row) the event is about: the event page links to it.
  */
 
 data class ListDetectedEventEventsItem (
@@ -84,17 +88,34 @@ data class ListDetectedEventEventsItem (
     val candidateTitles: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
     @Json(name = "title")
-    val title: kotlin.String? = null
+    val title: kotlin.String? = null,
+
+    /* A legacy event_policy_decisions row shown in History (read-only, no actions). */
+    @Json(name = "legacy")
+    val legacy: kotlin.Boolean? = null,
+
+    /* Dismiss on an ask (status dismissed). */
+    @Json(name = "dismissedAt")
+    val dismissedAt: kotlin.String? = null,
+
+    /* orders.id the event is about (1460). */
+    @Json(name = "orderId")
+    val orderId: kotlin.String? = null,
+
+    /* listings.id (the master listing, not the platform row) the event is about: the event page links to it. */
+    @Json(name = "listingId")
+    val listingId: kotlin.String? = null
 
 ) {
 
     /**
      * 
      *
-     * Values: CONFIRMED,FAILED,ACTED,HELD,ASKED,IGNORED,UNDONE
+     * Values: CONFIRMED,DISMISSED,FAILED,ACTED,HELD,ASKED,IGNORED,UNDONE
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "confirmed") CONFIRMED("confirmed"),
+        @Json(name = "dismissed") DISMISSED("dismissed"),
         @Json(name = "failed") FAILED("failed"),
         @Json(name = "acted") ACTED("acted"),
         @Json(name = "held") HELD("held"),

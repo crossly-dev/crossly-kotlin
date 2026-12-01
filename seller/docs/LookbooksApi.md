@@ -18,12 +18,13 @@ Method | HTTP request | Description
 [**listLookbookCampaigns**](LookbooksApi.md#listLookbookCampaigns) | **GET** /v1/lookbook-campaigns | Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
 [**listLookbooks**](LookbooksApi.md#listLookbooks) | **GET** /v1/lookbooks | Your lookbooks: id, slug, title, published, current design version and item count.
 [**listPrintMailJobs**](LookbooksApi.md#listPrintMailJobs) | **GET** /v1/print-mail/jobs | Print-and-mail jobs (beta): provider, format, pieces, estimate, status and per-piece results.
+[**updateEmailProviderUs**](LookbooksApi.md#updateEmailProviderUs) | **PUT** /v1/email-providers/{id}/uses | Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
 [**updateLookbookDesign**](LookbooksApi.md#updateLookbookDesign) | **PUT** /v1/lookbooks/{id}/design | Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
 
 
 <a name="createLookbook"></a>
 # **createLookbook**
-> CreateLookbookResponse createLookbook()
+> CreateLookbookResponse createLookbook(createLookbookRequest)
 
 Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sale, postcard) to start it from a template styled with your storefront brand kit.
 
@@ -34,8 +35,9 @@ Create a lookbook. Pass templateId (classic, editorial, hero, magazine, drop, sa
 //import net.crossly.models.*
 
 val apiInstance = LookbooksApi()
+val createLookbookRequest : CreateLookbookRequest =  // CreateLookbookRequest | 
 try {
-    val result : CreateLookbookResponse = apiInstance.createLookbook()
+    val result : CreateLookbookResponse = apiInstance.createLookbook(createLookbookRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LookbooksApi#createLookbook")
@@ -47,7 +49,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLookbookRequest** | **CreateLookbookRequest**|  | [optional]
 
 ### Return type
 
@@ -61,12 +66,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createLookbookCampaign"></a>
 # **createLookbookCampaign**
-> LookbookCampaignResponse createLookbookCampaign()
+> LookbookCampaignResponse createLookbookCampaign(createLookbookCampaignRequest)
 
 Email a lookbook to customers now or at scheduledAt. Audience kind subscribers | all | repeat | segment {filters} | handles {handles}; only people with marketing consent who have not unsubscribed receive it.
 
@@ -77,8 +82,9 @@ Email a lookbook to customers now or at scheduledAt. Audience kind subscribers |
 //import net.crossly.models.*
 
 val apiInstance = LookbooksApi()
+val createLookbookCampaignRequest : CreateLookbookCampaignRequest =  // CreateLookbookCampaignRequest | 
 try {
-    val result : LookbookCampaignResponse = apiInstance.createLookbookCampaign()
+    val result : LookbookCampaignResponse = apiInstance.createLookbookCampaign(createLookbookCampaignRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LookbooksApi#createLookbookCampaign")
@@ -90,7 +96,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLookbookCampaignRequest** | **CreateLookbookCampaignRequest**|  | [optional]
 
 ### Return type
 
@@ -104,7 +113,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createLookbookCampaignCancel"></a>
@@ -156,7 +165,7 @@ Configure PersonalAccessToken:
 
 <a name="createLookbookCampaignPreview"></a>
 # **createLookbookCampaignPreview**
-> CreateLookbookCampaignPreviewResponse createLookbookCampaignPreview()
+> CreateLookbookCampaignPreviewResponse createLookbookCampaignPreview(createLookbookCampaignRequest)
 
 Preview a lookbook email campaign without sending: how many of the audience can receive it (opted in, not suppressed) and the rendered HTML/text.
 
@@ -167,8 +176,9 @@ Preview a lookbook email campaign without sending: how many of the audience can 
 //import net.crossly.models.*
 
 val apiInstance = LookbooksApi()
+val createLookbookCampaignRequest : CreateLookbookCampaignRequest =  // CreateLookbookCampaignRequest | 
 try {
-    val result : CreateLookbookCampaignPreviewResponse = apiInstance.createLookbookCampaignPreview()
+    val result : CreateLookbookCampaignPreviewResponse = apiInstance.createLookbookCampaignPreview(createLookbookCampaignRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LookbooksApi#createLookbookCampaignPreview")
@@ -180,7 +190,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLookbookCampaignRequest** | **CreateLookbookCampaignRequest**|  | [optional]
 
 ### Return type
 
@@ -194,12 +207,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createLookbookShareLink"></a>
 # **createLookbookShareLink**
-> CreateLookbookShareLinkResponse createLookbookShareLink(id)
+> CreateLookbookShareLinkResponse createLookbookShareLink(id, createLookbookShareLinkRequest)
 
 Make a share link for someone without a Crossly login: role view, comment or edit; expires after ttlHours (1 to 2160, default 168). The url is shown once.
 
@@ -211,8 +224,9 @@ Make a share link for someone without a Crossly login: role view, comment or edi
 
 val apiInstance = LookbooksApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createLookbookShareLinkRequest : CreateLookbookShareLinkRequest =  // CreateLookbookShareLinkRequest | 
 try {
-    val result : CreateLookbookShareLinkResponse = apiInstance.createLookbookShareLink(id)
+    val result : CreateLookbookShareLinkResponse = apiInstance.createLookbookShareLink(id, createLookbookShareLinkRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LookbooksApi#createLookbookShareLink")
@@ -228,6 +242,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createLookbookShareLinkRequest** | **CreateLookbookShareLinkRequest**|  | [optional]
 
 ### Return type
 
@@ -241,12 +256,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createPrintMailJob"></a>
 # **createPrintMailJob**
-> CreatePrintMailJobResponse createPrintMailJob()
+> CreatePrintMailJobResponse createPrintMailJob(createPrintMailJobRequest)
 
 Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed and estimates the cost from your per-piece price. Mails nothing until confirmed.
 
@@ -257,8 +272,9 @@ Draft a printed lookbook mailing (beta): renders the print-ready PDF with bleed 
 //import net.crossly.models.*
 
 val apiInstance = LookbooksApi()
+val createPrintMailJobRequest : CreatePrintMailJobRequest =  // CreatePrintMailJobRequest | 
 try {
-    val result : CreatePrintMailJobResponse = apiInstance.createPrintMailJob()
+    val result : CreatePrintMailJobResponse = apiInstance.createPrintMailJob(createPrintMailJobRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LookbooksApi#createPrintMailJob")
@@ -270,7 +286,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createPrintMailJobRequest** | **CreatePrintMailJobRequest**|  | [optional]
 
 ### Return type
 
@@ -284,12 +303,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createPrintMailJobConfirm"></a>
 # **createPrintMailJobConfirm**
-> CreatePrintMailJobConfirmResponse createPrintMailJobConfirm(id)
+> CreatePrintMailJobConfirmResponse createPrintMailJobConfirm(id, createPrintMailJobConfirmRequest)
 
 Confirm a drafted print job: acknowledgeCharges must be true and pieces must equal the job&#39;s piece count. Your Lob or PostGrid account is billed.
 
@@ -301,8 +320,9 @@ Confirm a drafted print job: acknowledgeCharges must be true and pieces must equ
 
 val apiInstance = LookbooksApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createPrintMailJobConfirmRequest : CreatePrintMailJobConfirmRequest =  // CreatePrintMailJobConfirmRequest | 
 try {
-    val result : CreatePrintMailJobConfirmResponse = apiInstance.createPrintMailJobConfirm(id)
+    val result : CreatePrintMailJobConfirmResponse = apiInstance.createPrintMailJobConfirm(id, createPrintMailJobConfirmRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LookbooksApi#createPrintMailJobConfirm")
@@ -318,6 +338,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createPrintMailJobConfirmRequest** | **CreatePrintMailJobConfirmRequest**|  | [optional]
 
 ### Return type
 
@@ -331,7 +352,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getLookbookCampaign"></a>
@@ -473,7 +494,7 @@ Configure PersonalAccessToken:
 
 <a name="listLookbookCampaignRecipients"></a>
 # **listLookbookCampaignRecipients**
-> ListLookbookCampaignRecipientsResponse listLookbookCampaignRecipients(id)
+> ListLookbookCampaignRecipientsResponse listLookbookCampaignRecipients(id, page, limit, status)
 
 Per-recipient results for a campaign: status (queued, sent, failed, skipped + reason), provider message id, opens, clicks, bounce, unsubscribe.
 
@@ -485,8 +506,11 @@ Per-recipient results for a campaign: status (queued, sent, failed, skipped + re
 
 val apiInstance = LookbooksApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val page : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val status : kotlin.String = status_example // kotlin.String | 
 try {
-    val result : ListLookbookCampaignRecipientsResponse = apiInstance.listLookbookCampaignRecipients(id)
+    val result : ListLookbookCampaignRecipientsResponse = apiInstance.listLookbookCampaignRecipients(id, page, limit, status)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LookbooksApi#listLookbookCampaignRecipients")
@@ -502,6 +526,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **page** | **java.math.BigDecimal**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **status** | **kotlin.String**|  | [optional] [enum: skipped, sent, failed, queued]
 
 ### Return type
 
@@ -520,7 +547,7 @@ Configure PersonalAccessToken:
 
 <a name="listLookbookCampaigns"></a>
 # **listLookbookCampaigns**
-> ListLookbookCampaignsResponse listLookbookCampaigns()
+> ListLookbookCampaignsResponse listLookbookCampaigns(collectionId)
 
 Your lookbook campaigns, newest first, with sent / failed / skipped / opened / clicked / bounced / unsubscribed counts.
 
@@ -531,8 +558,9 @@ Your lookbook campaigns, newest first, with sent / failed / skipped / opened / c
 //import net.crossly.models.*
 
 val apiInstance = LookbooksApi()
+val collectionId : kotlin.String = collectionId_example // kotlin.String | 
 try {
-    val result : ListLookbookCampaignsResponse = apiInstance.listLookbookCampaigns()
+    val result : ListLookbookCampaignsResponse = apiInstance.listLookbookCampaigns(collectionId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LookbooksApi#listLookbookCampaigns")
@@ -544,7 +572,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **collectionId** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -647,9 +678,58 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="updateEmailProviderUs"></a>
+# **updateEmailProviderUs**
+> UpdateEmailProviderUsResponse updateEmailProviderUs(id, updateEmailProviderUsRequest)
+
+Set what an email provider sends: uses ⊆ [lookbooks, invoices, receipts]. lookbooks is always on; invoices &#x3D; wholesale invoices and quotes, receipts &#x3D; other buyer notices, sent from this address instead of from Crossly.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = LookbooksApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateEmailProviderUsRequest : UpdateEmailProviderUsRequest =  // UpdateEmailProviderUsRequest | 
+try {
+    val result : UpdateEmailProviderUsResponse = apiInstance.updateEmailProviderUs(id, updateEmailProviderUsRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling LookbooksApi#updateEmailProviderUs")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling LookbooksApi#updateEmailProviderUs")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+ **updateEmailProviderUsRequest** | **UpdateEmailProviderUsRequest**|  | [optional]
+
+### Return type
+
+**UpdateEmailProviderUsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
 <a name="updateLookbookDesign"></a>
 # **updateLookbookDesign**
-> UpdateLookbookDesignResponse updateLookbookDesign(id)
+> UpdateLookbookDesignResponse updateLookbookDesign(id, updateLookbookDesignRequest)
 
 Save a new design version. Images must already be on the Crossly CDN; listings must be your own Crossly listings. Pass baseVersion to get a 409 instead of overwriting a newer save.
 
@@ -661,8 +741,9 @@ Save a new design version. Images must already be on the Crossly CDN; listings m
 
 val apiInstance = LookbooksApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateLookbookDesignRequest : UpdateLookbookDesignRequest =  // UpdateLookbookDesignRequest | 
 try {
-    val result : UpdateLookbookDesignResponse = apiInstance.updateLookbookDesign(id)
+    val result : UpdateLookbookDesignResponse = apiInstance.updateLookbookDesign(id, updateLookbookDesignRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LookbooksApi#updateLookbookDesign")
@@ -678,6 +759,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateLookbookDesignRequest** | **UpdateLookbookDesignRequest**|  | [optional]
 
 ### Return type
 
@@ -691,6 +773,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

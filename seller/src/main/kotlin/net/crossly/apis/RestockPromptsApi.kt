@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,10 +22,11 @@ package net.crossly.apis
 
 import java.io.IOException
 
-import net.crossly.models.common.CreateRestockPromptRepublishResponse
+import net.crossly.models.restock.CreateRestockPromptRepublishRequest
+import net.crossly.models.restock.CreateRestockPromptRepublishResponse
 import net.crossly.models.common.Error
-import net.crossly.models.common.GetRestockPromptSettingResponse
-import net.crossly.models.common.ListRestockPromptsResponse
+import net.crossly.models.restock.GetRestockPromptSettingResponse
+import net.crossly.models.restock.ListRestockPromptsResponse
 import net.crossly.models.common.OkResponse
 
 import com.squareup.moshi.Json
@@ -125,6 +126,7 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * Republish a restock prompt to platforms.
     * 
     * @param id  
+    * @param createRestockPromptRepublishRequest  
     * @return CreateRestockPromptRepublishResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -134,8 +136,8 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createRestockPromptRepublish(id: java.util.UUID) : CreateRestockPromptRepublishResponse {
-        val localVarResponse = createRestockPromptRepublishWithHttpInfo(id = id)
+    fun createRestockPromptRepublish(id: java.util.UUID, createRestockPromptRepublishRequest: CreateRestockPromptRepublishRequest) : CreateRestockPromptRepublishResponse {
+        val localVarResponse = createRestockPromptRepublishWithHttpInfo(id = id, createRestockPromptRepublishRequest = createRestockPromptRepublishRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateRestockPromptRepublishResponse
@@ -156,16 +158,17 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * Republish a restock prompt to platforms.
     * 
     * @param id  
+    * @param createRestockPromptRepublishRequest  
     * @return ApiResponse<CreateRestockPromptRepublishResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createRestockPromptRepublishWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateRestockPromptRepublishResponse?> {
-        val localVariableConfig = createRestockPromptRepublishRequestConfig(id = id)
+    fun createRestockPromptRepublishWithHttpInfo(id: java.util.UUID, createRestockPromptRepublishRequest: CreateRestockPromptRepublishRequest) : ApiResponse<CreateRestockPromptRepublishResponse?> {
+        val localVariableConfig = createRestockPromptRepublishRequestConfig(id = id, createRestockPromptRepublishRequest = createRestockPromptRepublishRequest)
 
-        return request<Unit, CreateRestockPromptRepublishResponse>(
+        return request<CreateRestockPromptRepublishRequest, CreateRestockPromptRepublishResponse>(
             localVariableConfig
         )
     }
@@ -174,12 +177,14 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * To obtain the request config of the operation createRestockPromptRepublish
     *
     * @param id  
+    * @param createRestockPromptRepublishRequest  
     * @return RequestConfig
     */
-    fun createRestockPromptRepublishRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createRestockPromptRepublishRequestConfig(id: java.util.UUID, createRestockPromptRepublishRequest: CreateRestockPromptRepublishRequest) : RequestConfig<CreateRestockPromptRepublishRequest> {
+        val localVariableBody = createRestockPromptRepublishRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -192,8 +197,8 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     }
 
     /**
-    * Whether restocked items are republished automatically.
-    * autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
+    * Deprecated: whether every platform account of the store republishes restocked items automatically.
+    * autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
     * @return GetRestockPromptSettingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -203,7 +208,9 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     fun getRestockPromptSetting() : GetRestockPromptSettingResponse {
+        @Suppress("DEPRECATION")
         val localVarResponse = getRestockPromptSettingWithHttpInfo()
 
         return when (localVarResponse.responseType) {
@@ -222,15 +229,17 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     }
 
     /**
-    * Whether restocked items are republished automatically.
-    * autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically.
+    * Deprecated: whether every platform account of the store republishes restocked items automatically.
+    * autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
     * @return ApiResponse<GetRestockPromptSettingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     fun getRestockPromptSettingWithHttpInfo() : ApiResponse<GetRestockPromptSettingResponse?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = getRestockPromptSettingRequestConfig()
 
         return request<Unit, GetRestockPromptSettingResponse>(
@@ -243,6 +252,7 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     *
     * @return RequestConfig
     */
+    @Deprecated(message = "This operation is deprecated.")
     fun getRestockPromptSettingRequestConfig() : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -326,7 +336,7 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     }
 
     /**
-    * Turn automatic republish of restocked items on or off.
+    * Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
     * 
     * @param getRestockPromptSettingResponse  
     * @return GetRestockPromptSettingResponse
@@ -338,7 +348,9 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
     fun updateRestockPromptSetting(getRestockPromptSettingResponse: GetRestockPromptSettingResponse) : GetRestockPromptSettingResponse {
+        @Suppress("DEPRECATION")
         val localVarResponse = updateRestockPromptSettingWithHttpInfo(getRestockPromptSettingResponse = getRestockPromptSettingResponse)
 
         return when (localVarResponse.responseType) {
@@ -357,7 +369,7 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     }
 
     /**
-    * Turn automatic republish of restocked items on or off.
+    * Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
     * 
     * @param getRestockPromptSettingResponse  
     * @return ApiResponse<GetRestockPromptSettingResponse?>
@@ -366,7 +378,9 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
     fun updateRestockPromptSettingWithHttpInfo(getRestockPromptSettingResponse: GetRestockPromptSettingResponse) : ApiResponse<GetRestockPromptSettingResponse?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = updateRestockPromptSettingRequestConfig(getRestockPromptSettingResponse = getRestockPromptSettingResponse)
 
         return request<GetRestockPromptSettingResponse, GetRestockPromptSettingResponse>(
@@ -380,6 +394,7 @@ class RestockPromptsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(b
     * @param getRestockPromptSettingResponse  
     * @return RequestConfig
     */
+    @Deprecated(message = "This operation is deprecated.")
     fun updateRestockPromptSettingRequestConfig(getRestockPromptSettingResponse: GetRestockPromptSettingResponse) : RequestConfig<GetRestockPromptSettingResponse> {
         val localVariableBody = getRestockPromptSettingResponse
         val localVariableQuery: MultiValueMap = mutableMapOf()

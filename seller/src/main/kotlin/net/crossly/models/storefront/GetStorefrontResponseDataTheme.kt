@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -63,14 +63,14 @@ data class GetStorefrontResponseDataTheme (
     /**
      * 
      *
-     * Values: SYSTEM,DISPLAY,MONO,SERIF,ROUNDED
+     * Values: SYSTEM,ROUNDED,DISPLAY,MONO,SERIF
      */
     enum class Font(val value: kotlin.String) {
         @Json(name = "system") SYSTEM("system"),
+        @Json(name = "rounded") ROUNDED("rounded"),
         @Json(name = "display") DISPLAY("display"),
         @Json(name = "mono") MONO("mono"),
-        @Json(name = "serif") SERIF("serif"),
-        @Json(name = "rounded") ROUNDED("rounded");
+        @Json(name = "serif") SERIF("serif");
     }
     /**
      * 
@@ -85,12 +85,12 @@ data class GetStorefrontResponseDataTheme (
     /**
      * 
      *
-     * Values: SQUARE,ROUNDED,PILL
+     * Values: SQUARE,PILL,ROUNDED
      */
     enum class ButtonStyle(val value: kotlin.String) {
         @Json(name = "square") SQUARE("square"),
-        @Json(name = "rounded") ROUNDED("rounded"),
-        @Json(name = "pill") PILL("pill");
+        @Json(name = "pill") PILL("pill"),
+        @Json(name = "rounded") ROUNDED("rounded");
     }
 }
 

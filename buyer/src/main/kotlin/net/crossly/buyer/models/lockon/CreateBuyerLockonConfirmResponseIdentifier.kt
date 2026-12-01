@@ -43,14 +43,14 @@ data class CreateBuyerLockonConfirmResponseIdentifier (
     /**
      * 
      *
-     * Values: GTIN,STYLE_CODE,LEGO_SET,TCGPLAYER,DISCOGS,ASIN
+     * Values: DISCOGS,TCGPLAYER,GTIN,STYLE_CODE,LEGO_SET,ASIN
      */
     enum class Ns(val value: kotlin.String) {
+        @Json(name = "discogs") DISCOGS("discogs"),
+        @Json(name = "tcgplayer") TCGPLAYER("tcgplayer"),
         @Json(name = "gtin") GTIN("gtin"),
         @Json(name = "style_code") STYLE_CODE("style_code"),
         @Json(name = "lego_set") LEGO_SET("lego_set"),
-        @Json(name = "tcgplayer") TCGPLAYER("tcgplayer"),
-        @Json(name = "discogs") DISCOGS("discogs"),
         @Json(name = "asin") ASIN("asin");
     }
 }

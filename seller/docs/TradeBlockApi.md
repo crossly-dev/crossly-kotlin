@@ -65,7 +65,7 @@ Configure PersonalAccessToken:
 
 <a name="createTradeBlockEvolutionRecipe"></a>
 # **createTradeBlockEvolutionRecipe**
-> CreateTradeBlockEvolutionRecipeResponse createTradeBlockEvolutionRecipe()
+> CreateTradeBlockEvolutionRecipeResponse createTradeBlockEvolutionRecipe(createTradeBlockEvolutionRecipeRequest)
 
 Author a Trade Evolution recipe (a graded item or pair that, when swapped, unlocks a cosmetic you designed). Born unreviewed until ops approves.
 
@@ -76,8 +76,9 @@ Author a Trade Evolution recipe (a graded item or pair that, when swapped, unloc
 //import net.crossly.models.*
 
 val apiInstance = TradeBlockApi()
+val createTradeBlockEvolutionRecipeRequest : CreateTradeBlockEvolutionRecipeRequest =  // CreateTradeBlockEvolutionRecipeRequest | 
 try {
-    val result : CreateTradeBlockEvolutionRecipeResponse = apiInstance.createTradeBlockEvolutionRecipe()
+    val result : CreateTradeBlockEvolutionRecipeResponse = apiInstance.createTradeBlockEvolutionRecipe(createTradeBlockEvolutionRecipeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TradeBlockApi#createTradeBlockEvolutionRecipe")
@@ -89,7 +90,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTradeBlockEvolutionRecipeRequest** | **CreateTradeBlockEvolutionRecipeRequest**|  |
 
 ### Return type
 
@@ -103,12 +107,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTradeBlockOfferRespond"></a>
 # **createTradeBlockOfferRespond**
-> CreateTradeBlockOfferRespondResponse createTradeBlockOfferRespond(id)
+> CreateTradeBlockOfferRespondResponse createTradeBlockOfferRespond(id, createTradeBlockOfferRespondRequest)
 
 Accept, decline, counter, or withdraw a Trade Block offer.
 
@@ -120,8 +124,9 @@ Accept, decline, counter, or withdraw a Trade Block offer.
 
 val apiInstance = TradeBlockApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createTradeBlockOfferRespondRequest : CreateTradeBlockOfferRespondRequest =  // CreateTradeBlockOfferRespondRequest | 
 try {
-    val result : CreateTradeBlockOfferRespondResponse = apiInstance.createTradeBlockOfferRespond(id)
+    val result : CreateTradeBlockOfferRespondResponse = apiInstance.createTradeBlockOfferRespond(id, createTradeBlockOfferRespondRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TradeBlockApi#createTradeBlockOfferRespond")
@@ -137,6 +142,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createTradeBlockOfferRespondRequest** | **CreateTradeBlockOfferRespondRequest**|  |
 
 ### Return type
 
@@ -150,7 +156,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTradeBlockPostClose"></a>
@@ -202,7 +208,7 @@ Configure PersonalAccessToken:
 
 <a name="createTradeBlockPostOffer"></a>
 # **createTradeBlockPostOffer**
-> IdResponse createTradeBlockPostOffer(id)
+> IdResponse createTradeBlockPostOffer(id, createTradeBlockPostOfferRequest)
 
 Respond to a post with a concrete swap: items on each side (0..N), optional cash.
 
@@ -214,8 +220,9 @@ Respond to a post with a concrete swap: items on each side (0..N), optional cash
 
 val apiInstance = TradeBlockApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createTradeBlockPostOfferRequest : CreateTradeBlockPostOfferRequest =  // CreateTradeBlockPostOfferRequest | 
 try {
-    val result : IdResponse = apiInstance.createTradeBlockPostOffer(id)
+    val result : IdResponse = apiInstance.createTradeBlockPostOffer(id, createTradeBlockPostOfferRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TradeBlockApi#createTradeBlockPostOffer")
@@ -231,6 +238,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createTradeBlockPostOfferRequest** | **CreateTradeBlockPostOfferRequest**|  |
 
 ### Return type
 
@@ -244,12 +252,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTradeBlockSetRecipe"></a>
 # **createTradeBlockSetRecipe**
-> CreateTradeBlockSetRecipeResponse createTradeBlockSetRecipe()
+> CreateTradeBlockSetRecipeResponse createTradeBlockSetRecipe(createTradeBlockSetRecipeRequest)
 
 Author a set-completion recipe (a set of items that, once assembled through trading, unlocks a set-master cosmetic you designed). Born unreviewed until ops approves.
 
@@ -260,8 +268,9 @@ Author a set-completion recipe (a set of items that, once assembled through trad
 //import net.crossly.models.*
 
 val apiInstance = TradeBlockApi()
+val createTradeBlockSetRecipeRequest : CreateTradeBlockSetRecipeRequest =  // CreateTradeBlockSetRecipeRequest | 
 try {
-    val result : CreateTradeBlockSetRecipeResponse = apiInstance.createTradeBlockSetRecipe()
+    val result : CreateTradeBlockSetRecipeResponse = apiInstance.createTradeBlockSetRecipe(createTradeBlockSetRecipeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TradeBlockApi#createTradeBlockSetRecipe")
@@ -273,7 +282,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTradeBlockSetRecipeRequest** | **CreateTradeBlockSetRecipeRequest**|  |
 
 ### Return type
 
@@ -287,7 +299,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getTradeBlockEvolution"></a>

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,7 +20,7 @@
 
 package net.crossly.models.toolbox
 
-import net.crossly.models.common.IdName
+import net.crossly.models.integration.ListIntegrationQuickbookTaxCodesItem
 
 import com.squareup.moshi.Json
 
@@ -42,7 +42,7 @@ data class ListToolboxSalesItem (
     val purchaseId: kotlin.String,
 
     @Json(name = "asset")
-    val asset: IdName,
+    val asset: ListIntegrationQuickbookTaxCodesItem,
 
     @Json(name = "grossCents")
     val grossCents: java.math.BigDecimal,
@@ -64,12 +64,12 @@ data class ListToolboxSalesItem (
     /**
      * 
      *
-     * Values: CANCELLED,OPEN,EXPIRED,REFUNDED,PAID,REVOKED,PAYING
+     * Values: EXPIRED,CANCELLED,OPEN,REFUNDED,PAID,REVOKED,PAYING
      */
     enum class Status(val value: kotlin.String) {
+        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
-        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "refunded") REFUNDED("refunded"),
         @Json(name = "paid") PAID("paid"),
         @Json(name = "revoked") REVOKED("revoked"),

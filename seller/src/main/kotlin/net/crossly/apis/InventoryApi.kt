@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,17 +23,44 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.catalog.CreateCatalogMatchConfirmResponse
+import net.crossly.models.inventory.CreateInventoryAdjustRequest
+import net.crossly.models.inventory.CreateInventoryAdjustResponse
 import net.crossly.models.inventory.CreateInventoryBulkArchiveResponse
+import net.crossly.models.inventory.CreateInventoryBulkDeleteRequest
 import net.crossly.models.inventory.CreateInventoryBulkDeleteResponse
+import net.crossly.models.inventory.CreateInventoryBulkLabelRequest
+import net.crossly.models.inventory.CreateInventoryBulkLabelResponse
 import net.crossly.models.inventory.CreateInventoryBulkQuantityResponse
 import net.crossly.models.inventory.CreateInventoryBulkRestoreResponse
 import net.crossly.models.inventory.CreateInventoryCatalogMatchRefreshResponse
+import net.crossly.models.inventory.CreateInventoryCsvExportRequest
+import net.crossly.models.inventory.CreateInventoryCsvImportRequest
 import net.crossly.models.inventory.CreateInventoryCsvImportResponse
+import net.crossly.models.inventory.CreateInventoryHoldReleaseRequest
+import net.crossly.models.inventory.CreateInventoryHoldReleaseResponse
+import net.crossly.models.inventory.CreateInventoryLabelPrintRequest
+import net.crossly.models.inventory.CreateInventoryLabelPrintResponse
+import net.crossly.models.inventory.CreateInventoryMergeRequest
 import net.crossly.models.inventory.CreateInventoryMergeResponse
+import net.crossly.models.inventory.CreateInventoryMoveRequest
+import net.crossly.models.inventory.CreateInventoryMoveResponse
+import net.crossly.models.inventory.CreateInventoryRequest
 import net.crossly.models.inventory.CreateInventoryResponse
+import net.crossly.models.inventory.CreateInventoryStockCountApplyRequest
+import net.crossly.models.inventory.CreateInventoryStockCountApplyResponse
+import net.crossly.models.inventory.CreateInventoryUnitIdentifierRequest
 import net.crossly.models.inventory.CreateInventoryUnitIdentifierResponse
+import net.crossly.models.inventory.CreateInventoryUnitLookupRequest
 import net.crossly.models.inventory.CreateInventoryUnitLookupResponse
-import net.crossly.models.listing.CreateListingBulkUpdateResponse
+import net.crossly.models.listing.CreateListingTagRenameRequest
+import net.crossly.models.location.CreateLocationRequest
+import net.crossly.models.restock.CreateRestockOrderPayWithFundingRequest
+import net.crossly.models.restock.CreateRestockOrderPayWithFundingResponse
+import net.crossly.models.restock.CreateRestockOrderReceiveRequest
+import net.crossly.models.restock.CreateRestockOrderReceiveResponse
+import net.crossly.models.restock.CreateRestockOrderRequest
+import net.crossly.models.restock.CreateRestockOrderResponse
+import net.crossly.models.common.CreateSaleBulkDeleteRequest
 import net.crossly.models.spatial.CreateSpatialPropertyDeedLeaseResponse
 import net.crossly.models.spatial.CreateSpatialPropertyDeedListResponse
 import net.crossly.models.spatial.CreateSpatialPropertyDeedMaintenanceResponse
@@ -48,25 +75,32 @@ import net.crossly.models.world.CreateWorldCrewLeaveResponse
 import net.crossly.models.world.CreateWorldMarketPlotRentResponse
 import net.crossly.models.world.CreateWorldPartyWishlistResponse
 import net.crossly.models.world.DeleteWorldJobShiftResponse
+import net.crossly.models.world.DeleteWorldOutfitResponse
 import net.crossly.models.common.Error
-import net.crossly.models.analytic.GetAnalyticInventoryResponse
 import net.crossly.models.game.GetGameEventSummaryResponse
 import net.crossly.models.game.GetGameHuntBuildResponse
 import net.crossly.models.game.GetGameLeaderboardResponse
 import net.crossly.models.home.GetHomeResponse
 import net.crossly.models.inventory.GetInventoryAgingResponse
 import net.crossly.models.inventory.GetInventoryCatalogMatchResponse
+import net.crossly.models.inventory.GetInventoryKitResponse
+import net.crossly.models.inventory.GetInventoryLabelPrintSettingResponse
 import net.crossly.models.inventory.GetInventoryLabelResponse
 import net.crossly.models.inventory.GetInventoryLabelStatResponse
 import net.crossly.models.inventory.GetInventoryResponse
 import net.crossly.models.inventory.GetInventorySellThroughResponse
+import net.crossly.models.inventory.GetInventoryStaleResponse
+import net.crossly.models.inventory.GetInventoryStockCountResponse
+import net.crossly.models.inventory.GetInventoryStockCountVarianceResponse
 import net.crossly.models.inventory.GetInventoryValueHistoryResponse
 import net.crossly.models.listing.GetListingFacetResponse
 import net.crossly.models.listing.GetListingSkuExistResponse
+import net.crossly.models.location.GetLocationContentResponse
 import net.crossly.models.main.GetMainStageResponse
 import net.crossly.models.common.GetPetMineResponse
 import net.crossly.models.reputation.GetReputationMineResponse
 import net.crossly.models.reputation.GetReputationResponse
+import net.crossly.models.restock.GetRestockOrderResponse
 import net.crossly.models.spatial.GetSpatialAddressResponse
 import net.crossly.models.spatial.GetSpatialAuctionPublicResponse
 import net.crossly.models.spatial.GetSpatialAuctionRoomResponse
@@ -94,12 +128,19 @@ import net.crossly.models.game.ListGameResultMineResponse
 import net.crossly.models.home.ListHomeMineBuildersResponse
 import net.crossly.models.home.ListHomeOfTheWeekResponse
 import net.crossly.models.inventory.ListInventoryActivityResponse
+import net.crossly.models.inventory.ListInventoryAdjustmentsResponse
+import net.crossly.models.inventory.ListInventoryHoldIssuesResponse
+import net.crossly.models.inventory.ListInventoryHoldsResponse
+import net.crossly.models.inventory.ListInventoryReorderResponse
 import net.crossly.models.inventory.ListInventoryResponse
+import net.crossly.models.inventory.ListInventoryStockCountsResponse
 import net.crossly.models.inventory.ListInventoryUnitsResponse
 import net.crossly.models.common.ListJobAppraisalsResponse
 import net.crossly.models.common.ListJobShiftsResponse
 import net.crossly.models.listing.ListListingIdsResponse
+import net.crossly.models.location.ListLocationsResponse
 import net.crossly.models.main.ListMainStageEventsResponse
+import net.crossly.models.restock.ListRestockOrdersResponse
 import net.crossly.models.spatial.ListSpatialAuctionRoomLotsResponse
 import net.crossly.models.spatial.ListSpatialAuctionRoomsResponse
 import net.crossly.models.spatial.ListSpatialDeedListingsResponse
@@ -117,8 +158,18 @@ import net.crossly.models.spatial.ListSpatialStreetsResponse
 import net.crossly.models.world.ListWorldBlocksResponse
 import net.crossly.models.world.ListWorldItemSearchResponse
 import net.crossly.models.world.ListWorldRoomWantsResponse
+import net.crossly.models.common.LocationResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.common.SearchInventoryUnitsResponse
 import net.crossly.models.common.SpatialStreetResponse
+import net.crossly.models.inventory.UpdateInventoryKitRequest
+import net.crossly.models.inventory.UpdateInventoryKitResponse
+import net.crossly.models.inventory.UpdateInventoryRequest
+import net.crossly.models.location.UpdateLocationRequest
+import net.crossly.models.order.UpdateOrderAssigneeByIdResponse
+import net.crossly.models.order.UpdateOrderAssigneeResponse
+import net.crossly.models.restock.UpdateRestockOrderRequest
+import net.crossly.models.spatial.UpdateSpatialEmployeeConfigRequest
 import net.crossly.models.spatial.UpdateSpatialEmployeeConfigResponse
 import net.crossly.models.spatial.UpdateSpatialShopStaffWageResponse
 import net.crossly.models.common.UpdatedResponse
@@ -289,6 +340,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a new inventory item.
     * 
+    * @param createInventoryRequest  
     * @return CreateInventoryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -298,8 +350,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInventory() : CreateInventoryResponse {
-        val localVarResponse = createInventoryWithHttpInfo()
+    fun createInventory(createInventoryRequest: CreateInventoryRequest) : CreateInventoryResponse {
+        val localVarResponse = createInventoryWithHttpInfo(createInventoryRequest = createInventoryRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryResponse
@@ -319,16 +371,17 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a new inventory item.
     * 
+    * @param createInventoryRequest  
     * @return ApiResponse<CreateInventoryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInventoryWithHttpInfo() : ApiResponse<CreateInventoryResponse?> {
-        val localVariableConfig = createInventoryRequestConfig()
+    fun createInventoryWithHttpInfo(createInventoryRequest: CreateInventoryRequest) : ApiResponse<CreateInventoryResponse?> {
+        val localVariableConfig = createInventoryRequestConfig(createInventoryRequest = createInventoryRequest)
 
-        return request<Unit, CreateInventoryResponse>(
+        return request<CreateInventoryRequest, CreateInventoryResponse>(
             localVariableConfig
         )
     }
@@ -336,12 +389,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createInventory
     *
+    * @param createInventoryRequest  
     * @return RequestConfig
     */
-    fun createInventoryRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInventoryRequestConfig(createInventoryRequest: CreateInventoryRequest) : RequestConfig<CreateInventoryRequest> {
+        val localVariableBody = createInventoryRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -354,8 +409,83 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Adjust stock with a reason.
+    * Send &#x60;delta&#x60; (signed) or &#x60;setTo&#x60;, and a &#x60;reason&#x60;: received, recount, damaged, lost, found, written_off, returned, transfer or correction. &#x60;note&#x60; is kept on the ledger row. &#x60;unitIds&#x60; (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (&#x60;adjustment&#x60;), the new counters and, when the marketplaces were updated, &#x60;cascade&#x60;. 400 &#x60;stock_adjustment_direction&#x60; when the reason runs the other way, &#x60;stock_adjustment_insufficient&#x60; when removing more than is available, &#x60;stock_adjustment_noop&#x60; for no change, &#x60;stock_adjustment_units_invalid&#x60; for units that are not on the shelf for this item.
+    * @param id  
+    * @param createInventoryAdjustRequest  
+    * @return CreateInventoryAdjustResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createInventoryAdjust(id: kotlin.String, createInventoryAdjustRequest: CreateInventoryAdjustRequest) : CreateInventoryAdjustResponse {
+        val localVarResponse = createInventoryAdjustWithHttpInfo(id = id, createInventoryAdjustRequest = createInventoryAdjustRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryAdjustResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Adjust stock with a reason.
+    * Send &#x60;delta&#x60; (signed) or &#x60;setTo&#x60;, and a &#x60;reason&#x60;: received, recount, damaged, lost, found, written_off, returned, transfer or correction. &#x60;note&#x60; is kept on the ledger row. &#x60;unitIds&#x60; (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (&#x60;adjustment&#x60;), the new counters and, when the marketplaces were updated, &#x60;cascade&#x60;. 400 &#x60;stock_adjustment_direction&#x60; when the reason runs the other way, &#x60;stock_adjustment_insufficient&#x60; when removing more than is available, &#x60;stock_adjustment_noop&#x60; for no change, &#x60;stock_adjustment_units_invalid&#x60; for units that are not on the shelf for this item.
+    * @param id  
+    * @param createInventoryAdjustRequest  
+    * @return ApiResponse<CreateInventoryAdjustResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createInventoryAdjustWithHttpInfo(id: kotlin.String, createInventoryAdjustRequest: CreateInventoryAdjustRequest) : ApiResponse<CreateInventoryAdjustResponse?> {
+        val localVariableConfig = createInventoryAdjustRequestConfig(id = id, createInventoryAdjustRequest = createInventoryAdjustRequest)
+
+        return request<CreateInventoryAdjustRequest, CreateInventoryAdjustResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createInventoryAdjust
+    *
+    * @param id  
+    * @param createInventoryAdjustRequest  
+    * @return RequestConfig
+    */
+    fun createInventoryAdjustRequestConfig(id: kotlin.String, createInventoryAdjustRequest: CreateInventoryAdjustRequest) : RequestConfig<CreateInventoryAdjustRequest> {
+        val localVariableBody = createInventoryAdjustRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/inventory/{id}/adjust".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Bulk archive inventory items (soft).
     * 
+    * @param createSaleBulkDeleteRequest  
     * @return CreateInventoryBulkArchiveResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -365,8 +495,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInventoryBulkArchive() : CreateInventoryBulkArchiveResponse {
-        val localVarResponse = createInventoryBulkArchiveWithHttpInfo()
+    fun createInventoryBulkArchive(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) : CreateInventoryBulkArchiveResponse {
+        val localVarResponse = createInventoryBulkArchiveWithHttpInfo(createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryBulkArchiveResponse
@@ -386,16 +516,17 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Bulk archive inventory items (soft).
     * 
+    * @param createSaleBulkDeleteRequest  
     * @return ApiResponse<CreateInventoryBulkArchiveResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInventoryBulkArchiveWithHttpInfo() : ApiResponse<CreateInventoryBulkArchiveResponse?> {
-        val localVariableConfig = createInventoryBulkArchiveRequestConfig()
+    fun createInventoryBulkArchiveWithHttpInfo(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) : ApiResponse<CreateInventoryBulkArchiveResponse?> {
+        val localVariableConfig = createInventoryBulkArchiveRequestConfig(createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
-        return request<Unit, CreateInventoryBulkArchiveResponse>(
+        return request<CreateSaleBulkDeleteRequest, CreateInventoryBulkArchiveResponse>(
             localVariableConfig
         )
     }
@@ -403,12 +534,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createInventoryBulkArchive
     *
+    * @param createSaleBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun createInventoryBulkArchiveRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInventoryBulkArchiveRequestConfig(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) : RequestConfig<CreateSaleBulkDeleteRequest> {
+        val localVariableBody = createSaleBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -423,6 +556,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Bulk delete inventory items (delinks listings).
     * 
+    * @param createInventoryBulkDeleteRequest  
     * @return CreateInventoryBulkDeleteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -432,8 +566,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInventoryBulkDelete() : CreateInventoryBulkDeleteResponse {
-        val localVarResponse = createInventoryBulkDeleteWithHttpInfo()
+    fun createInventoryBulkDelete(createInventoryBulkDeleteRequest: CreateInventoryBulkDeleteRequest) : CreateInventoryBulkDeleteResponse {
+        val localVarResponse = createInventoryBulkDeleteWithHttpInfo(createInventoryBulkDeleteRequest = createInventoryBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryBulkDeleteResponse
@@ -453,16 +587,17 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Bulk delete inventory items (delinks listings).
     * 
+    * @param createInventoryBulkDeleteRequest  
     * @return ApiResponse<CreateInventoryBulkDeleteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInventoryBulkDeleteWithHttpInfo() : ApiResponse<CreateInventoryBulkDeleteResponse?> {
-        val localVariableConfig = createInventoryBulkDeleteRequestConfig()
+    fun createInventoryBulkDeleteWithHttpInfo(createInventoryBulkDeleteRequest: CreateInventoryBulkDeleteRequest) : ApiResponse<CreateInventoryBulkDeleteResponse?> {
+        val localVariableConfig = createInventoryBulkDeleteRequestConfig(createInventoryBulkDeleteRequest = createInventoryBulkDeleteRequest)
 
-        return request<Unit, CreateInventoryBulkDeleteResponse>(
+        return request<CreateInventoryBulkDeleteRequest, CreateInventoryBulkDeleteResponse>(
             localVariableConfig
         )
     }
@@ -470,12 +605,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createInventoryBulkDelete
     *
+    * @param createInventoryBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun createInventoryBulkDeleteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInventoryBulkDeleteRequestConfig(createInventoryBulkDeleteRequest: CreateInventoryBulkDeleteRequest) : RequestConfig<CreateInventoryBulkDeleteRequest> {
+        val localVariableBody = createInventoryBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -490,7 +627,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Bulk add/remove labels on inventory items.
     * 
-    * @return CreateListingBulkUpdateResponse
+    * @param createInventoryBulkLabelRequest  
+    * @return CreateInventoryBulkLabelResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -499,11 +637,11 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInventoryBulkLabel() : CreateListingBulkUpdateResponse {
-        val localVarResponse = createInventoryBulkLabelWithHttpInfo()
+    fun createInventoryBulkLabel(createInventoryBulkLabelRequest: CreateInventoryBulkLabelRequest) : CreateInventoryBulkLabelResponse {
+        val localVarResponse = createInventoryBulkLabelWithHttpInfo(createInventoryBulkLabelRequest = createInventoryBulkLabelRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingBulkUpdateResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryBulkLabelResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -520,16 +658,17 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Bulk add/remove labels on inventory items.
     * 
-    * @return ApiResponse<CreateListingBulkUpdateResponse?>
+    * @param createInventoryBulkLabelRequest  
+    * @return ApiResponse<CreateInventoryBulkLabelResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInventoryBulkLabelWithHttpInfo() : ApiResponse<CreateListingBulkUpdateResponse?> {
-        val localVariableConfig = createInventoryBulkLabelRequestConfig()
+    fun createInventoryBulkLabelWithHttpInfo(createInventoryBulkLabelRequest: CreateInventoryBulkLabelRequest) : ApiResponse<CreateInventoryBulkLabelResponse?> {
+        val localVariableConfig = createInventoryBulkLabelRequestConfig(createInventoryBulkLabelRequest = createInventoryBulkLabelRequest)
 
-        return request<Unit, CreateListingBulkUpdateResponse>(
+        return request<CreateInventoryBulkLabelRequest, CreateInventoryBulkLabelResponse>(
             localVariableConfig
         )
     }
@@ -537,12 +676,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createInventoryBulkLabel
     *
+    * @param createInventoryBulkLabelRequest  
     * @return RequestConfig
     */
-    fun createInventoryBulkLabelRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInventoryBulkLabelRequestConfig(createInventoryBulkLabelRequest: CreateInventoryBulkLabelRequest) : RequestConfig<CreateInventoryBulkLabelRequest> {
+        val localVariableBody = createInventoryBulkLabelRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -624,6 +765,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Restore archived inventory items (status returns to active, or sold_out when no stock).
     * 
+    * @param createSaleBulkDeleteRequest  
     * @return CreateInventoryBulkRestoreResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -633,8 +775,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInventoryBulkRestore() : CreateInventoryBulkRestoreResponse {
-        val localVarResponse = createInventoryBulkRestoreWithHttpInfo()
+    fun createInventoryBulkRestore(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) : CreateInventoryBulkRestoreResponse {
+        val localVarResponse = createInventoryBulkRestoreWithHttpInfo(createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryBulkRestoreResponse
@@ -654,16 +796,17 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Restore archived inventory items (status returns to active, or sold_out when no stock).
     * 
+    * @param createSaleBulkDeleteRequest  
     * @return ApiResponse<CreateInventoryBulkRestoreResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInventoryBulkRestoreWithHttpInfo() : ApiResponse<CreateInventoryBulkRestoreResponse?> {
-        val localVariableConfig = createInventoryBulkRestoreRequestConfig()
+    fun createInventoryBulkRestoreWithHttpInfo(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) : ApiResponse<CreateInventoryBulkRestoreResponse?> {
+        val localVariableConfig = createInventoryBulkRestoreRequestConfig(createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
-        return request<Unit, CreateInventoryBulkRestoreResponse>(
+        return request<CreateSaleBulkDeleteRequest, CreateInventoryBulkRestoreResponse>(
             localVariableConfig
         )
     }
@@ -671,12 +814,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createInventoryBulkRestore
     *
+    * @param createSaleBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun createInventoryBulkRestoreRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInventoryBulkRestoreRequestConfig(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) : RequestConfig<CreateSaleBulkDeleteRequest> {
+        val localVariableBody = createSaleBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -761,6 +906,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Export inventory as CSV. Round-trips back through csv/import.
     * 
+    * @param createInventoryCsvExportRequest  (optional)
     * @return kotlin.String
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -770,8 +916,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInventoryCsvExport() : kotlin.String {
-        val localVarResponse = createInventoryCsvExportWithHttpInfo()
+    fun createInventoryCsvExport(createInventoryCsvExportRequest: CreateInventoryCsvExportRequest? = null) : kotlin.String {
+        val localVarResponse = createInventoryCsvExportWithHttpInfo(createInventoryCsvExportRequest = createInventoryCsvExportRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.String
@@ -791,16 +937,17 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Export inventory as CSV. Round-trips back through csv/import.
     * 
+    * @param createInventoryCsvExportRequest  (optional)
     * @return ApiResponse<kotlin.String?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInventoryCsvExportWithHttpInfo() : ApiResponse<kotlin.String?> {
-        val localVariableConfig = createInventoryCsvExportRequestConfig()
+    fun createInventoryCsvExportWithHttpInfo(createInventoryCsvExportRequest: CreateInventoryCsvExportRequest? = null) : ApiResponse<kotlin.String?> {
+        val localVariableConfig = createInventoryCsvExportRequestConfig(createInventoryCsvExportRequest = createInventoryCsvExportRequest)
 
-        return request<Unit, kotlin.String>(
+        return request<CreateInventoryCsvExportRequest, kotlin.String>(
             localVariableConfig
         )
     }
@@ -808,12 +955,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createInventoryCsvExport
     *
+    * @param createInventoryCsvExportRequest  (optional)
     * @return RequestConfig
     */
-    fun createInventoryCsvExportRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInventoryCsvExportRequestConfig(createInventoryCsvExportRequest: CreateInventoryCsvExportRequest? = null) : RequestConfig<CreateInventoryCsvExportRequest> {
+        val localVariableBody = createInventoryCsvExportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -828,6 +977,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
     * 
+    * @param createInventoryCsvImportRequest  
     * @return CreateInventoryCsvImportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -837,8 +987,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInventoryCsvImport() : CreateInventoryCsvImportResponse {
-        val localVarResponse = createInventoryCsvImportWithHttpInfo()
+    fun createInventoryCsvImport(createInventoryCsvImportRequest: CreateInventoryCsvImportRequest) : CreateInventoryCsvImportResponse {
+        val localVarResponse = createInventoryCsvImportWithHttpInfo(createInventoryCsvImportRequest = createInventoryCsvImportRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryCsvImportResponse
@@ -858,16 +1008,17 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
     * 
+    * @param createInventoryCsvImportRequest  
     * @return ApiResponse<CreateInventoryCsvImportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInventoryCsvImportWithHttpInfo() : ApiResponse<CreateInventoryCsvImportResponse?> {
-        val localVariableConfig = createInventoryCsvImportRequestConfig()
+    fun createInventoryCsvImportWithHttpInfo(createInventoryCsvImportRequest: CreateInventoryCsvImportRequest) : ApiResponse<CreateInventoryCsvImportResponse?> {
+        val localVariableConfig = createInventoryCsvImportRequestConfig(createInventoryCsvImportRequest = createInventoryCsvImportRequest)
 
-        return request<Unit, CreateInventoryCsvImportResponse>(
+        return request<CreateInventoryCsvImportRequest, CreateInventoryCsvImportResponse>(
             localVariableConfig
         )
     }
@@ -875,12 +1026,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createInventoryCsvImport
     *
+    * @param createInventoryCsvImportRequest  
     * @return RequestConfig
     */
-    fun createInventoryCsvImportRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInventoryCsvImportRequestConfig(createInventoryCsvImportRequest: CreateInventoryCsvImportRequest) : RequestConfig<CreateInventoryCsvImportRequest> {
+        val localVariableBody = createInventoryCsvImportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -893,8 +1046,154 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Release an inventory hold.
+    * Ends a hold now and puts its units back on sale. 404 for a hold that is not yours; 409 &#x60;hold_already_released&#x60; for one that already ended (released, converted to an order or expired).
+    * @param holdId  
+    * @param createInventoryHoldReleaseRequest  (optional)
+    * @return CreateInventoryHoldReleaseResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createInventoryHoldRelease(holdId: kotlin.String, createInventoryHoldReleaseRequest: CreateInventoryHoldReleaseRequest? = null) : CreateInventoryHoldReleaseResponse {
+        val localVarResponse = createInventoryHoldReleaseWithHttpInfo(holdId = holdId, createInventoryHoldReleaseRequest = createInventoryHoldReleaseRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryHoldReleaseResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Release an inventory hold.
+    * Ends a hold now and puts its units back on sale. 404 for a hold that is not yours; 409 &#x60;hold_already_released&#x60; for one that already ended (released, converted to an order or expired).
+    * @param holdId  
+    * @param createInventoryHoldReleaseRequest  (optional)
+    * @return ApiResponse<CreateInventoryHoldReleaseResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createInventoryHoldReleaseWithHttpInfo(holdId: kotlin.String, createInventoryHoldReleaseRequest: CreateInventoryHoldReleaseRequest? = null) : ApiResponse<CreateInventoryHoldReleaseResponse?> {
+        val localVariableConfig = createInventoryHoldReleaseRequestConfig(holdId = holdId, createInventoryHoldReleaseRequest = createInventoryHoldReleaseRequest)
+
+        return request<CreateInventoryHoldReleaseRequest, CreateInventoryHoldReleaseResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createInventoryHoldRelease
+    *
+    * @param holdId  
+    * @param createInventoryHoldReleaseRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createInventoryHoldReleaseRequestConfig(holdId: kotlin.String, createInventoryHoldReleaseRequest: CreateInventoryHoldReleaseRequest? = null) : RequestConfig<CreateInventoryHoldReleaseRequest> {
+        val localVariableBody = createInventoryHoldReleaseRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/inventory/holds/{holdId}/release".replace("{"+"holdId"+"}", "$holdId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+    * Send &#x60;itemIds&#x60; OR &#x60;locationIds&#x60; (up to 500), optionally &#x60;template&#x60;, &#x60;fields&#x60; and &#x60;copies&#x60; (1-10); a missing template or field list is the store&#39;s default. Every label carries a QR of the item&#39;s (or location&#39;s) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: &#x60;{ mode: \&quot;agent\&quot;, jobId, pdfUrl }&#x60;; otherwise, or with &#x60;pdfOnly&#x60;, &#x60;{ mode: \&quot;pdf\&quot;, url, reason }&#x60;, a signed PDF link valid 10 minutes. Templates: &#x60;sku_qr_2x1&#x60; (2 × 1 in roll, QR + text), &#x60;sku_barcode_2x1&#x60; (2 × 1 in roll, Code 128 of the SKU), &#x60;bin_4x6&#x60; (4 × 6 in: code large, QR, barcode), &#x60;avery_5160&#x60; (Letter sheet of 30). Fields: &#x60;title&#x60;, &#x60;sku&#x60;, &#x60;price&#x60;, &#x60;location&#x60;, &#x60;size&#x60;. 404 when an id is not yours.
+    * @param createInventoryLabelPrintRequest  (optional)
+    * @return CreateInventoryLabelPrintResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createInventoryLabelPrint(createInventoryLabelPrintRequest: CreateInventoryLabelPrintRequest? = null) : CreateInventoryLabelPrintResponse {
+        val localVarResponse = createInventoryLabelPrintWithHttpInfo(createInventoryLabelPrintRequest = createInventoryLabelPrintRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryLabelPrintResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+    * Send &#x60;itemIds&#x60; OR &#x60;locationIds&#x60; (up to 500), optionally &#x60;template&#x60;, &#x60;fields&#x60; and &#x60;copies&#x60; (1-10); a missing template or field list is the store&#39;s default. Every label carries a QR of the item&#39;s (or location&#39;s) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: &#x60;{ mode: \&quot;agent\&quot;, jobId, pdfUrl }&#x60;; otherwise, or with &#x60;pdfOnly&#x60;, &#x60;{ mode: \&quot;pdf\&quot;, url, reason }&#x60;, a signed PDF link valid 10 minutes. Templates: &#x60;sku_qr_2x1&#x60; (2 × 1 in roll, QR + text), &#x60;sku_barcode_2x1&#x60; (2 × 1 in roll, Code 128 of the SKU), &#x60;bin_4x6&#x60; (4 × 6 in: code large, QR, barcode), &#x60;avery_5160&#x60; (Letter sheet of 30). Fields: &#x60;title&#x60;, &#x60;sku&#x60;, &#x60;price&#x60;, &#x60;location&#x60;, &#x60;size&#x60;. 404 when an id is not yours.
+    * @param createInventoryLabelPrintRequest  (optional)
+    * @return ApiResponse<CreateInventoryLabelPrintResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createInventoryLabelPrintWithHttpInfo(createInventoryLabelPrintRequest: CreateInventoryLabelPrintRequest? = null) : ApiResponse<CreateInventoryLabelPrintResponse?> {
+        val localVariableConfig = createInventoryLabelPrintRequestConfig(createInventoryLabelPrintRequest = createInventoryLabelPrintRequest)
+
+        return request<CreateInventoryLabelPrintRequest, CreateInventoryLabelPrintResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createInventoryLabelPrint
+    *
+    * @param createInventoryLabelPrintRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createInventoryLabelPrintRequestConfig(createInventoryLabelPrintRequest: CreateInventoryLabelPrintRequest? = null) : RequestConfig<CreateInventoryLabelPrintRequest> {
+        val localVariableBody = createInventoryLabelPrintRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/inventory/labels/print",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Rename a label across every inventory item.
     * 
+    * @param createListingTagRenameRequest  
     * @return UpdatedResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -904,8 +1203,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInventoryLabelRename() : UpdatedResponse {
-        val localVarResponse = createInventoryLabelRenameWithHttpInfo()
+    fun createInventoryLabelRename(createListingTagRenameRequest: CreateListingTagRenameRequest) : UpdatedResponse {
+        val localVarResponse = createInventoryLabelRenameWithHttpInfo(createListingTagRenameRequest = createListingTagRenameRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdatedResponse
@@ -925,16 +1224,17 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Rename a label across every inventory item.
     * 
+    * @param createListingTagRenameRequest  
     * @return ApiResponse<UpdatedResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInventoryLabelRenameWithHttpInfo() : ApiResponse<UpdatedResponse?> {
-        val localVariableConfig = createInventoryLabelRenameRequestConfig()
+    fun createInventoryLabelRenameWithHttpInfo(createListingTagRenameRequest: CreateListingTagRenameRequest) : ApiResponse<UpdatedResponse?> {
+        val localVariableConfig = createInventoryLabelRenameRequestConfig(createListingTagRenameRequest = createListingTagRenameRequest)
 
-        return request<Unit, UpdatedResponse>(
+        return request<CreateListingTagRenameRequest, UpdatedResponse>(
             localVariableConfig
         )
     }
@@ -942,12 +1242,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createInventoryLabelRename
     *
+    * @param createListingTagRenameRequest  
     * @return RequestConfig
     */
-    fun createInventoryLabelRenameRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInventoryLabelRenameRequestConfig(createListingTagRenameRequest: CreateListingTagRenameRequest) : RequestConfig<CreateListingTagRenameRequest> {
+        val localVariableBody = createListingTagRenameRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -962,6 +1264,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Merge inventory items that are the same physical item into one (stock is not summed).
     * 
+    * @param createInventoryMergeRequest  
     * @return CreateInventoryMergeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -971,8 +1274,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInventoryMerge() : CreateInventoryMergeResponse {
-        val localVarResponse = createInventoryMergeWithHttpInfo()
+    fun createInventoryMerge(createInventoryMergeRequest: CreateInventoryMergeRequest) : CreateInventoryMergeResponse {
+        val localVarResponse = createInventoryMergeWithHttpInfo(createInventoryMergeRequest = createInventoryMergeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryMergeResponse
@@ -992,16 +1295,17 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Merge inventory items that are the same physical item into one (stock is not summed).
     * 
+    * @param createInventoryMergeRequest  
     * @return ApiResponse<CreateInventoryMergeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInventoryMergeWithHttpInfo() : ApiResponse<CreateInventoryMergeResponse?> {
-        val localVariableConfig = createInventoryMergeRequestConfig()
+    fun createInventoryMergeWithHttpInfo(createInventoryMergeRequest: CreateInventoryMergeRequest) : ApiResponse<CreateInventoryMergeResponse?> {
+        val localVariableConfig = createInventoryMergeRequestConfig(createInventoryMergeRequest = createInventoryMergeRequest)
 
-        return request<Unit, CreateInventoryMergeResponse>(
+        return request<CreateInventoryMergeRequest, CreateInventoryMergeResponse>(
             localVariableConfig
         )
     }
@@ -1009,12 +1313,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createInventoryMerge
     *
+    * @param createInventoryMergeRequest  
     * @return RequestConfig
     */
-    fun createInventoryMergeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInventoryMergeRequestConfig(createInventoryMergeRequest: CreateInventoryMergeRequest) : RequestConfig<CreateInventoryMergeRequest> {
+        val localVariableBody = createInventoryMergeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1027,9 +1333,155 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Move inventory items to a location.
+    * Sets each item&#39;s location and its storage bin to the location&#39;s code; identified units that sat with the item move too. &#x60;unitIds&#x60; places single units (copies kept in another bin). &#x60;locationId: null&#x60; clears the location. Ids that are not yours come back in &#x60;skipped&#x60;. At most 500 of each.
+    * @param createInventoryMoveRequest  
+    * @return CreateInventoryMoveResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createInventoryMove(createInventoryMoveRequest: CreateInventoryMoveRequest) : CreateInventoryMoveResponse {
+        val localVarResponse = createInventoryMoveWithHttpInfo(createInventoryMoveRequest = createInventoryMoveRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryMoveResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Move inventory items to a location.
+    * Sets each item&#39;s location and its storage bin to the location&#39;s code; identified units that sat with the item move too. &#x60;unitIds&#x60; places single units (copies kept in another bin). &#x60;locationId: null&#x60; clears the location. Ids that are not yours come back in &#x60;skipped&#x60;. At most 500 of each.
+    * @param createInventoryMoveRequest  
+    * @return ApiResponse<CreateInventoryMoveResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createInventoryMoveWithHttpInfo(createInventoryMoveRequest: CreateInventoryMoveRequest) : ApiResponse<CreateInventoryMoveResponse?> {
+        val localVariableConfig = createInventoryMoveRequestConfig(createInventoryMoveRequest = createInventoryMoveRequest)
+
+        return request<CreateInventoryMoveRequest, CreateInventoryMoveResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createInventoryMove
+    *
+    * @param createInventoryMoveRequest  
+    * @return RequestConfig
+    */
+    fun createInventoryMoveRequestConfig(createInventoryMoveRequest: CreateInventoryMoveRequest) : RequestConfig<CreateInventoryMoveRequest> {
+        val localVariableBody = createInventoryMoveRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/inventory/move",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Apply a stock count as a recount.
+    * Moves each counted item by counted minus expected and closes the count (&#x60;applied&#x60;). &#x60;summary&#x60; says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 &#x60;stock_count_closed&#x60; for one already applied or cancelled.
+    * @param id  
+    * @param createInventoryStockCountApplyRequest  (optional)
+    * @return CreateInventoryStockCountApplyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createInventoryStockCountApply(id: kotlin.String, createInventoryStockCountApplyRequest: CreateInventoryStockCountApplyRequest? = null) : CreateInventoryStockCountApplyResponse {
+        val localVarResponse = createInventoryStockCountApplyWithHttpInfo(id = id, createInventoryStockCountApplyRequest = createInventoryStockCountApplyRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryStockCountApplyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Apply a stock count as a recount.
+    * Moves each counted item by counted minus expected and closes the count (&#x60;applied&#x60;). &#x60;summary&#x60; says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 &#x60;stock_count_closed&#x60; for one already applied or cancelled.
+    * @param id  
+    * @param createInventoryStockCountApplyRequest  (optional)
+    * @return ApiResponse<CreateInventoryStockCountApplyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createInventoryStockCountApplyWithHttpInfo(id: kotlin.String, createInventoryStockCountApplyRequest: CreateInventoryStockCountApplyRequest? = null) : ApiResponse<CreateInventoryStockCountApplyResponse?> {
+        val localVariableConfig = createInventoryStockCountApplyRequestConfig(id = id, createInventoryStockCountApplyRequest = createInventoryStockCountApplyRequest)
+
+        return request<CreateInventoryStockCountApplyRequest, CreateInventoryStockCountApplyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createInventoryStockCountApply
+    *
+    * @param id  
+    * @param createInventoryStockCountApplyRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createInventoryStockCountApplyRequestConfig(id: kotlin.String, createInventoryStockCountApplyRequest: CreateInventoryStockCountApplyRequest? = null) : RequestConfig<CreateInventoryStockCountApplyRequest> {
+        val localVariableBody = createInventoryStockCountApplyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/inventory/stock-counts/{id}/apply".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Record a serial, IMEI, or licence key against an inventory item.
     * Creates the unit lazily if no &#x60;unitId&#x60; is given. Recording BEFORE the item sells is what makes the identifier usable as evidence on a return — one first recorded after a dispute opens is graded &#x60;weak&#x60; and says so.
     * @param id  
+    * @param createInventoryUnitIdentifierRequest  
     * @return CreateInventoryUnitIdentifierResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1039,8 +1491,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInventoryUnitIdentifier(id: kotlin.String) : CreateInventoryUnitIdentifierResponse {
-        val localVarResponse = createInventoryUnitIdentifierWithHttpInfo(id = id)
+    fun createInventoryUnitIdentifier(id: kotlin.String, createInventoryUnitIdentifierRequest: CreateInventoryUnitIdentifierRequest) : CreateInventoryUnitIdentifierResponse {
+        val localVarResponse = createInventoryUnitIdentifierWithHttpInfo(id = id, createInventoryUnitIdentifierRequest = createInventoryUnitIdentifierRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryUnitIdentifierResponse
@@ -1061,16 +1513,17 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Record a serial, IMEI, or licence key against an inventory item.
     * Creates the unit lazily if no &#x60;unitId&#x60; is given. Recording BEFORE the item sells is what makes the identifier usable as evidence on a return — one first recorded after a dispute opens is graded &#x60;weak&#x60; and says so.
     * @param id  
+    * @param createInventoryUnitIdentifierRequest  
     * @return ApiResponse<CreateInventoryUnitIdentifierResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInventoryUnitIdentifierWithHttpInfo(id: kotlin.String) : ApiResponse<CreateInventoryUnitIdentifierResponse?> {
-        val localVariableConfig = createInventoryUnitIdentifierRequestConfig(id = id)
+    fun createInventoryUnitIdentifierWithHttpInfo(id: kotlin.String, createInventoryUnitIdentifierRequest: CreateInventoryUnitIdentifierRequest) : ApiResponse<CreateInventoryUnitIdentifierResponse?> {
+        val localVariableConfig = createInventoryUnitIdentifierRequestConfig(id = id, createInventoryUnitIdentifierRequest = createInventoryUnitIdentifierRequest)
 
-        return request<Unit, CreateInventoryUnitIdentifierResponse>(
+        return request<CreateInventoryUnitIdentifierRequest, CreateInventoryUnitIdentifierResponse>(
             localVariableConfig
         )
     }
@@ -1079,12 +1532,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createInventoryUnitIdentifier
     *
     * @param id  
+    * @param createInventoryUnitIdentifierRequest  
     * @return RequestConfig
     */
-    fun createInventoryUnitIdentifierRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInventoryUnitIdentifierRequestConfig(id: kotlin.String, createInventoryUnitIdentifierRequest: CreateInventoryUnitIdentifierRequest) : RequestConfig<CreateInventoryUnitIdentifierRequest> {
+        val localVariableBody = createInventoryUnitIdentifierRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1097,8 +1552,9 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
-    * Find a unit by identifier.
-    * \&quot;Have I ever seen this serial?\&quot; — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller&#39;s stock.
+    * Find a unit by identifier, or by any scanned code.
+    * \&quot;Have I ever seen this serial?\&quot; — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller&#39;s stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit&#39;s status, order, serial and passport code.
+    * @param createInventoryUnitLookupRequest  
     * @return CreateInventoryUnitLookupResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1108,8 +1564,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInventoryUnitLookup() : CreateInventoryUnitLookupResponse {
-        val localVarResponse = createInventoryUnitLookupWithHttpInfo()
+    fun createInventoryUnitLookup(createInventoryUnitLookupRequest: CreateInventoryUnitLookupRequest) : CreateInventoryUnitLookupResponse {
+        val localVarResponse = createInventoryUnitLookupWithHttpInfo(createInventoryUnitLookupRequest = createInventoryUnitLookupRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryUnitLookupResponse
@@ -1127,18 +1583,19 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
-    * Find a unit by identifier.
-    * \&quot;Have I ever seen this serial?\&quot; — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller&#39;s stock.
+    * Find a unit by identifier, or by any scanned code.
+    * \&quot;Have I ever seen this serial?\&quot; — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller&#39;s stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit&#39;s status, order, serial and passport code.
+    * @param createInventoryUnitLookupRequest  
     * @return ApiResponse<CreateInventoryUnitLookupResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInventoryUnitLookupWithHttpInfo() : ApiResponse<CreateInventoryUnitLookupResponse?> {
-        val localVariableConfig = createInventoryUnitLookupRequestConfig()
+    fun createInventoryUnitLookupWithHttpInfo(createInventoryUnitLookupRequest: CreateInventoryUnitLookupRequest) : ApiResponse<CreateInventoryUnitLookupResponse?> {
+        val localVariableConfig = createInventoryUnitLookupRequestConfig(createInventoryUnitLookupRequest = createInventoryUnitLookupRequest)
 
-        return request<Unit, CreateInventoryUnitLookupResponse>(
+        return request<CreateInventoryUnitLookupRequest, CreateInventoryUnitLookupResponse>(
             localVariableConfig
         )
     }
@@ -1146,17 +1603,309 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createInventoryUnitLookup
     *
+    * @param createInventoryUnitLookupRequest  
     * @return RequestConfig
     */
-    fun createInventoryUnitLookupRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInventoryUnitLookupRequestConfig(createInventoryUnitLookupRequest: CreateInventoryUnitLookupRequest) : RequestConfig<CreateInventoryUnitLookupRequest> {
+        val localVariableBody = createInventoryUnitLookupRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/inventory/units/lookup",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Create an inventory location.
+    * &#x60;code&#x60; is what is printed on the shelf (A-3), unique among its live siblings (409 &#x60;location_code_taken&#x60;). &#x60;parentId&#x60; nests it (null &#x3D; a root); &#x60;kind&#x60; defaults to one level below its parent (warehouse › zone › shelf › bin). &#x60;capacity&#x60; &#x3D; units it holds at most. Trees nest at most 6 deep.
+    * @param createLocationRequest  
+    * @return LocationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createLocation(createLocationRequest: CreateLocationRequest) : LocationResponse {
+        val localVarResponse = createLocationWithHttpInfo(createLocationRequest = createLocationRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as LocationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Create an inventory location.
+    * &#x60;code&#x60; is what is printed on the shelf (A-3), unique among its live siblings (409 &#x60;location_code_taken&#x60;). &#x60;parentId&#x60; nests it (null &#x3D; a root); &#x60;kind&#x60; defaults to one level below its parent (warehouse › zone › shelf › bin). &#x60;capacity&#x60; &#x3D; units it holds at most. Trees nest at most 6 deep.
+    * @param createLocationRequest  
+    * @return ApiResponse<LocationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createLocationWithHttpInfo(createLocationRequest: CreateLocationRequest) : ApiResponse<LocationResponse?> {
+        val localVariableConfig = createLocationRequestConfig(createLocationRequest = createLocationRequest)
+
+        return request<CreateLocationRequest, LocationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createLocation
+    *
+    * @param createLocationRequest  
+    * @return RequestConfig
+    */
+    fun createLocationRequestConfig(createLocationRequest: CreateLocationRequest) : RequestConfig<CreateLocationRequest> {
+        val localVariableBody = createLocationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/locations",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Create a restock purchase order.
+    * A supplier, &#x60;lines&#x60; (each an existing &#x60;inventoryItemId&#x60; or a &#x60;newItem&#x60; { title, sku }, with &#x60;qty&#x60; and &#x60;unitCostCents&#x60;), optional &#x60;shippingCents&#x60; (split over the lines by value into the landed cost), &#x60;reference&#x60;, &#x60;expectedAt&#x60; and &#x60;note&#x60;. &#x60;status: ordered&#x60; creates it already sent; default &#x60;draft&#x60;.
+    * @param createRestockOrderRequest  
+    * @return CreateRestockOrderResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createRestockOrder(createRestockOrderRequest: CreateRestockOrderRequest) : CreateRestockOrderResponse {
+        val localVarResponse = createRestockOrderWithHttpInfo(createRestockOrderRequest = createRestockOrderRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateRestockOrderResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Create a restock purchase order.
+    * A supplier, &#x60;lines&#x60; (each an existing &#x60;inventoryItemId&#x60; or a &#x60;newItem&#x60; { title, sku }, with &#x60;qty&#x60; and &#x60;unitCostCents&#x60;), optional &#x60;shippingCents&#x60; (split over the lines by value into the landed cost), &#x60;reference&#x60;, &#x60;expectedAt&#x60; and &#x60;note&#x60;. &#x60;status: ordered&#x60; creates it already sent; default &#x60;draft&#x60;.
+    * @param createRestockOrderRequest  
+    * @return ApiResponse<CreateRestockOrderResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createRestockOrderWithHttpInfo(createRestockOrderRequest: CreateRestockOrderRequest) : ApiResponse<CreateRestockOrderResponse?> {
+        val localVariableConfig = createRestockOrderRequestConfig(createRestockOrderRequest = createRestockOrderRequest)
+
+        return request<CreateRestockOrderRequest, CreateRestockOrderResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createRestockOrder
+    *
+    * @param createRestockOrderRequest  
+    * @return RequestConfig
+    */
+    fun createRestockOrderRequestConfig(createRestockOrderRequest: CreateRestockOrderRequest) : RequestConfig<CreateRestockOrderRequest> {
+        val localVariableBody = createRestockOrderRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/restock-orders",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Pay a restock purchase order with Crossly Funding.
+    * Draws the order total on the Crossly Funding line at &#x60;acceptedAprBps&#x60; (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see &#x60;draw.stage&#x60;); any other supplier needs &#x60;invoiceRef&#x60; or &#x60;invoiceUrl&#x60;. One draw per order (409 &#x60;restock_order_already_paid&#x60;).
+    * @param id  
+    * @param createRestockOrderPayWithFundingRequest  
+    * @return CreateRestockOrderPayWithFundingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createRestockOrderPayWithFunding(id: kotlin.String, createRestockOrderPayWithFundingRequest: CreateRestockOrderPayWithFundingRequest) : CreateRestockOrderPayWithFundingResponse {
+        val localVarResponse = createRestockOrderPayWithFundingWithHttpInfo(id = id, createRestockOrderPayWithFundingRequest = createRestockOrderPayWithFundingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateRestockOrderPayWithFundingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Pay a restock purchase order with Crossly Funding.
+    * Draws the order total on the Crossly Funding line at &#x60;acceptedAprBps&#x60; (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see &#x60;draw.stage&#x60;); any other supplier needs &#x60;invoiceRef&#x60; or &#x60;invoiceUrl&#x60;. One draw per order (409 &#x60;restock_order_already_paid&#x60;).
+    * @param id  
+    * @param createRestockOrderPayWithFundingRequest  
+    * @return ApiResponse<CreateRestockOrderPayWithFundingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createRestockOrderPayWithFundingWithHttpInfo(id: kotlin.String, createRestockOrderPayWithFundingRequest: CreateRestockOrderPayWithFundingRequest) : ApiResponse<CreateRestockOrderPayWithFundingResponse?> {
+        val localVariableConfig = createRestockOrderPayWithFundingRequestConfig(id = id, createRestockOrderPayWithFundingRequest = createRestockOrderPayWithFundingRequest)
+
+        return request<CreateRestockOrderPayWithFundingRequest, CreateRestockOrderPayWithFundingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createRestockOrderPayWithFunding
+    *
+    * @param id  
+    * @param createRestockOrderPayWithFundingRequest  
+    * @return RequestConfig
+    */
+    fun createRestockOrderPayWithFundingRequestConfig(id: kotlin.String, createRestockOrderPayWithFundingRequest: CreateRestockOrderPayWithFundingRequest) : RequestConfig<CreateRestockOrderPayWithFundingRequest> {
+        val localVariableBody = createRestockOrderPayWithFundingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/restock-orders/{id}/pay-with-funding".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Receive units of a restock purchase order into stock.
+    * &#x60;lines: [{ lineId, qty }]&#x60;, never more than a line still has due (400 &#x60;restock_order_receive_invalid&#x60;). Units come into Available, a new-item line creates its item, each item&#39;s cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (&#x60;booksPosted&#x60;). The order is &#x60;received&#x60; once nothing is due.
+    * @param id  
+    * @param createRestockOrderReceiveRequest  
+    * @return CreateRestockOrderReceiveResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createRestockOrderReceive(id: kotlin.String, createRestockOrderReceiveRequest: CreateRestockOrderReceiveRequest) : CreateRestockOrderReceiveResponse {
+        val localVarResponse = createRestockOrderReceiveWithHttpInfo(id = id, createRestockOrderReceiveRequest = createRestockOrderReceiveRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateRestockOrderReceiveResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Receive units of a restock purchase order into stock.
+    * &#x60;lines: [{ lineId, qty }]&#x60;, never more than a line still has due (400 &#x60;restock_order_receive_invalid&#x60;). Units come into Available, a new-item line creates its item, each item&#39;s cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (&#x60;booksPosted&#x60;). The order is &#x60;received&#x60; once nothing is due.
+    * @param id  
+    * @param createRestockOrderReceiveRequest  
+    * @return ApiResponse<CreateRestockOrderReceiveResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createRestockOrderReceiveWithHttpInfo(id: kotlin.String, createRestockOrderReceiveRequest: CreateRestockOrderReceiveRequest) : ApiResponse<CreateRestockOrderReceiveResponse?> {
+        val localVariableConfig = createRestockOrderReceiveRequestConfig(id = id, createRestockOrderReceiveRequest = createRestockOrderReceiveRequest)
+
+        return request<CreateRestockOrderReceiveRequest, CreateRestockOrderReceiveResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createRestockOrderReceive
+    *
+    * @param id  
+    * @param createRestockOrderReceiveRequest  
+    * @return RequestConfig
+    */
+    fun createRestockOrderReceiveRequestConfig(id: kotlin.String, createRestockOrderReceiveRequest: CreateRestockOrderReceiveRequest) : RequestConfig<CreateRestockOrderReceiveRequest> {
+        val localVariableBody = createRestockOrderReceiveRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/restock-orders/{id}/receive".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -2214,6 +2963,146 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Archive an inventory location.
+    * Hides it from pickers; its history stays. 409 &#x60;location_not_empty&#x60; while items, units or live child locations are in it: move them first.
+    * @param id  
+    * @return LocationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteLocation(id: java.util.UUID) : LocationResponse {
+        val localVarResponse = deleteLocationWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as LocationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Archive an inventory location.
+    * Hides it from pickers; its history stays. 409 &#x60;location_not_empty&#x60; while items, units or live child locations are in it: move them first.
+    * @param id  
+    * @return ApiResponse<LocationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteLocationWithHttpInfo(id: java.util.UUID) : ApiResponse<LocationResponse?> {
+        val localVariableConfig = deleteLocationRequestConfig(id = id)
+
+        return request<Unit, LocationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteLocation
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteLocationRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/locations/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Delete a draft restock purchase order.
+    * A sent order is closed instead (409 &#x60;restock_order_locked&#x60;).
+    * @param id  
+    * @return DeleteWorldOutfitResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteRestockOrder(id: kotlin.String) : DeleteWorldOutfitResponse {
+        val localVarResponse = deleteRestockOrderWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteWorldOutfitResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Delete a draft restock purchase order.
+    * A sent order is closed instead (409 &#x60;restock_order_locked&#x60;).
+    * @param id  
+    * @return ApiResponse<DeleteWorldOutfitResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteRestockOrderWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteWorldOutfitResponse?> {
+        val localVariableConfig = deleteRestockOrderRequestConfig(id = id)
+
+        return request<Unit, DeleteWorldOutfitResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteRestockOrder
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteRestockOrderRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/restock-orders/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Take your shop off a street.
     * The plot goes vacant and its address may be taken by another shop. &#x60;left: false&#x60; when your shop was not on it.
     * @param slug  
@@ -2277,182 +3166,6 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         return RequestConfig(
             method = RequestMethod.DELETE,
             path = "/v1/spatial/streets/{slug}/plot".replace("{"+"slug"+"}", "$slug"),
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            body = localVariableBody
-        )
-    }
-
-    /**
-     * enum for parameter range
-     */
-     enum class Range_getAnalyticInventory(val value: kotlin.String) {
-         @Json(name = "7d") _7D("7d"),
-         @Json(name = "30d") _30D("30d"),
-         @Json(name = "90d") _90D("90d"),
-         @Json(name = "1y") _1Y("1y"),
-         @Json(name = "ytd") YTD("ytd"),
-         @Json(name = "all") ALL("all"),
-         @Json(name = "custom") CUSTOM("custom"),
-         ;
-     }
-
-    /**
-     * enum for parameter compare
-     */
-     enum class Compare_getAnalyticInventory(val value: kotlin.String) {
-         @Json(name = "prev") PREV("prev"),
-         @Json(name = "yoy") YOY("yoy"),
-         @Json(name = "none") NONE("none"),
-         @Json(name = "custom") CUSTOM("custom"),
-         ;
-     }
-
-    /**
-     * enum for parameter maturity
-     */
-     enum class Maturity_getAnalyticInventory(val value: kotlin.Int) {
-         @Json(name = "30") _30(30),
-         @Json(name = "60") _60(60),
-         @Json(name = "90") _90(90),
-         ;
-     }
-
-    /**
-    * Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-    * 
-    * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-    * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-    * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-    * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-    * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-    * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-    * @param labels Comma-separated inventory labels (any of them). (optional)
-    * @param platforms Comma-separated platform ids. (optional)
-    * @param category Canonical main-category key. (optional)
-    * @param brand Brand name. (optional)
-    * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-    * @param maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-    * @return GetAnalyticInventoryResponse
-    * @throws IllegalStateException If the request is not correctly configured
-    * @throws IOException Rethrows the OkHttp execute method exception
-    * @throws UnsupportedOperationException If the API returns an informational or redirection response
-    * @throws ClientException If the API returns a client error response
-    * @throws ServerException If the API returns a server error response
-    */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getAnalyticInventory(range: Range_getAnalyticInventory?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticInventory?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, maturity: Maturity_getAnalyticInventory?) : GetAnalyticInventoryResponse {
-        val localVarResponse = getAnalyticInventoryWithHttpInfo(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, maturity = maturity)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAnalyticInventoryResponse
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-    * Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-    * 
-    * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-    * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-    * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-    * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-    * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-    * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-    * @param labels Comma-separated inventory labels (any of them). (optional)
-    * @param platforms Comma-separated platform ids. (optional)
-    * @param category Canonical main-category key. (optional)
-    * @param brand Brand name. (optional)
-    * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-    * @param maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-    * @return ApiResponse<GetAnalyticInventoryResponse?>
-    * @throws IllegalStateException If the request is not correctly configured
-    * @throws IOException Rethrows the OkHttp execute method exception
-    */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class)
-    fun getAnalyticInventoryWithHttpInfo(range: Range_getAnalyticInventory?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticInventory?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, maturity: Maturity_getAnalyticInventory?) : ApiResponse<GetAnalyticInventoryResponse?> {
-        val localVariableConfig = getAnalyticInventoryRequestConfig(range = range, from = from, to = to, compare = compare, cmpFrom = cmpFrom, cmpTo = cmpTo, labels = labels, platforms = platforms, category = category, brand = brand, tz = tz, maturity = maturity)
-
-        return request<Unit, GetAnalyticInventoryResponse>(
-            localVariableConfig
-        )
-    }
-
-    /**
-    * To obtain the request config of the operation getAnalyticInventory
-    *
-    * @param range Reporting window. Default 30d. custom needs from and to. (optional)
-    * @param from YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-    * @param to YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. (optional)
-    * @param compare Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). (optional)
-    * @param cmpFrom YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-    * @param cmpTo YYYY-MM-DD. Only with compare&#x3D;custom. (optional)
-    * @param labels Comma-separated inventory labels (any of them). (optional)
-    * @param platforms Comma-separated platform ids. (optional)
-    * @param category Canonical main-category key. (optional)
-    * @param brand Brand name. (optional)
-    * @param tz IANA time zone for day boundaries. Default UTC. An invalid name is a 400. (optional)
-    * @param maturity Days an item has to sell within to count as sold in the cohort. Default 30. (optional)
-    * @return RequestConfig
-    */
-    fun getAnalyticInventoryRequestConfig(range: Range_getAnalyticInventory?, from: kotlin.String?, to: kotlin.String?, compare: Compare_getAnalyticInventory?, cmpFrom: kotlin.String?, cmpTo: kotlin.String?, labels: kotlin.String?, platforms: kotlin.String?, category: kotlin.String?, brand: kotlin.String?, tz: kotlin.String?, maturity: Maturity_getAnalyticInventory?) : RequestConfig<Unit> {
-        val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
-            .apply {
-                if (range != null) {
-                    put("range", listOf(range.toString()))
-                }
-                if (from != null) {
-                    put("from", listOf(from.toString()))
-                }
-                if (to != null) {
-                    put("to", listOf(to.toString()))
-                }
-                if (compare != null) {
-                    put("compare", listOf(compare.toString()))
-                }
-                if (cmpFrom != null) {
-                    put("cmpFrom", listOf(cmpFrom.toString()))
-                }
-                if (cmpTo != null) {
-                    put("cmpTo", listOf(cmpTo.toString()))
-                }
-                if (labels != null) {
-                    put("labels", listOf(labels.toString()))
-                }
-                if (platforms != null) {
-                    put("platforms", listOf(platforms.toString()))
-                }
-                if (category != null) {
-                    put("category", listOf(category.toString()))
-                }
-                if (brand != null) {
-                    put("brand", listOf(brand.toString()))
-                }
-                if (tz != null) {
-                    put("tz", listOf(tz.toString()))
-                }
-                if (maturity != null) {
-                    put("maturity", listOf(maturity.toString()))
-                }
-            }
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/json"
-
-        return RequestConfig(
-            method = RequestMethod.GET,
-            path = "/v1/analytics/inventory",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -3078,6 +3791,76 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Get an inventory kit&#39;s contents.
+    * A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). &#x60;isKit&#x60; says whether this item is one; &#x60;components&#x60; lists each item with its &#x60;qty&#x60; per kit, its &#x60;available&#x60; stock, the &#x60;kitsPossible&#x60; it alone allows and whether it is the &#x60;limiting&#x60; one. &#x60;available&#x60; is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns &#x60;isKit: false&#x60; and no components. 404 when the item is not yours.
+    * @param id  
+    * @return GetInventoryKitResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getInventoryKit(id: kotlin.String) : GetInventoryKitResponse {
+        val localVarResponse = getInventoryKitWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetInventoryKitResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get an inventory kit&#39;s contents.
+    * A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). &#x60;isKit&#x60; says whether this item is one; &#x60;components&#x60; lists each item with its &#x60;qty&#x60; per kit, its &#x60;available&#x60; stock, the &#x60;kitsPossible&#x60; it alone allows and whether it is the &#x60;limiting&#x60; one. &#x60;available&#x60; is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns &#x60;isKit: false&#x60; and no components. 404 when the item is not yours.
+    * @param id  
+    * @return ApiResponse<GetInventoryKitResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getInventoryKitWithHttpInfo(id: kotlin.String) : ApiResponse<GetInventoryKitResponse?> {
+        val localVariableConfig = getInventoryKitRequestConfig(id = id)
+
+        return request<Unit, GetInventoryKitResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getInventoryKit
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getInventoryKitRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inventory/{id}/kit".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * List every distinct label across this user&#39;s inventory.
     * 
     * @return GetInventoryLabelResponse
@@ -3138,6 +3921,73 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/inventory/labels",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The store&#39;s default label template and fields, and every template.
+    * What Print labels starts with when a print names no template or fields. Templates: &#x60;sku_qr_2x1&#x60; (2 × 1 in roll, QR + text), &#x60;sku_barcode_2x1&#x60; (2 × 1 in roll, Code 128 of the SKU), &#x60;bin_4x6&#x60; (4 × 6 in: code large, QR, barcode), &#x60;avery_5160&#x60; (Letter sheet of 30). Fields: &#x60;title&#x60;, &#x60;sku&#x60;, &#x60;price&#x60;, &#x60;location&#x60;, &#x60;size&#x60;.
+    * @return GetInventoryLabelPrintSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getInventoryLabelPrintSetting() : GetInventoryLabelPrintSettingResponse {
+        val localVarResponse = getInventoryLabelPrintSettingWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetInventoryLabelPrintSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s default label template and fields, and every template.
+    * What Print labels starts with when a print names no template or fields. Templates: &#x60;sku_qr_2x1&#x60; (2 × 1 in roll, QR + text), &#x60;sku_barcode_2x1&#x60; (2 × 1 in roll, Code 128 of the SKU), &#x60;bin_4x6&#x60; (4 × 6 in: code large, QR, barcode), &#x60;avery_5160&#x60; (Letter sheet of 30). Fields: &#x60;title&#x60;, &#x60;sku&#x60;, &#x60;price&#x60;, &#x60;location&#x60;, &#x60;size&#x60;.
+    * @return ApiResponse<GetInventoryLabelPrintSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getInventoryLabelPrintSettingWithHttpInfo() : ApiResponse<GetInventoryLabelPrintSettingResponse?> {
+        val localVariableConfig = getInventoryLabelPrintSettingRequestConfig()
+
+        return request<Unit, GetInventoryLabelPrintSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getInventoryLabelPrintSetting
+    *
+    * @return RequestConfig
+    */
+    fun getInventoryLabelPrintSettingRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inventory/labels/print-settings",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -3214,6 +4064,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
     * 
+    * @param start  (optional)
+    * @param end  (optional)
     * @return GetInventorySellThroughResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3223,8 +4075,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getInventorySellThrough() : GetInventorySellThroughResponse {
-        val localVarResponse = getInventorySellThroughWithHttpInfo()
+    fun getInventorySellThrough(start: kotlin.String? = null, end: kotlin.String? = null) : GetInventorySellThroughResponse {
+        val localVarResponse = getInventorySellThroughWithHttpInfo(start = start, end = end)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetInventorySellThroughResponse
@@ -3244,14 +4096,16 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
     * 
+    * @param start  (optional)
+    * @param end  (optional)
     * @return ApiResponse<GetInventorySellThroughResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getInventorySellThroughWithHttpInfo() : ApiResponse<GetInventorySellThroughResponse?> {
-        val localVariableConfig = getInventorySellThroughRequestConfig()
+    fun getInventorySellThroughWithHttpInfo(start: kotlin.String? = null, end: kotlin.String? = null) : ApiResponse<GetInventorySellThroughResponse?> {
+        val localVariableConfig = getInventorySellThroughRequestConfig(start = start, end = end)
 
         return request<Unit, GetInventorySellThroughResponse>(
             localVariableConfig
@@ -3261,11 +4115,21 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation getInventorySellThrough
     *
+    * @param start  (optional)
+    * @param end  (optional)
     * @return RequestConfig
     */
-    fun getInventorySellThroughRequestConfig() : RequestConfig<Unit> {
+    fun getInventorySellThroughRequestConfig(start: kotlin.String? = null, end: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (start != null) {
+                    put("start", listOf(start.toString()))
+                }
+                if (end != null) {
+                    put("end", listOf(end.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -3352,8 +4216,236 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Stale listings: active listings live at least &#x60;days&#x60; (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+    * 
+    * @param days  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return GetInventoryStaleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getInventoryStale(days: java.math.BigDecimal? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : GetInventoryStaleResponse {
+        val localVarResponse = getInventoryStaleWithHttpInfo(days = days, page = page, pageSize = pageSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetInventoryStaleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Stale listings: active listings live at least &#x60;days&#x60; (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+    * 
+    * @param days  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ApiResponse<GetInventoryStaleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getInventoryStaleWithHttpInfo(days: java.math.BigDecimal? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<GetInventoryStaleResponse?> {
+        val localVariableConfig = getInventoryStaleRequestConfig(days = days, page = page, pageSize = pageSize)
+
+        return request<Unit, GetInventoryStaleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getInventoryStale
+    *
+    * @param days  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return RequestConfig
+    */
+    fun getInventoryStaleRequestConfig(days: java.math.BigDecimal? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (days != null) {
+                    put("days", listOf(days.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inventory/stale",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Get a stock count with its lines.
+    * One line per item (&#x60;unitId&#x60; null) with &#x60;expectedQty&#x60; (units the books expected in the scope when the count opened) and &#x60;countedQty&#x60;, plus one line per identified unit (&#x60;unitId&#x60; set, expected 1). &#x60;unexpected&#x60; lines were scanned here but are outside the scope: reported, never applied.
+    * @param id  
+    * @return GetInventoryStockCountResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getInventoryStockCount(id: kotlin.String) : GetInventoryStockCountResponse {
+        val localVarResponse = getInventoryStockCountWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetInventoryStockCountResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get a stock count with its lines.
+    * One line per item (&#x60;unitId&#x60; null) with &#x60;expectedQty&#x60; (units the books expected in the scope when the count opened) and &#x60;countedQty&#x60;, plus one line per identified unit (&#x60;unitId&#x60; set, expected 1). &#x60;unexpected&#x60; lines were scanned here but are outside the scope: reported, never applied.
+    * @param id  
+    * @return ApiResponse<GetInventoryStockCountResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getInventoryStockCountWithHttpInfo(id: kotlin.String) : ApiResponse<GetInventoryStockCountResponse?> {
+        val localVariableConfig = getInventoryStockCountRequestConfig(id = id)
+
+        return request<Unit, GetInventoryStockCountResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getInventoryStockCount
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getInventoryStockCountRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inventory/stock-counts/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Get what a stock count found against the books.
+    * Item lines worst first with &#x60;variance&#x60; (counted minus expected) and &#x60;kind&#x60;: missing, short, over, unexpected, uncounted or match; &#x60;missingUnits&#x60; lists identified units expected and not scanned; &#x60;totals&#x60; sums them. Applying the count moves each item by its variance.
+    * @param id  
+    * @return GetInventoryStockCountVarianceResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getInventoryStockCountVariance(id: kotlin.String) : GetInventoryStockCountVarianceResponse {
+        val localVarResponse = getInventoryStockCountVarianceWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetInventoryStockCountVarianceResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get what a stock count found against the books.
+    * Item lines worst first with &#x60;variance&#x60; (counted minus expected) and &#x60;kind&#x60;: missing, short, over, unexpected, uncounted or match; &#x60;missingUnits&#x60; lists identified units expected and not scanned; &#x60;totals&#x60; sums them. Applying the count moves each item by its variance.
+    * @param id  
+    * @return ApiResponse<GetInventoryStockCountVarianceResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getInventoryStockCountVarianceWithHttpInfo(id: kotlin.String) : ApiResponse<GetInventoryStockCountVarianceResponse?> {
+        val localVariableConfig = getInventoryStockCountVarianceRequestConfig(id = id)
+
+        return request<Unit, GetInventoryStockCountVarianceResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getInventoryStockCountVariance
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getInventoryStockCountVarianceRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inventory/stock-counts/{id}/variance".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
     * 
+    * @param days  (optional)
     * @return GetInventoryValueHistoryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3363,8 +4455,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getInventoryValueHistory() : GetInventoryValueHistoryResponse {
-        val localVarResponse = getInventoryValueHistoryWithHttpInfo()
+    fun getInventoryValueHistory(days: java.math.BigDecimal? = null) : GetInventoryValueHistoryResponse {
+        val localVarResponse = getInventoryValueHistoryWithHttpInfo(days = days)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetInventoryValueHistoryResponse
@@ -3384,14 +4476,15 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
     * 
+    * @param days  (optional)
     * @return ApiResponse<GetInventoryValueHistoryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getInventoryValueHistoryWithHttpInfo() : ApiResponse<GetInventoryValueHistoryResponse?> {
-        val localVariableConfig = getInventoryValueHistoryRequestConfig()
+    fun getInventoryValueHistoryWithHttpInfo(days: java.math.BigDecimal? = null) : ApiResponse<GetInventoryValueHistoryResponse?> {
+        val localVariableConfig = getInventoryValueHistoryRequestConfig(days = days)
 
         return request<Unit, GetInventoryValueHistoryResponse>(
             localVariableConfig
@@ -3401,9 +4494,85 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation getInventoryValueHistory
     *
+    * @param days  (optional)
     * @return RequestConfig
     */
-    fun getInventoryValueHistoryRequestConfig() : RequestConfig<Unit> {
+    fun getInventoryValueHistoryRequestConfig(days: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (days != null) {
+                    put("days", listOf(days.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inventory/value-history",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Get what is stored in one inventory location.
+    * The location, its &#x60;path&#x60; of codes from the root, its live &#x60;children&#x60;, the &#x60;items&#x60; whose location it is (with &#x60;quantity&#x60; and how many of their identified units sit elsewhere), the identified &#x60;units&#x60; placed there whose item lives elsewhere, and &#x60;fill&#x60; (used of capacity, null without a capacity). 404 for a location that is not yours.
+    * @param id  
+    * @return GetLocationContentResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getLocationContent(id: java.util.UUID) : GetLocationContentResponse {
+        val localVarResponse = getLocationContentWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetLocationContentResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get what is stored in one inventory location.
+    * The location, its &#x60;path&#x60; of codes from the root, its live &#x60;children&#x60;, the &#x60;items&#x60; whose location it is (with &#x60;quantity&#x60; and how many of their identified units sit elsewhere), the identified &#x60;units&#x60; placed there whose item lives elsewhere, and &#x60;fill&#x60; (used of capacity, null without a capacity). 404 for a location that is not yours.
+    * @param id  
+    * @return ApiResponse<GetLocationContentResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getLocationContentWithHttpInfo(id: java.util.UUID) : ApiResponse<GetLocationContentResponse?> {
+        val localVariableConfig = getLocationContentRequestConfig(id = id)
+
+        return request<Unit, GetLocationContentResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getLocationContent
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getLocationContentRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -3411,7 +4580,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
 
         return RequestConfig(
             method = RequestMethod.GET,
-            path = "/v1/inventory/value-history",
+            path = "/v1/locations/{id}/contents".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -3683,6 +4852,76 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/reputation/mine",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Get a restock purchase order with its lines and receipts.
+    * Each line is an existing item (&#x60;inventoryItemId&#x60;) or a new one (&#x60;newItem&#x60;, created on its first receipt), with &#x60;qty&#x60;, &#x60;unitCostCents&#x60;, &#x60;receivedQty&#x60;, its share of the shipping and &#x60;landedUnitCostCents&#x60;, the cost each unit is received at. &#x60;receipts&#x60; lists what came in, newest first.
+    * @param id  
+    * @return GetRestockOrderResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getRestockOrder(id: kotlin.String) : GetRestockOrderResponse {
+        val localVarResponse = getRestockOrderWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetRestockOrderResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get a restock purchase order with its lines and receipts.
+    * Each line is an existing item (&#x60;inventoryItemId&#x60;) or a new one (&#x60;newItem&#x60;, created on its first receipt), with &#x60;qty&#x60;, &#x60;unitCostCents&#x60;, &#x60;receivedQty&#x60;, its share of the shipping and &#x60;landedUnitCostCents&#x60;, the cost each unit is received at. &#x60;receipts&#x60; lists what came in, newest first.
+    * @param id  
+    * @return ApiResponse<GetRestockOrderResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getRestockOrderWithHttpInfo(id: kotlin.String) : ApiResponse<GetRestockOrderResponse?> {
+        val localVariableConfig = getRestockOrderRequestConfig(id = id)
+
+        return request<Unit, GetRestockOrderResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getRestockOrder
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getRestockOrderRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/restock-orders/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -4744,7 +5983,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWorldRoomFunnel(sceneId: java.util.UUID, days: kotlin.Int?) : GetWorldRoomFunnelResponse {
+    fun getWorldRoomFunnel(sceneId: java.util.UUID, days: kotlin.Int? = null) : GetWorldRoomFunnelResponse {
         val localVarResponse = getWorldRoomFunnelWithHttpInfo(sceneId = sceneId, days = days)
 
         return when (localVarResponse.responseType) {
@@ -4773,7 +6012,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWorldRoomFunnelWithHttpInfo(sceneId: java.util.UUID, days: kotlin.Int?) : ApiResponse<GetWorldRoomFunnelResponse?> {
+    fun getWorldRoomFunnelWithHttpInfo(sceneId: java.util.UUID, days: kotlin.Int? = null) : ApiResponse<GetWorldRoomFunnelResponse?> {
         val localVariableConfig = getWorldRoomFunnelRequestConfig(sceneId = sceneId, days = days)
 
         return request<Unit, GetWorldRoomFunnelResponse>(
@@ -4788,7 +6027,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param days  (optional)
     * @return RequestConfig
     */
-    fun getWorldRoomFunnelRequestConfig(sceneId: java.util.UUID, days: kotlin.Int?) : RequestConfig<Unit> {
+    fun getWorldRoomFunnelRequestConfig(sceneId: java.util.UUID, days: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -4962,7 +6201,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCatalogMatches(limit: kotlin.Int?, before: java.time.OffsetDateTime?) : ListCatalogMatchesResponse {
+    fun listCatalogMatches(limit: kotlin.Int? = null, before: java.time.OffsetDateTime? = null) : ListCatalogMatchesResponse {
         val localVarResponse = listCatalogMatchesWithHttpInfo(limit = limit, before = before)
 
         return when (localVarResponse.responseType) {
@@ -4991,7 +6230,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCatalogMatchesWithHttpInfo(limit: kotlin.Int?, before: java.time.OffsetDateTime?) : ApiResponse<ListCatalogMatchesResponse?> {
+    fun listCatalogMatchesWithHttpInfo(limit: kotlin.Int? = null, before: java.time.OffsetDateTime? = null) : ApiResponse<ListCatalogMatchesResponse?> {
         val localVariableConfig = listCatalogMatchesRequestConfig(limit = limit, before = before)
 
         return request<Unit, ListCatalogMatchesResponse>(
@@ -5006,7 +6245,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param before Keyset cursor: createdAt of the last row seen. (optional)
     * @return RequestConfig
     */
-    fun listCatalogMatchesRequestConfig(limit: kotlin.Int?, before: java.time.OffsetDateTime?) : RequestConfig<Unit> {
+    fun listCatalogMatchesRequestConfig(limit: kotlin.Int? = null, before: java.time.OffsetDateTime? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -5243,7 +6482,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listGameHunts(place: kotlin.String?) : ListGameHuntsResponse {
+    fun listGameHunts(place: kotlin.String? = null) : ListGameHuntsResponse {
         val localVarResponse = listGameHuntsWithHttpInfo(place = place)
 
         return when (localVarResponse.responseType) {
@@ -5271,7 +6510,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listGameHuntsWithHttpInfo(place: kotlin.String?) : ApiResponse<ListGameHuntsResponse?> {
+    fun listGameHuntsWithHttpInfo(place: kotlin.String? = null) : ApiResponse<ListGameHuntsResponse?> {
         val localVariableConfig = listGameHuntsRequestConfig(place = place)
 
         return request<Unit, ListGameHuntsResponse>(
@@ -5285,7 +6524,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param place  (optional)
     * @return RequestConfig
     */
-    fun listGameHuntsRequestConfig(place: kotlin.String?) : RequestConfig<Unit> {
+    fun listGameHuntsRequestConfig(place: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -5525,6 +6764,15 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
      }
 
     /**
+     * enum for parameter kits
+     */
+     enum class Kits_listInventory(val value: kotlin.String) {
+         @Json(name = "true") TRUE("true"),
+         @Json(name = "false") FALSE("false"),
+         ;
+     }
+
+    /**
     * List inventory items.
     * 
     * @param page  (optional, default to 1)
@@ -5534,6 +6782,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param kind Physical goods or Web3 assets (NFTs). Omit for both. (optional)
     * @param platforms Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. (optional)
     * @param platformMode \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. (optional)
+    * @param kits \&quot;true\&quot; &#x3D; only kits (items made of other items), \&quot;false\&quot; &#x3D; only plain items. Omit for both. (optional)
+    * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
     * @param sku Exact SKU match: look up the row a supplier product maps to. (optional)
     * @param updatedSince Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
     * @return ListInventoryResponse
@@ -5545,8 +6795,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listInventory(page: kotlin.Int?, limit: kotlin.Int?, search: kotlin.String?, status: kotlin.String?, kind: Kind_listInventory?, platforms: kotlin.String?, platformMode: PlatformMode_listInventory?, sku: kotlin.String?, updatedSince: java.time.OffsetDateTime?) : ListInventoryResponse {
-        val localVarResponse = listInventoryWithHttpInfo(page = page, limit = limit, search = search, status = status, kind = kind, platforms = platforms, platformMode = platformMode, sku = sku, updatedSince = updatedSince)
+    fun listInventory(page: kotlin.Int? = null, limit: kotlin.Int? = null, search: kotlin.String? = null, status: kotlin.String? = null, kind: Kind_listInventory? = null, platforms: kotlin.String? = null, platformMode: PlatformMode_listInventory? = null, kits: Kits_listInventory? = null, assignee: kotlin.String? = null, sku: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null) : ListInventoryResponse {
+        val localVarResponse = listInventoryWithHttpInfo(page = page, limit = limit, search = search, status = status, kind = kind, platforms = platforms, platformMode = platformMode, kits = kits, assignee = assignee, sku = sku, updatedSince = updatedSince)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListInventoryResponse
@@ -5573,6 +6823,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param kind Physical goods or Web3 assets (NFTs). Omit for both. (optional)
     * @param platforms Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. (optional)
     * @param platformMode \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. (optional)
+    * @param kits \&quot;true\&quot; &#x3D; only kits (items made of other items), \&quot;false\&quot; &#x3D; only plain items. Omit for both. (optional)
+    * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
     * @param sku Exact SKU match: look up the row a supplier product maps to. (optional)
     * @param updatedSince Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
     * @return ApiResponse<ListInventoryResponse?>
@@ -5581,8 +6833,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listInventoryWithHttpInfo(page: kotlin.Int?, limit: kotlin.Int?, search: kotlin.String?, status: kotlin.String?, kind: Kind_listInventory?, platforms: kotlin.String?, platformMode: PlatformMode_listInventory?, sku: kotlin.String?, updatedSince: java.time.OffsetDateTime?) : ApiResponse<ListInventoryResponse?> {
-        val localVariableConfig = listInventoryRequestConfig(page = page, limit = limit, search = search, status = status, kind = kind, platforms = platforms, platformMode = platformMode, sku = sku, updatedSince = updatedSince)
+    fun listInventoryWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null, search: kotlin.String? = null, status: kotlin.String? = null, kind: Kind_listInventory? = null, platforms: kotlin.String? = null, platformMode: PlatformMode_listInventory? = null, kits: Kits_listInventory? = null, assignee: kotlin.String? = null, sku: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null) : ApiResponse<ListInventoryResponse?> {
+        val localVariableConfig = listInventoryRequestConfig(page = page, limit = limit, search = search, status = status, kind = kind, platforms = platforms, platformMode = platformMode, kits = kits, assignee = assignee, sku = sku, updatedSince = updatedSince)
 
         return request<Unit, ListInventoryResponse>(
             localVariableConfig
@@ -5599,11 +6851,13 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param kind Physical goods or Web3 assets (NFTs). Omit for both. (optional)
     * @param platforms Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. (optional)
     * @param platformMode \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. (optional)
+    * @param kits \&quot;true\&quot; &#x3D; only kits (items made of other items), \&quot;false\&quot; &#x3D; only plain items. Omit for both. (optional)
+    * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
     * @param sku Exact SKU match: look up the row a supplier product maps to. (optional)
     * @param updatedSince Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
     * @return RequestConfig
     */
-    fun listInventoryRequestConfig(page: kotlin.Int?, limit: kotlin.Int?, search: kotlin.String?, status: kotlin.String?, kind: Kind_listInventory?, platforms: kotlin.String?, platformMode: PlatformMode_listInventory?, sku: kotlin.String?, updatedSince: java.time.OffsetDateTime?) : RequestConfig<Unit> {
+    fun listInventoryRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null, search: kotlin.String? = null, status: kotlin.String? = null, kind: Kind_listInventory? = null, platforms: kotlin.String? = null, platformMode: PlatformMode_listInventory? = null, kits: Kits_listInventory? = null, assignee: kotlin.String? = null, sku: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -5627,6 +6881,12 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
                 }
                 if (platformMode != null) {
                     put("platformMode", listOf(platformMode.toString()))
+                }
+                if (kits != null) {
+                    put("kits", listOf(kits.toString()))
+                }
+                if (assignee != null) {
+                    put("assignee", listOf(assignee.toString()))
                 }
                 if (sku != null) {
                     put("sku", listOf(sku.toString()))
@@ -5661,7 +6921,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listInventoryActivity(id: java.util.UUID, limit: kotlin.Int?) : ListInventoryActivityResponse {
+    fun listInventoryActivity(id: java.util.UUID, limit: kotlin.Int? = null) : ListInventoryActivityResponse {
         val localVarResponse = listInventoryActivityWithHttpInfo(id = id, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -5690,7 +6950,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listInventoryActivityWithHttpInfo(id: java.util.UUID, limit: kotlin.Int?) : ApiResponse<ListInventoryActivityResponse?> {
+    fun listInventoryActivityWithHttpInfo(id: java.util.UUID, limit: kotlin.Int? = null) : ApiResponse<ListInventoryActivityResponse?> {
         val localVariableConfig = listInventoryActivityRequestConfig(id = id, limit = limit)
 
         return request<Unit, ListInventoryActivityResponse>(
@@ -5705,7 +6965,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param limit  (optional, default to 50)
     * @return RequestConfig
     */
-    fun listInventoryActivityRequestConfig(id: java.util.UUID, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listInventoryActivityRequestConfig(id: java.util.UUID, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -5726,8 +6986,284 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+     * enum for parameter reason
+     */
+     enum class Reason_listInventoryAdjustments(val value: kotlin.String) {
+         @Json(name = "sold") SOLD("sold"),
+         @Json(name = "lost") LOST("lost"),
+         @Json(name = "received") RECEIVED("received"),
+         @Json(name = "released") RELEASED("released"),
+         @Json(name = "found") FOUND("found"),
+         @Json(name = "reserved") RESERVED("reserved"),
+         @Json(name = "returned") RETURNED("returned"),
+         @Json(name = "recount") RECOUNT("recount"),
+         @Json(name = "damaged") DAMAGED("damaged"),
+         @Json(name = "written_off") WRITTEN_OFF("written_off"),
+         @Json(name = "transfer") TRANSFER("transfer"),
+         @Json(name = "correction") CORRECTION("correction"),
+         ;
+     }
+
+    /**
+    * List stock adjustments (the adjustments ledger).
+    * Every stock move newest first: &#x60;delta&#x60; with &#x60;quantityBefore&#x60; / &#x60;quantityAfter&#x60;, &#x60;reason&#x60; (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), &#x60;note&#x60;, &#x60;actorUserId&#x60; and &#x60;writeOffCents&#x60; (lost / written off at cost, the amount Books posts). Filter with &#x60;reason&#x60;, &#x60;from&#x60; / &#x60;to&#x60; (UTC days, YYYY-MM-DD, inclusive) and &#x60;itemId&#x60;. Pages by keyset: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60;; absent on the last page.
+    * @param reason  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param itemId  (optional)
+    * @param limit  (optional)
+    * @param before  (optional)
+    * @return ListInventoryAdjustmentsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listInventoryAdjustments(reason: Reason_listInventoryAdjustments? = null, from: kotlin.String? = null, to: kotlin.String? = null, itemId: kotlin.String? = null, limit: java.math.BigDecimal? = null, before: kotlin.String? = null) : ListInventoryAdjustmentsResponse {
+        val localVarResponse = listInventoryAdjustmentsWithHttpInfo(reason = reason, from = from, to = to, itemId = itemId, limit = limit, before = before)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListInventoryAdjustmentsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List stock adjustments (the adjustments ledger).
+    * Every stock move newest first: &#x60;delta&#x60; with &#x60;quantityBefore&#x60; / &#x60;quantityAfter&#x60;, &#x60;reason&#x60; (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), &#x60;note&#x60;, &#x60;actorUserId&#x60; and &#x60;writeOffCents&#x60; (lost / written off at cost, the amount Books posts). Filter with &#x60;reason&#x60;, &#x60;from&#x60; / &#x60;to&#x60; (UTC days, YYYY-MM-DD, inclusive) and &#x60;itemId&#x60;. Pages by keyset: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60;; absent on the last page.
+    * @param reason  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param itemId  (optional)
+    * @param limit  (optional)
+    * @param before  (optional)
+    * @return ApiResponse<ListInventoryAdjustmentsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listInventoryAdjustmentsWithHttpInfo(reason: Reason_listInventoryAdjustments? = null, from: kotlin.String? = null, to: kotlin.String? = null, itemId: kotlin.String? = null, limit: java.math.BigDecimal? = null, before: kotlin.String? = null) : ApiResponse<ListInventoryAdjustmentsResponse?> {
+        val localVariableConfig = listInventoryAdjustmentsRequestConfig(reason = reason, from = from, to = to, itemId = itemId, limit = limit, before = before)
+
+        return request<Unit, ListInventoryAdjustmentsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listInventoryAdjustments
+    *
+    * @param reason  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param itemId  (optional)
+    * @param limit  (optional)
+    * @param before  (optional)
+    * @return RequestConfig
+    */
+    fun listInventoryAdjustmentsRequestConfig(reason: Reason_listInventoryAdjustments? = null, from: kotlin.String? = null, to: kotlin.String? = null, itemId: kotlin.String? = null, limit: java.math.BigDecimal? = null, before: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (reason != null) {
+                    put("reason", listOf(reason.toString()))
+                }
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (to != null) {
+                    put("to", listOf(to.toString()))
+                }
+                if (itemId != null) {
+                    put("itemId", listOf(itemId.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (before != null) {
+                    put("before", listOf(before.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inventory/adjustments",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List the stock problems the holds ledger finds.
+    * &#x60;held_but_listed&#x60;: every unit of an item is held for a program while a marketplace listing is still live. &#x60;expired_hold_unreleased&#x60;: a hold ran past its expiry and still keeps its units off sale.
+    * @return ListInventoryHoldIssuesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listInventoryHoldIssues() : ListInventoryHoldIssuesResponse {
+        val localVarResponse = listInventoryHoldIssuesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListInventoryHoldIssuesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List the stock problems the holds ledger finds.
+    * &#x60;held_but_listed&#x60;: every unit of an item is held for a program while a marketplace listing is still live. &#x60;expired_hold_unreleased&#x60;: a hold ran past its expiry and still keeps its units off sale.
+    * @return ApiResponse<ListInventoryHoldIssuesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listInventoryHoldIssuesWithHttpInfo() : ApiResponse<ListInventoryHoldIssuesResponse?> {
+        val localVariableConfig = listInventoryHoldIssuesRequestConfig()
+
+        return request<Unit, ListInventoryHoldIssuesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listInventoryHoldIssues
+    *
+    * @return RequestConfig
+    */
+    fun listInventoryHoldIssuesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inventory/holds/issues",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List the holds on an inventory item.
+    * Each hold names the program that set units aside (&#x60;sourceKind&#x60;: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (&#x60;sourceId&#x60;), how many units and until when. &#x60;state&#x60; is &#x60;active&#x60;, &#x60;lapsed&#x60; (past its expiry, not released yet) or &#x60;released&#x60;. Holds in force by default; &#x60;history&#x3D;true&#x60; adds released ones.
+    * @param id  
+    * @param history  (optional)
+    * @return ListInventoryHoldsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listInventoryHolds(id: kotlin.String, history: kotlin.Boolean? = null) : ListInventoryHoldsResponse {
+        val localVarResponse = listInventoryHoldsWithHttpInfo(id = id, history = history)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListInventoryHoldsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List the holds on an inventory item.
+    * Each hold names the program that set units aside (&#x60;sourceKind&#x60;: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (&#x60;sourceId&#x60;), how many units and until when. &#x60;state&#x60; is &#x60;active&#x60;, &#x60;lapsed&#x60; (past its expiry, not released yet) or &#x60;released&#x60;. Holds in force by default; &#x60;history&#x3D;true&#x60; adds released ones.
+    * @param id  
+    * @param history  (optional)
+    * @return ApiResponse<ListInventoryHoldsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listInventoryHoldsWithHttpInfo(id: kotlin.String, history: kotlin.Boolean? = null) : ApiResponse<ListInventoryHoldsResponse?> {
+        val localVariableConfig = listInventoryHoldsRequestConfig(id = id, history = history)
+
+        return request<Unit, ListInventoryHoldsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listInventoryHolds
+    *
+    * @param id  
+    * @param history  (optional)
+    * @return RequestConfig
+    */
+    fun listInventoryHoldsRequestConfig(id: kotlin.String, history: kotlin.Boolean? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (history != null) {
+                    put("history", listOf(history.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inventory/{id}/holds".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Filter inventory → return matching id list.
     * 
+    * @param status Exact inventory status (e.g. active, archived). (optional)
+    * @param search Matches the title or brand (case-insensitive substring). (optional)
+    * @param category Top-level category of a listing the item is on (category.main). (optional)
+    * @param platform Only items with a platform listing on this platform. (optional)
+    * @param labels Comma-separated labels; an item needs at least one of them. (optional)
+    * @param kind &#39;physical&#39; or &#39;web3&#39; (NFTs). Omit, or any other value, for both. (optional)
+    * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
     * @return ListListingIdsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5737,8 +7273,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listInventoryIds() : ListListingIdsResponse {
-        val localVarResponse = listInventoryIdsWithHttpInfo()
+    fun listInventoryIds(status: kotlin.String? = null, search: kotlin.String? = null, category: kotlin.String? = null, platform: kotlin.String? = null, labels: kotlin.String? = null, kind: kotlin.String? = null, assignee: kotlin.String? = null) : ListListingIdsResponse {
+        val localVarResponse = listInventoryIdsWithHttpInfo(status = status, search = search, category = category, platform = platform, labels = labels, kind = kind, assignee = assignee)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingIdsResponse
@@ -5758,14 +7294,21 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Filter inventory → return matching id list.
     * 
+    * @param status Exact inventory status (e.g. active, archived). (optional)
+    * @param search Matches the title or brand (case-insensitive substring). (optional)
+    * @param category Top-level category of a listing the item is on (category.main). (optional)
+    * @param platform Only items with a platform listing on this platform. (optional)
+    * @param labels Comma-separated labels; an item needs at least one of them. (optional)
+    * @param kind &#39;physical&#39; or &#39;web3&#39; (NFTs). Omit, or any other value, for both. (optional)
+    * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
     * @return ApiResponse<ListListingIdsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listInventoryIdsWithHttpInfo() : ApiResponse<ListListingIdsResponse?> {
-        val localVariableConfig = listInventoryIdsRequestConfig()
+    fun listInventoryIdsWithHttpInfo(status: kotlin.String? = null, search: kotlin.String? = null, category: kotlin.String? = null, platform: kotlin.String? = null, labels: kotlin.String? = null, kind: kotlin.String? = null, assignee: kotlin.String? = null) : ApiResponse<ListListingIdsResponse?> {
+        val localVariableConfig = listInventoryIdsRequestConfig(status = status, search = search, category = category, platform = platform, labels = labels, kind = kind, assignee = assignee)
 
         return request<Unit, ListListingIdsResponse>(
             localVariableConfig
@@ -5775,17 +7318,214 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation listInventoryIds
     *
+    * @param status Exact inventory status (e.g. active, archived). (optional)
+    * @param search Matches the title or brand (case-insensitive substring). (optional)
+    * @param category Top-level category of a listing the item is on (category.main). (optional)
+    * @param platform Only items with a platform listing on this platform. (optional)
+    * @param labels Comma-separated labels; an item needs at least one of them. (optional)
+    * @param kind &#39;physical&#39; or &#39;web3&#39; (NFTs). Omit, or any other value, for both. (optional)
+    * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
     * @return RequestConfig
     */
-    fun listInventoryIdsRequestConfig() : RequestConfig<Unit> {
+    fun listInventoryIdsRequestConfig(status: kotlin.String? = null, search: kotlin.String? = null, category: kotlin.String? = null, platform: kotlin.String? = null, labels: kotlin.String? = null, kind: kotlin.String? = null, assignee: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (search != null) {
+                    put("search", listOf(search.toString()))
+                }
+                if (category != null) {
+                    put("category", listOf(category.toString()))
+                }
+                if (platform != null) {
+                    put("platform", listOf(platform.toString()))
+                }
+                if (labels != null) {
+                    put("labels", listOf(labels.toString()))
+                }
+                if (kind != null) {
+                    put("kind", listOf(kind.toString()))
+                }
+                if (assignee != null) {
+                    put("assignee", listOf(assignee.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/inventory/ids",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List items due a restock (at or below their reorder point).
+    * Items whose &#x60;available&#x60; stock is at or below their &#x60;reorderPoint&#x60;, most urgent first (fewest &#x60;daysOfCover&#x60;, then furthest below the point). &#x60;suggestedQty&#x60; is &#x60;parLevel&#x60; minus available (null without a par level), &#x60;sold30d&#x60; / &#x60;dailyVelocity&#x60; count live sales of the last 30 days, &#x60;lastCostCents&#x60; is the unit cost of goods and &#x60;preferredSupplier&#x60; who the seller reorders from. &#x60;meta.total&#x60; is every due item; &#x60;limit&#x60; (1-500, default 100) caps the page.
+    * @param limit  (optional)
+    * @return ListInventoryReorderResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listInventoryReorder(limit: java.math.BigDecimal? = null) : ListInventoryReorderResponse {
+        val localVarResponse = listInventoryReorderWithHttpInfo(limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListInventoryReorderResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List items due a restock (at or below their reorder point).
+    * Items whose &#x60;available&#x60; stock is at or below their &#x60;reorderPoint&#x60;, most urgent first (fewest &#x60;daysOfCover&#x60;, then furthest below the point). &#x60;suggestedQty&#x60; is &#x60;parLevel&#x60; minus available (null without a par level), &#x60;sold30d&#x60; / &#x60;dailyVelocity&#x60; count live sales of the last 30 days, &#x60;lastCostCents&#x60; is the unit cost of goods and &#x60;preferredSupplier&#x60; who the seller reorders from. &#x60;meta.total&#x60; is every due item; &#x60;limit&#x60; (1-500, default 100) caps the page.
+    * @param limit  (optional)
+    * @return ApiResponse<ListInventoryReorderResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listInventoryReorderWithHttpInfo(limit: java.math.BigDecimal? = null) : ApiResponse<ListInventoryReorderResponse?> {
+        val localVariableConfig = listInventoryReorderRequestConfig(limit = limit)
+
+        return request<Unit, ListInventoryReorderResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listInventoryReorder
+    *
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun listInventoryReorderRequestConfig(limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inventory/reorder",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listInventoryStockCounts(val value: kotlin.String) {
+         @Json(name = "cancelled") CANCELLED("cancelled"),
+         @Json(name = "open") OPEN("open"),
+         @Json(name = "applied") APPLIED("applied"),
+         @Json(name = "reviewing") REVIEWING("reviewing"),
+         ;
+     }
+
+    /**
+    * List stock counts.
+    * Cycle counts of one location, one label or the whole store, newest first. &#x60;status&#x60; is &#x60;open&#x60; (scanning), &#x60;reviewing&#x60;, &#x60;applied&#x60; or &#x60;cancelled&#x60;. &#x60;itemLines&#x60; is how many items the count covers and &#x60;countedLines&#x60; how many of them were scanned or typed so far.
+    * @param status  (optional)
+    * @param limit  (optional)
+    * @return ListInventoryStockCountsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listInventoryStockCounts(status: Status_listInventoryStockCounts? = null, limit: java.math.BigDecimal? = null) : ListInventoryStockCountsResponse {
+        val localVarResponse = listInventoryStockCountsWithHttpInfo(status = status, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListInventoryStockCountsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List stock counts.
+    * Cycle counts of one location, one label or the whole store, newest first. &#x60;status&#x60; is &#x60;open&#x60; (scanning), &#x60;reviewing&#x60;, &#x60;applied&#x60; or &#x60;cancelled&#x60;. &#x60;itemLines&#x60; is how many items the count covers and &#x60;countedLines&#x60; how many of them were scanned or typed so far.
+    * @param status  (optional)
+    * @param limit  (optional)
+    * @return ApiResponse<ListInventoryStockCountsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listInventoryStockCountsWithHttpInfo(status: Status_listInventoryStockCounts? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListInventoryStockCountsResponse?> {
+        val localVariableConfig = listInventoryStockCountsRequestConfig(status = status, limit = limit)
+
+        return request<Unit, ListInventoryStockCountsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listInventoryStockCounts
+    *
+    * @param status  (optional)
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun listInventoryStockCountsRequestConfig(status: Status_listInventoryStockCounts? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inventory/stock-counts",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -5876,7 +7616,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listJobAppraisals(category: kotlin.String?, limit: kotlin.Int?) : ListJobAppraisalsResponse {
+    fun listJobAppraisals(category: kotlin.String? = null, limit: kotlin.Int? = null) : ListJobAppraisalsResponse {
         val localVarResponse = listJobAppraisalsWithHttpInfo(category = category, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -5905,7 +7645,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listJobAppraisalsWithHttpInfo(category: kotlin.String?, limit: kotlin.Int?) : ApiResponse<ListJobAppraisalsResponse?> {
+    fun listJobAppraisalsWithHttpInfo(category: kotlin.String? = null, limit: kotlin.Int? = null) : ApiResponse<ListJobAppraisalsResponse?> {
         val localVariableConfig = listJobAppraisalsRequestConfig(category = category, limit = limit)
 
         return request<Unit, ListJobAppraisalsResponse>(
@@ -5920,7 +7660,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listJobAppraisalsRequestConfig(category: kotlin.String?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listJobAppraisalsRequestConfig(category: kotlin.String? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -5956,7 +7696,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listJobShifts(limit: kotlin.Int?) : ListJobShiftsResponse {
+    fun listJobShifts(limit: kotlin.Int? = null) : ListJobShiftsResponse {
         val localVarResponse = listJobShiftsWithHttpInfo(limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -5984,7 +7724,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listJobShiftsWithHttpInfo(limit: kotlin.Int?) : ApiResponse<ListJobShiftsResponse?> {
+    fun listJobShiftsWithHttpInfo(limit: kotlin.Int? = null) : ApiResponse<ListJobShiftsResponse?> {
         val localVariableConfig = listJobShiftsRequestConfig(limit = limit)
 
         return request<Unit, ListJobShiftsResponse>(
@@ -5998,7 +7738,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listJobShiftsRequestConfig(limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listJobShiftsRequestConfig(limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -6012,6 +7752,81 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/jobs/shifts",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List the store&#39;s inventory locations (warehouses, zones, shelves, bins).
+    * Flat, each with &#x60;parentId&#x60; (null &#x3D; a root), &#x60;kind&#x60; (warehouse, zone, shelf, bin), &#x60;code&#x60; (what is printed on the shelf), &#x60;capacity&#x60; (units it holds at most, or null) and what is there now: &#x60;itemCount&#x60;, &#x60;unitCount&#x60; (identified units placed there) and &#x60;used&#x60; (units). Siblings come in pick-path order (&#x60;sortOrder&#x60;, then code). &#x60;archived&#x3D;true&#x60; adds archived locations.
+    * @param archived true &#x3D; archived locations too. (optional)
+    * @return ListLocationsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listLocations(archived: kotlin.Boolean? = null) : ListLocationsResponse {
+        val localVarResponse = listLocationsWithHttpInfo(archived = archived)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListLocationsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List the store&#39;s inventory locations (warehouses, zones, shelves, bins).
+    * Flat, each with &#x60;parentId&#x60; (null &#x3D; a root), &#x60;kind&#x60; (warehouse, zone, shelf, bin), &#x60;code&#x60; (what is printed on the shelf), &#x60;capacity&#x60; (units it holds at most, or null) and what is there now: &#x60;itemCount&#x60;, &#x60;unitCount&#x60; (identified units placed there) and &#x60;used&#x60; (units). Siblings come in pick-path order (&#x60;sortOrder&#x60;, then code). &#x60;archived&#x3D;true&#x60; adds archived locations.
+    * @param archived true &#x3D; archived locations too. (optional)
+    * @return ApiResponse<ListLocationsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listLocationsWithHttpInfo(archived: kotlin.Boolean? = null) : ApiResponse<ListLocationsResponse?> {
+        val localVariableConfig = listLocationsRequestConfig(archived = archived)
+
+        return request<Unit, ListLocationsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listLocations
+    *
+    * @param archived true &#x3D; archived locations too. (optional)
+    * @return RequestConfig
+    */
+    fun listLocationsRequestConfig(archived: kotlin.Boolean? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (archived != null) {
+                    put("archived", listOf(archived.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/locations",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -6079,6 +7894,98 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/main-stage/events",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listRestockOrders(val value: kotlin.String) {
+         @Json(name = "draft") DRAFT("draft"),
+         @Json(name = "closed") CLOSED("closed"),
+         @Json(name = "received") RECEIVED("received"),
+         @Json(name = "ordered") ORDERED("ordered"),
+         ;
+     }
+
+    /**
+    * List restock purchase orders.
+    * Purchase orders to restock from a supplier, newest first. &#x60;status&#x60; is &#x60;draft&#x60;, &#x60;ordered&#x60;, &#x60;received&#x60; or &#x60;closed&#x60;. &#x60;totalCents&#x60; is the lines plus &#x60;shippingCents&#x60;; &#x60;unitsReceived&#x60; of &#x60;unitsOrdered&#x60; have come in; &#x60;fundingDrawId&#x60; is set once it was paid with Crossly Funding.
+    * @param status  (optional)
+    * @param limit  (optional)
+    * @return ListRestockOrdersResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listRestockOrders(status: Status_listRestockOrders? = null, limit: java.math.BigDecimal? = null) : ListRestockOrdersResponse {
+        val localVarResponse = listRestockOrdersWithHttpInfo(status = status, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListRestockOrdersResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List restock purchase orders.
+    * Purchase orders to restock from a supplier, newest first. &#x60;status&#x60; is &#x60;draft&#x60;, &#x60;ordered&#x60;, &#x60;received&#x60; or &#x60;closed&#x60;. &#x60;totalCents&#x60; is the lines plus &#x60;shippingCents&#x60;; &#x60;unitsReceived&#x60; of &#x60;unitsOrdered&#x60; have come in; &#x60;fundingDrawId&#x60; is set once it was paid with Crossly Funding.
+    * @param status  (optional)
+    * @param limit  (optional)
+    * @return ApiResponse<ListRestockOrdersResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listRestockOrdersWithHttpInfo(status: Status_listRestockOrders? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListRestockOrdersResponse?> {
+        val localVariableConfig = listRestockOrdersRequestConfig(status = status, limit = limit)
+
+        return request<Unit, ListRestockOrdersResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listRestockOrders
+    *
+    * @param status  (optional)
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun listRestockOrdersRequestConfig(status: Status_listRestockOrders? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/restock-orders",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -6307,7 +8214,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSpatialEmployeeSessions(since: kotlin.String?, until: kotlin.String?, sceneId: java.util.UUID?, unpaidOnly: kotlin.Boolean?, page: kotlin.Int?, limit: kotlin.Int?) : ListSpatialEmployeeSessionsResponse {
+    fun listSpatialEmployeeSessions(since: kotlin.String? = null, until: kotlin.String? = null, sceneId: java.util.UUID? = null, unpaidOnly: kotlin.Boolean? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListSpatialEmployeeSessionsResponse {
         val localVarResponse = listSpatialEmployeeSessionsWithHttpInfo(since = since, until = until, sceneId = sceneId, unpaidOnly = unpaidOnly, page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -6340,7 +8247,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSpatialEmployeeSessionsWithHttpInfo(since: kotlin.String?, until: kotlin.String?, sceneId: java.util.UUID?, unpaidOnly: kotlin.Boolean?, page: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListSpatialEmployeeSessionsResponse?> {
+    fun listSpatialEmployeeSessionsWithHttpInfo(since: kotlin.String? = null, until: kotlin.String? = null, sceneId: java.util.UUID? = null, unpaidOnly: kotlin.Boolean? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListSpatialEmployeeSessionsResponse?> {
         val localVariableConfig = listSpatialEmployeeSessionsRequestConfig(since = since, until = until, sceneId = sceneId, unpaidOnly = unpaidOnly, page = page, limit = limit)
 
         return request<Unit, ListSpatialEmployeeSessionsResponse>(
@@ -6359,7 +8266,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param limit  (optional, default to 25)
     * @return RequestConfig
     */
-    fun listSpatialEmployeeSessionsRequestConfig(since: kotlin.String?, until: kotlin.String?, sceneId: java.util.UUID?, unpaidOnly: kotlin.Boolean?, page: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listSpatialEmployeeSessionsRequestConfig(since: kotlin.String? = null, until: kotlin.String? = null, sceneId: java.util.UUID? = null, unpaidOnly: kotlin.Boolean? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -6409,7 +8316,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSpatialEmployeeUsage(since: kotlin.String?, until: kotlin.String?, sceneId: java.util.UUID?) : ListSpatialEmployeeUsageResponse {
+    fun listSpatialEmployeeUsage(since: kotlin.String? = null, until: kotlin.String? = null, sceneId: java.util.UUID? = null) : ListSpatialEmployeeUsageResponse {
         val localVarResponse = listSpatialEmployeeUsageWithHttpInfo(since = since, until = until, sceneId = sceneId)
 
         return when (localVarResponse.responseType) {
@@ -6439,7 +8346,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSpatialEmployeeUsageWithHttpInfo(since: kotlin.String?, until: kotlin.String?, sceneId: java.util.UUID?) : ApiResponse<ListSpatialEmployeeUsageResponse?> {
+    fun listSpatialEmployeeUsageWithHttpInfo(since: kotlin.String? = null, until: kotlin.String? = null, sceneId: java.util.UUID? = null) : ApiResponse<ListSpatialEmployeeUsageResponse?> {
         val localVariableConfig = listSpatialEmployeeUsageRequestConfig(since = since, until = until, sceneId = sceneId)
 
         return request<Unit, ListSpatialEmployeeUsageResponse>(
@@ -6455,7 +8362,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param sceneId  (optional)
     * @return RequestConfig
     */
-    fun listSpatialEmployeeUsageRequestConfig(since: kotlin.String?, until: kotlin.String?, sceneId: java.util.UUID?) : RequestConfig<Unit> {
+    fun listSpatialEmployeeUsageRequestConfig(since: kotlin.String? = null, until: kotlin.String? = null, sceneId: java.util.UUID? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -6504,7 +8411,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSpatialMoments(limit: kotlin.Int?, ready: Ready_listSpatialMoments?) : ListSpatialMomentsResponse {
+    fun listSpatialMoments(limit: kotlin.Int? = null, ready: Ready_listSpatialMoments? = null) : ListSpatialMomentsResponse {
         val localVarResponse = listSpatialMomentsWithHttpInfo(limit = limit, ready = ready)
 
         return when (localVarResponse.responseType) {
@@ -6533,7 +8440,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSpatialMomentsWithHttpInfo(limit: kotlin.Int?, ready: Ready_listSpatialMoments?) : ApiResponse<ListSpatialMomentsResponse?> {
+    fun listSpatialMomentsWithHttpInfo(limit: kotlin.Int? = null, ready: Ready_listSpatialMoments? = null) : ApiResponse<ListSpatialMomentsResponse?> {
         val localVariableConfig = listSpatialMomentsRequestConfig(limit = limit, ready = ready)
 
         return request<Unit, ListSpatialMomentsResponse>(
@@ -6548,7 +8455,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param ready  (optional)
     * @return RequestConfig
     */
-    fun listSpatialMomentsRequestConfig(limit: kotlin.Int?, ready: Ready_listSpatialMoments?) : RequestConfig<Unit> {
+    fun listSpatialMomentsRequestConfig(limit: kotlin.Int? = null, ready: Ready_listSpatialMoments? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -7047,8 +8954,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
-    * Your streets.
-    * Streets you hold or asked to found, newest first: &#x60;status&#x60; (pending review, approved, founding, active, dormant, rejected, released), &#x60;upkeep&#x60; (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), &#x60;paidThrough&#x60;, &#x60;admission&#x60;, &#x60;occupied&#x60; of &#x60;plotCount&#x60;, &#x60;pendingApplications&#x60;, and Crossly&#39;s &#x60;reviewNote&#x60;.
+    * Streets your store holds.
+    * Streets the store (&#x60;X-Storefront-Id&#x60;, else your default store) holds or asked to found, newest first: &#x60;status&#x60; (pending review, approved, founding, active, dormant, rejected, released), &#x60;upkeep&#x60; (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), &#x60;paidThrough&#x60;, &#x60;admission&#x60;, &#x60;occupied&#x60; of &#x60;plotCount&#x60;, &#x60;pendingApplications&#x60;, and Crossly&#39;s &#x60;reviewNote&#x60;.
     * @return ListSpatialStreetMineResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7077,8 +8984,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
-    * Your streets.
-    * Streets you hold or asked to found, newest first: &#x60;status&#x60; (pending review, approved, founding, active, dormant, rejected, released), &#x60;upkeep&#x60; (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), &#x60;paidThrough&#x60;, &#x60;admission&#x60;, &#x60;occupied&#x60; of &#x60;plotCount&#x60;, &#x60;pendingApplications&#x60;, and Crossly&#39;s &#x60;reviewNote&#x60;.
+    * Streets your store holds.
+    * Streets the store (&#x60;X-Storefront-Id&#x60;, else your default store) holds or asked to found, newest first: &#x60;status&#x60; (pending review, approved, founding, active, dormant, rejected, released), &#x60;upkeep&#x60; (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), &#x60;paidThrough&#x60;, &#x60;admission&#x60;, &#x60;occupied&#x60; of &#x60;plotCount&#x60;, &#x60;pendingApplications&#x60;, and Crossly&#39;s &#x60;reviewNote&#x60;.
     * @return ApiResponse<ListSpatialStreetMineResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7260,7 +9167,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldItemSearch(q: kotlin.String?) : ListWorldItemSearchResponse {
+    fun listWorldItemSearch(q: kotlin.String? = null) : ListWorldItemSearchResponse {
         val localVarResponse = listWorldItemSearchWithHttpInfo(q = q)
 
         return when (localVarResponse.responseType) {
@@ -7288,7 +9195,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldItemSearchWithHttpInfo(q: kotlin.String?) : ApiResponse<ListWorldItemSearchResponse?> {
+    fun listWorldItemSearchWithHttpInfo(q: kotlin.String? = null) : ApiResponse<ListWorldItemSearchResponse?> {
         val localVariableConfig = listWorldItemSearchRequestConfig(q = q)
 
         return request<Unit, ListWorldItemSearchResponse>(
@@ -7302,7 +9209,7 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param q  (optional)
     * @return RequestConfig
     */
-    fun listWorldItemSearchRequestConfig(q: kotlin.String?) : RequestConfig<Unit> {
+    fun listWorldItemSearchRequestConfig(q: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -7393,9 +9300,127 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_searchInventoryUnits(val value: kotlin.String) {
+         @Json(name = "available") AVAILABLE("available"),
+         @Json(name = "sold") SOLD("sold"),
+         @Json(name = "reserved") RESERVED("reserved"),
+         @Json(name = "returned") RETURNED("returned"),
+         @Json(name = "written_off") WRITTEN_OFF("written_off"),
+         ;
+     }
+
+    /**
+    * Search the identified units of your store (serials, IMEIs) across every item.
+    * &#x60;q&#x60; matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with &#x60;status&#x60; (available, reserved, sold, returned, written_off), &#x60;locationId&#x60; (units placed there) and &#x60;itemId&#x60;. Newest change first; &#x60;limit&#x60; 1-100 (default 50) and &#x60;offset&#x60;. &#x60;meta.total&#x60; is the match count, &#x60;meta.nextOffset&#x60; the next page (absent on the last). Each identifier carries its &#x60;strength&#x60; (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the &#x60;X-Storefront-Id&#x60; header names (the default store without one).
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param locationId  (optional)
+    * @param itemId  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
+    * @return SearchInventoryUnitsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun searchInventoryUnits(q: kotlin.String? = null, status: Status_searchInventoryUnits? = null, locationId: kotlin.String? = null, itemId: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : SearchInventoryUnitsResponse {
+        val localVarResponse = searchInventoryUnitsWithHttpInfo(q = q, status = status, locationId = locationId, itemId = itemId, limit = limit, offset = offset)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as SearchInventoryUnitsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Search the identified units of your store (serials, IMEIs) across every item.
+    * &#x60;q&#x60; matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with &#x60;status&#x60; (available, reserved, sold, returned, written_off), &#x60;locationId&#x60; (units placed there) and &#x60;itemId&#x60;. Newest change first; &#x60;limit&#x60; 1-100 (default 50) and &#x60;offset&#x60;. &#x60;meta.total&#x60; is the match count, &#x60;meta.nextOffset&#x60; the next page (absent on the last). Each identifier carries its &#x60;strength&#x60; (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the &#x60;X-Storefront-Id&#x60; header names (the default store without one).
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param locationId  (optional)
+    * @param itemId  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
+    * @return ApiResponse<SearchInventoryUnitsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun searchInventoryUnitsWithHttpInfo(q: kotlin.String? = null, status: Status_searchInventoryUnits? = null, locationId: kotlin.String? = null, itemId: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ApiResponse<SearchInventoryUnitsResponse?> {
+        val localVariableConfig = searchInventoryUnitsRequestConfig(q = q, status = status, locationId = locationId, itemId = itemId, limit = limit, offset = offset)
+
+        return request<Unit, SearchInventoryUnitsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation searchInventoryUnits
+    *
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param locationId  (optional)
+    * @param itemId  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
+    * @return RequestConfig
+    */
+    fun searchInventoryUnitsRequestConfig(q: kotlin.String? = null, status: Status_searchInventoryUnits? = null, locationId: kotlin.String? = null, itemId: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (locationId != null) {
+                    put("locationId", listOf(locationId.toString()))
+                }
+                if (itemId != null) {
+                    put("itemId", listOf(itemId.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (offset != null) {
+                    put("offset", listOf(offset.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inventory/units",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Update an inventory item (partial).
     * 
     * @param id  
+    * @param updateInventoryRequest  
     * @return CreateInventoryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7405,8 +9430,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateInventory(id: java.util.UUID) : CreateInventoryResponse {
-        val localVarResponse = updateInventoryWithHttpInfo(id = id)
+    fun updateInventory(id: java.util.UUID, updateInventoryRequest: UpdateInventoryRequest) : CreateInventoryResponse {
+        val localVarResponse = updateInventoryWithHttpInfo(id = id, updateInventoryRequest = updateInventoryRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInventoryResponse
@@ -7427,16 +9452,17 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Update an inventory item (partial).
     * 
     * @param id  
+    * @param updateInventoryRequest  
     * @return ApiResponse<CreateInventoryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateInventoryWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateInventoryResponse?> {
-        val localVariableConfig = updateInventoryRequestConfig(id = id)
+    fun updateInventoryWithHttpInfo(id: java.util.UUID, updateInventoryRequest: UpdateInventoryRequest) : ApiResponse<CreateInventoryResponse?> {
+        val localVariableConfig = updateInventoryRequestConfig(id = id, updateInventoryRequest = updateInventoryRequest)
 
-        return request<Unit, CreateInventoryResponse>(
+        return request<UpdateInventoryRequest, CreateInventoryResponse>(
             localVariableConfig
         )
     }
@@ -7445,12 +9471,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateInventory
     *
     * @param id  
+    * @param updateInventoryRequest  
     * @return RequestConfig
     */
-    fun updateInventoryRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateInventoryRequestConfig(id: java.util.UUID, updateInventoryRequest: UpdateInventoryRequest) : RequestConfig<UpdateInventoryRequest> {
+        val localVariableBody = updateInventoryRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -7463,8 +9491,435 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+    * 
+    * @return UpdateOrderAssigneeResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateInventoryAssignee() : UpdateOrderAssigneeResponse {
+        val localVarResponse = updateInventoryAssigneeWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateOrderAssigneeResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+    * 
+    * @return ApiResponse<UpdateOrderAssigneeResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateInventoryAssigneeWithHttpInfo() : ApiResponse<UpdateOrderAssigneeResponse?> {
+        val localVariableConfig = updateInventoryAssigneeRequestConfig()
+
+        return request<Unit, UpdateOrderAssigneeResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateInventoryAssignee
+    *
+    * @return RequestConfig
+    */
+    fun updateInventoryAssigneeRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/inventory/assignee",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Assign one inventory item to a teammate, or unassign it (null).
+    * 
+    * @param id  
+    * @return UpdateOrderAssigneeByIdResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateInventoryAssigneeById(id: kotlin.String) : UpdateOrderAssigneeByIdResponse {
+        val localVarResponse = updateInventoryAssigneeByIdWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateOrderAssigneeByIdResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Assign one inventory item to a teammate, or unassign it (null).
+    * 
+    * @param id  
+    * @return ApiResponse<UpdateOrderAssigneeByIdResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateInventoryAssigneeByIdWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateOrderAssigneeByIdResponse?> {
+        val localVariableConfig = updateInventoryAssigneeByIdRequestConfig(id = id)
+
+        return request<Unit, UpdateOrderAssigneeByIdResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateInventoryAssigneeById
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun updateInventoryAssigneeByIdRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/inventory/{id}/assignee".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set an inventory kit&#39;s contents.
+    * Send &#x60;components&#x60;: &#x60;[{ componentItemId, qty }]&#x60;, the full contents (qty &#x3D; units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (&#x60;kit&#x60;, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, &#x60;cascade&#x60;. 400 &#x60;inventory_kit_self&#x60; (a kit cannot contain itself), &#x60;inventory_kit_duplicate&#x60;, &#x60;inventory_kit_qty&#x60;, &#x60;inventory_kit_too_many&#x60;, &#x60;inventory_kit_nested&#x60; (a kit inside a kit, or this item is already in a kit), &#x60;inventory_kit_component_not_found&#x60;. A kit&#39;s stock cannot be adjusted directly: &#x60;inventory_kit_stock_derived&#x60;.
+    * @param id  
+    * @param updateInventoryKitRequest  
+    * @return UpdateInventoryKitResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateInventoryKit(id: kotlin.String, updateInventoryKitRequest: UpdateInventoryKitRequest) : UpdateInventoryKitResponse {
+        val localVarResponse = updateInventoryKitWithHttpInfo(id = id, updateInventoryKitRequest = updateInventoryKitRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateInventoryKitResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set an inventory kit&#39;s contents.
+    * Send &#x60;components&#x60;: &#x60;[{ componentItemId, qty }]&#x60;, the full contents (qty &#x3D; units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (&#x60;kit&#x60;, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, &#x60;cascade&#x60;. 400 &#x60;inventory_kit_self&#x60; (a kit cannot contain itself), &#x60;inventory_kit_duplicate&#x60;, &#x60;inventory_kit_qty&#x60;, &#x60;inventory_kit_too_many&#x60;, &#x60;inventory_kit_nested&#x60; (a kit inside a kit, or this item is already in a kit), &#x60;inventory_kit_component_not_found&#x60;. A kit&#39;s stock cannot be adjusted directly: &#x60;inventory_kit_stock_derived&#x60;.
+    * @param id  
+    * @param updateInventoryKitRequest  
+    * @return ApiResponse<UpdateInventoryKitResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateInventoryKitWithHttpInfo(id: kotlin.String, updateInventoryKitRequest: UpdateInventoryKitRequest) : ApiResponse<UpdateInventoryKitResponse?> {
+        val localVariableConfig = updateInventoryKitRequestConfig(id = id, updateInventoryKitRequest = updateInventoryKitRequest)
+
+        return request<UpdateInventoryKitRequest, UpdateInventoryKitResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateInventoryKit
+    *
+    * @param id  
+    * @param updateInventoryKitRequest  
+    * @return RequestConfig
+    */
+    fun updateInventoryKitRequestConfig(id: kotlin.String, updateInventoryKitRequest: UpdateInventoryKitRequest) : RequestConfig<UpdateInventoryKitRequest> {
+        val localVariableBody = updateInventoryKitRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/inventory/{id}/kit".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set the store&#39;s default label template and fields.
+    * Send &#x60;template&#x60; and/or &#x60;fields&#x60; (the full list); unknown keys are a 400. Templates: &#x60;sku_qr_2x1&#x60; (2 × 1 in roll, QR + text), &#x60;sku_barcode_2x1&#x60; (2 × 1 in roll, Code 128 of the SKU), &#x60;bin_4x6&#x60; (4 × 6 in: code large, QR, barcode), &#x60;avery_5160&#x60; (Letter sheet of 30). Fields: &#x60;title&#x60;, &#x60;sku&#x60;, &#x60;price&#x60;, &#x60;location&#x60;, &#x60;size&#x60;.
+    * @return GetInventoryLabelPrintSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateInventoryLabelPrintSetting() : GetInventoryLabelPrintSettingResponse {
+        val localVarResponse = updateInventoryLabelPrintSettingWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetInventoryLabelPrintSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set the store&#39;s default label template and fields.
+    * Send &#x60;template&#x60; and/or &#x60;fields&#x60; (the full list); unknown keys are a 400. Templates: &#x60;sku_qr_2x1&#x60; (2 × 1 in roll, QR + text), &#x60;sku_barcode_2x1&#x60; (2 × 1 in roll, Code 128 of the SKU), &#x60;bin_4x6&#x60; (4 × 6 in: code large, QR, barcode), &#x60;avery_5160&#x60; (Letter sheet of 30). Fields: &#x60;title&#x60;, &#x60;sku&#x60;, &#x60;price&#x60;, &#x60;location&#x60;, &#x60;size&#x60;.
+    * @return ApiResponse<GetInventoryLabelPrintSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateInventoryLabelPrintSettingWithHttpInfo() : ApiResponse<GetInventoryLabelPrintSettingResponse?> {
+        val localVariableConfig = updateInventoryLabelPrintSettingRequestConfig()
+
+        return request<Unit, GetInventoryLabelPrintSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateInventoryLabelPrintSetting
+    *
+    * @return RequestConfig
+    */
+    fun updateInventoryLabelPrintSettingRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/inventory/labels/print-settings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change an inventory location.
+    * Any of &#x60;code&#x60;, &#x60;name&#x60;, &#x60;kind&#x60;, &#x60;capacity&#x60; (null &#x3D; no limit), &#x60;parentId&#x60; (null &#x3D; top level; never inside itself or another store) and &#x60;sortOrder&#x60;. A new code is written onto every item there (their storage bin) at once.
+    * @param id  
+    * @param updateLocationRequest  
+    * @return LocationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateLocation(id: java.util.UUID, updateLocationRequest: UpdateLocationRequest) : LocationResponse {
+        val localVarResponse = updateLocationWithHttpInfo(id = id, updateLocationRequest = updateLocationRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as LocationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change an inventory location.
+    * Any of &#x60;code&#x60;, &#x60;name&#x60;, &#x60;kind&#x60;, &#x60;capacity&#x60; (null &#x3D; no limit), &#x60;parentId&#x60; (null &#x3D; top level; never inside itself or another store) and &#x60;sortOrder&#x60;. A new code is written onto every item there (their storage bin) at once.
+    * @param id  
+    * @param updateLocationRequest  
+    * @return ApiResponse<LocationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateLocationWithHttpInfo(id: java.util.UUID, updateLocationRequest: UpdateLocationRequest) : ApiResponse<LocationResponse?> {
+        val localVariableConfig = updateLocationRequestConfig(id = id, updateLocationRequest = updateLocationRequest)
+
+        return request<UpdateLocationRequest, LocationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateLocation
+    *
+    * @param id  
+    * @param updateLocationRequest  
+    * @return RequestConfig
+    */
+    fun updateLocationRequestConfig(id: java.util.UUID, updateLocationRequest: UpdateLocationRequest) : RequestConfig<UpdateLocationRequest> {
+        val localVariableBody = updateLocationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/locations/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Update a restock purchase order, send it or close it.
+    * Lines and the supplier change only on a &#x60;draft&#x60; (409 &#x60;restock_order_locked&#x60; after); shipping until the first receipt. &#x60;status: ordered&#x60; sends a draft; &#x60;status: closed&#x60; finishes any open order, received in part or not at all. 409 &#x60;restock_order_closed&#x60; once closed.
+    * @param id  
+    * @param updateRestockOrderRequest  (optional)
+    * @return CreateRestockOrderResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateRestockOrder(id: kotlin.String, updateRestockOrderRequest: UpdateRestockOrderRequest? = null) : CreateRestockOrderResponse {
+        val localVarResponse = updateRestockOrderWithHttpInfo(id = id, updateRestockOrderRequest = updateRestockOrderRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateRestockOrderResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Update a restock purchase order, send it or close it.
+    * Lines and the supplier change only on a &#x60;draft&#x60; (409 &#x60;restock_order_locked&#x60; after); shipping until the first receipt. &#x60;status: ordered&#x60; sends a draft; &#x60;status: closed&#x60; finishes any open order, received in part or not at all. 409 &#x60;restock_order_closed&#x60; once closed.
+    * @param id  
+    * @param updateRestockOrderRequest  (optional)
+    * @return ApiResponse<CreateRestockOrderResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateRestockOrderWithHttpInfo(id: kotlin.String, updateRestockOrderRequest: UpdateRestockOrderRequest? = null) : ApiResponse<CreateRestockOrderResponse?> {
+        val localVariableConfig = updateRestockOrderRequestConfig(id = id, updateRestockOrderRequest = updateRestockOrderRequest)
+
+        return request<UpdateRestockOrderRequest, CreateRestockOrderResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateRestockOrder
+    *
+    * @param id  
+    * @param updateRestockOrderRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateRestockOrderRequestConfig(id: kotlin.String, updateRestockOrderRequest: UpdateRestockOrderRequest? = null) : RequestConfig<UpdateRestockOrderRequest> {
+        val localVariableBody = updateRestockOrderRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/restock-orders/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Create or replace the shop employee in one of your rooms.
     * A full replace, not a patch: every field is written from this body, so read GET /api/v1/spatial/employee/config first and send it back changed. Owner-only — a room this account does not own answers 404, the same as one that does not exist. &#x60;brainKind&#x60; is idle (stands there), rules (&#x60;rules&#x60; evaluated in order, first match wins, max 12) or agent (your endpoint decides, and an endpoint URL is then required). A rule is &#x60;{ when, afterSeconds?, do: { act, line?, offerId?, itemId? } }&#x60;; &#x60;when&#x60; and &#x60;do.act&#x60; must come from the published vocabularies and anything else is a 400. NOTHING IN A RULE CARRIES A PRICE — &#x60;do.offerId&#x60; is a key into your own offers and the server prices it, so an employee can propose a discount it cannot grant. &#x60;displayName&#x60; and &#x60;do.line&#x60; must be printable ASCII: they are drawn in the room from a fixed glyph atlas and anything else renders as a floating box, so they are refused rather than silently rewritten. &#x60;agentEndpointUrl&#x60; is resolved and validated before it is stored — a public-looking hostname that answers with a private address is refused here rather than accepted and then never called. THE SIGNING SECRET IS RETURNED AT MOST ONCE, in the response that MINTS it: when you pass &#x60;rotateSecret: true&#x60;, or when you set an agent endpoint on a room that had no secret. Store it then — there is no read path that will ever return it again, and &#x60;hasAgentSecret&#x60; is all any GET will say. Send an Idempotency-Key if you might retry a rotation: without one, a retried rotate mints a SECOND secret and invalidates the one you just received. Saving anything also CLEARS a suspension — if the employee was paused for want of COSM it is back on the floor, and will be paused again by the next refused charge. Note what this endpoint cannot do: it cannot start a conversation. Engagements are emitted by the room as it is drawn, and they are what costs money.
+    * @param updateSpatialEmployeeConfigRequest  (optional)
     * @return UpdateSpatialEmployeeConfigResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7474,8 +9929,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateSpatialEmployeeConfig() : UpdateSpatialEmployeeConfigResponse {
-        val localVarResponse = updateSpatialEmployeeConfigWithHttpInfo()
+    fun updateSpatialEmployeeConfig(updateSpatialEmployeeConfigRequest: UpdateSpatialEmployeeConfigRequest? = null) : UpdateSpatialEmployeeConfigResponse {
+        val localVarResponse = updateSpatialEmployeeConfigWithHttpInfo(updateSpatialEmployeeConfigRequest = updateSpatialEmployeeConfigRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateSpatialEmployeeConfigResponse
@@ -7495,16 +9950,17 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create or replace the shop employee in one of your rooms.
     * A full replace, not a patch: every field is written from this body, so read GET /api/v1/spatial/employee/config first and send it back changed. Owner-only — a room this account does not own answers 404, the same as one that does not exist. &#x60;brainKind&#x60; is idle (stands there), rules (&#x60;rules&#x60; evaluated in order, first match wins, max 12) or agent (your endpoint decides, and an endpoint URL is then required). A rule is &#x60;{ when, afterSeconds?, do: { act, line?, offerId?, itemId? } }&#x60;; &#x60;when&#x60; and &#x60;do.act&#x60; must come from the published vocabularies and anything else is a 400. NOTHING IN A RULE CARRIES A PRICE — &#x60;do.offerId&#x60; is a key into your own offers and the server prices it, so an employee can propose a discount it cannot grant. &#x60;displayName&#x60; and &#x60;do.line&#x60; must be printable ASCII: they are drawn in the room from a fixed glyph atlas and anything else renders as a floating box, so they are refused rather than silently rewritten. &#x60;agentEndpointUrl&#x60; is resolved and validated before it is stored — a public-looking hostname that answers with a private address is refused here rather than accepted and then never called. THE SIGNING SECRET IS RETURNED AT MOST ONCE, in the response that MINTS it: when you pass &#x60;rotateSecret: true&#x60;, or when you set an agent endpoint on a room that had no secret. Store it then — there is no read path that will ever return it again, and &#x60;hasAgentSecret&#x60; is all any GET will say. Send an Idempotency-Key if you might retry a rotation: without one, a retried rotate mints a SECOND secret and invalidates the one you just received. Saving anything also CLEARS a suspension — if the employee was paused for want of COSM it is back on the floor, and will be paused again by the next refused charge. Note what this endpoint cannot do: it cannot start a conversation. Engagements are emitted by the room as it is drawn, and they are what costs money.
+    * @param updateSpatialEmployeeConfigRequest  (optional)
     * @return ApiResponse<UpdateSpatialEmployeeConfigResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateSpatialEmployeeConfigWithHttpInfo() : ApiResponse<UpdateSpatialEmployeeConfigResponse?> {
-        val localVariableConfig = updateSpatialEmployeeConfigRequestConfig()
+    fun updateSpatialEmployeeConfigWithHttpInfo(updateSpatialEmployeeConfigRequest: UpdateSpatialEmployeeConfigRequest? = null) : ApiResponse<UpdateSpatialEmployeeConfigResponse?> {
+        val localVariableConfig = updateSpatialEmployeeConfigRequestConfig(updateSpatialEmployeeConfigRequest = updateSpatialEmployeeConfigRequest)
 
-        return request<Unit, UpdateSpatialEmployeeConfigResponse>(
+        return request<UpdateSpatialEmployeeConfigRequest, UpdateSpatialEmployeeConfigResponse>(
             localVariableConfig
         )
     }
@@ -7512,12 +9968,14 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation updateSpatialEmployeeConfig
     *
+    * @param updateSpatialEmployeeConfigRequest  (optional)
     * @return RequestConfig
     */
-    fun updateSpatialEmployeeConfigRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateSpatialEmployeeConfigRequestConfig(updateSpatialEmployeeConfigRequest: UpdateSpatialEmployeeConfigRequest? = null) : RequestConfig<UpdateSpatialEmployeeConfigRequest> {
+        val localVariableBody = updateSpatialEmployeeConfigRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

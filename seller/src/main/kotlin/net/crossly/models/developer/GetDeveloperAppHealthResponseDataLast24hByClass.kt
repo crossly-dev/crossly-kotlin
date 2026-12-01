@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,8 +28,8 @@ import com.squareup.moshi.Json
  *
  * @param `2xx` 
  * @param `3xx` 
- * @param `4xx` 
  * @param `5xx` 
+ * @param `4xx` 
  */
 
 data class GetDeveloperAppHealthResponseDataLast24hByClass (
@@ -40,11 +40,11 @@ data class GetDeveloperAppHealthResponseDataLast24hByClass (
     @Json(name = "3xx")
     val `3xx`: java.math.BigDecimal,
 
-    @Json(name = "4xx")
-    val `4xx`: java.math.BigDecimal,
-
     @Json(name = "5xx")
-    val `5xx`: java.math.BigDecimal
+    val `5xx`: java.math.BigDecimal,
+
+    @Json(name = "4xx")
+    val `4xx`: java.math.BigDecimal
 
 )
 

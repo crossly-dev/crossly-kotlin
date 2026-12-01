@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -33,7 +33,7 @@ import com.squareup.moshi.Json
  * @param pipeTo The **`pipeTo()`** method of the ReadableStream interface pipes the current `ReadableStream` to a given WritableStream and returns a Promise that fulfills when the piping process completes successfully, or rejects if any errors were encountered.  [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/pipeTo)
  * @param tee The **`tee()`** method of the two-element array containing the two resulting branches as new ReadableStream instances.  [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/tee)
  * @param propertyValues 
- * @param atAsyncIteratorAt6022 
+ * @param atAsyncIteratorAt6143 
  */
 
 data class GetActionLogExportDownloadResponse (
@@ -65,8 +65,8 @@ data class GetActionLogExportDownloadResponse (
     @Json(name = "values")
     val propertyValues: kotlin.collections.Map<kotlin.String, kotlin.Any>,
 
-    @Json(name = "__@asyncIterator@6022")
-    val atAsyncIteratorAt6022: kotlin.collections.Map<kotlin.String, kotlin.Any>
+    @Json(name = "__@asyncIterator@6143")
+    val atAsyncIteratorAt6143: kotlin.collections.Map<kotlin.String, kotlin.Any>
 
 )
 

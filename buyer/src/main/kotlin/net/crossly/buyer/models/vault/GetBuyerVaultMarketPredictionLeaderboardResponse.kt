@@ -60,12 +60,12 @@ data class GetBuyerVaultMarketPredictionLeaderboardResponse (
     /**
      * 
      *
-     * Values: WEEK,MONTH,ALL
+     * Values: ALL,WEEK,MONTH
      */
     enum class Period(val value: kotlin.String) {
+        @Json(name = "all") ALL("all"),
         @Json(name = "week") WEEK("week"),
-        @Json(name = "month") MONTH("month"),
-        @Json(name = "all") ALL("all");
+        @Json(name = "month") MONTH("month");
     }
     /**
      * 

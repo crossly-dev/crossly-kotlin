@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,12 +23,20 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.webhook.CreateWebhookDeliveryRedeliverResponse
+import net.crossly.models.webhook.CreateWebhookRequest
 import net.crossly.models.webhook.CreateWebhookResponse
+import net.crossly.models.webhook.CreateWebhookRotateSecretResponse
+import net.crossly.models.webhook.CreateWebhookTestRequest
 import net.crossly.models.webhook.CreateWebhookTestResponse
 import net.crossly.models.common.Error
+import net.crossly.models.webhook.GetWebhookDeliveryResponse
 import net.crossly.models.webhook.ListWebhookDeliveriesResponse
+import net.crossly.models.webhook.ListWebhookEventsResponse
+import net.crossly.models.webhook.ListWebhookTypesResponse
 import net.crossly.models.webhook.ListWebhooksResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.webhook.UpdateWebhookRequest
+import net.crossly.models.webhook.UpdateWebhookResponse
 
 import com.squareup.moshi.Json
 
@@ -54,8 +62,9 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Register a webhook endpoint (returns the signing secret once).
+    * Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
     * 
+    * @param createWebhookRequest  
     * @return CreateWebhookResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -65,8 +74,8 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWebhook() : CreateWebhookResponse {
-        val localVarResponse = createWebhookWithHttpInfo()
+    fun createWebhook(createWebhookRequest: CreateWebhookRequest) : CreateWebhookResponse {
+        val localVarResponse = createWebhookWithHttpInfo(createWebhookRequest = createWebhookRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWebhookResponse
@@ -84,18 +93,19 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Register a webhook endpoint (returns the signing secret once).
+    * Register a webhook of any type (kind: json|slack|discord|teams|telegram|google_chat|mattermost|basecamp|zapier; default json). eventDelivery false &#x3D; automation only (notify.* steps). Returns the signing secret once (json).
     * 
+    * @param createWebhookRequest  
     * @return ApiResponse<CreateWebhookResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWebhookWithHttpInfo() : ApiResponse<CreateWebhookResponse?> {
-        val localVariableConfig = createWebhookRequestConfig()
+    fun createWebhookWithHttpInfo(createWebhookRequest: CreateWebhookRequest) : ApiResponse<CreateWebhookResponse?> {
+        val localVariableConfig = createWebhookRequestConfig(createWebhookRequest = createWebhookRequest)
 
-        return request<Unit, CreateWebhookResponse>(
+        return request<CreateWebhookRequest, CreateWebhookResponse>(
             localVariableConfig
         )
     }
@@ -103,12 +113,14 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createWebhook
     *
+    * @param createWebhookRequest  
     * @return RequestConfig
     */
-    fun createWebhookRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWebhookRequestConfig(createWebhookRequest: CreateWebhookRequest) : RequestConfig<CreateWebhookRequest> {
+        val localVariableBody = createWebhookRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -194,9 +206,80 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
+    * Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
     * 
     * @param id  
+    * @return CreateWebhookRotateSecretResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createWebhookRotateSecret(id: java.util.UUID) : CreateWebhookRotateSecretResponse {
+        val localVarResponse = createWebhookRotateSecretWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWebhookRotateSecretResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Rotate a signed (json) webhook’s signing secret. Returns the new secret once; for 24 h every delivery is signed with the old and the new secret (two v1 values in Crossly-Signature), so you can swap it without missing a delivery.
+    * 
+    * @param id  
+    * @return ApiResponse<CreateWebhookRotateSecretResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createWebhookRotateSecretWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateWebhookRotateSecretResponse?> {
+        val localVariableConfig = createWebhookRotateSecretRequestConfig(id = id)
+
+        return request<Unit, CreateWebhookRotateSecretResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createWebhookRotateSecret
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createWebhookRotateSecretRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/webhooks/{id}/rotate-secret".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
+    * 
+    * @param id  
+    * @param createWebhookTestRequest  (optional)
     * @return CreateWebhookTestResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -206,8 +289,8 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWebhookTest(id: java.util.UUID) : CreateWebhookTestResponse {
-        val localVarResponse = createWebhookTestWithHttpInfo(id = id)
+    fun createWebhookTest(id: java.util.UUID, createWebhookTestRequest: CreateWebhookTestRequest? = null) : CreateWebhookTestResponse {
+        val localVarResponse = createWebhookTestWithHttpInfo(id = id, createWebhookTestRequest = createWebhookTestRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWebhookTestResponse
@@ -225,19 +308,20 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Fire a test delivery to one webhook: test.ping, or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
+    * Fire a test to one webhook: test.ping (json/zapier) or a test message (chat types), or a sample of any event (body {\&quot;event\&quot;:\&quot;order.created\&quot;}, payload marked test: true).
     * 
     * @param id  
+    * @param createWebhookTestRequest  (optional)
     * @return ApiResponse<CreateWebhookTestResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWebhookTestWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateWebhookTestResponse?> {
-        val localVariableConfig = createWebhookTestRequestConfig(id = id)
+    fun createWebhookTestWithHttpInfo(id: java.util.UUID, createWebhookTestRequest: CreateWebhookTestRequest? = null) : ApiResponse<CreateWebhookTestResponse?> {
+        val localVariableConfig = createWebhookTestRequestConfig(id = id, createWebhookTestRequest = createWebhookTestRequest)
 
-        return request<Unit, CreateWebhookTestResponse>(
+        return request<CreateWebhookTestRequest, CreateWebhookTestResponse>(
             localVariableConfig
         )
     }
@@ -246,12 +330,14 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation createWebhookTest
     *
     * @param id  
+    * @param createWebhookTestRequest  (optional)
     * @return RequestConfig
     */
-    fun createWebhookTestRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWebhookTestRequestConfig(id: java.util.UUID, createWebhookTestRequest: CreateWebhookTestRequest? = null) : RequestConfig<CreateWebhookTestRequest> {
+        val localVariableBody = createWebhookTestRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -327,6 +413,79 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         return RequestConfig(
             method = RequestMethod.DELETE,
             path = "/v1/webhooks/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
+    * 
+    * @param id  
+    * @param deliveryId  
+    * @return GetWebhookDeliveryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getWebhookDelivery(id: java.util.UUID, deliveryId: java.util.UUID) : GetWebhookDeliveryResponse {
+        val localVarResponse = getWebhookDeliveryWithHttpInfo(id = id, deliveryId = deliveryId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetWebhookDeliveryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get one delivery to a webhook: event, status, attempts, the request sent (body and non-secret headers) and the response (HTTP status, body truncated to 2,000 characters, latency).
+    * 
+    * @param id  
+    * @param deliveryId  
+    * @return ApiResponse<GetWebhookDeliveryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getWebhookDeliveryWithHttpInfo(id: java.util.UUID, deliveryId: java.util.UUID) : ApiResponse<GetWebhookDeliveryResponse?> {
+        val localVariableConfig = getWebhookDeliveryRequestConfig(id = id, deliveryId = deliveryId)
+
+        return request<Unit, GetWebhookDeliveryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getWebhookDelivery
+    *
+    * @param id  
+    * @param deliveryId  
+    * @return RequestConfig
+    */
+    fun getWebhookDeliveryRequestConfig(id: java.util.UUID, deliveryId: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/webhooks/{id}/deliveries/{deliveryId}".replace("{"+"id"+"}", "$id").replace("{"+"deliveryId"+"}", "$deliveryId"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -425,7 +584,7 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWebhookDeliveries(id: java.util.UUID, status: Status_listWebhookDeliveries?, limit: kotlin.Int?) : ListWebhookDeliveriesResponse {
+    fun listWebhookDeliveries(id: java.util.UUID, status: Status_listWebhookDeliveries? = null, limit: kotlin.Int? = null) : ListWebhookDeliveriesResponse {
         val localVarResponse = listWebhookDeliveriesWithHttpInfo(id = id, status = status, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -455,7 +614,7 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWebhookDeliveriesWithHttpInfo(id: java.util.UUID, status: Status_listWebhookDeliveries?, limit: kotlin.Int?) : ApiResponse<ListWebhookDeliveriesResponse?> {
+    fun listWebhookDeliveriesWithHttpInfo(id: java.util.UUID, status: Status_listWebhookDeliveries? = null, limit: kotlin.Int? = null) : ApiResponse<ListWebhookDeliveriesResponse?> {
         val localVariableConfig = listWebhookDeliveriesRequestConfig(id = id, status = status, limit = limit)
 
         return request<Unit, ListWebhookDeliveriesResponse>(
@@ -471,7 +630,7 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param limit  (optional, default to 25)
     * @return RequestConfig
     */
-    fun listWebhookDeliveriesRequestConfig(id: java.util.UUID, status: Status_listWebhookDeliveries?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listWebhookDeliveriesRequestConfig(id: java.util.UUID, status: Status_listWebhookDeliveries? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -495,7 +654,141 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * List your registered webhook endpoints.
+    * List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+    * 
+    * @return ListWebhookEventsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listWebhookEvents() : ListWebhookEventsResponse {
+        val localVarResponse = listWebhookEventsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListWebhookEventsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List every webhook event you can subscribe to: id, group (family), label, description, and whether a workflow can start on it.
+    * 
+    * @return ApiResponse<ListWebhookEventsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listWebhookEventsWithHttpInfo() : ApiResponse<ListWebhookEventsResponse?> {
+        val localVariableConfig = listWebhookEventsRequestConfig()
+
+        return request<Unit, ListWebhookEventsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listWebhookEvents
+    *
+    * @return RequestConfig
+    */
+    fun listWebhookEventsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/webhooks/events",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
+    * 
+    * @return ListWebhookTypesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listWebhookTypes() : ListWebhookTypesResponse {
+        val localVarResponse = listWebhookTypesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListWebhookTypesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List webhook types (json, slack, discord, teams, telegram, google_chat, mattermost, basecamp, zapier) with their fields and hosts.
+    * 
+    * @return ApiResponse<ListWebhookTypesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listWebhookTypesWithHttpInfo() : ApiResponse<ListWebhookTypesResponse?> {
+        val localVariableConfig = listWebhookTypesRequestConfig()
+
+        return request<Unit, ListWebhookTypesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listWebhookTypes
+    *
+    * @return RequestConfig
+    */
+    fun listWebhookTypesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/webhooks/types",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing&#x3D;true, page, pageSize.
     * 
     * @return ListWebhooksResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -525,7 +818,7 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * List your registered webhook endpoints.
+    * List your webhooks of every type. Optional: q (url, name, label or app), status (healthy|failing|disabled), event, kind, failing&#x3D;true, page, pageSize.
     * 
     * @return ApiResponse<ListWebhooksResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -555,6 +848,80 @@ class WebhooksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/webhooks",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+    * 
+    * @param id  
+    * @param updateWebhookRequest  (optional)
+    * @return UpdateWebhookResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateWebhook(id: java.util.UUID, updateWebhookRequest: UpdateWebhookRequest? = null) : UpdateWebhookResponse {
+        val localVarResponse = updateWebhookWithHttpInfo(id = id, updateWebhookRequest = updateWebhookRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWebhookResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Edit a webhook: name, description, events, enabled, eventDelivery, and its destination fields (url, botToken, chatId, channel, headers). The type never changes.
+    * 
+    * @param id  
+    * @param updateWebhookRequest  (optional)
+    * @return ApiResponse<UpdateWebhookResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateWebhookWithHttpInfo(id: java.util.UUID, updateWebhookRequest: UpdateWebhookRequest? = null) : ApiResponse<UpdateWebhookResponse?> {
+        val localVariableConfig = updateWebhookRequestConfig(id = id, updateWebhookRequest = updateWebhookRequest)
+
+        return request<UpdateWebhookRequest, UpdateWebhookResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateWebhook
+    *
+    * @param id  
+    * @param updateWebhookRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateWebhookRequestConfig(id: java.util.UUID, updateWebhookRequest: UpdateWebhookRequest? = null) : RequestConfig<UpdateWebhookRequest> {
+        val localVariableBody = updateWebhookRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/webhooks/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

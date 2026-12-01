@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,11 +32,19 @@ import com.squareup.moshi.Json
  * @param appId 
  * @param appName 
  * @param developerEmail 
+ * @param listed 
+ * @param verified 
  * @param lastUsedAt 
  * @param appDescription 
  * @param homepageUrl 
  * @param developerName 
  * @param revShareBps The share of take-home THIS install agreed to (frozen at consent), not the app's current terms. Null = free.
+ * @param publisherName Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store.
+ * @param tagline \"About this app\" (spec DV2): the directory profile when it is listed, else these facts in a dialog.
+ * @param slug 
+ * @param supportUrl 
+ * @param privacyUrl 
+ * @param termsUrl 
  */
 
 data class ListConnectedAppsItem (
@@ -59,6 +67,12 @@ data class ListConnectedAppsItem (
     @Json(name = "developerEmail")
     val developerEmail: kotlin.String,
 
+    @Json(name = "listed")
+    val listed: kotlin.Boolean,
+
+    @Json(name = "verified")
+    val verified: kotlin.Boolean,
+
     @Json(name = "lastUsedAt")
     val lastUsedAt: java.time.OffsetDateTime? = null,
 
@@ -73,7 +87,27 @@ data class ListConnectedAppsItem (
 
     /* The share of take-home THIS install agreed to (frozen at consent), not the app's current terms. Null = free. */
     @Json(name = "revShareBps")
-    val revShareBps: java.math.BigDecimal? = null
+    val revShareBps: java.math.BigDecimal? = null,
+
+    /* Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store. */
+    @Json(name = "publisherName")
+    val publisherName: kotlin.String? = null,
+
+    /* \"About this app\" (spec DV2): the directory profile when it is listed, else these facts in a dialog. */
+    @Json(name = "tagline")
+    val tagline: kotlin.String? = null,
+
+    @Json(name = "slug")
+    val slug: kotlin.String? = null,
+
+    @Json(name = "supportUrl")
+    val supportUrl: kotlin.String? = null,
+
+    @Json(name = "privacyUrl")
+    val privacyUrl: kotlin.String? = null,
+
+    @Json(name = "termsUrl")
+    val termsUrl: kotlin.String? = null
 
 )
 

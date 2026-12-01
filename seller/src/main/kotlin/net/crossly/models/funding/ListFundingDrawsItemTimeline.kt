@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -51,27 +51,27 @@ data class ListFundingDrawsItemTimeline (
     /**
      * 
      *
-     * Values: REQUESTED,REJECTED,REVERSED,APPROVED,DISBURSED,SPENT,REPAID
+     * Values: DISBURSED,REQUESTED,REJECTED,REVERSED,APPROVED,SPENT,REPAID
      */
     enum class Stage(val value: kotlin.String) {
+        @Json(name = "disbursed") DISBURSED("disbursed"),
         @Json(name = "requested") REQUESTED("requested"),
         @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "reversed") REVERSED("reversed"),
         @Json(name = "approved") APPROVED("approved"),
-        @Json(name = "disbursed") DISBURSED("disbursed"),
         @Json(name = "spent") SPENT("spent"),
         @Json(name = "repaid") REPAID("repaid");
     }
     /**
      * 
      *
-     * Values: SKIPPED,CURRENT,DONE,UPCOMING
+     * Values: SKIPPED,CURRENT,UPCOMING,DONE
      */
     enum class State(val value: kotlin.String) {
         @Json(name = "skipped") SKIPPED("skipped"),
         @Json(name = "current") CURRENT("current"),
-        @Json(name = "done") DONE("done"),
-        @Json(name = "upcoming") UPCOMING("upcoming");
+        @Json(name = "upcoming") UPCOMING("upcoming"),
+        @Json(name = "done") DONE("done");
     }
 }
 

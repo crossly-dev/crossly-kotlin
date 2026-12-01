@@ -72,7 +72,7 @@ Configure PersonalAccessToken:
 
 <a name="createListingCommandComplete"></a>
 # **createListingCommandComplete**
-> ListListingCommandsItem createListingCommandComplete(id)
+> ListListingCommandsItem createListingCommandComplete(id, createListingCommandCompleteRequest)
 
 Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
 
@@ -84,8 +84,9 @@ Report a command done on the marketplace. relist: newExternalId when a new id wa
 
 val apiInstance = AppManagedListingsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createListingCommandCompleteRequest : CreateListingCommandCompleteRequest =  // CreateListingCommandCompleteRequest | 
 try {
-    val result : ListListingCommandsItem = apiInstance.createListingCommandComplete(id)
+    val result : ListListingCommandsItem = apiInstance.createListingCommandComplete(id, createListingCommandCompleteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppManagedListingsApi#createListingCommandComplete")
@@ -101,6 +102,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createListingCommandCompleteRequest** | **CreateListingCommandCompleteRequest**|  | [optional]
 
 ### Return type
 
@@ -114,12 +116,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createListingCommandFail"></a>
 # **createListingCommandFail**
-> ListListingCommandsItem createListingCommandFail(id)
+> ListListingCommandsItem createListingCommandFail(id, createListingCommandFailRequest)
 
 Report a command failed, with a reason the seller will see.
 
@@ -131,8 +133,9 @@ Report a command failed, with a reason the seller will see.
 
 val apiInstance = AppManagedListingsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createListingCommandFailRequest : CreateListingCommandFailRequest =  // CreateListingCommandFailRequest | 
 try {
-    val result : ListListingCommandsItem = apiInstance.createListingCommandFail(id)
+    val result : ListListingCommandsItem = apiInstance.createListingCommandFail(id, createListingCommandFailRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppManagedListingsApi#createListingCommandFail")
@@ -148,6 +151,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createListingCommandFailRequest** | **CreateListingCommandFailRequest**|  |
 
 ### Return type
 
@@ -161,12 +165,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createListingEvent"></a>
 # **createListingEvent**
-> CreateListingEventResponse createListingEvent(id)
+> CreateListingEventResponse createListingEvent(id, createListingEventRequest)
 
 Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
 
@@ -180,8 +184,9 @@ Idempotent on &#x60;eventId&#x60;. State events apply only when &#x60;sequence&#
 
 val apiInstance = AppManagedListingsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createListingEventRequest : CreateListingEventRequest =  // CreateListingEventRequest | 
 try {
-    val result : CreateListingEventResponse = apiInstance.createListingEvent(id)
+    val result : CreateListingEventResponse = apiInstance.createListingEvent(id, createListingEventRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppManagedListingsApi#createListingEvent")
@@ -197,6 +202,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createListingEventRequest** | **CreateListingEventRequest**|  |
 
 ### Return type
 
@@ -210,12 +216,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createListingEvent2"></a>
 # **createListingEvent2**
-> CreateListingEvent2Response createListingEvent2()
+> CreateListingEvent2Response createListingEvent2(createListingEvent2Request)
 
 Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
 
@@ -226,8 +232,9 @@ Report up to 100 marketplace events keyed by platform + externalId. One bad even
 //import net.crossly.models.*
 
 val apiInstance = AppManagedListingsApi()
+val createListingEvent2Request : CreateListingEvent2Request =  // CreateListingEvent2Request | 
 try {
-    val result : CreateListingEvent2Response = apiInstance.createListingEvent2()
+    val result : CreateListingEvent2Response = apiInstance.createListingEvent2(createListingEvent2Request)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppManagedListingsApi#createListingEvent2")
@@ -239,7 +246,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingEvent2Request** | **CreateListingEvent2Request**|  |
 
 ### Return type
 
@@ -253,12 +263,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createListingLink"></a>
 # **createListingLink**
-> CreateListingLinkResponse createListingLink()
+> CreateListingLinkResponse createListingLink(createListingLinkRequest)
 
 Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
 
@@ -271,8 +281,9 @@ Direct when Crossly holds the seller&#39;s own connection (verified by item id: 
 //import net.crossly.models.*
 
 val apiInstance = AppManagedListingsApi()
+val createListingLinkRequest : CreateListingLinkRequest =  // CreateListingLinkRequest | 
 try {
-    val result : CreateListingLinkResponse = apiInstance.createListingLink()
+    val result : CreateListingLinkResponse = apiInstance.createListingLink(createListingLinkRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppManagedListingsApi#createListingLink")
@@ -284,7 +295,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingLinkRequest** | **CreateListingLinkRequest**|  |
 
 ### Return type
 
@@ -298,12 +312,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createListingLinkBulk"></a>
 # **createListingLinkBulk**
-> CreateListingLinkBulkResponse createListingLinkBulk()
+> CreateListingLinkBulkResponse createListingLinkBulk(createListingLinkBulkRequest)
 
 Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
 
@@ -314,8 +328,9 @@ Link up to 100 live marketplace listings. Each item succeeds or fails on its own
 //import net.crossly.models.*
 
 val apiInstance = AppManagedListingsApi()
+val createListingLinkBulkRequest : CreateListingLinkBulkRequest =  // CreateListingLinkBulkRequest | 
 try {
-    val result : CreateListingLinkBulkResponse = apiInstance.createListingLinkBulk()
+    val result : CreateListingLinkBulkResponse = apiInstance.createListingLinkBulk(createListingLinkBulkRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppManagedListingsApi#createListingLinkBulk")
@@ -327,7 +342,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingLinkBulkRequest** | **CreateListingLinkBulkRequest**|  |
 
 ### Return type
 
@@ -341,12 +359,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createListingPlatformReclone"></a>
 # **createListingPlatformReclone**
-> CreateListingPlatformRecloneResponse createListingPlatformReclone(id, platform)
+> CreateListingPlatformRecloneResponse createListingPlatformReclone(id, platform, createListingPlatformRecloneRequest)
 
 End this marketplace item and relist it under Crossly. Requires consent: true.
 
@@ -361,8 +379,9 @@ Loses the item&#39;s watchers, sold count, sales history, Promoted Listings and 
 val apiInstance = AppManagedListingsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
 val platform : kotlin.String = platform_example // kotlin.String | 
+val createListingPlatformRecloneRequest : CreateListingPlatformRecloneRequest =  // CreateListingPlatformRecloneRequest | 
 try {
-    val result : CreateListingPlatformRecloneResponse = apiInstance.createListingPlatformReclone(id, platform)
+    val result : CreateListingPlatformRecloneResponse = apiInstance.createListingPlatformReclone(id, platform, createListingPlatformRecloneRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppManagedListingsApi#createListingPlatformReclone")
@@ -379,6 +398,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
  **platform** | **kotlin.String**|  |
+ **createListingPlatformRecloneRequest** | **CreateListingPlatformRecloneRequest**|  | [optional]
 
 ### Return type
 
@@ -392,7 +412,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createListingPlatformRecloneCancel"></a>
@@ -495,7 +515,7 @@ Configure PersonalAccessToken:
 
 <a name="createListingPlatformTakeOver"></a>
 # **createListingPlatformTakeOver**
-> CreateListingPlatformTakeOverResponse createListingPlatformTakeOver(id, platform)
+> CreateListingPlatformTakeOverResponse createListingPlatformTakeOver(id, platform, createOrderTakeOverRequest)
 
 Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
 
@@ -510,8 +530,9 @@ Verifies the item is on your connected account first. mode &#39;direct&#39; (def
 val apiInstance = AppManagedListingsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
 val platform : kotlin.String = platform_example // kotlin.String | 
+val createOrderTakeOverRequest : CreateOrderTakeOverRequest =  // CreateOrderTakeOverRequest | 
 try {
-    val result : CreateListingPlatformTakeOverResponse = apiInstance.createListingPlatformTakeOver(id, platform)
+    val result : CreateListingPlatformTakeOverResponse = apiInstance.createListingPlatformTakeOver(id, platform, createOrderTakeOverRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppManagedListingsApi#createListingPlatformTakeOver")
@@ -528,6 +549,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
  **platform** | **kotlin.String**|  |
+ **createOrderTakeOverRequest** | **CreateOrderTakeOverRequest**|  | [optional]
 
 ### Return type
 
@@ -541,7 +563,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createListingUnlink"></a>
@@ -593,7 +615,7 @@ Configure PersonalAccessToken:
 
 <a name="createOrderEvent"></a>
 # **createOrderEvent**
-> CreateOrderEventResponse createOrderEvent()
+> CreateOrderEventResponse createOrderEvent(createOrderEventRequest)
 
 Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
 
@@ -604,8 +626,9 @@ Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by
 //import net.crossly.models.*
 
 val apiInstance = AppManagedListingsApi()
+val createOrderEventRequest : CreateOrderEventRequest =  // CreateOrderEventRequest | 
 try {
-    val result : CreateOrderEventResponse = apiInstance.createOrderEvent()
+    val result : CreateOrderEventResponse = apiInstance.createOrderEvent(createOrderEventRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppManagedListingsApi#createOrderEvent")
@@ -617,7 +640,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderEventRequest** | **CreateOrderEventRequest**|  |
 
 ### Return type
 
@@ -631,12 +657,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderTakeOver"></a>
 # **createOrderTakeOver**
-> CreateOrderTakeOverResponse createOrderTakeOver(id)
+> CreateOrderTakeOverResponse createOrderTakeOver(id, createOrderTakeOverRequest)
 
 Take over the app-managed item behind an order; its actions then go through your own connection.
 
@@ -648,8 +674,9 @@ Take over the app-managed item behind an order; its actions then go through your
 
 val apiInstance = AppManagedListingsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderTakeOverRequest : CreateOrderTakeOverRequest =  // CreateOrderTakeOverRequest | 
 try {
-    val result : CreateOrderTakeOverResponse = apiInstance.createOrderTakeOver(id)
+    val result : CreateOrderTakeOverResponse = apiInstance.createOrderTakeOver(id, createOrderTakeOverRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AppManagedListingsApi#createOrderTakeOver")
@@ -665,6 +692,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderTakeOverRequest** | **CreateOrderTakeOverRequest**|  | [optional]
 
 ### Return type
 
@@ -678,7 +706,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getListingManagement"></a>

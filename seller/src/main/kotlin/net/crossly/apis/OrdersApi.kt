@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,60 +22,113 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.live.CreateLiveShipmentShipRequest
 import net.crossly.models.live.CreateLiveShipmentShipResponse
+import net.crossly.models.order.CreateOrderBulkCancelRequest
+import net.crossly.models.order.CreateOrderBulkCancelResponse
+import net.crossly.models.order.CreateOrderBulkDeleteRequest
 import net.crossly.models.order.CreateOrderBulkDeleteResponse
+import net.crossly.models.order.CreateOrderBulkExportRequest
+import net.crossly.models.order.CreateOrderBulkMarkCompletedResponse
+import net.crossly.models.order.CreateOrderBulkMarkDisputedRequest
+import net.crossly.models.order.CreateOrderBulkMarkShippedRequest
 import net.crossly.models.order.CreateOrderBulkMarkShippedResponse
+import net.crossly.models.order.CreateOrderBulkMessageRequest
+import net.crossly.models.order.CreateOrderBulkMessageResponse
+import net.crossly.models.order.CreateOrderBulkReprintLabelRequest
+import net.crossly.models.order.CreateOrderCancelRequest
+import net.crossly.models.order.CreateOrderCancelRequestRespondRequest
+import net.crossly.models.order.CreateOrderCancelRequestRespondResponse
 import net.crossly.models.order.CreateOrderCancelResponse
+import net.crossly.models.order.CreateOrderCorrectTrackingRequest
 import net.crossly.models.order.CreateOrderCorrectTrackingResponse
+import net.crossly.models.order.CreateOrderDisputeRequest
 import net.crossly.models.order.CreateOrderDisputeResponse
+import net.crossly.models.order.CreateOrderImportRequest
 import net.crossly.models.order.CreateOrderImportResponse
+import net.crossly.models.order.CreateOrderLabelPrintRequest
+import net.crossly.models.order.CreateOrderLabelPrintResponse
+import net.crossly.models.order.CreateOrderLabelRequest
 import net.crossly.models.order.CreateOrderLabelResponse
 import net.crossly.models.order.CreateOrderLabelVoidResponse
+import net.crossly.models.order.CreateOrderLinkListingRequest
 import net.crossly.models.order.CreateOrderLinkListingResponse
+import net.crossly.models.order.CreateOrderMessageRequest
 import net.crossly.models.order.CreateOrderMessageResponse
 import net.crossly.models.order.CreateOrderOrderChatRequest
+import net.crossly.models.order.CreateOrderPackScanRequest
+import net.crossly.models.order.CreateOrderPackScanResponse
+import net.crossly.models.order.CreateOrderPickupLabelRequest
 import net.crossly.models.order.CreateOrderPickupLabelResponse
+import net.crossly.models.order.CreateOrderPickupRequest
 import net.crossly.models.order.CreateOrderPickupResponse
 import net.crossly.models.order.CreateOrderPlatformLabelPullResponse
 import net.crossly.models.order.CreateOrderPlatformLabelPurchaseResponse
 import net.crossly.models.order.CreateOrderPlatformLabelQuoteResponse
 import net.crossly.models.order.CreateOrderPullPlatformLabelResponse
+import net.crossly.models.order.CreateOrderRateRequest
 import net.crossly.models.order.CreateOrderRateResponse
+import net.crossly.models.order.CreateOrderRefundByIdRequest
 import net.crossly.models.order.CreateOrderRefundByIdResponse
+import net.crossly.models.order.CreateOrderRefundRequest
+import net.crossly.models.order.CreateOrderRefundResolveRequest
 import net.crossly.models.order.CreateOrderRefundResponse
+import net.crossly.models.order.CreateOrderScanFormRequest
 import net.crossly.models.order.CreateOrderScanFormResponse
+import net.crossly.models.order.CreateOrderShipGroupLabelRequest
+import net.crossly.models.order.CreateOrderShipGroupLabelResponse
+import net.crossly.models.order.CreateOrderTrackingRequest
 import net.crossly.models.order.CreateOrderTrackingResponse
+import net.crossly.models.order.CreateOrderWhatnotLabelRequest
 import net.crossly.models.order.CreateOrderWhatnotLabelResponse
 import net.crossly.models.order.CreateOrderWhatnotPackageQuoteResponse
+import net.crossly.models.order.CreateOrderWhatnotPackageRequest
+import net.crossly.models.rental.CreateRentalClaimRequest
+import net.crossly.models.rental.CreateRentalExtensionDecideRequest
 import net.crossly.models.rental.CreateRentalExtensionDecideResponse
+import net.crossly.models.rental.CreateRentalInspectRequest
+import net.crossly.models.rental.CreateRentalShippedRequest
 import net.crossly.models.common.Error
+import net.crossly.models.device.GetDeviceScaleResponse
 import net.crossly.models.order.GetOrderCancelEligibilityResponse
+import net.crossly.models.order.GetOrderCancelRequestResponse
 import net.crossly.models.order.GetOrderDeliveryPhotoResponse
 import net.crossly.models.order.GetOrderEvidenceResponse
 import net.crossly.models.order.GetOrderOrderChatResponse
+import net.crossly.models.order.GetOrderPickListResponse
 import net.crossly.models.order.GetOrderPlatformLabelOptionResponse
 import net.crossly.models.order.GetOrderProofOfDeliveryResponse
 import net.crossly.models.order.GetOrderRefundOptionResponse
 import net.crossly.models.order.GetOrderResponse
 import net.crossly.models.order.GetOrderSalesTaxResponse
 import net.crossly.models.order.GetOrderScanFormResponse
+import net.crossly.models.order.GetOrderShipGroupResponse
 import net.crossly.models.order.GetOrderShipmentResponse
+import net.crossly.models.order.GetOrderShippingProtectionResponse
+import net.crossly.models.order.GetOrderSuggestedParcelResponse
 import net.crossly.models.order.GetOrderWhatnotShipmentResponse
 import net.crossly.models.rental.GetRentalCalendarResponse
+import net.crossly.models.rental.GetRentalInventoryResponse
 import net.crossly.models.rental.GetRentalResponse
 import net.crossly.models.common.ListLayawaysResponse
 import net.crossly.models.live.ListLiveShipmentsResponse
+import net.crossly.models.live.ListLiveStreamVaultFulfilmentResponse
+import net.crossly.models.order.ListOrderCancelRequestsResponse
 import net.crossly.models.order.ListOrderPickupReadyResponse
 import net.crossly.models.order.ListOrderPickupsResponse
 import net.crossly.models.order.ListOrderRefundsItem
 import net.crossly.models.order.ListOrderRefundsResponse
 import net.crossly.models.order.ListOrderScanFormsResponse
+import net.crossly.models.order.ListOrderShipGroupsResponse
 import net.crossly.models.order.ListOrderUnitsResponse
 import net.crossly.models.order.ListOrdersResponse
 import net.crossly.models.rental.ListRentalHistoryResponse
 import net.crossly.models.rental.ListRentalsResponse
 import net.crossly.models.common.OkResponse
 import net.crossly.models.common.RentalResponse
+import net.crossly.models.order.UpdateOrderAssigneeByIdResponse
+import net.crossly.models.order.UpdateOrderAssigneeResponse
+import net.crossly.models.order.UpdateOrderRequest
 import net.crossly.models.order.UpdateOrderResponse
 import net.crossly.models.common.UpdatedResponse
 import net.crossly.models.common.UrlExpiresInSecondsResponse
@@ -177,6 +230,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
     * 
     * @param id  
+    * @param createLiveShipmentShipRequest  
     * @return CreateLiveShipmentShipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -186,8 +240,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createLiveShipmentShip(id: kotlin.String) : CreateLiveShipmentShipResponse {
-        val localVarResponse = createLiveShipmentShipWithHttpInfo(id = id)
+    fun createLiveShipmentShip(id: kotlin.String, createLiveShipmentShipRequest: CreateLiveShipmentShipRequest) : CreateLiveShipmentShipResponse {
+        val localVarResponse = createLiveShipmentShipWithHttpInfo(id = id, createLiveShipmentShipRequest = createLiveShipmentShipRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateLiveShipmentShipResponse
@@ -208,16 +262,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
     * 
     * @param id  
+    * @param createLiveShipmentShipRequest  
     * @return ApiResponse<CreateLiveShipmentShipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createLiveShipmentShipWithHttpInfo(id: kotlin.String) : ApiResponse<CreateLiveShipmentShipResponse?> {
-        val localVariableConfig = createLiveShipmentShipRequestConfig(id = id)
+    fun createLiveShipmentShipWithHttpInfo(id: kotlin.String, createLiveShipmentShipRequest: CreateLiveShipmentShipRequest) : ApiResponse<CreateLiveShipmentShipResponse?> {
+        val localVariableConfig = createLiveShipmentShipRequestConfig(id = id, createLiveShipmentShipRequest = createLiveShipmentShipRequest)
 
-        return request<Unit, CreateLiveShipmentShipResponse>(
+        return request<CreateLiveShipmentShipRequest, CreateLiveShipmentShipResponse>(
             localVariableConfig
         )
     }
@@ -226,12 +281,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createLiveShipmentShip
     *
     * @param id  
+    * @param createLiveShipmentShipRequest  
     * @return RequestConfig
     */
-    fun createLiveShipmentShipRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createLiveShipmentShipRequestConfig(id: kotlin.String, createLiveShipmentShipRequest: CreateLiveShipmentShipRequest) : RequestConfig<CreateLiveShipmentShipRequest> {
+        val localVariableBody = createLiveShipmentShipRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -244,8 +301,80 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+    * 
+    * @param createOrderBulkCancelRequest  
+    * @return CreateOrderBulkCancelResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOrderBulkCancel(createOrderBulkCancelRequest: CreateOrderBulkCancelRequest) : CreateOrderBulkCancelResponse {
+        val localVarResponse = createOrderBulkCancelWithHttpInfo(createOrderBulkCancelRequest = createOrderBulkCancelRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderBulkCancelResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+    * 
+    * @param createOrderBulkCancelRequest  
+    * @return ApiResponse<CreateOrderBulkCancelResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOrderBulkCancelWithHttpInfo(createOrderBulkCancelRequest: CreateOrderBulkCancelRequest) : ApiResponse<CreateOrderBulkCancelResponse?> {
+        val localVariableConfig = createOrderBulkCancelRequestConfig(createOrderBulkCancelRequest = createOrderBulkCancelRequest)
+
+        return request<CreateOrderBulkCancelRequest, CreateOrderBulkCancelResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOrderBulkCancel
+    *
+    * @param createOrderBulkCancelRequest  
+    * @return RequestConfig
+    */
+    fun createOrderBulkCancelRequestConfig(createOrderBulkCancelRequest: CreateOrderBulkCancelRequest) : RequestConfig<CreateOrderBulkCancelRequest> {
+        val localVariableBody = createOrderBulkCancelRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/orders/bulk-cancel",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Bulk soft- or hard-delete orders by id.
     * 
+    * @param createOrderBulkDeleteRequest  
     * @return CreateOrderBulkDeleteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -255,8 +384,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderBulkDelete() : CreateOrderBulkDeleteResponse {
-        val localVarResponse = createOrderBulkDeleteWithHttpInfo()
+    fun createOrderBulkDelete(createOrderBulkDeleteRequest: CreateOrderBulkDeleteRequest) : CreateOrderBulkDeleteResponse {
+        val localVarResponse = createOrderBulkDeleteWithHttpInfo(createOrderBulkDeleteRequest = createOrderBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderBulkDeleteResponse
@@ -276,16 +405,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Bulk soft- or hard-delete orders by id.
     * 
+    * @param createOrderBulkDeleteRequest  
     * @return ApiResponse<CreateOrderBulkDeleteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderBulkDeleteWithHttpInfo() : ApiResponse<CreateOrderBulkDeleteResponse?> {
-        val localVariableConfig = createOrderBulkDeleteRequestConfig()
+    fun createOrderBulkDeleteWithHttpInfo(createOrderBulkDeleteRequest: CreateOrderBulkDeleteRequest) : ApiResponse<CreateOrderBulkDeleteResponse?> {
+        val localVariableConfig = createOrderBulkDeleteRequestConfig(createOrderBulkDeleteRequest = createOrderBulkDeleteRequest)
 
-        return request<Unit, CreateOrderBulkDeleteResponse>(
+        return request<CreateOrderBulkDeleteRequest, CreateOrderBulkDeleteResponse>(
             localVariableConfig
         )
     }
@@ -293,12 +423,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createOrderBulkDelete
     *
+    * @param createOrderBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun createOrderBulkDeleteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderBulkDeleteRequestConfig(createOrderBulkDeleteRequest: CreateOrderBulkDeleteRequest) : RequestConfig<CreateOrderBulkDeleteRequest> {
+        val localVariableBody = createOrderBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -313,6 +445,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Bulk export selected orders as CSV.
     * 
+    * @param createOrderBulkExportRequest  
     * @return kotlin.String
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -322,8 +455,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderBulkExport() : kotlin.String {
-        val localVarResponse = createOrderBulkExportWithHttpInfo()
+    fun createOrderBulkExport(createOrderBulkExportRequest: CreateOrderBulkExportRequest) : kotlin.String {
+        val localVarResponse = createOrderBulkExportWithHttpInfo(createOrderBulkExportRequest = createOrderBulkExportRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.String
@@ -343,16 +476,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Bulk export selected orders as CSV.
     * 
+    * @param createOrderBulkExportRequest  
     * @return ApiResponse<kotlin.String?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderBulkExportWithHttpInfo() : ApiResponse<kotlin.String?> {
-        val localVariableConfig = createOrderBulkExportRequestConfig()
+    fun createOrderBulkExportWithHttpInfo(createOrderBulkExportRequest: CreateOrderBulkExportRequest) : ApiResponse<kotlin.String?> {
+        val localVariableConfig = createOrderBulkExportRequestConfig(createOrderBulkExportRequest = createOrderBulkExportRequest)
 
-        return request<Unit, kotlin.String>(
+        return request<CreateOrderBulkExportRequest, kotlin.String>(
             localVariableConfig
         )
     }
@@ -360,12 +494,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createOrderBulkExport
     *
+    * @param createOrderBulkExportRequest  
     * @return RequestConfig
     */
-    fun createOrderBulkExportRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderBulkExportRequestConfig(createOrderBulkExportRequest: CreateOrderBulkExportRequest) : RequestConfig<CreateOrderBulkExportRequest> {
+        val localVariableBody = createOrderBulkExportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -378,8 +514,151 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+    * 
+    * @param createOrderBulkExportRequest  
+    * @return CreateOrderBulkMarkCompletedResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOrderBulkMarkCompleted(createOrderBulkExportRequest: CreateOrderBulkExportRequest) : CreateOrderBulkMarkCompletedResponse {
+        val localVarResponse = createOrderBulkMarkCompletedWithHttpInfo(createOrderBulkExportRequest = createOrderBulkExportRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderBulkMarkCompletedResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+    * 
+    * @param createOrderBulkExportRequest  
+    * @return ApiResponse<CreateOrderBulkMarkCompletedResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOrderBulkMarkCompletedWithHttpInfo(createOrderBulkExportRequest: CreateOrderBulkExportRequest) : ApiResponse<CreateOrderBulkMarkCompletedResponse?> {
+        val localVariableConfig = createOrderBulkMarkCompletedRequestConfig(createOrderBulkExportRequest = createOrderBulkExportRequest)
+
+        return request<CreateOrderBulkExportRequest, CreateOrderBulkMarkCompletedResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOrderBulkMarkCompleted
+    *
+    * @param createOrderBulkExportRequest  
+    * @return RequestConfig
+    */
+    fun createOrderBulkMarkCompletedRequestConfig(createOrderBulkExportRequest: CreateOrderBulkExportRequest) : RequestConfig<CreateOrderBulkExportRequest> {
+        val localVariableBody = createOrderBulkExportRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/orders/bulk-mark-completed",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+    * 
+    * @param createOrderBulkExportRequest  
+    * @return CreateOrderBulkMarkCompletedResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOrderBulkMarkDelivered(createOrderBulkExportRequest: CreateOrderBulkExportRequest) : CreateOrderBulkMarkCompletedResponse {
+        val localVarResponse = createOrderBulkMarkDeliveredWithHttpInfo(createOrderBulkExportRequest = createOrderBulkExportRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderBulkMarkCompletedResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+    * 
+    * @param createOrderBulkExportRequest  
+    * @return ApiResponse<CreateOrderBulkMarkCompletedResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOrderBulkMarkDeliveredWithHttpInfo(createOrderBulkExportRequest: CreateOrderBulkExportRequest) : ApiResponse<CreateOrderBulkMarkCompletedResponse?> {
+        val localVariableConfig = createOrderBulkMarkDeliveredRequestConfig(createOrderBulkExportRequest = createOrderBulkExportRequest)
+
+        return request<CreateOrderBulkExportRequest, CreateOrderBulkMarkCompletedResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOrderBulkMarkDelivered
+    *
+    * @param createOrderBulkExportRequest  
+    * @return RequestConfig
+    */
+    fun createOrderBulkMarkDeliveredRequestConfig(createOrderBulkExportRequest: CreateOrderBulkExportRequest) : RequestConfig<CreateOrderBulkExportRequest> {
+        val localVariableBody = createOrderBulkExportRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/orders/bulk-mark-delivered",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Bulk mark orders as disputed with a shared reason.
     * 
+    * @param createOrderBulkMarkDisputedRequest  
     * @return UpdatedResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -389,8 +668,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderBulkMarkDisputed() : UpdatedResponse {
-        val localVarResponse = createOrderBulkMarkDisputedWithHttpInfo()
+    fun createOrderBulkMarkDisputed(createOrderBulkMarkDisputedRequest: CreateOrderBulkMarkDisputedRequest) : UpdatedResponse {
+        val localVarResponse = createOrderBulkMarkDisputedWithHttpInfo(createOrderBulkMarkDisputedRequest = createOrderBulkMarkDisputedRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdatedResponse
@@ -410,16 +689,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Bulk mark orders as disputed with a shared reason.
     * 
+    * @param createOrderBulkMarkDisputedRequest  
     * @return ApiResponse<UpdatedResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderBulkMarkDisputedWithHttpInfo() : ApiResponse<UpdatedResponse?> {
-        val localVariableConfig = createOrderBulkMarkDisputedRequestConfig()
+    fun createOrderBulkMarkDisputedWithHttpInfo(createOrderBulkMarkDisputedRequest: CreateOrderBulkMarkDisputedRequest) : ApiResponse<UpdatedResponse?> {
+        val localVariableConfig = createOrderBulkMarkDisputedRequestConfig(createOrderBulkMarkDisputedRequest = createOrderBulkMarkDisputedRequest)
 
-        return request<Unit, UpdatedResponse>(
+        return request<CreateOrderBulkMarkDisputedRequest, UpdatedResponse>(
             localVariableConfig
         )
     }
@@ -427,12 +707,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createOrderBulkMarkDisputed
     *
+    * @param createOrderBulkMarkDisputedRequest  
     * @return RequestConfig
     */
-    fun createOrderBulkMarkDisputedRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderBulkMarkDisputedRequestConfig(createOrderBulkMarkDisputedRequest: CreateOrderBulkMarkDisputedRequest) : RequestConfig<CreateOrderBulkMarkDisputedRequest> {
+        val localVariableBody = createOrderBulkMarkDisputedRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -447,6 +729,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Bulk flip status&#x3D;shipped, clear the reserved-stock marker, and notify each platform.
     * 
+    * @param createOrderBulkMarkShippedRequest  
     * @return CreateOrderBulkMarkShippedResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -456,8 +739,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderBulkMarkShipped() : CreateOrderBulkMarkShippedResponse {
-        val localVarResponse = createOrderBulkMarkShippedWithHttpInfo()
+    fun createOrderBulkMarkShipped(createOrderBulkMarkShippedRequest: CreateOrderBulkMarkShippedRequest) : CreateOrderBulkMarkShippedResponse {
+        val localVarResponse = createOrderBulkMarkShippedWithHttpInfo(createOrderBulkMarkShippedRequest = createOrderBulkMarkShippedRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderBulkMarkShippedResponse
@@ -477,16 +760,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Bulk flip status&#x3D;shipped, clear the reserved-stock marker, and notify each platform.
     * 
+    * @param createOrderBulkMarkShippedRequest  
     * @return ApiResponse<CreateOrderBulkMarkShippedResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderBulkMarkShippedWithHttpInfo() : ApiResponse<CreateOrderBulkMarkShippedResponse?> {
-        val localVariableConfig = createOrderBulkMarkShippedRequestConfig()
+    fun createOrderBulkMarkShippedWithHttpInfo(createOrderBulkMarkShippedRequest: CreateOrderBulkMarkShippedRequest) : ApiResponse<CreateOrderBulkMarkShippedResponse?> {
+        val localVariableConfig = createOrderBulkMarkShippedRequestConfig(createOrderBulkMarkShippedRequest = createOrderBulkMarkShippedRequest)
 
-        return request<Unit, CreateOrderBulkMarkShippedResponse>(
+        return request<CreateOrderBulkMarkShippedRequest, CreateOrderBulkMarkShippedResponse>(
             localVariableConfig
         )
     }
@@ -494,12 +778,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createOrderBulkMarkShipped
     *
+    * @param createOrderBulkMarkShippedRequest  
     * @return RequestConfig
     */
-    fun createOrderBulkMarkShippedRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderBulkMarkShippedRequestConfig(createOrderBulkMarkShippedRequest: CreateOrderBulkMarkShippedRequest) : RequestConfig<CreateOrderBulkMarkShippedRequest> {
+        val localVariableBody = createOrderBulkMarkShippedRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -512,8 +798,80 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order&#39;s channel or its existing conversation. Per-order results.
+    * 
+    * @param createOrderBulkMessageRequest  
+    * @return CreateOrderBulkMessageResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOrderBulkMessage(createOrderBulkMessageRequest: CreateOrderBulkMessageRequest) : CreateOrderBulkMessageResponse {
+        val localVarResponse = createOrderBulkMessageWithHttpInfo(createOrderBulkMessageRequest = createOrderBulkMessageRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderBulkMessageResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order&#39;s channel or its existing conversation. Per-order results.
+    * 
+    * @param createOrderBulkMessageRequest  
+    * @return ApiResponse<CreateOrderBulkMessageResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOrderBulkMessageWithHttpInfo(createOrderBulkMessageRequest: CreateOrderBulkMessageRequest) : ApiResponse<CreateOrderBulkMessageResponse?> {
+        val localVariableConfig = createOrderBulkMessageRequestConfig(createOrderBulkMessageRequest = createOrderBulkMessageRequest)
+
+        return request<CreateOrderBulkMessageRequest, CreateOrderBulkMessageResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOrderBulkMessage
+    *
+    * @param createOrderBulkMessageRequest  
+    * @return RequestConfig
+    */
+    fun createOrderBulkMessageRequestConfig(createOrderBulkMessageRequest: CreateOrderBulkMessageRequest) : RequestConfig<CreateOrderBulkMessageRequest> {
+        val localVariableBody = createOrderBulkMessageRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/orders/bulk-message",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Bulk packing slips PDF.
     * 
+    * @param createOrderBulkExportRequest  
     * @return java.io.File
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -523,8 +881,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderBulkPackingSlip() : java.io.File {
-        val localVarResponse = createOrderBulkPackingSlipWithHttpInfo()
+    fun createOrderBulkPackingSlip(createOrderBulkExportRequest: CreateOrderBulkExportRequest) : java.io.File {
+        val localVarResponse = createOrderBulkPackingSlipWithHttpInfo(createOrderBulkExportRequest = createOrderBulkExportRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as java.io.File
@@ -544,16 +902,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Bulk packing slips PDF.
     * 
+    * @param createOrderBulkExportRequest  
     * @return ApiResponse<java.io.File?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderBulkPackingSlipWithHttpInfo() : ApiResponse<java.io.File?> {
-        val localVariableConfig = createOrderBulkPackingSlipRequestConfig()
+    fun createOrderBulkPackingSlipWithHttpInfo(createOrderBulkExportRequest: CreateOrderBulkExportRequest) : ApiResponse<java.io.File?> {
+        val localVariableConfig = createOrderBulkPackingSlipRequestConfig(createOrderBulkExportRequest = createOrderBulkExportRequest)
 
-        return request<Unit, java.io.File>(
+        return request<CreateOrderBulkExportRequest, java.io.File>(
             localVariableConfig
         )
     }
@@ -561,12 +920,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createOrderBulkPackingSlip
     *
+    * @param createOrderBulkExportRequest  
     * @return RequestConfig
     */
-    fun createOrderBulkPackingSlipRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderBulkPackingSlipRequestConfig(createOrderBulkExportRequest: CreateOrderBulkExportRequest) : RequestConfig<CreateOrderBulkExportRequest> {
+        val localVariableBody = createOrderBulkExportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -579,9 +940,81 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * One PDF of the selected orders&#39; existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+    * 
+    * @param createOrderBulkReprintLabelRequest  
+    * @return java.io.File
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOrderBulkReprintLabel(createOrderBulkReprintLabelRequest: CreateOrderBulkReprintLabelRequest) : java.io.File {
+        val localVarResponse = createOrderBulkReprintLabelWithHttpInfo(createOrderBulkReprintLabelRequest = createOrderBulkReprintLabelRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as java.io.File
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One PDF of the selected orders&#39; existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+    * 
+    * @param createOrderBulkReprintLabelRequest  
+    * @return ApiResponse<java.io.File?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOrderBulkReprintLabelWithHttpInfo(createOrderBulkReprintLabelRequest: CreateOrderBulkReprintLabelRequest) : ApiResponse<java.io.File?> {
+        val localVariableConfig = createOrderBulkReprintLabelRequestConfig(createOrderBulkReprintLabelRequest = createOrderBulkReprintLabelRequest)
+
+        return request<CreateOrderBulkReprintLabelRequest, java.io.File>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOrderBulkReprintLabel
+    *
+    * @param createOrderBulkReprintLabelRequest  
+    * @return RequestConfig
+    */
+    fun createOrderBulkReprintLabelRequestConfig(createOrderBulkReprintLabelRequest: CreateOrderBulkReprintLabelRequest) : RequestConfig<CreateOrderBulkReprintLabelRequest> {
+        val localVariableBody = createOrderBulkReprintLabelRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/orders/bulk-reprint-labels",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
     * 
     * @param id  
+    * @param createOrderCancelRequest  (optional)
     * @return CreateOrderCancelResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -591,8 +1024,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderCancel(id: java.util.UUID) : CreateOrderCancelResponse {
-        val localVarResponse = createOrderCancelWithHttpInfo(id = id)
+    fun createOrderCancel(id: java.util.UUID, createOrderCancelRequest: CreateOrderCancelRequest? = null) : CreateOrderCancelResponse {
+        val localVarResponse = createOrderCancelWithHttpInfo(id = id, createOrderCancelRequest = createOrderCancelRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderCancelResponse
@@ -613,16 +1046,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
     * 
     * @param id  
+    * @param createOrderCancelRequest  (optional)
     * @return ApiResponse<CreateOrderCancelResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderCancelWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderCancelResponse?> {
-        val localVariableConfig = createOrderCancelRequestConfig(id = id)
+    fun createOrderCancelWithHttpInfo(id: java.util.UUID, createOrderCancelRequest: CreateOrderCancelRequest? = null) : ApiResponse<CreateOrderCancelResponse?> {
+        val localVariableConfig = createOrderCancelRequestConfig(id = id, createOrderCancelRequest = createOrderCancelRequest)
 
-        return request<Unit, CreateOrderCancelResponse>(
+        return request<CreateOrderCancelRequest, CreateOrderCancelResponse>(
             localVariableConfig
         )
     }
@@ -631,12 +1065,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderCancel
     *
     * @param id  
+    * @param createOrderCancelRequest  (optional)
     * @return RequestConfig
     */
-    fun createOrderCancelRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderCancelRequestConfig(id: java.util.UUID, createOrderCancelRequest: CreateOrderCancelRequest? = null) : RequestConfig<CreateOrderCancelRequest> {
+        val localVariableBody = createOrderCancelRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -649,9 +1085,84 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * Approve or decline the buyer&#39;s cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+    * 
+    * @param id  
+    * @param createOrderCancelRequestRespondRequest  (optional)
+    * @return CreateOrderCancelRequestRespondResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOrderCancelRequestRespond(id: java.util.UUID, createOrderCancelRequestRespondRequest: CreateOrderCancelRequestRespondRequest? = null) : CreateOrderCancelRequestRespondResponse {
+        val localVarResponse = createOrderCancelRequestRespondWithHttpInfo(id = id, createOrderCancelRequestRespondRequest = createOrderCancelRequestRespondRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderCancelRequestRespondResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Approve or decline the buyer&#39;s cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+    * 
+    * @param id  
+    * @param createOrderCancelRequestRespondRequest  (optional)
+    * @return ApiResponse<CreateOrderCancelRequestRespondResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOrderCancelRequestRespondWithHttpInfo(id: java.util.UUID, createOrderCancelRequestRespondRequest: CreateOrderCancelRequestRespondRequest? = null) : ApiResponse<CreateOrderCancelRequestRespondResponse?> {
+        val localVariableConfig = createOrderCancelRequestRespondRequestConfig(id = id, createOrderCancelRequestRespondRequest = createOrderCancelRequestRespondRequest)
+
+        return request<CreateOrderCancelRequestRespondRequest, CreateOrderCancelRequestRespondResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOrderCancelRequestRespond
+    *
+    * @param id  
+    * @param createOrderCancelRequestRespondRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createOrderCancelRequestRespondRequestConfig(id: java.util.UUID, createOrderCancelRequestRespondRequest: CreateOrderCancelRequestRespondRequest? = null) : RequestConfig<CreateOrderCancelRequestRespondRequest> {
+        val localVariableBody = createOrderCancelRequestRespondRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/orders/{id}/cancel-request/respond".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Correct a wrong tracking number the marketplace already holds.
     * Replaces the order&#39;s tracking number with &#x60;trackingNumber&#x60;, on Crossly and on the marketplace, where the platform can change tracking it already has (its trackingCorrection capability): &#x60;correction&#x60; is replace (overwritten), remove_then_submit (the old number removed, then the new one sent) or submit (the platform held none). Refused with validation_error where the platform cannot change it (update it there), when the order has no tracking, its tracking came with a label (void the label instead), or it is closed or delivered; conflict while the previous tracking update is still in flight.
     * @param id  
+    * @param createOrderCorrectTrackingRequest  (optional)
     * @return CreateOrderCorrectTrackingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -661,8 +1172,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderCorrectTracking(id: java.util.UUID) : CreateOrderCorrectTrackingResponse {
-        val localVarResponse = createOrderCorrectTrackingWithHttpInfo(id = id)
+    fun createOrderCorrectTracking(id: java.util.UUID, createOrderCorrectTrackingRequest: CreateOrderCorrectTrackingRequest? = null) : CreateOrderCorrectTrackingResponse {
+        val localVarResponse = createOrderCorrectTrackingWithHttpInfo(id = id, createOrderCorrectTrackingRequest = createOrderCorrectTrackingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderCorrectTrackingResponse
@@ -683,16 +1194,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Correct a wrong tracking number the marketplace already holds.
     * Replaces the order&#39;s tracking number with &#x60;trackingNumber&#x60;, on Crossly and on the marketplace, where the platform can change tracking it already has (its trackingCorrection capability): &#x60;correction&#x60; is replace (overwritten), remove_then_submit (the old number removed, then the new one sent) or submit (the platform held none). Refused with validation_error where the platform cannot change it (update it there), when the order has no tracking, its tracking came with a label (void the label instead), or it is closed or delivered; conflict while the previous tracking update is still in flight.
     * @param id  
+    * @param createOrderCorrectTrackingRequest  (optional)
     * @return ApiResponse<CreateOrderCorrectTrackingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderCorrectTrackingWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderCorrectTrackingResponse?> {
-        val localVariableConfig = createOrderCorrectTrackingRequestConfig(id = id)
+    fun createOrderCorrectTrackingWithHttpInfo(id: java.util.UUID, createOrderCorrectTrackingRequest: CreateOrderCorrectTrackingRequest? = null) : ApiResponse<CreateOrderCorrectTrackingResponse?> {
+        val localVariableConfig = createOrderCorrectTrackingRequestConfig(id = id, createOrderCorrectTrackingRequest = createOrderCorrectTrackingRequest)
 
-        return request<Unit, CreateOrderCorrectTrackingResponse>(
+        return request<CreateOrderCorrectTrackingRequest, CreateOrderCorrectTrackingResponse>(
             localVariableConfig
         )
     }
@@ -701,12 +1213,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderCorrectTracking
     *
     * @param id  
+    * @param createOrderCorrectTrackingRequest  (optional)
     * @return RequestConfig
     */
-    fun createOrderCorrectTrackingRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderCorrectTrackingRequestConfig(id: java.util.UUID, createOrderCorrectTrackingRequest: CreateOrderCorrectTrackingRequest? = null) : RequestConfig<CreateOrderCorrectTrackingRequest> {
+        val localVariableBody = createOrderCorrectTrackingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -722,6 +1236,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Flag an order as disputed.
     * 
     * @param id  
+    * @param createOrderDisputeRequest  
     * @return CreateOrderDisputeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -731,8 +1246,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderDispute(id: java.util.UUID) : CreateOrderDisputeResponse {
-        val localVarResponse = createOrderDisputeWithHttpInfo(id = id)
+    fun createOrderDispute(id: java.util.UUID, createOrderDisputeRequest: CreateOrderDisputeRequest) : CreateOrderDisputeResponse {
+        val localVarResponse = createOrderDisputeWithHttpInfo(id = id, createOrderDisputeRequest = createOrderDisputeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderDisputeResponse
@@ -753,16 +1268,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Flag an order as disputed.
     * 
     * @param id  
+    * @param createOrderDisputeRequest  
     * @return ApiResponse<CreateOrderDisputeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderDisputeWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderDisputeResponse?> {
-        val localVariableConfig = createOrderDisputeRequestConfig(id = id)
+    fun createOrderDisputeWithHttpInfo(id: java.util.UUID, createOrderDisputeRequest: CreateOrderDisputeRequest) : ApiResponse<CreateOrderDisputeResponse?> {
+        val localVariableConfig = createOrderDisputeRequestConfig(id = id, createOrderDisputeRequest = createOrderDisputeRequest)
 
-        return request<Unit, CreateOrderDisputeResponse>(
+        return request<CreateOrderDisputeRequest, CreateOrderDisputeResponse>(
             localVariableConfig
         )
     }
@@ -771,12 +1287,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderDispute
     *
     * @param id  
+    * @param createOrderDisputeRequest  
     * @return RequestConfig
     */
-    fun createOrderDisputeRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderDisputeRequestConfig(id: java.util.UUID, createOrderDisputeRequest: CreateOrderDisputeRequest) : RequestConfig<CreateOrderDisputeRequest> {
+        val localVariableBody = createOrderDisputeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -791,6 +1309,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Manually (re-)pull one or more connected platforms&#39; order history for a day-window.
     * 
+    * @param createOrderImportRequest  
     * @return CreateOrderImportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -800,8 +1319,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderImport() : CreateOrderImportResponse {
-        val localVarResponse = createOrderImportWithHttpInfo()
+    fun createOrderImport(createOrderImportRequest: CreateOrderImportRequest) : CreateOrderImportResponse {
+        val localVarResponse = createOrderImportWithHttpInfo(createOrderImportRequest = createOrderImportRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderImportResponse
@@ -821,16 +1340,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Manually (re-)pull one or more connected platforms&#39; order history for a day-window.
     * 
+    * @param createOrderImportRequest  
     * @return ApiResponse<CreateOrderImportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderImportWithHttpInfo() : ApiResponse<CreateOrderImportResponse?> {
-        val localVariableConfig = createOrderImportRequestConfig()
+    fun createOrderImportWithHttpInfo(createOrderImportRequest: CreateOrderImportRequest) : ApiResponse<CreateOrderImportResponse?> {
+        val localVariableConfig = createOrderImportRequestConfig(createOrderImportRequest = createOrderImportRequest)
 
-        return request<Unit, CreateOrderImportResponse>(
+        return request<CreateOrderImportRequest, CreateOrderImportResponse>(
             localVariableConfig
         )
     }
@@ -838,12 +1358,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createOrderImport
     *
+    * @param createOrderImportRequest  
     * @return RequestConfig
     */
-    fun createOrderImportRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderImportRequestConfig(createOrderImportRequest: CreateOrderImportRequest) : RequestConfig<CreateOrderImportRequest> {
+        val localVariableBody = createOrderImportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -859,6 +1381,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
     * 
     * @param id  
+    * @param createOrderLabelRequest  
     * @return CreateOrderLabelResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -868,8 +1391,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderLabel(id: java.util.UUID) : CreateOrderLabelResponse {
-        val localVarResponse = createOrderLabelWithHttpInfo(id = id)
+    fun createOrderLabel(id: java.util.UUID, createOrderLabelRequest: CreateOrderLabelRequest) : CreateOrderLabelResponse {
+        val localVarResponse = createOrderLabelWithHttpInfo(id = id, createOrderLabelRequest = createOrderLabelRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderLabelResponse
@@ -890,16 +1413,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
     * 
     * @param id  
+    * @param createOrderLabelRequest  
     * @return ApiResponse<CreateOrderLabelResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderLabelWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderLabelResponse?> {
-        val localVariableConfig = createOrderLabelRequestConfig(id = id)
+    fun createOrderLabelWithHttpInfo(id: java.util.UUID, createOrderLabelRequest: CreateOrderLabelRequest) : ApiResponse<CreateOrderLabelResponse?> {
+        val localVariableConfig = createOrderLabelRequestConfig(id = id, createOrderLabelRequest = createOrderLabelRequest)
 
-        return request<Unit, CreateOrderLabelResponse>(
+        return request<CreateOrderLabelRequest, CreateOrderLabelResponse>(
             localVariableConfig
         )
     }
@@ -908,17 +1432,93 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderLabel
     *
     * @param id  
+    * @param createOrderLabelRequest  
     * @return RequestConfig
     */
-    fun createOrderLabelRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderLabelRequestConfig(id: java.util.UUID, createOrderLabelRequest: CreateOrderLabelRequest) : RequestConfig<CreateOrderLabelRequest> {
+        val localVariableBody = createOrderLabelRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/orders/{id}/label".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+    * 
+    * @param id  
+    * @param createOrderLabelPrintRequest  (optional)
+    * @return CreateOrderLabelPrintResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOrderLabelPrint(id: java.util.UUID, createOrderLabelPrintRequest: CreateOrderLabelPrintRequest? = null) : CreateOrderLabelPrintResponse {
+        val localVarResponse = createOrderLabelPrintWithHttpInfo(id = id, createOrderLabelPrintRequest = createOrderLabelPrintRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderLabelPrintResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+    * 
+    * @param id  
+    * @param createOrderLabelPrintRequest  (optional)
+    * @return ApiResponse<CreateOrderLabelPrintResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOrderLabelPrintWithHttpInfo(id: java.util.UUID, createOrderLabelPrintRequest: CreateOrderLabelPrintRequest? = null) : ApiResponse<CreateOrderLabelPrintResponse?> {
+        val localVariableConfig = createOrderLabelPrintRequestConfig(id = id, createOrderLabelPrintRequest = createOrderLabelPrintRequest)
+
+        return request<CreateOrderLabelPrintRequest, CreateOrderLabelPrintResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOrderLabelPrint
+    *
+    * @param id  
+    * @param createOrderLabelPrintRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createOrderLabelPrintRequestConfig(id: java.util.UUID, createOrderLabelPrintRequest: CreateOrderLabelPrintRequest? = null) : RequestConfig<CreateOrderLabelPrintRequest> {
+        val localVariableBody = createOrderLabelPrintRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/orders/{id}/label/print".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -999,6 +1599,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
     * For an order whose listing is an auto-created external-sale stub. Body: { listingId, platformListingId? }. Moves the sale onto the listing&#39;s row on the order&#39;s platform (or moves the stub&#39;s row under the listing when it has none), decrements its stock like a detected sale, archives the stub, and delists the item from every other marketplace once no unit is left. 409 when the order is already linked.
     * @param id  
+    * @param createOrderLinkListingRequest  
     * @return CreateOrderLinkListingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1008,8 +1609,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderLinkListing(id: java.util.UUID) : CreateOrderLinkListingResponse {
-        val localVarResponse = createOrderLinkListingWithHttpInfo(id = id)
+    fun createOrderLinkListing(id: java.util.UUID, createOrderLinkListingRequest: CreateOrderLinkListingRequest) : CreateOrderLinkListingResponse {
+        val localVarResponse = createOrderLinkListingWithHttpInfo(id = id, createOrderLinkListingRequest = createOrderLinkListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderLinkListingResponse
@@ -1030,16 +1631,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
     * For an order whose listing is an auto-created external-sale stub. Body: { listingId, platformListingId? }. Moves the sale onto the listing&#39;s row on the order&#39;s platform (or moves the stub&#39;s row under the listing when it has none), decrements its stock like a detected sale, archives the stub, and delists the item from every other marketplace once no unit is left. 409 when the order is already linked.
     * @param id  
+    * @param createOrderLinkListingRequest  
     * @return ApiResponse<CreateOrderLinkListingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderLinkListingWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderLinkListingResponse?> {
-        val localVariableConfig = createOrderLinkListingRequestConfig(id = id)
+    fun createOrderLinkListingWithHttpInfo(id: java.util.UUID, createOrderLinkListingRequest: CreateOrderLinkListingRequest) : ApiResponse<CreateOrderLinkListingResponse?> {
+        val localVariableConfig = createOrderLinkListingRequestConfig(id = id, createOrderLinkListingRequest = createOrderLinkListingRequest)
 
-        return request<Unit, CreateOrderLinkListingResponse>(
+        return request<CreateOrderLinkListingRequest, CreateOrderLinkListingResponse>(
             localVariableConfig
         )
     }
@@ -1048,12 +1650,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderLinkListing
     *
     * @param id  
+    * @param createOrderLinkListingRequest  
     * @return RequestConfig
     */
-    fun createOrderLinkListingRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderLinkListingRequestConfig(id: java.util.UUID, createOrderLinkListingRequest: CreateOrderLinkListingRequest) : RequestConfig<CreateOrderLinkListingRequest> {
+        val localVariableBody = createOrderLinkListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1069,6 +1673,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Message the order&#39;s buyer on the marketplace.
     * 
     * @param id  
+    * @param createOrderMessageRequest  
     * @return CreateOrderMessageResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1078,8 +1683,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderMessage(id: java.util.UUID) : CreateOrderMessageResponse {
-        val localVarResponse = createOrderMessageWithHttpInfo(id = id)
+    fun createOrderMessage(id: java.util.UUID, createOrderMessageRequest: CreateOrderMessageRequest) : CreateOrderMessageResponse {
+        val localVarResponse = createOrderMessageWithHttpInfo(id = id, createOrderMessageRequest = createOrderMessageRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderMessageResponse
@@ -1100,16 +1705,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Message the order&#39;s buyer on the marketplace.
     * 
     * @param id  
+    * @param createOrderMessageRequest  
     * @return ApiResponse<CreateOrderMessageResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderMessageWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderMessageResponse?> {
-        val localVariableConfig = createOrderMessageRequestConfig(id = id)
+    fun createOrderMessageWithHttpInfo(id: java.util.UUID, createOrderMessageRequest: CreateOrderMessageRequest) : ApiResponse<CreateOrderMessageResponse?> {
+        val localVariableConfig = createOrderMessageRequestConfig(id = id, createOrderMessageRequest = createOrderMessageRequest)
 
-        return request<Unit, CreateOrderMessageResponse>(
+        return request<CreateOrderMessageRequest, CreateOrderMessageResponse>(
             localVariableConfig
         )
     }
@@ -1118,12 +1724,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderMessage
     *
     * @param id  
+    * @param createOrderMessageRequest  
     * @return RequestConfig
     */
-    fun createOrderMessageRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderMessageRequestConfig(id: java.util.UUID, createOrderMessageRequest: CreateOrderMessageRequest) : RequestConfig<CreateOrderMessageRequest> {
+        val localVariableBody = createOrderMessageRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1210,8 +1818,83 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
+    * 
+    * @param id  
+    * @param createOrderPackScanRequest  (optional)
+    * @return CreateOrderPackScanResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOrderPackScan(id: java.util.UUID, createOrderPackScanRequest: CreateOrderPackScanRequest? = null) : CreateOrderPackScanResponse {
+        val localVarResponse = createOrderPackScanWithHttpInfo(id = id, createOrderPackScanRequest = createOrderPackScanRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderPackScanResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
+    * 
+    * @param id  
+    * @param createOrderPackScanRequest  (optional)
+    * @return ApiResponse<CreateOrderPackScanResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOrderPackScanWithHttpInfo(id: java.util.UUID, createOrderPackScanRequest: CreateOrderPackScanRequest? = null) : ApiResponse<CreateOrderPackScanResponse?> {
+        val localVariableConfig = createOrderPackScanRequestConfig(id = id, createOrderPackScanRequest = createOrderPackScanRequest)
+
+        return request<CreateOrderPackScanRequest, CreateOrderPackScanResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOrderPackScan
+    *
+    * @param id  
+    * @param createOrderPackScanRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createOrderPackScanRequestConfig(id: java.util.UUID, createOrderPackScanRequest: CreateOrderPackScanRequest? = null) : RequestConfig<CreateOrderPackScanRequest> {
+        val localVariableBody = createOrderPackScanRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/orders/{id}/pack-scan".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
     * 
+    * @param createOrderPickupRequest  
     * @return CreateOrderPickupResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1221,8 +1904,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderPickup() : CreateOrderPickupResponse {
-        val localVarResponse = createOrderPickupWithHttpInfo()
+    fun createOrderPickup(createOrderPickupRequest: CreateOrderPickupRequest) : CreateOrderPickupResponse {
+        val localVarResponse = createOrderPickupWithHttpInfo(createOrderPickupRequest = createOrderPickupRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderPickupResponse
@@ -1242,16 +1925,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
     * 
+    * @param createOrderPickupRequest  
     * @return ApiResponse<CreateOrderPickupResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderPickupWithHttpInfo() : ApiResponse<CreateOrderPickupResponse?> {
-        val localVariableConfig = createOrderPickupRequestConfig()
+    fun createOrderPickupWithHttpInfo(createOrderPickupRequest: CreateOrderPickupRequest) : ApiResponse<CreateOrderPickupResponse?> {
+        val localVariableConfig = createOrderPickupRequestConfig(createOrderPickupRequest = createOrderPickupRequest)
 
-        return request<Unit, CreateOrderPickupResponse>(
+        return request<CreateOrderPickupRequest, CreateOrderPickupResponse>(
             localVariableConfig
         )
     }
@@ -1259,12 +1943,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createOrderPickup
     *
+    * @param createOrderPickupRequest  
     * @return RequestConfig
     */
-    fun createOrderPickupRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderPickupRequestConfig(createOrderPickupRequest: CreateOrderPickupRequest) : RequestConfig<CreateOrderPickupRequest> {
+        val localVariableBody = createOrderPickupRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1280,6 +1966,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
     * 
     * @param id  
+    * @param createOrderPickupLabelRequest  (optional)
     * @return CreateOrderPickupLabelResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1289,8 +1976,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderPickupLabel(id: kotlin.String) : CreateOrderPickupLabelResponse {
-        val localVarResponse = createOrderPickupLabelWithHttpInfo(id = id)
+    fun createOrderPickupLabel(id: kotlin.String, createOrderPickupLabelRequest: CreateOrderPickupLabelRequest? = null) : CreateOrderPickupLabelResponse {
+        val localVarResponse = createOrderPickupLabelWithHttpInfo(id = id, createOrderPickupLabelRequest = createOrderPickupLabelRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderPickupLabelResponse
@@ -1311,16 +1998,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
     * 
     * @param id  
+    * @param createOrderPickupLabelRequest  (optional)
     * @return ApiResponse<CreateOrderPickupLabelResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderPickupLabelWithHttpInfo(id: kotlin.String) : ApiResponse<CreateOrderPickupLabelResponse?> {
-        val localVariableConfig = createOrderPickupLabelRequestConfig(id = id)
+    fun createOrderPickupLabelWithHttpInfo(id: kotlin.String, createOrderPickupLabelRequest: CreateOrderPickupLabelRequest? = null) : ApiResponse<CreateOrderPickupLabelResponse?> {
+        val localVariableConfig = createOrderPickupLabelRequestConfig(id = id, createOrderPickupLabelRequest = createOrderPickupLabelRequest)
 
-        return request<Unit, CreateOrderPickupLabelResponse>(
+        return request<CreateOrderPickupLabelRequest, CreateOrderPickupLabelResponse>(
             localVariableConfig
         )
     }
@@ -1329,12 +2017,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderPickupLabel
     *
     * @param id  
+    * @param createOrderPickupLabelRequest  (optional)
     * @return RequestConfig
     */
-    fun createOrderPickupLabelRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderPickupLabelRequestConfig(id: kotlin.String, createOrderPickupLabelRequest: CreateOrderPickupLabelRequest? = null) : RequestConfig<CreateOrderPickupLabelRequest> {
+        val localVariableBody = createOrderPickupLabelRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1768,8 +2458,9 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
 
     /**
     * Crossly Shipping rate quote for an order.
-    * 
+    * Optional add-ons, priced into every quoted rate and carried by the label bought from one: &#x60;insurance&#x60; ({ amountCents }, null &#x3D; none), &#x60;signature&#x60; (none | standard | adult) and, for a label that crosses a border, &#x60;customs&#x60; ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
     * @param id  
+    * @param createOrderRateRequest  
     * @return CreateOrderRateResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1779,8 +2470,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderRate(id: java.util.UUID) : CreateOrderRateResponse {
-        val localVarResponse = createOrderRateWithHttpInfo(id = id)
+    fun createOrderRate(id: java.util.UUID, createOrderRateRequest: CreateOrderRateRequest) : CreateOrderRateResponse {
+        val localVarResponse = createOrderRateWithHttpInfo(id = id, createOrderRateRequest = createOrderRateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderRateResponse
@@ -1799,18 +2490,19 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
 
     /**
     * Crossly Shipping rate quote for an order.
-    * 
+    * Optional add-ons, priced into every quoted rate and carried by the label bought from one: &#x60;insurance&#x60; ({ amountCents }, null &#x3D; none), &#x60;signature&#x60; (none | standard | adult) and, for a label that crosses a border, &#x60;customs&#x60; ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
     * @param id  
+    * @param createOrderRateRequest  
     * @return ApiResponse<CreateOrderRateResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderRateWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderRateResponse?> {
-        val localVariableConfig = createOrderRateRequestConfig(id = id)
+    fun createOrderRateWithHttpInfo(id: java.util.UUID, createOrderRateRequest: CreateOrderRateRequest) : ApiResponse<CreateOrderRateResponse?> {
+        val localVariableConfig = createOrderRateRequestConfig(id = id, createOrderRateRequest = createOrderRateRequest)
 
-        return request<Unit, CreateOrderRateResponse>(
+        return request<CreateOrderRateRequest, CreateOrderRateResponse>(
             localVariableConfig
         )
     }
@@ -1819,12 +2511,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderRate
     *
     * @param id  
+    * @param createOrderRateRequest  
     * @return RequestConfig
     */
-    fun createOrderRateRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderRateRequestConfig(id: java.util.UUID, createOrderRateRequest: CreateOrderRateRequest) : RequestConfig<CreateOrderRateRequest> {
+        val localVariableBody = createOrderRateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1840,6 +2534,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
     * 
     * @param id  
+    * @param createOrderRefundRequest  (optional)
     * @return CreateOrderRefundResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1850,9 +2545,9 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun createOrderRefund(id: java.util.UUID) : CreateOrderRefundResponse {
+    fun createOrderRefund(id: java.util.UUID, createOrderRefundRequest: CreateOrderRefundRequest? = null) : CreateOrderRefundResponse {
         @Suppress("DEPRECATION")
-        val localVarResponse = createOrderRefundWithHttpInfo(id = id)
+        val localVarResponse = createOrderRefundWithHttpInfo(id = id, createOrderRefundRequest = createOrderRefundRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderRefundResponse
@@ -1873,6 +2568,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
     * 
     * @param id  
+    * @param createOrderRefundRequest  (optional)
     * @return ApiResponse<CreateOrderRefundResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1880,11 +2576,11 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun createOrderRefundWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderRefundResponse?> {
+    fun createOrderRefundWithHttpInfo(id: java.util.UUID, createOrderRefundRequest: CreateOrderRefundRequest? = null) : ApiResponse<CreateOrderRefundResponse?> {
         @Suppress("DEPRECATION")
-        val localVariableConfig = createOrderRefundRequestConfig(id = id)
+        val localVariableConfig = createOrderRefundRequestConfig(id = id, createOrderRefundRequest = createOrderRefundRequest)
 
-        return request<Unit, CreateOrderRefundResponse>(
+        return request<CreateOrderRefundRequest, CreateOrderRefundResponse>(
             localVariableConfig
         )
     }
@@ -1893,13 +2589,15 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderRefund
     *
     * @param id  
+    * @param createOrderRefundRequest  (optional)
     * @return RequestConfig
     */
     @Deprecated(message = "This operation is deprecated.")
-    fun createOrderRefundRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderRefundRequestConfig(id: java.util.UUID, createOrderRefundRequest: CreateOrderRefundRequest? = null) : RequestConfig<CreateOrderRefundRequest> {
+        val localVariableBody = createOrderRefundRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1915,6 +2613,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Refund an order, in full or in part. &#x60;amount&#x60; is dollars; omit it for everything left (or the line items&#39; value). Crossly-marketplace orders refund the buyer&#39;s card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order&#39;s status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
     * 
     * @param id  
+    * @param createOrderRefundByIdRequest  (optional)
     * @return CreateOrderRefundByIdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1924,8 +2623,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderRefundById(id: java.util.UUID) : CreateOrderRefundByIdResponse {
-        val localVarResponse = createOrderRefundByIdWithHttpInfo(id = id)
+    fun createOrderRefundById(id: java.util.UUID, createOrderRefundByIdRequest: CreateOrderRefundByIdRequest? = null) : CreateOrderRefundByIdResponse {
+        val localVarResponse = createOrderRefundByIdWithHttpInfo(id = id, createOrderRefundByIdRequest = createOrderRefundByIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderRefundByIdResponse
@@ -1946,16 +2645,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Refund an order, in full or in part. &#x60;amount&#x60; is dollars; omit it for everything left (or the line items&#39; value). Crossly-marketplace orders refund the buyer&#39;s card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order&#39;s status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
     * 
     * @param id  
+    * @param createOrderRefundByIdRequest  (optional)
     * @return ApiResponse<CreateOrderRefundByIdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderRefundByIdWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderRefundByIdResponse?> {
-        val localVariableConfig = createOrderRefundByIdRequestConfig(id = id)
+    fun createOrderRefundByIdWithHttpInfo(id: java.util.UUID, createOrderRefundByIdRequest: CreateOrderRefundByIdRequest? = null) : ApiResponse<CreateOrderRefundByIdResponse?> {
+        val localVariableConfig = createOrderRefundByIdRequestConfig(id = id, createOrderRefundByIdRequest = createOrderRefundByIdRequest)
 
-        return request<Unit, CreateOrderRefundByIdResponse>(
+        return request<CreateOrderRefundByIdRequest, CreateOrderRefundByIdResponse>(
             localVariableConfig
         )
     }
@@ -1964,12 +2664,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderRefundById
     *
     * @param id  
+    * @param createOrderRefundByIdRequest  (optional)
     * @return RequestConfig
     */
-    fun createOrderRefundByIdRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderRefundByIdRequestConfig(id: java.util.UUID, createOrderRefundByIdRequest: CreateOrderRefundByIdRequest? = null) : RequestConfig<CreateOrderRefundByIdRequest> {
+        val localVariableBody = createOrderRefundByIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1986,6 +2688,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param id  
     * @param refundId  
+    * @param createOrderRefundResolveRequest  (optional)
     * @return ListOrderRefundsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1995,8 +2698,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderRefundResolve(id: java.util.UUID, refundId: java.util.UUID) : ListOrderRefundsItem {
-        val localVarResponse = createOrderRefundResolveWithHttpInfo(id = id, refundId = refundId)
+    fun createOrderRefundResolve(id: java.util.UUID, refundId: java.util.UUID, createOrderRefundResolveRequest: CreateOrderRefundResolveRequest? = null) : ListOrderRefundsItem {
+        val localVarResponse = createOrderRefundResolveWithHttpInfo(id = id, refundId = refundId, createOrderRefundResolveRequest = createOrderRefundResolveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListOrderRefundsItem
@@ -2018,16 +2721,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param id  
     * @param refundId  
+    * @param createOrderRefundResolveRequest  (optional)
     * @return ApiResponse<ListOrderRefundsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderRefundResolveWithHttpInfo(id: java.util.UUID, refundId: java.util.UUID) : ApiResponse<ListOrderRefundsItem?> {
-        val localVariableConfig = createOrderRefundResolveRequestConfig(id = id, refundId = refundId)
+    fun createOrderRefundResolveWithHttpInfo(id: java.util.UUID, refundId: java.util.UUID, createOrderRefundResolveRequest: CreateOrderRefundResolveRequest? = null) : ApiResponse<ListOrderRefundsItem?> {
+        val localVariableConfig = createOrderRefundResolveRequestConfig(id = id, refundId = refundId, createOrderRefundResolveRequest = createOrderRefundResolveRequest)
 
-        return request<Unit, ListOrderRefundsItem>(
+        return request<CreateOrderRefundResolveRequest, ListOrderRefundsItem>(
             localVariableConfig
         )
     }
@@ -2037,12 +2741,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param id  
     * @param refundId  
+    * @param createOrderRefundResolveRequest  (optional)
     * @return RequestConfig
     */
-    fun createOrderRefundResolveRequestConfig(id: java.util.UUID, refundId: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderRefundResolveRequestConfig(id: java.util.UUID, refundId: java.util.UUID, createOrderRefundResolveRequest: CreateOrderRefundResolveRequest? = null) : RequestConfig<CreateOrderRefundResolveRequest> {
+        val localVariableBody = createOrderRefundResolveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2057,6 +2763,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
     * 
+    * @param createOrderScanFormRequest  (optional)
     * @return CreateOrderScanFormResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2066,8 +2773,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderScanForm() : CreateOrderScanFormResponse {
-        val localVarResponse = createOrderScanFormWithHttpInfo()
+    fun createOrderScanForm(createOrderScanFormRequest: CreateOrderScanFormRequest? = null) : CreateOrderScanFormResponse {
+        val localVarResponse = createOrderScanFormWithHttpInfo(createOrderScanFormRequest = createOrderScanFormRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderScanFormResponse
@@ -2087,16 +2794,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
     * 
+    * @param createOrderScanFormRequest  (optional)
     * @return ApiResponse<CreateOrderScanFormResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderScanFormWithHttpInfo() : ApiResponse<CreateOrderScanFormResponse?> {
-        val localVariableConfig = createOrderScanFormRequestConfig()
+    fun createOrderScanFormWithHttpInfo(createOrderScanFormRequest: CreateOrderScanFormRequest? = null) : ApiResponse<CreateOrderScanFormResponse?> {
+        val localVariableConfig = createOrderScanFormRequestConfig(createOrderScanFormRequest = createOrderScanFormRequest)
 
-        return request<Unit, CreateOrderScanFormResponse>(
+        return request<CreateOrderScanFormRequest, CreateOrderScanFormResponse>(
             localVariableConfig
         )
     }
@@ -2104,12 +2812,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createOrderScanForm
     *
+    * @param createOrderScanFormRequest  (optional)
     * @return RequestConfig
     */
-    fun createOrderScanFormRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderScanFormRequestConfig(createOrderScanFormRequest: CreateOrderScanFormRequest? = null) : RequestConfig<CreateOrderScanFormRequest> {
+        val localVariableBody = createOrderScanFormRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2122,9 +2832,84 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member&#39;s marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+    * 
+    * @param key The group key from GET /v1/orders/ship-groups (a-… or b-…). 
+    * @param createOrderShipGroupLabelRequest  (optional)
+    * @return CreateOrderShipGroupLabelResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOrderShipGroupLabel(key: kotlin.String, createOrderShipGroupLabelRequest: CreateOrderShipGroupLabelRequest? = null) : CreateOrderShipGroupLabelResponse {
+        val localVarResponse = createOrderShipGroupLabelWithHttpInfo(key = key, createOrderShipGroupLabelRequest = createOrderShipGroupLabelRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderShipGroupLabelResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member&#39;s marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+    * 
+    * @param key The group key from GET /v1/orders/ship-groups (a-… or b-…). 
+    * @param createOrderShipGroupLabelRequest  (optional)
+    * @return ApiResponse<CreateOrderShipGroupLabelResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOrderShipGroupLabelWithHttpInfo(key: kotlin.String, createOrderShipGroupLabelRequest: CreateOrderShipGroupLabelRequest? = null) : ApiResponse<CreateOrderShipGroupLabelResponse?> {
+        val localVariableConfig = createOrderShipGroupLabelRequestConfig(key = key, createOrderShipGroupLabelRequest = createOrderShipGroupLabelRequest)
+
+        return request<CreateOrderShipGroupLabelRequest, CreateOrderShipGroupLabelResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOrderShipGroupLabel
+    *
+    * @param key The group key from GET /v1/orders/ship-groups (a-… or b-…). 
+    * @param createOrderShipGroupLabelRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createOrderShipGroupLabelRequestConfig(key: kotlin.String, createOrderShipGroupLabelRequest: CreateOrderShipGroupLabelRequest? = null) : RequestConfig<CreateOrderShipGroupLabelRequest> {
+        val localVariableBody = createOrderShipGroupLabelRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/orders/ship-groups/{key}/label".replace("{"+"key"+"}", "$key"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Submit tracking number + carrier and notify the platform.
     * 
     * @param id  
+    * @param createOrderTrackingRequest  
     * @return CreateOrderTrackingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2134,8 +2919,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderTracking(id: java.util.UUID) : CreateOrderTrackingResponse {
-        val localVarResponse = createOrderTrackingWithHttpInfo(id = id)
+    fun createOrderTracking(id: java.util.UUID, createOrderTrackingRequest: CreateOrderTrackingRequest) : CreateOrderTrackingResponse {
+        val localVarResponse = createOrderTrackingWithHttpInfo(id = id, createOrderTrackingRequest = createOrderTrackingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderTrackingResponse
@@ -2156,16 +2941,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Submit tracking number + carrier and notify the platform.
     * 
     * @param id  
+    * @param createOrderTrackingRequest  
     * @return ApiResponse<CreateOrderTrackingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderTrackingWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderTrackingResponse?> {
-        val localVariableConfig = createOrderTrackingRequestConfig(id = id)
+    fun createOrderTrackingWithHttpInfo(id: java.util.UUID, createOrderTrackingRequest: CreateOrderTrackingRequest) : ApiResponse<CreateOrderTrackingResponse?> {
+        val localVariableConfig = createOrderTrackingRequestConfig(id = id, createOrderTrackingRequest = createOrderTrackingRequest)
 
-        return request<Unit, CreateOrderTrackingResponse>(
+        return request<CreateOrderTrackingRequest, CreateOrderTrackingResponse>(
             localVariableConfig
         )
     }
@@ -2174,12 +2960,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderTracking
     *
     * @param id  
+    * @param createOrderTrackingRequest  
     * @return RequestConfig
     */
-    fun createOrderTrackingRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderTrackingRequestConfig(id: java.util.UUID, createOrderTrackingRequest: CreateOrderTrackingRequest) : RequestConfig<CreateOrderTrackingRequest> {
+        val localVariableBody = createOrderTrackingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2195,6 +2983,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Generate the Whatnot shipping label and record it on the order.
     * 
     * @param id  
+    * @param createOrderWhatnotLabelRequest  (optional)
     * @return CreateOrderWhatnotLabelResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2204,8 +2993,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderWhatnotLabel(id: java.util.UUID) : CreateOrderWhatnotLabelResponse {
-        val localVarResponse = createOrderWhatnotLabelWithHttpInfo(id = id)
+    fun createOrderWhatnotLabel(id: java.util.UUID, createOrderWhatnotLabelRequest: CreateOrderWhatnotLabelRequest? = null) : CreateOrderWhatnotLabelResponse {
+        val localVarResponse = createOrderWhatnotLabelWithHttpInfo(id = id, createOrderWhatnotLabelRequest = createOrderWhatnotLabelRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderWhatnotLabelResponse
@@ -2226,16 +3015,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Generate the Whatnot shipping label and record it on the order.
     * 
     * @param id  
+    * @param createOrderWhatnotLabelRequest  (optional)
     * @return ApiResponse<CreateOrderWhatnotLabelResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderWhatnotLabelWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderWhatnotLabelResponse?> {
-        val localVariableConfig = createOrderWhatnotLabelRequestConfig(id = id)
+    fun createOrderWhatnotLabelWithHttpInfo(id: java.util.UUID, createOrderWhatnotLabelRequest: CreateOrderWhatnotLabelRequest? = null) : ApiResponse<CreateOrderWhatnotLabelResponse?> {
+        val localVariableConfig = createOrderWhatnotLabelRequestConfig(id = id, createOrderWhatnotLabelRequest = createOrderWhatnotLabelRequest)
 
-        return request<Unit, CreateOrderWhatnotLabelResponse>(
+        return request<CreateOrderWhatnotLabelRequest, CreateOrderWhatnotLabelResponse>(
             localVariableConfig
         )
     }
@@ -2244,12 +3034,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderWhatnotLabel
     *
     * @param id  
+    * @param createOrderWhatnotLabelRequest  (optional)
     * @return RequestConfig
     */
-    fun createOrderWhatnotLabelRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderWhatnotLabelRequestConfig(id: java.util.UUID, createOrderWhatnotLabelRequest: CreateOrderWhatnotLabelRequest? = null) : RequestConfig<CreateOrderWhatnotLabelRequest> {
+        val localVariableBody = createOrderWhatnotLabelRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2265,6 +3057,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Save a Whatnot shipment package (weight oz, box inches).
     * 
     * @param id  
+    * @param createOrderWhatnotPackageRequest  
     * @return GetOrderWhatnotShipmentResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2274,8 +3067,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderWhatnotPackage(id: java.util.UUID) : GetOrderWhatnotShipmentResponse {
-        val localVarResponse = createOrderWhatnotPackageWithHttpInfo(id = id)
+    fun createOrderWhatnotPackage(id: java.util.UUID, createOrderWhatnotPackageRequest: CreateOrderWhatnotPackageRequest) : GetOrderWhatnotShipmentResponse {
+        val localVarResponse = createOrderWhatnotPackageWithHttpInfo(id = id, createOrderWhatnotPackageRequest = createOrderWhatnotPackageRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetOrderWhatnotShipmentResponse
@@ -2296,16 +3089,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Save a Whatnot shipment package (weight oz, box inches).
     * 
     * @param id  
+    * @param createOrderWhatnotPackageRequest  
     * @return ApiResponse<GetOrderWhatnotShipmentResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderWhatnotPackageWithHttpInfo(id: java.util.UUID) : ApiResponse<GetOrderWhatnotShipmentResponse?> {
-        val localVariableConfig = createOrderWhatnotPackageRequestConfig(id = id)
+    fun createOrderWhatnotPackageWithHttpInfo(id: java.util.UUID, createOrderWhatnotPackageRequest: CreateOrderWhatnotPackageRequest) : ApiResponse<GetOrderWhatnotShipmentResponse?> {
+        val localVariableConfig = createOrderWhatnotPackageRequestConfig(id = id, createOrderWhatnotPackageRequest = createOrderWhatnotPackageRequest)
 
-        return request<Unit, GetOrderWhatnotShipmentResponse>(
+        return request<CreateOrderWhatnotPackageRequest, GetOrderWhatnotShipmentResponse>(
             localVariableConfig
         )
     }
@@ -2314,12 +3108,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderWhatnotPackage
     *
     * @param id  
+    * @param createOrderWhatnotPackageRequest  
     * @return RequestConfig
     */
-    fun createOrderWhatnotPackageRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderWhatnotPackageRequestConfig(id: java.util.UUID, createOrderWhatnotPackageRequest: CreateOrderWhatnotPackageRequest) : RequestConfig<CreateOrderWhatnotPackageRequest> {
+        val localVariableBody = createOrderWhatnotPackageRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2335,6 +3131,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Quote what a Whatnot package change costs (cents).
     * 
     * @param id  
+    * @param createOrderWhatnotPackageRequest  
     * @return CreateOrderWhatnotPackageQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2344,8 +3141,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createOrderWhatnotPackageQuote(id: java.util.UUID) : CreateOrderWhatnotPackageQuoteResponse {
-        val localVarResponse = createOrderWhatnotPackageQuoteWithHttpInfo(id = id)
+    fun createOrderWhatnotPackageQuote(id: java.util.UUID, createOrderWhatnotPackageRequest: CreateOrderWhatnotPackageRequest) : CreateOrderWhatnotPackageQuoteResponse {
+        val localVarResponse = createOrderWhatnotPackageQuoteWithHttpInfo(id = id, createOrderWhatnotPackageRequest = createOrderWhatnotPackageRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderWhatnotPackageQuoteResponse
@@ -2366,16 +3163,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Quote what a Whatnot package change costs (cents).
     * 
     * @param id  
+    * @param createOrderWhatnotPackageRequest  
     * @return ApiResponse<CreateOrderWhatnotPackageQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createOrderWhatnotPackageQuoteWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateOrderWhatnotPackageQuoteResponse?> {
-        val localVariableConfig = createOrderWhatnotPackageQuoteRequestConfig(id = id)
+    fun createOrderWhatnotPackageQuoteWithHttpInfo(id: java.util.UUID, createOrderWhatnotPackageRequest: CreateOrderWhatnotPackageRequest) : ApiResponse<CreateOrderWhatnotPackageQuoteResponse?> {
+        val localVariableConfig = createOrderWhatnotPackageQuoteRequestConfig(id = id, createOrderWhatnotPackageRequest = createOrderWhatnotPackageRequest)
 
-        return request<Unit, CreateOrderWhatnotPackageQuoteResponse>(
+        return request<CreateOrderWhatnotPackageRequest, CreateOrderWhatnotPackageQuoteResponse>(
             localVariableConfig
         )
     }
@@ -2384,12 +3182,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createOrderWhatnotPackageQuote
     *
     * @param id  
+    * @param createOrderWhatnotPackageRequest  
     * @return RequestConfig
     */
-    fun createOrderWhatnotPackageQuoteRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createOrderWhatnotPackageQuoteRequestConfig(id: java.util.UUID, createOrderWhatnotPackageRequest: CreateOrderWhatnotPackageRequest) : RequestConfig<CreateOrderWhatnotPackageRequest> {
+        val localVariableBody = createOrderWhatnotPackageRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2545,6 +3345,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of the return, or 14 days after the end if it never came back.
     * 
     * @param id  
+    * @param createRentalClaimRequest  
     * @return RentalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2554,8 +3355,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createRentalClaim(id: kotlin.String) : RentalResponse {
-        val localVarResponse = createRentalClaimWithHttpInfo(id = id)
+    fun createRentalClaim(id: kotlin.String, createRentalClaimRequest: CreateRentalClaimRequest) : RentalResponse {
+        val localVarResponse = createRentalClaimWithHttpInfo(id = id, createRentalClaimRequest = createRentalClaimRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as RentalResponse
@@ -2576,16 +3377,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of the return, or 14 days after the end if it never came back.
     * 
     * @param id  
+    * @param createRentalClaimRequest  
     * @return ApiResponse<RentalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createRentalClaimWithHttpInfo(id: kotlin.String) : ApiResponse<RentalResponse?> {
-        val localVariableConfig = createRentalClaimRequestConfig(id = id)
+    fun createRentalClaimWithHttpInfo(id: kotlin.String, createRentalClaimRequest: CreateRentalClaimRequest) : ApiResponse<RentalResponse?> {
+        val localVariableConfig = createRentalClaimRequestConfig(id = id, createRentalClaimRequest = createRentalClaimRequest)
 
-        return request<Unit, RentalResponse>(
+        return request<CreateRentalClaimRequest, RentalResponse>(
             localVariableConfig
         )
     }
@@ -2594,12 +3396,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createRentalClaim
     *
     * @param id  
+    * @param createRentalClaimRequest  
     * @return RequestConfig
     */
-    fun createRentalClaimRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createRentalClaimRequestConfig(id: kotlin.String, createRentalClaimRequest: CreateRentalClaimRequest) : RequestConfig<CreateRentalClaimRequest> {
+        val localVariableBody = createRentalClaimRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2756,6 +3560,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param id  
     * @param extensionId  
+    * @param createRentalExtensionDecideRequest  
     * @return CreateRentalExtensionDecideResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2765,8 +3570,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createRentalExtensionDecide(id: kotlin.String, extensionId: kotlin.String) : CreateRentalExtensionDecideResponse {
-        val localVarResponse = createRentalExtensionDecideWithHttpInfo(id = id, extensionId = extensionId)
+    fun createRentalExtensionDecide(id: kotlin.String, extensionId: kotlin.String, createRentalExtensionDecideRequest: CreateRentalExtensionDecideRequest) : CreateRentalExtensionDecideResponse {
+        val localVarResponse = createRentalExtensionDecideWithHttpInfo(id = id, extensionId = extensionId, createRentalExtensionDecideRequest = createRentalExtensionDecideRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateRentalExtensionDecideResponse
@@ -2788,16 +3593,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param id  
     * @param extensionId  
+    * @param createRentalExtensionDecideRequest  
     * @return ApiResponse<CreateRentalExtensionDecideResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createRentalExtensionDecideWithHttpInfo(id: kotlin.String, extensionId: kotlin.String) : ApiResponse<CreateRentalExtensionDecideResponse?> {
-        val localVariableConfig = createRentalExtensionDecideRequestConfig(id = id, extensionId = extensionId)
+    fun createRentalExtensionDecideWithHttpInfo(id: kotlin.String, extensionId: kotlin.String, createRentalExtensionDecideRequest: CreateRentalExtensionDecideRequest) : ApiResponse<CreateRentalExtensionDecideResponse?> {
+        val localVariableConfig = createRentalExtensionDecideRequestConfig(id = id, extensionId = extensionId, createRentalExtensionDecideRequest = createRentalExtensionDecideRequest)
 
-        return request<Unit, CreateRentalExtensionDecideResponse>(
+        return request<CreateRentalExtensionDecideRequest, CreateRentalExtensionDecideResponse>(
             localVariableConfig
         )
     }
@@ -2807,12 +3613,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param id  
     * @param extensionId  
+    * @param createRentalExtensionDecideRequest  
     * @return RequestConfig
     */
-    fun createRentalExtensionDecideRequestConfig(id: kotlin.String, extensionId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createRentalExtensionDecideRequestConfig(id: kotlin.String, extensionId: kotlin.String, createRentalExtensionDecideRequest: CreateRentalExtensionDecideRequest) : RequestConfig<CreateRentalExtensionDecideRequest> {
+        val localVariableBody = createRentalExtensionDecideRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2828,6 +3636,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Record the return inspection: the checklist, photos, and optionally release the deposit.
     * 
     * @param id  
+    * @param createRentalInspectRequest  (optional)
     * @return RentalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2837,8 +3646,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createRentalInspect(id: kotlin.String) : RentalResponse {
-        val localVarResponse = createRentalInspectWithHttpInfo(id = id)
+    fun createRentalInspect(id: kotlin.String, createRentalInspectRequest: CreateRentalInspectRequest? = null) : RentalResponse {
+        val localVarResponse = createRentalInspectWithHttpInfo(id = id, createRentalInspectRequest = createRentalInspectRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as RentalResponse
@@ -2859,16 +3668,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Record the return inspection: the checklist, photos, and optionally release the deposit.
     * 
     * @param id  
+    * @param createRentalInspectRequest  (optional)
     * @return ApiResponse<RentalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createRentalInspectWithHttpInfo(id: kotlin.String) : ApiResponse<RentalResponse?> {
-        val localVariableConfig = createRentalInspectRequestConfig(id = id)
+    fun createRentalInspectWithHttpInfo(id: kotlin.String, createRentalInspectRequest: CreateRentalInspectRequest? = null) : ApiResponse<RentalResponse?> {
+        val localVariableConfig = createRentalInspectRequestConfig(id = id, createRentalInspectRequest = createRentalInspectRequest)
 
-        return request<Unit, RentalResponse>(
+        return request<CreateRentalInspectRequest, RentalResponse>(
             localVariableConfig
         )
     }
@@ -2877,12 +3687,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createRentalInspect
     *
     * @param id  
+    * @param createRentalInspectRequest  (optional)
     * @return RequestConfig
     */
-    fun createRentalInspectRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createRentalInspectRequestConfig(id: kotlin.String, createRentalInspectRequest: CreateRentalInspectRequest? = null) : RequestConfig<CreateRentalInspectRequest> {
+        val localVariableBody = createRentalInspectRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3178,6 +3990,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
     * 
     * @param id  
+    * @param createRentalShippedRequest  (optional)
     * @return RentalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3187,8 +4000,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createRentalShipped(id: kotlin.String) : RentalResponse {
-        val localVarResponse = createRentalShippedWithHttpInfo(id = id)
+    fun createRentalShipped(id: kotlin.String, createRentalShippedRequest: CreateRentalShippedRequest? = null) : RentalResponse {
+        val localVarResponse = createRentalShippedWithHttpInfo(id = id, createRentalShippedRequest = createRentalShippedRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as RentalResponse
@@ -3209,16 +4022,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
     * 
     * @param id  
+    * @param createRentalShippedRequest  (optional)
     * @return ApiResponse<RentalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createRentalShippedWithHttpInfo(id: kotlin.String) : ApiResponse<RentalResponse?> {
-        val localVariableConfig = createRentalShippedRequestConfig(id = id)
+    fun createRentalShippedWithHttpInfo(id: kotlin.String, createRentalShippedRequest: CreateRentalShippedRequest? = null) : ApiResponse<RentalResponse?> {
+        val localVariableConfig = createRentalShippedRequestConfig(id = id, createRentalShippedRequest = createRentalShippedRequest)
 
-        return request<Unit, RentalResponse>(
+        return request<CreateRentalShippedRequest, RentalResponse>(
             localVariableConfig
         )
     }
@@ -3227,12 +4041,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation createRentalShipped
     *
     * @param id  
+    * @param createRentalShippedRequest  (optional)
     * @return RequestConfig
     */
-    fun createRentalShippedRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createRentalShippedRequestConfig(id: kotlin.String, createRentalShippedRequest: CreateRentalShippedRequest? = null) : RequestConfig<CreateRentalShippedRequest> {
+        val localVariableBody = createRentalShippedRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3245,8 +4061,89 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+    * 
+    * @param agentId  (optional)
+    * @param timeoutMs  (optional)
+    * @return GetDeviceScaleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getDeviceScale(agentId: java.util.UUID? = null, timeoutMs: kotlin.Int? = null) : GetDeviceScaleResponse {
+        val localVarResponse = getDeviceScaleWithHttpInfo(agentId = agentId, timeoutMs = timeoutMs)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDeviceScaleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+    * 
+    * @param agentId  (optional)
+    * @param timeoutMs  (optional)
+    * @return ApiResponse<GetDeviceScaleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getDeviceScaleWithHttpInfo(agentId: java.util.UUID? = null, timeoutMs: kotlin.Int? = null) : ApiResponse<GetDeviceScaleResponse?> {
+        val localVariableConfig = getDeviceScaleRequestConfig(agentId = agentId, timeoutMs = timeoutMs)
+
+        return request<Unit, GetDeviceScaleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getDeviceScale
+    *
+    * @param agentId  (optional)
+    * @param timeoutMs  (optional)
+    * @return RequestConfig
+    */
+    fun getDeviceScaleRequestConfig(agentId: java.util.UUID? = null, timeoutMs: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (agentId != null) {
+                    put("agentId", listOf(agentId.toString()))
+                }
+                if (timeoutMs != null) {
+                    put("timeoutMs", listOf(timeoutMs.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/devices/scale",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Get one order, with its sale price, fees, SKU and line items.
-    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
     * @param id  
     * @return GetOrderResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -3277,7 +4174,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
 
     /**
     * Get one order, with its sale price, fees, SKU and line items.
-    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
     * @param id  
     * @return ApiResponse<GetOrderResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -3378,6 +4275,76 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/orders/{id}/cancel-eligibility".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The buyer&#39;s cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+    * 
+    * @param id  
+    * @return GetOrderCancelRequestResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getOrderCancelRequest(id: java.util.UUID) : GetOrderCancelRequestResponse {
+        val localVarResponse = getOrderCancelRequestWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetOrderCancelRequestResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The buyer&#39;s cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+    * 
+    * @param id  
+    * @return ApiResponse<GetOrderCancelRequestResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getOrderCancelRequestWithHttpInfo(id: java.util.UUID) : ApiResponse<GetOrderCancelRequestResponse?> {
+        val localVariableConfig = getOrderCancelRequestRequestConfig(id = id)
+
+        return request<Unit, GetOrderCancelRequestResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getOrderCancelRequest
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getOrderCancelRequestRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/orders/{id}/cancel-request".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -3629,7 +4596,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getOrderLabelPrint(id: java.util.UUID, size: PropertySize_getOrderLabelPrint?, flip: Flip_getOrderLabelPrint?, parcelId: java.util.UUID?) : java.io.File {
+    fun getOrderLabelPrint(id: java.util.UUID, size: PropertySize_getOrderLabelPrint? = null, flip: Flip_getOrderLabelPrint? = null, parcelId: java.util.UUID? = null) : java.io.File {
         val localVarResponse = getOrderLabelPrintWithHttpInfo(id = id, size = size, flip = flip, parcelId = parcelId)
 
         return when (localVarResponse.responseType) {
@@ -3660,7 +4627,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getOrderLabelPrintWithHttpInfo(id: java.util.UUID, size: PropertySize_getOrderLabelPrint?, flip: Flip_getOrderLabelPrint?, parcelId: java.util.UUID?) : ApiResponse<java.io.File?> {
+    fun getOrderLabelPrintWithHttpInfo(id: java.util.UUID, size: PropertySize_getOrderLabelPrint? = null, flip: Flip_getOrderLabelPrint? = null, parcelId: java.util.UUID? = null) : ApiResponse<java.io.File?> {
         val localVariableConfig = getOrderLabelPrintRequestConfig(id = id, size = size, flip = flip, parcelId = parcelId)
 
         return request<Unit, java.io.File>(
@@ -3677,7 +4644,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param parcelId A specific parcel&#39;s label; default the order&#39;s primary. (optional)
     * @return RequestConfig
     */
-    fun getOrderLabelPrintRequestConfig(id: java.util.UUID, size: PropertySize_getOrderLabelPrint?, flip: Flip_getOrderLabelPrint?, parcelId: java.util.UUID?) : RequestConfig<Unit> {
+    fun getOrderLabelPrintRequestConfig(id: java.util.UUID, size: PropertySize_getOrderLabelPrint? = null, flip: Flip_getOrderLabelPrint? = null, parcelId: java.util.UUID? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -3837,6 +4804,102 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/orders/{id}/packing-slip".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter format
+     */
+     enum class Format_getOrderPickList(val value: kotlin.String) {
+         @Json(name = "json") JSON("json"),
+         @Json(name = "pdf") PDF("pdf"),
+         ;
+     }
+
+    /**
+    * The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format&#x3D;pdf for the printable list.
+    * 
+    * @param orderIds  (optional)
+    * @param format  (optional)
+    * @param storefrontId  (optional)
+    * @return GetOrderPickListResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getOrderPickList(orderIds: kotlin.String? = null, format: Format_getOrderPickList? = null, storefrontId: java.util.UUID? = null) : GetOrderPickListResponse {
+        val localVarResponse = getOrderPickListWithHttpInfo(orderIds = orderIds, format = format, storefrontId = storefrontId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetOrderPickListResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format&#x3D;pdf for the printable list.
+    * 
+    * @param orderIds  (optional)
+    * @param format  (optional)
+    * @param storefrontId  (optional)
+    * @return ApiResponse<GetOrderPickListResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getOrderPickListWithHttpInfo(orderIds: kotlin.String? = null, format: Format_getOrderPickList? = null, storefrontId: java.util.UUID? = null) : ApiResponse<GetOrderPickListResponse?> {
+        val localVariableConfig = getOrderPickListRequestConfig(orderIds = orderIds, format = format, storefrontId = storefrontId)
+
+        return request<Unit, GetOrderPickListResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getOrderPickList
+    *
+    * @param orderIds  (optional)
+    * @param format  (optional)
+    * @param storefrontId  (optional)
+    * @return RequestConfig
+    */
+    fun getOrderPickListRequestConfig(orderIds: kotlin.String? = null, format: Format_getOrderPickList? = null, storefrontId: java.util.UUID? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (orderIds != null) {
+                    put("orderIds", listOf(orderIds.toString()))
+                }
+                if (format != null) {
+                    put("format", listOf(format.toString()))
+                }
+                if (storefrontId != null) {
+                    put("storefrontId", listOf(storefrontId.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/orders/pick-list",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -4404,6 +5467,76 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * One ship-together group. 404 once a member shipped or was cancelled.
+    * 
+    * @param key The group key from GET /v1/orders/ship-groups (a-… or b-…). 
+    * @return GetOrderShipGroupResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getOrderShipGroup(key: kotlin.String) : GetOrderShipGroupResponse {
+        val localVarResponse = getOrderShipGroupWithHttpInfo(key = key)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetOrderShipGroupResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One ship-together group. 404 once a member shipped or was cancelled.
+    * 
+    * @param key The group key from GET /v1/orders/ship-groups (a-… or b-…). 
+    * @return ApiResponse<GetOrderShipGroupResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getOrderShipGroupWithHttpInfo(key: kotlin.String) : ApiResponse<GetOrderShipGroupResponse?> {
+        val localVariableConfig = getOrderShipGroupRequestConfig(key = key)
+
+        return request<Unit, GetOrderShipGroupResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getOrderShipGroup
+    *
+    * @param key The group key from GET /v1/orders/ship-groups (a-… or b-…). 
+    * @return RequestConfig
+    */
+    fun getOrderShipGroupRequestConfig(key: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/orders/ship-groups/{key}".replace("{"+"key"+"}", "$key"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * List the parcels an order shipped in.
     * An order can ship in more than one box: eBay allows a second label, Poshmark sells up to ten additional ones, and a bundle can need two. The order record carries only the PRIMARY parcel, so this is the only place the rest are visible. totalLabelCostCents sums every non-voided parcel — reading label cost off the order understates a multi-parcel order by a whole label.
     * @param id  
@@ -4467,6 +5600,146 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/orders/{id}/shipments".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Insurance, signature and customs starting values for a Crossly Shipping label.
+    * The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+    * @param id  
+    * @return GetOrderShippingProtectionResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getOrderShippingProtection(id: java.util.UUID) : GetOrderShippingProtectionResponse {
+        val localVarResponse = getOrderShippingProtectionWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetOrderShippingProtectionResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Insurance, signature and customs starting values for a Crossly Shipping label.
+    * The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+    * @param id  
+    * @return ApiResponse<GetOrderShippingProtectionResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getOrderShippingProtectionWithHttpInfo(id: java.util.UUID) : ApiResponse<GetOrderShippingProtectionResponse?> {
+        val localVariableConfig = getOrderShippingProtectionRequestConfig(id = id)
+
+        return request<Unit, GetOrderShippingProtectionResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getOrderShippingProtection
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getOrderShippingProtectionRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/orders/{id}/shipping-protection".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+    * 
+    * @param id  
+    * @return GetOrderSuggestedParcelResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getOrderSuggestedParcel(id: java.util.UUID) : GetOrderSuggestedParcelResponse {
+        val localVarResponse = getOrderSuggestedParcelWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetOrderSuggestedParcelResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+    * 
+    * @param id  
+    * @return ApiResponse<GetOrderSuggestedParcelResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getOrderSuggestedParcelWithHttpInfo(id: java.util.UUID) : ApiResponse<GetOrderSuggestedParcelResponse?> {
+        val localVariableConfig = getOrderSuggestedParcelRequestConfig(id = id)
+
+        return request<Unit, GetOrderSuggestedParcelResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getOrderSuggestedParcel
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getOrderSuggestedParcelRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/orders/{id}/suggested-parcel".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -4686,6 +5959,9 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
     * 
+    * @param from  
+    * @param to  
+    * @param platformListingId  (optional)
     * @return GetRentalCalendarResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4695,8 +5971,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getRentalCalendar() : GetRentalCalendarResponse {
-        val localVarResponse = getRentalCalendarWithHttpInfo()
+    fun getRentalCalendar(from: kotlin.String, to: kotlin.String, platformListingId: kotlin.String? = null) : GetRentalCalendarResponse {
+        val localVarResponse = getRentalCalendarWithHttpInfo(from = from, to = to, platformListingId = platformListingId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetRentalCalendarResponse
@@ -4716,14 +5992,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
     * 
+    * @param from  
+    * @param to  
+    * @param platformListingId  (optional)
     * @return ApiResponse<GetRentalCalendarResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getRentalCalendarWithHttpInfo() : ApiResponse<GetRentalCalendarResponse?> {
-        val localVariableConfig = getRentalCalendarRequestConfig()
+    fun getRentalCalendarWithHttpInfo(from: kotlin.String, to: kotlin.String, platformListingId: kotlin.String? = null) : ApiResponse<GetRentalCalendarResponse?> {
+        val localVariableConfig = getRentalCalendarRequestConfig(from = from, to = to, platformListingId = platformListingId)
 
         return request<Unit, GetRentalCalendarResponse>(
             localVariableConfig
@@ -4733,9 +6012,89 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation getRentalCalendar
     *
+    * @param from  
+    * @param to  
+    * @param platformListingId  (optional)
     * @return RequestConfig
     */
-    fun getRentalCalendarRequestConfig() : RequestConfig<Unit> {
+    fun getRentalCalendarRequestConfig(from: kotlin.String, to: kotlin.String, platformListingId: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("from", listOf(from.toString()))
+                put("to", listOf(to.toString()))
+                if (platformListingId != null) {
+                    put("platformListingId", listOf(platformListingId.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/rentals/calendar",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+    * 
+    * @param inventoryItemId  
+    * @return GetRentalInventoryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getRentalInventory(inventoryItemId: kotlin.String) : GetRentalInventoryResponse {
+        val localVarResponse = getRentalInventoryWithHttpInfo(inventoryItemId = inventoryItemId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetRentalInventoryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+    * 
+    * @param inventoryItemId  
+    * @return ApiResponse<GetRentalInventoryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getRentalInventoryWithHttpInfo(inventoryItemId: kotlin.String) : ApiResponse<GetRentalInventoryResponse?> {
+        val localVariableConfig = getRentalInventoryRequestConfig(inventoryItemId = inventoryItemId)
+
+        return request<Unit, GetRentalInventoryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getRentalInventory
+    *
+    * @param inventoryItemId  
+    * @return RequestConfig
+    */
+    fun getRentalInventoryRequestConfig(inventoryItemId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -4743,7 +6102,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
 
         return RequestConfig(
             method = RequestMethod.GET,
-            path = "/v1/rentals/calendar",
+            path = "/v1/rentals/inventory/{inventoryItemId}".replace("{"+"inventoryItemId"+"}", "$inventoryItemId"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -4818,8 +6177,19 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listLiveShipments(val value: kotlin.String) {
+         @Json(name = "open") OPEN("open"),
+         @Json(name = "shipped") SHIPPED("shipped"),
+         ;
+     }
+
+    /**
     * Your show boxes: every buyer’s orders from one live show, to ship together.
     * 
+    * @param streamId  (optional)
+    * @param status  (optional)
     * @return ListLiveShipmentsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4829,8 +6199,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listLiveShipments() : ListLiveShipmentsResponse {
-        val localVarResponse = listLiveShipmentsWithHttpInfo()
+    fun listLiveShipments(streamId: kotlin.String? = null, status: Status_listLiveShipments? = null) : ListLiveShipmentsResponse {
+        val localVarResponse = listLiveShipmentsWithHttpInfo(streamId = streamId, status = status)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListLiveShipmentsResponse
@@ -4850,14 +6220,16 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Your show boxes: every buyer’s orders from one live show, to ship together.
     * 
+    * @param streamId  (optional)
+    * @param status  (optional)
     * @return ApiResponse<ListLiveShipmentsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listLiveShipmentsWithHttpInfo() : ApiResponse<ListLiveShipmentsResponse?> {
-        val localVariableConfig = listLiveShipmentsRequestConfig()
+    fun listLiveShipmentsWithHttpInfo(streamId: kotlin.String? = null, status: Status_listLiveShipments? = null) : ApiResponse<ListLiveShipmentsResponse?> {
+        val localVariableConfig = listLiveShipmentsRequestConfig(streamId = streamId, status = status)
 
         return request<Unit, ListLiveShipmentsResponse>(
             localVariableConfig
@@ -4867,9 +6239,89 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation listLiveShipments
     *
+    * @param streamId  (optional)
+    * @param status  (optional)
     * @return RequestConfig
     */
-    fun listLiveShipmentsRequestConfig() : RequestConfig<Unit> {
+    fun listLiveShipmentsRequestConfig(streamId: kotlin.String? = null, status: Status_listLiveShipments? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (streamId != null) {
+                    put("streamId", listOf(streamId.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/live-shipments",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+    * 
+    * @param id  
+    * @return ListLiveStreamVaultFulfilmentResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listLiveStreamVaultFulfilment(id: kotlin.String) : ListLiveStreamVaultFulfilmentResponse {
+        val localVarResponse = listLiveStreamVaultFulfilmentWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListLiveStreamVaultFulfilmentResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+    * 
+    * @param id  
+    * @return ApiResponse<ListLiveStreamVaultFulfilmentResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listLiveStreamVaultFulfilmentWithHttpInfo(id: kotlin.String) : ApiResponse<ListLiveStreamVaultFulfilmentResponse?> {
+        val localVariableConfig = listLiveStreamVaultFulfilmentRequestConfig(id = id)
+
+        return request<Unit, ListLiveStreamVaultFulfilmentResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listLiveStreamVaultFulfilment
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun listLiveStreamVaultFulfilmentRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -4877,7 +6329,74 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
 
         return RequestConfig(
             method = RequestMethod.GET,
-            path = "/v1/live-shipments",
+            path = "/v1/live-streams/{id}/vault-fulfilment".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Buyer cancel requests still waiting on you, newest first.
+    * 
+    * @return ListOrderCancelRequestsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listOrderCancelRequests() : ListOrderCancelRequestsResponse {
+        val localVarResponse = listOrderCancelRequestsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListOrderCancelRequestsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Buyer cancel requests still waiting on you, newest first.
+    * 
+    * @return ApiResponse<ListOrderCancelRequestsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listOrderCancelRequestsWithHttpInfo() : ApiResponse<ListOrderCancelRequestsResponse?> {
+        val localVariableConfig = listOrderCancelRequestsRequestConfig()
+
+        return request<Unit, ListOrderCancelRequestsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listOrderCancelRequests
+    *
+    * @return RequestConfig
+    */
+    fun listOrderCancelRequestsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/orders/cancel-requests",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -5156,6 +6675,73 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+    * 
+    * @return ListOrderShipGroupsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listOrderShipGroups() : ListOrderShipGroupsResponse {
+        val localVarResponse = listOrderShipGroupsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListOrderShipGroupsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+    * 
+    * @return ApiResponse<ListOrderShipGroupsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listOrderShipGroupsWithHttpInfo() : ApiResponse<ListOrderShipGroupsResponse?> {
+        val localVariableConfig = listOrderShipGroupsRequestConfig()
+
+        return request<Unit, ListOrderShipGroupsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listOrderShipGroups
+    *
+    * @return RequestConfig
+    */
+    fun listOrderShipGroupsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/orders/ship-groups",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * List the identified units that shipped on an order.
     * The dispute-time read: what physically went out. An empty list means no identity was recorded, which is not the same as the order having no units.
     * @param id  
@@ -5260,7 +6846,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
 
     /**
     * List orders, each with its sale price, fees, SKU and line items.
-    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
     * @param page  (optional, default to 1)
     * @param limit  (optional, default to 25)
     * @param status  (optional)
@@ -5268,7 +6854,9 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param channel Only orders sold through this business channel (e.g. wholesale). (optional)
     * @param details pending &#x3D; only orders whose sale details (price, buyer) have not loaded yet. (optional)
     * @param unlinked 1 or true &#x3D; only orders whose sale is not linked to any listing (an orphan sale). (optional)
+    * @param orderNumber Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). (optional)
     * @param updatedSince Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. (optional)
+    * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
     * @return ListOrdersResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5278,8 +6866,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listOrders(page: kotlin.Int?, limit: kotlin.Int?, status: kotlin.String?, platform: kotlin.String?, channel: Channel_listOrders?, details: Details_listOrders?, unlinked: Unlinked_listOrders?, updatedSince: java.time.OffsetDateTime?) : ListOrdersResponse {
-        val localVarResponse = listOrdersWithHttpInfo(page = page, limit = limit, status = status, platform = platform, channel = channel, details = details, unlinked = unlinked, updatedSince = updatedSince)
+    fun listOrders(page: kotlin.Int? = null, limit: kotlin.Int? = null, status: kotlin.String? = null, platform: kotlin.String? = null, channel: Channel_listOrders? = null, details: Details_listOrders? = null, unlinked: Unlinked_listOrders? = null, orderNumber: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, assignee: kotlin.String? = null) : ListOrdersResponse {
+        val localVarResponse = listOrdersWithHttpInfo(page = page, limit = limit, status = status, platform = platform, channel = channel, details = details, unlinked = unlinked, orderNumber = orderNumber, updatedSince = updatedSince, assignee = assignee)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListOrdersResponse
@@ -5298,7 +6886,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
 
     /**
     * List orders, each with its sale price, fees, SKU and line items.
-    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
     * @param page  (optional, default to 1)
     * @param limit  (optional, default to 25)
     * @param status  (optional)
@@ -5306,15 +6894,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param channel Only orders sold through this business channel (e.g. wholesale). (optional)
     * @param details pending &#x3D; only orders whose sale details (price, buyer) have not loaded yet. (optional)
     * @param unlinked 1 or true &#x3D; only orders whose sale is not linked to any listing (an orphan sale). (optional)
+    * @param orderNumber Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). (optional)
     * @param updatedSince Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. (optional)
+    * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
     * @return ApiResponse<ListOrdersResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listOrdersWithHttpInfo(page: kotlin.Int?, limit: kotlin.Int?, status: kotlin.String?, platform: kotlin.String?, channel: Channel_listOrders?, details: Details_listOrders?, unlinked: Unlinked_listOrders?, updatedSince: java.time.OffsetDateTime?) : ApiResponse<ListOrdersResponse?> {
-        val localVariableConfig = listOrdersRequestConfig(page = page, limit = limit, status = status, platform = platform, channel = channel, details = details, unlinked = unlinked, updatedSince = updatedSince)
+    fun listOrdersWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null, status: kotlin.String? = null, platform: kotlin.String? = null, channel: Channel_listOrders? = null, details: Details_listOrders? = null, unlinked: Unlinked_listOrders? = null, orderNumber: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, assignee: kotlin.String? = null) : ApiResponse<ListOrdersResponse?> {
+        val localVariableConfig = listOrdersRequestConfig(page = page, limit = limit, status = status, platform = platform, channel = channel, details = details, unlinked = unlinked, orderNumber = orderNumber, updatedSince = updatedSince, assignee = assignee)
 
         return request<Unit, ListOrdersResponse>(
             localVariableConfig
@@ -5331,10 +6921,12 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param channel Only orders sold through this business channel (e.g. wholesale). (optional)
     * @param details pending &#x3D; only orders whose sale details (price, buyer) have not loaded yet. (optional)
     * @param unlinked 1 or true &#x3D; only orders whose sale is not linked to any listing (an orphan sale). (optional)
+    * @param orderNumber Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). (optional)
     * @param updatedSince Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. (optional)
+    * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
     * @return RequestConfig
     */
-    fun listOrdersRequestConfig(page: kotlin.Int?, limit: kotlin.Int?, status: kotlin.String?, platform: kotlin.String?, channel: Channel_listOrders?, details: Details_listOrders?, unlinked: Unlinked_listOrders?, updatedSince: java.time.OffsetDateTime?) : RequestConfig<Unit> {
+    fun listOrdersRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null, status: kotlin.String? = null, platform: kotlin.String? = null, channel: Channel_listOrders? = null, details: Details_listOrders? = null, unlinked: Unlinked_listOrders? = null, orderNumber: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, assignee: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -5359,8 +6951,14 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
                 if (unlinked != null) {
                     put("unlinked", listOf(unlinked.toString()))
                 }
+                if (orderNumber != null) {
+                    put("orderNumber", listOf(orderNumber.toString()))
+                }
                 if (updatedSince != null) {
                     put("updatedSince", listOf(parseDateToQueryString(updatedSince)))
+                }
+                if (assignee != null) {
+                    put("assignee", listOf(assignee.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -5376,8 +6974,26 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+     * enum for parameter view
+     */
+     enum class View_listRentalHistory(val value: kotlin.String) {
+         @Json(name = "active") ACTIVE("active"),
+         @Json(name = "all") ALL("all"),
+         @Json(name = "history") HISTORY("history"),
+         ;
+     }
+
+    /**
     * Active rentals and history, filtered by view, status, dates, item or a search.
     * 
+    * @param view  (optional)
+    * @param status  (optional)
+    * @param q  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param platformListingId  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return ListRentalHistoryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5387,8 +7003,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listRentalHistory() : ListRentalHistoryResponse {
-        val localVarResponse = listRentalHistoryWithHttpInfo()
+    fun listRentalHistory(view: View_listRentalHistory? = null, status: kotlin.collections.List<kotlin.String>? = null, q: kotlin.String? = null, from: kotlin.String? = null, to: kotlin.String? = null, platformListingId: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ListRentalHistoryResponse {
+        val localVarResponse = listRentalHistoryWithHttpInfo(view = view, status = status, q = q, from = from, to = to, platformListingId = platformListingId, limit = limit, offset = offset)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListRentalHistoryResponse
@@ -5408,14 +7024,22 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Active rentals and history, filtered by view, status, dates, item or a search.
     * 
+    * @param view  (optional)
+    * @param status  (optional)
+    * @param q  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param platformListingId  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return ApiResponse<ListRentalHistoryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listRentalHistoryWithHttpInfo() : ApiResponse<ListRentalHistoryResponse?> {
-        val localVariableConfig = listRentalHistoryRequestConfig()
+    fun listRentalHistoryWithHttpInfo(view: View_listRentalHistory? = null, status: kotlin.collections.List<kotlin.String>? = null, q: kotlin.String? = null, from: kotlin.String? = null, to: kotlin.String? = null, platformListingId: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ApiResponse<ListRentalHistoryResponse?> {
+        val localVariableConfig = listRentalHistoryRequestConfig(view = view, status = status, q = q, from = from, to = to, platformListingId = platformListingId, limit = limit, offset = offset)
 
         return request<Unit, ListRentalHistoryResponse>(
             localVariableConfig
@@ -5425,11 +7049,45 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation listRentalHistory
     *
+    * @param view  (optional)
+    * @param status  (optional)
+    * @param q  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param platformListingId  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return RequestConfig
     */
-    fun listRentalHistoryRequestConfig() : RequestConfig<Unit> {
+    fun listRentalHistoryRequestConfig(view: View_listRentalHistory? = null, status: kotlin.collections.List<kotlin.String>? = null, q: kotlin.String? = null, from: kotlin.String? = null, to: kotlin.String? = null, platformListingId: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (view != null) {
+                    put("view", listOf(view.toString()))
+                }
+                if (status != null) {
+                    put("status", toMultiValue(status.toList(), "multi"))
+                }
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (to != null) {
+                    put("to", listOf(to.toString()))
+                }
+                if (platformListingId != null) {
+                    put("platformListingId", listOf(platformListingId.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (offset != null) {
+                    put("offset", listOf(offset.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -5513,6 +7171,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Update order (status, notes, tracking).
     * 
     * @param id  
+    * @param updateOrderRequest  
     * @return UpdateOrderResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5522,8 +7181,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateOrder(id: java.util.UUID) : UpdateOrderResponse {
-        val localVarResponse = updateOrderWithHttpInfo(id = id)
+    fun updateOrder(id: java.util.UUID, updateOrderRequest: UpdateOrderRequest) : UpdateOrderResponse {
+        val localVarResponse = updateOrderWithHttpInfo(id = id, updateOrderRequest = updateOrderRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateOrderResponse
@@ -5544,16 +7203,17 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Update order (status, notes, tracking).
     * 
     * @param id  
+    * @param updateOrderRequest  
     * @return ApiResponse<UpdateOrderResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateOrderWithHttpInfo(id: java.util.UUID) : ApiResponse<UpdateOrderResponse?> {
-        val localVariableConfig = updateOrderRequestConfig(id = id)
+    fun updateOrderWithHttpInfo(id: java.util.UUID, updateOrderRequest: UpdateOrderRequest) : ApiResponse<UpdateOrderResponse?> {
+        val localVariableConfig = updateOrderRequestConfig(id = id, updateOrderRequest = updateOrderRequest)
 
-        return request<Unit, UpdateOrderResponse>(
+        return request<UpdateOrderRequest, UpdateOrderResponse>(
             localVariableConfig
         )
     }
@@ -5562,9 +7222,78 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * To obtain the request config of the operation updateOrder
     *
     * @param id  
+    * @param updateOrderRequest  
     * @return RequestConfig
     */
-    fun updateOrderRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+    fun updateOrderRequestConfig(id: java.util.UUID, updateOrderRequest: UpdateOrderRequest) : RequestConfig<UpdateOrderRequest> {
+        val localVariableBody = updateOrderRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/orders/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Assign many orders to a teammate, round robin across several, or unassign them (null).
+    * 
+    * @return UpdateOrderAssigneeResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateOrderAssignee() : UpdateOrderAssigneeResponse {
+        val localVarResponse = updateOrderAssigneeWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateOrderAssigneeResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Assign many orders to a teammate, round robin across several, or unassign them (null).
+    * 
+    * @return ApiResponse<UpdateOrderAssigneeResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateOrderAssigneeWithHttpInfo() : ApiResponse<UpdateOrderAssigneeResponse?> {
+        val localVariableConfig = updateOrderAssigneeRequestConfig()
+
+        return request<Unit, UpdateOrderAssigneeResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateOrderAssignee
+    *
+    * @return RequestConfig
+    */
+    fun updateOrderAssigneeRequestConfig() : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -5572,7 +7301,77 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
 
         return RequestConfig(
             method = RequestMethod.PATCH,
-            path = "/v1/orders/{id}".replace("{"+"id"+"}", "$id"),
+            path = "/v1/orders/assignee",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Assign one order to a teammate, or unassign it (null).
+    * 
+    * @param id  
+    * @return UpdateOrderAssigneeByIdResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateOrderAssigneeById(id: kotlin.String) : UpdateOrderAssigneeByIdResponse {
+        val localVarResponse = updateOrderAssigneeByIdWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateOrderAssigneeByIdResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Assign one order to a teammate, or unassign it (null).
+    * 
+    * @param id  
+    * @return ApiResponse<UpdateOrderAssigneeByIdResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateOrderAssigneeByIdWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateOrderAssigneeByIdResponse?> {
+        val localVariableConfig = updateOrderAssigneeByIdRequestConfig(id = id)
+
+        return request<Unit, UpdateOrderAssigneeByIdResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateOrderAssigneeById
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun updateOrderAssigneeByIdRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/orders/{id}/assignee".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

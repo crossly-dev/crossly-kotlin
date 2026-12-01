@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -63,12 +63,14 @@ data class ListDetectedEventEventsItemActions (
     /**
      * 
      *
-     * Values: IGNORE,RELIST,CANCEL_ORDER,ASK,RECORD_SALE,VOID_SALE,RECORD_EVENT,LINK_TO_ITEM,UNLINK_ITEM,IMPORT_AS_ITEM,CREATE_STUB,ATTACH_HISTORY_ONLY,DECREMENT_STOCK,RESTORE_STOCK,SET_STOCK,OVERSELL_ALERT,SYNC_SIBLING_QTY,DELIST_SIBLINGS,END_SIBLINGS,RELIST_SIBLINGS,UPDATE_SIBLINGS,END_THIS_LISTING,APPLY_REMOTE_CHANGE,REVERT_REMOTE_CHANGE,MARK_ENDED,RECORD_PLATFORM_CHANGE,SHARE,APPLY_ORDER_EVENT,ACCEPT_CANCEL_REQUEST,DECLINE_CANCEL_REQUEST,MARK_SHIPPED,MARK_DELIVERED,RECORD_REFUND,RESTOCK_ON_RETURN,TRACK_WITH_CROSSLY,ACCEPT_OFFER,DECLINE_OFFER,COUNTER_OFFER,SEND_OFFER_TO_LIKERS,REPLY,AUTO_REPLY_VACATION,LEAVE_FEEDBACK,AWAIT_CONFIRMATION,FIRE_AUTOMATION,OUTBOUND_WEBHOOK,NOTIFY,CONFIRM_JOB,LOG_ONLY
+     * Values: SHARE,RELIST,IGNORE,CANCEL_ORDER,NOTIFY,ASK,RECORD_SALE,VOID_SALE,RECORD_EVENT,LINK_TO_ITEM,UNLINK_ITEM,IMPORT_AS_ITEM,CREATE_STUB,ATTACH_HISTORY_ONLY,DECREMENT_STOCK,RESTORE_STOCK,SET_STOCK,OVERSELL_ALERT,SYNC_SIBLING_QTY,DELIST_SIBLINGS,END_SIBLINGS,RELIST_SIBLINGS,UPDATE_SIBLINGS,END_THIS_LISTING,APPLY_REMOTE_CHANGE,REVERT_REMOTE_CHANGE,MARK_ENDED,RECORD_PLATFORM_CHANGE,APPLY_ORDER_EVENT,ACCEPT_CANCEL_REQUEST,DECLINE_CANCEL_REQUEST,MARK_SHIPPED,MARK_DELIVERED,RECORD_REFUND,RESTOCK_ON_RETURN,TRACK_WITH_CROSSLY,ACCEPT_OFFER,DECLINE_OFFER,COUNTER_OFFER,SEND_OFFER_TO_LIKERS,REPLY,AUTO_REPLY_VACATION,LEAVE_FEEDBACK,AWAIT_CONFIRMATION,FIRE_AUTOMATION,OUTBOUND_WEBHOOK,CONFIRM_JOB,LOG_ONLY
      */
     enum class Type(val value: kotlin.String) {
-        @Json(name = "ignore") IGNORE("ignore"),
+        @Json(name = "share") SHARE("share"),
         @Json(name = "relist") RELIST("relist"),
+        @Json(name = "ignore") IGNORE("ignore"),
         @Json(name = "cancel_order") CANCEL_ORDER("cancel_order"),
+        @Json(name = "notify") NOTIFY("notify"),
         @Json(name = "ask") ASK("ask"),
         @Json(name = "record_sale") RECORD_SALE("record_sale"),
         @Json(name = "void_sale") VOID_SALE("void_sale"),
@@ -92,7 +94,6 @@ data class ListDetectedEventEventsItemActions (
         @Json(name = "revert_remote_change") REVERT_REMOTE_CHANGE("revert_remote_change"),
         @Json(name = "mark_ended") MARK_ENDED("mark_ended"),
         @Json(name = "record_platform_change") RECORD_PLATFORM_CHANGE("record_platform_change"),
-        @Json(name = "share") SHARE("share"),
         @Json(name = "apply_order_event") APPLY_ORDER_EVENT("apply_order_event"),
         @Json(name = "accept_cancel_request") ACCEPT_CANCEL_REQUEST("accept_cancel_request"),
         @Json(name = "decline_cancel_request") DECLINE_CANCEL_REQUEST("decline_cancel_request"),
@@ -111,7 +112,6 @@ data class ListDetectedEventEventsItemActions (
         @Json(name = "await_confirmation") AWAIT_CONFIRMATION("await_confirmation"),
         @Json(name = "fire_automation") FIRE_AUTOMATION("fire_automation"),
         @Json(name = "outbound_webhook") OUTBOUND_WEBHOOK("outbound_webhook"),
-        @Json(name = "notify") NOTIFY("notify"),
         @Json(name = "confirm_job") CONFIRM_JOB("confirm_job"),
         @Json(name = "log_only") LOG_ONLY("log_only");
     }

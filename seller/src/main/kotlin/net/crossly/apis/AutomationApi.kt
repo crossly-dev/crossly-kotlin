@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,20 +22,41 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.common.AutomationResponse
+import net.crossly.models.common.AutomationSharingScheduleResponse
+import net.crossly.models.automation.CreateAutomationPauseRequest
+import net.crossly.models.automation.CreateAutomationRuleImportRequest
 import net.crossly.models.automation.CreateAutomationRuleImportResponse
 import net.crossly.models.automation.CreateAutomationRuleRunNowResponse
+import net.crossly.models.automation.CreateAutomationRuleValidateRecipeRequest
 import net.crossly.models.automation.CreateAutomationRuleValidateRecipeResponse
+import net.crossly.models.automation.CreateAutomationSharingScheduleRequest
+import net.crossly.models.automation.CreateAutomationSharingScheduleRunResponse
 import net.crossly.models.common.CreateRepriceEventSkipResponse
+import net.crossly.models.repricing.CreateRepricingAssignmentRequest
+import net.crossly.models.repricing.CreateRepricingAssignmentResponse
+import net.crossly.models.story.DeleteStoryResponse
 import net.crossly.models.common.Error
+import net.crossly.models.automation.GetAutomationActivityOutcomeResponse
+import net.crossly.models.automation.GetAutomationActivityResponse
 import net.crossly.models.automation.GetAutomationCatalogResponse
+import net.crossly.models.automation.GetAutomationGuardrailUsageResponse
 import net.crossly.models.automation.GetAutomationRuleExportByIdResponse
 import net.crossly.models.automation.GetAutomationRuleExportResponse
 import net.crossly.models.automation.GetAutomationRuleResponse
+import net.crossly.models.repricing.GetRepricingStrategyResponse
+import net.crossly.models.automation.ListAutomationActivityEventsResponse
 import net.crossly.models.automation.ListAutomationRulesItem
 import net.crossly.models.automation.ListAutomationRulesResponse
 import net.crossly.models.automation.ListAutomationRunsResponse
+import net.crossly.models.automation.ListAutomationSharingScheduleOptionsResponse
+import net.crossly.models.automation.ListAutomationSharingSchedulesResponse
 import net.crossly.models.common.ListRepriceEventsResponse
+import net.crossly.models.repricing.ListRepricingAssignmentsResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.automation.UpdateAutomationGuardrailRequest
+import net.crossly.models.automation.UpdateAutomationSharingScheduleRequest
+import net.crossly.models.repricing.UpdateRepricingAssignmentRequest
 
 import com.squareup.moshi.Json
 
@@ -58,6 +79,144 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
         val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.baseUrlKey, "https://crossly.net/api")
         }
+    }
+
+    /**
+    * Pause every automation of the store.
+    * Runs still start and queue, but every step that shares, follows, relists, sends offers or changes prices skips with \&quot;Paused\&quot;. &#x60;until&#x60; (ISO time) lifts the pause by itself; without it the pause holds until resumed.
+    * @param createAutomationPauseRequest  (optional)
+    * @return AutomationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAutomationPause(createAutomationPauseRequest: CreateAutomationPauseRequest? = null) : AutomationResponse {
+        val localVarResponse = createAutomationPauseWithHttpInfo(createAutomationPauseRequest = createAutomationPauseRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AutomationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Pause every automation of the store.
+    * Runs still start and queue, but every step that shares, follows, relists, sends offers or changes prices skips with \&quot;Paused\&quot;. &#x60;until&#x60; (ISO time) lifts the pause by itself; without it the pause holds until resumed.
+    * @param createAutomationPauseRequest  (optional)
+    * @return ApiResponse<AutomationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAutomationPauseWithHttpInfo(createAutomationPauseRequest: CreateAutomationPauseRequest? = null) : ApiResponse<AutomationResponse?> {
+        val localVariableConfig = createAutomationPauseRequestConfig(createAutomationPauseRequest = createAutomationPauseRequest)
+
+        return request<CreateAutomationPauseRequest, AutomationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAutomationPause
+    *
+    * @param createAutomationPauseRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createAutomationPauseRequestConfig(createAutomationPauseRequest: CreateAutomationPauseRequest? = null) : RequestConfig<CreateAutomationPauseRequest> {
+        val localVariableBody = createAutomationPauseRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/automation/pause",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Resume the store&#39;s automations.
+    * Lifts the pause.
+    * @return AutomationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAutomationResume() : AutomationResponse {
+        val localVarResponse = createAutomationResumeWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AutomationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Resume the store&#39;s automations.
+    * Lifts the pause.
+    * @return ApiResponse<AutomationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAutomationResumeWithHttpInfo() : ApiResponse<AutomationResponse?> {
+        val localVariableConfig = createAutomationResumeRequestConfig()
+
+        return request<Unit, AutomationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAutomationResume
+    *
+    * @return RequestConfig
+    */
+    fun createAutomationResumeRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/automation/resume",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
     }
 
     /**
@@ -135,6 +294,7 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Import one or more rules from recipe JSON (single or bundle).
     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+    * @param createAutomationRuleImportRequest  
     * @param activate  (optional, default to false)
     * @return CreateAutomationRuleImportResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -146,9 +306,9 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun createAutomationRuleImport(activate: kotlin.Boolean?) : CreateAutomationRuleImportResponse {
+    fun createAutomationRuleImport(createAutomationRuleImportRequest: CreateAutomationRuleImportRequest, activate: kotlin.Boolean? = null) : CreateAutomationRuleImportResponse {
         @Suppress("DEPRECATION")
-        val localVarResponse = createAutomationRuleImportWithHttpInfo(activate = activate)
+        val localVarResponse = createAutomationRuleImportWithHttpInfo(createAutomationRuleImportRequest = createAutomationRuleImportRequest, activate = activate)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAutomationRuleImportResponse
@@ -168,6 +328,7 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Import one or more rules from recipe JSON (single or bundle).
     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+    * @param createAutomationRuleImportRequest  
     * @param activate  (optional, default to false)
     * @return ApiResponse<CreateAutomationRuleImportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -176,11 +337,11 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun createAutomationRuleImportWithHttpInfo(activate: kotlin.Boolean?) : ApiResponse<CreateAutomationRuleImportResponse?> {
+    fun createAutomationRuleImportWithHttpInfo(createAutomationRuleImportRequest: CreateAutomationRuleImportRequest, activate: kotlin.Boolean? = null) : ApiResponse<CreateAutomationRuleImportResponse?> {
         @Suppress("DEPRECATION")
-        val localVariableConfig = createAutomationRuleImportRequestConfig(activate = activate)
+        val localVariableConfig = createAutomationRuleImportRequestConfig(createAutomationRuleImportRequest = createAutomationRuleImportRequest, activate = activate)
 
-        return request<Unit, CreateAutomationRuleImportResponse>(
+        return request<CreateAutomationRuleImportRequest, CreateAutomationRuleImportResponse>(
             localVariableConfig
         )
     }
@@ -188,12 +349,13 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createAutomationRuleImport
     *
+    * @param createAutomationRuleImportRequest  
     * @param activate  (optional, default to false)
     * @return RequestConfig
     */
     @Deprecated(message = "This operation is deprecated.")
-    fun createAutomationRuleImportRequestConfig(activate: kotlin.Boolean?) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAutomationRuleImportRequestConfig(createAutomationRuleImportRequest: CreateAutomationRuleImportRequest, activate: kotlin.Boolean? = null) : RequestConfig<CreateAutomationRuleImportRequest> {
+        val localVariableBody = createAutomationRuleImportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 if (activate != null) {
@@ -201,6 +363,7 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -365,6 +528,7 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Dry-run validate one or more recipes against the live catalog.
     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+    * @param createAutomationRuleValidateRecipeRequest  
     * @return CreateAutomationRuleValidateRecipeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -375,9 +539,9 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun createAutomationRuleValidateRecipe() : CreateAutomationRuleValidateRecipeResponse {
+    fun createAutomationRuleValidateRecipe(createAutomationRuleValidateRecipeRequest: CreateAutomationRuleValidateRecipeRequest) : CreateAutomationRuleValidateRecipeResponse {
         @Suppress("DEPRECATION")
-        val localVarResponse = createAutomationRuleValidateRecipeWithHttpInfo()
+        val localVarResponse = createAutomationRuleValidateRecipeWithHttpInfo(createAutomationRuleValidateRecipeRequest = createAutomationRuleValidateRecipeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAutomationRuleValidateRecipeResponse
@@ -397,6 +561,7 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Dry-run validate one or more recipes against the live catalog.
     * Deprecated: automation rules are workflows now. Use /v1/workflows.
+    * @param createAutomationRuleValidateRecipeRequest  
     * @return ApiResponse<CreateAutomationRuleValidateRecipeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -404,11 +569,11 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun createAutomationRuleValidateRecipeWithHttpInfo() : ApiResponse<CreateAutomationRuleValidateRecipeResponse?> {
+    fun createAutomationRuleValidateRecipeWithHttpInfo(createAutomationRuleValidateRecipeRequest: CreateAutomationRuleValidateRecipeRequest) : ApiResponse<CreateAutomationRuleValidateRecipeResponse?> {
         @Suppress("DEPRECATION")
-        val localVariableConfig = createAutomationRuleValidateRecipeRequestConfig()
+        val localVariableConfig = createAutomationRuleValidateRecipeRequestConfig(createAutomationRuleValidateRecipeRequest = createAutomationRuleValidateRecipeRequest)
 
-        return request<Unit, CreateAutomationRuleValidateRecipeResponse>(
+        return request<CreateAutomationRuleValidateRecipeRequest, CreateAutomationRuleValidateRecipeResponse>(
             localVariableConfig
         )
     }
@@ -416,10 +581,153 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createAutomationRuleValidateRecipe
     *
+    * @param createAutomationRuleValidateRecipeRequest  
     * @return RequestConfig
     */
     @Deprecated(message = "This operation is deprecated.")
-    fun createAutomationRuleValidateRecipeRequestConfig() : RequestConfig<Unit> {
+    fun createAutomationRuleValidateRecipeRequestConfig(createAutomationRuleValidateRecipeRequest: CreateAutomationRuleValidateRecipeRequest) : RequestConfig<CreateAutomationRuleValidateRecipeRequest> {
+        val localVariableBody = createAutomationRuleValidateRecipeRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/automation/rules/validate-recipe",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Create a sharing schedule for one marketplace: action (share | bump), source (closet | party with partyIds), order, pace, perRunCap, dailyCap, window { start, end }, days (0 &#x3D; Sunday), roundsPerDay, timezone, filters, followBack, returnShare. Unsent settings default; it starts on unless enabled is false.
+    * 
+    * @param createAutomationSharingScheduleRequest  (optional)
+    * @return AutomationSharingScheduleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAutomationSharingSchedule(createAutomationSharingScheduleRequest: CreateAutomationSharingScheduleRequest? = null) : AutomationSharingScheduleResponse {
+        val localVarResponse = createAutomationSharingScheduleWithHttpInfo(createAutomationSharingScheduleRequest = createAutomationSharingScheduleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AutomationSharingScheduleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Create a sharing schedule for one marketplace: action (share | bump), source (closet | party with partyIds), order, pace, perRunCap, dailyCap, window { start, end }, days (0 &#x3D; Sunday), roundsPerDay, timezone, filters, followBack, returnShare. Unsent settings default; it starts on unless enabled is false.
+    * 
+    * @param createAutomationSharingScheduleRequest  (optional)
+    * @return ApiResponse<AutomationSharingScheduleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAutomationSharingScheduleWithHttpInfo(createAutomationSharingScheduleRequest: CreateAutomationSharingScheduleRequest? = null) : ApiResponse<AutomationSharingScheduleResponse?> {
+        val localVariableConfig = createAutomationSharingScheduleRequestConfig(createAutomationSharingScheduleRequest = createAutomationSharingScheduleRequest)
+
+        return request<CreateAutomationSharingScheduleRequest, AutomationSharingScheduleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAutomationSharingSchedule
+    *
+    * @param createAutomationSharingScheduleRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createAutomationSharingScheduleRequestConfig(createAutomationSharingScheduleRequest: CreateAutomationSharingScheduleRequest? = null) : RequestConfig<CreateAutomationSharingScheduleRequest> {
+        val localVariableBody = createAutomationSharingScheduleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/automation/sharing-schedules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Share now: run one round of the schedule right away (the store&#39;s automation guardrails still apply).
+    * 
+    * @param id  
+    * @return CreateAutomationSharingScheduleRunResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAutomationSharingScheduleRun(id: kotlin.String) : CreateAutomationSharingScheduleRunResponse {
+        val localVarResponse = createAutomationSharingScheduleRunWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAutomationSharingScheduleRunResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Share now: run one round of the schedule right away (the store&#39;s automation guardrails still apply).
+    * 
+    * @param id  
+    * @return ApiResponse<CreateAutomationSharingScheduleRunResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAutomationSharingScheduleRunWithHttpInfo(id: kotlin.String) : ApiResponse<CreateAutomationSharingScheduleRunResponse?> {
+        val localVariableConfig = createAutomationSharingScheduleRunRequestConfig(id = id)
+
+        return request<Unit, CreateAutomationSharingScheduleRunResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAutomationSharingScheduleRun
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createAutomationSharingScheduleRunRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -427,7 +735,7 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
 
         return RequestConfig(
             method = RequestMethod.POST,
-            path = "/v1/automation/rules/validate-recipe",
+            path = "/v1/automation/sharing-schedules/{id}/run".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -575,6 +883,77 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+    * Reprice a listing set, a saved listings view or a category with one strategy. The floor is never breached (breakEvenFloor raises it to cover cost); approvalMode \&quot;ask\&quot; records each change for approval instead of applying it.
+    * 
+    * @param createRepricingAssignmentRequest  (optional)
+    * @return CreateRepricingAssignmentResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createRepricingAssignment(createRepricingAssignmentRequest: CreateRepricingAssignmentRequest? = null) : CreateRepricingAssignmentResponse {
+        val localVarResponse = createRepricingAssignmentWithHttpInfo(createRepricingAssignmentRequest = createRepricingAssignmentRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateRepricingAssignmentResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Reprice a listing set, a saved listings view or a category with one strategy. The floor is never breached (breakEvenFloor raises it to cover cost); approvalMode \&quot;ask\&quot; records each change for approval instead of applying it.
+    * 
+    * @param createRepricingAssignmentRequest  (optional)
+    * @return ApiResponse<CreateRepricingAssignmentResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createRepricingAssignmentWithHttpInfo(createRepricingAssignmentRequest: CreateRepricingAssignmentRequest? = null) : ApiResponse<CreateRepricingAssignmentResponse?> {
+        val localVariableConfig = createRepricingAssignmentRequestConfig(createRepricingAssignmentRequest = createRepricingAssignmentRequest)
+
+        return request<CreateRepricingAssignmentRequest, CreateRepricingAssignmentResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createRepricingAssignment
+    *
+    * @param createRepricingAssignmentRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createRepricingAssignmentRequestConfig(createRepricingAssignmentRequest: CreateRepricingAssignmentRequest? = null) : RequestConfig<CreateRepricingAssignmentRequest> {
+        val localVariableBody = createRepricingAssignmentRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/repricing/assignments",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Delete an automation rule.
     * Deprecated: automation rules are workflows now. Use /v1/workflows.
     * @param id  
@@ -650,6 +1029,316 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+    * Remove a sharing schedule. Its workflow is archived; its runs stay readable.
+    * 
+    * @param id  
+    * @return DeleteStoryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteAutomationSharingSchedule(id: kotlin.String) : DeleteStoryResponse {
+        val localVarResponse = deleteAutomationSharingScheduleWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteStoryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Remove a sharing schedule. Its workflow is archived; its runs stay readable.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteStoryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteAutomationSharingScheduleWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteStoryResponse?> {
+        val localVariableConfig = deleteAutomationSharingScheduleRequestConfig(id = id)
+
+        return request<Unit, DeleteStoryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteAutomationSharingSchedule
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteAutomationSharingScheduleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/automation/sharing-schedules/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
+    * 
+    * @param id  
+    * @return DeleteStoryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteRepricingAssignment(id: kotlin.String) : DeleteStoryResponse {
+        val localVarResponse = deleteRepricingAssignmentWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteStoryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteStoryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteRepricingAssignmentWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteStoryResponse?> {
+        val localVariableConfig = deleteRepricingAssignmentRequestConfig(id = id)
+
+        return request<Unit, DeleteStoryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteRepricingAssignment
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteRepricingAssignmentRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/repricing/assignments/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter range
+     */
+     enum class Range_getAutomationActivity(val value: kotlin.String) {
+         @Json(name = "24h") _24H("24h"),
+         @Json(name = "7d") _7D("7d"),
+         @Json(name = "30d") _30D("30d"),
+         ;
+     }
+
+    /**
+    * What your sharing and engagement bots did, what runs next, and today&#39;s cap usage.
+    * &#x60;summary&#x60;: per marketplace, how many closet / community / party shares, relists, bumps, offers sent, follows and unfollows went out in the range (&#x60;counts&#x60;), with &#x60;failed&#x60; and &#x60;skipped&#x60;. &#x60;next&#x60;: the next scheduled fires of the workflows that take those actions. &#x60;caps&#x60;: today&#39;s counters against the daily limits (&#x60;used&#x60; / &#x60;cap&#x60;). &#x60;summary.partial&#x60; is true when the range held more steps than one read covers.
+    * @param range The window: last 24 hours, 7 days or 30 days. (optional, default to 24h)
+    * @return GetAutomationActivityResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAutomationActivity(range: Range_getAutomationActivity? = null) : GetAutomationActivityResponse {
+        val localVarResponse = getAutomationActivityWithHttpInfo(range = range)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAutomationActivityResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * What your sharing and engagement bots did, what runs next, and today&#39;s cap usage.
+    * &#x60;summary&#x60;: per marketplace, how many closet / community / party shares, relists, bumps, offers sent, follows and unfollows went out in the range (&#x60;counts&#x60;), with &#x60;failed&#x60; and &#x60;skipped&#x60;. &#x60;next&#x60;: the next scheduled fires of the workflows that take those actions. &#x60;caps&#x60;: today&#39;s counters against the daily limits (&#x60;used&#x60; / &#x60;cap&#x60;). &#x60;summary.partial&#x60; is true when the range held more steps than one read covers.
+    * @param range The window: last 24 hours, 7 days or 30 days. (optional, default to 24h)
+    * @return ApiResponse<GetAutomationActivityResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAutomationActivityWithHttpInfo(range: Range_getAutomationActivity? = null) : ApiResponse<GetAutomationActivityResponse?> {
+        val localVariableConfig = getAutomationActivityRequestConfig(range = range)
+
+        return request<Unit, GetAutomationActivityResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAutomationActivity
+    *
+    * @param range The window: last 24 hours, 7 days or 30 days. (optional, default to 24h)
+    * @return RequestConfig
+    */
+    fun getAutomationActivityRequestConfig(range: Range_getAutomationActivity? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (range != null) {
+                    put("range", listOf(range.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/automation/activity",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter range
+     */
+     enum class Range_getAutomationActivityOutcome(val value: kotlin.String) {
+         @Json(name = "24h") _24H("24h"),
+         @Json(name = "7d") _7D("7d"),
+         @Json(name = "30d") _30D("30d"),
+         ;
+     }
+
+    /**
+    * What sharing and relisting earned: likes, offers and sales in the 72 hours after.
+    * &#x60;treated&#x60;: listings shared, relisted or bumped in the range, with likes, offers and sales &#x60;per&#x60; action in the 72 hours after it (&#x60;byKind&#x60; splits share / relist / bump). &#x60;untreated&#x60;: listings live somewhere with none of those in the range, &#x60;per&#x60; listing per 72 hours. &#x60;lift&#x60; &#x3D; treated ÷ untreated (null when there is nothing to compare).
+    * @param range The window: last 24 hours, 7 days or 30 days. (optional, default to 24h)
+    * @return GetAutomationActivityOutcomeResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAutomationActivityOutcome(range: Range_getAutomationActivityOutcome? = null) : GetAutomationActivityOutcomeResponse {
+        val localVarResponse = getAutomationActivityOutcomeWithHttpInfo(range = range)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAutomationActivityOutcomeResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * What sharing and relisting earned: likes, offers and sales in the 72 hours after.
+    * &#x60;treated&#x60;: listings shared, relisted or bumped in the range, with likes, offers and sales &#x60;per&#x60; action in the 72 hours after it (&#x60;byKind&#x60; splits share / relist / bump). &#x60;untreated&#x60;: listings live somewhere with none of those in the range, &#x60;per&#x60; listing per 72 hours. &#x60;lift&#x60; &#x3D; treated ÷ untreated (null when there is nothing to compare).
+    * @param range The window: last 24 hours, 7 days or 30 days. (optional, default to 24h)
+    * @return ApiResponse<GetAutomationActivityOutcomeResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAutomationActivityOutcomeWithHttpInfo(range: Range_getAutomationActivityOutcome? = null) : ApiResponse<GetAutomationActivityOutcomeResponse?> {
+        val localVariableConfig = getAutomationActivityOutcomeRequestConfig(range = range)
+
+        return request<Unit, GetAutomationActivityOutcomeResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAutomationActivityOutcome
+    *
+    * @param range The window: last 24 hours, 7 days or 30 days. (optional, default to 24h)
+    * @return RequestConfig
+    */
+    fun getAutomationActivityOutcomeRequestConfig(range: Range_getAutomationActivityOutcome? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (range != null) {
+                    put("range", listOf(range.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/automation/activity/outcomes",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Supported triggerType / actionType / conditionType values for automation rules.
     * 
     * @return GetAutomationCatalogResponse
@@ -710,6 +1399,140 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/automation/catalog",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Get the store&#39;s automation guardrails.
+    * &#x60;paused&#x60; / &#x60;pausedUntil&#x60; (and &#x60;pausedNow&#x60;, whether the pause is in force), &#x60;quietHours&#x60; ({ start, end, tz, days }), &#x60;platformCaps&#x60; (the seller&#39;s own daily limits; missing &#x3D; recommended), &#x60;limits&#x60; (every daily limit in force with its recommended value), and price safety: &#x60;maxSingleDropBps&#x60;, &#x60;maxDropPer30dBps&#x60;, &#x60;protectedTags&#x60;, &#x60;minMarginBps&#x60; (basis points; null &#x3D; off). &#x60;timezone&#x60; is the zone days and quiet hours are counted in.
+    * @return AutomationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAutomationGuardrail() : AutomationResponse {
+        val localVarResponse = getAutomationGuardrailWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AutomationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get the store&#39;s automation guardrails.
+    * &#x60;paused&#x60; / &#x60;pausedUntil&#x60; (and &#x60;pausedNow&#x60;, whether the pause is in force), &#x60;quietHours&#x60; ({ start, end, tz, days }), &#x60;platformCaps&#x60; (the seller&#39;s own daily limits; missing &#x3D; recommended), &#x60;limits&#x60; (every daily limit in force with its recommended value), and price safety: &#x60;maxSingleDropBps&#x60;, &#x60;maxDropPer30dBps&#x60;, &#x60;protectedTags&#x60;, &#x60;minMarginBps&#x60; (basis points; null &#x3D; off). &#x60;timezone&#x60; is the zone days and quiet hours are counted in.
+    * @return ApiResponse<AutomationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAutomationGuardrailWithHttpInfo() : ApiResponse<AutomationResponse?> {
+        val localVariableConfig = getAutomationGuardrailRequestConfig()
+
+        return request<Unit, AutomationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAutomationGuardrail
+    *
+    * @return RequestConfig
+    */
+    fun getAutomationGuardrailRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/automation/guardrails",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Get today&#39;s automation usage against the daily limits.
+    * One row per marketplace and action (&#x60;shares&#x60;, &#x60;follows&#x60;, &#x60;relists&#x60;, &#x60;offers&#x60;, &#x60;price_changes&#x60;) with &#x60;used&#x60; today, the &#x60;cap&#x60; in force and the &#x60;recommended&#x60; value. &#x60;day&#x60; is the local day in &#x60;timezone&#x60;; counters reset at local midnight.
+    * @return GetAutomationGuardrailUsageResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAutomationGuardrailUsage() : GetAutomationGuardrailUsageResponse {
+        val localVarResponse = getAutomationGuardrailUsageWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAutomationGuardrailUsageResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get today&#39;s automation usage against the daily limits.
+    * One row per marketplace and action (&#x60;shares&#x60;, &#x60;follows&#x60;, &#x60;relists&#x60;, &#x60;offers&#x60;, &#x60;price_changes&#x60;) with &#x60;used&#x60; today, the &#x60;cap&#x60; in force and the &#x60;recommended&#x60; value. &#x60;day&#x60; is the local day in &#x60;timezone&#x60;; counters reset at local midnight.
+    * @return ApiResponse<GetAutomationGuardrailUsageResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAutomationGuardrailUsageWithHttpInfo() : ApiResponse<GetAutomationGuardrailUsageResponse?> {
+        val localVariableConfig = getAutomationGuardrailUsageRequestConfig()
+
+        return request<Unit, GetAutomationGuardrailUsageResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAutomationGuardrailUsage
+    *
+    * @return RequestConfig
+    */
+    fun getAutomationGuardrailUsageRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/automation/guardrails/usage",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -939,6 +1762,306 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+    * One sharing schedule.
+    * 
+    * @param id  
+    * @return AutomationSharingScheduleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAutomationSharingSchedule(id: kotlin.String) : AutomationSharingScheduleResponse {
+        val localVarResponse = getAutomationSharingScheduleWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AutomationSharingScheduleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One sharing schedule.
+    * 
+    * @param id  
+    * @return ApiResponse<AutomationSharingScheduleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAutomationSharingScheduleWithHttpInfo(id: kotlin.String) : ApiResponse<AutomationSharingScheduleResponse?> {
+        val localVariableConfig = getAutomationSharingScheduleRequestConfig(id = id)
+
+        return request<Unit, AutomationSharingScheduleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAutomationSharingSchedule
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getAutomationSharingScheduleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/automation/sharing-schedules/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
+    * 
+    * @return GetRepricingStrategyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getRepricingStrategy() : GetRepricingStrategyResponse {
+        val localVarResponse = getRepricingStrategyWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetRepricingStrategyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
+    * 
+    * @return ApiResponse<GetRepricingStrategyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getRepricingStrategyWithHttpInfo() : ApiResponse<GetRepricingStrategyResponse?> {
+        val localVariableConfig = getRepricingStrategyRequestConfig()
+
+        return request<Unit, GetRepricingStrategyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getRepricingStrategy
+    *
+    * @return RequestConfig
+    */
+    fun getRepricingStrategyRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/repricing/strategies",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter range
+     */
+     enum class Range_listAutomationActivityEvents(val value: kotlin.String) {
+         @Json(name = "24h") _24H("24h"),
+         @Json(name = "7d") _7D("7d"),
+         @Json(name = "30d") _30D("30d"),
+         ;
+     }
+
+    /**
+     * enum for parameter view
+     */
+     enum class View_listAutomationActivityEvents(val value: kotlin.String) {
+         @Json(name = "shares") SHARES("shares"),
+         @Json(name = "relists") RELISTS("relists"),
+         @Json(name = "offers") OFFERS("offers"),
+         @Json(name = "follows") FOLLOWS("follows"),
+         ;
+     }
+
+    /**
+     * enum for parameter action
+     */
+     enum class Action_listAutomationActivityEvents(val value: kotlin.String) {
+         @Json(name = "self_share") SELF_SHARE("self_share"),
+         @Json(name = "community_share") COMMUNITY_SHARE("community_share"),
+         @Json(name = "party_share") PARTY_SHARE("party_share"),
+         @Json(name = "relist") RELIST("relist"),
+         @Json(name = "bump") BUMP("bump"),
+         @Json(name = "offer_sent") OFFER_SENT("offer_sent"),
+         @Json(name = "follow") FOLLOW("follow"),
+         @Json(name = "unfollow") UNFOLLOW("unfollow"),
+         ;
+     }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listAutomationActivityEvents(val value: kotlin.String) {
+         @Json(name = "done") DONE("done"),
+         @Json(name = "failed") FAILED("failed"),
+         @Json(name = "skipped") SKIPPED("skipped"),
+         ;
+     }
+
+    /**
+    * The activity tracker: every share, relist, bump, offer and follow your automations made.
+    * Newest first. Each row: &#x60;at&#x60;, &#x60;platform&#x60;, &#x60;action&#x60;, &#x60;status&#x60; (done | failed | skipped), the &#x60;listingId&#x60; and &#x60;listingTitle&#x60; (or the follow &#x60;target&#x60;), &#x60;reason&#x60; + &#x60;reasonLabel&#x60; when skipped (excluded by filter, daily cap reached, likers got an offer recently…), &#x60;error&#x60; when failed, and the workflow and run.
+    * @param range The window: last 24 hours, 7 days or 30 days. (optional, default to 24h)
+    * @param view Only one family of actions. (optional)
+    * @param action  (optional)
+    * @param platform A marketplace id, e.g. poshmark. (optional)
+    * @param status  (optional)
+    * @param workflowId  (optional)
+    * @param page  (optional, default to 1)
+    * @param limit  (optional, default to 25)
+    * @return ListAutomationActivityEventsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listAutomationActivityEvents(range: Range_listAutomationActivityEvents? = null, view: View_listAutomationActivityEvents? = null, action: Action_listAutomationActivityEvents? = null, platform: kotlin.String? = null, status: Status_listAutomationActivityEvents? = null, workflowId: java.util.UUID? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListAutomationActivityEventsResponse {
+        val localVarResponse = listAutomationActivityEventsWithHttpInfo(range = range, view = view, action = action, platform = platform, status = status, workflowId = workflowId, page = page, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListAutomationActivityEventsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The activity tracker: every share, relist, bump, offer and follow your automations made.
+    * Newest first. Each row: &#x60;at&#x60;, &#x60;platform&#x60;, &#x60;action&#x60;, &#x60;status&#x60; (done | failed | skipped), the &#x60;listingId&#x60; and &#x60;listingTitle&#x60; (or the follow &#x60;target&#x60;), &#x60;reason&#x60; + &#x60;reasonLabel&#x60; when skipped (excluded by filter, daily cap reached, likers got an offer recently…), &#x60;error&#x60; when failed, and the workflow and run.
+    * @param range The window: last 24 hours, 7 days or 30 days. (optional, default to 24h)
+    * @param view Only one family of actions. (optional)
+    * @param action  (optional)
+    * @param platform A marketplace id, e.g. poshmark. (optional)
+    * @param status  (optional)
+    * @param workflowId  (optional)
+    * @param page  (optional, default to 1)
+    * @param limit  (optional, default to 25)
+    * @return ApiResponse<ListAutomationActivityEventsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listAutomationActivityEventsWithHttpInfo(range: Range_listAutomationActivityEvents? = null, view: View_listAutomationActivityEvents? = null, action: Action_listAutomationActivityEvents? = null, platform: kotlin.String? = null, status: Status_listAutomationActivityEvents? = null, workflowId: java.util.UUID? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListAutomationActivityEventsResponse?> {
+        val localVariableConfig = listAutomationActivityEventsRequestConfig(range = range, view = view, action = action, platform = platform, status = status, workflowId = workflowId, page = page, limit = limit)
+
+        return request<Unit, ListAutomationActivityEventsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listAutomationActivityEvents
+    *
+    * @param range The window: last 24 hours, 7 days or 30 days. (optional, default to 24h)
+    * @param view Only one family of actions. (optional)
+    * @param action  (optional)
+    * @param platform A marketplace id, e.g. poshmark. (optional)
+    * @param status  (optional)
+    * @param workflowId  (optional)
+    * @param page  (optional, default to 1)
+    * @param limit  (optional, default to 25)
+    * @return RequestConfig
+    */
+    fun listAutomationActivityEventsRequestConfig(range: Range_listAutomationActivityEvents? = null, view: View_listAutomationActivityEvents? = null, action: Action_listAutomationActivityEvents? = null, platform: kotlin.String? = null, status: Status_listAutomationActivityEvents? = null, workflowId: java.util.UUID? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (range != null) {
+                    put("range", listOf(range.toString()))
+                }
+                if (view != null) {
+                    put("view", listOf(view.toString()))
+                }
+                if (action != null) {
+                    put("action", listOf(action.toString()))
+                }
+                if (platform != null) {
+                    put("platform", listOf(platform.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (workflowId != null) {
+                    put("workflowId", listOf(workflowId.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/automation/activity/events",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * List automation rules.
     * Deprecated: automation rules are workflows now. Use /v1/workflows.
     * @return ListAutomationRulesResponse
@@ -1026,7 +2149,7 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun listAutomationRuns(ruleId: java.util.UUID?, chainId: java.util.UUID?, limit: kotlin.Int?) : ListAutomationRunsResponse {
+    fun listAutomationRuns(ruleId: java.util.UUID? = null, chainId: java.util.UUID? = null, limit: kotlin.Int? = null) : ListAutomationRunsResponse {
         @Suppress("DEPRECATION")
         val localVarResponse = listAutomationRunsWithHttpInfo(ruleId = ruleId, chainId = chainId, limit = limit)
 
@@ -1058,7 +2181,7 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun listAutomationRunsWithHttpInfo(ruleId: java.util.UUID?, chainId: java.util.UUID?, limit: kotlin.Int?) : ApiResponse<ListAutomationRunsResponse?> {
+    fun listAutomationRunsWithHttpInfo(ruleId: java.util.UUID? = null, chainId: java.util.UUID? = null, limit: kotlin.Int? = null) : ApiResponse<ListAutomationRunsResponse?> {
         @Suppress("DEPRECATION")
         val localVariableConfig = listAutomationRunsRequestConfig(ruleId = ruleId, chainId = chainId, limit = limit)
 
@@ -1076,7 +2199,7 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @return RequestConfig
     */
     @Deprecated(message = "This operation is deprecated.")
-    fun listAutomationRunsRequestConfig(ruleId: java.util.UUID?, chainId: java.util.UUID?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listAutomationRunsRequestConfig(ruleId: java.util.UUID? = null, chainId: java.util.UUID? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1103,8 +2226,154 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+    * Every marketplace a sharing schedule can run on, with what it supports: share and/or bump, parties, follow-back and return shares.
+    * 
+    * @return ListAutomationSharingScheduleOptionsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listAutomationSharingScheduleOptions() : ListAutomationSharingScheduleOptionsResponse {
+        val localVarResponse = listAutomationSharingScheduleOptionsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListAutomationSharingScheduleOptionsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Every marketplace a sharing schedule can run on, with what it supports: share and/or bump, parties, follow-back and return shares.
+    * 
+    * @return ApiResponse<ListAutomationSharingScheduleOptionsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listAutomationSharingScheduleOptionsWithHttpInfo() : ApiResponse<ListAutomationSharingScheduleOptionsResponse?> {
+        val localVariableConfig = listAutomationSharingScheduleOptionsRequestConfig()
+
+        return request<Unit, ListAutomationSharingScheduleOptionsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listAutomationSharingScheduleOptions
+    *
+    * @return RequestConfig
+    */
+    fun listAutomationSharingScheduleOptionsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/automation/sharing-schedules/options",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
+    * 
+    * @return ListAutomationSharingSchedulesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listAutomationSharingSchedules() : ListAutomationSharingSchedulesResponse {
+        val localVarResponse = listAutomationSharingSchedulesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListAutomationSharingSchedulesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
+    * 
+    * @return ApiResponse<ListAutomationSharingSchedulesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listAutomationSharingSchedulesWithHttpInfo() : ApiResponse<ListAutomationSharingSchedulesResponse?> {
+        val localVariableConfig = listAutomationSharingSchedulesRequestConfig()
+
+        return request<Unit, ListAutomationSharingSchedulesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listAutomationSharingSchedules
+    *
+    * @return RequestConfig
+    */
+    fun listAutomationSharingSchedulesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/automation/sharing-schedules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter pending
+     */
+     enum class Pending_listRepriceEvents(val value: kotlin.String) {
+         @Json(name = "true") TRUE("true"),
+         @Json(name = "false") FALSE("false"),
+         ;
+     }
+
+    /**
     * Reprice decisions, newest first: applied, held at a floor, or pending approval (pending&#x3D;true for only those waiting).
     * 
+    * @param pending  (optional)
+    * @param listingId  (optional)
+    * @param limit  (optional)
     * @return ListRepriceEventsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1114,8 +2383,8 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listRepriceEvents() : ListRepriceEventsResponse {
-        val localVarResponse = listRepriceEventsWithHttpInfo()
+    fun listRepriceEvents(pending: Pending_listRepriceEvents? = null, listingId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListRepriceEventsResponse {
+        val localVarResponse = listRepriceEventsWithHttpInfo(pending = pending, listingId = listingId, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListRepriceEventsResponse
@@ -1135,14 +2404,17 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Reprice decisions, newest first: applied, held at a floor, or pending approval (pending&#x3D;true for only those waiting).
     * 
+    * @param pending  (optional)
+    * @param listingId  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListRepriceEventsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listRepriceEventsWithHttpInfo() : ApiResponse<ListRepriceEventsResponse?> {
-        val localVariableConfig = listRepriceEventsRequestConfig()
+    fun listRepriceEventsWithHttpInfo(pending: Pending_listRepriceEvents? = null, listingId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListRepriceEventsResponse?> {
+        val localVariableConfig = listRepriceEventsRequestConfig(pending = pending, listingId = listingId, limit = limit)
 
         return request<Unit, ListRepriceEventsResponse>(
             localVariableConfig
@@ -1152,9 +2424,90 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation listRepriceEvents
     *
+    * @param pending  (optional)
+    * @param listingId  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listRepriceEventsRequestConfig() : RequestConfig<Unit> {
+    fun listRepriceEventsRequestConfig(pending: Pending_listRepriceEvents? = null, listingId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (pending != null) {
+                    put("pending", listOf(pending.toString()))
+                }
+                if (listingId != null) {
+                    put("listingId", listOf(listingId.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/reprice-events",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
+    * 
+    * @return ListRepricingAssignmentsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listRepricingAssignments() : ListRepricingAssignmentsResponse {
+        val localVarResponse = listRepricingAssignmentsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListRepricingAssignmentsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
+    * 
+    * @return ApiResponse<ListRepricingAssignmentsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listRepricingAssignmentsWithHttpInfo() : ApiResponse<ListRepricingAssignmentsResponse?> {
+        val localVariableConfig = listRepricingAssignmentsRequestConfig()
+
+        return request<Unit, ListRepricingAssignmentsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listRepricingAssignments
+    *
+    * @return RequestConfig
+    */
+    fun listRepricingAssignmentsRequestConfig() : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -1162,7 +2515,78 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
 
         return RequestConfig(
             method = RequestMethod.GET,
-            path = "/v1/reprice-events",
+            path = "/v1/repricing/assignments",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Update the store&#39;s automation guardrails.
+    * Only the fields sent change. &#x60;platformCaps&#x60; replaces the seller&#39;s own daily limits (&#x60;{ poshmark: { shares: 6000 } }&#x60;; a missing action uses the recommended limit, max 100000). &#x60;quietHours&#x60; is &#x60;{ start: \&quot;HH:MM\&quot;, end: \&quot;HH:MM\&quot;, tz?, days? }&#x60; (days 0 &#x3D; Sunday) or null. Price safety is in basis points (2500 &#x3D; 25%), null &#x3D; off. Returns the guardrails.
+    * @param updateAutomationGuardrailRequest  (optional)
+    * @return AutomationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateAutomationGuardrail(updateAutomationGuardrailRequest: UpdateAutomationGuardrailRequest? = null) : AutomationResponse {
+        val localVarResponse = updateAutomationGuardrailWithHttpInfo(updateAutomationGuardrailRequest = updateAutomationGuardrailRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AutomationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Update the store&#39;s automation guardrails.
+    * Only the fields sent change. &#x60;platformCaps&#x60; replaces the seller&#39;s own daily limits (&#x60;{ poshmark: { shares: 6000 } }&#x60;; a missing action uses the recommended limit, max 100000). &#x60;quietHours&#x60; is &#x60;{ start: \&quot;HH:MM\&quot;, end: \&quot;HH:MM\&quot;, tz?, days? }&#x60; (days 0 &#x3D; Sunday) or null. Price safety is in basis points (2500 &#x3D; 25%), null &#x3D; off. Returns the guardrails.
+    * @param updateAutomationGuardrailRequest  (optional)
+    * @return ApiResponse<AutomationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateAutomationGuardrailWithHttpInfo(updateAutomationGuardrailRequest: UpdateAutomationGuardrailRequest? = null) : ApiResponse<AutomationResponse?> {
+        val localVariableConfig = updateAutomationGuardrailRequestConfig(updateAutomationGuardrailRequest = updateAutomationGuardrailRequest)
+
+        return request<UpdateAutomationGuardrailRequest, AutomationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateAutomationGuardrail
+    *
+    * @param updateAutomationGuardrailRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateAutomationGuardrailRequestConfig(updateAutomationGuardrailRequest: UpdateAutomationGuardrailRequest? = null) : RequestConfig<UpdateAutomationGuardrailRequest> {
+        val localVariableBody = updateAutomationGuardrailRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/automation/guardrails",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1238,6 +2662,154 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
         return RequestConfig(
             method = RequestMethod.PUT,
             path = "/v1/automation/rules/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
+    * 
+    * @param id  
+    * @param updateAutomationSharingScheduleRequest  (optional)
+    * @return AutomationSharingScheduleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateAutomationSharingSchedule(id: kotlin.String, updateAutomationSharingScheduleRequest: UpdateAutomationSharingScheduleRequest? = null) : AutomationSharingScheduleResponse {
+        val localVarResponse = updateAutomationSharingScheduleWithHttpInfo(id = id, updateAutomationSharingScheduleRequest = updateAutomationSharingScheduleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AutomationSharingScheduleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
+    * 
+    * @param id  
+    * @param updateAutomationSharingScheduleRequest  (optional)
+    * @return ApiResponse<AutomationSharingScheduleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateAutomationSharingScheduleWithHttpInfo(id: kotlin.String, updateAutomationSharingScheduleRequest: UpdateAutomationSharingScheduleRequest? = null) : ApiResponse<AutomationSharingScheduleResponse?> {
+        val localVariableConfig = updateAutomationSharingScheduleRequestConfig(id = id, updateAutomationSharingScheduleRequest = updateAutomationSharingScheduleRequest)
+
+        return request<UpdateAutomationSharingScheduleRequest, AutomationSharingScheduleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateAutomationSharingSchedule
+    *
+    * @param id  
+    * @param updateAutomationSharingScheduleRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateAutomationSharingScheduleRequestConfig(id: kotlin.String, updateAutomationSharingScheduleRequest: UpdateAutomationSharingScheduleRequest? = null) : RequestConfig<UpdateAutomationSharingScheduleRequest> {
+        val localVariableBody = updateAutomationSharingScheduleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/automation/sharing-schedules/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change a repricing assignment (any field; a new strategy starts from the params sent with it), or pause / resume it with enabled.
+    * 
+    * @param id  
+    * @param updateRepricingAssignmentRequest  (optional)
+    * @return CreateRepricingAssignmentResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateRepricingAssignment(id: kotlin.String, updateRepricingAssignmentRequest: UpdateRepricingAssignmentRequest? = null) : CreateRepricingAssignmentResponse {
+        val localVarResponse = updateRepricingAssignmentWithHttpInfo(id = id, updateRepricingAssignmentRequest = updateRepricingAssignmentRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateRepricingAssignmentResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change a repricing assignment (any field; a new strategy starts from the params sent with it), or pause / resume it with enabled.
+    * 
+    * @param id  
+    * @param updateRepricingAssignmentRequest  (optional)
+    * @return ApiResponse<CreateRepricingAssignmentResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateRepricingAssignmentWithHttpInfo(id: kotlin.String, updateRepricingAssignmentRequest: UpdateRepricingAssignmentRequest? = null) : ApiResponse<CreateRepricingAssignmentResponse?> {
+        val localVariableConfig = updateRepricingAssignmentRequestConfig(id = id, updateRepricingAssignmentRequest = updateRepricingAssignmentRequest)
+
+        return request<UpdateRepricingAssignmentRequest, CreateRepricingAssignmentResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateRepricingAssignment
+    *
+    * @param id  
+    * @param updateRepricingAssignmentRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateRepricingAssignmentRequestConfig(id: kotlin.String, updateRepricingAssignmentRequest: UpdateRepricingAssignmentRequest? = null) : RequestConfig<UpdateRepricingAssignmentRequest> {
+        val localVariableBody = updateRepricingAssignmentRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/repricing/assignments/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

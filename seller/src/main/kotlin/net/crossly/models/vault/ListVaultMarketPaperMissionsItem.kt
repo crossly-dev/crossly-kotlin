@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -79,16 +79,16 @@ data class ListVaultMarketPaperMissionsItem (
     /**
      * 
      *
-     * Values: FIRST_FILL,READ_MARK,BID_BELOW,MAKER_FILL,INSTANT_EXIT,PRICE_WATCH,ROUND_TRIP,MINI_SET,SHARE_FIRST,SHARE_QUEUE,OPTION_FIRST,OPTION_EXPIRY
+     * Values: ROUND_TRIP,FIRST_FILL,READ_MARK,BID_BELOW,MAKER_FILL,INSTANT_EXIT,PRICE_WATCH,MINI_SET,SHARE_FIRST,SHARE_QUEUE,OPTION_FIRST,OPTION_EXPIRY
      */
     enum class Key(val value: kotlin.String) {
+        @Json(name = "round_trip") ROUND_TRIP("round_trip"),
         @Json(name = "first_fill") FIRST_FILL("first_fill"),
         @Json(name = "read_mark") READ_MARK("read_mark"),
         @Json(name = "bid_below") BID_BELOW("bid_below"),
         @Json(name = "maker_fill") MAKER_FILL("maker_fill"),
         @Json(name = "instant_exit") INSTANT_EXIT("instant_exit"),
         @Json(name = "price_watch") PRICE_WATCH("price_watch"),
-        @Json(name = "round_trip") ROUND_TRIP("round_trip"),
         @Json(name = "mini_set") MINI_SET("mini_set"),
         @Json(name = "share_first") SHARE_FIRST("share_first"),
         @Json(name = "share_queue") SHARE_QUEUE("share_queue"),

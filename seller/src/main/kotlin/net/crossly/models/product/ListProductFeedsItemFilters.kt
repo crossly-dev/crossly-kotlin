@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,30 +20,40 @@
 
 package net.crossly.models.product
 
+import net.crossly.models.product.ListProductFeedsItemFiltersConditionsItem
+import net.crossly.models.product.ListProductFeedsItemFiltersStatusesItem
 
 import com.squareup.moshi.Json
 
 /**
  * 
  *
- * @param includeCategories Only these top-level categories (listing category `main`).
- * @param excludeCategories Never these top-level categories.
+ * @param includeCategories Only listings in one of these categories, at ANY level (main, sub or leaf name).
+ * @param excludeCategories Never listings in one of these categories, at any level.
  * @param includeBrands Only these brands.
  * @param excludeBrands Never these brands.
+ * @param includeTags Only listings carrying at least one of these tags.
+ * @param excludeTags Never listings carrying any of these tags.
  * @param includeListingIds Only these listings (listing ids).
- * @param excludeListingIds Never these listings (listing ids) — the per-item \"block\" switch.
- * @param minPrice Price floor in DOLLARS of the shop price (USD).
- * @param maxPrice Price ceiling in DOLLARS of the shop price (USD).
+ * @param excludeListingIds Never these listings (listing ids) — the per-item \"leave out\" switch.
+ * @param minPrice Price floor in the FEED's currency (settings.currency, USD when unset), on the shop price.
+ * @param maxPrice Price ceiling in the feed's currency.
  * @param includeOutOfStock Keep listings with no stock as availability=out_of_stock (default true). Off drops them.
+ * @param minQuantity Only listings with at least this many in stock (0/absent = no floor).
+ * @param statuses Stock / sale status: empty = all. `on_sale` = a storefront sale is running on it.
+ * @param conditions Item condition as the channels read it: empty = all.
+ * @param onPlatforms Only listings ALSO live on one of these marketplaces (platform ids, e.g. 'ebay').
+ * @param notOnPlatforms Never listings live on any of these marketplaces.
+ * @param listedWithinDays Only listings put on the storefront in the last N days (new arrivals).
  */
 
 data class ListProductFeedsItemFilters (
 
-    /* Only these top-level categories (listing category `main`). */
+    /* Only listings in one of these categories, at ANY level (main, sub or leaf name). */
     @Json(name = "includeCategories")
     val includeCategories: kotlin.collections.List<kotlin.String>? = null,
 
-    /* Never these top-level categories. */
+    /* Never listings in one of these categories, at any level. */
     @Json(name = "excludeCategories")
     val excludeCategories: kotlin.collections.List<kotlin.String>? = null,
 
@@ -55,25 +65,57 @@ data class ListProductFeedsItemFilters (
     @Json(name = "excludeBrands")
     val excludeBrands: kotlin.collections.List<kotlin.String>? = null,
 
+    /* Only listings carrying at least one of these tags. */
+    @Json(name = "includeTags")
+    val includeTags: kotlin.collections.List<kotlin.String>? = null,
+
+    /* Never listings carrying any of these tags. */
+    @Json(name = "excludeTags")
+    val excludeTags: kotlin.collections.List<kotlin.String>? = null,
+
     /* Only these listings (listing ids). */
     @Json(name = "includeListingIds")
     val includeListingIds: kotlin.collections.List<kotlin.String>? = null,
 
-    /* Never these listings (listing ids) — the per-item \"block\" switch. */
+    /* Never these listings (listing ids) — the per-item \"leave out\" switch. */
     @Json(name = "excludeListingIds")
     val excludeListingIds: kotlin.collections.List<kotlin.String>? = null,
 
-    /* Price floor in DOLLARS of the shop price (USD). */
+    /* Price floor in the FEED's currency (settings.currency, USD when unset), on the shop price. */
     @Json(name = "minPrice")
     val minPrice: java.math.BigDecimal? = null,
 
-    /* Price ceiling in DOLLARS of the shop price (USD). */
+    /* Price ceiling in the feed's currency. */
     @Json(name = "maxPrice")
     val maxPrice: java.math.BigDecimal? = null,
 
     /* Keep listings with no stock as availability=out_of_stock (default true). Off drops them. */
     @Json(name = "includeOutOfStock")
-    val includeOutOfStock: kotlin.Boolean? = null
+    val includeOutOfStock: kotlin.Boolean? = null,
+
+    /* Only listings with at least this many in stock (0/absent = no floor). */
+    @Json(name = "minQuantity")
+    val minQuantity: java.math.BigDecimal? = null,
+
+    /* Stock / sale status: empty = all. `on_sale` = a storefront sale is running on it. */
+    @Json(name = "statuses")
+    val statuses: kotlin.collections.List<ListProductFeedsItemFiltersStatusesItem>? = null,
+
+    /* Item condition as the channels read it: empty = all. */
+    @Json(name = "conditions")
+    val conditions: kotlin.collections.List<ListProductFeedsItemFiltersConditionsItem>? = null,
+
+    /* Only listings ALSO live on one of these marketplaces (platform ids, e.g. 'ebay'). */
+    @Json(name = "onPlatforms")
+    val onPlatforms: kotlin.collections.List<kotlin.String>? = null,
+
+    /* Never listings live on any of these marketplaces. */
+    @Json(name = "notOnPlatforms")
+    val notOnPlatforms: kotlin.collections.List<kotlin.String>? = null,
+
+    /* Only listings put on the storefront in the last N days (new arrivals). */
+    @Json(name = "listedWithinDays")
+    val listedWithinDays: java.math.BigDecimal? = null
 
 )
 

@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 <a name="createSaleBulkDelete"></a>
 # **createSaleBulkDelete**
-> CreateSaleBulkDeleteResponse createSaleBulkDelete()
+> CreateSaleBulkDeleteResponse createSaleBulkDelete(createSaleBulkDeleteRequest)
 
 Bulk soft-delete sales rows.
 
@@ -21,8 +21,9 @@ Bulk soft-delete sales rows.
 //import net.crossly.models.*
 
 val apiInstance = SalesApi()
+val createSaleBulkDeleteRequest : CreateSaleBulkDeleteRequest =  // CreateSaleBulkDeleteRequest | 
 try {
-    val result : CreateSaleBulkDeleteResponse = apiInstance.createSaleBulkDelete()
+    val result : CreateSaleBulkDeleteResponse = apiInstance.createSaleBulkDelete(createSaleBulkDeleteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SalesApi#createSaleBulkDelete")
@@ -34,7 +35,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -48,12 +52,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="listSales"></a>
 # **listSales**
-> ListSalesResponse listSales()
+> ListSalesResponse listSales(page, limit)
 
 List sales (each unique sale event).
 
@@ -64,8 +68,10 @@ List sales (each unique sale event).
 //import net.crossly.models.*
 
 val apiInstance = SalesApi()
+val page : kotlin.Int = 56 // kotlin.Int | 
+val limit : kotlin.Int = 56 // kotlin.Int | 
 try {
-    val result : ListSalesResponse = apiInstance.listSales()
+    val result : ListSalesResponse = apiInstance.listSales(page, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SalesApi#listSales")
@@ -77,7 +83,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **kotlin.Int**|  | [optional] [default to 1]
+ **limit** | **kotlin.Int**|  | [optional] [default to 25]
 
 ### Return type
 

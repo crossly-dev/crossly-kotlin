@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,6 +22,7 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.common.CreateMobilePushTokenRequest
 import net.crossly.models.common.DeleteMobilePushTokenResponse
 import net.crossly.models.common.Error
 import net.crossly.models.common.ListMobilePushTokensResponse
@@ -120,6 +121,7 @@ class MobileApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Register an Expo push token for this user.
     * 
+    * @param createMobilePushTokenRequest  
     * @return OkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -129,8 +131,8 @@ class MobileApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createMobilePushToken() : OkResponse {
-        val localVarResponse = createMobilePushTokenWithHttpInfo()
+    fun createMobilePushToken(createMobilePushTokenRequest: CreateMobilePushTokenRequest) : OkResponse {
+        val localVarResponse = createMobilePushTokenWithHttpInfo(createMobilePushTokenRequest = createMobilePushTokenRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
@@ -150,16 +152,17 @@ class MobileApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Register an Expo push token for this user.
     * 
+    * @param createMobilePushTokenRequest  
     * @return ApiResponse<OkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createMobilePushTokenWithHttpInfo() : ApiResponse<OkResponse?> {
-        val localVariableConfig = createMobilePushTokenRequestConfig()
+    fun createMobilePushTokenWithHttpInfo(createMobilePushTokenRequest: CreateMobilePushTokenRequest) : ApiResponse<OkResponse?> {
+        val localVariableConfig = createMobilePushTokenRequestConfig(createMobilePushTokenRequest = createMobilePushTokenRequest)
 
-        return request<Unit, OkResponse>(
+        return request<CreateMobilePushTokenRequest, OkResponse>(
             localVariableConfig
         )
     }
@@ -167,12 +170,14 @@ class MobileApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createMobilePushToken
     *
+    * @param createMobilePushTokenRequest  
     * @return RequestConfig
     */
-    fun createMobilePushTokenRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createMobilePushTokenRequestConfig(createMobilePushTokenRequest: CreateMobilePushTokenRequest) : RequestConfig<CreateMobilePushTokenRequest> {
+        val localVariableBody = createMobilePushTokenRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,36 +22,65 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.web3.CreateWeb3AlertRequest
+import net.crossly.models.web3.CreateWeb3AuctionRequest
 import net.crossly.models.web3.CreateWeb3AuctionResponse
+import net.crossly.models.web3.CreateWeb3CreatorClaimRequest
 import net.crossly.models.web3.CreateWeb3CreatorClaimResponse
+import net.crossly.models.web3.CreateWeb3CrosslistRequest
 import net.crossly.models.web3.CreateWeb3CrosslistResponse
 import net.crossly.models.web3.CreateWeb3DropRemindResponse
+import net.crossly.models.web3.CreateWeb3FavoriteRequest
 import net.crossly.models.web3.CreateWeb3FavoriteResponse
 import net.crossly.models.web3.CreateWeb3LaunchAirdropResponse
 import net.crossly.models.web3.CreateWeb3LaunchArtResponse
 import net.crossly.models.web3.CreateWeb3LaunchFollowCreatorResponse
+import net.crossly.models.web3.CreateWeb3LaunchRequest
 import net.crossly.models.web3.CreateWeb3LaunchRevealResponse
+import net.crossly.models.web3.CreateWeb3OrderFulfillmentBatchRequest
 import net.crossly.models.web3.CreateWeb3OrderFulfillmentBatchResponse
+import net.crossly.models.web3.CreateWeb3OrderRequest
 import net.crossly.models.web3.CreateWeb3OrderResponse
+import net.crossly.models.web3.CreateWeb3PhygitalRedeemRequest
 import net.crossly.models.web3.CreateWeb3PhygitalRedeemResponse
+import net.crossly.models.web3.CreateWeb3PhygitalRedemptionShipRequest
+import net.crossly.models.web3.CreateWeb3PhygitalRequest
 import net.crossly.models.web3.CreateWeb3PhygitalResponse
+import net.crossly.models.web3.CreateWeb3RaribleDraftRequest
 import net.crossly.models.web3.CreateWeb3RaribleDraftResponse
+import net.crossly.models.web3.CreateWeb3RaribleListingRequest
+import net.crossly.models.web3.CreateWeb3SolanaListTxRequest
 import net.crossly.models.web3.CreateWeb3SolanaListTxResponse
+import net.crossly.models.web3.CreateWeb3SolanaListingRequest
+import net.crossly.models.web3.CreateWeb3SolanaOfferAcceptTxRequest
+import net.crossly.models.web3.CreateWeb3SolanaOfferCancelTxRequest
+import net.crossly.models.web3.CreateWeb3SolanaOfferConfirmRequest
 import net.crossly.models.web3.CreateWeb3SolanaOfferConfirmResponse
+import net.crossly.models.web3.CreateWeb3SolanaOfferRequest
+import net.crossly.models.web3.CreateWeb3SolanaOfferTxRequest
 import net.crossly.models.web3.CreateWeb3SolanaOfferTxResponse
+import net.crossly.models.web3.CreateWeb3SolanaOrderBuyTxRequest
 import net.crossly.models.web3.CreateWeb3SolanaOrderBuyTxResponse
+import net.crossly.models.web3.CreateWeb3SolanaOrderConfirmRequest
 import net.crossly.models.web3.CreateWeb3SolanaTensorBidConfirmResponse
 import net.crossly.models.web3.CreateWeb3SolanaTensorBidPlaceTxResponse
 import net.crossly.models.web3.CreateWeb3StakingStakeResponse
 import net.crossly.models.web3.CreateWeb3StakingUnstakeResponse
+import net.crossly.models.web3.CreateWeb3StoreWalletImportRequest
+import net.crossly.models.web3.CreateWeb3StoreWalletRequest
 import net.crossly.models.web3.CreateWeb3StoreWalletResponse
 import net.crossly.models.web3.CreateWeb3StoreWalletSyncResponse
+import net.crossly.models.web3.CreateWeb3StoreWalletVerifyRequest
 import net.crossly.models.web3.CreateWeb3TokenRefreshResponse
+import net.crossly.models.web3.CreateWeb3TransactionRequest
 import net.crossly.models.web3.CreateWeb3TransactionResponse
+import net.crossly.models.web3.CreateWeb3WalletChallengeRequest
 import net.crossly.models.web3.CreateWeb3WalletChallengeResponse
 import net.crossly.models.web3.CreateWeb3WalletImportResponse
 import net.crossly.models.web3.CreateWeb3WalletSyncResponse
+import net.crossly.models.web3.CreateWeb3WalletVerifyRequest
 import net.crossly.models.web3.CreateWeb3WalletVerifyResponse
+import net.crossly.models.common.EnabledRequest
 import net.crossly.models.common.Error
 import net.crossly.models.web3.GetWeb3AuctionResponse
 import net.crossly.models.web3.GetWeb3BalanceResponse
@@ -110,14 +139,18 @@ import net.crossly.models.web3.ListWeb3SalesResponse
 import net.crossly.models.web3.ListWeb3SearchResponse
 import net.crossly.models.web3.ListWeb3SearchTokensResponse
 import net.crossly.models.web3.ListWeb3StoreWalletBalancesResponse
+import net.crossly.models.web3.ListWeb3StoreWalletMarketplacesResponse
 import net.crossly.models.web3.ListWeb3StoreWalletsResponse
 import net.crossly.models.web3.ListWeb3WalletsResponse
 import net.crossly.models.web3.ListWeb3WatchlistResponse
 import net.crossly.models.common.OkResponse
 import net.crossly.models.common.OrderHashResponse
+import net.crossly.models.web3.UpdateWeb3HolderPerkRequest
 import net.crossly.models.web3.UpdateWeb3HolderPerkResponse
 import net.crossly.models.web3.UpdateWeb3LaunchAllowlistResponse
 import net.crossly.models.web3.UpdateWeb3LaunchResponse
+import net.crossly.models.web3.UpdateWeb3MarketplaceKeyRequest
+import net.crossly.models.web3.UpdateWeb3StoreWalletRequest
 import net.crossly.models.web3.UpdateWeb3StoreWalletResponse
 import net.crossly.models.web3.UpdateWeb3WalletResponse
 
@@ -147,6 +180,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below &#x60;price&#x60; (the chain&#39;s native coin). Setting it again moves the price.
     * 
+    * @param createWeb3AlertRequest  
     * @return IdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -156,8 +190,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3Alert() : IdResponse {
-        val localVarResponse = createWeb3AlertWithHttpInfo()
+    fun createWeb3Alert(createWeb3AlertRequest: CreateWeb3AlertRequest) : IdResponse {
+        val localVarResponse = createWeb3AlertWithHttpInfo(createWeb3AlertRequest = createWeb3AlertRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as IdResponse
@@ -177,16 +211,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Set a price alert on a token, or on a whole collection without tokenId: you are notified when one is listed at or below &#x60;price&#x60; (the chain&#39;s native coin). Setting it again moves the price.
     * 
+    * @param createWeb3AlertRequest  
     * @return ApiResponse<IdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3AlertWithHttpInfo() : ApiResponse<IdResponse?> {
-        val localVariableConfig = createWeb3AlertRequestConfig()
+    fun createWeb3AlertWithHttpInfo(createWeb3AlertRequest: CreateWeb3AlertRequest) : ApiResponse<IdResponse?> {
+        val localVariableConfig = createWeb3AlertRequestConfig(createWeb3AlertRequest = createWeb3AlertRequest)
 
-        return request<Unit, IdResponse>(
+        return request<CreateWeb3AlertRequest, IdResponse>(
             localVariableConfig
         )
     }
@@ -194,12 +229,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3Alert
     *
+    * @param createWeb3AlertRequest  
     * @return RequestConfig
     */
-    fun createWeb3AlertRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3AlertRequestConfig(createWeb3AlertRequest: CreateWeb3AlertRequest) : RequestConfig<CreateWeb3AlertRequest> {
+        val localVariableBody = createWeb3AlertRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -214,6 +251,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Start an English auction on a token in your linked wallet: &#x60;reserve&#x60; is the opening bid in the chain&#39;s native coin, &#x60;hours&#x60; its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
     * 
+    * @param createWeb3AuctionRequest  
     * @return CreateWeb3AuctionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -223,8 +261,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3Auction() : CreateWeb3AuctionResponse {
-        val localVarResponse = createWeb3AuctionWithHttpInfo()
+    fun createWeb3Auction(createWeb3AuctionRequest: CreateWeb3AuctionRequest) : CreateWeb3AuctionResponse {
+        val localVarResponse = createWeb3AuctionWithHttpInfo(createWeb3AuctionRequest = createWeb3AuctionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3AuctionResponse
@@ -244,16 +282,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Start an English auction on a token in your linked wallet: &#x60;reserve&#x60; is the opening bid in the chain&#39;s native coin, &#x60;hours&#x60; its length (1–720). Bids must rise 5%; a late bid extends the end by 10 minutes.
     * 
+    * @param createWeb3AuctionRequest  
     * @return ApiResponse<CreateWeb3AuctionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3AuctionWithHttpInfo() : ApiResponse<CreateWeb3AuctionResponse?> {
-        val localVariableConfig = createWeb3AuctionRequestConfig()
+    fun createWeb3AuctionWithHttpInfo(createWeb3AuctionRequest: CreateWeb3AuctionRequest) : ApiResponse<CreateWeb3AuctionResponse?> {
+        val localVariableConfig = createWeb3AuctionRequestConfig(createWeb3AuctionRequest = createWeb3AuctionRequest)
 
-        return request<Unit, CreateWeb3AuctionResponse>(
+        return request<CreateWeb3AuctionRequest, CreateWeb3AuctionResponse>(
             localVariableConfig
         )
     }
@@ -261,12 +300,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3Auction
     *
+    * @param createWeb3AuctionRequest  
     * @return RequestConfig
     */
-    fun createWeb3AuctionRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3AuctionRequestConfig(createWeb3AuctionRequest: CreateWeb3AuctionRequest) : RequestConfig<CreateWeb3AuctionRequest> {
+        val localVariableBody = createWeb3AuctionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -351,6 +392,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns &#x60;{ chain, contract }&#x60;.
     * 
+    * @param createWeb3CreatorClaimRequest  
     * @return CreateWeb3CreatorClaimResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -360,8 +402,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3CreatorClaim() : CreateWeb3CreatorClaimResponse {
-        val localVarResponse = createWeb3CreatorClaimWithHttpInfo()
+    fun createWeb3CreatorClaim(createWeb3CreatorClaimRequest: CreateWeb3CreatorClaimRequest) : CreateWeb3CreatorClaimResponse {
+        val localVarResponse = createWeb3CreatorClaimWithHttpInfo(createWeb3CreatorClaimRequest = createWeb3CreatorClaimRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3CreatorClaimResponse
@@ -381,16 +423,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Claim an EVM collection as its creator: its owner() must be one of your verified wallets. Returns &#x60;{ chain, contract }&#x60;.
     * 
+    * @param createWeb3CreatorClaimRequest  
     * @return ApiResponse<CreateWeb3CreatorClaimResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3CreatorClaimWithHttpInfo() : ApiResponse<CreateWeb3CreatorClaimResponse?> {
-        val localVariableConfig = createWeb3CreatorClaimRequestConfig()
+    fun createWeb3CreatorClaimWithHttpInfo(createWeb3CreatorClaimRequest: CreateWeb3CreatorClaimRequest) : ApiResponse<CreateWeb3CreatorClaimResponse?> {
+        val localVariableConfig = createWeb3CreatorClaimRequestConfig(createWeb3CreatorClaimRequest = createWeb3CreatorClaimRequest)
 
-        return request<Unit, CreateWeb3CreatorClaimResponse>(
+        return request<CreateWeb3CreatorClaimRequest, CreateWeb3CreatorClaimResponse>(
             localVariableConfig
         )
     }
@@ -398,12 +441,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3CreatorClaim
     *
+    * @param createWeb3CreatorClaimRequest  
     * @return RequestConfig
     */
-    fun createWeb3CreatorClaimRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3CreatorClaimRequestConfig(createWeb3CreatorClaimRequest: CreateWeb3CreatorClaimRequest) : RequestConfig<CreateWeb3CreatorClaimRequest> {
+        val localVariableBody = createWeb3CreatorClaimRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -418,6 +463,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
     * 
+    * @param createWeb3CrosslistRequest  
     * @return CreateWeb3CrosslistResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -427,8 +473,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3Crosslist() : CreateWeb3CrosslistResponse {
-        val localVarResponse = createWeb3CrosslistWithHttpInfo()
+    fun createWeb3Crosslist(createWeb3CrosslistRequest: CreateWeb3CrosslistRequest) : CreateWeb3CrosslistResponse {
+        val localVarResponse = createWeb3CrosslistWithHttpInfo(createWeb3CrosslistRequest = createWeb3CrosslistRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3CrosslistResponse
@@ -448,16 +494,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Submit signed Seaport listings for several marketplaces at once (crossly, opensea); results per marketplace.
     * 
+    * @param createWeb3CrosslistRequest  
     * @return ApiResponse<CreateWeb3CrosslistResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3CrosslistWithHttpInfo() : ApiResponse<CreateWeb3CrosslistResponse?> {
-        val localVariableConfig = createWeb3CrosslistRequestConfig()
+    fun createWeb3CrosslistWithHttpInfo(createWeb3CrosslistRequest: CreateWeb3CrosslistRequest) : ApiResponse<CreateWeb3CrosslistResponse?> {
+        val localVariableConfig = createWeb3CrosslistRequestConfig(createWeb3CrosslistRequest = createWeb3CrosslistRequest)
 
-        return request<Unit, CreateWeb3CrosslistResponse>(
+        return request<CreateWeb3CrosslistRequest, CreateWeb3CrosslistResponse>(
             localVariableConfig
         )
     }
@@ -465,12 +512,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3Crosslist
     *
+    * @param createWeb3CrosslistRequest  
     * @return RequestConfig
     */
-    fun createWeb3CrosslistRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3CrosslistRequestConfig(createWeb3CrosslistRequest: CreateWeb3CrosslistRequest) : RequestConfig<CreateWeb3CrosslistRequest> {
+        val localVariableBody = createWeb3CrosslistRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -555,6 +604,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Favourite an NFT, or unfavourite it if it already is. Returns &#x60;{ favorited }&#x60;.
     * 
+    * @param createWeb3FavoriteRequest  
     * @return CreateWeb3FavoriteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -564,8 +614,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3Favorite() : CreateWeb3FavoriteResponse {
-        val localVarResponse = createWeb3FavoriteWithHttpInfo()
+    fun createWeb3Favorite(createWeb3FavoriteRequest: CreateWeb3FavoriteRequest) : CreateWeb3FavoriteResponse {
+        val localVarResponse = createWeb3FavoriteWithHttpInfo(createWeb3FavoriteRequest = createWeb3FavoriteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3FavoriteResponse
@@ -585,16 +635,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Favourite an NFT, or unfavourite it if it already is. Returns &#x60;{ favorited }&#x60;.
     * 
+    * @param createWeb3FavoriteRequest  
     * @return ApiResponse<CreateWeb3FavoriteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3FavoriteWithHttpInfo() : ApiResponse<CreateWeb3FavoriteResponse?> {
-        val localVariableConfig = createWeb3FavoriteRequestConfig()
+    fun createWeb3FavoriteWithHttpInfo(createWeb3FavoriteRequest: CreateWeb3FavoriteRequest) : ApiResponse<CreateWeb3FavoriteResponse?> {
+        val localVariableConfig = createWeb3FavoriteRequestConfig(createWeb3FavoriteRequest = createWeb3FavoriteRequest)
 
-        return request<Unit, CreateWeb3FavoriteResponse>(
+        return request<CreateWeb3FavoriteRequest, CreateWeb3FavoriteResponse>(
             localVariableConfig
         )
     }
@@ -602,12 +653,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3Favorite
     *
+    * @param createWeb3FavoriteRequest  
     * @return RequestConfig
     */
-    fun createWeb3FavoriteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3FavoriteRequestConfig(createWeb3FavoriteRequest: CreateWeb3FavoriteRequest) : RequestConfig<CreateWeb3FavoriteRequest> {
+        val localVariableBody = createWeb3FavoriteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -622,6 +675,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
     * 
+    * @param createWeb3LaunchRequest  
     * @return ListWeb3LaunchesItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -631,8 +685,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3Launch() : ListWeb3LaunchesItem {
-        val localVarResponse = createWeb3LaunchWithHttpInfo()
+    fun createWeb3Launch(createWeb3LaunchRequest: CreateWeb3LaunchRequest) : ListWeb3LaunchesItem {
+        val localVarResponse = createWeb3LaunchWithHttpInfo(createWeb3LaunchRequest = createWeb3LaunchRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3LaunchesItem
@@ -652,16 +706,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Draft a launchpad collection: name, symbol, supply, mint price (wei of the chain’s native currency), schedule, optional holder phase and royalty. Crossly takes 5% of each mint inside the contract.
     * 
+    * @param createWeb3LaunchRequest  
     * @return ApiResponse<ListWeb3LaunchesItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3LaunchWithHttpInfo() : ApiResponse<ListWeb3LaunchesItem?> {
-        val localVariableConfig = createWeb3LaunchRequestConfig()
+    fun createWeb3LaunchWithHttpInfo(createWeb3LaunchRequest: CreateWeb3LaunchRequest) : ApiResponse<ListWeb3LaunchesItem?> {
+        val localVariableConfig = createWeb3LaunchRequestConfig(createWeb3LaunchRequest = createWeb3LaunchRequest)
 
-        return request<Unit, ListWeb3LaunchesItem>(
+        return request<CreateWeb3LaunchRequest, ListWeb3LaunchesItem>(
             localVariableConfig
         )
     }
@@ -669,12 +724,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3Launch
     *
+    * @param createWeb3LaunchRequest  
     * @return RequestConfig
     */
-    fun createWeb3LaunchRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3LaunchRequestConfig(createWeb3LaunchRequest: CreateWeb3LaunchRequest) : RequestConfig<CreateWeb3LaunchRequest> {
+        val localVariableBody = createWeb3LaunchRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1039,6 +1096,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
     * 
+    * @param createWeb3OrderRequest  
     * @return CreateWeb3OrderResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1048,8 +1106,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3Order() : CreateWeb3OrderResponse {
-        val localVarResponse = createWeb3OrderWithHttpInfo()
+    fun createWeb3Order(createWeb3OrderRequest: CreateWeb3OrderRequest) : CreateWeb3OrderResponse {
+        val localVarResponse = createWeb3OrderWithHttpInfo(createWeb3OrderRequest = createWeb3OrderRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3OrderResponse
@@ -1069,16 +1127,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Place a signed Seaport 1.6 order (listing, offer or collection offer) in the Crossly book.
     * 
+    * @param createWeb3OrderRequest  
     * @return ApiResponse<CreateWeb3OrderResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3OrderWithHttpInfo() : ApiResponse<CreateWeb3OrderResponse?> {
-        val localVariableConfig = createWeb3OrderRequestConfig()
+    fun createWeb3OrderWithHttpInfo(createWeb3OrderRequest: CreateWeb3OrderRequest) : ApiResponse<CreateWeb3OrderResponse?> {
+        val localVariableConfig = createWeb3OrderRequestConfig(createWeb3OrderRequest = createWeb3OrderRequest)
 
-        return request<Unit, CreateWeb3OrderResponse>(
+        return request<CreateWeb3OrderRequest, CreateWeb3OrderResponse>(
             localVariableConfig
         )
     }
@@ -1086,12 +1145,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3Order
     *
+    * @param createWeb3OrderRequest  
     * @return RequestConfig
     */
-    fun createWeb3OrderRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3OrderRequestConfig(createWeb3OrderRequest: CreateWeb3OrderRequest) : RequestConfig<CreateWeb3OrderRequest> {
+        val localVariableBody = createWeb3OrderRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1179,6 +1240,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
     * 
+    * @param createWeb3OrderFulfillmentBatchRequest  
     * @return CreateWeb3OrderFulfillmentBatchResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1188,8 +1250,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3OrderFulfillmentBatch() : CreateWeb3OrderFulfillmentBatchResponse {
-        val localVarResponse = createWeb3OrderFulfillmentBatchWithHttpInfo()
+    fun createWeb3OrderFulfillmentBatch(createWeb3OrderFulfillmentBatchRequest: CreateWeb3OrderFulfillmentBatchRequest) : CreateWeb3OrderFulfillmentBatchResponse {
+        val localVarResponse = createWeb3OrderFulfillmentBatchWithHttpInfo(createWeb3OrderFulfillmentBatchRequest = createWeb3OrderFulfillmentBatchRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3OrderFulfillmentBatchResponse
@@ -1209,16 +1271,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Fulfilments for sweeping several listings in one Seaport transaction; unfillable ones are skipped with a reason.
     * 
+    * @param createWeb3OrderFulfillmentBatchRequest  
     * @return ApiResponse<CreateWeb3OrderFulfillmentBatchResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3OrderFulfillmentBatchWithHttpInfo() : ApiResponse<CreateWeb3OrderFulfillmentBatchResponse?> {
-        val localVariableConfig = createWeb3OrderFulfillmentBatchRequestConfig()
+    fun createWeb3OrderFulfillmentBatchWithHttpInfo(createWeb3OrderFulfillmentBatchRequest: CreateWeb3OrderFulfillmentBatchRequest) : ApiResponse<CreateWeb3OrderFulfillmentBatchResponse?> {
+        val localVariableConfig = createWeb3OrderFulfillmentBatchRequestConfig(createWeb3OrderFulfillmentBatchRequest = createWeb3OrderFulfillmentBatchRequest)
 
-        return request<Unit, CreateWeb3OrderFulfillmentBatchResponse>(
+        return request<CreateWeb3OrderFulfillmentBatchRequest, CreateWeb3OrderFulfillmentBatchResponse>(
             localVariableConfig
         )
     }
@@ -1226,12 +1289,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3OrderFulfillmentBatch
     *
+    * @param createWeb3OrderFulfillmentBatchRequest  
     * @return RequestConfig
     */
-    fun createWeb3OrderFulfillmentBatchRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3OrderFulfillmentBatchRequestConfig(createWeb3OrderFulfillmentBatchRequest: CreateWeb3OrderFulfillmentBatchRequest) : RequestConfig<CreateWeb3OrderFulfillmentBatchRequest> {
+        val localVariableBody = createWeb3OrderFulfillmentBatchRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1246,6 +1311,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Make an NFT you hold redeemable for one of your physical inventory items.
     * 
+    * @param createWeb3PhygitalRequest  
     * @return CreateWeb3PhygitalResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1255,8 +1321,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3Phygital() : CreateWeb3PhygitalResponse {
-        val localVarResponse = createWeb3PhygitalWithHttpInfo()
+    fun createWeb3Phygital(createWeb3PhygitalRequest: CreateWeb3PhygitalRequest) : CreateWeb3PhygitalResponse {
+        val localVarResponse = createWeb3PhygitalWithHttpInfo(createWeb3PhygitalRequest = createWeb3PhygitalRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3PhygitalResponse
@@ -1276,16 +1342,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Make an NFT you hold redeemable for one of your physical inventory items.
     * 
+    * @param createWeb3PhygitalRequest  
     * @return ApiResponse<CreateWeb3PhygitalResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3PhygitalWithHttpInfo() : ApiResponse<CreateWeb3PhygitalResponse?> {
-        val localVariableConfig = createWeb3PhygitalRequestConfig()
+    fun createWeb3PhygitalWithHttpInfo(createWeb3PhygitalRequest: CreateWeb3PhygitalRequest) : ApiResponse<CreateWeb3PhygitalResponse?> {
+        val localVariableConfig = createWeb3PhygitalRequestConfig(createWeb3PhygitalRequest = createWeb3PhygitalRequest)
 
-        return request<Unit, CreateWeb3PhygitalResponse>(
+        return request<CreateWeb3PhygitalRequest, CreateWeb3PhygitalResponse>(
             localVariableConfig
         )
     }
@@ -1293,12 +1360,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3Phygital
     *
+    * @param createWeb3PhygitalRequest  
     * @return RequestConfig
     */
-    fun createWeb3PhygitalRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3PhygitalRequestConfig(createWeb3PhygitalRequest: CreateWeb3PhygitalRequest) : RequestConfig<CreateWeb3PhygitalRequest> {
+        val localVariableBody = createWeb3PhygitalRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1314,6 +1383,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
     * 
     * @param id  
+    * @param createWeb3PhygitalRedeemRequest  
     * @return CreateWeb3PhygitalRedeemResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1323,8 +1393,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3PhygitalRedeem(id: kotlin.String) : CreateWeb3PhygitalRedeemResponse {
-        val localVarResponse = createWeb3PhygitalRedeemWithHttpInfo(id = id)
+    fun createWeb3PhygitalRedeem(id: kotlin.String, createWeb3PhygitalRedeemRequest: CreateWeb3PhygitalRedeemRequest) : CreateWeb3PhygitalRedeemResponse {
+        val localVarResponse = createWeb3PhygitalRedeemWithHttpInfo(id = id, createWeb3PhygitalRedeemRequest = createWeb3PhygitalRedeemRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3PhygitalRedeemResponse
@@ -1345,16 +1415,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Redeem a phygital you hold (checked on-chain) for its physical item, with a shipping address. Once per phygital.
     * 
     * @param id  
+    * @param createWeb3PhygitalRedeemRequest  
     * @return ApiResponse<CreateWeb3PhygitalRedeemResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3PhygitalRedeemWithHttpInfo(id: kotlin.String) : ApiResponse<CreateWeb3PhygitalRedeemResponse?> {
-        val localVariableConfig = createWeb3PhygitalRedeemRequestConfig(id = id)
+    fun createWeb3PhygitalRedeemWithHttpInfo(id: kotlin.String, createWeb3PhygitalRedeemRequest: CreateWeb3PhygitalRedeemRequest) : ApiResponse<CreateWeb3PhygitalRedeemResponse?> {
+        val localVariableConfig = createWeb3PhygitalRedeemRequestConfig(id = id, createWeb3PhygitalRedeemRequest = createWeb3PhygitalRedeemRequest)
 
-        return request<Unit, CreateWeb3PhygitalRedeemResponse>(
+        return request<CreateWeb3PhygitalRedeemRequest, CreateWeb3PhygitalRedeemResponse>(
             localVariableConfig
         )
     }
@@ -1363,12 +1434,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createWeb3PhygitalRedeem
     *
     * @param id  
+    * @param createWeb3PhygitalRedeemRequest  
     * @return RequestConfig
     */
-    fun createWeb3PhygitalRedeemRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3PhygitalRedeemRequestConfig(id: kotlin.String, createWeb3PhygitalRedeemRequest: CreateWeb3PhygitalRedeemRequest) : RequestConfig<CreateWeb3PhygitalRedeemRequest> {
+        val localVariableBody = createWeb3PhygitalRedeemRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1384,6 +1457,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
     * 
     * @param id  
+    * @param createWeb3PhygitalRedemptionShipRequest  
     * @return OkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1393,8 +1467,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3PhygitalRedemptionShip(id: kotlin.String) : OkResponse {
-        val localVarResponse = createWeb3PhygitalRedemptionShipWithHttpInfo(id = id)
+    fun createWeb3PhygitalRedemptionShip(id: kotlin.String, createWeb3PhygitalRedemptionShipRequest: CreateWeb3PhygitalRedemptionShipRequest) : OkResponse {
+        val localVarResponse = createWeb3PhygitalRedemptionShipWithHttpInfo(id = id, createWeb3PhygitalRedemptionShipRequest = createWeb3PhygitalRedemptionShipRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
@@ -1415,16 +1489,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Mark a redemption shipped with its carrier and tracking number; the redeemer is notified.
     * 
     * @param id  
+    * @param createWeb3PhygitalRedemptionShipRequest  
     * @return ApiResponse<OkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3PhygitalRedemptionShipWithHttpInfo(id: kotlin.String) : ApiResponse<OkResponse?> {
-        val localVariableConfig = createWeb3PhygitalRedemptionShipRequestConfig(id = id)
+    fun createWeb3PhygitalRedemptionShipWithHttpInfo(id: kotlin.String, createWeb3PhygitalRedemptionShipRequest: CreateWeb3PhygitalRedemptionShipRequest) : ApiResponse<OkResponse?> {
+        val localVariableConfig = createWeb3PhygitalRedemptionShipRequestConfig(id = id, createWeb3PhygitalRedemptionShipRequest = createWeb3PhygitalRedemptionShipRequest)
 
-        return request<Unit, OkResponse>(
+        return request<CreateWeb3PhygitalRedemptionShipRequest, OkResponse>(
             localVariableConfig
         )
     }
@@ -1433,12 +1508,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createWeb3PhygitalRedemptionShip
     *
     * @param id  
+    * @param createWeb3PhygitalRedemptionShipRequest  
     * @return RequestConfig
     */
-    fun createWeb3PhygitalRedemptionShipRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3PhygitalRedemptionShipRequestConfig(id: kotlin.String, createWeb3PhygitalRedemptionShipRequest: CreateWeb3PhygitalRedemptionShipRequest) : RequestConfig<CreateWeb3PhygitalRedemptionShipRequest> {
+        val localVariableBody = createWeb3PhygitalRedemptionShipRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1453,6 +1530,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible&#39;s transfer proxy is approved.
     * 
+    * @param createWeb3RaribleDraftRequest  
     * @return CreateWeb3RaribleDraftResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1462,8 +1540,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3RaribleDraft() : CreateWeb3RaribleDraftResponse {
-        val localVarResponse = createWeb3RaribleDraftWithHttpInfo()
+    fun createWeb3RaribleDraft(createWeb3RaribleDraftRequest: CreateWeb3RaribleDraftRequest) : CreateWeb3RaribleDraftResponse {
+        val localVarResponse = createWeb3RaribleDraftWithHttpInfo(createWeb3RaribleDraftRequest = createWeb3RaribleDraftRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3RaribleDraftResponse
@@ -1483,16 +1561,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Draft a Rarible V2 listing for an NFT in your linked wallet: the EIP-712 order to sign and whether Rarible&#39;s transfer proxy is approved.
     * 
+    * @param createWeb3RaribleDraftRequest  
     * @return ApiResponse<CreateWeb3RaribleDraftResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3RaribleDraftWithHttpInfo() : ApiResponse<CreateWeb3RaribleDraftResponse?> {
-        val localVariableConfig = createWeb3RaribleDraftRequestConfig()
+    fun createWeb3RaribleDraftWithHttpInfo(createWeb3RaribleDraftRequest: CreateWeb3RaribleDraftRequest) : ApiResponse<CreateWeb3RaribleDraftResponse?> {
+        val localVariableConfig = createWeb3RaribleDraftRequestConfig(createWeb3RaribleDraftRequest = createWeb3RaribleDraftRequest)
 
-        return request<Unit, CreateWeb3RaribleDraftResponse>(
+        return request<CreateWeb3RaribleDraftRequest, CreateWeb3RaribleDraftResponse>(
             localVariableConfig
         )
     }
@@ -1500,12 +1579,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3RaribleDraft
     *
+    * @param createWeb3RaribleDraftRequest  
     * @return RequestConfig
     */
-    fun createWeb3RaribleDraftRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3RaribleDraftRequestConfig(createWeb3RaribleDraftRequest: CreateWeb3RaribleDraftRequest) : RequestConfig<CreateWeb3RaribleDraftRequest> {
+        val localVariableBody = createWeb3RaribleDraftRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1520,6 +1601,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
     * 
+    * @param createWeb3RaribleListingRequest  
     * @return OrderHashResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1529,8 +1611,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3RaribleListing() : OrderHashResponse {
-        val localVarResponse = createWeb3RaribleListingWithHttpInfo()
+    fun createWeb3RaribleListing(createWeb3RaribleListingRequest: CreateWeb3RaribleListingRequest) : OrderHashResponse {
+        val localVarResponse = createWeb3RaribleListingWithHttpInfo(createWeb3RaribleListingRequest = createWeb3RaribleListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OrderHashResponse
@@ -1550,16 +1632,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Submit a signed Rarible V2 listing: the signature is verified, then the order is posted to Rarible and recorded.
     * 
+    * @param createWeb3RaribleListingRequest  
     * @return ApiResponse<OrderHashResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3RaribleListingWithHttpInfo() : ApiResponse<OrderHashResponse?> {
-        val localVariableConfig = createWeb3RaribleListingRequestConfig()
+    fun createWeb3RaribleListingWithHttpInfo(createWeb3RaribleListingRequest: CreateWeb3RaribleListingRequest) : ApiResponse<OrderHashResponse?> {
+        val localVariableConfig = createWeb3RaribleListingRequestConfig(createWeb3RaribleListingRequest = createWeb3RaribleListingRequest)
 
-        return request<Unit, OrderHashResponse>(
+        return request<CreateWeb3RaribleListingRequest, OrderHashResponse>(
             localVariableConfig
         )
     }
@@ -1567,12 +1650,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3RaribleListing
     *
+    * @param createWeb3RaribleListingRequest  
     * @return RequestConfig
     */
-    fun createWeb3RaribleListingRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3RaribleListingRequestConfig(createWeb3RaribleListingRequest: CreateWeb3RaribleListingRequest) : RequestConfig<CreateWeb3RaribleListingRequest> {
+        val localVariableBody = createWeb3RaribleListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1598,6 +1683,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
     * 
     * @param marketplace  
+    * @param createWeb3SolanaListTxRequest  
     * @return CreateWeb3SolanaListTxResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1607,8 +1693,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3SolanaListTx(marketplace: Marketplace_createWeb3SolanaListTx) : CreateWeb3SolanaListTxResponse {
-        val localVarResponse = createWeb3SolanaListTxWithHttpInfo(marketplace = marketplace)
+    fun createWeb3SolanaListTx(marketplace: Marketplace_createWeb3SolanaListTx, createWeb3SolanaListTxRequest: CreateWeb3SolanaListTxRequest) : CreateWeb3SolanaListTxResponse {
+        val localVarResponse = createWeb3SolanaListTxWithHttpInfo(marketplace = marketplace, createWeb3SolanaListTxRequest = createWeb3SolanaListTxRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3SolanaListTxResponse
@@ -1629,16 +1715,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Build an unsigned listing transaction on the Crossly book, Tensor or Magic Eden for a Solana NFT in your linked wallet.
     * 
     * @param marketplace  
+    * @param createWeb3SolanaListTxRequest  
     * @return ApiResponse<CreateWeb3SolanaListTxResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3SolanaListTxWithHttpInfo(marketplace: Marketplace_createWeb3SolanaListTx) : ApiResponse<CreateWeb3SolanaListTxResponse?> {
-        val localVariableConfig = createWeb3SolanaListTxRequestConfig(marketplace = marketplace)
+    fun createWeb3SolanaListTxWithHttpInfo(marketplace: Marketplace_createWeb3SolanaListTx, createWeb3SolanaListTxRequest: CreateWeb3SolanaListTxRequest) : ApiResponse<CreateWeb3SolanaListTxResponse?> {
+        val localVariableConfig = createWeb3SolanaListTxRequestConfig(marketplace = marketplace, createWeb3SolanaListTxRequest = createWeb3SolanaListTxRequest)
 
-        return request<Unit, CreateWeb3SolanaListTxResponse>(
+        return request<CreateWeb3SolanaListTxRequest, CreateWeb3SolanaListTxResponse>(
             localVariableConfig
         )
     }
@@ -1647,12 +1734,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createWeb3SolanaListTx
     *
     * @param marketplace  
+    * @param createWeb3SolanaListTxRequest  
     * @return RequestConfig
     */
-    fun createWeb3SolanaListTxRequestConfig(marketplace: Marketplace_createWeb3SolanaListTx) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3SolanaListTxRequestConfig(marketplace: Marketplace_createWeb3SolanaListTx, createWeb3SolanaListTxRequest: CreateWeb3SolanaListTxRequest) : RequestConfig<CreateWeb3SolanaListTxRequest> {
+        val localVariableBody = createWeb3SolanaListTxRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1678,6 +1767,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
     * 
     * @param marketplace  
+    * @param createWeb3SolanaListingRequest  
     * @return OrderHashResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1687,8 +1777,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3SolanaListing(marketplace: Marketplace_createWeb3SolanaListing) : OrderHashResponse {
-        val localVarResponse = createWeb3SolanaListingWithHttpInfo(marketplace = marketplace)
+    fun createWeb3SolanaListing(marketplace: Marketplace_createWeb3SolanaListing, createWeb3SolanaListingRequest: CreateWeb3SolanaListingRequest) : OrderHashResponse {
+        val localVarResponse = createWeb3SolanaListingWithHttpInfo(marketplace = marketplace, createWeb3SolanaListingRequest = createWeb3SolanaListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OrderHashResponse
@@ -1709,16 +1799,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Record a Crossly-book, Tensor or Magic Eden listing your wallet sent (read back from the chain first).
     * 
     * @param marketplace  
+    * @param createWeb3SolanaListingRequest  
     * @return ApiResponse<OrderHashResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3SolanaListingWithHttpInfo(marketplace: Marketplace_createWeb3SolanaListing) : ApiResponse<OrderHashResponse?> {
-        val localVariableConfig = createWeb3SolanaListingRequestConfig(marketplace = marketplace)
+    fun createWeb3SolanaListingWithHttpInfo(marketplace: Marketplace_createWeb3SolanaListing, createWeb3SolanaListingRequest: CreateWeb3SolanaListingRequest) : ApiResponse<OrderHashResponse?> {
+        val localVariableConfig = createWeb3SolanaListingRequestConfig(marketplace = marketplace, createWeb3SolanaListingRequest = createWeb3SolanaListingRequest)
 
-        return request<Unit, OrderHashResponse>(
+        return request<CreateWeb3SolanaListingRequest, OrderHashResponse>(
             localVariableConfig
         )
     }
@@ -1727,12 +1818,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createWeb3SolanaListing
     *
     * @param marketplace  
+    * @param createWeb3SolanaListingRequest  
     * @return RequestConfig
     */
-    fun createWeb3SolanaListingRequestConfig(marketplace: Marketplace_createWeb3SolanaListing) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3SolanaListingRequestConfig(marketplace: Marketplace_createWeb3SolanaListing, createWeb3SolanaListingRequest: CreateWeb3SolanaListingRequest) : RequestConfig<CreateWeb3SolanaListingRequest> {
+        val localVariableBody = createWeb3SolanaListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1747,6 +1840,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Record a sent bid; it is recorded only once its trade state exists on chain.
     * 
+    * @param createWeb3SolanaOfferRequest  
     * @return OrderHashResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1756,8 +1850,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3SolanaOffer() : OrderHashResponse {
-        val localVarResponse = createWeb3SolanaOfferWithHttpInfo()
+    fun createWeb3SolanaOffer(createWeb3SolanaOfferRequest: CreateWeb3SolanaOfferRequest) : OrderHashResponse {
+        val localVarResponse = createWeb3SolanaOfferWithHttpInfo(createWeb3SolanaOfferRequest = createWeb3SolanaOfferRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OrderHashResponse
@@ -1777,16 +1871,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Record a sent bid; it is recorded only once its trade state exists on chain.
     * 
+    * @param createWeb3SolanaOfferRequest  
     * @return ApiResponse<OrderHashResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3SolanaOfferWithHttpInfo() : ApiResponse<OrderHashResponse?> {
-        val localVariableConfig = createWeb3SolanaOfferRequestConfig()
+    fun createWeb3SolanaOfferWithHttpInfo(createWeb3SolanaOfferRequest: CreateWeb3SolanaOfferRequest) : ApiResponse<OrderHashResponse?> {
+        val localVariableConfig = createWeb3SolanaOfferRequestConfig(createWeb3SolanaOfferRequest = createWeb3SolanaOfferRequest)
 
-        return request<Unit, OrderHashResponse>(
+        return request<CreateWeb3SolanaOfferRequest, OrderHashResponse>(
             localVariableConfig
         )
     }
@@ -1794,12 +1889,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3SolanaOffer
     *
+    * @param createWeb3SolanaOfferRequest  
     * @return RequestConfig
     */
-    fun createWeb3SolanaOfferRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3SolanaOfferRequestConfig(createWeb3SolanaOfferRequest: CreateWeb3SolanaOfferRequest) : RequestConfig<CreateWeb3SolanaOfferRequest> {
+        val localVariableBody = createWeb3SolanaOfferRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1815,6 +1912,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
     * 
     * @param hash  
+    * @param createWeb3SolanaOfferAcceptTxRequest  
     * @return CreateWeb3SolanaListTxResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1824,8 +1922,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3SolanaOfferAcceptTx(hash: kotlin.String) : CreateWeb3SolanaListTxResponse {
-        val localVarResponse = createWeb3SolanaOfferAcceptTxWithHttpInfo(hash = hash)
+    fun createWeb3SolanaOfferAcceptTx(hash: kotlin.String, createWeb3SolanaOfferAcceptTxRequest: CreateWeb3SolanaOfferAcceptTxRequest) : CreateWeb3SolanaListTxResponse {
+        val localVarResponse = createWeb3SolanaOfferAcceptTxWithHttpInfo(hash = hash, createWeb3SolanaOfferAcceptTxRequest = createWeb3SolanaOfferAcceptTxRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3SolanaListTxResponse
@@ -1846,16 +1944,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Build the sale into a bid from your linked wallet that holds the NFT (sell + execute_sale, one transaction).
     * 
     * @param hash  
+    * @param createWeb3SolanaOfferAcceptTxRequest  
     * @return ApiResponse<CreateWeb3SolanaListTxResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3SolanaOfferAcceptTxWithHttpInfo(hash: kotlin.String) : ApiResponse<CreateWeb3SolanaListTxResponse?> {
-        val localVariableConfig = createWeb3SolanaOfferAcceptTxRequestConfig(hash = hash)
+    fun createWeb3SolanaOfferAcceptTxWithHttpInfo(hash: kotlin.String, createWeb3SolanaOfferAcceptTxRequest: CreateWeb3SolanaOfferAcceptTxRequest) : ApiResponse<CreateWeb3SolanaListTxResponse?> {
+        val localVariableConfig = createWeb3SolanaOfferAcceptTxRequestConfig(hash = hash, createWeb3SolanaOfferAcceptTxRequest = createWeb3SolanaOfferAcceptTxRequest)
 
-        return request<Unit, CreateWeb3SolanaListTxResponse>(
+        return request<CreateWeb3SolanaOfferAcceptTxRequest, CreateWeb3SolanaListTxResponse>(
             localVariableConfig
         )
     }
@@ -1864,12 +1963,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createWeb3SolanaOfferAcceptTx
     *
     * @param hash  
+    * @param createWeb3SolanaOfferAcceptTxRequest  
     * @return RequestConfig
     */
-    fun createWeb3SolanaOfferAcceptTxRequestConfig(hash: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3SolanaOfferAcceptTxRequestConfig(hash: kotlin.String, createWeb3SolanaOfferAcceptTxRequest: CreateWeb3SolanaOfferAcceptTxRequest) : RequestConfig<CreateWeb3SolanaOfferAcceptTxRequest> {
+        val localVariableBody = createWeb3SolanaOfferAcceptTxRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1885,6 +1986,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Build the cancel of your bid: the SOL your other bids do not need comes back.
     * 
     * @param hash  
+    * @param createWeb3SolanaOfferCancelTxRequest  
     * @return CreateWeb3SolanaListTxResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1894,8 +1996,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3SolanaOfferCancelTx(hash: kotlin.String) : CreateWeb3SolanaListTxResponse {
-        val localVarResponse = createWeb3SolanaOfferCancelTxWithHttpInfo(hash = hash)
+    fun createWeb3SolanaOfferCancelTx(hash: kotlin.String, createWeb3SolanaOfferCancelTxRequest: CreateWeb3SolanaOfferCancelTxRequest) : CreateWeb3SolanaListTxResponse {
+        val localVarResponse = createWeb3SolanaOfferCancelTxWithHttpInfo(hash = hash, createWeb3SolanaOfferCancelTxRequest = createWeb3SolanaOfferCancelTxRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3SolanaListTxResponse
@@ -1916,16 +2018,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Build the cancel of your bid: the SOL your other bids do not need comes back.
     * 
     * @param hash  
+    * @param createWeb3SolanaOfferCancelTxRequest  
     * @return ApiResponse<CreateWeb3SolanaListTxResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3SolanaOfferCancelTxWithHttpInfo(hash: kotlin.String) : ApiResponse<CreateWeb3SolanaListTxResponse?> {
-        val localVariableConfig = createWeb3SolanaOfferCancelTxRequestConfig(hash = hash)
+    fun createWeb3SolanaOfferCancelTxWithHttpInfo(hash: kotlin.String, createWeb3SolanaOfferCancelTxRequest: CreateWeb3SolanaOfferCancelTxRequest) : ApiResponse<CreateWeb3SolanaListTxResponse?> {
+        val localVariableConfig = createWeb3SolanaOfferCancelTxRequestConfig(hash = hash, createWeb3SolanaOfferCancelTxRequest = createWeb3SolanaOfferCancelTxRequest)
 
-        return request<Unit, CreateWeb3SolanaListTxResponse>(
+        return request<CreateWeb3SolanaOfferCancelTxRequest, CreateWeb3SolanaListTxResponse>(
             localVariableConfig
         )
     }
@@ -1934,12 +2037,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createWeb3SolanaOfferCancelTx
     *
     * @param hash  
+    * @param createWeb3SolanaOfferCancelTxRequest  
     * @return RequestConfig
     */
-    fun createWeb3SolanaOfferCancelTxRequestConfig(hash: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3SolanaOfferCancelTxRequestConfig(hash: kotlin.String, createWeb3SolanaOfferCancelTxRequest: CreateWeb3SolanaOfferCancelTxRequest) : RequestConfig<CreateWeb3SolanaOfferCancelTxRequest> {
+        val localVariableBody = createWeb3SolanaOfferCancelTxRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1955,6 +2060,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Apply a sent accept or cancel once the chain shows the bid closed.
     * 
     * @param hash  
+    * @param createWeb3SolanaOfferConfirmRequest  
     * @return CreateWeb3SolanaOfferConfirmResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1964,8 +2070,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3SolanaOfferConfirm(hash: kotlin.String) : CreateWeb3SolanaOfferConfirmResponse {
-        val localVarResponse = createWeb3SolanaOfferConfirmWithHttpInfo(hash = hash)
+    fun createWeb3SolanaOfferConfirm(hash: kotlin.String, createWeb3SolanaOfferConfirmRequest: CreateWeb3SolanaOfferConfirmRequest) : CreateWeb3SolanaOfferConfirmResponse {
+        val localVarResponse = createWeb3SolanaOfferConfirmWithHttpInfo(hash = hash, createWeb3SolanaOfferConfirmRequest = createWeb3SolanaOfferConfirmRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3SolanaOfferConfirmResponse
@@ -1986,16 +2092,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Apply a sent accept or cancel once the chain shows the bid closed.
     * 
     * @param hash  
+    * @param createWeb3SolanaOfferConfirmRequest  
     * @return ApiResponse<CreateWeb3SolanaOfferConfirmResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3SolanaOfferConfirmWithHttpInfo(hash: kotlin.String) : ApiResponse<CreateWeb3SolanaOfferConfirmResponse?> {
-        val localVariableConfig = createWeb3SolanaOfferConfirmRequestConfig(hash = hash)
+    fun createWeb3SolanaOfferConfirmWithHttpInfo(hash: kotlin.String, createWeb3SolanaOfferConfirmRequest: CreateWeb3SolanaOfferConfirmRequest) : ApiResponse<CreateWeb3SolanaOfferConfirmResponse?> {
+        val localVariableConfig = createWeb3SolanaOfferConfirmRequestConfig(hash = hash, createWeb3SolanaOfferConfirmRequest = createWeb3SolanaOfferConfirmRequest)
 
-        return request<Unit, CreateWeb3SolanaOfferConfirmResponse>(
+        return request<CreateWeb3SolanaOfferConfirmRequest, CreateWeb3SolanaOfferConfirmResponse>(
             localVariableConfig
         )
     }
@@ -2004,12 +2111,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createWeb3SolanaOfferConfirm
     *
     * @param hash  
+    * @param createWeb3SolanaOfferConfirmRequest  
     * @return RequestConfig
     */
-    fun createWeb3SolanaOfferConfirmRequestConfig(hash: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3SolanaOfferConfirmRequestConfig(hash: kotlin.String, createWeb3SolanaOfferConfirmRequest: CreateWeb3SolanaOfferConfirmRequest) : RequestConfig<CreateWeb3SolanaOfferConfirmRequest> {
+        val localVariableBody = createWeb3SolanaOfferConfirmRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2024,6 +2133,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Build a bid on a Solana NFT on Crossly&#39;s book for your linked wallet to sign; the SOL goes into your Auction House escrow.
     * 
+    * @param createWeb3SolanaOfferTxRequest  
     * @return CreateWeb3SolanaOfferTxResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2033,8 +2143,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3SolanaOfferTx() : CreateWeb3SolanaOfferTxResponse {
-        val localVarResponse = createWeb3SolanaOfferTxWithHttpInfo()
+    fun createWeb3SolanaOfferTx(createWeb3SolanaOfferTxRequest: CreateWeb3SolanaOfferTxRequest) : CreateWeb3SolanaOfferTxResponse {
+        val localVarResponse = createWeb3SolanaOfferTxWithHttpInfo(createWeb3SolanaOfferTxRequest = createWeb3SolanaOfferTxRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3SolanaOfferTxResponse
@@ -2054,16 +2164,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Build a bid on a Solana NFT on Crossly&#39;s book for your linked wallet to sign; the SOL goes into your Auction House escrow.
     * 
+    * @param createWeb3SolanaOfferTxRequest  
     * @return ApiResponse<CreateWeb3SolanaOfferTxResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3SolanaOfferTxWithHttpInfo() : ApiResponse<CreateWeb3SolanaOfferTxResponse?> {
-        val localVariableConfig = createWeb3SolanaOfferTxRequestConfig()
+    fun createWeb3SolanaOfferTxWithHttpInfo(createWeb3SolanaOfferTxRequest: CreateWeb3SolanaOfferTxRequest) : ApiResponse<CreateWeb3SolanaOfferTxResponse?> {
+        val localVariableConfig = createWeb3SolanaOfferTxRequestConfig(createWeb3SolanaOfferTxRequest = createWeb3SolanaOfferTxRequest)
 
-        return request<Unit, CreateWeb3SolanaOfferTxResponse>(
+        return request<CreateWeb3SolanaOfferTxRequest, CreateWeb3SolanaOfferTxResponse>(
             localVariableConfig
         )
     }
@@ -2071,12 +2182,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3SolanaOfferTx
     *
+    * @param createWeb3SolanaOfferTxRequest  
     * @return RequestConfig
     */
-    fun createWeb3SolanaOfferTxRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3SolanaOfferTxRequestConfig(createWeb3SolanaOfferTxRequest: CreateWeb3SolanaOfferTxRequest) : RequestConfig<CreateWeb3SolanaOfferTxRequest> {
+        val localVariableBody = createWeb3SolanaOfferTxRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2092,6 +2205,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
     * 
     * @param hash  
+    * @param createWeb3SolanaOrderBuyTxRequest  
     * @return CreateWeb3SolanaOrderBuyTxResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2101,8 +2215,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3SolanaOrderBuyTx(hash: kotlin.String) : CreateWeb3SolanaOrderBuyTxResponse {
-        val localVarResponse = createWeb3SolanaOrderBuyTxWithHttpInfo(hash = hash)
+    fun createWeb3SolanaOrderBuyTx(hash: kotlin.String, createWeb3SolanaOrderBuyTxRequest: CreateWeb3SolanaOrderBuyTxRequest) : CreateWeb3SolanaOrderBuyTxResponse {
+        val localVarResponse = createWeb3SolanaOrderBuyTxWithHttpInfo(hash = hash, createWeb3SolanaOrderBuyTxRequest = createWeb3SolanaOrderBuyTxRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3SolanaOrderBuyTxResponse
@@ -2123,16 +2237,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Build the unsigned transaction that buys a Solana listing (price capped at the listed price).
     * 
     * @param hash  
+    * @param createWeb3SolanaOrderBuyTxRequest  
     * @return ApiResponse<CreateWeb3SolanaOrderBuyTxResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3SolanaOrderBuyTxWithHttpInfo(hash: kotlin.String) : ApiResponse<CreateWeb3SolanaOrderBuyTxResponse?> {
-        val localVariableConfig = createWeb3SolanaOrderBuyTxRequestConfig(hash = hash)
+    fun createWeb3SolanaOrderBuyTxWithHttpInfo(hash: kotlin.String, createWeb3SolanaOrderBuyTxRequest: CreateWeb3SolanaOrderBuyTxRequest) : ApiResponse<CreateWeb3SolanaOrderBuyTxResponse?> {
+        val localVariableConfig = createWeb3SolanaOrderBuyTxRequestConfig(hash = hash, createWeb3SolanaOrderBuyTxRequest = createWeb3SolanaOrderBuyTxRequest)
 
-        return request<Unit, CreateWeb3SolanaOrderBuyTxResponse>(
+        return request<CreateWeb3SolanaOrderBuyTxRequest, CreateWeb3SolanaOrderBuyTxResponse>(
             localVariableConfig
         )
     }
@@ -2141,12 +2256,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createWeb3SolanaOrderBuyTx
     *
     * @param hash  
+    * @param createWeb3SolanaOrderBuyTxRequest  
     * @return RequestConfig
     */
-    fun createWeb3SolanaOrderBuyTxRequestConfig(hash: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3SolanaOrderBuyTxRequestConfig(hash: kotlin.String, createWeb3SolanaOrderBuyTxRequest: CreateWeb3SolanaOrderBuyTxRequest) : RequestConfig<CreateWeb3SolanaOrderBuyTxRequest> {
+        val localVariableBody = createWeb3SolanaOrderBuyTxRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2162,6 +2279,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
     * 
     * @param hash  
+    * @param createWeb3SolanaOrderConfirmRequest  
     * @return CreateWeb3SolanaOfferConfirmResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2171,8 +2289,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3SolanaOrderConfirm(hash: kotlin.String) : CreateWeb3SolanaOfferConfirmResponse {
-        val localVarResponse = createWeb3SolanaOrderConfirmWithHttpInfo(hash = hash)
+    fun createWeb3SolanaOrderConfirm(hash: kotlin.String, createWeb3SolanaOrderConfirmRequest: CreateWeb3SolanaOrderConfirmRequest) : CreateWeb3SolanaOfferConfirmResponse {
+        val localVarResponse = createWeb3SolanaOrderConfirmWithHttpInfo(hash = hash, createWeb3SolanaOrderConfirmRequest = createWeb3SolanaOrderConfirmRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3SolanaOfferConfirmResponse
@@ -2193,16 +2311,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Apply a sent Solana buy or delist to the book (the transaction is read back from the chain).
     * 
     * @param hash  
+    * @param createWeb3SolanaOrderConfirmRequest  
     * @return ApiResponse<CreateWeb3SolanaOfferConfirmResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3SolanaOrderConfirmWithHttpInfo(hash: kotlin.String) : ApiResponse<CreateWeb3SolanaOfferConfirmResponse?> {
-        val localVariableConfig = createWeb3SolanaOrderConfirmRequestConfig(hash = hash)
+    fun createWeb3SolanaOrderConfirmWithHttpInfo(hash: kotlin.String, createWeb3SolanaOrderConfirmRequest: CreateWeb3SolanaOrderConfirmRequest) : ApiResponse<CreateWeb3SolanaOfferConfirmResponse?> {
+        val localVariableConfig = createWeb3SolanaOrderConfirmRequestConfig(hash = hash, createWeb3SolanaOrderConfirmRequest = createWeb3SolanaOrderConfirmRequest)
 
-        return request<Unit, CreateWeb3SolanaOfferConfirmResponse>(
+        return request<CreateWeb3SolanaOrderConfirmRequest, CreateWeb3SolanaOfferConfirmResponse>(
             localVariableConfig
         )
     }
@@ -2211,12 +2330,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createWeb3SolanaOrderConfirm
     *
     * @param hash  
+    * @param createWeb3SolanaOrderConfirmRequest  
     * @return RequestConfig
     */
-    fun createWeb3SolanaOrderConfirmRequestConfig(hash: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3SolanaOrderConfirmRequestConfig(hash: kotlin.String, createWeb3SolanaOrderConfirmRequest: CreateWeb3SolanaOrderConfirmRequest) : RequestConfig<CreateWeb3SolanaOrderConfirmRequest> {
+        val localVariableBody = createWeb3SolanaOrderConfirmRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2232,6 +2353,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Build the unsigned transaction that takes your Solana listing down.
     * 
     * @param hash  
+    * @param createWeb3SolanaOfferCancelTxRequest  
     * @return CreateWeb3SolanaListTxResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2241,8 +2363,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3SolanaOrderDelistTx(hash: kotlin.String) : CreateWeb3SolanaListTxResponse {
-        val localVarResponse = createWeb3SolanaOrderDelistTxWithHttpInfo(hash = hash)
+    fun createWeb3SolanaOrderDelistTx(hash: kotlin.String, createWeb3SolanaOfferCancelTxRequest: CreateWeb3SolanaOfferCancelTxRequest) : CreateWeb3SolanaListTxResponse {
+        val localVarResponse = createWeb3SolanaOrderDelistTxWithHttpInfo(hash = hash, createWeb3SolanaOfferCancelTxRequest = createWeb3SolanaOfferCancelTxRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3SolanaListTxResponse
@@ -2263,16 +2385,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Build the unsigned transaction that takes your Solana listing down.
     * 
     * @param hash  
+    * @param createWeb3SolanaOfferCancelTxRequest  
     * @return ApiResponse<CreateWeb3SolanaListTxResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3SolanaOrderDelistTxWithHttpInfo(hash: kotlin.String) : ApiResponse<CreateWeb3SolanaListTxResponse?> {
-        val localVariableConfig = createWeb3SolanaOrderDelistTxRequestConfig(hash = hash)
+    fun createWeb3SolanaOrderDelistTxWithHttpInfo(hash: kotlin.String, createWeb3SolanaOfferCancelTxRequest: CreateWeb3SolanaOfferCancelTxRequest) : ApiResponse<CreateWeb3SolanaListTxResponse?> {
+        val localVariableConfig = createWeb3SolanaOrderDelistTxRequestConfig(hash = hash, createWeb3SolanaOfferCancelTxRequest = createWeb3SolanaOfferCancelTxRequest)
 
-        return request<Unit, CreateWeb3SolanaListTxResponse>(
+        return request<CreateWeb3SolanaOfferCancelTxRequest, CreateWeb3SolanaListTxResponse>(
             localVariableConfig
         )
     }
@@ -2281,12 +2404,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createWeb3SolanaOrderDelistTx
     *
     * @param hash  
+    * @param createWeb3SolanaOfferCancelTxRequest  
     * @return RequestConfig
     */
-    fun createWeb3SolanaOrderDelistTxRequestConfig(hash: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3SolanaOrderDelistTxRequestConfig(hash: kotlin.String, createWeb3SolanaOfferCancelTxRequest: CreateWeb3SolanaOfferCancelTxRequest) : RequestConfig<CreateWeb3SolanaOfferCancelTxRequest> {
+        val localVariableBody = createWeb3SolanaOfferCancelTxRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2703,6 +2828,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
     * 
+    * @param createWeb3StoreWalletRequest  
     * @return CreateWeb3StoreWalletResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2712,8 +2838,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3StoreWallet() : CreateWeb3StoreWalletResponse {
-        val localVarResponse = createWeb3StoreWalletWithHttpInfo()
+    fun createWeb3StoreWallet(createWeb3StoreWalletRequest: CreateWeb3StoreWalletRequest) : CreateWeb3StoreWalletResponse {
+        val localVarResponse = createWeb3StoreWalletWithHttpInfo(createWeb3StoreWalletRequest = createWeb3StoreWalletRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3StoreWalletResponse
@@ -2733,16 +2859,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Link one of your verified wallets to the store so it sells NFTs from it and is paid into it.
     * 
+    * @param createWeb3StoreWalletRequest  
     * @return ApiResponse<CreateWeb3StoreWalletResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3StoreWalletWithHttpInfo() : ApiResponse<CreateWeb3StoreWalletResponse?> {
-        val localVariableConfig = createWeb3StoreWalletRequestConfig()
+    fun createWeb3StoreWalletWithHttpInfo(createWeb3StoreWalletRequest: CreateWeb3StoreWalletRequest) : ApiResponse<CreateWeb3StoreWalletResponse?> {
+        val localVariableConfig = createWeb3StoreWalletRequestConfig(createWeb3StoreWalletRequest = createWeb3StoreWalletRequest)
 
-        return request<Unit, CreateWeb3StoreWalletResponse>(
+        return request<CreateWeb3StoreWalletRequest, CreateWeb3StoreWalletResponse>(
             localVariableConfig
         )
     }
@@ -2750,12 +2877,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3StoreWallet
     *
+    * @param createWeb3StoreWalletRequest  
     * @return RequestConfig
     */
-    fun createWeb3StoreWalletRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3StoreWalletRequestConfig(createWeb3StoreWalletRequest: CreateWeb3StoreWalletRequest) : RequestConfig<CreateWeb3StoreWalletRequest> {
+        val localVariableBody = createWeb3StoreWalletRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2770,6 +2899,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Start adding a selling wallet to the store: the message the wallet signs.
     * 
+    * @param createWeb3WalletChallengeRequest  
     * @return CreateWeb3WalletChallengeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2779,8 +2909,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3StoreWalletChallenge() : CreateWeb3WalletChallengeResponse {
-        val localVarResponse = createWeb3StoreWalletChallengeWithHttpInfo()
+    fun createWeb3StoreWalletChallenge(createWeb3WalletChallengeRequest: CreateWeb3WalletChallengeRequest) : CreateWeb3WalletChallengeResponse {
+        val localVarResponse = createWeb3StoreWalletChallengeWithHttpInfo(createWeb3WalletChallengeRequest = createWeb3WalletChallengeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3WalletChallengeResponse
@@ -2800,16 +2930,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Start adding a selling wallet to the store: the message the wallet signs.
     * 
+    * @param createWeb3WalletChallengeRequest  
     * @return ApiResponse<CreateWeb3WalletChallengeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3StoreWalletChallengeWithHttpInfo() : ApiResponse<CreateWeb3WalletChallengeResponse?> {
-        val localVariableConfig = createWeb3StoreWalletChallengeRequestConfig()
+    fun createWeb3StoreWalletChallengeWithHttpInfo(createWeb3WalletChallengeRequest: CreateWeb3WalletChallengeRequest) : ApiResponse<CreateWeb3WalletChallengeResponse?> {
+        val localVariableConfig = createWeb3StoreWalletChallengeRequestConfig(createWeb3WalletChallengeRequest = createWeb3WalletChallengeRequest)
 
-        return request<Unit, CreateWeb3WalletChallengeResponse>(
+        return request<CreateWeb3WalletChallengeRequest, CreateWeb3WalletChallengeResponse>(
             localVariableConfig
         )
     }
@@ -2817,12 +2948,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3StoreWalletChallenge
     *
+    * @param createWeb3WalletChallengeRequest  
     * @return RequestConfig
     */
-    fun createWeb3StoreWalletChallengeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3StoreWalletChallengeRequestConfig(createWeb3WalletChallengeRequest: CreateWeb3WalletChallengeRequest) : RequestConfig<CreateWeb3WalletChallengeRequest> {
+        val localVariableBody = createWeb3WalletChallengeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2838,6 +2971,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Add picked NFTs (&#x60;tokens: [{ chain, contract, tokenId }]&#x60;) from a store wallet to inventory.
     * 
     * @param walletId  
+    * @param createWeb3StoreWalletImportRequest  
     * @return CreateWeb3WalletImportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2847,8 +2981,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3StoreWalletImport(walletId: java.util.UUID) : CreateWeb3WalletImportResponse {
-        val localVarResponse = createWeb3StoreWalletImportWithHttpInfo(walletId = walletId)
+    fun createWeb3StoreWalletImport(walletId: java.util.UUID, createWeb3StoreWalletImportRequest: CreateWeb3StoreWalletImportRequest) : CreateWeb3WalletImportResponse {
+        val localVarResponse = createWeb3StoreWalletImportWithHttpInfo(walletId = walletId, createWeb3StoreWalletImportRequest = createWeb3StoreWalletImportRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3WalletImportResponse
@@ -2869,16 +3003,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Add picked NFTs (&#x60;tokens: [{ chain, contract, tokenId }]&#x60;) from a store wallet to inventory.
     * 
     * @param walletId  
+    * @param createWeb3StoreWalletImportRequest  
     * @return ApiResponse<CreateWeb3WalletImportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3StoreWalletImportWithHttpInfo(walletId: java.util.UUID) : ApiResponse<CreateWeb3WalletImportResponse?> {
-        val localVariableConfig = createWeb3StoreWalletImportRequestConfig(walletId = walletId)
+    fun createWeb3StoreWalletImportWithHttpInfo(walletId: java.util.UUID, createWeb3StoreWalletImportRequest: CreateWeb3StoreWalletImportRequest) : ApiResponse<CreateWeb3WalletImportResponse?> {
+        val localVariableConfig = createWeb3StoreWalletImportRequestConfig(walletId = walletId, createWeb3StoreWalletImportRequest = createWeb3StoreWalletImportRequest)
 
-        return request<Unit, CreateWeb3WalletImportResponse>(
+        return request<CreateWeb3StoreWalletImportRequest, CreateWeb3WalletImportResponse>(
             localVariableConfig
         )
     }
@@ -2887,12 +3022,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createWeb3StoreWalletImport
     *
     * @param walletId  
+    * @param createWeb3StoreWalletImportRequest  
     * @return RequestConfig
     */
-    fun createWeb3StoreWalletImportRequestConfig(walletId: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3StoreWalletImportRequestConfig(walletId: java.util.UUID, createWeb3StoreWalletImportRequest: CreateWeb3StoreWalletImportRequest) : RequestConfig<CreateWeb3StoreWalletImportRequest> {
+        val localVariableBody = createWeb3StoreWalletImportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2977,6 +3114,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Finish adding a selling wallet: verify its signature and link it to the store.
     * 
+    * @param createWeb3StoreWalletVerifyRequest  
     * @return CreateWeb3StoreWalletResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2986,8 +3124,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3StoreWalletVerify() : CreateWeb3StoreWalletResponse {
-        val localVarResponse = createWeb3StoreWalletVerifyWithHttpInfo()
+    fun createWeb3StoreWalletVerify(createWeb3StoreWalletVerifyRequest: CreateWeb3StoreWalletVerifyRequest) : CreateWeb3StoreWalletResponse {
+        val localVarResponse = createWeb3StoreWalletVerifyWithHttpInfo(createWeb3StoreWalletVerifyRequest = createWeb3StoreWalletVerifyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3StoreWalletResponse
@@ -3007,16 +3145,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Finish adding a selling wallet: verify its signature and link it to the store.
     * 
+    * @param createWeb3StoreWalletVerifyRequest  
     * @return ApiResponse<CreateWeb3StoreWalletResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3StoreWalletVerifyWithHttpInfo() : ApiResponse<CreateWeb3StoreWalletResponse?> {
-        val localVariableConfig = createWeb3StoreWalletVerifyRequestConfig()
+    fun createWeb3StoreWalletVerifyWithHttpInfo(createWeb3StoreWalletVerifyRequest: CreateWeb3StoreWalletVerifyRequest) : ApiResponse<CreateWeb3StoreWalletResponse?> {
+        val localVariableConfig = createWeb3StoreWalletVerifyRequestConfig(createWeb3StoreWalletVerifyRequest = createWeb3StoreWalletVerifyRequest)
 
-        return request<Unit, CreateWeb3StoreWalletResponse>(
+        return request<CreateWeb3StoreWalletVerifyRequest, CreateWeb3StoreWalletResponse>(
             localVariableConfig
         )
     }
@@ -3024,12 +3163,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3StoreWalletVerify
     *
+    * @param createWeb3StoreWalletVerifyRequest  
     * @return RequestConfig
     */
-    fun createWeb3StoreWalletVerifyRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3StoreWalletVerifyRequestConfig(createWeb3StoreWalletVerifyRequest: CreateWeb3StoreWalletVerifyRequest) : RequestConfig<CreateWeb3StoreWalletVerifyRequest> {
+        val localVariableBody = createWeb3StoreWalletVerifyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3120,6 +3261,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Apply a Seaport transaction&#39;s fills and cancels to the Crossly book (read from the receipt).
     * 
+    * @param createWeb3TransactionRequest  
     * @return CreateWeb3TransactionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3129,8 +3271,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3Transaction() : CreateWeb3TransactionResponse {
-        val localVarResponse = createWeb3TransactionWithHttpInfo()
+    fun createWeb3Transaction(createWeb3TransactionRequest: CreateWeb3TransactionRequest) : CreateWeb3TransactionResponse {
+        val localVarResponse = createWeb3TransactionWithHttpInfo(createWeb3TransactionRequest = createWeb3TransactionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3TransactionResponse
@@ -3150,16 +3292,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Apply a Seaport transaction&#39;s fills and cancels to the Crossly book (read from the receipt).
     * 
+    * @param createWeb3TransactionRequest  
     * @return ApiResponse<CreateWeb3TransactionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3TransactionWithHttpInfo() : ApiResponse<CreateWeb3TransactionResponse?> {
-        val localVariableConfig = createWeb3TransactionRequestConfig()
+    fun createWeb3TransactionWithHttpInfo(createWeb3TransactionRequest: CreateWeb3TransactionRequest) : ApiResponse<CreateWeb3TransactionResponse?> {
+        val localVariableConfig = createWeb3TransactionRequestConfig(createWeb3TransactionRequest = createWeb3TransactionRequest)
 
-        return request<Unit, CreateWeb3TransactionResponse>(
+        return request<CreateWeb3TransactionRequest, CreateWeb3TransactionResponse>(
             localVariableConfig
         )
     }
@@ -3167,12 +3310,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3Transaction
     *
+    * @param createWeb3TransactionRequest  
     * @return RequestConfig
     */
-    fun createWeb3TransactionRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3TransactionRequestConfig(createWeb3TransactionRequest: CreateWeb3TransactionRequest) : RequestConfig<CreateWeb3TransactionRequest> {
+        val localVariableBody = createWeb3TransactionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3187,6 +3332,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Start linking a wallet: returns the message the wallet must sign.
     * 
+    * @param createWeb3WalletChallengeRequest  
     * @return CreateWeb3WalletChallengeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3196,8 +3342,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3WalletChallenge() : CreateWeb3WalletChallengeResponse {
-        val localVarResponse = createWeb3WalletChallengeWithHttpInfo()
+    fun createWeb3WalletChallenge(createWeb3WalletChallengeRequest: CreateWeb3WalletChallengeRequest) : CreateWeb3WalletChallengeResponse {
+        val localVarResponse = createWeb3WalletChallengeWithHttpInfo(createWeb3WalletChallengeRequest = createWeb3WalletChallengeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3WalletChallengeResponse
@@ -3217,16 +3363,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Start linking a wallet: returns the message the wallet must sign.
     * 
+    * @param createWeb3WalletChallengeRequest  
     * @return ApiResponse<CreateWeb3WalletChallengeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3WalletChallengeWithHttpInfo() : ApiResponse<CreateWeb3WalletChallengeResponse?> {
-        val localVariableConfig = createWeb3WalletChallengeRequestConfig()
+    fun createWeb3WalletChallengeWithHttpInfo(createWeb3WalletChallengeRequest: CreateWeb3WalletChallengeRequest) : ApiResponse<CreateWeb3WalletChallengeResponse?> {
+        val localVariableConfig = createWeb3WalletChallengeRequestConfig(createWeb3WalletChallengeRequest = createWeb3WalletChallengeRequest)
 
-        return request<Unit, CreateWeb3WalletChallengeResponse>(
+        return request<CreateWeb3WalletChallengeRequest, CreateWeb3WalletChallengeResponse>(
             localVariableConfig
         )
     }
@@ -3234,12 +3381,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3WalletChallenge
     *
+    * @param createWeb3WalletChallengeRequest  
     * @return RequestConfig
     */
-    fun createWeb3WalletChallengeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3WalletChallengeRequestConfig(createWeb3WalletChallengeRequest: CreateWeb3WalletChallengeRequest) : RequestConfig<CreateWeb3WalletChallengeRequest> {
+        val localVariableBody = createWeb3WalletChallengeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3394,6 +3543,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Finish linking a wallet with its signature over the challenge message.
     * 
+    * @param createWeb3WalletVerifyRequest  
     * @return CreateWeb3WalletVerifyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3403,8 +3553,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWeb3WalletVerify() : CreateWeb3WalletVerifyResponse {
-        val localVarResponse = createWeb3WalletVerifyWithHttpInfo()
+    fun createWeb3WalletVerify(createWeb3WalletVerifyRequest: CreateWeb3WalletVerifyRequest) : CreateWeb3WalletVerifyResponse {
+        val localVarResponse = createWeb3WalletVerifyWithHttpInfo(createWeb3WalletVerifyRequest = createWeb3WalletVerifyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWeb3WalletVerifyResponse
@@ -3424,16 +3574,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Finish linking a wallet with its signature over the challenge message.
     * 
+    * @param createWeb3WalletVerifyRequest  
     * @return ApiResponse<CreateWeb3WalletVerifyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWeb3WalletVerifyWithHttpInfo() : ApiResponse<CreateWeb3WalletVerifyResponse?> {
-        val localVariableConfig = createWeb3WalletVerifyRequestConfig()
+    fun createWeb3WalletVerifyWithHttpInfo(createWeb3WalletVerifyRequest: CreateWeb3WalletVerifyRequest) : ApiResponse<CreateWeb3WalletVerifyResponse?> {
+        val localVariableConfig = createWeb3WalletVerifyRequestConfig(createWeb3WalletVerifyRequest = createWeb3WalletVerifyRequest)
 
-        return request<Unit, CreateWeb3WalletVerifyResponse>(
+        return request<CreateWeb3WalletVerifyRequest, CreateWeb3WalletVerifyResponse>(
             localVariableConfig
         )
     }
@@ -3441,12 +3592,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createWeb3WalletVerify
     *
+    * @param createWeb3WalletVerifyRequest  
     * @return RequestConfig
     */
-    fun createWeb3WalletVerifyRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWeb3WalletVerifyRequestConfig(createWeb3WalletVerifyRequest: CreateWeb3WalletVerifyRequest) : RequestConfig<CreateWeb3WalletVerifyRequest> {
+        val localVariableBody = createWeb3WalletVerifyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -4174,8 +4327,40 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter chain
+     */
+     enum class Chain_getWeb3Browse(val value: kotlin.String) {
+         @Json(name = "ethereum") ETHEREUM("ethereum"),
+         @Json(name = "base") BASE("base"),
+         @Json(name = "polygon") POLYGON("polygon"),
+         @Json(name = "arbitrum") ARBITRUM("arbitrum"),
+         @Json(name = "optimism") OPTIMISM("optimism"),
+         @Json(name = "solana") SOLANA("solana"),
+         ;
+     }
+
+    /**
+     * enum for parameter category
+     */
+     enum class Category_getWeb3Browse(val value: kotlin.String) {
+         @Json(name = "pfps") PFPS("pfps"),
+         @Json(name = "art") ART("art"),
+         @Json(name = "gaming") GAMING("gaming"),
+         @Json(name = "memberships") MEMBERSHIPS("memberships"),
+         @Json(name = "music") MUSIC("music"),
+         @Json(name = "photography") PHOTOGRAPHY("photography"),
+         @Json(name = "sports-collectibles") SPORTS_MINUS_COLLECTIBLES("sports-collectibles"),
+         @Json(name = "physical-collectibles") PHYSICAL_MINUS_COLLECTIBLES("physical-collectibles"),
+         @Json(name = "virtual-worlds") VIRTUAL_MINUS_WORLDS("virtual-worlds"),
+         @Json(name = "domains") DOMAINS("domains"),
+         ;
+     }
+
+    /**
     * The Web3 directory&#39;s categories and chains, with how many collections each holds.
     * 
+    * @param chain  (optional)
+    * @param category  (optional)
     * @return GetWeb3BrowseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4185,8 +4370,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWeb3Browse() : GetWeb3BrowseResponse {
-        val localVarResponse = getWeb3BrowseWithHttpInfo()
+    fun getWeb3Browse(chain: Chain_getWeb3Browse? = null, category: Category_getWeb3Browse? = null) : GetWeb3BrowseResponse {
+        val localVarResponse = getWeb3BrowseWithHttpInfo(chain = chain, category = category)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWeb3BrowseResponse
@@ -4206,14 +4391,16 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * The Web3 directory&#39;s categories and chains, with how many collections each holds.
     * 
+    * @param chain  (optional)
+    * @param category  (optional)
     * @return ApiResponse<GetWeb3BrowseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWeb3BrowseWithHttpInfo() : ApiResponse<GetWeb3BrowseResponse?> {
-        val localVariableConfig = getWeb3BrowseRequestConfig()
+    fun getWeb3BrowseWithHttpInfo(chain: Chain_getWeb3Browse? = null, category: Category_getWeb3Browse? = null) : ApiResponse<GetWeb3BrowseResponse?> {
+        val localVariableConfig = getWeb3BrowseRequestConfig(chain = chain, category = category)
 
         return request<Unit, GetWeb3BrowseResponse>(
             localVariableConfig
@@ -4223,11 +4410,21 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation getWeb3Browse
     *
+    * @param chain  (optional)
+    * @param category  (optional)
     * @return RequestConfig
     */
-    fun getWeb3BrowseRequestConfig() : RequestConfig<Unit> {
+    fun getWeb3BrowseRequestConfig(chain: Chain_getWeb3Browse? = null, category: Category_getWeb3Browse? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (chain != null) {
+                    put("chain", listOf(chain.toString()))
+                }
+                if (category != null) {
+                    put("category", listOf(category.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -4460,10 +4657,27 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter sort
+     */
+     enum class Sort_getWeb3CollectionItem(val value: kotlin.String) {
+         @Json(name = "id") ID("id"),
+         @Json(name = "price") PRICE("price"),
+         @Json(name = "rarity") RARITY("rarity"),
+         ;
+     }
+
+    /**
     * A collection&#39;s NFTs: filter by traits (repeat trait&#x3D;Type:Value; OR within a type, AND across), search by name or token id, sort by id, rarity or Crossly price. Whole-collection once indexed.
     * 
     * @param chain  
     * @param contract  
+    * @param offset  (optional)
+    * @param limit  (optional)
+    * @param q  (optional)
+    * @param sort  (optional)
+    * @param trait  (optional)
+    * @param listed  (optional)
+    * @param pageKey  (optional)
     * @return GetWeb3CollectionItemResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4473,8 +4687,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWeb3CollectionItem(chain: kotlin.String, contract: kotlin.String) : GetWeb3CollectionItemResponse {
-        val localVarResponse = getWeb3CollectionItemWithHttpInfo(chain = chain, contract = contract)
+    fun getWeb3CollectionItem(chain: kotlin.String, contract: kotlin.String, offset: java.math.BigDecimal? = null, limit: java.math.BigDecimal? = null, q: kotlin.String? = null, sort: Sort_getWeb3CollectionItem? = null, trait: kotlin.String? = null, listed: kotlin.Boolean? = null, pageKey: kotlin.String? = null) : GetWeb3CollectionItemResponse {
+        val localVarResponse = getWeb3CollectionItemWithHttpInfo(chain = chain, contract = contract, offset = offset, limit = limit, q = q, sort = sort, trait = trait, listed = listed, pageKey = pageKey)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWeb3CollectionItemResponse
@@ -4496,14 +4710,21 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param chain  
     * @param contract  
+    * @param offset  (optional)
+    * @param limit  (optional)
+    * @param q  (optional)
+    * @param sort  (optional)
+    * @param trait  (optional)
+    * @param listed  (optional)
+    * @param pageKey  (optional)
     * @return ApiResponse<GetWeb3CollectionItemResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWeb3CollectionItemWithHttpInfo(chain: kotlin.String, contract: kotlin.String) : ApiResponse<GetWeb3CollectionItemResponse?> {
-        val localVariableConfig = getWeb3CollectionItemRequestConfig(chain = chain, contract = contract)
+    fun getWeb3CollectionItemWithHttpInfo(chain: kotlin.String, contract: kotlin.String, offset: java.math.BigDecimal? = null, limit: java.math.BigDecimal? = null, q: kotlin.String? = null, sort: Sort_getWeb3CollectionItem? = null, trait: kotlin.String? = null, listed: kotlin.Boolean? = null, pageKey: kotlin.String? = null) : ApiResponse<GetWeb3CollectionItemResponse?> {
+        val localVariableConfig = getWeb3CollectionItemRequestConfig(chain = chain, contract = contract, offset = offset, limit = limit, q = q, sort = sort, trait = trait, listed = listed, pageKey = pageKey)
 
         return request<Unit, GetWeb3CollectionItemResponse>(
             localVariableConfig
@@ -4515,11 +4736,41 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     *
     * @param chain  
     * @param contract  
+    * @param offset  (optional)
+    * @param limit  (optional)
+    * @param q  (optional)
+    * @param sort  (optional)
+    * @param trait  (optional)
+    * @param listed  (optional)
+    * @param pageKey  (optional)
     * @return RequestConfig
     */
-    fun getWeb3CollectionItemRequestConfig(chain: kotlin.String, contract: kotlin.String) : RequestConfig<Unit> {
+    fun getWeb3CollectionItemRequestConfig(chain: kotlin.String, contract: kotlin.String, offset: java.math.BigDecimal? = null, limit: java.math.BigDecimal? = null, q: kotlin.String? = null, sort: Sort_getWeb3CollectionItem? = null, trait: kotlin.String? = null, listed: kotlin.Boolean? = null, pageKey: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (offset != null) {
+                    put("offset", listOf(offset.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+                if (trait != null) {
+                    put("trait", listOf(trait.toString()))
+                }
+                if (listed != null) {
+                    put("listed", listOf(listed.toString()))
+                }
+                if (pageKey != null) {
+                    put("pageKey", listOf(pageKey.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -4610,6 +4861,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param chain  
     * @param contract  
+    * @param type  
+    * @param `value`  
     * @return GetWeb3CollectionTraitTokenResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4619,8 +4872,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWeb3CollectionTraitToken(chain: kotlin.String, contract: kotlin.String) : GetWeb3CollectionTraitTokenResponse {
-        val localVarResponse = getWeb3CollectionTraitTokenWithHttpInfo(chain = chain, contract = contract)
+    fun getWeb3CollectionTraitToken(chain: kotlin.String, contract: kotlin.String, type: kotlin.String, `value`: kotlin.String) : GetWeb3CollectionTraitTokenResponse {
+        val localVarResponse = getWeb3CollectionTraitTokenWithHttpInfo(chain = chain, contract = contract, type = type, `value` = `value`)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWeb3CollectionTraitTokenResponse
@@ -4642,14 +4895,16 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param chain  
     * @param contract  
+    * @param type  
+    * @param `value`  
     * @return ApiResponse<GetWeb3CollectionTraitTokenResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWeb3CollectionTraitTokenWithHttpInfo(chain: kotlin.String, contract: kotlin.String) : ApiResponse<GetWeb3CollectionTraitTokenResponse?> {
-        val localVariableConfig = getWeb3CollectionTraitTokenRequestConfig(chain = chain, contract = contract)
+    fun getWeb3CollectionTraitTokenWithHttpInfo(chain: kotlin.String, contract: kotlin.String, type: kotlin.String, `value`: kotlin.String) : ApiResponse<GetWeb3CollectionTraitTokenResponse?> {
+        val localVariableConfig = getWeb3CollectionTraitTokenRequestConfig(chain = chain, contract = contract, type = type, `value` = `value`)
 
         return request<Unit, GetWeb3CollectionTraitTokenResponse>(
             localVariableConfig
@@ -4661,11 +4916,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     *
     * @param chain  
     * @param contract  
+    * @param type  
+    * @param `value`  
     * @return RequestConfig
     */
-    fun getWeb3CollectionTraitTokenRequestConfig(chain: kotlin.String, contract: kotlin.String) : RequestConfig<Unit> {
+    fun getWeb3CollectionTraitTokenRequestConfig(chain: kotlin.String, contract: kotlin.String, type: kotlin.String, `value`: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("type", listOf(type.toString()))
+                put("value", listOf(`value`.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -4819,8 +5080,24 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter chain
+     */
+     enum class Chain_getWeb3CrosslistQuote(val value: kotlin.String) {
+         @Json(name = "ethereum") ETHEREUM("ethereum"),
+         @Json(name = "base") BASE("base"),
+         @Json(name = "polygon") POLYGON("polygon"),
+         @Json(name = "arbitrum") ARBITRUM("arbitrum"),
+         @Json(name = "optimism") OPTIMISM("optimism"),
+         @Json(name = "solana") SOLANA("solana"),
+         ;
+     }
+
+    /**
     * Each marketplace&#39;s terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
     * 
+    * @param chain  
+    * @param contract  
+    * @param tokenId  
     * @return GetWeb3CrosslistQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -4830,8 +5107,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWeb3CrosslistQuote() : GetWeb3CrosslistQuoteResponse {
-        val localVarResponse = getWeb3CrosslistQuoteWithHttpInfo()
+    fun getWeb3CrosslistQuote(chain: Chain_getWeb3CrosslistQuote, contract: kotlin.String, tokenId: kotlin.String) : GetWeb3CrosslistQuoteResponse {
+        val localVarResponse = getWeb3CrosslistQuoteWithHttpInfo(chain = chain, contract = contract, tokenId = tokenId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWeb3CrosslistQuoteResponse
@@ -4851,14 +5128,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Each marketplace&#39;s terms for listing a token: Crossly fee, OpenSea required fees and zone, Tensor availability.
     * 
+    * @param chain  
+    * @param contract  
+    * @param tokenId  
     * @return ApiResponse<GetWeb3CrosslistQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWeb3CrosslistQuoteWithHttpInfo() : ApiResponse<GetWeb3CrosslistQuoteResponse?> {
-        val localVariableConfig = getWeb3CrosslistQuoteRequestConfig()
+    fun getWeb3CrosslistQuoteWithHttpInfo(chain: Chain_getWeb3CrosslistQuote, contract: kotlin.String, tokenId: kotlin.String) : ApiResponse<GetWeb3CrosslistQuoteResponse?> {
+        val localVariableConfig = getWeb3CrosslistQuoteRequestConfig(chain = chain, contract = contract, tokenId = tokenId)
 
         return request<Unit, GetWeb3CrosslistQuoteResponse>(
             localVariableConfig
@@ -4868,11 +5148,19 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation getWeb3CrosslistQuote
     *
+    * @param chain  
+    * @param contract  
+    * @param tokenId  
     * @return RequestConfig
     */
-    fun getWeb3CrosslistQuoteRequestConfig() : RequestConfig<Unit> {
+    fun getWeb3CrosslistQuoteRequestConfig(chain: Chain_getWeb3CrosslistQuote, contract: kotlin.String, tokenId: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("chain", listOf(chain.toString()))
+                put("contract", listOf(contract.toString()))
+                put("tokenId", listOf(tokenId.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -5307,6 +5595,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param chain  
     * @param hash  
+    * @param tokenId  (optional)
     * @return GetWeb3OrderFulfillmentResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5316,8 +5605,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWeb3OrderFulfillment(chain: kotlin.String, hash: kotlin.String) : GetWeb3OrderFulfillmentResponse {
-        val localVarResponse = getWeb3OrderFulfillmentWithHttpInfo(chain = chain, hash = hash)
+    fun getWeb3OrderFulfillment(chain: kotlin.String, hash: kotlin.String, tokenId: kotlin.String? = null) : GetWeb3OrderFulfillmentResponse {
+        val localVarResponse = getWeb3OrderFulfillmentWithHttpInfo(chain = chain, hash = hash, tokenId = tokenId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWeb3OrderFulfillmentResponse
@@ -5339,14 +5628,15 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param chain  
     * @param hash  
+    * @param tokenId  (optional)
     * @return ApiResponse<GetWeb3OrderFulfillmentResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWeb3OrderFulfillmentWithHttpInfo(chain: kotlin.String, hash: kotlin.String) : ApiResponse<GetWeb3OrderFulfillmentResponse?> {
-        val localVariableConfig = getWeb3OrderFulfillmentRequestConfig(chain = chain, hash = hash)
+    fun getWeb3OrderFulfillmentWithHttpInfo(chain: kotlin.String, hash: kotlin.String, tokenId: kotlin.String? = null) : ApiResponse<GetWeb3OrderFulfillmentResponse?> {
+        val localVariableConfig = getWeb3OrderFulfillmentRequestConfig(chain = chain, hash = hash, tokenId = tokenId)
 
         return request<Unit, GetWeb3OrderFulfillmentResponse>(
             localVariableConfig
@@ -5358,11 +5648,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     *
     * @param chain  
     * @param hash  
+    * @param tokenId  (optional)
     * @return RequestConfig
     */
-    fun getWeb3OrderFulfillmentRequestConfig(chain: kotlin.String, hash: kotlin.String) : RequestConfig<Unit> {
+    fun getWeb3OrderFulfillmentRequestConfig(chain: kotlin.String, hash: kotlin.String, tokenId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (tokenId != null) {
+                    put("tokenId", listOf(tokenId.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -5588,6 +5884,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
     * 
+    * @param year  
     * @return GetWeb3PortfolioTaxResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -5597,8 +5894,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWeb3PortfolioTax() : GetWeb3PortfolioTaxResponse {
-        val localVarResponse = getWeb3PortfolioTaxWithHttpInfo()
+    fun getWeb3PortfolioTax(year: java.math.BigDecimal) : GetWeb3PortfolioTaxResponse {
+        val localVarResponse = getWeb3PortfolioTaxWithHttpInfo(year = year)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWeb3PortfolioTaxResponse
@@ -5618,14 +5915,15 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * One calendar year of NFT disposals from your linked wallets as CSV text: acquired, sold, proceeds, cost basis, gain (coin and USD).
     * 
+    * @param year  
     * @return ApiResponse<GetWeb3PortfolioTaxResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWeb3PortfolioTaxWithHttpInfo() : ApiResponse<GetWeb3PortfolioTaxResponse?> {
-        val localVariableConfig = getWeb3PortfolioTaxRequestConfig()
+    fun getWeb3PortfolioTaxWithHttpInfo(year: java.math.BigDecimal) : ApiResponse<GetWeb3PortfolioTaxResponse?> {
+        val localVariableConfig = getWeb3PortfolioTaxRequestConfig(year = year)
 
         return request<Unit, GetWeb3PortfolioTaxResponse>(
             localVariableConfig
@@ -5635,11 +5933,15 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation getWeb3PortfolioTax
     *
+    * @param year  
     * @return RequestConfig
     */
-    fun getWeb3PortfolioTaxRequestConfig() : RequestConfig<Unit> {
+    fun getWeb3PortfolioTaxRequestConfig(year: java.math.BigDecimal) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("year", listOf(year.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6216,8 +6518,25 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter chain
+     */
+     enum class Chain_listWeb3Activity(val value: kotlin.String) {
+         @Json(name = "ethereum") ETHEREUM("ethereum"),
+         @Json(name = "base") BASE("base"),
+         @Json(name = "polygon") POLYGON("polygon"),
+         @Json(name = "arbitrum") ARBITRUM("arbitrum"),
+         @Json(name = "optimism") OPTIMISM("optimism"),
+         @Json(name = "solana") SOLANA("solana"),
+         ;
+     }
+
+    /**
     * Listings, offers, sales and cancels in the Crossly book, newest first.
     * 
+    * @param chain  (optional)
+    * @param contract  (optional)
+    * @param tokenId  (optional)
+    * @param limit  (optional)
     * @return ListWeb3ActivityResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6227,8 +6546,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3Activity() : ListWeb3ActivityResponse {
-        val localVarResponse = listWeb3ActivityWithHttpInfo()
+    fun listWeb3Activity(chain: Chain_listWeb3Activity? = null, contract: kotlin.String? = null, tokenId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListWeb3ActivityResponse {
+        val localVarResponse = listWeb3ActivityWithHttpInfo(chain = chain, contract = contract, tokenId = tokenId, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3ActivityResponse
@@ -6248,14 +6567,18 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Listings, offers, sales and cancels in the Crossly book, newest first.
     * 
+    * @param chain  (optional)
+    * @param contract  (optional)
+    * @param tokenId  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListWeb3ActivityResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3ActivityWithHttpInfo() : ApiResponse<ListWeb3ActivityResponse?> {
-        val localVariableConfig = listWeb3ActivityRequestConfig()
+    fun listWeb3ActivityWithHttpInfo(chain: Chain_listWeb3Activity? = null, contract: kotlin.String? = null, tokenId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListWeb3ActivityResponse?> {
+        val localVariableConfig = listWeb3ActivityRequestConfig(chain = chain, contract = contract, tokenId = tokenId, limit = limit)
 
         return request<Unit, ListWeb3ActivityResponse>(
             localVariableConfig
@@ -6265,11 +6588,29 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listWeb3Activity
     *
+    * @param chain  (optional)
+    * @param contract  (optional)
+    * @param tokenId  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listWeb3ActivityRequestConfig() : RequestConfig<Unit> {
+    fun listWeb3ActivityRequestConfig(chain: Chain_listWeb3Activity? = null, contract: kotlin.String? = null, tokenId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (chain != null) {
+                    put("chain", listOf(chain.toString()))
+                }
+                if (contract != null) {
+                    put("contract", listOf(contract.toString()))
+                }
+                if (tokenId != null) {
+                    put("tokenId", listOf(tokenId.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6417,8 +6758,23 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter chain
+     */
+     enum class Chain_listWeb3Auctions(val value: kotlin.String) {
+         @Json(name = "ethereum") ETHEREUM("ethereum"),
+         @Json(name = "base") BASE("base"),
+         @Json(name = "polygon") POLYGON("polygon"),
+         @Json(name = "arbitrum") ARBITRUM("arbitrum"),
+         @Json(name = "optimism") OPTIMISM("optimism"),
+         @Json(name = "solana") SOLANA("solana"),
+         ;
+     }
+
+    /**
     * Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
     * 
+    * @param chain  (optional)
+    * @param limit  (optional)
     * @return ListWeb3AuctionsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6428,8 +6784,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3Auctions() : ListWeb3AuctionsResponse {
-        val localVarResponse = listWeb3AuctionsWithHttpInfo()
+    fun listWeb3Auctions(chain: Chain_listWeb3Auctions? = null, limit: java.math.BigDecimal? = null) : ListWeb3AuctionsResponse {
+        val localVarResponse = listWeb3AuctionsWithHttpInfo(chain = chain, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3AuctionsResponse
@@ -6449,14 +6805,16 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Live English auctions on the Crossly book, ending soonest first, each with its top bid and the least the next bid can be.
     * 
+    * @param chain  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListWeb3AuctionsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3AuctionsWithHttpInfo() : ApiResponse<ListWeb3AuctionsResponse?> {
-        val localVariableConfig = listWeb3AuctionsRequestConfig()
+    fun listWeb3AuctionsWithHttpInfo(chain: Chain_listWeb3Auctions? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListWeb3AuctionsResponse?> {
+        val localVariableConfig = listWeb3AuctionsRequestConfig(chain = chain, limit = limit)
 
         return request<Unit, ListWeb3AuctionsResponse>(
             localVariableConfig
@@ -6466,11 +6824,21 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listWeb3Auctions
     *
+    * @param chain  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listWeb3AuctionsRequestConfig() : RequestConfig<Unit> {
+    fun listWeb3AuctionsRequestConfig(chain: Chain_listWeb3Auctions? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (chain != null) {
+                    put("chain", listOf(chain.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6484,8 +6852,60 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter chain
+     */
+     enum class Chain_listWeb3BrowseCollections(val value: kotlin.String) {
+         @Json(name = "ethereum") ETHEREUM("ethereum"),
+         @Json(name = "base") BASE("base"),
+         @Json(name = "polygon") POLYGON("polygon"),
+         @Json(name = "arbitrum") ARBITRUM("arbitrum"),
+         @Json(name = "optimism") OPTIMISM("optimism"),
+         @Json(name = "solana") SOLANA("solana"),
+         ;
+     }
+
+    /**
+     * enum for parameter category
+     */
+     enum class Category_listWeb3BrowseCollections(val value: kotlin.String) {
+         @Json(name = "pfps") PFPS("pfps"),
+         @Json(name = "art") ART("art"),
+         @Json(name = "gaming") GAMING("gaming"),
+         @Json(name = "memberships") MEMBERSHIPS("memberships"),
+         @Json(name = "music") MUSIC("music"),
+         @Json(name = "photography") PHOTOGRAPHY("photography"),
+         @Json(name = "sports-collectibles") SPORTS_MINUS_COLLECTIBLES("sports-collectibles"),
+         @Json(name = "physical-collectibles") PHYSICAL_MINUS_COLLECTIBLES("physical-collectibles"),
+         @Json(name = "virtual-worlds") VIRTUAL_MINUS_WORLDS("virtual-worlds"),
+         @Json(name = "domains") DOMAINS("domains"),
+         ;
+     }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class Sort_listWeb3BrowseCollections(val value: kotlin.String) {
+         @Json(name = "name") NAME("name"),
+         @Json(name = "new") NEW("new"),
+         @Json(name = "hot") HOT("hot"),
+         @Json(name = "floor") FLOOR("floor"),
+         @Json(name = "volume") VOLUME("volume"),
+         ;
+     }
+
+    /**
     * Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
     * 
+    * @param chain  (optional)
+    * @param category  (optional)
+    * @param q  (optional)
+    * @param sort  (optional)
+    * @param listed  (optional)
+    * @param verified  (optional)
+    * @param floorMin Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)
+    * @param floorMax  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return ListWeb3BrowseCollectionsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6495,8 +6915,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3BrowseCollections() : ListWeb3BrowseCollectionsResponse {
-        val localVarResponse = listWeb3BrowseCollectionsWithHttpInfo()
+    fun listWeb3BrowseCollections(chain: Chain_listWeb3BrowseCollections? = null, category: Category_listWeb3BrowseCollections? = null, q: kotlin.String? = null, sort: Sort_listWeb3BrowseCollections? = null, listed: kotlin.Boolean? = null, verified: kotlin.Boolean? = null, floorMin: kotlin.String? = null, floorMax: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ListWeb3BrowseCollectionsResponse {
+        val localVarResponse = listWeb3BrowseCollectionsWithHttpInfo(chain = chain, category = category, q = q, sort = sort, listed = listed, verified = verified, floorMin = floorMin, floorMax = floorMax, limit = limit, offset = offset)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3BrowseCollectionsResponse
@@ -6516,14 +6936,24 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Browse NFT collections by chain, category and name; sort hot (Crossly sales, listings, favourites), new, volume, floor or name.
     * 
+    * @param chain  (optional)
+    * @param category  (optional)
+    * @param q  (optional)
+    * @param sort  (optional)
+    * @param listed  (optional)
+    * @param verified  (optional)
+    * @param floorMin Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)
+    * @param floorMax  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return ApiResponse<ListWeb3BrowseCollectionsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3BrowseCollectionsWithHttpInfo() : ApiResponse<ListWeb3BrowseCollectionsResponse?> {
-        val localVariableConfig = listWeb3BrowseCollectionsRequestConfig()
+    fun listWeb3BrowseCollectionsWithHttpInfo(chain: Chain_listWeb3BrowseCollections? = null, category: Category_listWeb3BrowseCollections? = null, q: kotlin.String? = null, sort: Sort_listWeb3BrowseCollections? = null, listed: kotlin.Boolean? = null, verified: kotlin.Boolean? = null, floorMin: kotlin.String? = null, floorMax: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ApiResponse<ListWeb3BrowseCollectionsResponse?> {
+        val localVariableConfig = listWeb3BrowseCollectionsRequestConfig(chain = chain, category = category, q = q, sort = sort, listed = listed, verified = verified, floorMin = floorMin, floorMax = floorMax, limit = limit, offset = offset)
 
         return request<Unit, ListWeb3BrowseCollectionsResponse>(
             localVariableConfig
@@ -6533,11 +6963,53 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listWeb3BrowseCollections
     *
+    * @param chain  (optional)
+    * @param category  (optional)
+    * @param q  (optional)
+    * @param sort  (optional)
+    * @param listed  (optional)
+    * @param verified  (optional)
+    * @param floorMin Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. (optional)
+    * @param floorMax  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return RequestConfig
     */
-    fun listWeb3BrowseCollectionsRequestConfig() : RequestConfig<Unit> {
+    fun listWeb3BrowseCollectionsRequestConfig(chain: Chain_listWeb3BrowseCollections? = null, category: Category_listWeb3BrowseCollections? = null, q: kotlin.String? = null, sort: Sort_listWeb3BrowseCollections? = null, listed: kotlin.Boolean? = null, verified: kotlin.Boolean? = null, floorMin: kotlin.String? = null, floorMax: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (chain != null) {
+                    put("chain", listOf(chain.toString()))
+                }
+                if (category != null) {
+                    put("category", listOf(category.toString()))
+                }
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+                if (listed != null) {
+                    put("listed", listOf(listed.toString()))
+                }
+                if (verified != null) {
+                    put("verified", listOf(verified.toString()))
+                }
+                if (floorMin != null) {
+                    put("floorMin", listOf(floorMin.toString()))
+                }
+                if (floorMax != null) {
+                    put("floorMax", listOf(floorMax.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (offset != null) {
+                    put("offset", listOf(offset.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6551,8 +7023,41 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter chain
+     */
+     enum class Chain_listWeb3BrowseTokens(val value: kotlin.String) {
+         @Json(name = "ethereum") ETHEREUM("ethereum"),
+         @Json(name = "base") BASE("base"),
+         @Json(name = "polygon") POLYGON("polygon"),
+         @Json(name = "arbitrum") ARBITRUM("arbitrum"),
+         @Json(name = "optimism") OPTIMISM("optimism"),
+         @Json(name = "solana") SOLANA("solana"),
+         ;
+     }
+
+    /**
+     * enum for parameter category
+     */
+     enum class Category_listWeb3BrowseTokens(val value: kotlin.String) {
+         @Json(name = "pfps") PFPS("pfps"),
+         @Json(name = "art") ART("art"),
+         @Json(name = "gaming") GAMING("gaming"),
+         @Json(name = "memberships") MEMBERSHIPS("memberships"),
+         @Json(name = "music") MUSIC("music"),
+         @Json(name = "photography") PHOTOGRAPHY("photography"),
+         @Json(name = "sports-collectibles") SPORTS_MINUS_COLLECTIBLES("sports-collectibles"),
+         @Json(name = "physical-collectibles") PHYSICAL_MINUS_COLLECTIBLES("physical-collectibles"),
+         @Json(name = "virtual-worlds") VIRTUAL_MINUS_WORLDS("virtual-worlds"),
+         @Json(name = "domains") DOMAINS("domains"),
+         ;
+     }
+
+    /**
     * Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
     * 
+    * @param chain  (optional)
+    * @param category  (optional)
+    * @param limit  (optional)
     * @return ListWeb3BrowseTokensResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6562,8 +7067,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3BrowseTokens() : ListWeb3BrowseTokensResponse {
-        val localVarResponse = listWeb3BrowseTokensWithHttpInfo()
+    fun listWeb3BrowseTokens(chain: Chain_listWeb3BrowseTokens? = null, category: Category_listWeb3BrowseTokens? = null, limit: java.math.BigDecimal? = null) : ListWeb3BrowseTokensResponse {
+        val localVarResponse = listWeb3BrowseTokensWithHttpInfo(chain = chain, category = category, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3BrowseTokensResponse
@@ -6583,14 +7088,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Hot NFTs: what is for sale on Crossly first, then tokens from the hottest collections.
     * 
+    * @param chain  (optional)
+    * @param category  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListWeb3BrowseTokensResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3BrowseTokensWithHttpInfo() : ApiResponse<ListWeb3BrowseTokensResponse?> {
-        val localVariableConfig = listWeb3BrowseTokensRequestConfig()
+    fun listWeb3BrowseTokensWithHttpInfo(chain: Chain_listWeb3BrowseTokens? = null, category: Category_listWeb3BrowseTokens? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListWeb3BrowseTokensResponse?> {
+        val localVariableConfig = listWeb3BrowseTokensRequestConfig(chain = chain, category = category, limit = limit)
 
         return request<Unit, ListWeb3BrowseTokensResponse>(
             localVariableConfig
@@ -6600,11 +7108,25 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listWeb3BrowseTokens
     *
+    * @param chain  (optional)
+    * @param category  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listWeb3BrowseTokensRequestConfig() : RequestConfig<Unit> {
+    fun listWeb3BrowseTokensRequestConfig(chain: Chain_listWeb3BrowseTokens? = null, category: Category_listWeb3BrowseTokens? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (chain != null) {
+                    put("chain", listOf(chain.toString()))
+                }
+                if (category != null) {
+                    put("category", listOf(category.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6618,8 +7140,24 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter chain
+     */
+     enum class Chain_listWeb3Bundles(val value: kotlin.String) {
+         @Json(name = "ethereum") ETHEREUM("ethereum"),
+         @Json(name = "base") BASE("base"),
+         @Json(name = "polygon") POLYGON("polygon"),
+         @Json(name = "arbitrum") ARBITRUM("arbitrum"),
+         @Json(name = "optimism") OPTIMISM("optimism"),
+         @Json(name = "solana") SOLANA("solana"),
+         ;
+     }
+
+    /**
     * Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
     * 
+    * @param chain  (optional)
+    * @param contract  (optional)
+    * @param limit  (optional)
     * @return ListWeb3BundlesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6629,8 +7167,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3Bundles() : ListWeb3BundlesResponse {
-        val localVarResponse = listWeb3BundlesWithHttpInfo()
+    fun listWeb3Bundles(chain: Chain_listWeb3Bundles? = null, contract: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListWeb3BundlesResponse {
+        val localVarResponse = listWeb3BundlesWithHttpInfo(chain = chain, contract = contract, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3BundlesResponse
@@ -6650,14 +7188,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Open bundle listings (2–30 NFTs for one price), newest first, by chain or by a contract any item is from.
     * 
+    * @param chain  (optional)
+    * @param contract  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListWeb3BundlesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3BundlesWithHttpInfo() : ApiResponse<ListWeb3BundlesResponse?> {
-        val localVariableConfig = listWeb3BundlesRequestConfig()
+    fun listWeb3BundlesWithHttpInfo(chain: Chain_listWeb3Bundles? = null, contract: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListWeb3BundlesResponse?> {
+        val localVariableConfig = listWeb3BundlesRequestConfig(chain = chain, contract = contract, limit = limit)
 
         return request<Unit, ListWeb3BundlesResponse>(
             localVariableConfig
@@ -6667,11 +7208,25 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listWeb3Bundles
     *
+    * @param chain  (optional)
+    * @param contract  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listWeb3BundlesRequestConfig() : RequestConfig<Unit> {
+    fun listWeb3BundlesRequestConfig(chain: Chain_listWeb3Bundles? = null, contract: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (chain != null) {
+                    put("chain", listOf(chain.toString()))
+                }
+                if (contract != null) {
+                    put("contract", listOf(contract.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6689,6 +7244,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param chain  
     * @param contract  
+    * @param days  (optional)
     * @return ListWeb3CollectionHistoryResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6698,8 +7254,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3CollectionHistory(chain: kotlin.String, contract: kotlin.String) : ListWeb3CollectionHistoryResponse {
-        val localVarResponse = listWeb3CollectionHistoryWithHttpInfo(chain = chain, contract = contract)
+    fun listWeb3CollectionHistory(chain: kotlin.String, contract: kotlin.String, days: java.math.BigDecimal? = null) : ListWeb3CollectionHistoryResponse {
+        val localVarResponse = listWeb3CollectionHistoryWithHttpInfo(chain = chain, contract = contract, days = days)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3CollectionHistoryResponse
@@ -6721,14 +7277,15 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * 
     * @param chain  
     * @param contract  
+    * @param days  (optional)
     * @return ApiResponse<ListWeb3CollectionHistoryResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3CollectionHistoryWithHttpInfo(chain: kotlin.String, contract: kotlin.String) : ApiResponse<ListWeb3CollectionHistoryResponse?> {
-        val localVariableConfig = listWeb3CollectionHistoryRequestConfig(chain = chain, contract = contract)
+    fun listWeb3CollectionHistoryWithHttpInfo(chain: kotlin.String, contract: kotlin.String, days: java.math.BigDecimal? = null) : ApiResponse<ListWeb3CollectionHistoryResponse?> {
+        val localVariableConfig = listWeb3CollectionHistoryRequestConfig(chain = chain, contract = contract, days = days)
 
         return request<Unit, ListWeb3CollectionHistoryResponse>(
             localVariableConfig
@@ -6740,11 +7297,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     *
     * @param chain  
     * @param contract  
+    * @param days  (optional)
     * @return RequestConfig
     */
-    fun listWeb3CollectionHistoryRequestConfig(chain: kotlin.String, contract: kotlin.String) : RequestConfig<Unit> {
+    fun listWeb3CollectionHistoryRequestConfig(chain: kotlin.String, contract: kotlin.String, days: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (days != null) {
+                    put("days", listOf(days.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -6758,8 +7321,23 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter chain
+     */
+     enum class Chain_listWeb3Collections(val value: kotlin.String) {
+         @Json(name = "ethereum") ETHEREUM("ethereum"),
+         @Json(name = "base") BASE("base"),
+         @Json(name = "polygon") POLYGON("polygon"),
+         @Json(name = "arbitrum") ARBITRUM("arbitrum"),
+         @Json(name = "optimism") OPTIMISM("optimism"),
+         @Json(name = "solana") SOLANA("solana"),
+         ;
+     }
+
+    /**
     * Collections ranked by 30-day Crossly volume, with floor and listed count.
     * 
+    * @param chain  (optional)
+    * @param limit  (optional)
     * @return ListWeb3CollectionsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6769,8 +7347,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3Collections() : ListWeb3CollectionsResponse {
-        val localVarResponse = listWeb3CollectionsWithHttpInfo()
+    fun listWeb3Collections(chain: Chain_listWeb3Collections? = null, limit: java.math.BigDecimal? = null) : ListWeb3CollectionsResponse {
+        val localVarResponse = listWeb3CollectionsWithHttpInfo(chain = chain, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3CollectionsResponse
@@ -6790,14 +7368,16 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Collections ranked by 30-day Crossly volume, with floor and listed count.
     * 
+    * @param chain  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListWeb3CollectionsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3CollectionsWithHttpInfo() : ApiResponse<ListWeb3CollectionsResponse?> {
-        val localVariableConfig = listWeb3CollectionsRequestConfig()
+    fun listWeb3CollectionsWithHttpInfo(chain: Chain_listWeb3Collections? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListWeb3CollectionsResponse?> {
+        val localVariableConfig = listWeb3CollectionsRequestConfig(chain = chain, limit = limit)
 
         return request<Unit, ListWeb3CollectionsResponse>(
             localVariableConfig
@@ -6807,11 +7387,21 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listWeb3Collections
     *
+    * @param chain  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listWeb3CollectionsRequestConfig() : RequestConfig<Unit> {
+    fun listWeb3CollectionsRequestConfig(chain: Chain_listWeb3Collections? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (chain != null) {
+                    put("chain", listOf(chain.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -7168,8 +7758,36 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter chain
+     */
+     enum class Chain_listWeb3Listings(val value: kotlin.String) {
+         @Json(name = "ethereum") ETHEREUM("ethereum"),
+         @Json(name = "base") BASE("base"),
+         @Json(name = "polygon") POLYGON("polygon"),
+         @Json(name = "arbitrum") ARBITRUM("arbitrum"),
+         @Json(name = "optimism") OPTIMISM("optimism"),
+         @Json(name = "solana") SOLANA("solana"),
+         ;
+     }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class Sort_listWeb3Listings(val value: kotlin.String) {
+         @Json(name = "price_asc") PRICE_ASC("price_asc"),
+         @Json(name = "price_desc") PRICE_DESC("price_desc"),
+         @Json(name = "recent") RECENT("recent"),
+         ;
+     }
+
+    /**
     * Open NFT listings in the Crossly book — the cheapest per token.
     * 
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @param chain  (optional)
+    * @param contract  (optional)
+    * @param sort  (optional)
     * @return ListWeb3ListingsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7179,8 +7797,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3Listings() : ListWeb3ListingsResponse {
-        val localVarResponse = listWeb3ListingsWithHttpInfo()
+    fun listWeb3Listings(page: java.math.BigDecimal? = null, limit: java.math.BigDecimal? = null, chain: Chain_listWeb3Listings? = null, contract: kotlin.String? = null, sort: Sort_listWeb3Listings? = null) : ListWeb3ListingsResponse {
+        val localVarResponse = listWeb3ListingsWithHttpInfo(page = page, limit = limit, chain = chain, contract = contract, sort = sort)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3ListingsResponse
@@ -7200,14 +7818,19 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Open NFT listings in the Crossly book — the cheapest per token.
     * 
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @param chain  (optional)
+    * @param contract  (optional)
+    * @param sort  (optional)
     * @return ApiResponse<ListWeb3ListingsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3ListingsWithHttpInfo() : ApiResponse<ListWeb3ListingsResponse?> {
-        val localVariableConfig = listWeb3ListingsRequestConfig()
+    fun listWeb3ListingsWithHttpInfo(page: java.math.BigDecimal? = null, limit: java.math.BigDecimal? = null, chain: Chain_listWeb3Listings? = null, contract: kotlin.String? = null, sort: Sort_listWeb3Listings? = null) : ApiResponse<ListWeb3ListingsResponse?> {
+        val localVariableConfig = listWeb3ListingsRequestConfig(page = page, limit = limit, chain = chain, contract = contract, sort = sort)
 
         return request<Unit, ListWeb3ListingsResponse>(
             localVariableConfig
@@ -7217,11 +7840,33 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listWeb3Listings
     *
+    * @param page  (optional)
+    * @param limit  (optional)
+    * @param chain  (optional)
+    * @param contract  (optional)
+    * @param sort  (optional)
     * @return RequestConfig
     */
-    fun listWeb3ListingsRequestConfig() : RequestConfig<Unit> {
+    fun listWeb3ListingsRequestConfig(page: java.math.BigDecimal? = null, limit: java.math.BigDecimal? = null, chain: Chain_listWeb3Listings? = null, contract: kotlin.String? = null, sort: Sort_listWeb3Listings? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (chain != null) {
+                    put("chain", listOf(chain.toString()))
+                }
+                if (contract != null) {
+                    put("contract", listOf(contract.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -7330,7 +7975,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3Nfts(chain: Chain_listWeb3Nfts?, walletId: kotlin.String?, page: kotlin.Int?, limit: kotlin.Int?) : ListWeb3NftsResponse {
+    fun listWeb3Nfts(chain: Chain_listWeb3Nfts? = null, walletId: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListWeb3NftsResponse {
         val localVarResponse = listWeb3NftsWithHttpInfo(chain = chain, walletId = walletId, page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -7361,7 +8006,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3NftsWithHttpInfo(chain: Chain_listWeb3Nfts?, walletId: kotlin.String?, page: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListWeb3NftsResponse?> {
+    fun listWeb3NftsWithHttpInfo(chain: Chain_listWeb3Nfts? = null, walletId: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListWeb3NftsResponse?> {
         val localVariableConfig = listWeb3NftsRequestConfig(chain = chain, walletId = walletId, page = page, limit = limit)
 
         return request<Unit, ListWeb3NftsResponse>(
@@ -7378,7 +8023,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listWeb3NftsRequestConfig(chain: Chain_listWeb3Nfts?, walletId: kotlin.String?, page: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listWeb3NftsRequestConfig(chain: Chain_listWeb3Nfts? = null, walletId: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -7542,8 +8187,52 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter window
+     */
+     enum class Window_listWeb3Rankings(val value: kotlin.String) {
+         @Json(name = "24h") _24H("24h"),
+         @Json(name = "7d") _7D("7d"),
+         @Json(name = "30d") _30D("30d"),
+         ;
+     }
+
+    /**
+     * enum for parameter chain
+     */
+     enum class Chain_listWeb3Rankings(val value: kotlin.String) {
+         @Json(name = "ethereum") ETHEREUM("ethereum"),
+         @Json(name = "base") BASE("base"),
+         @Json(name = "polygon") POLYGON("polygon"),
+         @Json(name = "arbitrum") ARBITRUM("arbitrum"),
+         @Json(name = "optimism") OPTIMISM("optimism"),
+         @Json(name = "solana") SOLANA("solana"),
+         ;
+     }
+
+    /**
+     * enum for parameter category
+     */
+     enum class Category_listWeb3Rankings(val value: kotlin.String) {
+         @Json(name = "pfps") PFPS("pfps"),
+         @Json(name = "art") ART("art"),
+         @Json(name = "gaming") GAMING("gaming"),
+         @Json(name = "memberships") MEMBERSHIPS("memberships"),
+         @Json(name = "music") MUSIC("music"),
+         @Json(name = "photography") PHOTOGRAPHY("photography"),
+         @Json(name = "sports-collectibles") SPORTS_MINUS_COLLECTIBLES("sports-collectibles"),
+         @Json(name = "physical-collectibles") PHYSICAL_MINUS_COLLECTIBLES("physical-collectibles"),
+         @Json(name = "virtual-worlds") VIRTUAL_MINUS_WORLDS("virtual-worlds"),
+         @Json(name = "domains") DOMAINS("domains"),
+         ;
+     }
+
+    /**
     * Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
     * 
+    * @param window  (optional)
+    * @param chain  (optional)
+    * @param category  (optional)
+    * @param limit  (optional)
     * @return ListWeb3RankingsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7553,8 +8242,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3Rankings() : ListWeb3RankingsResponse {
-        val localVarResponse = listWeb3RankingsWithHttpInfo()
+    fun listWeb3Rankings(window: Window_listWeb3Rankings? = null, chain: Chain_listWeb3Rankings? = null, category: Category_listWeb3Rankings? = null, limit: java.math.BigDecimal? = null) : ListWeb3RankingsResponse {
+        val localVarResponse = listWeb3RankingsWithHttpInfo(window = window, chain = chain, category = category, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3RankingsResponse
@@ -7574,14 +8263,18 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Collections by sales volume over 24h, 7d or 30d, in one coin: the ETH chains together, or Polygon / Solana on their own.
     * 
+    * @param window  (optional)
+    * @param chain  (optional)
+    * @param category  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListWeb3RankingsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3RankingsWithHttpInfo() : ApiResponse<ListWeb3RankingsResponse?> {
-        val localVariableConfig = listWeb3RankingsRequestConfig()
+    fun listWeb3RankingsWithHttpInfo(window: Window_listWeb3Rankings? = null, chain: Chain_listWeb3Rankings? = null, category: Category_listWeb3Rankings? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListWeb3RankingsResponse?> {
+        val localVariableConfig = listWeb3RankingsRequestConfig(window = window, chain = chain, category = category, limit = limit)
 
         return request<Unit, ListWeb3RankingsResponse>(
             localVariableConfig
@@ -7591,11 +8284,29 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listWeb3Rankings
     *
+    * @param window  (optional)
+    * @param chain  (optional)
+    * @param category  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listWeb3RankingsRequestConfig() : RequestConfig<Unit> {
+    fun listWeb3RankingsRequestConfig(window: Window_listWeb3Rankings? = null, chain: Chain_listWeb3Rankings? = null, category: Category_listWeb3Rankings? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (window != null) {
+                    put("window", listOf(window.toString()))
+                }
+                if (chain != null) {
+                    put("chain", listOf(chain.toString()))
+                }
+                if (category != null) {
+                    put("category", listOf(category.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -7676,8 +8387,42 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+     * enum for parameter chain
+     */
+     enum class Chain_listWeb3Sales(val value: kotlin.String) {
+         @Json(name = "ethereum") ETHEREUM("ethereum"),
+         @Json(name = "base") BASE("base"),
+         @Json(name = "polygon") POLYGON("polygon"),
+         @Json(name = "arbitrum") ARBITRUM("arbitrum"),
+         @Json(name = "optimism") OPTIMISM("optimism"),
+         @Json(name = "solana") SOLANA("solana"),
+         ;
+     }
+
+    /**
+     * enum for parameter category
+     */
+     enum class Category_listWeb3Sales(val value: kotlin.String) {
+         @Json(name = "pfps") PFPS("pfps"),
+         @Json(name = "art") ART("art"),
+         @Json(name = "gaming") GAMING("gaming"),
+         @Json(name = "memberships") MEMBERSHIPS("memberships"),
+         @Json(name = "music") MUSIC("music"),
+         @Json(name = "photography") PHOTOGRAPHY("photography"),
+         @Json(name = "sports-collectibles") SPORTS_MINUS_COLLECTIBLES("sports-collectibles"),
+         @Json(name = "physical-collectibles") PHYSICAL_MINUS_COLLECTIBLES("physical-collectibles"),
+         @Json(name = "virtual-worlds") VIRTUAL_MINUS_WORLDS("virtual-worlds"),
+         @Json(name = "domains") DOMAINS("domains"),
+         ;
+     }
+
+    /**
     * The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with &#x60;before&#x60;.
     * 
+    * @param chain  (optional)
+    * @param category  (optional)
+    * @param limit  (optional)
+    * @param before  (optional)
     * @return ListWeb3SalesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7687,8 +8432,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3Sales() : ListWeb3SalesResponse {
-        val localVarResponse = listWeb3SalesWithHttpInfo()
+    fun listWeb3Sales(chain: Chain_listWeb3Sales? = null, category: Category_listWeb3Sales? = null, limit: java.math.BigDecimal? = null, before: kotlin.String? = null) : ListWeb3SalesResponse {
+        val localVarResponse = listWeb3SalesWithHttpInfo(chain = chain, category = category, limit = limit, before = before)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3SalesResponse
@@ -7708,14 +8453,18 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * The latest NFT sales across the directory, from the chain (Seaport and Blur) and the Crossly book, newest first; page with &#x60;before&#x60;.
     * 
+    * @param chain  (optional)
+    * @param category  (optional)
+    * @param limit  (optional)
+    * @param before  (optional)
     * @return ApiResponse<ListWeb3SalesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3SalesWithHttpInfo() : ApiResponse<ListWeb3SalesResponse?> {
-        val localVariableConfig = listWeb3SalesRequestConfig()
+    fun listWeb3SalesWithHttpInfo(chain: Chain_listWeb3Sales? = null, category: Category_listWeb3Sales? = null, limit: java.math.BigDecimal? = null, before: kotlin.String? = null) : ApiResponse<ListWeb3SalesResponse?> {
+        val localVariableConfig = listWeb3SalesRequestConfig(chain = chain, category = category, limit = limit, before = before)
 
         return request<Unit, ListWeb3SalesResponse>(
             localVariableConfig
@@ -7725,11 +8474,29 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listWeb3Sales
     *
+    * @param chain  (optional)
+    * @param category  (optional)
+    * @param limit  (optional)
+    * @param before  (optional)
     * @return RequestConfig
     */
-    fun listWeb3SalesRequestConfig() : RequestConfig<Unit> {
+    fun listWeb3SalesRequestConfig(chain: Chain_listWeb3Sales? = null, category: Category_listWeb3Sales? = null, limit: java.math.BigDecimal? = null, before: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (chain != null) {
+                    put("chain", listOf(chain.toString()))
+                }
+                if (category != null) {
+                    put("category", listOf(category.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (before != null) {
+                    put("before", listOf(before.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -7745,6 +8512,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Find collections by contract address (every chain) or by name.
     * 
+    * @param q  
     * @return ListWeb3SearchResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7754,8 +8522,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3Search() : ListWeb3SearchResponse {
-        val localVarResponse = listWeb3SearchWithHttpInfo()
+    fun listWeb3Search(q: kotlin.String) : ListWeb3SearchResponse {
+        val localVarResponse = listWeb3SearchWithHttpInfo(q = q)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3SearchResponse
@@ -7775,14 +8543,15 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Find collections by contract address (every chain) or by name.
     * 
+    * @param q  
     * @return ApiResponse<ListWeb3SearchResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3SearchWithHttpInfo() : ApiResponse<ListWeb3SearchResponse?> {
-        val localVariableConfig = listWeb3SearchRequestConfig()
+    fun listWeb3SearchWithHttpInfo(q: kotlin.String) : ApiResponse<ListWeb3SearchResponse?> {
+        val localVariableConfig = listWeb3SearchRequestConfig(q = q)
 
         return request<Unit, ListWeb3SearchResponse>(
             localVariableConfig
@@ -7792,11 +8561,15 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listWeb3Search
     *
+    * @param q  
     * @return RequestConfig
     */
-    fun listWeb3SearchRequestConfig() : RequestConfig<Unit> {
+    fun listWeb3SearchRequestConfig(q: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("q", listOf(q.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -7812,6 +8585,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Find tokens by collection name and number: &#39;pudgy 42&#39;, &#39;Bored Ape #1234&#39;.
     * 
+    * @param q  
     * @return ListWeb3SearchTokensResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -7821,8 +8595,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWeb3SearchTokens() : ListWeb3SearchTokensResponse {
-        val localVarResponse = listWeb3SearchTokensWithHttpInfo()
+    fun listWeb3SearchTokens(q: kotlin.String) : ListWeb3SearchTokensResponse {
+        val localVarResponse = listWeb3SearchTokensWithHttpInfo(q = q)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3SearchTokensResponse
@@ -7842,14 +8616,15 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Find tokens by collection name and number: &#39;pudgy 42&#39;, &#39;Bored Ape #1234&#39;.
     * 
+    * @param q  
     * @return ApiResponse<ListWeb3SearchTokensResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWeb3SearchTokensWithHttpInfo() : ApiResponse<ListWeb3SearchTokensResponse?> {
-        val localVariableConfig = listWeb3SearchTokensRequestConfig()
+    fun listWeb3SearchTokensWithHttpInfo(q: kotlin.String) : ApiResponse<ListWeb3SearchTokensResponse?> {
+        val localVariableConfig = listWeb3SearchTokensRequestConfig(q = q)
 
         return request<Unit, ListWeb3SearchTokensResponse>(
             localVariableConfig
@@ -7859,11 +8634,15 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation listWeb3SearchTokens
     *
+    * @param q  
     * @return RequestConfig
     */
-    fun listWeb3SearchTokensRequestConfig() : RequestConfig<Unit> {
+    fun listWeb3SearchTokensRequestConfig(q: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("q", listOf(q.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -7937,6 +8716,73 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/web3/store-wallets/balances",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Each NFT marketplace&#39;s status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. &#x60;keyMode&#x60; is &#x60;crossly&#x60; (Crossly&#39;s key, nothing to set up) or &#x60;own_key&#x60; (connect your own key).
+    * 
+    * @return ListWeb3StoreWalletMarketplacesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listWeb3StoreWalletMarketplaces() : ListWeb3StoreWalletMarketplacesResponse {
+        val localVarResponse = listWeb3StoreWalletMarketplacesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3StoreWalletMarketplacesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Each NFT marketplace&#39;s status for this store: Live only with a usable API key AND a verified store wallet of its network switched on for it. &#x60;keyMode&#x60; is &#x60;crossly&#x60; (Crossly&#39;s key, nothing to set up) or &#x60;own_key&#x60; (connect your own key).
+    * 
+    * @return ApiResponse<ListWeb3StoreWalletMarketplacesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listWeb3StoreWalletMarketplacesWithHttpInfo() : ApiResponse<ListWeb3StoreWalletMarketplacesResponse?> {
+        val localVariableConfig = listWeb3StoreWalletMarketplacesRequestConfig()
+
+        return request<Unit, ListWeb3StoreWalletMarketplacesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listWeb3StoreWalletMarketplaces
+    *
+    * @return RequestConfig
+    */
+    fun listWeb3StoreWalletMarketplacesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/web3/store-wallets/marketplaces",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -8147,6 +8993,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
     * 
+    * @param updateWeb3HolderPerkRequest  
     * @return UpdateWeb3HolderPerkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8157,9 +9004,9 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun updateWeb3HolderPerk() : UpdateWeb3HolderPerkResponse {
+    fun updateWeb3HolderPerk(updateWeb3HolderPerkRequest: UpdateWeb3HolderPerkRequest) : UpdateWeb3HolderPerkResponse {
         @Suppress("DEPRECATION")
-        val localVarResponse = updateWeb3HolderPerkWithHttpInfo()
+        val localVarResponse = updateWeb3HolderPerkWithHttpInfo(updateWeb3HolderPerkRequest = updateWeb3HolderPerkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWeb3HolderPerkResponse
@@ -8179,6 +9026,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * DEPRECATED: use /api/v1/discounts/holders. Set the percent off (100–5000 bps) holders of a collection get in your store (the key’s store, else the default); one per collection.
     * 
+    * @param updateWeb3HolderPerkRequest  
     * @return ApiResponse<UpdateWeb3HolderPerkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8186,11 +9034,11 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun updateWeb3HolderPerkWithHttpInfo() : ApiResponse<UpdateWeb3HolderPerkResponse?> {
+    fun updateWeb3HolderPerkWithHttpInfo(updateWeb3HolderPerkRequest: UpdateWeb3HolderPerkRequest) : ApiResponse<UpdateWeb3HolderPerkResponse?> {
         @Suppress("DEPRECATION")
-        val localVariableConfig = updateWeb3HolderPerkRequestConfig()
+        val localVariableConfig = updateWeb3HolderPerkRequestConfig(updateWeb3HolderPerkRequest = updateWeb3HolderPerkRequest)
 
-        return request<Unit, UpdateWeb3HolderPerkResponse>(
+        return request<UpdateWeb3HolderPerkRequest, UpdateWeb3HolderPerkResponse>(
             localVariableConfig
         )
     }
@@ -8198,13 +9046,15 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation updateWeb3HolderPerk
     *
+    * @param updateWeb3HolderPerkRequest  
     * @return RequestConfig
     */
     @Deprecated(message = "This operation is deprecated.")
-    fun updateWeb3HolderPerkRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWeb3HolderPerkRequestConfig(updateWeb3HolderPerkRequest: UpdateWeb3HolderPerkRequest) : RequestConfig<UpdateWeb3HolderPerkRequest> {
+        val localVariableBody = updateWeb3HolderPerkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8441,6 +9291,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
     * 
     * @param marketplace  
+    * @param updateWeb3MarketplaceKeyRequest  
     * @return ListWeb3MarketplaceKeysItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8450,8 +9301,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWeb3MarketplaceKey(marketplace: Marketplace_updateWeb3MarketplaceKey) : ListWeb3MarketplaceKeysItem {
-        val localVarResponse = updateWeb3MarketplaceKeyWithHttpInfo(marketplace = marketplace)
+    fun updateWeb3MarketplaceKey(marketplace: Marketplace_updateWeb3MarketplaceKey, updateWeb3MarketplaceKeyRequest: UpdateWeb3MarketplaceKeyRequest) : ListWeb3MarketplaceKeysItem {
+        val localVarResponse = updateWeb3MarketplaceKeyWithHttpInfo(marketplace = marketplace, updateWeb3MarketplaceKeyRequest = updateWeb3MarketplaceKeyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWeb3MarketplaceKeysItem
@@ -8472,16 +9323,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Save your own API key for a marketplace (checked against the marketplace first where it can be); stored encrypted.
     * 
     * @param marketplace  
+    * @param updateWeb3MarketplaceKeyRequest  
     * @return ApiResponse<ListWeb3MarketplaceKeysItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWeb3MarketplaceKeyWithHttpInfo(marketplace: Marketplace_updateWeb3MarketplaceKey) : ApiResponse<ListWeb3MarketplaceKeysItem?> {
-        val localVariableConfig = updateWeb3MarketplaceKeyRequestConfig(marketplace = marketplace)
+    fun updateWeb3MarketplaceKeyWithHttpInfo(marketplace: Marketplace_updateWeb3MarketplaceKey, updateWeb3MarketplaceKeyRequest: UpdateWeb3MarketplaceKeyRequest) : ApiResponse<ListWeb3MarketplaceKeysItem?> {
+        val localVariableConfig = updateWeb3MarketplaceKeyRequestConfig(marketplace = marketplace, updateWeb3MarketplaceKeyRequest = updateWeb3MarketplaceKeyRequest)
 
-        return request<Unit, ListWeb3MarketplaceKeysItem>(
+        return request<UpdateWeb3MarketplaceKeyRequest, ListWeb3MarketplaceKeysItem>(
             localVariableConfig
         )
     }
@@ -8490,12 +9342,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation updateWeb3MarketplaceKey
     *
     * @param marketplace  
+    * @param updateWeb3MarketplaceKeyRequest  
     * @return RequestConfig
     */
-    fun updateWeb3MarketplaceKeyRequestConfig(marketplace: Marketplace_updateWeb3MarketplaceKey) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWeb3MarketplaceKeyRequestConfig(marketplace: Marketplace_updateWeb3MarketplaceKey, updateWeb3MarketplaceKeyRequest: UpdateWeb3MarketplaceKeyRequest) : RequestConfig<UpdateWeb3MarketplaceKeyRequest> {
+        val localVariableBody = updateWeb3MarketplaceKeyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8511,6 +9365,7 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
     * 
     * @param walletId  
+    * @param updateWeb3StoreWalletRequest  
     * @return UpdateWeb3StoreWalletResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8520,8 +9375,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWeb3StoreWallet(walletId: java.util.UUID) : UpdateWeb3StoreWalletResponse {
-        val localVarResponse = updateWeb3StoreWalletWithHttpInfo(walletId = walletId)
+    fun updateWeb3StoreWallet(walletId: java.util.UUID, updateWeb3StoreWalletRequest: UpdateWeb3StoreWalletRequest) : UpdateWeb3StoreWalletResponse {
+        val localVarResponse = updateWeb3StoreWalletWithHttpInfo(walletId = walletId, updateWeb3StoreWalletRequest = updateWeb3StoreWalletRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWeb3StoreWalletResponse
@@ -8542,16 +9397,17 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Turn on or off whether syncing this store wallet adds new NFTs to the store’s inventory (X-Storefront-Id).
     * 
     * @param walletId  
+    * @param updateWeb3StoreWalletRequest  
     * @return ApiResponse<UpdateWeb3StoreWalletResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWeb3StoreWalletWithHttpInfo(walletId: java.util.UUID) : ApiResponse<UpdateWeb3StoreWalletResponse?> {
-        val localVariableConfig = updateWeb3StoreWalletRequestConfig(walletId = walletId)
+    fun updateWeb3StoreWalletWithHttpInfo(walletId: java.util.UUID, updateWeb3StoreWalletRequest: UpdateWeb3StoreWalletRequest) : ApiResponse<UpdateWeb3StoreWalletResponse?> {
+        val localVariableConfig = updateWeb3StoreWalletRequestConfig(walletId = walletId, updateWeb3StoreWalletRequest = updateWeb3StoreWalletRequest)
 
-        return request<Unit, UpdateWeb3StoreWalletResponse>(
+        return request<UpdateWeb3StoreWalletRequest, UpdateWeb3StoreWalletResponse>(
             localVariableConfig
         )
     }
@@ -8560,12 +9416,14 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation updateWeb3StoreWallet
     *
     * @param walletId  
+    * @param updateWeb3StoreWalletRequest  
     * @return RequestConfig
     */
-    fun updateWeb3StoreWalletRequestConfig(walletId: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWeb3StoreWalletRequestConfig(walletId: java.util.UUID, updateWeb3StoreWalletRequest: UpdateWeb3StoreWalletRequest) : RequestConfig<UpdateWeb3StoreWalletRequest> {
+        val localVariableBody = updateWeb3StoreWalletRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -8641,6 +9499,94 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
         return RequestConfig(
             method = RequestMethod.PUT,
             path = "/v1/web3/store-wallets/{walletId}/default".replace("{"+"walletId"+"}", "$walletId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter marketplace
+     */
+     enum class Marketplace_updateWeb3StoreWalletMarketplace(val value: kotlin.String) {
+         @Json(name = "opensea") OPENSEA("opensea"),
+         @Json(name = "rarible") RARIBLE("rarible"),
+         @Json(name = "magic_eden") MAGIC_EDEN("magic_eden"),
+         @Json(name = "tensor") TENSOR("tensor"),
+         ;
+     }
+
+    /**
+    * Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: &#x60;{ enabled }&#x60;.
+    * 
+    * @param walletId  
+    * @param marketplace  
+    * @param enabledRequest  
+    * @return UpdateWeb3StoreWalletResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateWeb3StoreWalletMarketplace(walletId: java.util.UUID, marketplace: Marketplace_updateWeb3StoreWalletMarketplace, enabledRequest: EnabledRequest) : UpdateWeb3StoreWalletResponse {
+        val localVarResponse = updateWeb3StoreWalletMarketplaceWithHttpInfo(walletId = walletId, marketplace = marketplace, enabledRequest = enabledRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWeb3StoreWalletResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Switch one NFT marketplace (opensea, rarible on EVM; magic_eden, tensor on Solana) on or off for a store wallet: &#x60;{ enabled }&#x60;.
+    * 
+    * @param walletId  
+    * @param marketplace  
+    * @param enabledRequest  
+    * @return ApiResponse<UpdateWeb3StoreWalletResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateWeb3StoreWalletMarketplaceWithHttpInfo(walletId: java.util.UUID, marketplace: Marketplace_updateWeb3StoreWalletMarketplace, enabledRequest: EnabledRequest) : ApiResponse<UpdateWeb3StoreWalletResponse?> {
+        val localVariableConfig = updateWeb3StoreWalletMarketplaceRequestConfig(walletId = walletId, marketplace = marketplace, enabledRequest = enabledRequest)
+
+        return request<EnabledRequest, UpdateWeb3StoreWalletResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateWeb3StoreWalletMarketplace
+    *
+    * @param walletId  
+    * @param marketplace  
+    * @param enabledRequest  
+    * @return RequestConfig
+    */
+    fun updateWeb3StoreWalletMarketplaceRequestConfig(walletId: java.util.UUID, marketplace: Marketplace_updateWeb3StoreWalletMarketplace, enabledRequest: EnabledRequest) : RequestConfig<EnabledRequest> {
+        val localVariableBody = enabledRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/web3/store-wallets/{walletId}/marketplaces/{marketplace}".replace("{"+"walletId"+"}", "$walletId").replace("{"+"marketplace"+"}", "$marketplace"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

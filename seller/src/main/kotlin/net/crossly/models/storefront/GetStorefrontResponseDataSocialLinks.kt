@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,16 +26,19 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param facebook 
  * @param website 
  * @param x 
- * @param facebook 
- * @param tiktok 
  * @param instagram 
+ * @param tiktok 
  * @param youtube 
  * @param pinterest 
  */
 
 data class GetStorefrontResponseDataSocialLinks (
+
+    @Json(name = "facebook")
+    val facebook: kotlin.String? = null,
 
     @Json(name = "website")
     val website: kotlin.String? = null,
@@ -43,14 +46,11 @@ data class GetStorefrontResponseDataSocialLinks (
     @Json(name = "x")
     val x: kotlin.String? = null,
 
-    @Json(name = "facebook")
-    val facebook: kotlin.String? = null,
+    @Json(name = "instagram")
+    val instagram: kotlin.String? = null,
 
     @Json(name = "tiktok")
     val tiktok: kotlin.String? = null,
-
-    @Json(name = "instagram")
-    val instagram: kotlin.String? = null,
 
     @Json(name = "youtube")
     val youtube: kotlin.String? = null,

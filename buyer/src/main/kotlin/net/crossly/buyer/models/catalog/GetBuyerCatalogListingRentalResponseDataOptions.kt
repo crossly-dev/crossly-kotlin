@@ -29,6 +29,7 @@ import net.crossly.buyer.models.catalog.GetBuyerCatalogListingRentalResponseData
 import net.crossly.buyer.models.catalog.GetBuyerCatalogListingRentalResponseDataOptionsLastMinute
 import net.crossly.buyer.models.catalog.GetBuyerCatalogListingRentalResponseDataOptionsLateEscalation
 import net.crossly.buyer.models.catalog.GetBuyerCatalogListingRentalResponseDataOptionsLengthDiscounts
+import net.crossly.buyer.models.catalog.GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack
 import net.crossly.buyer.models.catalog.GetBuyerCatalogListingRentalResponseDataOptionsPhotosOut
 import net.crossly.buyer.models.catalog.GetBuyerCatalogListingRentalResponseDataOptionsPickup
 import net.crossly.buyer.models.catalog.GetBuyerCatalogListingRentalResponseDataOptionsSeasonal
@@ -68,6 +69,7 @@ import com.squareup.moshi.Json
  * @param photosOut 
  * @param photosArrival 
  * @param photosReturn 
+ * @param photosBack 
  * @param checklist A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\").
  * @param extensions 
  * @param buyout 
@@ -184,6 +186,9 @@ data class GetBuyerCatalogListingRentalResponseDataOptions (
     @Json(name = "photosReturn")
     val photosReturn: kotlin.Boolean,
 
+    @Json(name = "photosBack")
+    val photosBack: GetBuyerCatalogListingRentalResponseDataOptionsPhotosBack,
+
     /* A checklist the seller ticks at inspection (e.g. \"lens cap\", \"strap\"). */
     @Json(name = "checklist")
     val checklist: kotlin.collections.List<kotlin.String>,
@@ -256,11 +261,11 @@ data class GetBuyerCatalogListingRentalResponseDataOptions (
     /**
      * 
      *
-     * Values: APPROVAL,INSTANT
+     * Values: INSTANT,APPROVAL
      */
     enum class Approval(val value: kotlin.String) {
-        @Json(name = "approval") APPROVAL("approval"),
-        @Json(name = "instant") INSTANT("instant");
+        @Json(name = "instant") INSTANT("instant"),
+        @Json(name = "approval") APPROVAL("approval");
     }
 }
 

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -33,16 +33,27 @@ import com.squareup.moshi.Json
  * @param orderId 
  * @param requestedAt 
  * @param identityCheck 
+ * @param refundOnReceipt 
  * @param notes 
+ * @param assigneeMemberId 
  * @param refundAmount 
- * @param reason 
  * @param receivedAt 
+ * @param reason 
  * @param restockedToInventoryItemId 
  * @param inspectedAt 
  * @param inspectedUnitId 
  * @param inspectedIdentifier 
  * @param restockedAt 
  * @param disputeCaseId 
+ * @param reasonCode 
+ * @param restockingFeeCents 
+ * @param refundIssuedAt 
+ * @param returnLabelId 
+ * @param returnLabelUrl 
+ * @param returnTrackingNumber 
+ * @param returnCarrier 
+ * @param returnLabelCostCents 
+ * @param returnLabelPurchasedAt 
  */
 
 data class GetReturnResponse (
@@ -68,17 +79,23 @@ data class GetReturnResponse (
     @Json(name = "identityCheck")
     val identityCheck: kotlin.String,
 
+    @Json(name = "refundOnReceipt")
+    val refundOnReceipt: kotlin.Boolean,
+
     @Json(name = "notes")
     val notes: kotlin.String? = null,
+
+    @Json(name = "assigneeMemberId")
+    val assigneeMemberId: kotlin.String? = null,
 
     @Json(name = "refundAmount")
     val refundAmount: kotlin.String? = null,
 
-    @Json(name = "reason")
-    val reason: kotlin.String? = null,
-
     @Json(name = "receivedAt")
     val receivedAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "reason")
+    val reason: kotlin.String? = null,
 
     @Json(name = "restockedToInventoryItemId")
     val restockedToInventoryItemId: kotlin.String? = null,
@@ -96,7 +113,34 @@ data class GetReturnResponse (
     val restockedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "disputeCaseId")
-    val disputeCaseId: kotlin.String? = null
+    val disputeCaseId: kotlin.String? = null,
+
+    @Json(name = "reasonCode")
+    val reasonCode: kotlin.String? = null,
+
+    @Json(name = "restockingFeeCents")
+    val restockingFeeCents: java.math.BigDecimal? = null,
+
+    @Json(name = "refundIssuedAt")
+    val refundIssuedAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "returnLabelId")
+    val returnLabelId: kotlin.String? = null,
+
+    @Json(name = "returnLabelUrl")
+    val returnLabelUrl: kotlin.String? = null,
+
+    @Json(name = "returnTrackingNumber")
+    val returnTrackingNumber: kotlin.String? = null,
+
+    @Json(name = "returnCarrier")
+    val returnCarrier: kotlin.String? = null,
+
+    @Json(name = "returnLabelCostCents")
+    val returnLabelCostCents: java.math.BigDecimal? = null,
+
+    @Json(name = "returnLabelPurchasedAt")
+    val returnLabelPurchasedAt: java.time.OffsetDateTime? = null
 
 )
 

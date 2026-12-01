@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,6 +21,8 @@
 package net.crossly.models.order
 
 import net.crossly.models.order.GetOrderResponseAppShare
+import net.crossly.models.order.GetOrderResponseBuyerAddress
+import net.crossly.models.order.GetOrderResponseBuyerCompany
 import net.crossly.models.order.GetOrderResponseLineItems
 import net.crossly.models.order.GetOrderResponseTrackingHistory
 import net.crossly.models.order.GetOrderResponseTrade
@@ -47,6 +49,8 @@ import com.squareup.moshi.Json
  * @param updatedAt 
  * @param appShare 
  * @param trade 
+ * @param buyerCompany 
+ * @param buyerAddress 
  * @param salePrice DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).
  * @param platformFee 
  * @param taxCollected 
@@ -58,6 +62,7 @@ import com.squareup.moshi.Json
  * @param listingId 
  * @param platformListingId 
  * @param platformOrderId 
+ * @param orderNumber 1570: a Crossly sale's readable checkout number (services/order-numbers); null elsewhere. platformOrderId = pi id.
  * @param reportedByAppId 1066 (order relay): the developer app that reported this order through an inbound item.sold (FK oauth_apps.id ON DELETE SET NULL in SQL). Null for every order Crossly detected itself. Read by action authority.
  * @param storefrontId Crossly orders only: the seller's storefront this sale came from. Null for every non-crossly platform. See db/schema/storefronts.ts.
  * @param buyerUsername 
@@ -95,6 +100,7 @@ import com.squareup.moshi.Json
  * @param shipByAlertedAt 
  * @param lastStatusCheckAt Last time this order's status was reconciled against the platform. NULL = never. Drives the targeted sweeper for orders that fall off page 1 of the sold-list walk. See migration 0157.
  * @param lastChatCheckAt Last time this order's platform CHAT thread was pulled. NULL = never. Separate from lastStatusCheckAt because the cadences differ by an order of magnitude — a buyer question needs answering in minutes, a status reconcile can wait an hour. See migration 0158.
+ * @param lastTrackingCheckAt Last time the shipping-tracking poller refreshed this order's tracking. NULL = never. The sweep's cursor (oldest first, NULLS FIRST) so in-transit orders past the batch size can't starve. See migration 1611.
  * @param disputeReason 
  * @param disputePlatformCaseId 
  * @param disputeResolvedAt 
@@ -114,6 +120,7 @@ import com.squareup.moshi.Json
  * @param buyerEmail 
  * @param source 1074 — 'email' = the sale was found by the email monitor, not reported by the platform: the order is incomplete (no buyer address, label or confirmed fees) until the platform reports it. NULL = platform-reported.
  * @param platformConfirmedAt 1074 — when the platform itself reported this email-found order (same order id). Clears the banner.
+ * @param assigneeMemberId The teammate this order is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.
  * @param deletedAt Soft-delete tombstone for bulk-delete on /orders. UI list + count queries filter WHERE deleted_at IS NULL.
  */
 
@@ -177,6 +184,12 @@ data class ListOrdersItem (
     @Json(name = "trade")
     val trade: GetOrderResponseTrade? = null,
 
+    @Json(name = "buyerCompany")
+    val buyerCompany: GetOrderResponseBuyerCompany? = null,
+
+    @Json(name = "buyerAddress")
+    val buyerAddress: GetOrderResponseBuyerAddress? = null,
+
     /* DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending). */
     @Json(name = "salePrice")
     val salePrice: java.math.BigDecimal? = null,
@@ -212,6 +225,10 @@ data class ListOrdersItem (
 
     @Json(name = "platformOrderId")
     val platformOrderId: kotlin.String? = null,
+
+    /* 1570: a Crossly sale's readable checkout number (services/order-numbers); null elsewhere. platformOrderId = pi id. */
+    @Json(name = "orderNumber")
+    val orderNumber: kotlin.String? = null,
 
     /* 1066 (order relay): the developer app that reported this order through an inbound item.sold (FK oauth_apps.id ON DELETE SET NULL in SQL). Null for every order Crossly detected itself. Read by action authority. */
     @Json(name = "reportedByAppId")
@@ -337,6 +354,10 @@ data class ListOrdersItem (
     @Json(name = "lastChatCheckAt")
     val lastChatCheckAt: java.time.OffsetDateTime? = null,
 
+    /* Last time the shipping-tracking poller refreshed this order's tracking. NULL = never. The sweep's cursor (oldest first, NULLS FIRST) so in-transit orders past the batch size can't starve. See migration 1611. */
+    @Json(name = "lastTrackingCheckAt")
+    val lastTrackingCheckAt: java.time.OffsetDateTime? = null,
+
     @Json(name = "disputeReason")
     val disputeReason: kotlin.String? = null,
 
@@ -399,6 +420,10 @@ data class ListOrdersItem (
     /* 1074 — when the platform itself reported this email-found order (same order id). Clears the banner. */
     @Json(name = "platformConfirmedAt")
     val platformConfirmedAt: java.time.OffsetDateTime? = null,
+
+    /* The teammate this order is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613. */
+    @Json(name = "assigneeMemberId")
+    val assigneeMemberId: kotlin.String? = null,
 
     /* Soft-delete tombstone for bulk-delete on /orders. UI list + count queries filter WHERE deleted_at IS NULL. */
     @Json(name = "deletedAt")

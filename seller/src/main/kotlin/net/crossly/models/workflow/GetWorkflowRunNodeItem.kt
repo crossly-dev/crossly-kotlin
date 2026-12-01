@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -38,8 +38,8 @@ import com.squareup.moshi.Json
  * @param inputCount 
  * @param outputCounts 
  * @param pruned 
- * @param finishedAt 
  * @param error 
+ * @param finishedAt 
  * @param truncated 
  * @param durationMs 
  * @param input 
@@ -78,11 +78,11 @@ data class GetWorkflowRunNodeItem (
     @Json(name = "pruned")
     val pruned: kotlin.Boolean,
 
-    @Json(name = "finishedAt")
-    val finishedAt: kotlin.String? = null,
-
     @Json(name = "error")
     val error: GetWorkflowRunNodeItemError? = null,
+
+    @Json(name = "finishedAt")
+    val finishedAt: kotlin.String? = null,
 
     @Json(name = "truncated")
     val truncated: kotlin.Boolean? = null,
@@ -101,16 +101,16 @@ data class GetWorkflowRunNodeItem (
     /**
      * 
      *
-     * Values: SKIPPED,FAILED,RUNNING,WAITING,SUCCEEDED,DRY,PINNED
+     * Values: SKIPPED,FAILED,PINNED,RUNNING,WAITING,SUCCEEDED,DRY
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "skipped") SKIPPED("skipped"),
         @Json(name = "failed") FAILED("failed"),
+        @Json(name = "pinned") PINNED("pinned"),
         @Json(name = "running") RUNNING("running"),
         @Json(name = "waiting") WAITING("waiting"),
         @Json(name = "succeeded") SUCCEEDED("succeeded"),
-        @Json(name = "dry") DRY("dry"),
-        @Json(name = "pinned") PINNED("pinned");
+        @Json(name = "dry") DRY("dry");
     }
 }
 

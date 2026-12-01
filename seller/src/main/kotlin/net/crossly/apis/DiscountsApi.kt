@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,21 +22,43 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.automatic.CreateAutomaticDiscountPreviewRequest
 import net.crossly.models.automatic.CreateAutomaticDiscountPreviewResponse
+import net.crossly.models.automatic.CreateAutomaticDiscountRequest
 import net.crossly.models.automatic.CreateAutomaticDiscountResponse
+import net.crossly.models.discount.CreateDiscountCodeGenerateRequest
 import net.crossly.models.discount.CreateDiscountCodeGenerateResponse
+import net.crossly.models.discount.CreateDiscountCodePauseAllRequest
+import net.crossly.models.discount.CreateDiscountCodePauseAllResponse
+import net.crossly.models.discount.CreateDiscountCodeRequest
 import net.crossly.models.discount.CreateDiscountHolderResponse
+import net.crossly.models.discount.CreateDiscountOfferRuleSendNowResponse
+import net.crossly.models.discount.CreateDiscountSaleEndResponse
+import net.crossly.models.discount.CreateDiscountSaleResponse
+import net.crossly.models.promo.CreatePromoRulePreviewRequest
+import net.crossly.models.promo.CreatePromoRulePreviewResponse
+import net.crossly.models.promo.CreatePromoRuleRequest
+import net.crossly.models.promo.CreatePromoRuleStatusRequest
+import net.crossly.models.live.DeleteLiveClipResponse
 import net.crossly.models.common.DiscountCodeResponse
+import net.crossly.models.common.DiscountGiftCardResponse
 import net.crossly.models.common.Error
 import net.crossly.models.discount.GetDiscountCodeResponse
 import net.crossly.models.discount.GetDiscountCodeShareResponse
+import net.crossly.models.discount.GetDiscountGiftCardSettingResponse
 import net.crossly.models.discount.GetDiscountHolderResponse
+import net.crossly.models.discount.GetDiscountOfferRuleResponse
 import net.crossly.models.automatic.ListAutomaticDiscountsResponse
 import net.crossly.models.discount.ListDiscountCodeRedemptionsResponse
 import net.crossly.models.discount.ListDiscountCodesResponse
+import net.crossly.models.discount.ListDiscountGiftCardsResponse
 import net.crossly.models.discount.ListDiscountHoldersResponse
+import net.crossly.models.discount.ListDiscountSalesResponse
+import net.crossly.models.promo.ListPromoRulesResponse
+import net.crossly.models.workflow.ListWorkflowRunsResponse
 import net.crossly.models.common.OkResponse
-import net.crossly.models.group.UpdateGroupBuyResponse
+import net.crossly.models.common.PromoRuleResponse
+import net.crossly.models.discount.UpdateDiscountCodeRequest
 
 import com.squareup.moshi.Json
 
@@ -64,6 +86,7 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create an automatic discount.
     * 
+    * @param createAutomaticDiscountRequest  
     * @return CreateAutomaticDiscountResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -73,8 +96,8 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAutomaticDiscount() : CreateAutomaticDiscountResponse {
-        val localVarResponse = createAutomaticDiscountWithHttpInfo()
+    fun createAutomaticDiscount(createAutomaticDiscountRequest: CreateAutomaticDiscountRequest) : CreateAutomaticDiscountResponse {
+        val localVarResponse = createAutomaticDiscountWithHttpInfo(createAutomaticDiscountRequest = createAutomaticDiscountRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAutomaticDiscountResponse
@@ -94,16 +117,17 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create an automatic discount.
     * 
+    * @param createAutomaticDiscountRequest  
     * @return ApiResponse<CreateAutomaticDiscountResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAutomaticDiscountWithHttpInfo() : ApiResponse<CreateAutomaticDiscountResponse?> {
-        val localVariableConfig = createAutomaticDiscountRequestConfig()
+    fun createAutomaticDiscountWithHttpInfo(createAutomaticDiscountRequest: CreateAutomaticDiscountRequest) : ApiResponse<CreateAutomaticDiscountResponse?> {
+        val localVariableConfig = createAutomaticDiscountRequestConfig(createAutomaticDiscountRequest = createAutomaticDiscountRequest)
 
-        return request<Unit, CreateAutomaticDiscountResponse>(
+        return request<CreateAutomaticDiscountRequest, CreateAutomaticDiscountResponse>(
             localVariableConfig
         )
     }
@@ -111,12 +135,14 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createAutomaticDiscount
     *
+    * @param createAutomaticDiscountRequest  
     * @return RequestConfig
     */
-    fun createAutomaticDiscountRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAutomaticDiscountRequestConfig(createAutomaticDiscountRequest: CreateAutomaticDiscountRequest) : RequestConfig<CreateAutomaticDiscountRequest> {
+        val localVariableBody = createAutomaticDiscountRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -131,6 +157,7 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
     * 
+    * @param createAutomaticDiscountPreviewRequest  
     * @return CreateAutomaticDiscountPreviewResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -140,8 +167,8 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAutomaticDiscountPreview() : CreateAutomaticDiscountPreviewResponse {
-        val localVarResponse = createAutomaticDiscountPreviewWithHttpInfo()
+    fun createAutomaticDiscountPreview(createAutomaticDiscountPreviewRequest: CreateAutomaticDiscountPreviewRequest) : CreateAutomaticDiscountPreviewResponse {
+        val localVarResponse = createAutomaticDiscountPreviewWithHttpInfo(createAutomaticDiscountPreviewRequest = createAutomaticDiscountPreviewRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAutomaticDiscountPreviewResponse
@@ -161,16 +188,17 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
     * 
+    * @param createAutomaticDiscountPreviewRequest  
     * @return ApiResponse<CreateAutomaticDiscountPreviewResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAutomaticDiscountPreviewWithHttpInfo() : ApiResponse<CreateAutomaticDiscountPreviewResponse?> {
-        val localVariableConfig = createAutomaticDiscountPreviewRequestConfig()
+    fun createAutomaticDiscountPreviewWithHttpInfo(createAutomaticDiscountPreviewRequest: CreateAutomaticDiscountPreviewRequest) : ApiResponse<CreateAutomaticDiscountPreviewResponse?> {
+        val localVariableConfig = createAutomaticDiscountPreviewRequestConfig(createAutomaticDiscountPreviewRequest = createAutomaticDiscountPreviewRequest)
 
-        return request<Unit, CreateAutomaticDiscountPreviewResponse>(
+        return request<CreateAutomaticDiscountPreviewRequest, CreateAutomaticDiscountPreviewResponse>(
             localVariableConfig
         )
     }
@@ -178,12 +206,14 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createAutomaticDiscountPreview
     *
+    * @param createAutomaticDiscountPreviewRequest  
     * @return RequestConfig
     */
-    fun createAutomaticDiscountPreviewRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAutomaticDiscountPreviewRequestConfig(createAutomaticDiscountPreviewRequest: CreateAutomaticDiscountPreviewRequest) : RequestConfig<CreateAutomaticDiscountPreviewRequest> {
+        val localVariableBody = createAutomaticDiscountPreviewRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -198,6 +228,7 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
     * 
+    * @param createDiscountCodeRequest  
     * @return DiscountCodeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -207,8 +238,8 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createDiscountCode() : DiscountCodeResponse {
-        val localVarResponse = createDiscountCodeWithHttpInfo()
+    fun createDiscountCode(createDiscountCodeRequest: CreateDiscountCodeRequest) : DiscountCodeResponse {
+        val localVarResponse = createDiscountCodeWithHttpInfo(createDiscountCodeRequest = createDiscountCodeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as DiscountCodeResponse
@@ -228,16 +259,17 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
     * 
+    * @param createDiscountCodeRequest  
     * @return ApiResponse<DiscountCodeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createDiscountCodeWithHttpInfo() : ApiResponse<DiscountCodeResponse?> {
-        val localVariableConfig = createDiscountCodeRequestConfig()
+    fun createDiscountCodeWithHttpInfo(createDiscountCodeRequest: CreateDiscountCodeRequest) : ApiResponse<DiscountCodeResponse?> {
+        val localVariableConfig = createDiscountCodeRequestConfig(createDiscountCodeRequest = createDiscountCodeRequest)
 
-        return request<Unit, DiscountCodeResponse>(
+        return request<CreateDiscountCodeRequest, DiscountCodeResponse>(
             localVariableConfig
         )
     }
@@ -245,12 +277,14 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createDiscountCode
     *
+    * @param createDiscountCodeRequest  
     * @return RequestConfig
     */
-    fun createDiscountCodeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createDiscountCodeRequestConfig(createDiscountCodeRequest: CreateDiscountCodeRequest) : RequestConfig<CreateDiscountCodeRequest> {
+        val localVariableBody = createDiscountCodeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -266,6 +300,7 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
     * 
     * @param id  
+    * @param createDiscountCodeGenerateRequest  
     * @return CreateDiscountCodeGenerateResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -275,8 +310,8 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createDiscountCodeGenerate(id: kotlin.String) : CreateDiscountCodeGenerateResponse {
-        val localVarResponse = createDiscountCodeGenerateWithHttpInfo(id = id)
+    fun createDiscountCodeGenerate(id: kotlin.String, createDiscountCodeGenerateRequest: CreateDiscountCodeGenerateRequest) : CreateDiscountCodeGenerateResponse {
+        val localVarResponse = createDiscountCodeGenerateWithHttpInfo(id = id, createDiscountCodeGenerateRequest = createDiscountCodeGenerateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDiscountCodeGenerateResponse
@@ -297,16 +332,17 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
     * 
     * @param id  
+    * @param createDiscountCodeGenerateRequest  
     * @return ApiResponse<CreateDiscountCodeGenerateResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createDiscountCodeGenerateWithHttpInfo(id: kotlin.String) : ApiResponse<CreateDiscountCodeGenerateResponse?> {
-        val localVariableConfig = createDiscountCodeGenerateRequestConfig(id = id)
+    fun createDiscountCodeGenerateWithHttpInfo(id: kotlin.String, createDiscountCodeGenerateRequest: CreateDiscountCodeGenerateRequest) : ApiResponse<CreateDiscountCodeGenerateResponse?> {
+        val localVariableConfig = createDiscountCodeGenerateRequestConfig(id = id, createDiscountCodeGenerateRequest = createDiscountCodeGenerateRequest)
 
-        return request<Unit, CreateDiscountCodeGenerateResponse>(
+        return request<CreateDiscountCodeGenerateRequest, CreateDiscountCodeGenerateResponse>(
             localVariableConfig
         )
     }
@@ -315,12 +351,14 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createDiscountCodeGenerate
     *
     * @param id  
+    * @param createDiscountCodeGenerateRequest  
     * @return RequestConfig
     */
-    fun createDiscountCodeGenerateRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createDiscountCodeGenerateRequestConfig(id: kotlin.String, createDiscountCodeGenerateRequest: CreateDiscountCodeGenerateRequest) : RequestConfig<CreateDiscountCodeGenerateRequest> {
+        val localVariableBody = createDiscountCodeGenerateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -333,9 +371,81 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+    * 
+    * @param createDiscountCodePauseAllRequest  
+    * @return CreateDiscountCodePauseAllResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createDiscountCodePauseAll(createDiscountCodePauseAllRequest: CreateDiscountCodePauseAllRequest) : CreateDiscountCodePauseAllResponse {
+        val localVarResponse = createDiscountCodePauseAllWithHttpInfo(createDiscountCodePauseAllRequest = createDiscountCodePauseAllRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDiscountCodePauseAllResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
+    * 
+    * @param createDiscountCodePauseAllRequest  
+    * @return ApiResponse<CreateDiscountCodePauseAllResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDiscountCodePauseAllWithHttpInfo(createDiscountCodePauseAllRequest: CreateDiscountCodePauseAllRequest) : ApiResponse<CreateDiscountCodePauseAllResponse?> {
+        val localVariableConfig = createDiscountCodePauseAllRequestConfig(createDiscountCodePauseAllRequest = createDiscountCodePauseAllRequest)
+
+        return request<CreateDiscountCodePauseAllRequest, CreateDiscountCodePauseAllResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDiscountCodePauseAll
+    *
+    * @param createDiscountCodePauseAllRequest  
+    * @return RequestConfig
+    */
+    fun createDiscountCodePauseAllRequestConfig(createDiscountCodePauseAllRequest: CreateDiscountCodePauseAllRequest) : RequestConfig<CreateDiscountCodePauseAllRequest> {
+        val localVariableBody = createDiscountCodePauseAllRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/discount-codes/pause-all",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Pause, resume (active) or archive a discount code.
     * 
     * @param id  
+    * @param createPromoRuleStatusRequest  
     * @return DiscountCodeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -345,8 +455,8 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createDiscountCodeStatus(id: kotlin.String) : DiscountCodeResponse {
-        val localVarResponse = createDiscountCodeStatusWithHttpInfo(id = id)
+    fun createDiscountCodeStatus(id: kotlin.String, createPromoRuleStatusRequest: CreatePromoRuleStatusRequest) : DiscountCodeResponse {
+        val localVarResponse = createDiscountCodeStatusWithHttpInfo(id = id, createPromoRuleStatusRequest = createPromoRuleStatusRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as DiscountCodeResponse
@@ -367,16 +477,17 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Pause, resume (active) or archive a discount code.
     * 
     * @param id  
+    * @param createPromoRuleStatusRequest  
     * @return ApiResponse<DiscountCodeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createDiscountCodeStatusWithHttpInfo(id: kotlin.String) : ApiResponse<DiscountCodeResponse?> {
-        val localVariableConfig = createDiscountCodeStatusRequestConfig(id = id)
+    fun createDiscountCodeStatusWithHttpInfo(id: kotlin.String, createPromoRuleStatusRequest: CreatePromoRuleStatusRequest) : ApiResponse<DiscountCodeResponse?> {
+        val localVariableConfig = createDiscountCodeStatusRequestConfig(id = id, createPromoRuleStatusRequest = createPromoRuleStatusRequest)
 
-        return request<Unit, DiscountCodeResponse>(
+        return request<CreatePromoRuleStatusRequest, DiscountCodeResponse>(
             localVariableConfig
         )
     }
@@ -385,9 +496,78 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createDiscountCodeStatus
     *
     * @param id  
+    * @param createPromoRuleStatusRequest  
     * @return RequestConfig
     */
-    fun createDiscountCodeStatusRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+    fun createDiscountCodeStatusRequestConfig(id: kotlin.String, createPromoRuleStatusRequest: CreatePromoRuleStatusRequest) : RequestConfig<CreatePromoRuleStatusRequest> {
+        val localVariableBody = createPromoRuleStatusRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/discount-codes/{id}/status".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Issue a store gift card (no payment): &#x60;{ amountCents, recipientEmail, recipientName?, message?, deliverAt? }&#x60;. The code is emailed to the recipient and redeems to credit at the store.
+    * 
+    * @return DiscountGiftCardResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createDiscountGiftCard() : DiscountGiftCardResponse {
+        val localVarResponse = createDiscountGiftCardWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DiscountGiftCardResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Issue a store gift card (no payment): &#x60;{ amountCents, recipientEmail, recipientName?, message?, deliverAt? }&#x60;. The code is emailed to the recipient and redeems to credit at the store.
+    * 
+    * @return ApiResponse<DiscountGiftCardResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDiscountGiftCardWithHttpInfo() : ApiResponse<DiscountGiftCardResponse?> {
+        val localVariableConfig = createDiscountGiftCardRequestConfig()
+
+        return request<Unit, DiscountGiftCardResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDiscountGiftCard
+    *
+    * @return RequestConfig
+    */
+    fun createDiscountGiftCardRequestConfig() : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -395,7 +575,147 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
 
         return RequestConfig(
             method = RequestMethod.POST,
-            path = "/v1/discount-codes/{id}/status".replace("{"+"id"+"}", "$id"),
+            path = "/v1/discounts/gift-cards",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Re-send a delivered, unredeemed store gift card to its recipient with a NEW code; the old code stops working.
+    * 
+    * @param id  
+    * @return DiscountGiftCardResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createDiscountGiftCardResend(id: java.util.UUID) : DiscountGiftCardResponse {
+        val localVarResponse = createDiscountGiftCardResendWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DiscountGiftCardResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Re-send a delivered, unredeemed store gift card to its recipient with a NEW code; the old code stops working.
+    * 
+    * @param id  
+    * @return ApiResponse<DiscountGiftCardResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDiscountGiftCardResendWithHttpInfo(id: java.util.UUID) : ApiResponse<DiscountGiftCardResponse?> {
+        val localVariableConfig = createDiscountGiftCardResendRequestConfig(id = id)
+
+        return request<Unit, DiscountGiftCardResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDiscountGiftCardResend
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createDiscountGiftCardResendRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/discounts/gift-cards/{id}/resend".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Void an unredeemed store gift card: its code stops working. A redeemed card cannot be voided.
+    * 
+    * @param id  
+    * @return DiscountGiftCardResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createDiscountGiftCardVoid(id: java.util.UUID) : DiscountGiftCardResponse {
+        val localVarResponse = createDiscountGiftCardVoidWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DiscountGiftCardResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Void an unredeemed store gift card: its code stops working. A redeemed card cannot be voided.
+    * 
+    * @param id  
+    * @return ApiResponse<DiscountGiftCardResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDiscountGiftCardVoidWithHttpInfo(id: java.util.UUID) : ApiResponse<DiscountGiftCardResponse?> {
+        val localVariableConfig = createDiscountGiftCardVoidRequestConfig(id = id)
+
+        return request<Unit, DiscountGiftCardResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDiscountGiftCardVoid
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createDiscountGiftCardVoidRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/discounts/gift-cards/{id}/void".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -470,10 +790,9 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
-    * Delete an automatic discount.
-    * 
-    * @param id  
-    * @return UpdateGroupBuyResponse
+    * Crossly shop: send a percent-off offer to the watchers of every watched live listing (or &#x60;listingIds&#x60;).
+    * Body &#x60;{ percentOff (1-50), expiresInHours? (1-168, default 48), message?, listingIds? }&#x60;. A listing whose offer would be under the seller&#39;s offer floor is skipped (&#x60;skipped&#x60;).
+    * @return CreateDiscountOfferRuleSendNowResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -482,11 +801,432 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteAutomaticDiscount(id: kotlin.String) : UpdateGroupBuyResponse {
+    fun createDiscountOfferRuleSendNow() : CreateDiscountOfferRuleSendNowResponse {
+        val localVarResponse = createDiscountOfferRuleSendNowWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDiscountOfferRuleSendNowResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Crossly shop: send a percent-off offer to the watchers of every watched live listing (or &#x60;listingIds&#x60;).
+    * Body &#x60;{ percentOff (1-50), expiresInHours? (1-168, default 48), message?, listingIds? }&#x60;. A listing whose offer would be under the seller&#39;s offer floor is skipped (&#x60;skipped&#x60;).
+    * @return ApiResponse<CreateDiscountOfferRuleSendNowResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDiscountOfferRuleSendNowWithHttpInfo() : ApiResponse<CreateDiscountOfferRuleSendNowResponse?> {
+        val localVariableConfig = createDiscountOfferRuleSendNowRequestConfig()
+
+        return request<Unit, CreateDiscountOfferRuleSendNowResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDiscountOfferRuleSendNow
+    *
+    * @return RequestConfig
+    */
+    fun createDiscountOfferRuleSendNowRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/discounts/offer-rules/send-now",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Start a timed sale: percent off or one sale price, a window, marketplaces, a listing filter and a floor.
+    * Body &#x60;{ name, discountType: \&quot;percent\&quot; | \&quot;fixed_price\&quot;, percentOff? (1-75), fixedPriceCents?, startsAt?, endsAt, platforms?, filter?: { tagsAny?, labelsAny?, category?, minAgeDays?, maxAgeDays? }, floorCents? }&#x60;. Runs the store&#39;s sale workflow once (&#x60;runId&#x60;); the sale appears in GET /v1/discounts/sales a moment later and its prices go back when it ends. Only marketplaces whose prices can be put back take part.
+    * @return CreateDiscountSaleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createDiscountSale() : CreateDiscountSaleResponse {
+        val localVarResponse = createDiscountSaleWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDiscountSaleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Start a timed sale: percent off or one sale price, a window, marketplaces, a listing filter and a floor.
+    * Body &#x60;{ name, discountType: \&quot;percent\&quot; | \&quot;fixed_price\&quot;, percentOff? (1-75), fixedPriceCents?, startsAt?, endsAt, platforms?, filter?: { tagsAny?, labelsAny?, category?, minAgeDays?, maxAgeDays? }, floorCents? }&#x60;. Runs the store&#39;s sale workflow once (&#x60;runId&#x60;); the sale appears in GET /v1/discounts/sales a moment later and its prices go back when it ends. Only marketplaces whose prices can be put back take part.
+    * @return ApiResponse<CreateDiscountSaleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDiscountSaleWithHttpInfo() : ApiResponse<CreateDiscountSaleResponse?> {
+        val localVariableConfig = createDiscountSaleRequestConfig()
+
+        return request<Unit, CreateDiscountSaleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDiscountSale
+    *
+    * @return RequestConfig
+    */
+    fun createDiscountSaleRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/discounts/sales",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * End a sale now: a scheduled one is cancelled, a live one has every price put back on the spot.
+    * 
+    * @param id  
+    * @return CreateDiscountSaleEndResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createDiscountSaleEnd(id: kotlin.String) : CreateDiscountSaleEndResponse {
+        val localVarResponse = createDiscountSaleEndWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDiscountSaleEndResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * End a sale now: a scheduled one is cancelled, a live one has every price put back on the spot.
+    * 
+    * @param id  
+    * @return ApiResponse<CreateDiscountSaleEndResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDiscountSaleEndWithHttpInfo(id: kotlin.String) : ApiResponse<CreateDiscountSaleEndResponse?> {
+        val localVariableConfig = createDiscountSaleEndRequestConfig(id = id)
+
+        return request<Unit, CreateDiscountSaleEndResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDiscountSaleEnd
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createDiscountSaleEndRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/discounts/sales/{id}/end".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Create a store promo rule.
+    * 
+    * @param createPromoRuleRequest  
+    * @return PromoRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createPromoRule(createPromoRuleRequest: CreatePromoRuleRequest) : PromoRuleResponse {
+        val localVarResponse = createPromoRuleWithHttpInfo(createPromoRuleRequest = createPromoRuleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as PromoRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Create a store promo rule.
+    * 
+    * @param createPromoRuleRequest  
+    * @return ApiResponse<PromoRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createPromoRuleWithHttpInfo(createPromoRuleRequest: CreatePromoRuleRequest) : ApiResponse<PromoRuleResponse?> {
+        val localVariableConfig = createPromoRuleRequestConfig(createPromoRuleRequest = createPromoRuleRequest)
+
+        return request<CreatePromoRuleRequest, PromoRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createPromoRule
+    *
+    * @param createPromoRuleRequest  
+    * @return RequestConfig
+    */
+    fun createPromoRuleRequestConfig(createPromoRuleRequest: CreatePromoRuleRequest) : RequestConfig<CreatePromoRuleRequest> {
+        val localVariableBody = createPromoRuleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/promo-rules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Preview a hypothetical cart of your listings against your promo rules (or one unsaved draft): what each line gets, free shipping, and why each rule did or did not apply.
+    * 
+    * @param createPromoRulePreviewRequest  
+    * @return CreatePromoRulePreviewResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createPromoRulePreview(createPromoRulePreviewRequest: CreatePromoRulePreviewRequest) : CreatePromoRulePreviewResponse {
+        val localVarResponse = createPromoRulePreviewWithHttpInfo(createPromoRulePreviewRequest = createPromoRulePreviewRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreatePromoRulePreviewResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Preview a hypothetical cart of your listings against your promo rules (or one unsaved draft): what each line gets, free shipping, and why each rule did or did not apply.
+    * 
+    * @param createPromoRulePreviewRequest  
+    * @return ApiResponse<CreatePromoRulePreviewResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createPromoRulePreviewWithHttpInfo(createPromoRulePreviewRequest: CreatePromoRulePreviewRequest) : ApiResponse<CreatePromoRulePreviewResponse?> {
+        val localVariableConfig = createPromoRulePreviewRequestConfig(createPromoRulePreviewRequest = createPromoRulePreviewRequest)
+
+        return request<CreatePromoRulePreviewRequest, CreatePromoRulePreviewResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createPromoRulePreview
+    *
+    * @param createPromoRulePreviewRequest  
+    * @return RequestConfig
+    */
+    fun createPromoRulePreviewRequestConfig(createPromoRulePreviewRequest: CreatePromoRulePreviewRequest) : RequestConfig<CreatePromoRulePreviewRequest> {
+        val localVariableBody = createPromoRulePreviewRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/promo-rules/preview",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Pause, resume or archive a store promo rule.
+    * 
+    * @param id  
+    * @param createPromoRuleStatusRequest  
+    * @return PromoRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createPromoRuleStatus(id: kotlin.String, createPromoRuleStatusRequest: CreatePromoRuleStatusRequest) : PromoRuleResponse {
+        val localVarResponse = createPromoRuleStatusWithHttpInfo(id = id, createPromoRuleStatusRequest = createPromoRuleStatusRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as PromoRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Pause, resume or archive a store promo rule.
+    * 
+    * @param id  
+    * @param createPromoRuleStatusRequest  
+    * @return ApiResponse<PromoRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createPromoRuleStatusWithHttpInfo(id: kotlin.String, createPromoRuleStatusRequest: CreatePromoRuleStatusRequest) : ApiResponse<PromoRuleResponse?> {
+        val localVariableConfig = createPromoRuleStatusRequestConfig(id = id, createPromoRuleStatusRequest = createPromoRuleStatusRequest)
+
+        return request<CreatePromoRuleStatusRequest, PromoRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createPromoRuleStatus
+    *
+    * @param id  
+    * @param createPromoRuleStatusRequest  
+    * @return RequestConfig
+    */
+    fun createPromoRuleStatusRequestConfig(id: kotlin.String, createPromoRuleStatusRequest: CreatePromoRuleStatusRequest) : RequestConfig<CreatePromoRuleStatusRequest> {
+        val localVariableBody = createPromoRuleStatusRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/promo-rules/{id}/status".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Delete an automatic discount.
+    * 
+    * @param id  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteAutomaticDiscount(id: kotlin.String) : DeleteLiveClipResponse {
         val localVarResponse = deleteAutomaticDiscountWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -504,16 +1244,16 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Delete an automatic discount.
     * 
     * @param id  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteAutomaticDiscountWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
+    fun deleteAutomaticDiscountWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
         val localVariableConfig = deleteAutomaticDiscountRequestConfig(id = id)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<Unit, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -603,6 +1343,76 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         return RequestConfig(
             method = RequestMethod.DELETE,
             path = "/v1/discounts/holders/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Delete a store promo rule; carts stop getting it at once.
+    * 
+    * @param id  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deletePromoRule(id: kotlin.String) : DeleteLiveClipResponse {
+        val localVarResponse = deletePromoRuleWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Delete a store promo rule; carts stop getting it at once.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteLiveClipResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deletePromoRuleWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = deletePromoRuleRequestConfig(id = id)
+
+        return request<Unit, DeleteLiveClipResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deletePromoRule
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deletePromoRuleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/promo-rules/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -750,6 +1560,73 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * The store’s gift card settings: whether it sells them, preset amounts, custom min/max and expiry (null &#x3D; never).
+    * 
+    * @return GetDiscountGiftCardSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getDiscountGiftCardSetting() : GetDiscountGiftCardSettingResponse {
+        val localVarResponse = getDiscountGiftCardSettingWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDiscountGiftCardSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store’s gift card settings: whether it sells them, preset amounts, custom min/max and expiry (null &#x3D; never).
+    * 
+    * @return ApiResponse<GetDiscountGiftCardSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getDiscountGiftCardSettingWithHttpInfo() : ApiResponse<GetDiscountGiftCardSettingResponse?> {
+        val localVariableConfig = getDiscountGiftCardSettingRequestConfig()
+
+        return request<Unit, GetDiscountGiftCardSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getDiscountGiftCardSetting
+    *
+    * @return RequestConfig
+    */
+    fun getDiscountGiftCardSettingRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/discounts/gift-cards/settings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * One Collection holders deal with its usage (uses, cents given).
     * 
     * @param id  
@@ -820,8 +1697,149 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Your \&quot;send offers to interested buyers\&quot; rules: price bands, exclusions, per-marketplace switches and minimums, follow-ups.
+    * 
+    * @return GetDiscountOfferRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getDiscountOfferRule() : GetDiscountOfferRuleResponse {
+        val localVarResponse = getDiscountOfferRuleWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDiscountOfferRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your \&quot;send offers to interested buyers\&quot; rules: price bands, exclusions, per-marketplace switches and minimums, follow-ups.
+    * 
+    * @return ApiResponse<GetDiscountOfferRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getDiscountOfferRuleWithHttpInfo() : ApiResponse<GetDiscountOfferRuleResponse?> {
+        val localVariableConfig = getDiscountOfferRuleRequestConfig()
+
+        return request<Unit, GetDiscountOfferRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getDiscountOfferRule
+    *
+    * @return RequestConfig
+    */
+    fun getDiscountOfferRuleRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/discounts/offer-rules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One store promo rule.
+    * 
+    * @param id  
+    * @return PromoRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getPromoRule(id: kotlin.String) : PromoRuleResponse {
+        val localVarResponse = getPromoRuleWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as PromoRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One store promo rule.
+    * 
+    * @param id  
+    * @return ApiResponse<PromoRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getPromoRuleWithHttpInfo(id: kotlin.String) : ApiResponse<PromoRuleResponse?> {
+        val localVariableConfig = getPromoRuleRequestConfig(id = id)
+
+        return request<Unit, PromoRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getPromoRule
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getPromoRuleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/promo-rules/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Your automatic discounts (buy more, save more): quantity and mixed-item tiers, scope, channels and schedule.
     * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
     * @return ListAutomaticDiscountsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -831,8 +1849,8 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listAutomaticDiscounts() : ListAutomaticDiscountsResponse {
-        val localVarResponse = listAutomaticDiscountsWithHttpInfo()
+    fun listAutomaticDiscounts(q: kotlin.String? = null, status: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListAutomaticDiscountsResponse {
+        val localVarResponse = listAutomaticDiscountsWithHttpInfo(q = q, status = status, page = page, pageSize = pageSize)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListAutomaticDiscountsResponse
@@ -852,14 +1870,18 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Your automatic discounts (buy more, save more): quantity and mixed-item tiers, scope, channels and schedule.
     * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
     * @return ApiResponse<ListAutomaticDiscountsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listAutomaticDiscountsWithHttpInfo() : ApiResponse<ListAutomaticDiscountsResponse?> {
-        val localVariableConfig = listAutomaticDiscountsRequestConfig()
+    fun listAutomaticDiscountsWithHttpInfo(q: kotlin.String? = null, status: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListAutomaticDiscountsResponse?> {
+        val localVariableConfig = listAutomaticDiscountsRequestConfig(q = q, status = status, page = page, pageSize = pageSize)
 
         return request<Unit, ListAutomaticDiscountsResponse>(
             localVariableConfig
@@ -869,11 +1891,29 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation listAutomaticDiscounts
     *
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
     * @return RequestConfig
     */
-    fun listAutomaticDiscountsRequestConfig() : RequestConfig<Unit> {
+    fun listAutomaticDiscountsRequestConfig(q: kotlin.String? = null, status: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -890,6 +1930,8 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
     * 
     * @param id  
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return ListDiscountCodeRedemptionsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -899,8 +1941,8 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listDiscountCodeRedemptions(id: kotlin.String) : ListDiscountCodeRedemptionsResponse {
-        val localVarResponse = listDiscountCodeRedemptionsWithHttpInfo(id = id)
+    fun listDiscountCodeRedemptions(id: kotlin.String, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ListDiscountCodeRedemptionsResponse {
+        val localVarResponse = listDiscountCodeRedemptionsWithHttpInfo(id = id, limit = limit, offset = offset)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListDiscountCodeRedemptionsResponse
@@ -921,14 +1963,16 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
     * 
     * @param id  
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return ApiResponse<ListDiscountCodeRedemptionsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listDiscountCodeRedemptionsWithHttpInfo(id: kotlin.String) : ApiResponse<ListDiscountCodeRedemptionsResponse?> {
-        val localVariableConfig = listDiscountCodeRedemptionsRequestConfig(id = id)
+    fun listDiscountCodeRedemptionsWithHttpInfo(id: kotlin.String, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ApiResponse<ListDiscountCodeRedemptionsResponse?> {
+        val localVariableConfig = listDiscountCodeRedemptionsRequestConfig(id = id, limit = limit, offset = offset)
 
         return request<Unit, ListDiscountCodeRedemptionsResponse>(
             localVariableConfig
@@ -939,11 +1983,21 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation listDiscountCodeRedemptions
     *
     * @param id  
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return RequestConfig
     */
-    fun listDiscountCodeRedemptionsRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+    fun listDiscountCodeRedemptionsRequestConfig(id: kotlin.String, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (offset != null) {
+                    put("offset", listOf(offset.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -959,6 +2013,10 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
     * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
     * @return ListDiscountCodesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -968,8 +2026,8 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listDiscountCodes() : ListDiscountCodesResponse {
-        val localVarResponse = listDiscountCodesWithHttpInfo()
+    fun listDiscountCodes(q: kotlin.String? = null, status: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListDiscountCodesResponse {
+        val localVarResponse = listDiscountCodesWithHttpInfo(q = q, status = status, page = page, pageSize = pageSize)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListDiscountCodesResponse
@@ -989,14 +2047,18 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
     * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
     * @return ApiResponse<ListDiscountCodesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listDiscountCodesWithHttpInfo() : ApiResponse<ListDiscountCodesResponse?> {
-        val localVariableConfig = listDiscountCodesRequestConfig()
+    fun listDiscountCodesWithHttpInfo(q: kotlin.String? = null, status: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListDiscountCodesResponse?> {
+        val localVariableConfig = listDiscountCodesRequestConfig(q = q, status = status, page = page, pageSize = pageSize)
 
         return request<Unit, ListDiscountCodesResponse>(
             localVariableConfig
@@ -1006,11 +2068,29 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation listDiscountCodes
     *
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
     * @return RequestConfig
     */
-    fun listDiscountCodesRequestConfig() : RequestConfig<Unit> {
+    fun listDiscountCodesRequestConfig(q: kotlin.String? = null, status: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1024,8 +2104,79 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * The store’s own gift cards (sold on its site, issued, or live-show prizes), newest first, with &#x60;meta.summary&#x60;: sold, issued, redeemed and the balance outstanding. Codes are never returned.
+    * 
+    * @return ListDiscountGiftCardsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listDiscountGiftCards() : ListDiscountGiftCardsResponse {
+        val localVarResponse = listDiscountGiftCardsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListDiscountGiftCardsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store’s own gift cards (sold on its site, issued, or live-show prizes), newest first, with &#x60;meta.summary&#x60;: sold, issued, redeemed and the balance outstanding. Codes are never returned.
+    * 
+    * @return ApiResponse<ListDiscountGiftCardsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listDiscountGiftCardsWithHttpInfo() : ApiResponse<ListDiscountGiftCardsResponse?> {
+        val localVariableConfig = listDiscountGiftCardsRequestConfig()
+
+        return request<Unit, ListDiscountGiftCardsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listDiscountGiftCards
+    *
+    * @return RequestConfig
+    */
+    fun listDiscountGiftCardsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/discounts/gift-cards",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * The store’s Collection holders deals: a percent off for buyers holding any token of a collection (by chain + contract), with scope, channels, schedule, stacking and limits.
     * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
     * @return ListDiscountHoldersResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1035,8 +2186,8 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listDiscountHolders() : ListDiscountHoldersResponse {
-        val localVarResponse = listDiscountHoldersWithHttpInfo()
+    fun listDiscountHolders(q: kotlin.String? = null, status: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListDiscountHoldersResponse {
+        val localVarResponse = listDiscountHoldersWithHttpInfo(q = q, status = status, page = page, pageSize = pageSize)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListDiscountHoldersResponse
@@ -1056,14 +2207,18 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * The store’s Collection holders deals: a percent off for buyers holding any token of a collection (by chain + contract), with scope, channels, schedule, stacking and limits.
     * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
     * @return ApiResponse<ListDiscountHoldersResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listDiscountHoldersWithHttpInfo() : ApiResponse<ListDiscountHoldersResponse?> {
-        val localVariableConfig = listDiscountHoldersRequestConfig()
+    fun listDiscountHoldersWithHttpInfo(q: kotlin.String? = null, status: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListDiscountHoldersResponse?> {
+        val localVariableConfig = listDiscountHoldersRequestConfig(q = q, status = status, page = page, pageSize = pageSize)
 
         return request<Unit, ListDiscountHoldersResponse>(
             localVariableConfig
@@ -1073,11 +2228,29 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation listDiscountHolders
     *
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
     * @return RequestConfig
     */
-    fun listDiscountHoldersRequestConfig() : RequestConfig<Unit> {
+    fun listDiscountHoldersRequestConfig(q: kotlin.String? = null, status: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1091,9 +2264,237 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Run history of the offer-rule workflows (&#x60;page&#x60;, &#x60;pageSize&#x60;).
+    * 
+    * @return ListWorkflowRunsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listDiscountOfferRuleActivity() : ListWorkflowRunsResponse {
+        val localVarResponse = listDiscountOfferRuleActivityWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorkflowRunsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Run history of the offer-rule workflows (&#x60;page&#x60;, &#x60;pageSize&#x60;).
+    * 
+    * @return ApiResponse<ListWorkflowRunsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listDiscountOfferRuleActivityWithHttpInfo() : ApiResponse<ListWorkflowRunsResponse?> {
+        val localVariableConfig = listDiscountOfferRuleActivityRequestConfig()
+
+        return request<Unit, ListWorkflowRunsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listDiscountOfferRuleActivity
+    *
+    * @return RequestConfig
+    */
+    fun listDiscountOfferRuleActivityRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/discounts/offer-rules/activity",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listDiscountSales(val value: kotlin.String) {
+         @Json(name = "live") LIVE("live"),
+         @Json(name = "scheduled") SCHEDULED("scheduled"),
+         @Json(name = "ended") ENDED("ended"),
+         ;
+     }
+
+    /**
+    * Your timed sales, newest first: live, scheduled or ended (&#x60;status&#x60; filters), with the workflow that runs each.
+    * 
+    * @param status  (optional)
+    * @return ListDiscountSalesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listDiscountSales(status: Status_listDiscountSales? = null) : ListDiscountSalesResponse {
+        val localVarResponse = listDiscountSalesWithHttpInfo(status = status)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListDiscountSalesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your timed sales, newest first: live, scheduled or ended (&#x60;status&#x60; filters), with the workflow that runs each.
+    * 
+    * @param status  (optional)
+    * @return ApiResponse<ListDiscountSalesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listDiscountSalesWithHttpInfo(status: Status_listDiscountSales? = null) : ApiResponse<ListDiscountSalesResponse?> {
+        val localVariableConfig = listDiscountSalesRequestConfig(status = status)
+
+        return request<Unit, ListDiscountSalesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listDiscountSales
+    *
+    * @param status  (optional)
+    * @return RequestConfig
+    */
+    fun listDiscountSalesRequestConfig(status: Status_listDiscountSales? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/discounts/sales",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your store promo rules: tiered bundles, buy one get one, free gifts, spend thresholds and free shipping over a threshold, with conditions, reward, schedule, priority and stacking.
+    * 
+    * @param archived  (optional)
+    * @return ListPromoRulesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listPromoRules(archived: kotlin.Boolean? = null) : ListPromoRulesResponse {
+        val localVarResponse = listPromoRulesWithHttpInfo(archived = archived)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListPromoRulesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your store promo rules: tiered bundles, buy one get one, free gifts, spend thresholds and free shipping over a threshold, with conditions, reward, schedule, priority and stacking.
+    * 
+    * @param archived  (optional)
+    * @return ApiResponse<ListPromoRulesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listPromoRulesWithHttpInfo(archived: kotlin.Boolean? = null) : ApiResponse<ListPromoRulesResponse?> {
+        val localVariableConfig = listPromoRulesRequestConfig(archived = archived)
+
+        return request<Unit, ListPromoRulesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listPromoRules
+    *
+    * @param archived  (optional)
+    * @return RequestConfig
+    */
+    fun listPromoRulesRequestConfig(archived: kotlin.Boolean? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (archived != null) {
+                    put("archived", listOf(archived.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/promo-rules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Replace an automatic discount.
     * 
     * @param id  
+    * @param createAutomaticDiscountRequest  
     * @return CreateAutomaticDiscountResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1103,8 +2504,8 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateAutomaticDiscount(id: kotlin.String) : CreateAutomaticDiscountResponse {
-        val localVarResponse = updateAutomaticDiscountWithHttpInfo(id = id)
+    fun updateAutomaticDiscount(id: kotlin.String, createAutomaticDiscountRequest: CreateAutomaticDiscountRequest) : CreateAutomaticDiscountResponse {
+        val localVarResponse = updateAutomaticDiscountWithHttpInfo(id = id, createAutomaticDiscountRequest = createAutomaticDiscountRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAutomaticDiscountResponse
@@ -1125,16 +2526,17 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Replace an automatic discount.
     * 
     * @param id  
+    * @param createAutomaticDiscountRequest  
     * @return ApiResponse<CreateAutomaticDiscountResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateAutomaticDiscountWithHttpInfo(id: kotlin.String) : ApiResponse<CreateAutomaticDiscountResponse?> {
-        val localVariableConfig = updateAutomaticDiscountRequestConfig(id = id)
+    fun updateAutomaticDiscountWithHttpInfo(id: kotlin.String, createAutomaticDiscountRequest: CreateAutomaticDiscountRequest) : ApiResponse<CreateAutomaticDiscountResponse?> {
+        val localVariableConfig = updateAutomaticDiscountRequestConfig(id = id, createAutomaticDiscountRequest = createAutomaticDiscountRequest)
 
-        return request<Unit, CreateAutomaticDiscountResponse>(
+        return request<CreateAutomaticDiscountRequest, CreateAutomaticDiscountResponse>(
             localVariableConfig
         )
     }
@@ -1143,12 +2545,14 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateAutomaticDiscount
     *
     * @param id  
+    * @param createAutomaticDiscountRequest  
     * @return RequestConfig
     */
-    fun updateAutomaticDiscountRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateAutomaticDiscountRequestConfig(id: kotlin.String, createAutomaticDiscountRequest: CreateAutomaticDiscountRequest) : RequestConfig<CreateAutomaticDiscountRequest> {
+        val localVariableBody = createAutomaticDiscountRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1164,6 +2568,7 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Update a discount code. The code itself can be renamed only until it is first used.
     * 
     * @param id  
+    * @param updateDiscountCodeRequest  
     * @return DiscountCodeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1173,8 +2578,8 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateDiscountCode(id: kotlin.String) : DiscountCodeResponse {
-        val localVarResponse = updateDiscountCodeWithHttpInfo(id = id)
+    fun updateDiscountCode(id: kotlin.String, updateDiscountCodeRequest: UpdateDiscountCodeRequest) : DiscountCodeResponse {
+        val localVarResponse = updateDiscountCodeWithHttpInfo(id = id, updateDiscountCodeRequest = updateDiscountCodeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as DiscountCodeResponse
@@ -1195,16 +2600,17 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Update a discount code. The code itself can be renamed only until it is first used.
     * 
     * @param id  
+    * @param updateDiscountCodeRequest  
     * @return ApiResponse<DiscountCodeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateDiscountCodeWithHttpInfo(id: kotlin.String) : ApiResponse<DiscountCodeResponse?> {
-        val localVariableConfig = updateDiscountCodeRequestConfig(id = id)
+    fun updateDiscountCodeWithHttpInfo(id: kotlin.String, updateDiscountCodeRequest: UpdateDiscountCodeRequest) : ApiResponse<DiscountCodeResponse?> {
+        val localVariableConfig = updateDiscountCodeRequestConfig(id = id, updateDiscountCodeRequest = updateDiscountCodeRequest)
 
-        return request<Unit, DiscountCodeResponse>(
+        return request<UpdateDiscountCodeRequest, DiscountCodeResponse>(
             localVariableConfig
         )
     }
@@ -1213,17 +2619,86 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateDiscountCode
     *
     * @param id  
+    * @param updateDiscountCodeRequest  
     * @return RequestConfig
     */
-    fun updateDiscountCodeRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+    fun updateDiscountCodeRequestConfig(id: kotlin.String, updateDiscountCodeRequest: UpdateDiscountCodeRequest) : RequestConfig<UpdateDiscountCodeRequest> {
+        val localVariableBody = updateDiscountCodeRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/discount-codes/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Patch the store’s gift card settings: &#x60;{ enabled?, presetsCents?, allowCustom?, minCents?, maxCents?, expiryMonths? (60|84|120|null), headline? }&#x60;.
+    * 
+    * @return GetDiscountGiftCardSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateDiscountGiftCardSetting() : GetDiscountGiftCardSettingResponse {
+        val localVarResponse = updateDiscountGiftCardSettingWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDiscountGiftCardSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Patch the store’s gift card settings: &#x60;{ enabled?, presetsCents?, allowCustom?, minCents?, maxCents?, expiryMonths? (60|84|120|null), headline? }&#x60;.
+    * 
+    * @return ApiResponse<GetDiscountGiftCardSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateDiscountGiftCardSettingWithHttpInfo() : ApiResponse<GetDiscountGiftCardSettingResponse?> {
+        val localVariableConfig = updateDiscountGiftCardSettingRequestConfig()
+
+        return request<Unit, GetDiscountGiftCardSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateDiscountGiftCardSetting
+    *
+    * @return RequestConfig
+    */
+    fun updateDiscountGiftCardSettingRequestConfig() : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.PATCH,
-            path = "/v1/discount-codes/{id}".replace("{"+"id"+"}", "$id"),
+            method = RequestMethod.PUT,
+            path = "/v1/discounts/gift-cards/settings",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1294,6 +2769,147 @@ class DiscountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         return RequestConfig(
             method = RequestMethod.PUT,
             path = "/v1/discounts/holders/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Save the offer rules.
+    * Body &#x60;{ bands: [{ minCents, maxCents|null, percentOff }], exclusions?: { nwt?, categories?, listedUnderHours?, labels?, skus? }, platforms: [{ platform, enabled, minPercent? }], followUps?: [{ afterDays, extraPercent }] (up to 2, within 7 days), minInterested? }&#x60;. Each marketplace&#39;s own minimum applies (Poshmark and Mercari 10%, eBay 5% to 50%, Crossly 1% to 50%); no offer goes under the seller&#39;s offer floor (net payout floor and break-even). Saved as one workflow per marketplace, active when enabled; their runs are in Automation run history.
+    * @return GetDiscountOfferRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateDiscountOfferRule() : GetDiscountOfferRuleResponse {
+        val localVarResponse = updateDiscountOfferRuleWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDiscountOfferRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Save the offer rules.
+    * Body &#x60;{ bands: [{ minCents, maxCents|null, percentOff }], exclusions?: { nwt?, categories?, listedUnderHours?, labels?, skus? }, platforms: [{ platform, enabled, minPercent? }], followUps?: [{ afterDays, extraPercent }] (up to 2, within 7 days), minInterested? }&#x60;. Each marketplace&#39;s own minimum applies (Poshmark and Mercari 10%, eBay 5% to 50%, Crossly 1% to 50%); no offer goes under the seller&#39;s offer floor (net payout floor and break-even). Saved as one workflow per marketplace, active when enabled; their runs are in Automation run history.
+    * @return ApiResponse<GetDiscountOfferRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateDiscountOfferRuleWithHttpInfo() : ApiResponse<GetDiscountOfferRuleResponse?> {
+        val localVariableConfig = updateDiscountOfferRuleRequestConfig()
+
+        return request<Unit, GetDiscountOfferRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateDiscountOfferRule
+    *
+    * @return RequestConfig
+    */
+    fun updateDiscountOfferRuleRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/discounts/offer-rules",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Replace a store promo rule.
+    * 
+    * @param id  
+    * @param createPromoRuleRequest  
+    * @return PromoRuleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updatePromoRule(id: kotlin.String, createPromoRuleRequest: CreatePromoRuleRequest) : PromoRuleResponse {
+        val localVarResponse = updatePromoRuleWithHttpInfo(id = id, createPromoRuleRequest = createPromoRuleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as PromoRuleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Replace a store promo rule.
+    * 
+    * @param id  
+    * @param createPromoRuleRequest  
+    * @return ApiResponse<PromoRuleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updatePromoRuleWithHttpInfo(id: kotlin.String, createPromoRuleRequest: CreatePromoRuleRequest) : ApiResponse<PromoRuleResponse?> {
+        val localVariableConfig = updatePromoRuleRequestConfig(id = id, createPromoRuleRequest = createPromoRuleRequest)
+
+        return request<CreatePromoRuleRequest, PromoRuleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updatePromoRule
+    *
+    * @param id  
+    * @param createPromoRuleRequest  
+    * @return RequestConfig
+    */
+    fun updatePromoRuleRequestConfig(id: kotlin.String, createPromoRuleRequest: CreatePromoRuleRequest) : RequestConfig<CreatePromoRuleRequest> {
+        val localVariableBody = createPromoRuleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/promo-rules/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

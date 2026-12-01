@@ -19,10 +19,12 @@ Method | HTTP request | Description
 [**createFundingPoolUnstakeCancel**](FundingApi.md#createFundingPoolUnstakeCancel) | **POST** /v1/funding/pool/unstake/{id}/cancel | Cancel a queued unstake that has not been paid yet.
 [**createFundingPoolWaitlist**](FundingApi.md#createFundingPoolWaitlist) | **POST** /v1/funding/pool/waitlist | Join the staker waitlist: told the moment staking into the funding pool opens.
 [**createFundingRepay**](FundingApi.md#createFundingRepay) | **POST** /v1/funding/repay | Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
+[**createFundingWaitlist**](FundingApi.md#createFundingWaitlist) | **POST** /v1/funding/waitlist | Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
 [**deleteFundingMember**](FundingApi.md#deleteFundingMember) | **DELETE** /v1/funding/members/{memberUserId} | Remove a team member’s funding limit: they can no longer draw.
 [**getFundingControl**](FundingApi.md#getFundingControl) | **GET** /v1/funding/controls | Your funding spend controls: approved uses, supplier allow/block lists, the approval threshold, the two-person rule and each team member’s funding limit.
 [**getFundingDraw**](FundingApi.md#getFundingDraw) | **GET** /v1/funding/draws/{id} | One draw: amount, use, supplier, stage and its timeline (requested → approved → disbursed → spent → repaid).
 [**getFundingDrawInvoice**](FundingApi.md#getFundingDrawInvoice) | **GET** /v1/funding/draws/{id}/invoice | A 15-minute signed link to a draw&#39;s uploaded supplier invoice, with the file&#39;s name, type and size. 404 when the draw has no uploaded file.
+[**getFundingInvoiceAdvanceEligibility**](FundingApi.md#getFundingInvoiceAdvanceEligibility) | **GET** /v1/funding/invoice-advance-eligibility | What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
 [**getFundingLine**](FundingApi.md#getFundingLine) | **GET** /v1/funding/line | Your line: limit, available, outstanding (principal + interest), APR, interest accrued since the last posting, the payoff figure, next due date, anything overdue, the per-draw schedule and your auto-repay share.
 [**getFundingOffer**](FundingApi.md#getFundingOffer) | **GET** /v1/funding/offer | Your pre-qualified Crossly Funding limit and the eligibility checklist: each rule, whether you pass it, and what to do if not. Works with or without a line.
 [**getFundingPool**](FundingApi.md#getFundingPool) | **GET** /v1/funding/pool | The Crossly Funding pool: live or not and why (no token yet, no pool, no price, no capacity), capacity, utilisation, the reserve, and the uses and suppliers it allows.
@@ -40,7 +42,7 @@ Method | HTTP request | Description
 
 <a name="createFundingApply"></a>
 # **createFundingApply**
-> CreateFundingApplyResponse createFundingApply()
+> CreateFundingApplyResponse createFundingApply(createFundingApplyRequest)
 
 Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit &#x3D; 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
 
@@ -51,8 +53,9 @@ Apply for Crossly Funding. Decided at once on the checklist rules: approved open
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val createFundingApplyRequest : CreateFundingApplyRequest =  // CreateFundingApplyRequest | 
 try {
-    val result : CreateFundingApplyResponse = apiInstance.createFundingApply()
+    val result : CreateFundingApplyResponse = apiInstance.createFundingApply(createFundingApplyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingApply")
@@ -64,7 +67,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingApplyRequest** | **CreateFundingApplyRequest**|  |
 
 ### Return type
 
@@ -78,12 +84,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFundingDraw"></a>
 # **createFundingDraw**
-> CreateFundingDrawResponse createFundingDraw()
+> CreateFundingDrawResponse createFundingDraw(createFundingDrawRequest)
 
 Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
 
@@ -94,8 +100,9 @@ Draw on your line for a supplier order. Send the supplier, the invoice (an uploa
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val createFundingDrawRequest : CreateFundingDrawRequest =  // CreateFundingDrawRequest | 
 try {
-    val result : CreateFundingDrawResponse = apiInstance.createFundingDraw()
+    val result : CreateFundingDrawResponse = apiInstance.createFundingDraw(createFundingDrawRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingDraw")
@@ -107,7 +114,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingDrawRequest** | **CreateFundingDrawRequest**|  |
 
 ### Return type
 
@@ -121,12 +131,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFundingDrawApprove"></a>
 # **createFundingDrawApprove**
-> CreateFundingDrawRejectResponse createFundingDrawApprove(id)
+> CreateFundingDrawRejectResponse createFundingDrawApprove(id, noteRequest)
 
 Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
 
@@ -138,8 +148,9 @@ Approve a held draw. The two-person rule needs two distinct approvers; the reque
 
 val apiInstance = FundingApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val noteRequest : NoteRequest =  // NoteRequest | 
 try {
-    val result : CreateFundingDrawRejectResponse = apiInstance.createFundingDrawApprove(id)
+    val result : CreateFundingDrawRejectResponse = apiInstance.createFundingDrawApprove(id, noteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingDrawApprove")
@@ -155,6 +166,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **noteRequest** | **NoteRequest**|  | [optional]
 
 ### Return type
 
@@ -168,12 +180,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFundingDrawQuote"></a>
 # **createFundingDrawQuote**
-> CreateFundingDrawQuoteResponse createFundingDrawQuote()
+> CreateFundingDrawQuoteResponse createFundingDrawQuote(createFundingDrawQuoteRequest)
 
 The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
 
@@ -184,8 +196,9 @@ The disclosure for a draw of amountCents: APR, the simple-interest fee for the f
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val createFundingDrawQuoteRequest : CreateFundingDrawQuoteRequest =  // CreateFundingDrawQuoteRequest | 
 try {
-    val result : CreateFundingDrawQuoteResponse = apiInstance.createFundingDrawQuote()
+    val result : CreateFundingDrawQuoteResponse = apiInstance.createFundingDrawQuote(createFundingDrawQuoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingDrawQuote")
@@ -197,7 +210,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingDrawQuoteRequest** | **CreateFundingDrawQuoteRequest**|  |
 
 ### Return type
 
@@ -211,12 +227,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFundingDrawReject"></a>
 # **createFundingDrawReject**
-> CreateFundingDrawRejectResponse createFundingDrawReject(id)
+> CreateFundingDrawRejectResponse createFundingDrawReject(id, noteRequest)
 
 Reject a held draw. Nothing was drawn, so nothing is owed.
 
@@ -228,8 +244,9 @@ Reject a held draw. Nothing was drawn, so nothing is owed.
 
 val apiInstance = FundingApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val noteRequest : NoteRequest =  // NoteRequest | 
 try {
-    val result : CreateFundingDrawRejectResponse = apiInstance.createFundingDrawReject(id)
+    val result : CreateFundingDrawRejectResponse = apiInstance.createFundingDrawReject(id, noteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingDrawReject")
@@ -245,6 +262,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **noteRequest** | **NoteRequest**|  | [optional]
 
 ### Return type
 
@@ -258,12 +276,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFundingDrawUse"></a>
 # **createFundingDrawUse**
-> CreateFundingDrawUseResponse createFundingDrawUse()
+> CreateFundingDrawUseResponse createFundingDrawUse(createFundingDrawUseRequest)
 
 Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
 
@@ -274,8 +292,9 @@ Request a draw for an approved use. Refused by the spend controls, held for appr
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val createFundingDrawUseRequest : CreateFundingDrawUseRequest =  // CreateFundingDrawUseRequest | 
 try {
-    val result : CreateFundingDrawUseResponse = apiInstance.createFundingDrawUse()
+    val result : CreateFundingDrawUseResponse = apiInstance.createFundingDrawUse(createFundingDrawUseRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingDrawUse")
@@ -287,7 +306,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingDrawUseRequest** | **CreateFundingDrawUseRequest**|  |
 
 ### Return type
 
@@ -301,12 +323,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFundingInvoiceFile"></a>
 # **createFundingInvoiceFile**
-> CreateFundingInvoiceFileResponse createFundingInvoiceFile()
+> CreateFundingInvoiceFileResponse createFundingInvoiceFile(createFundingInvoiceFileRequest)
 
 Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId &#x3D; file.id. Stored privately; one draw per file.
 
@@ -317,8 +339,9 @@ Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jp
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val createFundingInvoiceFileRequest : CreateFundingInvoiceFileRequest =  // CreateFundingInvoiceFileRequest | 
 try {
-    val result : CreateFundingInvoiceFileResponse = apiInstance.createFundingInvoiceFile()
+    val result : CreateFundingInvoiceFileResponse = apiInstance.createFundingInvoiceFile(createFundingInvoiceFileRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingInvoiceFile")
@@ -330,7 +353,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingInvoiceFileRequest** | **CreateFundingInvoiceFileRequest**|  |
 
 ### Return type
 
@@ -344,12 +370,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFundingPayCrosslyFee"></a>
 # **createFundingPayCrosslyFee**
-> CreateFundingPayCrosslyFeeResponse createFundingPayCrosslyFee()
+> CreateFundingPayCrosslyFeeResponse createFundingPayCrosslyFee(createFundingPayCrosslyFeeRequest)
 
 Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
 
@@ -360,8 +386,9 @@ Pay an open invoice of your Crossly plan with restricted funding CBX (no card is
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val createFundingPayCrosslyFeeRequest : CreateFundingPayCrosslyFeeRequest =  // CreateFundingPayCrosslyFeeRequest | 
 try {
-    val result : CreateFundingPayCrosslyFeeResponse = apiInstance.createFundingPayCrosslyFee()
+    val result : CreateFundingPayCrosslyFeeResponse = apiInstance.createFundingPayCrosslyFee(createFundingPayCrosslyFeeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingPayCrosslyFee")
@@ -373,7 +400,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingPayCrosslyFeeRequest** | **CreateFundingPayCrosslyFeeRequest**|  |
 
 ### Return type
 
@@ -387,12 +417,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFundingPayShippingLabel"></a>
 # **createFundingPayShippingLabel**
-> CreateFundingPayShippingLabelResponse createFundingPayShippingLabel()
+> CreateFundingPayShippingLabelResponse createFundingPayShippingLabel(createFundingPayShippingLabelRequest)
 
 Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
 
@@ -403,8 +433,9 @@ Top up your shipping wallet with restricted funding CBX; labels you buy are then
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val createFundingPayShippingLabelRequest : CreateFundingPayShippingLabelRequest =  // CreateFundingPayShippingLabelRequest | 
 try {
-    val result : CreateFundingPayShippingLabelResponse = apiInstance.createFundingPayShippingLabel()
+    val result : CreateFundingPayShippingLabelResponse = apiInstance.createFundingPayShippingLabel(createFundingPayShippingLabelRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingPayShippingLabel")
@@ -416,7 +447,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingPayShippingLabelRequest** | **CreateFundingPayShippingLabelRequest**|  |
 
 ### Return type
 
@@ -430,12 +464,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFundingPayVaultFee"></a>
 # **createFundingPayVaultFee**
-> CreateFundingPayVaultFeeResponse createFundingPayVaultFee()
+> CreateFundingPayVaultFeeResponse createFundingPayVaultFee(createFundingPayVaultFeeRequest)
 
 Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
 
@@ -446,8 +480,9 @@ Ship a stored Vault unit home and pay its fee (shipping, storage owed, early wit
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val createFundingPayVaultFeeRequest : CreateFundingPayVaultFeeRequest =  // CreateFundingPayVaultFeeRequest | 
 try {
-    val result : CreateFundingPayVaultFeeResponse = apiInstance.createFundingPayVaultFee()
+    val result : CreateFundingPayVaultFeeResponse = apiInstance.createFundingPayVaultFee(createFundingPayVaultFeeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingPayVaultFee")
@@ -459,7 +494,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingPayVaultFeeRequest** | **CreateFundingPayVaultFeeRequest**|  |
 
 ### Return type
 
@@ -473,12 +511,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFundingPoolStake"></a>
 # **createFundingPoolStake**
-> CreateFundingPoolStakeResponse createFundingPoolStake()
+> CreateFundingPoolStakeResponse createFundingPoolStake(createFundingPoolStakeRequest)
 
 Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
 
@@ -489,8 +527,9 @@ Stake earned CBX into the funding pool. Refused, with the reason, until the pool
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val createFundingPoolStakeRequest : CreateFundingPoolStakeRequest =  // CreateFundingPoolStakeRequest | 
 try {
-    val result : CreateFundingPoolStakeResponse = apiInstance.createFundingPoolStake()
+    val result : CreateFundingPoolStakeResponse = apiInstance.createFundingPoolStake(createFundingPoolStakeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingPoolStake")
@@ -502,7 +541,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingPoolStakeRequest** | **CreateFundingPoolStakeRequest**|  |
 
 ### Return type
 
@@ -516,12 +558,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFundingPoolUnstake"></a>
 # **createFundingPoolUnstake**
-> FundingPoolResponse createFundingPoolUnstake()
+> FundingPoolResponse createFundingPoolUnstake(createFundingPoolUnstakeRequest)
 
 Queue an unstake. Paid first-in first-out once your lockup has passed.
 
@@ -532,8 +574,9 @@ Queue an unstake. Paid first-in first-out once your lockup has passed.
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val createFundingPoolUnstakeRequest : CreateFundingPoolUnstakeRequest =  // CreateFundingPoolUnstakeRequest | 
 try {
-    val result : FundingPoolResponse = apiInstance.createFundingPoolUnstake()
+    val result : FundingPoolResponse = apiInstance.createFundingPoolUnstake(createFundingPoolUnstakeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingPoolUnstake")
@@ -545,7 +588,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingPoolUnstakeRequest** | **CreateFundingPoolUnstakeRequest**|  |
 
 ### Return type
 
@@ -559,7 +605,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFundingPoolUnstakeCancel"></a>
@@ -654,7 +700,7 @@ Configure PersonalAccessToken:
 
 <a name="createFundingRepay"></a>
 # **createFundingRepay**
-> CreateFundingRepayResponse createFundingRepay()
+> CreateFundingRepayResponse createFundingRepay(createFundingRepayRequest)
 
 Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
 
@@ -665,8 +711,9 @@ Repay. source \&quot;balance\&quot; (default) takes it from your available Strip
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val createFundingRepayRequest : CreateFundingRepayRequest =  // CreateFundingRepayRequest | 
 try {
-    val result : CreateFundingRepayResponse = apiInstance.createFundingRepay()
+    val result : CreateFundingRepayResponse = apiInstance.createFundingRepay(createFundingRepayRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#createFundingRepay")
@@ -678,7 +725,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingRepayRequest** | **CreateFundingRepayRequest**|  |
 
 ### Return type
 
@@ -692,7 +742,54 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createFundingWaitlist"></a>
+# **createFundingWaitlist**
+> CreateFundingWaitlistResponse createFundingWaitlist(createFundingWaitlistRequest)
+
+Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = FundingApi()
+val createFundingWaitlistRequest : CreateFundingWaitlistRequest =  // CreateFundingWaitlistRequest | 
+try {
+    val result : CreateFundingWaitlistResponse = apiInstance.createFundingWaitlist(createFundingWaitlistRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling FundingApi#createFundingWaitlist")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling FundingApi#createFundingWaitlist")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingWaitlistRequest** | **CreateFundingWaitlistRequest**|  | [optional]
+
+### Return type
+
+**CreateFundingWaitlistResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteFundingMember"></a>
@@ -867,6 +964,49 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetFundingDrawInvoiceResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getFundingInvoiceAdvanceEligibility"></a>
+# **getFundingInvoiceAdvanceEligibility**
+> GetFundingInvoiceAdvanceEligibilityResponse getFundingInvoiceAdvanceEligibility()
+
+What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = FundingApi()
+try {
+    val result : GetFundingInvoiceAdvanceEligibilityResponse = apiInstance.getFundingInvoiceAdvanceEligibility()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling FundingApi#getFundingInvoiceAdvanceEligibility")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling FundingApi#getFundingInvoiceAdvanceEligibility")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetFundingInvoiceAdvanceEligibilityResponse**
 
 ### Authorization
 
@@ -1225,7 +1365,7 @@ Configure PersonalAccessToken:
 
 <a name="listFundingReceipts"></a>
 # **listFundingReceipts**
-> ListFundingReceiptsResponse listFundingReceipts()
+> ListFundingReceiptsResponse listFundingReceipts(limit)
 
 Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
 
@@ -1236,8 +1376,9 @@ Your funding payments to Crossly, newest first: the use, what it paid for, cents
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListFundingReceiptsResponse = apiInstance.listFundingReceipts()
+    val result : ListFundingReceiptsResponse = apiInstance.listFundingReceipts(limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#listFundingReceipts")
@@ -1249,7 +1390,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -1311,7 +1455,7 @@ Configure PersonalAccessToken:
 
 <a name="updateFundingAutorepay"></a>
 # **updateFundingAutorepay**
-> UpdateFundingAutorepayResponse updateFundingAutorepay()
+> UpdateFundingAutorepayResponse updateFundingAutorepay(updateFundingAutorepayRequest)
 
 Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
 
@@ -1322,8 +1466,9 @@ Set the share of each Crossly payout applied to what you owe: a whole percent fr
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val updateFundingAutorepayRequest : UpdateFundingAutorepayRequest =  // UpdateFundingAutorepayRequest | 
 try {
-    val result : UpdateFundingAutorepayResponse = apiInstance.updateFundingAutorepay()
+    val result : UpdateFundingAutorepayResponse = apiInstance.updateFundingAutorepay(updateFundingAutorepayRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#updateFundingAutorepay")
@@ -1335,7 +1480,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateFundingAutorepayRequest** | **UpdateFundingAutorepayRequest**|  |
 
 ### Return type
 
@@ -1349,12 +1497,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateFundingControl"></a>
 # **updateFundingControl**
-> UpdateFundingControlResponse updateFundingControl()
+> UpdateFundingControlResponse updateFundingControl(updateFundingControlRequest)
 
 Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
 
@@ -1365,8 +1513,9 @@ Change your funding spend controls. Enforced at every spend: wholesale checkout,
 //import net.crossly.models.*
 
 val apiInstance = FundingApi()
+val updateFundingControlRequest : UpdateFundingControlRequest =  // UpdateFundingControlRequest | 
 try {
-    val result : UpdateFundingControlResponse = apiInstance.updateFundingControl()
+    val result : UpdateFundingControlResponse = apiInstance.updateFundingControl(updateFundingControlRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#updateFundingControl")
@@ -1378,7 +1527,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateFundingControlRequest** | **UpdateFundingControlRequest**|  |
 
 ### Return type
 
@@ -1392,12 +1544,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateFundingMember"></a>
 # **updateFundingMember**
-> UpdateFundingMemberResponse updateFundingMember(memberUserId)
+> UpdateFundingMemberResponse updateFundingMember(memberUserId, updateFundingMemberRequest)
 
 Set a team member’s funding limit (per draw or per month).
 
@@ -1409,8 +1561,9 @@ Set a team member’s funding limit (per draw or per month).
 
 val apiInstance = FundingApi()
 val memberUserId : kotlin.String = memberUserId_example // kotlin.String | 
+val updateFundingMemberRequest : UpdateFundingMemberRequest =  // UpdateFundingMemberRequest | 
 try {
-    val result : UpdateFundingMemberResponse = apiInstance.updateFundingMember(memberUserId)
+    val result : UpdateFundingMemberResponse = apiInstance.updateFundingMember(memberUserId, updateFundingMemberRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FundingApi#updateFundingMember")
@@ -1426,6 +1579,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **memberUserId** | **kotlin.String**|  |
+ **updateFundingMemberRequest** | **UpdateFundingMemberRequest**|  |
 
 ### Return type
 
@@ -1439,6 +1593,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

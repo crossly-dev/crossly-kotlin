@@ -28,7 +28,7 @@ Method | HTTP request | Description
 
 <a name="createProductionCandidateAccept"></a>
 # **createProductionCandidateAccept**
-> CreateProductionCandidateAcceptResponse createProductionCandidateAccept(id)
+> CreateProductionCandidateAcceptResponse createProductionCandidateAccept(id, createProductionCandidateAcceptRequest)
 
 Accept a graduated design&#39;s production terms (edition size, cost, holder access).
 
@@ -40,8 +40,9 @@ Accept a graduated design&#39;s production terms (edition size, cost, holder acc
 
 val apiInstance = ProductionApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createProductionCandidateAcceptRequest : CreateProductionCandidateAcceptRequest =  // CreateProductionCandidateAcceptRequest | 
 try {
-    val result : CreateProductionCandidateAcceptResponse = apiInstance.createProductionCandidateAccept(id)
+    val result : CreateProductionCandidateAcceptResponse = apiInstance.createProductionCandidateAccept(id, createProductionCandidateAcceptRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductionApi#createProductionCandidateAccept")
@@ -57,6 +58,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createProductionCandidateAcceptRequest** | **CreateProductionCandidateAcceptRequest**|  |
 
 ### Return type
 
@@ -70,7 +72,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createProductionCandidatePo"></a>
@@ -122,7 +124,7 @@ Configure PersonalAccessToken:
 
 <a name="createProductionCandidateVote"></a>
 # **createProductionCandidateVote**
-> CreateProductionCandidateVoteResponse createProductionCandidateVote(id)
+> CreateProductionCandidateVoteResponse createProductionCandidateVote(id, createProductionCandidateVoteRequest)
 
 Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
 
@@ -134,8 +136,9 @@ Back (support: true) or un-back a design on the production ballot. One vote per 
 
 val apiInstance = ProductionApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createProductionCandidateVoteRequest : CreateProductionCandidateVoteRequest =  // CreateProductionCandidateVoteRequest | 
 try {
-    val result : CreateProductionCandidateVoteResponse = apiInstance.createProductionCandidateVote(id)
+    val result : CreateProductionCandidateVoteResponse = apiInstance.createProductionCandidateVote(id, createProductionCandidateVoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductionApi#createProductionCandidateVote")
@@ -151,6 +154,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createProductionCandidateVoteRequest** | **CreateProductionCandidateVoteRequest**|  | [optional]
 
 ### Return type
 
@@ -164,12 +168,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createProductionDesignBrief"></a>
 # **createProductionDesignBrief**
-> CreateProductionDesignSpecResponse createProductionDesignBrief(cosmeticId)
+> CreateProductionDesignSpecResponse createProductionDesignBrief(cosmeticId, createProductionDesignBriefRequest)
 
 Set a design&#39;s production brief (materials, finish, box, reference images).
 
@@ -181,8 +185,9 @@ Set a design&#39;s production brief (materials, finish, box, reference images).
 
 val apiInstance = ProductionApi()
 val cosmeticId : kotlin.String = cosmeticId_example // kotlin.String | 
+val createProductionDesignBriefRequest : CreateProductionDesignBriefRequest =  // CreateProductionDesignBriefRequest | 
 try {
-    val result : CreateProductionDesignSpecResponse = apiInstance.createProductionDesignBrief(cosmeticId)
+    val result : CreateProductionDesignSpecResponse = apiInstance.createProductionDesignBrief(cosmeticId, createProductionDesignBriefRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductionApi#createProductionDesignBrief")
@@ -198,6 +203,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmeticId** | **kotlin.String**|  |
+ **createProductionDesignBriefRequest** | **CreateProductionDesignBriefRequest**|  |
 
 ### Return type
 
@@ -211,12 +217,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createProductionDesignConsent"></a>
 # **createProductionDesignConsent**
-> CreateProductionDesignSpecResponse createProductionDesignConsent(cosmeticId)
+> CreateProductionDesignSpecResponse createProductionDesignConsent(cosmeticId, createProductionDesignConsentRequest)
 
 Opt a design in or out of physical production.
 
@@ -228,8 +234,9 @@ Opt a design in or out of physical production.
 
 val apiInstance = ProductionApi()
 val cosmeticId : kotlin.String = cosmeticId_example // kotlin.String | 
+val createProductionDesignConsentRequest : CreateProductionDesignConsentRequest =  // CreateProductionDesignConsentRequest | 
 try {
-    val result : CreateProductionDesignSpecResponse = apiInstance.createProductionDesignConsent(cosmeticId)
+    val result : CreateProductionDesignSpecResponse = apiInstance.createProductionDesignConsent(cosmeticId, createProductionDesignConsentRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductionApi#createProductionDesignConsent")
@@ -245,6 +252,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmeticId** | **kotlin.String**|  |
+ **createProductionDesignConsentRequest** | **CreateProductionDesignConsentRequest**|  |
 
 ### Return type
 
@@ -258,12 +266,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createProductionDesignSpec"></a>
 # **createProductionDesignSpec**
-> CreateProductionDesignSpecResponse createProductionDesignSpec(cosmeticId)
+> CreateProductionDesignSpecResponse createProductionDesignSpec(cosmeticId, createProductionDesignSpecRequest)
 
 Set a design&#39;s production spec (category, materials, complexity, packaging).
 
@@ -275,8 +283,9 @@ Set a design&#39;s production spec (category, materials, complexity, packaging).
 
 val apiInstance = ProductionApi()
 val cosmeticId : kotlin.String = cosmeticId_example // kotlin.String | 
+val createProductionDesignSpecRequest : CreateProductionDesignSpecRequest =  // CreateProductionDesignSpecRequest | 
 try {
-    val result : CreateProductionDesignSpecResponse = apiInstance.createProductionDesignSpec(cosmeticId)
+    val result : CreateProductionDesignSpecResponse = apiInstance.createProductionDesignSpec(cosmeticId, createProductionDesignSpecRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductionApi#createProductionDesignSpec")
@@ -292,6 +301,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **cosmeticId** | **kotlin.String**|  |
+ **createProductionDesignSpecRequest** | **CreateProductionDesignSpecRequest**|  |
 
 ### Return type
 
@@ -305,12 +315,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createProductionEstimate"></a>
 # **createProductionEstimate**
-> CreateProductionEstimateResponse createProductionEstimate()
+> CreateProductionEstimateResponse createProductionEstimate(createProductionEstimateRequest)
 
 Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safety).
 
@@ -321,8 +331,9 @@ Estimate a run&#39;s landed cost from a spec + edition size (overshoots for safe
 //import net.crossly.models.*
 
 val apiInstance = ProductionApi()
+val createProductionEstimateRequest : CreateProductionEstimateRequest =  // CreateProductionEstimateRequest | 
 try {
-    val result : CreateProductionEstimateResponse = apiInstance.createProductionEstimate()
+    val result : CreateProductionEstimateResponse = apiInstance.createProductionEstimate(createProductionEstimateRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductionApi#createProductionEstimate")
@@ -334,7 +345,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createProductionEstimateRequest** | **CreateProductionEstimateRequest**|  |
 
 ### Return type
 
@@ -348,12 +362,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createProductionRunPurchase"></a>
 # **createProductionRunPurchase**
-> CreateProductionRunPurchaseResponse createProductionRunPurchase(id)
+> CreateProductionRunPurchaseResponse createProductionRunPurchase(id, createProductionRunPurchaseRequest)
 
 Buy a limited-edition unit of a physical run (holder pricing applies).
 
@@ -365,8 +379,9 @@ Buy a limited-edition unit of a physical run (holder pricing applies).
 
 val apiInstance = ProductionApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createProductionRunPurchaseRequest : CreateProductionRunPurchaseRequest =  // CreateProductionRunPurchaseRequest | 
 try {
-    val result : CreateProductionRunPurchaseResponse = apiInstance.createProductionRunPurchase(id)
+    val result : CreateProductionRunPurchaseResponse = apiInstance.createProductionRunPurchase(id, createProductionRunPurchaseRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductionApi#createProductionRunPurchase")
@@ -382,6 +397,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createProductionRunPurchaseRequest** | **CreateProductionRunPurchaseRequest**|  | [optional]
 
 ### Return type
 
@@ -395,7 +411,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createReceiptRelist"></a>
@@ -893,7 +909,7 @@ Configure PersonalAccessToken:
 
 <a name="updateProductionPo"></a>
 # **updateProductionPo**
-> UpdateProductionPoResponse updateProductionPo(poId)
+> UpdateProductionPoResponse updateProductionPo(poId, updateProductionPoRequest)
 
 Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
 
@@ -905,8 +921,9 @@ Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
 
 val apiInstance = ProductionApi()
 val poId : kotlin.String = poId_example // kotlin.String | 
+val updateProductionPoRequest : UpdateProductionPoRequest =  // UpdateProductionPoRequest | 
 try {
-    val result : UpdateProductionPoResponse = apiInstance.updateProductionPo(poId)
+    val result : UpdateProductionPoResponse = apiInstance.updateProductionPo(poId, updateProductionPoRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProductionApi#updateProductionPo")
@@ -922,6 +939,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **poId** | **kotlin.String**|  |
+ **updateProductionPoRequest** | **UpdateProductionPoRequest**|  |
 
 ### Return type
 
@@ -935,6 +953,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

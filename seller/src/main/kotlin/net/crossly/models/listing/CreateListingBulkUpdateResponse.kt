@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,27 +20,43 @@
 
 package net.crossly.models.listing
 
+import net.crossly.models.listing.CreateListingBulkUpdateResponseRows
+import net.crossly.models.listing.CreateListingBulkUpdateResponseSkipped
 
 import com.squareup.moshi.Json
 
 /**
  * 
  *
- * @param success 
+ * @param rows 
  * @param updated 
- * @param bulkJobId 
+ * @param bulkJobIds One coordinator job per group of rows sharing the same ops (the job each row's marketplace push runs in).
+ * @param success 
+ * @param skipped 
+ * @param changeSetId The whole save's change set (one Undo), or null when none was recorded.
  */
 
 data class CreateListingBulkUpdateResponse (
 
-    @Json(name = "success")
-    val success: kotlin.Boolean,
+    @Json(name = "rows")
+    val rows: kotlin.collections.List<CreateListingBulkUpdateResponseRows>,
 
     @Json(name = "updated")
     val updated: java.math.BigDecimal,
 
-    @Json(name = "bulkJobId")
-    val bulkJobId: kotlin.String
+    /* One coordinator job per group of rows sharing the same ops (the job each row's marketplace push runs in). */
+    @Json(name = "bulkJobIds")
+    val bulkJobIds: kotlin.collections.List<kotlin.String>,
+
+    @Json(name = "success")
+    val success: kotlin.Boolean,
+
+    @Json(name = "skipped")
+    val skipped: CreateListingBulkUpdateResponseSkipped? = null,
+
+    /* The whole save's change set (one Undo), or null when none was recorded. */
+    @Json(name = "changeSetId")
+    val changeSetId: kotlin.String? = null
 
 )
 

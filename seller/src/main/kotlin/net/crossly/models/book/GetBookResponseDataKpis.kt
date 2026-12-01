@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,7 +20,7 @@
 
 package net.crossly.models.book
 
-import net.crossly.models.analytic.GetAnalyticOverviewResponseDataKpisNetSales
+import net.crossly.models.analytic.GetAnalyticOfferResponseDataKpisOffers
 
 import com.squareup.moshi.Json
 
@@ -39,25 +39,25 @@ import com.squareup.moshi.Json
 data class GetBookResponseDataKpis (
 
     @Json(name = "netSales")
-    val netSales: GetAnalyticOverviewResponseDataKpisNetSales,
+    val netSales: GetAnalyticOfferResponseDataKpisOffers,
 
     @Json(name = "netProfit")
-    val netProfit: GetAnalyticOverviewResponseDataKpisNetSales,
+    val netProfit: GetAnalyticOfferResponseDataKpisOffers,
 
     @Json(name = "marginRate")
-    val marginRate: GetAnalyticOverviewResponseDataKpisNetSales,
+    val marginRate: GetAnalyticOfferResponseDataKpisOffers,
 
     @Json(name = "grossSales")
-    val grossSales: GetAnalyticOverviewResponseDataKpisNetSales,
+    val grossSales: GetAnalyticOfferResponseDataKpisOffers,
 
     @Json(name = "refunds")
-    val refunds: GetAnalyticOverviewResponseDataKpisNetSales,
+    val refunds: GetAnalyticOfferResponseDataKpisOffers,
 
     @Json(name = "grossProfit")
-    val grossProfit: GetAnalyticOverviewResponseDataKpisNetSales,
+    val grossProfit: GetAnalyticOfferResponseDataKpisOffers,
 
     @Json(name = "setAside")
-    val setAside: GetAnalyticOverviewResponseDataKpisNetSales
+    val setAside: GetAnalyticOfferResponseDataKpisOffers
 
 )
 

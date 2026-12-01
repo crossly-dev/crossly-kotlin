@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -341,8 +341,22 @@ class PayoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+     * enum for parameter shippingPaidBy
+     */
+     enum class ShippingPaidBy_getPayoutEstimate(val value: kotlin.String) {
+         @Json(name = "buyer") BUYER("buyer"),
+         @Json(name = "seller") SELLER("seller"),
+         ;
+     }
+
+    /**
     * What one platform nets at a given price, after fees and shipping.
     * 
+    * @param platform The platform id (e.g. ebay, poshmark). 
+    * @param priceCents The sale price, in cents. 
+    * @param shippingCents Shipping charged or paid, in cents. (optional)
+    * @param shippingPaidBy  (optional)
+    * @param weightOz Package weight in ounces, for platforms whose label cost depends on it. (optional)
     * @return GetPayoutEstimateResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -352,8 +366,8 @@ class PayoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getPayoutEstimate() : GetPayoutEstimateResponse {
-        val localVarResponse = getPayoutEstimateWithHttpInfo()
+    fun getPayoutEstimate(platform: kotlin.String, priceCents: java.math.BigDecimal, shippingCents: java.math.BigDecimal? = null, shippingPaidBy: ShippingPaidBy_getPayoutEstimate? = null, weightOz: java.math.BigDecimal? = null) : GetPayoutEstimateResponse {
+        val localVarResponse = getPayoutEstimateWithHttpInfo(platform = platform, priceCents = priceCents, shippingCents = shippingCents, shippingPaidBy = shippingPaidBy, weightOz = weightOz)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetPayoutEstimateResponse
@@ -373,14 +387,19 @@ class PayoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * What one platform nets at a given price, after fees and shipping.
     * 
+    * @param platform The platform id (e.g. ebay, poshmark). 
+    * @param priceCents The sale price, in cents. 
+    * @param shippingCents Shipping charged or paid, in cents. (optional)
+    * @param shippingPaidBy  (optional)
+    * @param weightOz Package weight in ounces, for platforms whose label cost depends on it. (optional)
     * @return ApiResponse<GetPayoutEstimateResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getPayoutEstimateWithHttpInfo() : ApiResponse<GetPayoutEstimateResponse?> {
-        val localVariableConfig = getPayoutEstimateRequestConfig()
+    fun getPayoutEstimateWithHttpInfo(platform: kotlin.String, priceCents: java.math.BigDecimal, shippingCents: java.math.BigDecimal? = null, shippingPaidBy: ShippingPaidBy_getPayoutEstimate? = null, weightOz: java.math.BigDecimal? = null) : ApiResponse<GetPayoutEstimateResponse?> {
+        val localVariableConfig = getPayoutEstimateRequestConfig(platform = platform, priceCents = priceCents, shippingCents = shippingCents, shippingPaidBy = shippingPaidBy, weightOz = weightOz)
 
         return request<Unit, GetPayoutEstimateResponse>(
             localVariableConfig
@@ -390,11 +409,29 @@ class PayoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation getPayoutEstimate
     *
+    * @param platform The platform id (e.g. ebay, poshmark). 
+    * @param priceCents The sale price, in cents. 
+    * @param shippingCents Shipping charged or paid, in cents. (optional)
+    * @param shippingPaidBy  (optional)
+    * @param weightOz Package weight in ounces, for platforms whose label cost depends on it. (optional)
     * @return RequestConfig
     */
-    fun getPayoutEstimateRequestConfig() : RequestConfig<Unit> {
+    fun getPayoutEstimateRequestConfig(platform: kotlin.String, priceCents: java.math.BigDecimal, shippingCents: java.math.BigDecimal? = null, shippingPaidBy: ShippingPaidBy_getPayoutEstimate? = null, weightOz: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("platform", listOf(platform.toString()))
+                put("priceCents", listOf(priceCents.toString()))
+                if (shippingCents != null) {
+                    put("shippingCents", listOf(shippingCents.toString()))
+                }
+                if (shippingPaidBy != null) {
+                    put("shippingPaidBy", listOf(shippingPaidBy.toString()))
+                }
+                if (weightOz != null) {
+                    put("weightOz", listOf(weightOz.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -496,7 +533,7 @@ class PayoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getPayoutIdentity(fresh: Fresh_getPayoutIdentity?) : GetPayoutIdentityResponse {
+    fun getPayoutIdentity(fresh: Fresh_getPayoutIdentity? = null) : GetPayoutIdentityResponse {
         val localVarResponse = getPayoutIdentityWithHttpInfo(fresh = fresh)
 
         return when (localVarResponse.responseType) {
@@ -524,7 +561,7 @@ class PayoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getPayoutIdentityWithHttpInfo(fresh: Fresh_getPayoutIdentity?) : ApiResponse<GetPayoutIdentityResponse?> {
+    fun getPayoutIdentityWithHttpInfo(fresh: Fresh_getPayoutIdentity? = null) : ApiResponse<GetPayoutIdentityResponse?> {
         val localVariableConfig = getPayoutIdentityRequestConfig(fresh = fresh)
 
         return request<Unit, GetPayoutIdentityResponse>(
@@ -538,7 +575,7 @@ class PayoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param fresh  (optional)
     * @return RequestConfig
     */
-    fun getPayoutIdentityRequestConfig(fresh: Fresh_getPayoutIdentity?) : RequestConfig<Unit> {
+    fun getPayoutIdentityRequestConfig(fresh: Fresh_getPayoutIdentity? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {

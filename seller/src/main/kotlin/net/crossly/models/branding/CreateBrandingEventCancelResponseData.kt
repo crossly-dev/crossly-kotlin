@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,11 +31,11 @@ import com.squareup.moshi.Json
  * @param createdAt 
  * @param updatedAt 
  * @param status 
- * @param title 
  * @param slug 
  * @param kind 
- * @param config 
+ * @param title 
  * @param sellerUserId 
+ * @param config 
  * @param viewCount 
  * @param startsAt 
  * @param listingIds 
@@ -49,16 +49,16 @@ import com.squareup.moshi.Json
  * @param remindersSent 
  * @param description 
  * @param storefrontId 
+ * @param capacity 
  * @param endsAt 
  * @param cancelledAt 
+ * @param seriesId 
  * @param coverImageUrl 
  * @param liveStreamId 
  * @param timezone 
  * @param notifiedAt 
  * @param discountCodeId 
  * @param cancelReason 
- * @param seriesId 
- * @param capacity 
  * @param locationText 
  * @param locationUrl 
  * @param recurrence 
@@ -80,20 +80,20 @@ data class CreateBrandingEventCancelResponseData (
     @Json(name = "status")
     val status: kotlin.String,
 
-    @Json(name = "title")
-    val title: kotlin.String,
-
     @Json(name = "slug")
     val slug: kotlin.String,
 
     @Json(name = "kind")
     val kind: kotlin.String,
 
-    @Json(name = "config")
-    val config: kotlin.collections.Map<kotlin.String, kotlin.Any>,
+    @Json(name = "title")
+    val title: kotlin.String,
 
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String,
+
+    @Json(name = "config")
+    val config: kotlin.collections.Map<kotlin.String, kotlin.Any>,
 
     @Json(name = "viewCount")
     val viewCount: java.math.BigDecimal,
@@ -134,11 +134,17 @@ data class CreateBrandingEventCancelResponseData (
     @Json(name = "storefrontId")
     val storefrontId: kotlin.String? = null,
 
+    @Json(name = "capacity")
+    val capacity: java.math.BigDecimal? = null,
+
     @Json(name = "endsAt")
     val endsAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "cancelledAt")
     val cancelledAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "seriesId")
+    val seriesId: kotlin.String? = null,
 
     @Json(name = "coverImageUrl")
     val coverImageUrl: kotlin.String? = null,
@@ -157,12 +163,6 @@ data class CreateBrandingEventCancelResponseData (
 
     @Json(name = "cancelReason")
     val cancelReason: kotlin.String? = null,
-
-    @Json(name = "seriesId")
-    val seriesId: kotlin.String? = null,
-
-    @Json(name = "capacity")
-    val capacity: java.math.BigDecimal? = null,
 
     @Json(name = "locationText")
     val locationText: kotlin.String? = null,

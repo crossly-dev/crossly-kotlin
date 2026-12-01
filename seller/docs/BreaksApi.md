@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 <a name="createBreak"></a>
 # **createBreak**
-> CreateBreakResponse createBreak()
+> CreateBreakResponse createBreak(createBreakRequest)
 
 Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
 
@@ -26,8 +26,9 @@ Start a break on one of your listings: pick (buyers choose a spot) or random (dr
 //import net.crossly.models.*
 
 val apiInstance = BreaksApi()
+val createBreakRequest : CreateBreakRequest =  // CreateBreakRequest | 
 try {
-    val result : CreateBreakResponse = apiInstance.createBreak()
+    val result : CreateBreakResponse = apiInstance.createBreak(createBreakRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BreaksApi#createBreak")
@@ -39,7 +40,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBreakRequest** | **CreateBreakRequest**|  |
 
 ### Return type
 
@@ -53,12 +57,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBreakCancel"></a>
 # **createBreakCancel**
-> UpdateGroupBuyResponse createBreakCancel(id)
+> DeleteLiveClipResponse createBreakCancel(id)
 
 Cancel a break before any spot is paid for; after that, refund those orders instead (409).
 
@@ -71,7 +75,7 @@ Cancel a break before any spot is paid for; after that, refund those orders inst
 val apiInstance = BreaksApi()
 val id : kotlin.String = id_example // kotlin.String | 
 try {
-    val result : UpdateGroupBuyResponse = apiInstance.createBreakCancel(id)
+    val result : DeleteLiveClipResponse = apiInstance.createBreakCancel(id)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BreaksApi#createBreakCancel")
@@ -90,7 +94,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -152,7 +156,7 @@ Configure PersonalAccessToken:
 
 <a name="createBreakOpened"></a>
 # **createBreakOpened**
-> UpdateGroupBuyResponse createBreakOpened(id)
+> DeleteLiveClipResponse createBreakOpened(id)
 
 Mark the product opened on stream.
 
@@ -165,7 +169,7 @@ Mark the product opened on stream.
 val apiInstance = BreaksApi()
 val id : kotlin.String = id_example // kotlin.String | 
 try {
-    val result : UpdateGroupBuyResponse = apiInstance.createBreakOpened(id)
+    val result : DeleteLiveClipResponse = apiInstance.createBreakOpened(id)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BreaksApi#createBreakOpened")
@@ -184,7 +188,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -199,7 +203,7 @@ Configure PersonalAccessToken:
 
 <a name="createBreakSpotHit"></a>
 # **createBreakSpotHit**
-> UpdateGroupBuyResponse createBreakSpotHit(id, spotId)
+> DeleteLiveClipResponse createBreakSpotHit(id, spotId, createBreakSpotHitRequest)
 
 Record what a spot pulled.
 
@@ -212,8 +216,9 @@ Record what a spot pulled.
 val apiInstance = BreaksApi()
 val id : kotlin.String = id_example // kotlin.String | 
 val spotId : kotlin.String = spotId_example // kotlin.String | 
+val createBreakSpotHitRequest : CreateBreakSpotHitRequest =  // CreateBreakSpotHitRequest | 
 try {
-    val result : UpdateGroupBuyResponse = apiInstance.createBreakSpotHit(id, spotId)
+    val result : DeleteLiveClipResponse = apiInstance.createBreakSpotHit(id, spotId, createBreakSpotHitRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BreaksApi#createBreakSpotHit")
@@ -230,10 +235,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
  **spotId** | **kotlin.String**|  |
+ **createBreakSpotHitRequest** | **CreateBreakSpotHitRequest**|  |
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -243,7 +249,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getBreak"></a>

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,27 +22,42 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.common.BodyRequest
+import net.crossly.models.funding.CreateFundingInvoiceFileRequest
+import net.crossly.models.inbox.CreateInboxAiSuggestRequest
 import net.crossly.models.inbox.CreateInboxAiSuggestResponse
+import net.crossly.models.inbox.CreateInboxCannedResponseRequest
 import net.crossly.models.inbox.CreateInboxCannedResponseResponse
+import net.crossly.models.inbox.CreateInboxConversationBulkAiRespondRequest
 import net.crossly.models.inbox.CreateInboxConversationBulkAiRespondResponse
+import net.crossly.models.inbox.CreateInboxConversationBulkRequest
 import net.crossly.models.inbox.CreateInboxConversationBulkResponse
+import net.crossly.models.inbox.CreateInboxConversationOfferActionRequest
 import net.crossly.models.inbox.CreateInboxMessageTriageResponse
+import net.crossly.models.inbox.CreateInboxOfferRequest
 import net.crossly.models.inbox.CreateInboxOfferResponse
 import net.crossly.models.inbox.CreateInboxReplyResponse
 import net.crossly.models.inbox.CreateInboxSendOfferRequest
 import net.crossly.models.inbox.CreateInboxSendOfferResponse
+import net.crossly.models.video.CreateVideoRequestAnswerRequest
 import net.crossly.models.video.CreateVideoRequestAnswerResponse
+import net.crossly.models.video.CreateVideoRequestDeclineRequest
 import net.crossly.models.video.CreateVideoRequestUploadUrlResponse
 import net.crossly.models.web3.CreateWeb3LaunchArtResponse
 import net.crossly.models.common.Error
+import net.crossly.models.inbox.GetInboxAssigneeResponse
 import net.crossly.models.inbox.GetInboxCannedResponseResponse
 import net.crossly.models.inbox.GetInboxConversationMessageResponse
 import net.crossly.models.inbox.GetInboxCountResponse
 import net.crossly.models.inbox.GetInboxResponse
+import net.crossly.models.inbox.GetInboxSettingResponse
 import net.crossly.models.inbox.ListInboxResponse
 import net.crossly.models.video.ListVideoRequestsResponse
 import net.crossly.models.inbox.UpdateInboxCannedResponseOrderRequest
+import net.crossly.models.inbox.UpdateInboxCannedResponseRequest
+import net.crossly.models.inbox.UpdateInboxConversationRequest
 import net.crossly.models.inbox.UpdateInboxConversationResponse
+import net.crossly.models.inbox.UpdateInboxSettingRequest
 
 import com.squareup.moshi.Json
 
@@ -70,6 +85,7 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * AI reply suggestion for a conversation.
     * 
+    * @param createInboxAiSuggestRequest  
     * @return CreateInboxAiSuggestResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -79,8 +95,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInboxAiSuggest() : CreateInboxAiSuggestResponse {
-        val localVarResponse = createInboxAiSuggestWithHttpInfo()
+    fun createInboxAiSuggest(createInboxAiSuggestRequest: CreateInboxAiSuggestRequest) : CreateInboxAiSuggestResponse {
+        val localVarResponse = createInboxAiSuggestWithHttpInfo(createInboxAiSuggestRequest = createInboxAiSuggestRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInboxAiSuggestResponse
@@ -100,16 +116,17 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * AI reply suggestion for a conversation.
     * 
+    * @param createInboxAiSuggestRequest  
     * @return ApiResponse<CreateInboxAiSuggestResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInboxAiSuggestWithHttpInfo() : ApiResponse<CreateInboxAiSuggestResponse?> {
-        val localVariableConfig = createInboxAiSuggestRequestConfig()
+    fun createInboxAiSuggestWithHttpInfo(createInboxAiSuggestRequest: CreateInboxAiSuggestRequest) : ApiResponse<CreateInboxAiSuggestResponse?> {
+        val localVariableConfig = createInboxAiSuggestRequestConfig(createInboxAiSuggestRequest = createInboxAiSuggestRequest)
 
-        return request<Unit, CreateInboxAiSuggestResponse>(
+        return request<CreateInboxAiSuggestRequest, CreateInboxAiSuggestResponse>(
             localVariableConfig
         )
     }
@@ -117,12 +134,14 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createInboxAiSuggest
     *
+    * @param createInboxAiSuggestRequest  
     * @return RequestConfig
     */
-    fun createInboxAiSuggestRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInboxAiSuggestRequestConfig(createInboxAiSuggestRequest: CreateInboxAiSuggestRequest) : RequestConfig<CreateInboxAiSuggestRequest> {
+        val localVariableBody = createInboxAiSuggestRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -137,6 +156,7 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Create a canned response (added to the end of the list).
     * 
+    * @param createInboxCannedResponseRequest  
     * @return CreateInboxCannedResponseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -146,8 +166,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInboxCannedResponse() : CreateInboxCannedResponseResponse {
-        val localVarResponse = createInboxCannedResponseWithHttpInfo()
+    fun createInboxCannedResponse(createInboxCannedResponseRequest: CreateInboxCannedResponseRequest) : CreateInboxCannedResponseResponse {
+        val localVarResponse = createInboxCannedResponseWithHttpInfo(createInboxCannedResponseRequest = createInboxCannedResponseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInboxCannedResponseResponse
@@ -167,16 +187,17 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Create a canned response (added to the end of the list).
     * 
+    * @param createInboxCannedResponseRequest  
     * @return ApiResponse<CreateInboxCannedResponseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInboxCannedResponseWithHttpInfo() : ApiResponse<CreateInboxCannedResponseResponse?> {
-        val localVariableConfig = createInboxCannedResponseRequestConfig()
+    fun createInboxCannedResponseWithHttpInfo(createInboxCannedResponseRequest: CreateInboxCannedResponseRequest) : ApiResponse<CreateInboxCannedResponseResponse?> {
+        val localVariableConfig = createInboxCannedResponseRequestConfig(createInboxCannedResponseRequest = createInboxCannedResponseRequest)
 
-        return request<Unit, CreateInboxCannedResponseResponse>(
+        return request<CreateInboxCannedResponseRequest, CreateInboxCannedResponseResponse>(
             localVariableConfig
         )
     }
@@ -184,12 +205,14 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createInboxCannedResponse
     *
+    * @param createInboxCannedResponseRequest  
     * @return RequestConfig
     */
-    fun createInboxCannedResponseRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInboxCannedResponseRequestConfig(createInboxCannedResponseRequest: CreateInboxCannedResponseRequest) : RequestConfig<CreateInboxCannedResponseRequest> {
+        val localVariableBody = createInboxCannedResponseRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -202,8 +225,9 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * Bulk mark read / mark unread / soft-delete conversations.
+    * Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
     * 
+    * @param createInboxConversationBulkRequest  
     * @return CreateInboxConversationBulkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -213,8 +237,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInboxConversationBulk() : CreateInboxConversationBulkResponse {
-        val localVarResponse = createInboxConversationBulkWithHttpInfo()
+    fun createInboxConversationBulk(createInboxConversationBulkRequest: CreateInboxConversationBulkRequest) : CreateInboxConversationBulkResponse {
+        val localVarResponse = createInboxConversationBulkWithHttpInfo(createInboxConversationBulkRequest = createInboxConversationBulkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInboxConversationBulkResponse
@@ -232,18 +256,19 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * Bulk mark read / mark unread / soft-delete conversations.
+    * Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
     * 
+    * @param createInboxConversationBulkRequest  
     * @return ApiResponse<CreateInboxConversationBulkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInboxConversationBulkWithHttpInfo() : ApiResponse<CreateInboxConversationBulkResponse?> {
-        val localVariableConfig = createInboxConversationBulkRequestConfig()
+    fun createInboxConversationBulkWithHttpInfo(createInboxConversationBulkRequest: CreateInboxConversationBulkRequest) : ApiResponse<CreateInboxConversationBulkResponse?> {
+        val localVariableConfig = createInboxConversationBulkRequestConfig(createInboxConversationBulkRequest = createInboxConversationBulkRequest)
 
-        return request<Unit, CreateInboxConversationBulkResponse>(
+        return request<CreateInboxConversationBulkRequest, CreateInboxConversationBulkResponse>(
             localVariableConfig
         )
     }
@@ -251,12 +276,14 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createInboxConversationBulk
     *
+    * @param createInboxConversationBulkRequest  
     * @return RequestConfig
     */
-    fun createInboxConversationBulkRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInboxConversationBulkRequestConfig(createInboxConversationBulkRequest: CreateInboxConversationBulkRequest) : RequestConfig<CreateInboxConversationBulkRequest> {
+        val localVariableBody = createInboxConversationBulkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -271,6 +298,7 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * AI reply suggestion for multiple conversations — draft or send.
     * 
+    * @param createInboxConversationBulkAiRespondRequest  
     * @return CreateInboxConversationBulkAiRespondResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -280,8 +308,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInboxConversationBulkAiRespond() : CreateInboxConversationBulkAiRespondResponse {
-        val localVarResponse = createInboxConversationBulkAiRespondWithHttpInfo()
+    fun createInboxConversationBulkAiRespond(createInboxConversationBulkAiRespondRequest: CreateInboxConversationBulkAiRespondRequest) : CreateInboxConversationBulkAiRespondResponse {
+        val localVarResponse = createInboxConversationBulkAiRespondWithHttpInfo(createInboxConversationBulkAiRespondRequest = createInboxConversationBulkAiRespondRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInboxConversationBulkAiRespondResponse
@@ -301,16 +329,17 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * AI reply suggestion for multiple conversations — draft or send.
     * 
+    * @param createInboxConversationBulkAiRespondRequest  
     * @return ApiResponse<CreateInboxConversationBulkAiRespondResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInboxConversationBulkAiRespondWithHttpInfo() : ApiResponse<CreateInboxConversationBulkAiRespondResponse?> {
-        val localVariableConfig = createInboxConversationBulkAiRespondRequestConfig()
+    fun createInboxConversationBulkAiRespondWithHttpInfo(createInboxConversationBulkAiRespondRequest: CreateInboxConversationBulkAiRespondRequest) : ApiResponse<CreateInboxConversationBulkAiRespondResponse?> {
+        val localVariableConfig = createInboxConversationBulkAiRespondRequestConfig(createInboxConversationBulkAiRespondRequest = createInboxConversationBulkAiRespondRequest)
 
-        return request<Unit, CreateInboxConversationBulkAiRespondResponse>(
+        return request<CreateInboxConversationBulkAiRespondRequest, CreateInboxConversationBulkAiRespondResponse>(
             localVariableConfig
         )
     }
@@ -318,12 +347,14 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createInboxConversationBulkAiRespond
     *
+    * @param createInboxConversationBulkAiRespondRequest  
     * @return RequestConfig
     */
-    fun createInboxConversationBulkAiRespondRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInboxConversationBulkAiRespondRequestConfig(createInboxConversationBulkAiRespondRequest: CreateInboxConversationBulkAiRespondRequest) : RequestConfig<CreateInboxConversationBulkAiRespondRequest> {
+        val localVariableBody = createInboxConversationBulkAiRespondRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -339,6 +370,7 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Accept / counter / decline an active offer on a conversation.
     * 
     * @param id  
+    * @param createInboxConversationOfferActionRequest  
     * @return UpdateInboxConversationResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -348,8 +380,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInboxConversationOfferAction(id: java.util.UUID) : UpdateInboxConversationResponse {
-        val localVarResponse = createInboxConversationOfferActionWithHttpInfo(id = id)
+    fun createInboxConversationOfferAction(id: java.util.UUID, createInboxConversationOfferActionRequest: CreateInboxConversationOfferActionRequest) : UpdateInboxConversationResponse {
+        val localVarResponse = createInboxConversationOfferActionWithHttpInfo(id = id, createInboxConversationOfferActionRequest = createInboxConversationOfferActionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateInboxConversationResponse
@@ -370,16 +402,17 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Accept / counter / decline an active offer on a conversation.
     * 
     * @param id  
+    * @param createInboxConversationOfferActionRequest  
     * @return ApiResponse<UpdateInboxConversationResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInboxConversationOfferActionWithHttpInfo(id: java.util.UUID) : ApiResponse<UpdateInboxConversationResponse?> {
-        val localVariableConfig = createInboxConversationOfferActionRequestConfig(id = id)
+    fun createInboxConversationOfferActionWithHttpInfo(id: java.util.UUID, createInboxConversationOfferActionRequest: CreateInboxConversationOfferActionRequest) : ApiResponse<UpdateInboxConversationResponse?> {
+        val localVariableConfig = createInboxConversationOfferActionRequestConfig(id = id, createInboxConversationOfferActionRequest = createInboxConversationOfferActionRequest)
 
-        return request<Unit, UpdateInboxConversationResponse>(
+        return request<CreateInboxConversationOfferActionRequest, UpdateInboxConversationResponse>(
             localVariableConfig
         )
     }
@@ -388,12 +421,14 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createInboxConversationOfferAction
     *
     * @param id  
+    * @param createInboxConversationOfferActionRequest  
     * @return RequestConfig
     */
-    fun createInboxConversationOfferActionRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInboxConversationOfferActionRequestConfig(id: java.util.UUID, createInboxConversationOfferActionRequest: CreateInboxConversationOfferActionRequest) : RequestConfig<CreateInboxConversationOfferActionRequest> {
+        val localVariableBody = createInboxConversationOfferActionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -479,6 +514,7 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Accept, counter, or decline an offer on a conversation.
     * 
     * @param id  
+    * @param createInboxOfferRequest  
     * @return CreateInboxOfferResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -488,8 +524,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInboxOffer(id: java.util.UUID) : CreateInboxOfferResponse {
-        val localVarResponse = createInboxOfferWithHttpInfo(id = id)
+    fun createInboxOffer(id: java.util.UUID, createInboxOfferRequest: CreateInboxOfferRequest) : CreateInboxOfferResponse {
+        val localVarResponse = createInboxOfferWithHttpInfo(id = id, createInboxOfferRequest = createInboxOfferRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInboxOfferResponse
@@ -510,16 +546,17 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Accept, counter, or decline an offer on a conversation.
     * 
     * @param id  
+    * @param createInboxOfferRequest  
     * @return ApiResponse<CreateInboxOfferResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInboxOfferWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateInboxOfferResponse?> {
-        val localVariableConfig = createInboxOfferRequestConfig(id = id)
+    fun createInboxOfferWithHttpInfo(id: java.util.UUID, createInboxOfferRequest: CreateInboxOfferRequest) : ApiResponse<CreateInboxOfferResponse?> {
+        val localVariableConfig = createInboxOfferRequestConfig(id = id, createInboxOfferRequest = createInboxOfferRequest)
 
-        return request<Unit, CreateInboxOfferResponse>(
+        return request<CreateInboxOfferRequest, CreateInboxOfferResponse>(
             localVariableConfig
         )
     }
@@ -528,12 +565,14 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createInboxOffer
     *
     * @param id  
+    * @param createInboxOfferRequest  
     * @return RequestConfig
     */
-    fun createInboxOfferRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInboxOfferRequestConfig(id: java.util.UUID, createInboxOfferRequest: CreateInboxOfferRequest) : RequestConfig<CreateInboxOfferRequest> {
+        val localVariableBody = createInboxOfferRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -549,6 +588,7 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Send a reply to a conversation thread.
     * 
     * @param id  
+    * @param bodyRequest  
     * @return CreateInboxReplyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -558,8 +598,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createInboxReply(id: java.util.UUID) : CreateInboxReplyResponse {
-        val localVarResponse = createInboxReplyWithHttpInfo(id = id)
+    fun createInboxReply(id: java.util.UUID, bodyRequest: BodyRequest) : CreateInboxReplyResponse {
+        val localVarResponse = createInboxReplyWithHttpInfo(id = id, bodyRequest = bodyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInboxReplyResponse
@@ -580,16 +620,17 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Send a reply to a conversation thread.
     * 
     * @param id  
+    * @param bodyRequest  
     * @return ApiResponse<CreateInboxReplyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createInboxReplyWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateInboxReplyResponse?> {
-        val localVariableConfig = createInboxReplyRequestConfig(id = id)
+    fun createInboxReplyWithHttpInfo(id: java.util.UUID, bodyRequest: BodyRequest) : ApiResponse<CreateInboxReplyResponse?> {
+        val localVariableConfig = createInboxReplyRequestConfig(id = id, bodyRequest = bodyRequest)
 
-        return request<Unit, CreateInboxReplyResponse>(
+        return request<BodyRequest, CreateInboxReplyResponse>(
             localVariableConfig
         )
     }
@@ -598,12 +639,14 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createInboxReply
     *
     * @param id  
+    * @param bodyRequest  
     * @return RequestConfig
     */
-    fun createInboxReplyRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createInboxReplyRequestConfig(id: java.util.UUID, bodyRequest: BodyRequest) : RequestConfig<BodyRequest> {
+        val localVariableBody = bodyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -693,6 +736,7 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
     * 
     * @param id  
+    * @param createVideoRequestAnswerRequest  
     * @return CreateVideoRequestAnswerResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -702,8 +746,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVideoRequestAnswer(id: kotlin.String) : CreateVideoRequestAnswerResponse {
-        val localVarResponse = createVideoRequestAnswerWithHttpInfo(id = id)
+    fun createVideoRequestAnswer(id: kotlin.String, createVideoRequestAnswerRequest: CreateVideoRequestAnswerRequest) : CreateVideoRequestAnswerResponse {
+        val localVarResponse = createVideoRequestAnswerWithHttpInfo(id = id, createVideoRequestAnswerRequest = createVideoRequestAnswerRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVideoRequestAnswerResponse
@@ -724,16 +768,17 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
     * 
     * @param id  
+    * @param createVideoRequestAnswerRequest  
     * @return ApiResponse<CreateVideoRequestAnswerResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVideoRequestAnswerWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVideoRequestAnswerResponse?> {
-        val localVariableConfig = createVideoRequestAnswerRequestConfig(id = id)
+    fun createVideoRequestAnswerWithHttpInfo(id: kotlin.String, createVideoRequestAnswerRequest: CreateVideoRequestAnswerRequest) : ApiResponse<CreateVideoRequestAnswerResponse?> {
+        val localVariableConfig = createVideoRequestAnswerRequestConfig(id = id, createVideoRequestAnswerRequest = createVideoRequestAnswerRequest)
 
-        return request<Unit, CreateVideoRequestAnswerResponse>(
+        return request<CreateVideoRequestAnswerRequest, CreateVideoRequestAnswerResponse>(
             localVariableConfig
         )
     }
@@ -742,12 +787,14 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createVideoRequestAnswer
     *
     * @param id  
+    * @param createVideoRequestAnswerRequest  
     * @return RequestConfig
     */
-    fun createVideoRequestAnswerRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVideoRequestAnswerRequestConfig(id: kotlin.String, createVideoRequestAnswerRequest: CreateVideoRequestAnswerRequest) : RequestConfig<CreateVideoRequestAnswerRequest> {
+        val localVariableBody = createVideoRequestAnswerRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -763,6 +810,7 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Decline a video request, with an optional note to the buyer.
     * 
     * @param id  
+    * @param createVideoRequestDeclineRequest  (optional)
     * @return CreateVideoRequestAnswerResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -772,8 +820,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVideoRequestDecline(id: kotlin.String) : CreateVideoRequestAnswerResponse {
-        val localVarResponse = createVideoRequestDeclineWithHttpInfo(id = id)
+    fun createVideoRequestDecline(id: kotlin.String, createVideoRequestDeclineRequest: CreateVideoRequestDeclineRequest? = null) : CreateVideoRequestAnswerResponse {
+        val localVarResponse = createVideoRequestDeclineWithHttpInfo(id = id, createVideoRequestDeclineRequest = createVideoRequestDeclineRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVideoRequestAnswerResponse
@@ -794,16 +842,17 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Decline a video request, with an optional note to the buyer.
     * 
     * @param id  
+    * @param createVideoRequestDeclineRequest  (optional)
     * @return ApiResponse<CreateVideoRequestAnswerResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVideoRequestDeclineWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVideoRequestAnswerResponse?> {
-        val localVariableConfig = createVideoRequestDeclineRequestConfig(id = id)
+    fun createVideoRequestDeclineWithHttpInfo(id: kotlin.String, createVideoRequestDeclineRequest: CreateVideoRequestDeclineRequest? = null) : ApiResponse<CreateVideoRequestAnswerResponse?> {
+        val localVariableConfig = createVideoRequestDeclineRequestConfig(id = id, createVideoRequestDeclineRequest = createVideoRequestDeclineRequest)
 
-        return request<Unit, CreateVideoRequestAnswerResponse>(
+        return request<CreateVideoRequestDeclineRequest, CreateVideoRequestAnswerResponse>(
             localVariableConfig
         )
     }
@@ -812,12 +861,14 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createVideoRequestDecline
     *
     * @param id  
+    * @param createVideoRequestDeclineRequest  (optional)
     * @return RequestConfig
     */
-    fun createVideoRequestDeclineRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVideoRequestDeclineRequestConfig(id: kotlin.String, createVideoRequestDeclineRequest: CreateVideoRequestDeclineRequest? = null) : RequestConfig<CreateVideoRequestDeclineRequest> {
+        val localVariableBody = createVideoRequestDeclineRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -832,6 +883,7 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
     * 
+    * @param createFundingInvoiceFileRequest  
     * @return CreateVideoRequestUploadUrlResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -841,8 +893,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVideoRequestUploadUrl() : CreateVideoRequestUploadUrlResponse {
-        val localVarResponse = createVideoRequestUploadUrlWithHttpInfo()
+    fun createVideoRequestUploadUrl(createFundingInvoiceFileRequest: CreateFundingInvoiceFileRequest) : CreateVideoRequestUploadUrlResponse {
+        val localVarResponse = createVideoRequestUploadUrlWithHttpInfo(createFundingInvoiceFileRequest = createFundingInvoiceFileRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVideoRequestUploadUrlResponse
@@ -862,16 +914,17 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
     * 
+    * @param createFundingInvoiceFileRequest  
     * @return ApiResponse<CreateVideoRequestUploadUrlResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVideoRequestUploadUrlWithHttpInfo() : ApiResponse<CreateVideoRequestUploadUrlResponse?> {
-        val localVariableConfig = createVideoRequestUploadUrlRequestConfig()
+    fun createVideoRequestUploadUrlWithHttpInfo(createFundingInvoiceFileRequest: CreateFundingInvoiceFileRequest) : ApiResponse<CreateVideoRequestUploadUrlResponse?> {
+        val localVariableConfig = createVideoRequestUploadUrlRequestConfig(createFundingInvoiceFileRequest = createFundingInvoiceFileRequest)
 
-        return request<Unit, CreateVideoRequestUploadUrlResponse>(
+        return request<CreateFundingInvoiceFileRequest, CreateVideoRequestUploadUrlResponse>(
             localVariableConfig
         )
     }
@@ -879,12 +932,14 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createVideoRequestUploadUrl
     *
+    * @param createFundingInvoiceFileRequest  
     * @return RequestConfig
     */
-    fun createVideoRequestUploadUrlRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVideoRequestUploadUrlRequestConfig(createFundingInvoiceFileRequest: CreateFundingInvoiceFileRequest) : RequestConfig<CreateFundingInvoiceFileRequest> {
+        val localVariableBody = createFundingInvoiceFileRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1028,6 +1083,73 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/inbox/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Who a conversation can be assigned to: the account owner and every active teammate.
+    * 
+    * @return GetInboxAssigneeResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getInboxAssignee() : GetInboxAssigneeResponse {
+        val localVarResponse = getInboxAssigneeWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetInboxAssigneeResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Who a conversation can be assigned to: the account owner and every active teammate.
+    * 
+    * @return ApiResponse<GetInboxAssigneeResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getInboxAssigneeWithHttpInfo() : ApiResponse<GetInboxAssigneeResponse?> {
+        val localVariableConfig = getInboxAssigneeRequestConfig()
+
+        return request<Unit, GetInboxAssigneeResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getInboxAssignee
+    *
+    * @return RequestConfig
+    */
+    fun getInboxAssigneeRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inbox/assignees",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1306,6 +1428,73 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
+    * Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+    * 
+    * @return GetInboxSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getInboxSetting() : GetInboxSettingResponse {
+        val localVarResponse = getInboxSettingWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetInboxSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+    * 
+    * @return ApiResponse<GetInboxSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getInboxSettingWithHttpInfo() : ApiResponse<GetInboxSettingResponse?> {
+        val localVariableConfig = getInboxSettingRequestConfig()
+
+        return request<Unit, GetInboxSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getInboxSetting
+    *
+    * @return RequestConfig
+    */
+    fun getInboxSettingRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/inbox/settings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * enum for parameter filter
      */
      enum class Filter_listInbox(val value: kotlin.String) {
@@ -1315,11 +1504,13 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
      }
 
     /**
-    * List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts.
+    * List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts; &#x60;assignee&#x60; (me | none | a user id) and &#x60;snoozed&#x60; to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
     * 
     * @param page  (optional, default to 1)
     * @param limit  (optional, default to 25)
     * @param filter unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
+    * @param assignee me (the caller) | none (unassigned) | a user id. (optional)
+    * @param snoozed true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake. (optional)
     * @return ListInboxResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1329,8 +1520,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listInbox(page: kotlin.Int?, limit: kotlin.Int?, filter: Filter_listInbox?) : ListInboxResponse {
-        val localVarResponse = listInboxWithHttpInfo(page = page, limit = limit, filter = filter)
+    fun listInbox(page: kotlin.Int? = null, limit: kotlin.Int? = null, filter: Filter_listInbox? = null, assignee: kotlin.String? = null, snoozed: kotlin.Boolean? = null) : ListInboxResponse {
+        val localVarResponse = listInboxWithHttpInfo(page = page, limit = limit, filter = filter, assignee = assignee, snoozed = snoozed)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListInboxResponse
@@ -1348,19 +1539,21 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts.
+    * List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts; &#x60;assignee&#x60; (me | none | a user id) and &#x60;snoozed&#x60; to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
     * 
     * @param page  (optional, default to 1)
     * @param limit  (optional, default to 25)
     * @param filter unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
+    * @param assignee me (the caller) | none (unassigned) | a user id. (optional)
+    * @param snoozed true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake. (optional)
     * @return ApiResponse<ListInboxResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listInboxWithHttpInfo(page: kotlin.Int?, limit: kotlin.Int?, filter: Filter_listInbox?) : ApiResponse<ListInboxResponse?> {
-        val localVariableConfig = listInboxRequestConfig(page = page, limit = limit, filter = filter)
+    fun listInboxWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null, filter: Filter_listInbox? = null, assignee: kotlin.String? = null, snoozed: kotlin.Boolean? = null) : ApiResponse<ListInboxResponse?> {
+        val localVariableConfig = listInboxRequestConfig(page = page, limit = limit, filter = filter, assignee = assignee, snoozed = snoozed)
 
         return request<Unit, ListInboxResponse>(
             localVariableConfig
@@ -1373,9 +1566,11 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * @param page  (optional, default to 1)
     * @param limit  (optional, default to 25)
     * @param filter unread | needs_reply (services/inbox/attention.ts). Omit for all. (optional)
+    * @param assignee me (the caller) | none (unassigned) | a user id. (optional)
+    * @param snoozed true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake. (optional)
     * @return RequestConfig
     */
-    fun listInboxRequestConfig(page: kotlin.Int?, limit: kotlin.Int?, filter: Filter_listInbox?) : RequestConfig<Unit> {
+    fun listInboxRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null, filter: Filter_listInbox? = null, assignee: kotlin.String? = null, snoozed: kotlin.Boolean? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1387,6 +1582,12 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
                 }
                 if (filter != null) {
                     put("filter", listOf(filter.toString()))
+                }
+                if (assignee != null) {
+                    put("assignee", listOf(assignee.toString()))
+                }
+                if (snoozed != null) {
+                    put("snoozed", listOf(snoozed.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -1402,8 +1603,20 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listVideoRequests(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "open") OPEN("open"),
+         @Json(name = "declined") DECLINED("declined"),
+         @Json(name = "answered") ANSWERED("answered"),
+         ;
+     }
+
+    /**
     * Buyers asking for a video of your items. status: open (default), answered, declined or all.
     * 
+    * @param status  (optional)
     * @return ListVideoRequestsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1413,8 +1626,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listVideoRequests() : ListVideoRequestsResponse {
-        val localVarResponse = listVideoRequestsWithHttpInfo()
+    fun listVideoRequests(status: Status_listVideoRequests? = null) : ListVideoRequestsResponse {
+        val localVarResponse = listVideoRequestsWithHttpInfo(status = status)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVideoRequestsResponse
@@ -1434,14 +1647,15 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Buyers asking for a video of your items. status: open (default), answered, declined or all.
     * 
+    * @param status  (optional)
     * @return ApiResponse<ListVideoRequestsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listVideoRequestsWithHttpInfo() : ApiResponse<ListVideoRequestsResponse?> {
-        val localVariableConfig = listVideoRequestsRequestConfig()
+    fun listVideoRequestsWithHttpInfo(status: Status_listVideoRequests? = null) : ApiResponse<ListVideoRequestsResponse?> {
+        val localVariableConfig = listVideoRequestsRequestConfig(status = status)
 
         return request<Unit, ListVideoRequestsResponse>(
             localVariableConfig
@@ -1451,11 +1665,17 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation listVideoRequests
     *
+    * @param status  (optional)
     * @return RequestConfig
     */
-    fun listVideoRequestsRequestConfig() : RequestConfig<Unit> {
+    fun listVideoRequestsRequestConfig(status: Status_listVideoRequests? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1472,6 +1692,7 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Update a canned response.
     * 
     * @param id  
+    * @param updateInboxCannedResponseRequest  
     * @return CreateInboxCannedResponseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1481,8 +1702,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateInboxCannedResponse(id: java.util.UUID) : CreateInboxCannedResponseResponse {
-        val localVarResponse = updateInboxCannedResponseWithHttpInfo(id = id)
+    fun updateInboxCannedResponse(id: java.util.UUID, updateInboxCannedResponseRequest: UpdateInboxCannedResponseRequest) : CreateInboxCannedResponseResponse {
+        val localVarResponse = updateInboxCannedResponseWithHttpInfo(id = id, updateInboxCannedResponseRequest = updateInboxCannedResponseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInboxCannedResponseResponse
@@ -1503,16 +1724,17 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Update a canned response.
     * 
     * @param id  
+    * @param updateInboxCannedResponseRequest  
     * @return ApiResponse<CreateInboxCannedResponseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateInboxCannedResponseWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateInboxCannedResponseResponse?> {
-        val localVariableConfig = updateInboxCannedResponseRequestConfig(id = id)
+    fun updateInboxCannedResponseWithHttpInfo(id: java.util.UUID, updateInboxCannedResponseRequest: UpdateInboxCannedResponseRequest) : ApiResponse<CreateInboxCannedResponseResponse?> {
+        val localVariableConfig = updateInboxCannedResponseRequestConfig(id = id, updateInboxCannedResponseRequest = updateInboxCannedResponseRequest)
 
-        return request<Unit, CreateInboxCannedResponseResponse>(
+        return request<UpdateInboxCannedResponseRequest, CreateInboxCannedResponseResponse>(
             localVariableConfig
         )
     }
@@ -1521,12 +1743,14 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation updateInboxCannedResponse
     *
     * @param id  
+    * @param updateInboxCannedResponseRequest  
     * @return RequestConfig
     */
-    fun updateInboxCannedResponseRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateInboxCannedResponseRequestConfig(id: java.util.UUID, updateInboxCannedResponseRequest: UpdateInboxCannedResponseRequest) : RequestConfig<UpdateInboxCannedResponseRequest> {
+        val localVariableBody = updateInboxCannedResponseRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1610,9 +1834,10 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * Mark read / change status / close conversation.
+    * Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null &#x3D; unassign) or snooze it (snoozedUntil ISO, null &#x3D; bring it back).
     * 
     * @param id  
+    * @param updateInboxConversationRequest  
     * @return UpdateInboxConversationResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1622,8 +1847,8 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateInboxConversation(id: java.util.UUID) : UpdateInboxConversationResponse {
-        val localVarResponse = updateInboxConversationWithHttpInfo(id = id)
+    fun updateInboxConversation(id: java.util.UUID, updateInboxConversationRequest: UpdateInboxConversationRequest) : UpdateInboxConversationResponse {
+        val localVarResponse = updateInboxConversationWithHttpInfo(id = id, updateInboxConversationRequest = updateInboxConversationRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateInboxConversationResponse
@@ -1641,19 +1866,20 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * Mark read / change status / close conversation.
+    * Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null &#x3D; unassign) or snooze it (snoozedUntil ISO, null &#x3D; bring it back).
     * 
     * @param id  
+    * @param updateInboxConversationRequest  
     * @return ApiResponse<UpdateInboxConversationResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateInboxConversationWithHttpInfo(id: java.util.UUID) : ApiResponse<UpdateInboxConversationResponse?> {
-        val localVariableConfig = updateInboxConversationRequestConfig(id = id)
+    fun updateInboxConversationWithHttpInfo(id: java.util.UUID, updateInboxConversationRequest: UpdateInboxConversationRequest) : ApiResponse<UpdateInboxConversationResponse?> {
+        val localVariableConfig = updateInboxConversationRequestConfig(id = id, updateInboxConversationRequest = updateInboxConversationRequest)
 
-        return request<Unit, UpdateInboxConversationResponse>(
+        return request<UpdateInboxConversationRequest, UpdateInboxConversationResponse>(
             localVariableConfig
         )
     }
@@ -1662,17 +1888,90 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation updateInboxConversation
     *
     * @param id  
+    * @param updateInboxConversationRequest  
     * @return RequestConfig
     */
-    fun updateInboxConversationRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateInboxConversationRequestConfig(id: java.util.UUID, updateInboxConversationRequest: UpdateInboxConversationRequest) : RequestConfig<UpdateInboxConversationRequest> {
+        val localVariableBody = updateInboxConversationRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.PATCH,
             path = "/v1/inbox/conversations/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+    * 
+    * @param updateInboxSettingRequest  
+    * @return GetInboxSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateInboxSetting(updateInboxSettingRequest: UpdateInboxSettingRequest) : GetInboxSettingResponse {
+        val localVarResponse = updateInboxSettingWithHttpInfo(updateInboxSettingRequest = updateInboxSettingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetInboxSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+    * 
+    * @param updateInboxSettingRequest  
+    * @return ApiResponse<GetInboxSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateInboxSettingWithHttpInfo(updateInboxSettingRequest: UpdateInboxSettingRequest) : ApiResponse<GetInboxSettingResponse?> {
+        val localVariableConfig = updateInboxSettingRequestConfig(updateInboxSettingRequest = updateInboxSettingRequest)
+
+        return request<UpdateInboxSettingRequest, GetInboxSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateInboxSetting
+    *
+    * @param updateInboxSettingRequest  
+    * @return RequestConfig
+    */
+    fun updateInboxSettingRequestConfig(updateInboxSettingRequest: UpdateInboxSettingRequest) : RequestConfig<UpdateInboxSettingRequest> {
+        val localVariableBody = updateInboxSettingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/inbox/settings",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

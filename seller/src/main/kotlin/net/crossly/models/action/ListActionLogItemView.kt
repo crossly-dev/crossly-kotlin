@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -140,26 +140,26 @@ data class ListActionLogItemView (
     /**
      * 
      *
-     * Values: SETTINGS,INTERNAL,LISTINGS,INVENTORY,ORDERS,SHIPPING,MESSAGES,AUTOMATIONS,CONNECTIONS,BILLING,ACCOUNT,EMAILS,SHOPPING,TRADING,WORLDS,WALLET,BUSINESS
+     * Values: SETTINGS,LISTINGS,AUTOMATIONS,BILLING,BUSINESS,INTERNAL,INVENTORY,ORDERS,SHIPPING,MESSAGES,CONNECTIONS,ACCOUNT,EMAILS,SHOPPING,TRADING,WORLDS,WALLET
      */
     enum class Area(val value: kotlin.String) {
         @Json(name = "settings") SETTINGS("settings"),
-        @Json(name = "internal") INTERNAL("internal"),
         @Json(name = "listings") LISTINGS("listings"),
+        @Json(name = "automations") AUTOMATIONS("automations"),
+        @Json(name = "billing") BILLING("billing"),
+        @Json(name = "business") BUSINESS("business"),
+        @Json(name = "internal") INTERNAL("internal"),
         @Json(name = "inventory") INVENTORY("inventory"),
         @Json(name = "orders") ORDERS("orders"),
         @Json(name = "shipping") SHIPPING("shipping"),
         @Json(name = "messages") MESSAGES("messages"),
-        @Json(name = "automations") AUTOMATIONS("automations"),
         @Json(name = "connections") CONNECTIONS("connections"),
-        @Json(name = "billing") BILLING("billing"),
         @Json(name = "account") ACCOUNT("account"),
         @Json(name = "emails") EMAILS("emails"),
         @Json(name = "shopping") SHOPPING("shopping"),
         @Json(name = "trading") TRADING("trading"),
         @Json(name = "worlds") WORLDS("worlds"),
-        @Json(name = "wallet") WALLET("wallet"),
-        @Json(name = "business") BUSINESS("business");
+        @Json(name = "wallet") WALLET("wallet");
     }
     /**
      * 

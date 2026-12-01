@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,17 +23,21 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.magic.CreateMagicAutoDecisionUndoResponse
+import net.crossly.models.magic.CreateMagicAutoItemRequest
 import net.crossly.models.magic.CreateMagicAutoItemResponse
+import net.crossly.models.magic.CreateMagicAutoRunRequest
 import net.crossly.models.magic.CreateMagicAutoRunResponse
+import net.crossly.models.magic.CreateMagicAutoRunSwipeRequest
 import net.crossly.models.magic.CreateMagicAutoRunSwipeResponse
+import net.crossly.models.magic.CreateMagicScanRequest
 import net.crossly.models.magic.CreateMagicScanResponse
+import net.crossly.models.magic.CreateMagicScanSynthesizeRequest
 import net.crossly.models.magic.CreateMagicScanSynthesizeResponse
 import net.crossly.models.common.Error
 import net.crossly.models.magic.GetMagicAutoSettingResponse
 import net.crossly.models.magic.GetMagicDraftResponse
 import net.crossly.models.magic.ListMagicAutoRunDecisionsResponse
 import net.crossly.models.magic.ListMagicRecentResponse
-import net.crossly.models.magic.UpdateMagicAutoSettingRequest
 
 import com.squareup.moshi.Json
 
@@ -131,6 +135,7 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Scan one item and match it automatically (drafts only, never publishes).
     * 
+    * @param createMagicAutoItemRequest  
     * @return CreateMagicAutoItemResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -140,8 +145,8 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createMagicAutoItem() : CreateMagicAutoItemResponse {
-        val localVarResponse = createMagicAutoItemWithHttpInfo()
+    fun createMagicAutoItem(createMagicAutoItemRequest: CreateMagicAutoItemRequest) : CreateMagicAutoItemResponse {
+        val localVarResponse = createMagicAutoItemWithHttpInfo(createMagicAutoItemRequest = createMagicAutoItemRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMagicAutoItemResponse
@@ -161,16 +166,17 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Scan one item and match it automatically (drafts only, never publishes).
     * 
+    * @param createMagicAutoItemRequest  
     * @return ApiResponse<CreateMagicAutoItemResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createMagicAutoItemWithHttpInfo() : ApiResponse<CreateMagicAutoItemResponse?> {
-        val localVariableConfig = createMagicAutoItemRequestConfig()
+    fun createMagicAutoItemWithHttpInfo(createMagicAutoItemRequest: CreateMagicAutoItemRequest) : ApiResponse<CreateMagicAutoItemResponse?> {
+        val localVariableConfig = createMagicAutoItemRequestConfig(createMagicAutoItemRequest = createMagicAutoItemRequest)
 
-        return request<Unit, CreateMagicAutoItemResponse>(
+        return request<CreateMagicAutoItemRequest, CreateMagicAutoItemResponse>(
             localVariableConfig
         )
     }
@@ -178,12 +184,14 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createMagicAutoItem
     *
+    * @param createMagicAutoItemRequest  
     * @return RequestConfig
     */
-    fun createMagicAutoItemRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createMagicAutoItemRequestConfig(createMagicAutoItemRequest: CreateMagicAutoItemRequest) : RequestConfig<CreateMagicAutoItemRequest> {
+        val localVariableBody = createMagicAutoItemRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -199,6 +207,7 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Score a Magic List run automatically; a confident match in auto mode becomes a draft.
     * 
     * @param runId  
+    * @param createMagicAutoRunRequest  (optional)
     * @return CreateMagicAutoRunResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -208,8 +217,8 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createMagicAutoRun(runId: java.util.UUID) : CreateMagicAutoRunResponse {
-        val localVarResponse = createMagicAutoRunWithHttpInfo(runId = runId)
+    fun createMagicAutoRun(runId: java.util.UUID, createMagicAutoRunRequest: CreateMagicAutoRunRequest? = null) : CreateMagicAutoRunResponse {
+        val localVarResponse = createMagicAutoRunWithHttpInfo(runId = runId, createMagicAutoRunRequest = createMagicAutoRunRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMagicAutoRunResponse
@@ -230,16 +239,17 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Score a Magic List run automatically; a confident match in auto mode becomes a draft.
     * 
     * @param runId  
+    * @param createMagicAutoRunRequest  (optional)
     * @return ApiResponse<CreateMagicAutoRunResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createMagicAutoRunWithHttpInfo(runId: java.util.UUID) : ApiResponse<CreateMagicAutoRunResponse?> {
-        val localVariableConfig = createMagicAutoRunRequestConfig(runId = runId)
+    fun createMagicAutoRunWithHttpInfo(runId: java.util.UUID, createMagicAutoRunRequest: CreateMagicAutoRunRequest? = null) : ApiResponse<CreateMagicAutoRunResponse?> {
+        val localVariableConfig = createMagicAutoRunRequestConfig(runId = runId, createMagicAutoRunRequest = createMagicAutoRunRequest)
 
-        return request<Unit, CreateMagicAutoRunResponse>(
+        return request<CreateMagicAutoRunRequest, CreateMagicAutoRunResponse>(
             localVariableConfig
         )
     }
@@ -248,12 +258,14 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createMagicAutoRun
     *
     * @param runId  
+    * @param createMagicAutoRunRequest  (optional)
     * @return RequestConfig
     */
-    fun createMagicAutoRunRequestConfig(runId: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createMagicAutoRunRequestConfig(runId: java.util.UUID, createMagicAutoRunRequest: CreateMagicAutoRunRequest? = null) : RequestConfig<CreateMagicAutoRunRequest> {
+        val localVariableBody = createMagicAutoRunRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -269,6 +281,7 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Record a seller swipe session (kept and rejected match keys) for a Magic List run.
     * 
     * @param runId  
+    * @param createMagicAutoRunSwipeRequest  (optional)
     * @return CreateMagicAutoRunSwipeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -278,8 +291,8 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createMagicAutoRunSwipe(runId: java.util.UUID) : CreateMagicAutoRunSwipeResponse {
-        val localVarResponse = createMagicAutoRunSwipeWithHttpInfo(runId = runId)
+    fun createMagicAutoRunSwipe(runId: java.util.UUID, createMagicAutoRunSwipeRequest: CreateMagicAutoRunSwipeRequest? = null) : CreateMagicAutoRunSwipeResponse {
+        val localVarResponse = createMagicAutoRunSwipeWithHttpInfo(runId = runId, createMagicAutoRunSwipeRequest = createMagicAutoRunSwipeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMagicAutoRunSwipeResponse
@@ -300,16 +313,17 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Record a seller swipe session (kept and rejected match keys) for a Magic List run.
     * 
     * @param runId  
+    * @param createMagicAutoRunSwipeRequest  (optional)
     * @return ApiResponse<CreateMagicAutoRunSwipeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createMagicAutoRunSwipeWithHttpInfo(runId: java.util.UUID) : ApiResponse<CreateMagicAutoRunSwipeResponse?> {
-        val localVariableConfig = createMagicAutoRunSwipeRequestConfig(runId = runId)
+    fun createMagicAutoRunSwipeWithHttpInfo(runId: java.util.UUID, createMagicAutoRunSwipeRequest: CreateMagicAutoRunSwipeRequest? = null) : ApiResponse<CreateMagicAutoRunSwipeResponse?> {
+        val localVariableConfig = createMagicAutoRunSwipeRequestConfig(runId = runId, createMagicAutoRunSwipeRequest = createMagicAutoRunSwipeRequest)
 
-        return request<Unit, CreateMagicAutoRunSwipeResponse>(
+        return request<CreateMagicAutoRunSwipeRequest, CreateMagicAutoRunSwipeResponse>(
             localVariableConfig
         )
     }
@@ -318,12 +332,14 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createMagicAutoRunSwipe
     *
     * @param runId  
+    * @param createMagicAutoRunSwipeRequest  (optional)
     * @return RequestConfig
     */
-    fun createMagicAutoRunSwipeRequestConfig(runId: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createMagicAutoRunSwipeRequestConfig(runId: java.util.UUID, createMagicAutoRunSwipeRequest: CreateMagicAutoRunSwipeRequest? = null) : RequestConfig<CreateMagicAutoRunSwipeRequest> {
+        val localVariableBody = createMagicAutoRunSwipeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -336,8 +352,9 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * Run a Magic List image scan.
+    * Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
     * 
+    * @param createMagicScanRequest  
     * @return CreateMagicScanResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -347,8 +364,8 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createMagicScan() : CreateMagicScanResponse {
-        val localVarResponse = createMagicScanWithHttpInfo()
+    fun createMagicScan(createMagicScanRequest: CreateMagicScanRequest) : CreateMagicScanResponse {
+        val localVarResponse = createMagicScanWithHttpInfo(createMagicScanRequest = createMagicScanRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMagicScanResponse
@@ -366,18 +383,19 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * Run a Magic List image scan.
+    * Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan&#39;s automated matching; omitted &#x3D; your remembered default.
     * 
+    * @param createMagicScanRequest  
     * @return ApiResponse<CreateMagicScanResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createMagicScanWithHttpInfo() : ApiResponse<CreateMagicScanResponse?> {
-        val localVariableConfig = createMagicScanRequestConfig()
+    fun createMagicScanWithHttpInfo(createMagicScanRequest: CreateMagicScanRequest) : ApiResponse<CreateMagicScanResponse?> {
+        val localVariableConfig = createMagicScanRequestConfig(createMagicScanRequest = createMagicScanRequest)
 
-        return request<Unit, CreateMagicScanResponse>(
+        return request<CreateMagicScanRequest, CreateMagicScanResponse>(
             localVariableConfig
         )
     }
@@ -385,12 +403,14 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createMagicScan
     *
+    * @param createMagicScanRequest  
     * @return RequestConfig
     */
-    fun createMagicScanRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createMagicScanRequestConfig(createMagicScanRequest: CreateMagicScanRequest) : RequestConfig<CreateMagicScanRequest> {
+        val localVariableBody = createMagicScanRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -406,6 +426,7 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Synthesize a draft from confirmed matches.
     * 
     * @param runId  
+    * @param createMagicScanSynthesizeRequest  
     * @return CreateMagicScanSynthesizeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -415,8 +436,8 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createMagicScanSynthesize(runId: java.util.UUID) : CreateMagicScanSynthesizeResponse {
-        val localVarResponse = createMagicScanSynthesizeWithHttpInfo(runId = runId)
+    fun createMagicScanSynthesize(runId: java.util.UUID, createMagicScanSynthesizeRequest: CreateMagicScanSynthesizeRequest) : CreateMagicScanSynthesizeResponse {
+        val localVarResponse = createMagicScanSynthesizeWithHttpInfo(runId = runId, createMagicScanSynthesizeRequest = createMagicScanSynthesizeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMagicScanSynthesizeResponse
@@ -437,16 +458,17 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * Synthesize a draft from confirmed matches.
     * 
     * @param runId  
+    * @param createMagicScanSynthesizeRequest  
     * @return ApiResponse<CreateMagicScanSynthesizeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createMagicScanSynthesizeWithHttpInfo(runId: java.util.UUID) : ApiResponse<CreateMagicScanSynthesizeResponse?> {
-        val localVariableConfig = createMagicScanSynthesizeRequestConfig(runId = runId)
+    fun createMagicScanSynthesizeWithHttpInfo(runId: java.util.UUID, createMagicScanSynthesizeRequest: CreateMagicScanSynthesizeRequest) : ApiResponse<CreateMagicScanSynthesizeResponse?> {
+        val localVariableConfig = createMagicScanSynthesizeRequestConfig(runId = runId, createMagicScanSynthesizeRequest = createMagicScanSynthesizeRequest)
 
-        return request<Unit, CreateMagicScanSynthesizeResponse>(
+        return request<CreateMagicScanSynthesizeRequest, CreateMagicScanSynthesizeResponse>(
             localVariableConfig
         )
     }
@@ -455,12 +477,14 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation createMagicScanSynthesize
     *
     * @param runId  
+    * @param createMagicScanSynthesizeRequest  
     * @return RequestConfig
     */
-    fun createMagicScanSynthesizeRequestConfig(runId: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createMagicScanSynthesizeRequestConfig(runId: java.util.UUID, createMagicScanSynthesizeRequest: CreateMagicScanSynthesizeRequest) : RequestConfig<CreateMagicScanSynthesizeRequest> {
+        val localVariableBody = createMagicScanSynthesizeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -749,7 +773,7 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Set the Magic List automated-matching mode (off | auto | review_all).
     * 
-    * @param updateMagicAutoSettingRequest  
+    * @param getMagicAutoSettingResponse  
     * @return GetMagicAutoSettingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -759,8 +783,8 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateMagicAutoSetting(updateMagicAutoSettingRequest: UpdateMagicAutoSettingRequest) : GetMagicAutoSettingResponse {
-        val localVarResponse = updateMagicAutoSettingWithHttpInfo(updateMagicAutoSettingRequest = updateMagicAutoSettingRequest)
+    fun updateMagicAutoSetting(getMagicAutoSettingResponse: GetMagicAutoSettingResponse) : GetMagicAutoSettingResponse {
+        val localVarResponse = updateMagicAutoSettingWithHttpInfo(getMagicAutoSettingResponse = getMagicAutoSettingResponse)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetMagicAutoSettingResponse
@@ -780,17 +804,17 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Set the Magic List automated-matching mode (off | auto | review_all).
     * 
-    * @param updateMagicAutoSettingRequest  
+    * @param getMagicAutoSettingResponse  
     * @return ApiResponse<GetMagicAutoSettingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateMagicAutoSettingWithHttpInfo(updateMagicAutoSettingRequest: UpdateMagicAutoSettingRequest) : ApiResponse<GetMagicAutoSettingResponse?> {
-        val localVariableConfig = updateMagicAutoSettingRequestConfig(updateMagicAutoSettingRequest = updateMagicAutoSettingRequest)
+    fun updateMagicAutoSettingWithHttpInfo(getMagicAutoSettingResponse: GetMagicAutoSettingResponse) : ApiResponse<GetMagicAutoSettingResponse?> {
+        val localVariableConfig = updateMagicAutoSettingRequestConfig(getMagicAutoSettingResponse = getMagicAutoSettingResponse)
 
-        return request<UpdateMagicAutoSettingRequest, GetMagicAutoSettingResponse>(
+        return request<GetMagicAutoSettingResponse, GetMagicAutoSettingResponse>(
             localVariableConfig
         )
     }
@@ -798,11 +822,11 @@ class MagicApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation updateMagicAutoSetting
     *
-    * @param updateMagicAutoSettingRequest  
+    * @param getMagicAutoSettingResponse  
     * @return RequestConfig
     */
-    fun updateMagicAutoSettingRequestConfig(updateMagicAutoSettingRequest: UpdateMagicAutoSettingRequest) : RequestConfig<UpdateMagicAutoSettingRequest> {
-        val localVariableBody = updateMagicAutoSettingRequest
+    fun updateMagicAutoSettingRequestConfig(getMagicAutoSettingResponse: GetMagicAutoSettingResponse) : RequestConfig<GetMagicAutoSettingResponse> {
+        val localVariableBody = getMagicAutoSettingResponse
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"

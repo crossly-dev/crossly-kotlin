@@ -75,7 +75,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperienceDropTable"></a>
 # **createWorldExperienceDropTable**
-> CreateWorldExperienceDropTableResponse createWorldExperienceDropTable(experienceId)
+> CreateWorldExperienceDropTableResponse createWorldExperienceDropTable(experienceId, createWorldExperienceDropTableRequest)
 
 Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
 
@@ -87,8 +87,9 @@ Declare a drop table for a paid random item: cosmetic or in-experience outcomes 
 
 val apiInstance = WorldsMoneyApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceDropTableRequest : CreateWorldExperienceDropTableRequest =  // CreateWorldExperienceDropTableRequest | 
 try {
-    val result : CreateWorldExperienceDropTableResponse = apiInstance.createWorldExperienceDropTable(experienceId)
+    val result : CreateWorldExperienceDropTableResponse = apiInstance.createWorldExperienceDropTable(experienceId, createWorldExperienceDropTableRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsMoneyApi#createWorldExperienceDropTable")
@@ -104,6 +105,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceDropTableRequest** | **CreateWorldExperienceDropTableRequest**|  | [optional]
 
 ### Return type
 
@@ -117,12 +119,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceProduct"></a>
 # **createWorldExperienceProduct**
-> WorldExperienceProductResponse createWorldExperienceProduct(experienceId)
+> WorldExperienceProductResponse createWorldExperienceProduct(experienceId, createWorldExperienceProductRequest)
 
 Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
 
@@ -134,8 +136,9 @@ Create a product: price 50-100,000 cents (a private server may be free), optiona
 
 val apiInstance = WorldsMoneyApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceProductRequest : CreateWorldExperienceProductRequest =  // CreateWorldExperienceProductRequest | 
 try {
-    val result : WorldExperienceProductResponse = apiInstance.createWorldExperienceProduct(experienceId)
+    val result : WorldExperienceProductResponse = apiInstance.createWorldExperienceProduct(experienceId, createWorldExperienceProductRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsMoneyApi#createWorldExperienceProduct")
@@ -151,6 +154,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceProductRequest** | **CreateWorldExperienceProductRequest**|  | [optional]
 
 ### Return type
 
@@ -164,7 +168,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceProductArchive"></a>
@@ -218,7 +222,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperiencePurchase"></a>
 # **createWorldExperiencePurchase**
-> CreateWorldExperiencePurchaseResponse createWorldExperiencePurchase(experienceId)
+> CreateWorldExperiencePurchaseResponse createWorldExperiencePurchase(experienceId, createWorldExperiencePurchaseRequest)
 
 Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
 
@@ -230,8 +234,9 @@ Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPa
 
 val apiInstance = WorldsMoneyApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperiencePurchaseRequest : CreateWorldExperiencePurchaseRequest =  // CreateWorldExperiencePurchaseRequest | 
 try {
-    val result : CreateWorldExperiencePurchaseResponse = apiInstance.createWorldExperiencePurchase(experienceId)
+    val result : CreateWorldExperiencePurchaseResponse = apiInstance.createWorldExperiencePurchase(experienceId, createWorldExperiencePurchaseRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsMoneyApi#createWorldExperiencePurchase")
@@ -247,6 +252,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperiencePurchaseRequest** | **CreateWorldExperiencePurchaseRequest**|  | [optional]
 
 ### Return type
 
@@ -260,7 +266,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceReceiptAck"></a>
@@ -815,7 +821,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldEarningLedger"></a>
 # **listWorldEarningLedger**
-> ListWorldEarningLedgerResponse listWorldEarningLedger()
+> ListWorldEarningLedgerResponse listWorldEarningLedger(cursor, limit)
 
 Your creator ledger, newest first: every earning and reversal. Cursor-paged.
 
@@ -826,8 +832,10 @@ Your creator ledger, newest first: every earning and reversal. Cursor-paged.
 //import net.crossly.models.*
 
 val apiInstance = WorldsMoneyApi()
+val cursor : kotlin.String = cursor_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWorldEarningLedgerResponse = apiInstance.listWorldEarningLedger()
+    val result : ListWorldEarningLedgerResponse = apiInstance.listWorldEarningLedger(cursor, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsMoneyApi#listWorldEarningLedger")
@@ -839,7 +847,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -995,7 +1007,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperienceReceipts"></a>
 # **listWorldExperienceReceipts**
-> ListWorldExperienceReceiptsResponse listWorldExperienceReceipts(experienceId)
+> ListWorldExperienceReceiptsResponse listWorldExperienceReceipts(experienceId, cursor, limit, since)
 
 Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since&#x3D;.
 
@@ -1007,8 +1019,11 @@ Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted
 
 val apiInstance = WorldsMoneyApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val cursor : kotlin.String = cursor_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val since : kotlin.String = since_example // kotlin.String | 
 try {
-    val result : ListWorldExperienceReceiptsResponse = apiInstance.listWorldExperienceReceipts(experienceId)
+    val result : ListWorldExperienceReceiptsResponse = apiInstance.listWorldExperienceReceipts(experienceId, cursor, limit, since)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsMoneyApi#listWorldExperienceReceipts")
@@ -1024,6 +1039,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **cursor** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **since** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -1085,7 +1103,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldExperienceProduct"></a>
 # **updateWorldExperienceProduct**
-> WorldExperienceProductResponse updateWorldExperienceProduct(experienceId, productId)
+> WorldExperienceProductResponse updateWorldExperienceProduct(experienceId, productId, updateWorldExperienceProductRequest)
 
 Edit a product: name, description, icon, price, regional prices, hourly limit, on/off sale. Kind and place never change.
 
@@ -1098,8 +1116,9 @@ Edit a product: name, description, icon, price, regional prices, hourly limit, o
 val apiInstance = WorldsMoneyApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val productId : kotlin.String = productId_example // kotlin.String | 
+val updateWorldExperienceProductRequest : UpdateWorldExperienceProductRequest =  // UpdateWorldExperienceProductRequest | 
 try {
-    val result : WorldExperienceProductResponse = apiInstance.updateWorldExperienceProduct(experienceId, productId)
+    val result : WorldExperienceProductResponse = apiInstance.updateWorldExperienceProduct(experienceId, productId, updateWorldExperienceProductRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsMoneyApi#updateWorldExperienceProduct")
@@ -1116,6 +1135,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **productId** | **kotlin.String**|  |
+ **updateWorldExperienceProductRequest** | **UpdateWorldExperienceProductRequest**|  | [optional]
 
 ### Return type
 
@@ -1129,6 +1149,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

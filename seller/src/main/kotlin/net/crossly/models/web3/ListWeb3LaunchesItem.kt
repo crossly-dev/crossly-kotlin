@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,7 +22,7 @@ package net.crossly.models.web3
 
 import net.crossly.models.common.ContractName
 import net.crossly.models.web3.ListWeb3LaunchesItemHolderPerksItem
-import net.crossly.models.common.NameObject
+import net.crossly.models.common.NameObject2
 
 import com.squareup.moshi.Json
 
@@ -99,7 +99,7 @@ data class ListWeb3LaunchesItem (
     val phase: ListWeb3LaunchesItem.Phase,
 
     @Json(name = "creator")
-    val creator: NameObject,
+    val creator: NameObject2,
 
     /* Card checkout (Crossmint) is set up and the collection is verified there. */
     @Json(name = "card")
@@ -171,12 +171,12 @@ data class ListWeb3LaunchesItem (
     /**
      * 
      *
-     * Values: PUBLIC,ENDED,UPCOMING,HOLDER,SOLD_OUT
+     * Values: UPCOMING,PUBLIC,ENDED,HOLDER,SOLD_OUT
      */
     enum class Phase(val value: kotlin.String) {
+        @Json(name = "upcoming") UPCOMING("upcoming"),
         @Json(name = "public") PUBLIC("public"),
         @Json(name = "ended") ENDED("ended"),
-        @Json(name = "upcoming") UPCOMING("upcoming"),
         @Json(name = "holder") HOLDER("holder"),
         @Json(name = "sold_out") SOLD_OUT("sold_out");
     }

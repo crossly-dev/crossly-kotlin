@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -71,11 +71,11 @@ data class GetEventPolicyResponseDataMatrix (
     /**
      * 
      *
-     * Values: IMPORTED,CROSSLY,OTHER_TOOL,APP_MANAGED,UNTRACKED
+     * Values: CROSSLY,IMPORTED,OTHER_TOOL,APP_MANAGED,UNTRACKED
      */
     enum class Ownership(val value: kotlin.String) {
-        @Json(name = "imported") IMPORTED("imported"),
         @Json(name = "crossly") CROSSLY("crossly"),
+        @Json(name = "imported") IMPORTED("imported"),
         @Json(name = "other_tool") OTHER_TOOL("other_tool"),
         @Json(name = "app_managed") APP_MANAGED("app_managed"),
         @Json(name = "untracked") UNTRACKED("untracked");

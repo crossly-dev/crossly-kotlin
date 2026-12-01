@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -56,8 +56,10 @@ import com.squareup.moshi.Json
  * @param verificationFailed 
  * @param detailsPending 
  * @param marketplaceId 
- * @param inventoryItemId 
  * @param currency 
+ * @param storefrontId 
+ * @param platformConnectionId 
+ * @param inventoryItemId 
  * @param delistedAt 
  * @param soldAt 
  * @param platformListingUrl 
@@ -79,7 +81,6 @@ import com.squareup.moshi.Json
  * @param crosslyPriceUsdCents 
  * @param crosslyPriceFxAsOf 
  * @param bundlePromo 
- * @param storefrontId 
  * @param hashtags 
  * @param scheduledPublishAt 
  * @param dutchStartCents 
@@ -210,11 +211,17 @@ data class GetListingResponsePlatformListings (
     @Json(name = "marketplaceId")
     val marketplaceId: kotlin.String? = null,
 
-    @Json(name = "inventoryItemId")
-    val inventoryItemId: kotlin.String? = null,
-
     @Json(name = "currency")
     val currency: kotlin.String? = null,
+
+    @Json(name = "storefrontId")
+    val storefrontId: kotlin.String? = null,
+
+    @Json(name = "platformConnectionId")
+    val platformConnectionId: kotlin.String? = null,
+
+    @Json(name = "inventoryItemId")
+    val inventoryItemId: kotlin.String? = null,
 
     @Json(name = "delistedAt")
     val delistedAt: java.time.OffsetDateTime? = null,
@@ -278,9 +285,6 @@ data class GetListingResponsePlatformListings (
 
     @Json(name = "bundlePromo")
     val bundlePromo: GetInventoryResponsePlatformListingsBundlePromo? = null,
-
-    @Json(name = "storefrontId")
-    val storefrontId: kotlin.String? = null,
 
     @Json(name = "hashtags")
     val hashtags: kotlin.collections.List<kotlin.String>? = null,

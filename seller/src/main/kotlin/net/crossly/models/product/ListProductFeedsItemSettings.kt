@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,6 +20,10 @@
 
 package net.crossly.models.product
 
+import net.crossly.models.product.ListProductFeedsItemSettingsImages
+import net.crossly.models.product.ListProductFeedsItemSettingsRefresh
+import net.crossly.models.product.ListProductFeedsItemSettingsShipping
+import net.crossly.models.product.ListProductFeedsItemSettingsUtm
 
 import com.squareup.moshi.Json
 
@@ -28,6 +32,17 @@ import com.squareup.moshi.Json
  *
  * @param fallbackBrand Brand to send when a listing has none. Google and Meta both want a brand; a shop's own goods are legitimately branded with the shop name.
  * @param idPrefix Prefix added to every item id, so two feeds into one catalogue cannot collide.
+ * @param fieldMap Per output column: where its value comes from (absent column = Crossly's own mapping).
+ * @param defaultGoogleCategory Google product category id sent when none can be derived from the listing's category.
+ * @param columns Generic CSV / JSON / RSS feeds: which columns, in order (absent = all).
+ * @param currency ISO 4217 currency the prices are sent in (converted at the daily rate). Absent = USD, no conversion.
+ * @param targetCountry ISO 3166-1 alpha-2 country the feed targets (shipping rows default to it).
+ * @param language BCP 47 language of the content (\"en\", \"en-GB\"); generic RSS/Atom/JSON carry it.
+ * @param shipping Flat shipping rates to state per item.
+ * @param images 
+ * @param utm 
+ * @param refresh 
+ * @param rotationGraceHours Rotation grace: how long the old URL keeps answering after a rotation, in hours (0 = dead at once).
  */
 
 data class ListProductFeedsItemSettings (
@@ -38,7 +53,48 @@ data class ListProductFeedsItemSettings (
 
     /* Prefix added to every item id, so two feeds into one catalogue cannot collide. */
     @Json(name = "idPrefix")
-    val idPrefix: kotlin.String? = null
+    val idPrefix: kotlin.String? = null,
+
+    /* Per output column: where its value comes from (absent column = Crossly's own mapping). */
+    @Json(name = "fieldMap")
+    val fieldMap: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
+
+    /* Google product category id sent when none can be derived from the listing's category. */
+    @Json(name = "defaultGoogleCategory")
+    val defaultGoogleCategory: kotlin.String? = null,
+
+    /* Generic CSV / JSON / RSS feeds: which columns, in order (absent = all). */
+    @Json(name = "columns")
+    val columns: kotlin.collections.List<kotlin.String>? = null,
+
+    /* ISO 4217 currency the prices are sent in (converted at the daily rate). Absent = USD, no conversion. */
+    @Json(name = "currency")
+    val currency: kotlin.String? = null,
+
+    /* ISO 3166-1 alpha-2 country the feed targets (shipping rows default to it). */
+    @Json(name = "targetCountry")
+    val targetCountry: kotlin.String? = null,
+
+    /* BCP 47 language of the content (\"en\", \"en-GB\"); generic RSS/Atom/JSON carry it. */
+    @Json(name = "language")
+    val language: kotlin.String? = null,
+
+    /* Flat shipping rates to state per item. */
+    @Json(name = "shipping")
+    val shipping: kotlin.collections.List<ListProductFeedsItemSettingsShipping>? = null,
+
+    @Json(name = "images")
+    val images: ListProductFeedsItemSettingsImages? = null,
+
+    @Json(name = "utm")
+    val utm: ListProductFeedsItemSettingsUtm? = null,
+
+    @Json(name = "refresh")
+    val refresh: ListProductFeedsItemSettingsRefresh? = null,
+
+    /* Rotation grace: how long the old URL keeps answering after a rotation, in hours (0 = dead at once). */
+    @Json(name = "rotationGraceHours")
+    val rotationGraceHours: java.math.BigDecimal? = null
 
 )
 

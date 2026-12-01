@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,9 +31,9 @@ import com.squareup.moshi.Json
  * @param createdAt 
  * @param expiresAt 
  * @param status 
- * @param strategy 
- * @param side 
  * @param seriesId 
+ * @param side 
+ * @param strategy 
  * @param comboKey 
  * @param legs 
  * @param qtyMilli 
@@ -58,14 +58,14 @@ data class ListVaultMarketOptionComboRfqItem (
     @Json(name = "status")
     val status: ListVaultMarketOptionComboRfqItem.Status,
 
-    @Json(name = "strategy")
-    val strategy: kotlin.String,
+    @Json(name = "seriesId")
+    val seriesId: kotlin.String,
 
     @Json(name = "side")
     val side: ListVaultMarketOptionComboRfqItem.Side,
 
-    @Json(name = "seriesId")
-    val seriesId: kotlin.String,
+    @Json(name = "strategy")
+    val strategy: kotlin.String,
 
     @Json(name = "comboKey")
     val comboKey: kotlin.String,
@@ -96,12 +96,12 @@ data class ListVaultMarketOptionComboRfqItem (
     /**
      * 
      *
-     * Values: CANCELLED,OPEN,EXPIRED,FILLED
+     * Values: EXPIRED,CANCELLED,OPEN,FILLED
      */
     enum class Status(val value: kotlin.String) {
+        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
-        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "filled") FILLED("filled");
     }
     /**

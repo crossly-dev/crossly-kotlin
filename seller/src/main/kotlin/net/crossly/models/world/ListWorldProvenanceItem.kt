@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -62,16 +62,16 @@ data class ListWorldProvenanceItem (
     /**
      * 
      *
-     * Values: WINDOW,AUCTION,ROOM,AGENT,STALL,WORN,DROP,SPACE
+     * Values: WINDOW,DROP,AUCTION,ROOM,AGENT,STALL,WORN,SPACE
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "window") WINDOW("window"),
+        @Json(name = "drop") DROP("drop"),
         @Json(name = "auction") AUCTION("auction"),
         @Json(name = "room") ROOM("room"),
         @Json(name = "agent") AGENT("agent"),
         @Json(name = "stall") STALL("stall"),
         @Json(name = "worn") WORN("worn"),
-        @Json(name = "drop") DROP("drop"),
         @Json(name = "space") SPACE("space");
     }
 }

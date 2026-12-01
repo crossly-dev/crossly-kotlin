@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,11 +22,18 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.grading.CreateGradingRunReserveRequest
+import net.crossly.models.grading.CreateGradingSubmissionShippedRequest
+import net.crossly.models.grading.CreateGradingVerifyCertRequest
 import net.crossly.models.grading.CreateGradingVerifyCertResponse
+import net.crossly.models.vault.CreateVaultMarketGradingOrderPayConfirmRequest
+import net.crossly.models.vault.CreateVaultMarketGradingOrderPayRequest
 import net.crossly.models.vault.CreateVaultMarketGradingOrderPayResponse
+import net.crossly.models.vault.CreateVaultMarketGradingOrderRequest
 import net.crossly.models.vault.CreateVaultMarketGradingOrderResponse
 import net.crossly.models.common.Error
 import net.crossly.models.grading.GetGradingPriceBookResponse
+import net.crossly.models.grading.GetGradingSettingResponse
 import net.crossly.models.grading.GetGradingWorthResponse
 import net.crossly.models.vault.GetVaultMarketGradingOrderResponse
 import net.crossly.models.common.IdResponse
@@ -37,6 +44,7 @@ import net.crossly.models.vault.ListVaultMarketGradingCandidatesResponse
 import net.crossly.models.vault.ListVaultMarketGradingOrdersResponse
 import net.crossly.models.common.OkResponse
 import net.crossly.models.common.StatusResponse
+import net.crossly.models.grading.UpdateGradingSettingRequest
 
 import com.squareup.moshi.Json
 
@@ -65,6 +73,7 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
     * 
     * @param id  
+    * @param createGradingRunReserveRequest  (optional)
     * @return IdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -74,8 +83,8 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createGradingRunReserve(id: kotlin.String) : IdResponse {
-        val localVarResponse = createGradingRunReserveWithHttpInfo(id = id)
+    fun createGradingRunReserve(id: kotlin.String, createGradingRunReserveRequest: CreateGradingRunReserveRequest? = null) : IdResponse {
+        val localVarResponse = createGradingRunReserveWithHttpInfo(id = id, createGradingRunReserveRequest = createGradingRunReserveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as IdResponse
@@ -96,16 +105,17 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Hold a slot in a Grading Run. Free now; charged on your saved card only if the run locks. Full-access token and Idempotency-Key required.
     * 
     * @param id  
+    * @param createGradingRunReserveRequest  (optional)
     * @return ApiResponse<IdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createGradingRunReserveWithHttpInfo(id: kotlin.String) : ApiResponse<IdResponse?> {
-        val localVariableConfig = createGradingRunReserveRequestConfig(id = id)
+    fun createGradingRunReserveWithHttpInfo(id: kotlin.String, createGradingRunReserveRequest: CreateGradingRunReserveRequest? = null) : ApiResponse<IdResponse?> {
+        val localVariableConfig = createGradingRunReserveRequestConfig(id = id, createGradingRunReserveRequest = createGradingRunReserveRequest)
 
-        return request<Unit, IdResponse>(
+        return request<CreateGradingRunReserveRequest, IdResponse>(
             localVariableConfig
         )
     }
@@ -114,12 +124,14 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation createGradingRunReserve
     *
     * @param id  
+    * @param createGradingRunReserveRequest  (optional)
     * @return RequestConfig
     */
-    fun createGradingRunReserveRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createGradingRunReserveRequestConfig(id: kotlin.String, createGradingRunReserveRequest: CreateGradingRunReserveRequest? = null) : RequestConfig<CreateGradingRunReserveRequest> {
+        val localVariableBody = createGradingRunReserveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -205,6 +217,7 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Say you mailed a charged card to the hub, with optional tracking.
     * 
     * @param id  
+    * @param createGradingSubmissionShippedRequest  (optional)
     * @return OkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -214,8 +227,8 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createGradingSubmissionShipped(id: kotlin.String) : OkResponse {
-        val localVarResponse = createGradingSubmissionShippedWithHttpInfo(id = id)
+    fun createGradingSubmissionShipped(id: kotlin.String, createGradingSubmissionShippedRequest: CreateGradingSubmissionShippedRequest? = null) : OkResponse {
+        val localVarResponse = createGradingSubmissionShippedWithHttpInfo(id = id, createGradingSubmissionShippedRequest = createGradingSubmissionShippedRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
@@ -236,16 +249,17 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Say you mailed a charged card to the hub, with optional tracking.
     * 
     * @param id  
+    * @param createGradingSubmissionShippedRequest  (optional)
     * @return ApiResponse<OkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createGradingSubmissionShippedWithHttpInfo(id: kotlin.String) : ApiResponse<OkResponse?> {
-        val localVariableConfig = createGradingSubmissionShippedRequestConfig(id = id)
+    fun createGradingSubmissionShippedWithHttpInfo(id: kotlin.String, createGradingSubmissionShippedRequest: CreateGradingSubmissionShippedRequest? = null) : ApiResponse<OkResponse?> {
+        val localVariableConfig = createGradingSubmissionShippedRequestConfig(id = id, createGradingSubmissionShippedRequest = createGradingSubmissionShippedRequest)
 
-        return request<Unit, OkResponse>(
+        return request<CreateGradingSubmissionShippedRequest, OkResponse>(
             localVariableConfig
         )
     }
@@ -254,12 +268,14 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation createGradingSubmissionShipped
     *
     * @param id  
+    * @param createGradingSubmissionShippedRequest  (optional)
     * @return RequestConfig
     */
-    fun createGradingSubmissionShippedRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createGradingSubmissionShippedRequestConfig(id: kotlin.String, createGradingSubmissionShippedRequest: CreateGradingSubmissionShippedRequest? = null) : RequestConfig<CreateGradingSubmissionShippedRequest> {
+        val localVariableBody = createGradingSubmissionShippedRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -274,6 +290,7 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Look a cert number up with its grader. found&#x3D;false when the grader has no record.
     * 
+    * @param createGradingVerifyCertRequest  (optional)
     * @return CreateGradingVerifyCertResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -283,8 +300,8 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createGradingVerifyCert() : CreateGradingVerifyCertResponse {
-        val localVarResponse = createGradingVerifyCertWithHttpInfo()
+    fun createGradingVerifyCert(createGradingVerifyCertRequest: CreateGradingVerifyCertRequest? = null) : CreateGradingVerifyCertResponse {
+        val localVarResponse = createGradingVerifyCertWithHttpInfo(createGradingVerifyCertRequest = createGradingVerifyCertRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateGradingVerifyCertResponse
@@ -304,16 +321,17 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Look a cert number up with its grader. found&#x3D;false when the grader has no record.
     * 
+    * @param createGradingVerifyCertRequest  (optional)
     * @return ApiResponse<CreateGradingVerifyCertResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createGradingVerifyCertWithHttpInfo() : ApiResponse<CreateGradingVerifyCertResponse?> {
-        val localVariableConfig = createGradingVerifyCertRequestConfig()
+    fun createGradingVerifyCertWithHttpInfo(createGradingVerifyCertRequest: CreateGradingVerifyCertRequest? = null) : ApiResponse<CreateGradingVerifyCertResponse?> {
+        val localVariableConfig = createGradingVerifyCertRequestConfig(createGradingVerifyCertRequest = createGradingVerifyCertRequest)
 
-        return request<Unit, CreateGradingVerifyCertResponse>(
+        return request<CreateGradingVerifyCertRequest, CreateGradingVerifyCertResponse>(
             localVariableConfig
         )
     }
@@ -321,12 +339,14 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createGradingVerifyCert
     *
+    * @param createGradingVerifyCertRequest  (optional)
     * @return RequestConfig
     */
-    fun createGradingVerifyCertRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createGradingVerifyCertRequestConfig(createGradingVerifyCertRequest: CreateGradingVerifyCertRequest? = null) : RequestConfig<CreateGradingVerifyCertRequest> {
+        val localVariableBody = createGradingVerifyCertRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -341,6 +361,7 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
     * 
+    * @param createVaultMarketGradingOrderRequest  (optional)
     * @return CreateVaultMarketGradingOrderResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -350,8 +371,8 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketGradingOrder() : CreateVaultMarketGradingOrderResponse {
-        val localVarResponse = createVaultMarketGradingOrderWithHttpInfo()
+    fun createVaultMarketGradingOrder(createVaultMarketGradingOrderRequest: CreateVaultMarketGradingOrderRequest? = null) : CreateVaultMarketGradingOrderResponse {
+        val localVarResponse = createVaultMarketGradingOrderWithHttpInfo(createVaultMarketGradingOrderRequest = createVaultMarketGradingOrderRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketGradingOrderResponse
@@ -371,16 +392,17 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
     * 
+    * @param createVaultMarketGradingOrderRequest  (optional)
     * @return ApiResponse<CreateVaultMarketGradingOrderResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketGradingOrderWithHttpInfo() : ApiResponse<CreateVaultMarketGradingOrderResponse?> {
-        val localVariableConfig = createVaultMarketGradingOrderRequestConfig()
+    fun createVaultMarketGradingOrderWithHttpInfo(createVaultMarketGradingOrderRequest: CreateVaultMarketGradingOrderRequest? = null) : ApiResponse<CreateVaultMarketGradingOrderResponse?> {
+        val localVariableConfig = createVaultMarketGradingOrderRequestConfig(createVaultMarketGradingOrderRequest = createVaultMarketGradingOrderRequest)
 
-        return request<Unit, CreateVaultMarketGradingOrderResponse>(
+        return request<CreateVaultMarketGradingOrderRequest, CreateVaultMarketGradingOrderResponse>(
             localVariableConfig
         )
     }
@@ -388,12 +410,14 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createVaultMarketGradingOrder
     *
+    * @param createVaultMarketGradingOrderRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketGradingOrderRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketGradingOrderRequestConfig(createVaultMarketGradingOrderRequest: CreateVaultMarketGradingOrderRequest? = null) : RequestConfig<CreateVaultMarketGradingOrderRequest> {
+        val localVariableBody = createVaultMarketGradingOrderRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -479,6 +503,7 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
     * 
     * @param id  
+    * @param createVaultMarketGradingOrderPayRequest  (optional)
     * @return CreateVaultMarketGradingOrderPayResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -488,8 +513,8 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketGradingOrderPay(id: kotlin.String) : CreateVaultMarketGradingOrderPayResponse {
-        val localVarResponse = createVaultMarketGradingOrderPayWithHttpInfo(id = id)
+    fun createVaultMarketGradingOrderPay(id: kotlin.String, createVaultMarketGradingOrderPayRequest: CreateVaultMarketGradingOrderPayRequest? = null) : CreateVaultMarketGradingOrderPayResponse {
+        val localVarResponse = createVaultMarketGradingOrderPayWithHttpInfo(id = id, createVaultMarketGradingOrderPayRequest = createVaultMarketGradingOrderPayRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketGradingOrderPayResponse
@@ -510,16 +535,17 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
     * 
     * @param id  
+    * @param createVaultMarketGradingOrderPayRequest  (optional)
     * @return ApiResponse<CreateVaultMarketGradingOrderPayResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketGradingOrderPayWithHttpInfo(id: kotlin.String) : ApiResponse<CreateVaultMarketGradingOrderPayResponse?> {
-        val localVariableConfig = createVaultMarketGradingOrderPayRequestConfig(id = id)
+    fun createVaultMarketGradingOrderPayWithHttpInfo(id: kotlin.String, createVaultMarketGradingOrderPayRequest: CreateVaultMarketGradingOrderPayRequest? = null) : ApiResponse<CreateVaultMarketGradingOrderPayResponse?> {
+        val localVariableConfig = createVaultMarketGradingOrderPayRequestConfig(id = id, createVaultMarketGradingOrderPayRequest = createVaultMarketGradingOrderPayRequest)
 
-        return request<Unit, CreateVaultMarketGradingOrderPayResponse>(
+        return request<CreateVaultMarketGradingOrderPayRequest, CreateVaultMarketGradingOrderPayResponse>(
             localVariableConfig
         )
     }
@@ -528,12 +554,14 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation createVaultMarketGradingOrderPay
     *
     * @param id  
+    * @param createVaultMarketGradingOrderPayRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketGradingOrderPayRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketGradingOrderPayRequestConfig(id: kotlin.String, createVaultMarketGradingOrderPayRequest: CreateVaultMarketGradingOrderPayRequest? = null) : RequestConfig<CreateVaultMarketGradingOrderPayRequest> {
+        val localVariableBody = createVaultMarketGradingOrderPayRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -549,6 +577,7 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
     * 
     * @param id  
+    * @param createVaultMarketGradingOrderPayConfirmRequest  (optional)
     * @return StatusResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -558,8 +587,8 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketGradingOrderPayConfirm(id: kotlin.String) : StatusResponse {
-        val localVarResponse = createVaultMarketGradingOrderPayConfirmWithHttpInfo(id = id)
+    fun createVaultMarketGradingOrderPayConfirm(id: kotlin.String, createVaultMarketGradingOrderPayConfirmRequest: CreateVaultMarketGradingOrderPayConfirmRequest? = null) : StatusResponse {
+        val localVarResponse = createVaultMarketGradingOrderPayConfirmWithHttpInfo(id = id, createVaultMarketGradingOrderPayConfirmRequest = createVaultMarketGradingOrderPayConfirmRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as StatusResponse
@@ -580,16 +609,17 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
     * 
     * @param id  
+    * @param createVaultMarketGradingOrderPayConfirmRequest  (optional)
     * @return ApiResponse<StatusResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketGradingOrderPayConfirmWithHttpInfo(id: kotlin.String) : ApiResponse<StatusResponse?> {
-        val localVariableConfig = createVaultMarketGradingOrderPayConfirmRequestConfig(id = id)
+    fun createVaultMarketGradingOrderPayConfirmWithHttpInfo(id: kotlin.String, createVaultMarketGradingOrderPayConfirmRequest: CreateVaultMarketGradingOrderPayConfirmRequest? = null) : ApiResponse<StatusResponse?> {
+        val localVariableConfig = createVaultMarketGradingOrderPayConfirmRequestConfig(id = id, createVaultMarketGradingOrderPayConfirmRequest = createVaultMarketGradingOrderPayConfirmRequest)
 
-        return request<Unit, StatusResponse>(
+        return request<CreateVaultMarketGradingOrderPayConfirmRequest, StatusResponse>(
             localVariableConfig
         )
     }
@@ -598,12 +628,14 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation createVaultMarketGradingOrderPayConfirm
     *
     * @param id  
+    * @param createVaultMarketGradingOrderPayConfirmRequest  (optional)
     * @return RequestConfig
     */
-    fun createVaultMarketGradingOrderPayConfirmRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createVaultMarketGradingOrderPayConfirmRequestConfig(id: kotlin.String, createVaultMarketGradingOrderPayConfirmRequest: CreateVaultMarketGradingOrderPayConfirmRequest? = null) : RequestConfig<CreateVaultMarketGradingOrderPayConfirmRequest> {
+        val localVariableBody = createVaultMarketGradingOrderPayConfirmRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -676,6 +708,73 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/grading/price-book",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your grading defaults: defaultGrader (null &#x3D; ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+    * 
+    * @return GetGradingSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getGradingSetting() : GetGradingSettingResponse {
+        val localVarResponse = getGradingSettingWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetGradingSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your grading defaults: defaultGrader (null &#x3D; ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
+    * 
+    * @return ApiResponse<GetGradingSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getGradingSettingWithHttpInfo() : ApiResponse<GetGradingSettingResponse?> {
+        val localVariableConfig = getGradingSettingRequestConfig()
+
+        return request<Unit, GetGradingSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getGradingSetting
+    *
+    * @return RequestConfig
+    */
+    fun getGradingSettingRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/grading/settings",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -980,7 +1079,7 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listGradingSubmissions(active: Active_listGradingSubmissions?) : ListGradingSubmissionsResponse {
+    fun listGradingSubmissions(active: Active_listGradingSubmissions? = null) : ListGradingSubmissionsResponse {
         val localVarResponse = listGradingSubmissionsWithHttpInfo(active = active)
 
         return when (localVarResponse.responseType) {
@@ -1008,7 +1107,7 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listGradingSubmissionsWithHttpInfo(active: Active_listGradingSubmissions?) : ApiResponse<ListGradingSubmissionsResponse?> {
+    fun listGradingSubmissionsWithHttpInfo(active: Active_listGradingSubmissions? = null) : ApiResponse<ListGradingSubmissionsResponse?> {
         val localVariableConfig = listGradingSubmissionsRequestConfig(active = active)
 
         return request<Unit, ListGradingSubmissionsResponse>(
@@ -1022,7 +1121,7 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * @param active Only cards that have not finished. (optional)
     * @return RequestConfig
     */
-    fun listGradingSubmissionsRequestConfig(active: Active_listGradingSubmissions?) : RequestConfig<Unit> {
+    fun listGradingSubmissionsRequestConfig(active: Active_listGradingSubmissions? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1045,6 +1144,7 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
     * 
+    * @param q  (optional)
     * @return ListVaultMarketGradingCandidatesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1054,8 +1154,8 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listVaultMarketGradingCandidates() : ListVaultMarketGradingCandidatesResponse {
-        val localVarResponse = listVaultMarketGradingCandidatesWithHttpInfo()
+    fun listVaultMarketGradingCandidates(q: kotlin.String? = null) : ListVaultMarketGradingCandidatesResponse {
+        val localVarResponse = listVaultMarketGradingCandidatesWithHttpInfo(q = q)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketGradingCandidatesResponse
@@ -1075,14 +1175,15 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
     * 
+    * @param q  (optional)
     * @return ApiResponse<ListVaultMarketGradingCandidatesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listVaultMarketGradingCandidatesWithHttpInfo() : ApiResponse<ListVaultMarketGradingCandidatesResponse?> {
-        val localVariableConfig = listVaultMarketGradingCandidatesRequestConfig()
+    fun listVaultMarketGradingCandidatesWithHttpInfo(q: kotlin.String? = null) : ApiResponse<ListVaultMarketGradingCandidatesResponse?> {
+        val localVariableConfig = listVaultMarketGradingCandidatesRequestConfig(q = q)
 
         return request<Unit, ListVaultMarketGradingCandidatesResponse>(
             localVariableConfig
@@ -1092,11 +1193,17 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation listVaultMarketGradingCandidates
     *
+    * @param q  (optional)
     * @return RequestConfig
     */
-    fun listVaultMarketGradingCandidatesRequestConfig() : RequestConfig<Unit> {
+    fun listVaultMarketGradingCandidatesRequestConfig(q: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1110,8 +1217,43 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listVaultMarketGradingOrders(val value: kotlin.String) {
+         @Json(name = "draft") DRAFT("draft"),
+         @Json(name = "grading") GRADING("grading"),
+         @Json(name = "cancelled") CANCELLED("cancelled"),
+         @Json(name = "paid") PAID("paid"),
+         @Json(name = "received") RECEIVED("received"),
+         @Json(name = "graded") GRADED("graded"),
+         @Json(name = "returned") RETURNED("returned"),
+         @Json(name = "shipped_to_grader") SHIPPED_TO_GRADER("shipped_to_grader"),
+         ;
+     }
+
+    /**
+     * enum for parameter active
+     */
+     enum class Active_listVaultMarketGradingOrders(val value: kotlin.String) {
+         @Json(name = "0") _0("0"),
+         @Json(name = "1") _1("1"),
+         @Json(name = "true") TRUE("true"),
+         @Json(name = "false") FALSE("false"),
+         ;
+     }
+
+    /**
     * Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
     * 
+    * @param status  (optional)
+    * @param active  (optional)
+    * @param grader  (optional)
+    * @param tier  (optional)
+    * @param q  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return ListVaultMarketGradingOrdersResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1121,8 +1263,8 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listVaultMarketGradingOrders() : ListVaultMarketGradingOrdersResponse {
-        val localVarResponse = listVaultMarketGradingOrdersWithHttpInfo()
+    fun listVaultMarketGradingOrders(status: Status_listVaultMarketGradingOrders? = null, active: Active_listVaultMarketGradingOrders? = null, grader: kotlin.String? = null, tier: kotlin.String? = null, q: kotlin.String? = null, from: kotlin.String? = null, to: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ListVaultMarketGradingOrdersResponse {
+        val localVarResponse = listVaultMarketGradingOrdersWithHttpInfo(status = status, active = active, grader = grader, tier = tier, q = q, from = from, to = to, limit = limit, offset = offset)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListVaultMarketGradingOrdersResponse
@@ -1142,14 +1284,23 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
     * 
+    * @param status  (optional)
+    * @param active  (optional)
+    * @param grader  (optional)
+    * @param tier  (optional)
+    * @param q  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return ApiResponse<ListVaultMarketGradingOrdersResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listVaultMarketGradingOrdersWithHttpInfo() : ApiResponse<ListVaultMarketGradingOrdersResponse?> {
-        val localVariableConfig = listVaultMarketGradingOrdersRequestConfig()
+    fun listVaultMarketGradingOrdersWithHttpInfo(status: Status_listVaultMarketGradingOrders? = null, active: Active_listVaultMarketGradingOrders? = null, grader: kotlin.String? = null, tier: kotlin.String? = null, q: kotlin.String? = null, from: kotlin.String? = null, to: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : ApiResponse<ListVaultMarketGradingOrdersResponse?> {
+        val localVariableConfig = listVaultMarketGradingOrdersRequestConfig(status = status, active = active, grader = grader, tier = tier, q = q, from = from, to = to, limit = limit, offset = offset)
 
         return request<Unit, ListVaultMarketGradingOrdersResponse>(
             localVariableConfig
@@ -1159,17 +1310,126 @@ class GradingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation listVaultMarketGradingOrders
     *
+    * @param status  (optional)
+    * @param active  (optional)
+    * @param grader  (optional)
+    * @param tier  (optional)
+    * @param q  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param limit  (optional)
+    * @param offset  (optional)
     * @return RequestConfig
     */
-    fun listVaultMarketGradingOrdersRequestConfig() : RequestConfig<Unit> {
+    fun listVaultMarketGradingOrdersRequestConfig(status: Status_listVaultMarketGradingOrders? = null, active: Active_listVaultMarketGradingOrders? = null, grader: kotlin.String? = null, tier: kotlin.String? = null, q: kotlin.String? = null, from: kotlin.String? = null, to: kotlin.String? = null, limit: java.math.BigDecimal? = null, offset: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (active != null) {
+                    put("active", listOf(active.toString()))
+                }
+                if (grader != null) {
+                    put("grader", listOf(grader.toString()))
+                }
+                if (tier != null) {
+                    put("tier", listOf(tier.toString()))
+                }
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+                if (to != null) {
+                    put("to", listOf(to.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (offset != null) {
+                    put("offset", listOf(offset.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/vault-markets/grading/orders",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \&quot;return\&quot; is saved as vault). Logged to Activity. Returns the saved defaults.
+    * 
+    * @param updateGradingSettingRequest  (optional)
+    * @return GetGradingSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateGradingSetting(updateGradingSettingRequest: UpdateGradingSettingRequest? = null) : GetGradingSettingResponse {
+        val localVarResponse = updateGradingSettingWithHttpInfo(updateGradingSettingRequest = updateGradingSettingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetGradingSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \&quot;return\&quot; is saved as vault). Logged to Activity. Returns the saved defaults.
+    * 
+    * @param updateGradingSettingRequest  (optional)
+    * @return ApiResponse<GetGradingSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateGradingSettingWithHttpInfo(updateGradingSettingRequest: UpdateGradingSettingRequest? = null) : ApiResponse<GetGradingSettingResponse?> {
+        val localVariableConfig = updateGradingSettingRequestConfig(updateGradingSettingRequest = updateGradingSettingRequest)
+
+        return request<UpdateGradingSettingRequest, GetGradingSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateGradingSetting
+    *
+    * @param updateGradingSettingRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateGradingSettingRequestConfig(updateGradingSettingRequest: UpdateGradingSettingRequest? = null) : RequestConfig<UpdateGradingSettingRequest> {
+        val localVariableBody = updateGradingSettingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/grading/settings",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

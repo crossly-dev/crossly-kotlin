@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -25,9 +25,12 @@ import java.io.IOException
 import net.crossly.models.world.CreateWorldCollaborationAcceptResponse
 import net.crossly.models.world.CreateWorldCollaborationDeclineResponse
 import net.crossly.models.world.CreateWorldExperienceActivityRevertResponse
+import net.crossly.models.world.CreateWorldExperienceCollaboratorRequest
 import net.crossly.models.world.CreateWorldExperienceCollaboratorResponse
+import net.crossly.models.world.CreateWorldExperiencePlaceCollabOpRequest
 import net.crossly.models.world.CreateWorldExperiencePlaceCollabOpResponse
 import net.crossly.models.world.CreateWorldExperiencePlaceCollabSaveResponse
+import net.crossly.models.world.CreateWorldExperiencePlaceCollabScriptCommitRequest
 import net.crossly.models.world.CreateWorldExperiencePlaceCollabScriptCommitResponse
 import net.crossly.models.spatial.DeleteSpatialSceneGrantResponse
 import net.crossly.models.world.DeleteWorldExperiencePlaceCollabScriptResponse
@@ -39,7 +42,10 @@ import net.crossly.models.world.GetWorldExperienceTeamResponse
 import net.crossly.models.world.ListWorldCollaborationsResponse
 import net.crossly.models.world.ListWorldExperienceActivityResponse
 import net.crossly.models.world.ListWorldExperiencePlaceCollabScriptsResponse
+import net.crossly.models.world.UpdateWorldExperienceCollaboratorRequest
 import net.crossly.models.world.UpdateWorldExperiencePlaceCollabScriptResponse
+import net.crossly.models.world.UpdateWorldExperienceSplitRequest
+import net.crossly.models.world.UpdateWorldInteractiveDesignDraftRequest
 
 import com.squareup.moshi.Json
 
@@ -281,6 +287,7 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Invite a Crossly handle with a role. Owner or admin; only the owner makes admins. Counts against the owner&#39;s plan cap.
     * 
     * @param experienceId  
+    * @param createWorldExperienceCollaboratorRequest  (optional)
     * @return CreateWorldExperienceCollaboratorResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -290,8 +297,8 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceCollaborator(experienceId: kotlin.String) : CreateWorldExperienceCollaboratorResponse {
-        val localVarResponse = createWorldExperienceCollaboratorWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceCollaborator(experienceId: kotlin.String, createWorldExperienceCollaboratorRequest: CreateWorldExperienceCollaboratorRequest? = null) : CreateWorldExperienceCollaboratorResponse {
+        val localVarResponse = createWorldExperienceCollaboratorWithHttpInfo(experienceId = experienceId, createWorldExperienceCollaboratorRequest = createWorldExperienceCollaboratorRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperienceCollaboratorResponse
@@ -312,16 +319,17 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Invite a Crossly handle with a role. Owner or admin; only the owner makes admins. Counts against the owner&#39;s plan cap.
     * 
     * @param experienceId  
+    * @param createWorldExperienceCollaboratorRequest  (optional)
     * @return ApiResponse<CreateWorldExperienceCollaboratorResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceCollaboratorWithHttpInfo(experienceId: kotlin.String) : ApiResponse<CreateWorldExperienceCollaboratorResponse?> {
-        val localVariableConfig = createWorldExperienceCollaboratorRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceCollaboratorWithHttpInfo(experienceId: kotlin.String, createWorldExperienceCollaboratorRequest: CreateWorldExperienceCollaboratorRequest? = null) : ApiResponse<CreateWorldExperienceCollaboratorResponse?> {
+        val localVariableConfig = createWorldExperienceCollaboratorRequestConfig(experienceId = experienceId, createWorldExperienceCollaboratorRequest = createWorldExperienceCollaboratorRequest)
 
-        return request<Unit, CreateWorldExperienceCollaboratorResponse>(
+        return request<CreateWorldExperienceCollaboratorRequest, CreateWorldExperienceCollaboratorResponse>(
             localVariableConfig
         )
     }
@@ -330,12 +338,14 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createWorldExperienceCollaborator
     *
     * @param experienceId  
+    * @param createWorldExperienceCollaboratorRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceCollaboratorRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceCollaboratorRequestConfig(experienceId: kotlin.String, createWorldExperienceCollaboratorRequest: CreateWorldExperienceCollaboratorRequest? = null) : RequestConfig<CreateWorldExperienceCollaboratorRequest> {
+        val localVariableBody = createWorldExperienceCollaboratorRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -352,6 +362,7 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * 
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlaceCollabOpRequest  (optional)
     * @return CreateWorldExperiencePlaceCollabOpResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -361,8 +372,8 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperiencePlaceCollabOp(experienceId: kotlin.String, placeId: kotlin.String) : CreateWorldExperiencePlaceCollabOpResponse {
-        val localVarResponse = createWorldExperiencePlaceCollabOpWithHttpInfo(experienceId = experienceId, placeId = placeId)
+    fun createWorldExperiencePlaceCollabOp(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlaceCollabOpRequest: CreateWorldExperiencePlaceCollabOpRequest? = null) : CreateWorldExperiencePlaceCollabOpResponse {
+        val localVarResponse = createWorldExperiencePlaceCollabOpWithHttpInfo(experienceId = experienceId, placeId = placeId, createWorldExperiencePlaceCollabOpRequest = createWorldExperiencePlaceCollabOpRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperiencePlaceCollabOpResponse
@@ -384,16 +395,17 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * 
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlaceCollabOpRequest  (optional)
     * @return ApiResponse<CreateWorldExperiencePlaceCollabOpResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperiencePlaceCollabOpWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String) : ApiResponse<CreateWorldExperiencePlaceCollabOpResponse?> {
-        val localVariableConfig = createWorldExperiencePlaceCollabOpRequestConfig(experienceId = experienceId, placeId = placeId)
+    fun createWorldExperiencePlaceCollabOpWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlaceCollabOpRequest: CreateWorldExperiencePlaceCollabOpRequest? = null) : ApiResponse<CreateWorldExperiencePlaceCollabOpResponse?> {
+        val localVariableConfig = createWorldExperiencePlaceCollabOpRequestConfig(experienceId = experienceId, placeId = placeId, createWorldExperiencePlaceCollabOpRequest = createWorldExperiencePlaceCollabOpRequest)
 
-        return request<Unit, CreateWorldExperiencePlaceCollabOpResponse>(
+        return request<CreateWorldExperiencePlaceCollabOpRequest, CreateWorldExperiencePlaceCollabOpResponse>(
             localVariableConfig
         )
     }
@@ -403,12 +415,14 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     *
     * @param experienceId  
     * @param placeId  
+    * @param createWorldExperiencePlaceCollabOpRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperiencePlaceCollabOpRequestConfig(experienceId: kotlin.String, placeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperiencePlaceCollabOpRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, createWorldExperiencePlaceCollabOpRequest: CreateWorldExperiencePlaceCollabOpRequest? = null) : RequestConfig<CreateWorldExperiencePlaceCollabOpRequest> {
+        val localVariableBody = createWorldExperiencePlaceCollabOpRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -499,6 +513,7 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @param experienceId  
     * @param placeId  
     * @param nodeId  
+    * @param createWorldExperiencePlaceCollabScriptCommitRequest  (optional)
     * @return CreateWorldExperiencePlaceCollabScriptCommitResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -508,8 +523,8 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperiencePlaceCollabScriptCommit(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String) : CreateWorldExperiencePlaceCollabScriptCommitResponse {
-        val localVarResponse = createWorldExperiencePlaceCollabScriptCommitWithHttpInfo(experienceId = experienceId, placeId = placeId, nodeId = nodeId)
+    fun createWorldExperiencePlaceCollabScriptCommit(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String, createWorldExperiencePlaceCollabScriptCommitRequest: CreateWorldExperiencePlaceCollabScriptCommitRequest? = null) : CreateWorldExperiencePlaceCollabScriptCommitResponse {
+        val localVarResponse = createWorldExperiencePlaceCollabScriptCommitWithHttpInfo(experienceId = experienceId, placeId = placeId, nodeId = nodeId, createWorldExperiencePlaceCollabScriptCommitRequest = createWorldExperiencePlaceCollabScriptCommitRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperiencePlaceCollabScriptCommitResponse
@@ -532,16 +547,17 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @param experienceId  
     * @param placeId  
     * @param nodeId  
+    * @param createWorldExperiencePlaceCollabScriptCommitRequest  (optional)
     * @return ApiResponse<CreateWorldExperiencePlaceCollabScriptCommitResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperiencePlaceCollabScriptCommitWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String) : ApiResponse<CreateWorldExperiencePlaceCollabScriptCommitResponse?> {
-        val localVariableConfig = createWorldExperiencePlaceCollabScriptCommitRequestConfig(experienceId = experienceId, placeId = placeId, nodeId = nodeId)
+    fun createWorldExperiencePlaceCollabScriptCommitWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String, createWorldExperiencePlaceCollabScriptCommitRequest: CreateWorldExperiencePlaceCollabScriptCommitRequest? = null) : ApiResponse<CreateWorldExperiencePlaceCollabScriptCommitResponse?> {
+        val localVariableConfig = createWorldExperiencePlaceCollabScriptCommitRequestConfig(experienceId = experienceId, placeId = placeId, nodeId = nodeId, createWorldExperiencePlaceCollabScriptCommitRequest = createWorldExperiencePlaceCollabScriptCommitRequest)
 
-        return request<Unit, CreateWorldExperiencePlaceCollabScriptCommitResponse>(
+        return request<CreateWorldExperiencePlaceCollabScriptCommitRequest, CreateWorldExperiencePlaceCollabScriptCommitResponse>(
             localVariableConfig
         )
     }
@@ -552,12 +568,14 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @param experienceId  
     * @param placeId  
     * @param nodeId  
+    * @param createWorldExperiencePlaceCollabScriptCommitRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperiencePlaceCollabScriptCommitRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperiencePlaceCollabScriptCommitRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String, createWorldExperiencePlaceCollabScriptCommitRequest: CreateWorldExperiencePlaceCollabScriptCommitRequest? = null) : RequestConfig<CreateWorldExperiencePlaceCollabScriptCommitRequest> {
+        val localVariableBody = createWorldExperiencePlaceCollabScriptCommitRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -796,6 +814,7 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * 
     * @param experienceId  
     * @param placeId  
+    * @param since  
     * @return GetWorldExperiencePlaceCollabOpResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -805,8 +824,8 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWorldExperiencePlaceCollabOp(experienceId: kotlin.String, placeId: kotlin.String) : GetWorldExperiencePlaceCollabOpResponse {
-        val localVarResponse = getWorldExperiencePlaceCollabOpWithHttpInfo(experienceId = experienceId, placeId = placeId)
+    fun getWorldExperiencePlaceCollabOp(experienceId: kotlin.String, placeId: kotlin.String, since: java.math.BigDecimal) : GetWorldExperiencePlaceCollabOpResponse {
+        val localVarResponse = getWorldExperiencePlaceCollabOpWithHttpInfo(experienceId = experienceId, placeId = placeId, since = since)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldExperiencePlaceCollabOpResponse
@@ -828,14 +847,15 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * 
     * @param experienceId  
     * @param placeId  
+    * @param since  
     * @return ApiResponse<GetWorldExperiencePlaceCollabOpResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWorldExperiencePlaceCollabOpWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String) : ApiResponse<GetWorldExperiencePlaceCollabOpResponse?> {
-        val localVariableConfig = getWorldExperiencePlaceCollabOpRequestConfig(experienceId = experienceId, placeId = placeId)
+    fun getWorldExperiencePlaceCollabOpWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, since: java.math.BigDecimal) : ApiResponse<GetWorldExperiencePlaceCollabOpResponse?> {
+        val localVariableConfig = getWorldExperiencePlaceCollabOpRequestConfig(experienceId = experienceId, placeId = placeId, since = since)
 
         return request<Unit, GetWorldExperiencePlaceCollabOpResponse>(
             localVariableConfig
@@ -847,11 +867,15 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     *
     * @param experienceId  
     * @param placeId  
+    * @param since  
     * @return RequestConfig
     */
-    fun getWorldExperiencePlaceCollabOpRequestConfig(experienceId: kotlin.String, placeId: kotlin.String) : RequestConfig<Unit> {
+    fun getWorldExperiencePlaceCollabOpRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, since: java.math.BigDecimal) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("since", listOf(since.toString()))
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1075,6 +1099,9 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Activity history, newest first: who changed what, when, from where (studio, api, mcp, cli); instance changes are revertible.
     * 
     * @param experienceId  
+    * @param cursor  (optional)
+    * @param limit  (optional)
+    * @param placeId  (optional)
     * @return ListWorldExperienceActivityResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1084,8 +1111,8 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldExperienceActivity(experienceId: kotlin.String) : ListWorldExperienceActivityResponse {
-        val localVarResponse = listWorldExperienceActivityWithHttpInfo(experienceId = experienceId)
+    fun listWorldExperienceActivity(experienceId: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null, placeId: kotlin.String? = null) : ListWorldExperienceActivityResponse {
+        val localVarResponse = listWorldExperienceActivityWithHttpInfo(experienceId = experienceId, cursor = cursor, limit = limit, placeId = placeId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldExperienceActivityResponse
@@ -1106,14 +1133,17 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Activity history, newest first: who changed what, when, from where (studio, api, mcp, cli); instance changes are revertible.
     * 
     * @param experienceId  
+    * @param cursor  (optional)
+    * @param limit  (optional)
+    * @param placeId  (optional)
     * @return ApiResponse<ListWorldExperienceActivityResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldExperienceActivityWithHttpInfo(experienceId: kotlin.String) : ApiResponse<ListWorldExperienceActivityResponse?> {
-        val localVariableConfig = listWorldExperienceActivityRequestConfig(experienceId = experienceId)
+    fun listWorldExperienceActivityWithHttpInfo(experienceId: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null, placeId: kotlin.String? = null) : ApiResponse<ListWorldExperienceActivityResponse?> {
+        val localVariableConfig = listWorldExperienceActivityRequestConfig(experienceId = experienceId, cursor = cursor, limit = limit, placeId = placeId)
 
         return request<Unit, ListWorldExperienceActivityResponse>(
             localVariableConfig
@@ -1124,11 +1154,25 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation listWorldExperienceActivity
     *
     * @param experienceId  
+    * @param cursor  (optional)
+    * @param limit  (optional)
+    * @param placeId  (optional)
     * @return RequestConfig
     */
-    fun listWorldExperienceActivityRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
+    fun listWorldExperienceActivityRequestConfig(experienceId: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null, placeId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (placeId != null) {
+                    put("placeId", listOf(placeId.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1219,6 +1263,7 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * 
     * @param experienceId  
     * @param userId  
+    * @param updateWorldExperienceCollaboratorRequest  (optional)
     * @return CreateWorldExperienceCollaboratorResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1228,8 +1273,8 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceCollaborator(experienceId: kotlin.String, userId: kotlin.String) : CreateWorldExperienceCollaboratorResponse {
-        val localVarResponse = updateWorldExperienceCollaboratorWithHttpInfo(experienceId = experienceId, userId = userId)
+    fun updateWorldExperienceCollaborator(experienceId: kotlin.String, userId: kotlin.String, updateWorldExperienceCollaboratorRequest: UpdateWorldExperienceCollaboratorRequest? = null) : CreateWorldExperienceCollaboratorResponse {
+        val localVarResponse = updateWorldExperienceCollaboratorWithHttpInfo(experienceId = experienceId, userId = userId, updateWorldExperienceCollaboratorRequest = updateWorldExperienceCollaboratorRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperienceCollaboratorResponse
@@ -1251,16 +1296,17 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * 
     * @param experienceId  
     * @param userId  
+    * @param updateWorldExperienceCollaboratorRequest  (optional)
     * @return ApiResponse<CreateWorldExperienceCollaboratorResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceCollaboratorWithHttpInfo(experienceId: kotlin.String, userId: kotlin.String) : ApiResponse<CreateWorldExperienceCollaboratorResponse?> {
-        val localVariableConfig = updateWorldExperienceCollaboratorRequestConfig(experienceId = experienceId, userId = userId)
+    fun updateWorldExperienceCollaboratorWithHttpInfo(experienceId: kotlin.String, userId: kotlin.String, updateWorldExperienceCollaboratorRequest: UpdateWorldExperienceCollaboratorRequest? = null) : ApiResponse<CreateWorldExperienceCollaboratorResponse?> {
+        val localVariableConfig = updateWorldExperienceCollaboratorRequestConfig(experienceId = experienceId, userId = userId, updateWorldExperienceCollaboratorRequest = updateWorldExperienceCollaboratorRequest)
 
-        return request<Unit, CreateWorldExperienceCollaboratorResponse>(
+        return request<UpdateWorldExperienceCollaboratorRequest, CreateWorldExperienceCollaboratorResponse>(
             localVariableConfig
         )
     }
@@ -1270,12 +1316,14 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     *
     * @param experienceId  
     * @param userId  
+    * @param updateWorldExperienceCollaboratorRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceCollaboratorRequestConfig(experienceId: kotlin.String, userId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceCollaboratorRequestConfig(experienceId: kotlin.String, userId: kotlin.String, updateWorldExperienceCollaboratorRequest: UpdateWorldExperienceCollaboratorRequest? = null) : RequestConfig<UpdateWorldExperienceCollaboratorRequest> {
+        val localVariableBody = updateWorldExperienceCollaboratorRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1293,6 +1341,7 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @param experienceId  
     * @param placeId  
     * @param nodeId  
+    * @param updateWorldInteractiveDesignDraftRequest  (optional)
     * @return UpdateWorldExperiencePlaceCollabScriptResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1302,8 +1351,8 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperiencePlaceCollabScript(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String) : UpdateWorldExperiencePlaceCollabScriptResponse {
-        val localVarResponse = updateWorldExperiencePlaceCollabScriptWithHttpInfo(experienceId = experienceId, placeId = placeId, nodeId = nodeId)
+    fun updateWorldExperiencePlaceCollabScript(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String, updateWorldInteractiveDesignDraftRequest: UpdateWorldInteractiveDesignDraftRequest? = null) : UpdateWorldExperiencePlaceCollabScriptResponse {
+        val localVarResponse = updateWorldExperiencePlaceCollabScriptWithHttpInfo(experienceId = experienceId, placeId = placeId, nodeId = nodeId, updateWorldInteractiveDesignDraftRequest = updateWorldInteractiveDesignDraftRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWorldExperiencePlaceCollabScriptResponse
@@ -1326,16 +1375,17 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @param experienceId  
     * @param placeId  
     * @param nodeId  
+    * @param updateWorldInteractiveDesignDraftRequest  (optional)
     * @return ApiResponse<UpdateWorldExperiencePlaceCollabScriptResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperiencePlaceCollabScriptWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String) : ApiResponse<UpdateWorldExperiencePlaceCollabScriptResponse?> {
-        val localVariableConfig = updateWorldExperiencePlaceCollabScriptRequestConfig(experienceId = experienceId, placeId = placeId, nodeId = nodeId)
+    fun updateWorldExperiencePlaceCollabScriptWithHttpInfo(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String, updateWorldInteractiveDesignDraftRequest: UpdateWorldInteractiveDesignDraftRequest? = null) : ApiResponse<UpdateWorldExperiencePlaceCollabScriptResponse?> {
+        val localVariableConfig = updateWorldExperiencePlaceCollabScriptRequestConfig(experienceId = experienceId, placeId = placeId, nodeId = nodeId, updateWorldInteractiveDesignDraftRequest = updateWorldInteractiveDesignDraftRequest)
 
-        return request<Unit, UpdateWorldExperiencePlaceCollabScriptResponse>(
+        return request<UpdateWorldInteractiveDesignDraftRequest, UpdateWorldExperiencePlaceCollabScriptResponse>(
             localVariableConfig
         )
     }
@@ -1346,12 +1396,14 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @param experienceId  
     * @param placeId  
     * @param nodeId  
+    * @param updateWorldInteractiveDesignDraftRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperiencePlaceCollabScriptRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperiencePlaceCollabScriptRequestConfig(experienceId: kotlin.String, placeId: kotlin.String, nodeId: kotlin.String, updateWorldInteractiveDesignDraftRequest: UpdateWorldInteractiveDesignDraftRequest? = null) : RequestConfig<UpdateWorldInteractiveDesignDraftRequest> {
+        val localVariableBody = updateWorldInteractiveDesignDraftRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1367,6 +1419,7 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Owner only: split the creator share (70% of net) in basis points summing to 10000. Takes effect the 1st of next month; every party is notified. The 70% total never changes.
     * 
     * @param experienceId  
+    * @param updateWorldExperienceSplitRequest  (optional)
     * @return GetWorldExperienceSplitResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1376,8 +1429,8 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceSplit(experienceId: kotlin.String) : GetWorldExperienceSplitResponse {
-        val localVarResponse = updateWorldExperienceSplitWithHttpInfo(experienceId = experienceId)
+    fun updateWorldExperienceSplit(experienceId: kotlin.String, updateWorldExperienceSplitRequest: UpdateWorldExperienceSplitRequest? = null) : GetWorldExperienceSplitResponse {
+        val localVarResponse = updateWorldExperienceSplitWithHttpInfo(experienceId = experienceId, updateWorldExperienceSplitRequest = updateWorldExperienceSplitRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldExperienceSplitResponse
@@ -1398,16 +1451,17 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Owner only: split the creator share (70% of net) in basis points summing to 10000. Takes effect the 1st of next month; every party is notified. The 70% total never changes.
     * 
     * @param experienceId  
+    * @param updateWorldExperienceSplitRequest  (optional)
     * @return ApiResponse<GetWorldExperienceSplitResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceSplitWithHttpInfo(experienceId: kotlin.String) : ApiResponse<GetWorldExperienceSplitResponse?> {
-        val localVariableConfig = updateWorldExperienceSplitRequestConfig(experienceId = experienceId)
+    fun updateWorldExperienceSplitWithHttpInfo(experienceId: kotlin.String, updateWorldExperienceSplitRequest: UpdateWorldExperienceSplitRequest? = null) : ApiResponse<GetWorldExperienceSplitResponse?> {
+        val localVariableConfig = updateWorldExperienceSplitRequestConfig(experienceId = experienceId, updateWorldExperienceSplitRequest = updateWorldExperienceSplitRequest)
 
-        return request<Unit, GetWorldExperienceSplitResponse>(
+        return request<UpdateWorldExperienceSplitRequest, GetWorldExperienceSplitResponse>(
             localVariableConfig
         )
     }
@@ -1416,12 +1470,14 @@ class WorldsTeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation updateWorldExperienceSplit
     *
     * @param experienceId  
+    * @param updateWorldExperienceSplitRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceSplitRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceSplitRequestConfig(experienceId: kotlin.String, updateWorldExperienceSplitRequest: UpdateWorldExperienceSplitRequest? = null) : RequestConfig<UpdateWorldExperienceSplitRequest> {
+        val localVariableBody = updateWorldExperienceSplitRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

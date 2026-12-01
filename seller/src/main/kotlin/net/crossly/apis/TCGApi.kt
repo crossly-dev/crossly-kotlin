@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,11 +22,17 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.tcg.CreateTcgDeckRequest
 import net.crossly.models.tcg.CreateTcgDeckResponse
+import net.crossly.models.tcg.CreateTcgMatchActRequest
 import net.crossly.models.tcg.CreateTcgPackOpenResponse
 import net.crossly.models.tcg.CreateTcgQueueResponse
+import net.crossly.models.tcg.CreateTcgStarterRequest
 import net.crossly.models.tcg.CreateTcgStarterResponse
+import net.crossly.models.tcg.CreateTcgTableRequest
+import net.crossly.models.tcg.CreateTcgTournamentRequest
 import net.crossly.models.tcg.CreateTcgTournamentResponse
+import net.crossly.models.common.DeckIdRequest
 import net.crossly.models.common.Error
 import net.crossly.models.tcg.GetTcgCreatorGamePrintResponse
 import net.crossly.models.tcg.GetTcgLadderMeResponse
@@ -67,6 +73,7 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Open a 1v1 challenge with one of your decks; another player joins it.
     * 
     * @param game  
+    * @param deckIdRequest  (optional)
     * @return TcgResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -76,8 +83,8 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgChallenge(game: kotlin.String) : TcgResponse {
-        val localVarResponse = createTcgChallengeWithHttpInfo(game = game)
+    fun createTcgChallenge(game: kotlin.String, deckIdRequest: DeckIdRequest? = null) : TcgResponse {
+        val localVarResponse = createTcgChallengeWithHttpInfo(game = game, deckIdRequest = deckIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as TcgResponse
@@ -98,16 +105,17 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Open a 1v1 challenge with one of your decks; another player joins it.
     * 
     * @param game  
+    * @param deckIdRequest  (optional)
     * @return ApiResponse<TcgResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgChallengeWithHttpInfo(game: kotlin.String) : ApiResponse<TcgResponse?> {
-        val localVariableConfig = createTcgChallengeRequestConfig(game = game)
+    fun createTcgChallengeWithHttpInfo(game: kotlin.String, deckIdRequest: DeckIdRequest? = null) : ApiResponse<TcgResponse?> {
+        val localVariableConfig = createTcgChallengeRequestConfig(game = game, deckIdRequest = deckIdRequest)
 
-        return request<Unit, TcgResponse>(
+        return request<DeckIdRequest, TcgResponse>(
             localVariableConfig
         )
     }
@@ -116,12 +124,14 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createTcgChallenge
     *
     * @param game  
+    * @param deckIdRequest  (optional)
     * @return RequestConfig
     */
-    fun createTcgChallengeRequestConfig(game: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgChallengeRequestConfig(game: kotlin.String, deckIdRequest: DeckIdRequest? = null) : RequestConfig<DeckIdRequest> {
+        val localVariableBody = deckIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -137,6 +147,7 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
     * 
     * @param game  
+    * @param createTcgDeckRequest  (optional)
     * @return CreateTcgDeckResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -146,8 +157,8 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgDeck(game: kotlin.String) : CreateTcgDeckResponse {
-        val localVarResponse = createTcgDeckWithHttpInfo(game = game)
+    fun createTcgDeck(game: kotlin.String, createTcgDeckRequest: CreateTcgDeckRequest? = null) : CreateTcgDeckResponse {
+        val localVarResponse = createTcgDeckWithHttpInfo(game = game, createTcgDeckRequest = createTcgDeckRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTcgDeckResponse
@@ -168,16 +179,17 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
     * 
     * @param game  
+    * @param createTcgDeckRequest  (optional)
     * @return ApiResponse<CreateTcgDeckResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgDeckWithHttpInfo(game: kotlin.String) : ApiResponse<CreateTcgDeckResponse?> {
-        val localVariableConfig = createTcgDeckRequestConfig(game = game)
+    fun createTcgDeckWithHttpInfo(game: kotlin.String, createTcgDeckRequest: CreateTcgDeckRequest? = null) : ApiResponse<CreateTcgDeckResponse?> {
+        val localVariableConfig = createTcgDeckRequestConfig(game = game, createTcgDeckRequest = createTcgDeckRequest)
 
-        return request<Unit, CreateTcgDeckResponse>(
+        return request<CreateTcgDeckRequest, CreateTcgDeckResponse>(
             localVariableConfig
         )
     }
@@ -186,12 +198,14 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createTcgDeck
     *
     * @param game  
+    * @param createTcgDeckRequest  (optional)
     * @return RequestConfig
     */
-    fun createTcgDeckRequestConfig(game: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgDeckRequestConfig(game: kotlin.String, createTcgDeckRequest: CreateTcgDeckRequest? = null) : RequestConfig<CreateTcgDeckRequest> {
+        val localVariableBody = createTcgDeckRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -207,6 +221,7 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Make one move: { action } as listed in the match&#39;s legal moves. The engine checks it.
     * 
     * @param id  
+    * @param createTcgMatchActRequest  (optional)
     * @return TcgResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -216,8 +231,8 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgMatchAct(id: kotlin.String) : TcgResponse {
-        val localVarResponse = createTcgMatchActWithHttpInfo(id = id)
+    fun createTcgMatchAct(id: kotlin.String, createTcgMatchActRequest: CreateTcgMatchActRequest? = null) : TcgResponse {
+        val localVarResponse = createTcgMatchActWithHttpInfo(id = id, createTcgMatchActRequest = createTcgMatchActRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as TcgResponse
@@ -238,16 +253,17 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Make one move: { action } as listed in the match&#39;s legal moves. The engine checks it.
     * 
     * @param id  
+    * @param createTcgMatchActRequest  (optional)
     * @return ApiResponse<TcgResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgMatchActWithHttpInfo(id: kotlin.String) : ApiResponse<TcgResponse?> {
-        val localVariableConfig = createTcgMatchActRequestConfig(id = id)
+    fun createTcgMatchActWithHttpInfo(id: kotlin.String, createTcgMatchActRequest: CreateTcgMatchActRequest? = null) : ApiResponse<TcgResponse?> {
+        val localVariableConfig = createTcgMatchActRequestConfig(id = id, createTcgMatchActRequest = createTcgMatchActRequest)
 
-        return request<Unit, TcgResponse>(
+        return request<CreateTcgMatchActRequest, TcgResponse>(
             localVariableConfig
         )
     }
@@ -256,12 +272,14 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createTcgMatchAct
     *
     * @param id  
+    * @param createTcgMatchActRequest  (optional)
     * @return RequestConfig
     */
-    fun createTcgMatchActRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgMatchActRequestConfig(id: kotlin.String, createTcgMatchActRequest: CreateTcgMatchActRequest? = null) : RequestConfig<CreateTcgMatchActRequest> {
+        val localVariableBody = createTcgMatchActRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -277,6 +295,7 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Join an open 1v1 challenge with one of your decks.
     * 
     * @param id  
+    * @param deckIdRequest  (optional)
     * @return TcgResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -286,8 +305,8 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgMatchJoin(id: kotlin.String) : TcgResponse {
-        val localVarResponse = createTcgMatchJoinWithHttpInfo(id = id)
+    fun createTcgMatchJoin(id: kotlin.String, deckIdRequest: DeckIdRequest? = null) : TcgResponse {
+        val localVarResponse = createTcgMatchJoinWithHttpInfo(id = id, deckIdRequest = deckIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as TcgResponse
@@ -308,16 +327,17 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Join an open 1v1 challenge with one of your decks.
     * 
     * @param id  
+    * @param deckIdRequest  (optional)
     * @return ApiResponse<TcgResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgMatchJoinWithHttpInfo(id: kotlin.String) : ApiResponse<TcgResponse?> {
-        val localVariableConfig = createTcgMatchJoinRequestConfig(id = id)
+    fun createTcgMatchJoinWithHttpInfo(id: kotlin.String, deckIdRequest: DeckIdRequest? = null) : ApiResponse<TcgResponse?> {
+        val localVariableConfig = createTcgMatchJoinRequestConfig(id = id, deckIdRequest = deckIdRequest)
 
-        return request<Unit, TcgResponse>(
+        return request<DeckIdRequest, TcgResponse>(
             localVariableConfig
         )
     }
@@ -326,12 +346,14 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createTcgMatchJoin
     *
     * @param id  
+    * @param deckIdRequest  (optional)
     * @return RequestConfig
     */
-    fun createTcgMatchJoinRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgMatchJoinRequestConfig(id: kotlin.String, deckIdRequest: DeckIdRequest? = null) : RequestConfig<DeckIdRequest> {
+        val localVariableBody = deckIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -417,6 +439,7 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Start a practice match against the house bot with one of your decks.
     * 
     * @param game  
+    * @param deckIdRequest  (optional)
     * @return TcgResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -426,8 +449,8 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgPractice(game: kotlin.String) : TcgResponse {
-        val localVarResponse = createTcgPracticeWithHttpInfo(game = game)
+    fun createTcgPractice(game: kotlin.String, deckIdRequest: DeckIdRequest? = null) : TcgResponse {
+        val localVarResponse = createTcgPracticeWithHttpInfo(game = game, deckIdRequest = deckIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as TcgResponse
@@ -448,16 +471,17 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Start a practice match against the house bot with one of your decks.
     * 
     * @param game  
+    * @param deckIdRequest  (optional)
     * @return ApiResponse<TcgResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgPracticeWithHttpInfo(game: kotlin.String) : ApiResponse<TcgResponse?> {
-        val localVariableConfig = createTcgPracticeRequestConfig(game = game)
+    fun createTcgPracticeWithHttpInfo(game: kotlin.String, deckIdRequest: DeckIdRequest? = null) : ApiResponse<TcgResponse?> {
+        val localVariableConfig = createTcgPracticeRequestConfig(game = game, deckIdRequest = deckIdRequest)
 
-        return request<Unit, TcgResponse>(
+        return request<DeckIdRequest, TcgResponse>(
             localVariableConfig
         )
     }
@@ -466,12 +490,14 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createTcgPractice
     *
     * @param game  
+    * @param deckIdRequest  (optional)
     * @return RequestConfig
     */
-    fun createTcgPracticeRequestConfig(game: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgPracticeRequestConfig(game: kotlin.String, deckIdRequest: DeckIdRequest? = null) : RequestConfig<DeckIdRequest> {
+        val localVariableBody = deckIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -487,6 +513,7 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
     * 
     * @param game  
+    * @param deckIdRequest  (optional)
     * @return CreateTcgQueueResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -496,8 +523,8 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgQueue(game: kotlin.String) : CreateTcgQueueResponse {
-        val localVarResponse = createTcgQueueWithHttpInfo(game = game)
+    fun createTcgQueue(game: kotlin.String, deckIdRequest: DeckIdRequest? = null) : CreateTcgQueueResponse {
+        val localVarResponse = createTcgQueueWithHttpInfo(game = game, deckIdRequest = deckIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTcgQueueResponse
@@ -518,16 +545,17 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
     * 
     * @param game  
+    * @param deckIdRequest  (optional)
     * @return ApiResponse<CreateTcgQueueResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgQueueWithHttpInfo(game: kotlin.String) : ApiResponse<CreateTcgQueueResponse?> {
-        val localVariableConfig = createTcgQueueRequestConfig(game = game)
+    fun createTcgQueueWithHttpInfo(game: kotlin.String, deckIdRequest: DeckIdRequest? = null) : ApiResponse<CreateTcgQueueResponse?> {
+        val localVariableConfig = createTcgQueueRequestConfig(game = game, deckIdRequest = deckIdRequest)
 
-        return request<Unit, CreateTcgQueueResponse>(
+        return request<DeckIdRequest, CreateTcgQueueResponse>(
             localVariableConfig
         )
     }
@@ -536,12 +564,14 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createTcgQueue
     *
     * @param game  
+    * @param deckIdRequest  (optional)
     * @return RequestConfig
     */
-    fun createTcgQueueRequestConfig(game: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgQueueRequestConfig(game: kotlin.String, deckIdRequest: DeckIdRequest? = null) : RequestConfig<DeckIdRequest> {
+        val localVariableBody = deckIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -557,6 +587,7 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
     * 
     * @param game  
+    * @param createTcgStarterRequest  (optional)
     * @return CreateTcgStarterResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -566,8 +597,8 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgStarter(game: kotlin.String) : CreateTcgStarterResponse {
-        val localVarResponse = createTcgStarterWithHttpInfo(game = game)
+    fun createTcgStarter(game: kotlin.String, createTcgStarterRequest: CreateTcgStarterRequest? = null) : CreateTcgStarterResponse {
+        val localVarResponse = createTcgStarterWithHttpInfo(game = game, createTcgStarterRequest = createTcgStarterRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTcgStarterResponse
@@ -588,16 +619,17 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
     * 
     * @param game  
+    * @param createTcgStarterRequest  (optional)
     * @return ApiResponse<CreateTcgStarterResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgStarterWithHttpInfo(game: kotlin.String) : ApiResponse<CreateTcgStarterResponse?> {
-        val localVariableConfig = createTcgStarterRequestConfig(game = game)
+    fun createTcgStarterWithHttpInfo(game: kotlin.String, createTcgStarterRequest: CreateTcgStarterRequest? = null) : ApiResponse<CreateTcgStarterResponse?> {
+        val localVariableConfig = createTcgStarterRequestConfig(game = game, createTcgStarterRequest = createTcgStarterRequest)
 
-        return request<Unit, CreateTcgStarterResponse>(
+        return request<CreateTcgStarterRequest, CreateTcgStarterResponse>(
             localVariableConfig
         )
     }
@@ -606,12 +638,14 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createTcgStarter
     *
     * @param game  
+    * @param createTcgStarterRequest  (optional)
     * @return RequestConfig
     */
-    fun createTcgStarterRequestConfig(game: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgStarterRequestConfig(game: kotlin.String, createTcgStarterRequest: CreateTcgStarterRequest? = null) : RequestConfig<CreateTcgStarterRequest> {
+        val localVariableBody = createTcgStarterRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -627,6 +661,7 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
     * 
     * @param game  
+    * @param createTcgTableRequest  (optional)
     * @return TcgResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -636,8 +671,8 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgTable(game: kotlin.String) : TcgResponse {
-        val localVarResponse = createTcgTableWithHttpInfo(game = game)
+    fun createTcgTable(game: kotlin.String, createTcgTableRequest: CreateTcgTableRequest? = null) : TcgResponse {
+        val localVarResponse = createTcgTableWithHttpInfo(game = game, createTcgTableRequest = createTcgTableRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as TcgResponse
@@ -658,16 +693,17 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
     * 
     * @param game  
+    * @param createTcgTableRequest  (optional)
     * @return ApiResponse<TcgResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgTableWithHttpInfo(game: kotlin.String) : ApiResponse<TcgResponse?> {
-        val localVariableConfig = createTcgTableRequestConfig(game = game)
+    fun createTcgTableWithHttpInfo(game: kotlin.String, createTcgTableRequest: CreateTcgTableRequest? = null) : ApiResponse<TcgResponse?> {
+        val localVariableConfig = createTcgTableRequestConfig(game = game, createTcgTableRequest = createTcgTableRequest)
 
-        return request<Unit, TcgResponse>(
+        return request<CreateTcgTableRequest, TcgResponse>(
             localVariableConfig
         )
     }
@@ -676,12 +712,14 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createTcgTable
     *
     * @param game  
+    * @param createTcgTableRequest  (optional)
     * @return RequestConfig
     */
-    fun createTcgTableRequestConfig(game: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgTableRequestConfig(game: kotlin.String, createTcgTableRequest: CreateTcgTableRequest? = null) : RequestConfig<CreateTcgTableRequest> {
+        val localVariableBody = createTcgTableRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -697,6 +735,7 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
     * 
     * @param game  
+    * @param createTcgTournamentRequest  (optional)
     * @return CreateTcgTournamentResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -706,8 +745,8 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgTournament(game: kotlin.String) : CreateTcgTournamentResponse {
-        val localVarResponse = createTcgTournamentWithHttpInfo(game = game)
+    fun createTcgTournament(game: kotlin.String, createTcgTournamentRequest: CreateTcgTournamentRequest? = null) : CreateTcgTournamentResponse {
+        val localVarResponse = createTcgTournamentWithHttpInfo(game = game, createTcgTournamentRequest = createTcgTournamentRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTcgTournamentResponse
@@ -728,16 +767,17 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
     * 
     * @param game  
+    * @param createTcgTournamentRequest  (optional)
     * @return ApiResponse<CreateTcgTournamentResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgTournamentWithHttpInfo(game: kotlin.String) : ApiResponse<CreateTcgTournamentResponse?> {
-        val localVariableConfig = createTcgTournamentRequestConfig(game = game)
+    fun createTcgTournamentWithHttpInfo(game: kotlin.String, createTcgTournamentRequest: CreateTcgTournamentRequest? = null) : ApiResponse<CreateTcgTournamentResponse?> {
+        val localVariableConfig = createTcgTournamentRequestConfig(game = game, createTcgTournamentRequest = createTcgTournamentRequest)
 
-        return request<Unit, CreateTcgTournamentResponse>(
+        return request<CreateTcgTournamentRequest, CreateTcgTournamentResponse>(
             localVariableConfig
         )
     }
@@ -746,12 +786,14 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createTcgTournament
     *
     * @param game  
+    * @param createTcgTournamentRequest  (optional)
     * @return RequestConfig
     */
-    fun createTcgTournamentRequestConfig(game: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgTournamentRequestConfig(game: kotlin.String, createTcgTournamentRequest: CreateTcgTournamentRequest? = null) : RequestConfig<CreateTcgTournamentRequest> {
+        val localVariableBody = createTcgTournamentRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -837,6 +879,7 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Enter a tournament with an owned, legal deck before it starts.
     * 
     * @param id  
+    * @param deckIdRequest  (optional)
     * @return TcgTournamentResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -846,8 +889,8 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTcgTournamentRegister(id: kotlin.String) : TcgTournamentResponse {
-        val localVarResponse = createTcgTournamentRegisterWithHttpInfo(id = id)
+    fun createTcgTournamentRegister(id: kotlin.String, deckIdRequest: DeckIdRequest? = null) : TcgTournamentResponse {
+        val localVarResponse = createTcgTournamentRegisterWithHttpInfo(id = id, deckIdRequest = deckIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as TcgTournamentResponse
@@ -868,16 +911,17 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Enter a tournament with an owned, legal deck before it starts.
     * 
     * @param id  
+    * @param deckIdRequest  (optional)
     * @return ApiResponse<TcgTournamentResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTcgTournamentRegisterWithHttpInfo(id: kotlin.String) : ApiResponse<TcgTournamentResponse?> {
-        val localVariableConfig = createTcgTournamentRegisterRequestConfig(id = id)
+    fun createTcgTournamentRegisterWithHttpInfo(id: kotlin.String, deckIdRequest: DeckIdRequest? = null) : ApiResponse<TcgTournamentResponse?> {
+        val localVariableConfig = createTcgTournamentRegisterRequestConfig(id = id, deckIdRequest = deckIdRequest)
 
-        return request<Unit, TcgTournamentResponse>(
+        return request<DeckIdRequest, TcgTournamentResponse>(
             localVariableConfig
         )
     }
@@ -886,12 +930,14 @@ class TCGApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createTcgTournamentRegister
     *
     * @param id  
+    * @param deckIdRequest  (optional)
     * @return RequestConfig
     */
-    fun createTcgTournamentRegisterRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTcgTournamentRegisterRequestConfig(id: kotlin.String, deckIdRequest: DeckIdRequest? = null) : RequestConfig<DeckIdRequest> {
+        val localVariableBody = deckIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

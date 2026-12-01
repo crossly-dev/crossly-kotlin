@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,21 +22,45 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.ai.CreateAiCategorizeRequest
 import net.crossly.models.ai.CreateAiCategorizeResponse
+import net.crossly.models.ai.CreateAiCopyRequest
+import net.crossly.models.ai.CreateAiCopyResponse
+import net.crossly.models.ai.CreateAiEnhanceDescriptionRequest
 import net.crossly.models.ai.CreateAiEnhanceDescriptionResponse
+import net.crossly.models.ai.CreateAiEnhanceListingRequest
 import net.crossly.models.ai.CreateAiEnhanceListingResponse
+import net.crossly.models.ai.CreateAiEnhanceTitleRequest
 import net.crossly.models.ai.CreateAiEnhanceTitleResponse
+import net.crossly.models.ai.CreateAiExtractReceiptRequest
 import net.crossly.models.ai.CreateAiExtractReceiptResponse
+import net.crossly.models.ai.CreateAiGenerateListingRequest
+import net.crossly.models.ai.CreateAiHelpRequest
 import net.crossly.models.ai.CreateAiHelpResponse
+import net.crossly.models.ai.CreateAiKeyRequest
+import net.crossly.models.ai.CreateAiKeyResponse
+import net.crossly.models.ai.CreateAiKeyTestRequest
+import net.crossly.models.ai.CreateAiKeyTestResponse
+import net.crossly.models.ai.CreateAiMagicListingRequest
 import net.crossly.models.ai.CreateAiMagicListingResponse
 import net.crossly.models.ai.CreateAiTestKeyResponse
+import net.crossly.models.listing.CreateListingAiImagePromptRequest
 import net.crossly.models.listing.CreateListingAiImagePromptResponse
+import net.crossly.models.listing.CreateListingAiImageRequest
 import net.crossly.models.listing.CreateListingAiImageResponse
 import net.crossly.models.common.Error
+import net.crossly.models.ai.GetAiKeyResolutionResponse
+import net.crossly.models.ai.GetAiKeyResponse
 import net.crossly.models.ai.GetAiProviderResponse
+import net.crossly.models.ai.GetAiRoutingResponse
 import net.crossly.models.ai.GetAiStatusResponse
 import net.crossly.models.common.SuccessResponse
+import net.crossly.models.ai.UpdateAiImageConfigRequest
 import net.crossly.models.ai.UpdateAiImageConfigResponse
+import net.crossly.models.ai.UpdateAiKeyByIdRequest
+import net.crossly.models.ai.UpdateAiKeyRequest
+import net.crossly.models.ai.UpdateAiRoutingRequest
+import net.crossly.models.ai.UpdateAiRoutingResponse
 
 import com.squareup.moshi.Json
 
@@ -64,6 +88,7 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Taxonomy guess from a single image URL.
     * 
+    * @param createAiCategorizeRequest  
     * @return CreateAiCategorizeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -73,8 +98,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAiCategorize() : CreateAiCategorizeResponse {
-        val localVarResponse = createAiCategorizeWithHttpInfo()
+    fun createAiCategorize(createAiCategorizeRequest: CreateAiCategorizeRequest) : CreateAiCategorizeResponse {
+        val localVarResponse = createAiCategorizeWithHttpInfo(createAiCategorizeRequest = createAiCategorizeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiCategorizeResponse
@@ -94,16 +119,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Taxonomy guess from a single image URL.
     * 
+    * @param createAiCategorizeRequest  
     * @return ApiResponse<CreateAiCategorizeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAiCategorizeWithHttpInfo() : ApiResponse<CreateAiCategorizeResponse?> {
-        val localVariableConfig = createAiCategorizeRequestConfig()
+    fun createAiCategorizeWithHttpInfo(createAiCategorizeRequest: CreateAiCategorizeRequest) : ApiResponse<CreateAiCategorizeResponse?> {
+        val localVariableConfig = createAiCategorizeRequestConfig(createAiCategorizeRequest = createAiCategorizeRequest)
 
-        return request<Unit, CreateAiCategorizeResponse>(
+        return request<CreateAiCategorizeRequest, CreateAiCategorizeResponse>(
             localVariableConfig
         )
     }
@@ -111,12 +137,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createAiCategorize
     *
+    * @param createAiCategorizeRequest  
     * @return RequestConfig
     */
-    fun createAiCategorizeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAiCategorizeRequestConfig(createAiCategorizeRequest: CreateAiCategorizeRequest) : RequestConfig<CreateAiCategorizeRequest> {
+        val localVariableBody = createAiCategorizeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -131,6 +159,7 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Taxonomy guess from a single base64 image.
     * 
+    * @param createAiExtractReceiptRequest  
     * @return CreateAiCategorizeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -140,8 +169,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAiCategorizeFromImage() : CreateAiCategorizeResponse {
-        val localVarResponse = createAiCategorizeFromImageWithHttpInfo()
+    fun createAiCategorizeFromImage(createAiExtractReceiptRequest: CreateAiExtractReceiptRequest) : CreateAiCategorizeResponse {
+        val localVarResponse = createAiCategorizeFromImageWithHttpInfo(createAiExtractReceiptRequest = createAiExtractReceiptRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiCategorizeResponse
@@ -161,16 +190,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Taxonomy guess from a single base64 image.
     * 
+    * @param createAiExtractReceiptRequest  
     * @return ApiResponse<CreateAiCategorizeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAiCategorizeFromImageWithHttpInfo() : ApiResponse<CreateAiCategorizeResponse?> {
-        val localVariableConfig = createAiCategorizeFromImageRequestConfig()
+    fun createAiCategorizeFromImageWithHttpInfo(createAiExtractReceiptRequest: CreateAiExtractReceiptRequest) : ApiResponse<CreateAiCategorizeResponse?> {
+        val localVariableConfig = createAiCategorizeFromImageRequestConfig(createAiExtractReceiptRequest = createAiExtractReceiptRequest)
 
-        return request<Unit, CreateAiCategorizeResponse>(
+        return request<CreateAiExtractReceiptRequest, CreateAiCategorizeResponse>(
             localVariableConfig
         )
     }
@@ -178,12 +208,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createAiCategorizeFromImage
     *
+    * @param createAiExtractReceiptRequest  
     * @return RequestConfig
     */
-    fun createAiCategorizeFromImageRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAiCategorizeFromImageRequestConfig(createAiExtractReceiptRequest: CreateAiExtractReceiptRequest) : RequestConfig<CreateAiExtractReceiptRequest> {
+        val localVariableBody = createAiExtractReceiptRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -196,8 +228,80 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+    * Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
+    * 
+    * @param createAiCopyRequest  (optional)
+    * @return CreateAiCopyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAiCopy(createAiCopyRequest: CreateAiCopyRequest? = null) : CreateAiCopyResponse {
+        val localVarResponse = createAiCopyWithHttpInfo(createAiCopyRequest = createAiCopyRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiCopyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
+    * 
+    * @param createAiCopyRequest  (optional)
+    * @return ApiResponse<CreateAiCopyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAiCopyWithHttpInfo(createAiCopyRequest: CreateAiCopyRequest? = null) : ApiResponse<CreateAiCopyResponse?> {
+        val localVariableConfig = createAiCopyRequestConfig(createAiCopyRequest = createAiCopyRequest)
+
+        return request<CreateAiCopyRequest, CreateAiCopyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAiCopy
+    *
+    * @param createAiCopyRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createAiCopyRequestConfig(createAiCopyRequest: CreateAiCopyRequest? = null) : RequestConfig<CreateAiCopyRequest> {
+        val localVariableBody = createAiCopyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/ai/copy",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * SEO-rewrite a listing description.
     * 
+    * @param createAiEnhanceDescriptionRequest  
     * @return CreateAiEnhanceDescriptionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -207,8 +311,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAiEnhanceDescription() : CreateAiEnhanceDescriptionResponse {
-        val localVarResponse = createAiEnhanceDescriptionWithHttpInfo()
+    fun createAiEnhanceDescription(createAiEnhanceDescriptionRequest: CreateAiEnhanceDescriptionRequest) : CreateAiEnhanceDescriptionResponse {
+        val localVarResponse = createAiEnhanceDescriptionWithHttpInfo(createAiEnhanceDescriptionRequest = createAiEnhanceDescriptionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiEnhanceDescriptionResponse
@@ -228,16 +332,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * SEO-rewrite a listing description.
     * 
+    * @param createAiEnhanceDescriptionRequest  
     * @return ApiResponse<CreateAiEnhanceDescriptionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAiEnhanceDescriptionWithHttpInfo() : ApiResponse<CreateAiEnhanceDescriptionResponse?> {
-        val localVariableConfig = createAiEnhanceDescriptionRequestConfig()
+    fun createAiEnhanceDescriptionWithHttpInfo(createAiEnhanceDescriptionRequest: CreateAiEnhanceDescriptionRequest) : ApiResponse<CreateAiEnhanceDescriptionResponse?> {
+        val localVariableConfig = createAiEnhanceDescriptionRequestConfig(createAiEnhanceDescriptionRequest = createAiEnhanceDescriptionRequest)
 
-        return request<Unit, CreateAiEnhanceDescriptionResponse>(
+        return request<CreateAiEnhanceDescriptionRequest, CreateAiEnhanceDescriptionResponse>(
             localVariableConfig
         )
     }
@@ -245,12 +350,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createAiEnhanceDescription
     *
+    * @param createAiEnhanceDescriptionRequest  
     * @return RequestConfig
     */
-    fun createAiEnhanceDescriptionRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAiEnhanceDescriptionRequestConfig(createAiEnhanceDescriptionRequest: CreateAiEnhanceDescriptionRequest) : RequestConfig<CreateAiEnhanceDescriptionRequest> {
+        val localVariableBody = createAiEnhanceDescriptionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -265,6 +372,7 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Rewrite title + description + tags in one call.
     * 
+    * @param createAiEnhanceListingRequest  
     * @return CreateAiEnhanceListingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -274,8 +382,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAiEnhanceListing() : CreateAiEnhanceListingResponse {
-        val localVarResponse = createAiEnhanceListingWithHttpInfo()
+    fun createAiEnhanceListing(createAiEnhanceListingRequest: CreateAiEnhanceListingRequest) : CreateAiEnhanceListingResponse {
+        val localVarResponse = createAiEnhanceListingWithHttpInfo(createAiEnhanceListingRequest = createAiEnhanceListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiEnhanceListingResponse
@@ -295,16 +403,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Rewrite title + description + tags in one call.
     * 
+    * @param createAiEnhanceListingRequest  
     * @return ApiResponse<CreateAiEnhanceListingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAiEnhanceListingWithHttpInfo() : ApiResponse<CreateAiEnhanceListingResponse?> {
-        val localVariableConfig = createAiEnhanceListingRequestConfig()
+    fun createAiEnhanceListingWithHttpInfo(createAiEnhanceListingRequest: CreateAiEnhanceListingRequest) : ApiResponse<CreateAiEnhanceListingResponse?> {
+        val localVariableConfig = createAiEnhanceListingRequestConfig(createAiEnhanceListingRequest = createAiEnhanceListingRequest)
 
-        return request<Unit, CreateAiEnhanceListingResponse>(
+        return request<CreateAiEnhanceListingRequest, CreateAiEnhanceListingResponse>(
             localVariableConfig
         )
     }
@@ -312,12 +421,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createAiEnhanceListing
     *
+    * @param createAiEnhanceListingRequest  
     * @return RequestConfig
     */
-    fun createAiEnhanceListingRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAiEnhanceListingRequestConfig(createAiEnhanceListingRequest: CreateAiEnhanceListingRequest) : RequestConfig<CreateAiEnhanceListingRequest> {
+        val localVariableBody = createAiEnhanceListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -332,6 +443,7 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * SEO-rewrite a listing title.
     * 
+    * @param createAiEnhanceTitleRequest  
     * @return CreateAiEnhanceTitleResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -341,8 +453,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAiEnhanceTitle() : CreateAiEnhanceTitleResponse {
-        val localVarResponse = createAiEnhanceTitleWithHttpInfo()
+    fun createAiEnhanceTitle(createAiEnhanceTitleRequest: CreateAiEnhanceTitleRequest) : CreateAiEnhanceTitleResponse {
+        val localVarResponse = createAiEnhanceTitleWithHttpInfo(createAiEnhanceTitleRequest = createAiEnhanceTitleRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiEnhanceTitleResponse
@@ -362,16 +474,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * SEO-rewrite a listing title.
     * 
+    * @param createAiEnhanceTitleRequest  
     * @return ApiResponse<CreateAiEnhanceTitleResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAiEnhanceTitleWithHttpInfo() : ApiResponse<CreateAiEnhanceTitleResponse?> {
-        val localVariableConfig = createAiEnhanceTitleRequestConfig()
+    fun createAiEnhanceTitleWithHttpInfo(createAiEnhanceTitleRequest: CreateAiEnhanceTitleRequest) : ApiResponse<CreateAiEnhanceTitleResponse?> {
+        val localVariableConfig = createAiEnhanceTitleRequestConfig(createAiEnhanceTitleRequest = createAiEnhanceTitleRequest)
 
-        return request<Unit, CreateAiEnhanceTitleResponse>(
+        return request<CreateAiEnhanceTitleRequest, CreateAiEnhanceTitleResponse>(
             localVariableConfig
         )
     }
@@ -379,12 +492,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createAiEnhanceTitle
     *
+    * @param createAiEnhanceTitleRequest  
     * @return RequestConfig
     */
-    fun createAiEnhanceTitleRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAiEnhanceTitleRequestConfig(createAiEnhanceTitleRequest: CreateAiEnhanceTitleRequest) : RequestConfig<CreateAiEnhanceTitleRequest> {
+        val localVariableBody = createAiEnhanceTitleRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -399,6 +514,7 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Structured data extraction from a receipt photo.
     * 
+    * @param createAiExtractReceiptRequest  
     * @return CreateAiExtractReceiptResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -408,8 +524,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAiExtractReceipt() : CreateAiExtractReceiptResponse {
-        val localVarResponse = createAiExtractReceiptWithHttpInfo()
+    fun createAiExtractReceipt(createAiExtractReceiptRequest: CreateAiExtractReceiptRequest) : CreateAiExtractReceiptResponse {
+        val localVarResponse = createAiExtractReceiptWithHttpInfo(createAiExtractReceiptRequest = createAiExtractReceiptRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiExtractReceiptResponse
@@ -429,16 +545,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Structured data extraction from a receipt photo.
     * 
+    * @param createAiExtractReceiptRequest  
     * @return ApiResponse<CreateAiExtractReceiptResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAiExtractReceiptWithHttpInfo() : ApiResponse<CreateAiExtractReceiptResponse?> {
-        val localVariableConfig = createAiExtractReceiptRequestConfig()
+    fun createAiExtractReceiptWithHttpInfo(createAiExtractReceiptRequest: CreateAiExtractReceiptRequest) : ApiResponse<CreateAiExtractReceiptResponse?> {
+        val localVariableConfig = createAiExtractReceiptRequestConfig(createAiExtractReceiptRequest = createAiExtractReceiptRequest)
 
-        return request<Unit, CreateAiExtractReceiptResponse>(
+        return request<CreateAiExtractReceiptRequest, CreateAiExtractReceiptResponse>(
             localVariableConfig
         )
     }
@@ -446,12 +563,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createAiExtractReceipt
     *
+    * @param createAiExtractReceiptRequest  
     * @return RequestConfig
     */
-    fun createAiExtractReceiptRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAiExtractReceiptRequestConfig(createAiExtractReceiptRequest: CreateAiExtractReceiptRequest) : RequestConfig<CreateAiExtractReceiptRequest> {
+        val localVariableBody = createAiExtractReceiptRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -466,6 +585,7 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Generate full listing fields from up to 4 image URLs.
     * 
+    * @param createAiGenerateListingRequest  
     * @return CreateAiMagicListingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -475,8 +595,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAiGenerateListing() : CreateAiMagicListingResponse {
-        val localVarResponse = createAiGenerateListingWithHttpInfo()
+    fun createAiGenerateListing(createAiGenerateListingRequest: CreateAiGenerateListingRequest) : CreateAiMagicListingResponse {
+        val localVarResponse = createAiGenerateListingWithHttpInfo(createAiGenerateListingRequest = createAiGenerateListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiMagicListingResponse
@@ -496,16 +616,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Generate full listing fields from up to 4 image URLs.
     * 
+    * @param createAiGenerateListingRequest  
     * @return ApiResponse<CreateAiMagicListingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAiGenerateListingWithHttpInfo() : ApiResponse<CreateAiMagicListingResponse?> {
-        val localVariableConfig = createAiGenerateListingRequestConfig()
+    fun createAiGenerateListingWithHttpInfo(createAiGenerateListingRequest: CreateAiGenerateListingRequest) : ApiResponse<CreateAiMagicListingResponse?> {
+        val localVariableConfig = createAiGenerateListingRequestConfig(createAiGenerateListingRequest = createAiGenerateListingRequest)
 
-        return request<Unit, CreateAiMagicListingResponse>(
+        return request<CreateAiGenerateListingRequest, CreateAiMagicListingResponse>(
             localVariableConfig
         )
     }
@@ -513,12 +634,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createAiGenerateListing
     *
+    * @param createAiGenerateListingRequest  
     * @return RequestConfig
     */
-    fun createAiGenerateListingRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAiGenerateListingRequestConfig(createAiGenerateListingRequest: CreateAiGenerateListingRequest) : RequestConfig<CreateAiGenerateListingRequest> {
+        val localVariableBody = createAiGenerateListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -533,6 +656,7 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * In-app help Q&amp;A grounded in supplied docs.
     * 
+    * @param createAiHelpRequest  
     * @return CreateAiHelpResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -542,8 +666,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAiHelp() : CreateAiHelpResponse {
-        val localVarResponse = createAiHelpWithHttpInfo()
+    fun createAiHelp(createAiHelpRequest: CreateAiHelpRequest) : CreateAiHelpResponse {
+        val localVarResponse = createAiHelpWithHttpInfo(createAiHelpRequest = createAiHelpRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiHelpResponse
@@ -563,16 +687,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * In-app help Q&amp;A grounded in supplied docs.
     * 
+    * @param createAiHelpRequest  
     * @return ApiResponse<CreateAiHelpResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAiHelpWithHttpInfo() : ApiResponse<CreateAiHelpResponse?> {
-        val localVariableConfig = createAiHelpRequestConfig()
+    fun createAiHelpWithHttpInfo(createAiHelpRequest: CreateAiHelpRequest) : ApiResponse<CreateAiHelpResponse?> {
+        val localVariableConfig = createAiHelpRequestConfig(createAiHelpRequest = createAiHelpRequest)
 
-        return request<Unit, CreateAiHelpResponse>(
+        return request<CreateAiHelpRequest, CreateAiHelpResponse>(
             localVariableConfig
         )
     }
@@ -580,12 +705,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createAiHelp
     *
+    * @param createAiHelpRequest  
     * @return RequestConfig
     */
-    fun createAiHelpRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAiHelpRequestConfig(createAiHelpRequest: CreateAiHelpRequest) : RequestConfig<CreateAiHelpRequest> {
+        val localVariableBody = createAiHelpRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -598,8 +725,221 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+    * Connect an AI provider key to the store, with scopes and priority.
+    * 
+    * @param createAiKeyRequest  (optional)
+    * @return CreateAiKeyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAiKey(createAiKeyRequest: CreateAiKeyRequest? = null) : CreateAiKeyResponse {
+        val localVarResponse = createAiKeyWithHttpInfo(createAiKeyRequest = createAiKeyRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiKeyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Connect an AI provider key to the store, with scopes and priority.
+    * 
+    * @param createAiKeyRequest  (optional)
+    * @return ApiResponse<CreateAiKeyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAiKeyWithHttpInfo(createAiKeyRequest: CreateAiKeyRequest? = null) : ApiResponse<CreateAiKeyResponse?> {
+        val localVariableConfig = createAiKeyRequestConfig(createAiKeyRequest = createAiKeyRequest)
+
+        return request<CreateAiKeyRequest, CreateAiKeyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAiKey
+    *
+    * @param createAiKeyRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createAiKeyRequestConfig(createAiKeyRequest: CreateAiKeyRequest? = null) : RequestConfig<CreateAiKeyRequest> {
+        val localVariableBody = createAiKeyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/ai/keys",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Test an AI provider key before saving it.
+    * 
+    * @param createAiKeyTestRequest  (optional)
+    * @return CreateAiKeyTestResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAiKeyTest(createAiKeyTestRequest: CreateAiKeyTestRequest? = null) : CreateAiKeyTestResponse {
+        val localVarResponse = createAiKeyTestWithHttpInfo(createAiKeyTestRequest = createAiKeyTestRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiKeyTestResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Test an AI provider key before saving it.
+    * 
+    * @param createAiKeyTestRequest  (optional)
+    * @return ApiResponse<CreateAiKeyTestResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAiKeyTestWithHttpInfo(createAiKeyTestRequest: CreateAiKeyTestRequest? = null) : ApiResponse<CreateAiKeyTestResponse?> {
+        val localVariableConfig = createAiKeyTestRequestConfig(createAiKeyTestRequest = createAiKeyTestRequest)
+
+        return request<CreateAiKeyTestRequest, CreateAiKeyTestResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAiKeyTest
+    *
+    * @param createAiKeyTestRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createAiKeyTestRequestConfig(createAiKeyTestRequest: CreateAiKeyTestRequest? = null) : RequestConfig<CreateAiKeyTestRequest> {
+        val localVariableBody = createAiKeyTestRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/ai/keys/test",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Re-test a saved AI key.
+    * 
+    * @param id  
+    * @return CreateAiKeyTestResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAiKeyTestById(id: kotlin.String) : CreateAiKeyTestResponse {
+        val localVarResponse = createAiKeyTestByIdWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiKeyTestResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Re-test a saved AI key.
+    * 
+    * @param id  
+    * @return ApiResponse<CreateAiKeyTestResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAiKeyTestByIdWithHttpInfo(id: kotlin.String) : ApiResponse<CreateAiKeyTestResponse?> {
+        val localVariableConfig = createAiKeyTestByIdRequestConfig(id = id)
+
+        return request<Unit, CreateAiKeyTestResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAiKeyTestById
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createAiKeyTestByIdRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/ai/keys/{id}/test".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Generate full listing fields from base64 photos.
     * 
+    * @param createAiMagicListingRequest  
     * @return CreateAiMagicListingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -609,8 +949,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAiMagicListing() : CreateAiMagicListingResponse {
-        val localVarResponse = createAiMagicListingWithHttpInfo()
+    fun createAiMagicListing(createAiMagicListingRequest: CreateAiMagicListingRequest) : CreateAiMagicListingResponse {
+        val localVarResponse = createAiMagicListingWithHttpInfo(createAiMagicListingRequest = createAiMagicListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiMagicListingResponse
@@ -630,16 +970,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Generate full listing fields from base64 photos.
     * 
+    * @param createAiMagicListingRequest  
     * @return ApiResponse<CreateAiMagicListingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAiMagicListingWithHttpInfo() : ApiResponse<CreateAiMagicListingResponse?> {
-        val localVariableConfig = createAiMagicListingRequestConfig()
+    fun createAiMagicListingWithHttpInfo(createAiMagicListingRequest: CreateAiMagicListingRequest) : ApiResponse<CreateAiMagicListingResponse?> {
+        val localVariableConfig = createAiMagicListingRequestConfig(createAiMagicListingRequest = createAiMagicListingRequest)
 
-        return request<Unit, CreateAiMagicListingResponse>(
+        return request<CreateAiMagicListingRequest, CreateAiMagicListingResponse>(
             localVariableConfig
         )
     }
@@ -647,12 +988,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createAiMagicListing
     *
+    * @param createAiMagicListingRequest  
     * @return RequestConfig
     */
-    fun createAiMagicListingRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAiMagicListingRequestConfig(createAiMagicListingRequest: CreateAiMagicListingRequest) : RequestConfig<CreateAiMagicListingRequest> {
+        val localVariableBody = createAiMagicListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -667,6 +1010,7 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Live-ping a candidate BYO-key.
     * 
+    * @param updateAiKeyRequest  
     * @return CreateAiTestKeyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -676,8 +1020,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAiTestKey() : CreateAiTestKeyResponse {
-        val localVarResponse = createAiTestKeyWithHttpInfo()
+    fun createAiTestKey(updateAiKeyRequest: UpdateAiKeyRequest) : CreateAiTestKeyResponse {
+        val localVarResponse = createAiTestKeyWithHttpInfo(updateAiKeyRequest = updateAiKeyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiTestKeyResponse
@@ -697,16 +1041,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Live-ping a candidate BYO-key.
     * 
+    * @param updateAiKeyRequest  
     * @return ApiResponse<CreateAiTestKeyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAiTestKeyWithHttpInfo() : ApiResponse<CreateAiTestKeyResponse?> {
-        val localVariableConfig = createAiTestKeyRequestConfig()
+    fun createAiTestKeyWithHttpInfo(updateAiKeyRequest: UpdateAiKeyRequest) : ApiResponse<CreateAiTestKeyResponse?> {
+        val localVariableConfig = createAiTestKeyRequestConfig(updateAiKeyRequest = updateAiKeyRequest)
 
-        return request<Unit, CreateAiTestKeyResponse>(
+        return request<UpdateAiKeyRequest, CreateAiTestKeyResponse>(
             localVariableConfig
         )
     }
@@ -714,12 +1059,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createAiTestKey
     *
+    * @param updateAiKeyRequest  
     * @return RequestConfig
     */
-    fun createAiTestKeyRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAiTestKeyRequestConfig(updateAiKeyRequest: UpdateAiKeyRequest) : RequestConfig<UpdateAiKeyRequest> {
+        val localVariableBody = updateAiKeyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -734,6 +1081,7 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Generate a listing photo with the caller&#39;s own image-provider key; the result is marked AI-generated.
     * 
+    * @param createListingAiImageRequest  (optional)
     * @return CreateListingAiImageResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -743,8 +1091,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingAiImage() : CreateListingAiImageResponse {
-        val localVarResponse = createListingAiImageWithHttpInfo()
+    fun createListingAiImage(createListingAiImageRequest: CreateListingAiImageRequest? = null) : CreateListingAiImageResponse {
+        val localVarResponse = createListingAiImageWithHttpInfo(createListingAiImageRequest = createListingAiImageRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingAiImageResponse
@@ -764,16 +1112,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Generate a listing photo with the caller&#39;s own image-provider key; the result is marked AI-generated.
     * 
+    * @param createListingAiImageRequest  (optional)
     * @return ApiResponse<CreateListingAiImageResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingAiImageWithHttpInfo() : ApiResponse<CreateListingAiImageResponse?> {
-        val localVariableConfig = createListingAiImageRequestConfig()
+    fun createListingAiImageWithHttpInfo(createListingAiImageRequest: CreateListingAiImageRequest? = null) : ApiResponse<CreateListingAiImageResponse?> {
+        val localVariableConfig = createListingAiImageRequestConfig(createListingAiImageRequest = createListingAiImageRequest)
 
-        return request<Unit, CreateListingAiImageResponse>(
+        return request<CreateListingAiImageRequest, CreateListingAiImageResponse>(
             localVariableConfig
         )
     }
@@ -781,12 +1130,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createListingAiImage
     *
+    * @param createListingAiImageRequest  (optional)
     * @return RequestConfig
     */
-    fun createListingAiImageRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingAiImageRequestConfig(createListingAiImageRequest: CreateListingAiImageRequest? = null) : RequestConfig<CreateListingAiImageRequest> {
+        val localVariableBody = createListingAiImageRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -801,6 +1152,7 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Build the AI product-photo prompt for a listing (no image is generated).
     * 
+    * @param createListingAiImagePromptRequest  (optional)
     * @return CreateListingAiImagePromptResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -810,8 +1162,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createListingAiImagePrompt() : CreateListingAiImagePromptResponse {
-        val localVarResponse = createListingAiImagePromptWithHttpInfo()
+    fun createListingAiImagePrompt(createListingAiImagePromptRequest: CreateListingAiImagePromptRequest? = null) : CreateListingAiImagePromptResponse {
+        val localVarResponse = createListingAiImagePromptWithHttpInfo(createListingAiImagePromptRequest = createListingAiImagePromptRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingAiImagePromptResponse
@@ -831,16 +1183,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Build the AI product-photo prompt for a listing (no image is generated).
     * 
+    * @param createListingAiImagePromptRequest  (optional)
     * @return ApiResponse<CreateListingAiImagePromptResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createListingAiImagePromptWithHttpInfo() : ApiResponse<CreateListingAiImagePromptResponse?> {
-        val localVariableConfig = createListingAiImagePromptRequestConfig()
+    fun createListingAiImagePromptWithHttpInfo(createListingAiImagePromptRequest: CreateListingAiImagePromptRequest? = null) : ApiResponse<CreateListingAiImagePromptResponse?> {
+        val localVariableConfig = createListingAiImagePromptRequestConfig(createListingAiImagePromptRequest = createListingAiImagePromptRequest)
 
-        return request<Unit, CreateListingAiImagePromptResponse>(
+        return request<CreateListingAiImagePromptRequest, CreateListingAiImagePromptResponse>(
             localVariableConfig
         )
     }
@@ -848,12 +1201,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createListingAiImagePrompt
     *
+    * @param createListingAiImagePromptRequest  (optional)
     * @return RequestConfig
     */
-    fun createListingAiImagePromptRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createListingAiImagePromptRequestConfig(createListingAiImagePromptRequest: CreateListingAiImagePromptRequest? = null) : RequestConfig<CreateListingAiImagePromptRequest> {
+        val localVariableBody = createListingAiImagePromptRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -866,8 +1221,24 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Remove the BYO-key for a provider.
+     * enum for parameter provider
+     */
+     enum class Provider_deleteAiKey(val value: kotlin.String) {
+         @Json(name = "custom") CUSTOM("custom"),
+         @Json(name = "openai") OPENAI("openai"),
+         @Json(name = "anthropic") ANTHROPIC("anthropic"),
+         @Json(name = "google") GOOGLE("google"),
+         @Json(name = "groq") GROQ("groq"),
+         @Json(name = "openrouter") OPENROUTER("openrouter"),
+         @Json(name = "xai") XAI("xai"),
+         @Json(name = "together") TOGETHER("together"),
+         ;
+     }
+
+    /**
+    * Remove the store&#39;s BYO-key for a provider.
     * 
+    * @param provider  (optional)
     * @return SuccessResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -877,8 +1248,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteAiKey() : SuccessResponse {
-        val localVarResponse = deleteAiKeyWithHttpInfo()
+    fun deleteAiKey(provider: Provider_deleteAiKey? = null) : SuccessResponse {
+        val localVarResponse = deleteAiKeyWithHttpInfo(provider = provider)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as SuccessResponse
@@ -896,16 +1267,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Remove the BYO-key for a provider.
+    * Remove the store&#39;s BYO-key for a provider.
     * 
+    * @param provider  (optional)
     * @return ApiResponse<SuccessResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteAiKeyWithHttpInfo() : ApiResponse<SuccessResponse?> {
-        val localVariableConfig = deleteAiKeyRequestConfig()
+    fun deleteAiKeyWithHttpInfo(provider: Provider_deleteAiKey? = null) : ApiResponse<SuccessResponse?> {
+        val localVariableConfig = deleteAiKeyRequestConfig(provider = provider)
 
         return request<Unit, SuccessResponse>(
             localVariableConfig
@@ -915,9 +1287,85 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation deleteAiKey
     *
+    * @param provider  (optional)
     * @return RequestConfig
     */
-    fun deleteAiKeyRequestConfig() : RequestConfig<Unit> {
+    fun deleteAiKeyRequestConfig(provider: Provider_deleteAiKey? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (provider != null) {
+                    put("provider", listOf(provider.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/ai/key",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Disconnect an AI provider key.
+    * 
+    * @param id  
+    * @return SuccessResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteAiKeyById(id: kotlin.String) : SuccessResponse {
+        val localVarResponse = deleteAiKeyByIdWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as SuccessResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Disconnect an AI provider key.
+    * 
+    * @param id  
+    * @return ApiResponse<SuccessResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteAiKeyByIdWithHttpInfo(id: kotlin.String) : ApiResponse<SuccessResponse?> {
+        val localVariableConfig = deleteAiKeyByIdRequestConfig(id = id)
+
+        return request<Unit, SuccessResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteAiKeyById
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteAiKeyByIdRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -925,7 +1373,141 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
 
         return RequestConfig(
             method = RequestMethod.DELETE,
-            path = "/v1/ai/key",
+            path = "/v1/ai/keys/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The store&#39;s AI provider keys with their scopes and priority (never the key).
+    * 
+    * @return GetAiKeyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAiKey() : GetAiKeyResponse {
+        val localVarResponse = getAiKeyWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAiKeyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s AI provider keys with their scopes and priority (never the key).
+    * 
+    * @return ApiResponse<GetAiKeyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAiKeyWithHttpInfo() : ApiResponse<GetAiKeyResponse?> {
+        val localVariableConfig = getAiKeyRequestConfig()
+
+        return request<Unit, GetAiKeyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAiKey
+    *
+    * @return RequestConfig
+    */
+    fun getAiKeyRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/ai/keys",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+    * 
+    * @return GetAiKeyResolutionResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAiKeyResolution() : GetAiKeyResolutionResponse {
+        val localVarResponse = getAiKeyResolutionWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAiKeyResolutionResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
+    * 
+    * @return ApiResponse<GetAiKeyResolutionResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAiKeyResolutionWithHttpInfo() : ApiResponse<GetAiKeyResolutionResponse?> {
+        val localVariableConfig = getAiKeyResolutionRequestConfig()
+
+        return request<Unit, GetAiKeyResolutionResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAiKeyResolution
+    *
+    * @return RequestConfig
+    */
+    fun getAiKeyResolutionRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/ai/keys/resolution",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -993,6 +1575,73 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/ai/providers",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Which AI provider serves each feature of the store, in order, and whether it is on.
+    * 
+    * @return GetAiRoutingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAiRouting() : GetAiRoutingResponse {
+        val localVarResponse = getAiRoutingWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAiRoutingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Which AI provider serves each feature of the store, in order, and whether it is on.
+    * 
+    * @return ApiResponse<GetAiRoutingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAiRoutingWithHttpInfo() : ApiResponse<GetAiRoutingResponse?> {
+        val localVariableConfig = getAiRoutingRequestConfig()
+
+        return request<Unit, GetAiRoutingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAiRouting
+    *
+    * @return RequestConfig
+    */
+    fun getAiRoutingRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/ai/routing",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1069,6 +1718,7 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Choose the AI image provider/model, independently of the text provider.
     * 
+    * @param updateAiImageConfigRequest  (optional)
     * @return UpdateAiImageConfigResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1078,8 +1728,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateAiImageConfig() : UpdateAiImageConfigResponse {
-        val localVarResponse = updateAiImageConfigWithHttpInfo()
+    fun updateAiImageConfig(updateAiImageConfigRequest: UpdateAiImageConfigRequest? = null) : UpdateAiImageConfigResponse {
+        val localVarResponse = updateAiImageConfigWithHttpInfo(updateAiImageConfigRequest = updateAiImageConfigRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateAiImageConfigResponse
@@ -1099,16 +1749,17 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Choose the AI image provider/model, independently of the text provider.
     * 
+    * @param updateAiImageConfigRequest  (optional)
     * @return ApiResponse<UpdateAiImageConfigResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateAiImageConfigWithHttpInfo() : ApiResponse<UpdateAiImageConfigResponse?> {
-        val localVariableConfig = updateAiImageConfigRequestConfig()
+    fun updateAiImageConfigWithHttpInfo(updateAiImageConfigRequest: UpdateAiImageConfigRequest? = null) : ApiResponse<UpdateAiImageConfigResponse?> {
+        val localVariableConfig = updateAiImageConfigRequestConfig(updateAiImageConfigRequest = updateAiImageConfigRequest)
 
-        return request<Unit, UpdateAiImageConfigResponse>(
+        return request<UpdateAiImageConfigRequest, UpdateAiImageConfigResponse>(
             localVariableConfig
         )
     }
@@ -1116,12 +1767,14 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation updateAiImageConfig
     *
+    * @param updateAiImageConfigRequest  (optional)
     * @return RequestConfig
     */
-    fun updateAiImageConfigRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateAiImageConfigRequestConfig(updateAiImageConfigRequest: UpdateAiImageConfigRequest? = null) : RequestConfig<UpdateAiImageConfigRequest> {
+        val localVariableBody = updateAiImageConfigRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1134,8 +1787,9 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Save an encrypted BYO-key for an AI provider.
+    * Save a BYO-key for an AI provider on the store and make it the store&#39;s default.
     * 
+    * @param updateAiKeyRequest  
     * @return SuccessResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1145,8 +1799,8 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateAiKey() : SuccessResponse {
-        val localVarResponse = updateAiKeyWithHttpInfo()
+    fun updateAiKey(updateAiKeyRequest: UpdateAiKeyRequest) : SuccessResponse {
+        val localVarResponse = updateAiKeyWithHttpInfo(updateAiKeyRequest = updateAiKeyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as SuccessResponse
@@ -1164,18 +1818,19 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Save an encrypted BYO-key for an AI provider.
+    * Save a BYO-key for an AI provider on the store and make it the store&#39;s default.
     * 
+    * @param updateAiKeyRequest  
     * @return ApiResponse<SuccessResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateAiKeyWithHttpInfo() : ApiResponse<SuccessResponse?> {
-        val localVariableConfig = updateAiKeyRequestConfig()
+    fun updateAiKeyWithHttpInfo(updateAiKeyRequest: UpdateAiKeyRequest) : ApiResponse<SuccessResponse?> {
+        val localVariableConfig = updateAiKeyRequestConfig(updateAiKeyRequest = updateAiKeyRequest)
 
-        return request<Unit, SuccessResponse>(
+        return request<UpdateAiKeyRequest, SuccessResponse>(
             localVariableConfig
         )
     }
@@ -1183,17 +1838,167 @@ class AIApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation updateAiKey
     *
+    * @param updateAiKeyRequest  
     * @return RequestConfig
     */
-    fun updateAiKeyRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateAiKeyRequestConfig(updateAiKeyRequest: UpdateAiKeyRequest) : RequestConfig<UpdateAiKeyRequest> {
+        val localVariableBody = updateAiKeyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.PUT,
             path = "/v1/ai/key",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+    * 
+    * @param id  
+    * @param updateAiKeyByIdRequest  (optional)
+    * @return CreateAiKeyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateAiKeyById(id: kotlin.String, updateAiKeyByIdRequest: UpdateAiKeyByIdRequest? = null) : CreateAiKeyResponse {
+        val localVarResponse = updateAiKeyByIdWithHttpInfo(id = id, updateAiKeyByIdRequest = updateAiKeyByIdRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAiKeyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Edit an AI key: replace it, rename it, or change its scopes, priority and models.
+    * 
+    * @param id  
+    * @param updateAiKeyByIdRequest  (optional)
+    * @return ApiResponse<CreateAiKeyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateAiKeyByIdWithHttpInfo(id: kotlin.String, updateAiKeyByIdRequest: UpdateAiKeyByIdRequest? = null) : ApiResponse<CreateAiKeyResponse?> {
+        val localVariableConfig = updateAiKeyByIdRequestConfig(id = id, updateAiKeyByIdRequest = updateAiKeyByIdRequest)
+
+        return request<UpdateAiKeyByIdRequest, CreateAiKeyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateAiKeyById
+    *
+    * @param id  
+    * @param updateAiKeyByIdRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateAiKeyByIdRequestConfig(id: kotlin.String, updateAiKeyByIdRequest: UpdateAiKeyByIdRequest? = null) : RequestConfig<UpdateAiKeyByIdRequest> {
+        val localVariableBody = updateAiKeyByIdRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/ai/keys/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set one AI feature&#39;s provider chain, model or on/off.
+    * 
+    * @param scope  
+    * @param updateAiRoutingRequest  (optional)
+    * @return UpdateAiRoutingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateAiRouting(scope: kotlin.String, updateAiRoutingRequest: UpdateAiRoutingRequest? = null) : UpdateAiRoutingResponse {
+        val localVarResponse = updateAiRoutingWithHttpInfo(scope = scope, updateAiRoutingRequest = updateAiRoutingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateAiRoutingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set one AI feature&#39;s provider chain, model or on/off.
+    * 
+    * @param scope  
+    * @param updateAiRoutingRequest  (optional)
+    * @return ApiResponse<UpdateAiRoutingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateAiRoutingWithHttpInfo(scope: kotlin.String, updateAiRoutingRequest: UpdateAiRoutingRequest? = null) : ApiResponse<UpdateAiRoutingResponse?> {
+        val localVariableConfig = updateAiRoutingRequestConfig(scope = scope, updateAiRoutingRequest = updateAiRoutingRequest)
+
+        return request<UpdateAiRoutingRequest, UpdateAiRoutingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateAiRouting
+    *
+    * @param scope  
+    * @param updateAiRoutingRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateAiRoutingRequestConfig(scope: kotlin.String, updateAiRoutingRequest: UpdateAiRoutingRequest? = null) : RequestConfig<UpdateAiRoutingRequest> {
+        val localVariableBody = updateAiRoutingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/ai/routing/{scope}".replace("{"+"scope"+"}", "$scope"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

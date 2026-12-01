@@ -29,6 +29,7 @@ import com.squareup.moshi.Json
  * @param id 
  * @param days 
  * @param cents 
+ * @param freeDays 
  * @param status 
  * @param createdAt 
  * @param decidedAt 
@@ -44,6 +45,9 @@ data class GetBuyerRentalResponseDataExtensions (
 
     @Json(name = "cents")
     val cents: java.math.BigDecimal,
+
+    @Json(name = "freeDays")
+    val freeDays: java.math.BigDecimal,
 
     @Json(name = "status")
     val status: kotlin.String,

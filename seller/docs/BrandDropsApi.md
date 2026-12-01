@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 <a name="createBrandDrop"></a>
 # **createBrandDrop**
-> BrandDropResponse createBrandDrop()
+> BrandDropResponse createBrandDrop(createBrandDropRequest)
 
 Create a brand drop as a draft (name, dropAt in the future, optional description, cover image and Crossly platform-listing ids). Approved partners only (403 drop_partner_required); counts against your monthly allowance (403 drop_quota_exhausted).
 
@@ -26,8 +26,9 @@ Create a brand drop as a draft (name, dropAt in the future, optional description
 //import net.crossly.models.*
 
 val apiInstance = BrandDropsApi()
+val createBrandDropRequest : CreateBrandDropRequest =  // CreateBrandDropRequest | 
 try {
-    val result : BrandDropResponse = apiInstance.createBrandDrop()
+    val result : BrandDropResponse = apiInstance.createBrandDrop(createBrandDropRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BrandDropsApi#createBrandDrop")
@@ -39,7 +40,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createBrandDropRequest** | **CreateBrandDropRequest**|  |
 
 ### Return type
 
@@ -53,7 +57,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getBrandDrop"></a>
@@ -195,7 +199,7 @@ Configure PersonalAccessToken:
 
 <a name="listBrandDrops"></a>
 # **listBrandDrops**
-> ListBrandDropsResponse listBrandDrops()
+> ListBrandDropsResponse listBrandDrops(status, limit)
 
 Your brand drops, newest start time first. Filter with ?status&#x3D;draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
 
@@ -206,8 +210,10 @@ Your brand drops, newest start time first. Filter with ?status&#x3D;draft|pendin
 //import net.crossly.models.*
 
 val apiInstance = BrandDropsApi()
+val status : kotlin.String = status_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListBrandDropsResponse = apiInstance.listBrandDrops()
+    val result : ListBrandDropsResponse = apiInstance.listBrandDrops(status, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BrandDropsApi#listBrandDrops")
@@ -219,7 +225,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **kotlin.String**|  | [optional] [enum: draft, live, cancelled, scheduled, ended, sold_out, pending_review]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -238,7 +248,7 @@ Configure PersonalAccessToken:
 
 <a name="updateBrandDrop"></a>
 # **updateBrandDrop**
-> BrandDropResponse updateBrandDrop(id)
+> BrandDropResponse updateBrandDrop(id, updateBrandDropRequest)
 
 Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
 
@@ -250,8 +260,9 @@ Edit a brand drop and/or change its status: draft (withdraw / unschedule), pendi
 
 val apiInstance = BrandDropsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateBrandDropRequest : UpdateBrandDropRequest =  // UpdateBrandDropRequest | 
 try {
-    val result : BrandDropResponse = apiInstance.updateBrandDrop(id)
+    val result : BrandDropResponse = apiInstance.updateBrandDrop(id, updateBrandDropRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BrandDropsApi#updateBrandDrop")
@@ -267,6 +278,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updateBrandDropRequest** | **UpdateBrandDropRequest**|  | [optional]
 
 ### Return type
 
@@ -280,12 +292,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateBrandDropListing"></a>
 # **updateBrandDropListing**
-> ListBrandDropListingsResponse updateBrandDropListing(id)
+> ListBrandDropListingsResponse updateBrandDropListing(id, updateBrandDropListingRequest)
 
 Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
 
@@ -297,8 +309,9 @@ Replace the listings a brand drop releases, by master listing id (up to 100). Ea
 
 val apiInstance = BrandDropsApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateBrandDropListingRequest : UpdateBrandDropListingRequest =  // UpdateBrandDropListingRequest | 
 try {
-    val result : ListBrandDropListingsResponse = apiInstance.updateBrandDropListing(id)
+    val result : ListBrandDropListingsResponse = apiInstance.updateBrandDropListing(id, updateBrandDropListingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BrandDropsApi#updateBrandDropListing")
@@ -314,6 +327,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest**|  |
 
 ### Return type
 
@@ -327,6 +341,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -72,13 +72,13 @@ data class GetAccountIdentityVerificationResponseData (
     /**
      * 
      *
-     * Values: VERIFIED,UNVERIFIED,REQUIRES_INPUT,PROCESSING,CANCELED
+     * Values: VERIFIED,PROCESSING,UNVERIFIED,REQUIRES_INPUT,CANCELED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "verified") VERIFIED("verified"),
+        @Json(name = "processing") PROCESSING("processing"),
         @Json(name = "unverified") UNVERIFIED("unverified"),
         @Json(name = "requires_input") REQUIRES_INPUT("requires_input"),
-        @Json(name = "processing") PROCESSING("processing"),
         @Json(name = "canceled") CANCELED("canceled");
     }
 }

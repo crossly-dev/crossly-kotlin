@@ -233,7 +233,7 @@ Configure PersonalAccessToken:
 
 <a name="updateNetworkPool"></a>
 # **updateNetworkPool**
-> OkResponse updateNetworkPool()
+> OkResponse updateNetworkPool(updateNetworkPoolRequest)
 
 Update per-action toggles + platforms on pool membership.
 
@@ -244,8 +244,9 @@ Update per-action toggles + platforms on pool membership.
 //import net.crossly.models.*
 
 val apiInstance = NetworkApi()
+val updateNetworkPoolRequest : UpdateNetworkPoolRequest =  // UpdateNetworkPoolRequest | 
 try {
-    val result : OkResponse = apiInstance.updateNetworkPool()
+    val result : OkResponse = apiInstance.updateNetworkPool(updateNetworkPoolRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling NetworkApi#updateNetworkPool")
@@ -257,7 +258,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateNetworkPoolRequest** | **UpdateNetworkPoolRequest**|  |
 
 ### Return type
 
@@ -271,6 +275,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 <a name="createFieldRule"></a>
 # **createFieldRule**
-> ListFieldRulesItem createFieldRule()
+> ListFieldRulesItem createFieldRule(createFieldRuleRequest)
 
 Create a per-channel field rule.
 
@@ -26,8 +26,9 @@ Create a per-channel field rule.
 //import net.crossly.models.*
 
 val apiInstance = FieldRulesApi()
+val createFieldRuleRequest : CreateFieldRuleRequest =  // CreateFieldRuleRequest | 
 try {
-    val result : ListFieldRulesItem = apiInstance.createFieldRule()
+    val result : ListFieldRulesItem = apiInstance.createFieldRule(createFieldRuleRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FieldRulesApi#createFieldRule")
@@ -39,7 +40,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRuleRequest** | **CreateFieldRuleRequest**|  |
 
 ### Return type
 
@@ -53,12 +57,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFieldRulePreview"></a>
 # **createFieldRulePreview**
-> CreateFieldRulePreviewResponse createFieldRulePreview()
+> CreateFieldRulePreviewResponse createFieldRulePreview(createFieldRulePreviewRequest)
 
 Preview field-rule output for a listing on one channel.
 
@@ -69,8 +73,9 @@ Preview field-rule output for a listing on one channel.
 //import net.crossly.models.*
 
 val apiInstance = FieldRulesApi()
+val createFieldRulePreviewRequest : CreateFieldRulePreviewRequest =  // CreateFieldRulePreviewRequest | 
 try {
-    val result : CreateFieldRulePreviewResponse = apiInstance.createFieldRulePreview()
+    val result : CreateFieldRulePreviewResponse = apiInstance.createFieldRulePreview(createFieldRulePreviewRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FieldRulesApi#createFieldRulePreview")
@@ -82,7 +87,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRulePreviewRequest** | **CreateFieldRulePreviewRequest**|  |
 
 ### Return type
 
@@ -96,12 +104,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createFieldRuleReorder"></a>
 # **createFieldRuleReorder**
-> OkResponse createFieldRuleReorder()
+> OkResponse createFieldRuleReorder(createFieldRuleReorderRequest)
 
 Set the run order of several field rules.
 
@@ -112,8 +120,9 @@ Set the run order of several field rules.
 //import net.crossly.models.*
 
 val apiInstance = FieldRulesApi()
+val createFieldRuleReorderRequest : CreateFieldRuleReorderRequest =  // CreateFieldRuleReorderRequest | 
 try {
-    val result : OkResponse = apiInstance.createFieldRuleReorder()
+    val result : OkResponse = apiInstance.createFieldRuleReorder(createFieldRuleReorderRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FieldRulesApi#createFieldRuleReorder")
@@ -125,7 +134,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFieldRuleReorderRequest** | **CreateFieldRuleReorderRequest**|  |
 
 ### Return type
 
@@ -139,7 +151,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteFieldRule"></a>
@@ -285,7 +297,7 @@ Configure PersonalAccessToken:
 
 <a name="updateFieldRule"></a>
 # **updateFieldRule**
-> ListFieldRulesItem updateFieldRule(id)
+> ListFieldRulesItem updateFieldRule(id, updateFieldRuleRequest)
 
 Update a field rule.
 
@@ -297,8 +309,9 @@ Update a field rule.
 
 val apiInstance = FieldRulesApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateFieldRuleRequest : UpdateFieldRuleRequest =  // UpdateFieldRuleRequest | 
 try {
-    val result : ListFieldRulesItem = apiInstance.updateFieldRule(id)
+    val result : ListFieldRulesItem = apiInstance.updateFieldRule(id, updateFieldRuleRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling FieldRulesApi#updateFieldRule")
@@ -314,6 +327,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updateFieldRuleRequest** | **UpdateFieldRuleRequest**|  |
 
 ### Return type
 
@@ -327,6 +341,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,9 +22,12 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.me.CreateMeTemplateApplyBulkRequest
+import net.crossly.models.me.CreateMeTemplateApplyBulkResponse
 import net.crossly.models.me.CreateMeTemplateImportResponse
+import net.crossly.models.me.CreateMeTemplateRenderRequest
 import net.crossly.models.me.CreateMeTemplateRenderResponse
-import net.crossly.models.me.CreateMeTemplateShareResponse
+import net.crossly.models.me.CreateMeTemplateRequest
 import net.crossly.models.common.Error
 import net.crossly.models.me.GetMeTemplateSuggestResponse
 import net.crossly.models.publics.GetPublicTemplateResponse
@@ -32,6 +35,7 @@ import net.crossly.models.me.ListMeTemplatesItem
 import net.crossly.models.me.ListMeTemplatesResponse
 import net.crossly.models.common.OkResponse
 import net.crossly.models.common.SuccessResponse
+import net.crossly.models.common.TokenObject
 
 import com.squareup.moshi.Json
 
@@ -59,6 +63,7 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a template.
     * 
+    * @param createMeTemplateRequest  
     * @return ListMeTemplatesItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -68,8 +73,8 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createMeTemplate() : ListMeTemplatesItem {
-        val localVarResponse = createMeTemplateWithHttpInfo()
+    fun createMeTemplate(createMeTemplateRequest: CreateMeTemplateRequest) : ListMeTemplatesItem {
+        val localVarResponse = createMeTemplateWithHttpInfo(createMeTemplateRequest = createMeTemplateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListMeTemplatesItem
@@ -89,16 +94,17 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a template.
     * 
+    * @param createMeTemplateRequest  
     * @return ApiResponse<ListMeTemplatesItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createMeTemplateWithHttpInfo() : ApiResponse<ListMeTemplatesItem?> {
-        val localVariableConfig = createMeTemplateRequestConfig()
+    fun createMeTemplateWithHttpInfo(createMeTemplateRequest: CreateMeTemplateRequest) : ApiResponse<ListMeTemplatesItem?> {
+        val localVariableConfig = createMeTemplateRequestConfig(createMeTemplateRequest = createMeTemplateRequest)
 
-        return request<Unit, ListMeTemplatesItem>(
+        return request<CreateMeTemplateRequest, ListMeTemplatesItem>(
             localVariableConfig
         )
     }
@@ -106,17 +112,93 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createMeTemplate
     *
+    * @param createMeTemplateRequest  
     * @return RequestConfig
     */
-    fun createMeTemplateRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createMeTemplateRequestConfig(createMeTemplateRequest: CreateMeTemplateRequest) : RequestConfig<CreateMeTemplateRequest> {
+        val localVariableBody = createMeTemplateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/me/templates",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Apply a template to many listings.
+    * Writes the template into each listing in &#x60;ids&#x60; (up to 500, the caller&#39;s own). &#x60;mode&#x60; fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (&#x60;bulkJobId&#x60;); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+    * @param id  
+    * @param createMeTemplateApplyBulkRequest  (optional)
+    * @return CreateMeTemplateApplyBulkResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createMeTemplateApplyBulk(id: java.util.UUID, createMeTemplateApplyBulkRequest: CreateMeTemplateApplyBulkRequest? = null) : CreateMeTemplateApplyBulkResponse {
+        val localVarResponse = createMeTemplateApplyBulkWithHttpInfo(id = id, createMeTemplateApplyBulkRequest = createMeTemplateApplyBulkRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMeTemplateApplyBulkResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Apply a template to many listings.
+    * Writes the template into each listing in &#x60;ids&#x60; (up to 500, the caller&#39;s own). &#x60;mode&#x60; fill_empty (the default) fills only the fields a listing has no value for; overwrite replaces every field the template fills. Title and description render against each listing ({brand}, {size}, …) and are pushed to the marketplaces the listing is live on through a bulk job (&#x60;bulkJobId&#x60;); the other fields land on the listing and go out with its next publish or sync. Returns { matched, updated, unchanged, bulkJobId }.
+    * @param id  
+    * @param createMeTemplateApplyBulkRequest  (optional)
+    * @return ApiResponse<CreateMeTemplateApplyBulkResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createMeTemplateApplyBulkWithHttpInfo(id: java.util.UUID, createMeTemplateApplyBulkRequest: CreateMeTemplateApplyBulkRequest? = null) : ApiResponse<CreateMeTemplateApplyBulkResponse?> {
+        val localVariableConfig = createMeTemplateApplyBulkRequestConfig(id = id, createMeTemplateApplyBulkRequest = createMeTemplateApplyBulkRequest)
+
+        return request<CreateMeTemplateApplyBulkRequest, CreateMeTemplateApplyBulkResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createMeTemplateApplyBulk
+    *
+    * @param id  
+    * @param createMeTemplateApplyBulkRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createMeTemplateApplyBulkRequestConfig(id: java.util.UUID, createMeTemplateApplyBulkRequest: CreateMeTemplateApplyBulkRequest? = null) : RequestConfig<CreateMeTemplateApplyBulkRequest> {
+        val localVariableBody = createMeTemplateApplyBulkRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/me/templates/{id}/apply-bulk".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -194,6 +276,7 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Render a template&#39;s title + description against a context.
     * 
     * @param id  
+    * @param createMeTemplateRenderRequest  (optional)
     * @return CreateMeTemplateRenderResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -203,8 +286,8 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createMeTemplateRender(id: java.util.UUID) : CreateMeTemplateRenderResponse {
-        val localVarResponse = createMeTemplateRenderWithHttpInfo(id = id)
+    fun createMeTemplateRender(id: java.util.UUID, createMeTemplateRenderRequest: CreateMeTemplateRenderRequest? = null) : CreateMeTemplateRenderResponse {
+        val localVarResponse = createMeTemplateRenderWithHttpInfo(id = id, createMeTemplateRenderRequest = createMeTemplateRenderRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMeTemplateRenderResponse
@@ -225,16 +308,17 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Render a template&#39;s title + description against a context.
     * 
     * @param id  
+    * @param createMeTemplateRenderRequest  (optional)
     * @return ApiResponse<CreateMeTemplateRenderResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createMeTemplateRenderWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateMeTemplateRenderResponse?> {
-        val localVariableConfig = createMeTemplateRenderRequestConfig(id = id)
+    fun createMeTemplateRenderWithHttpInfo(id: java.util.UUID, createMeTemplateRenderRequest: CreateMeTemplateRenderRequest? = null) : ApiResponse<CreateMeTemplateRenderResponse?> {
+        val localVariableConfig = createMeTemplateRenderRequestConfig(id = id, createMeTemplateRenderRequest = createMeTemplateRenderRequest)
 
-        return request<Unit, CreateMeTemplateRenderResponse>(
+        return request<CreateMeTemplateRenderRequest, CreateMeTemplateRenderResponse>(
             localVariableConfig
         )
     }
@@ -243,12 +327,14 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createMeTemplateRender
     *
     * @param id  
+    * @param createMeTemplateRenderRequest  (optional)
     * @return RequestConfig
     */
-    fun createMeTemplateRenderRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createMeTemplateRenderRequestConfig(id: java.util.UUID, createMeTemplateRenderRequest: CreateMeTemplateRenderRequest? = null) : RequestConfig<CreateMeTemplateRenderRequest> {
+        val localVariableBody = createMeTemplateRenderRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -264,7 +350,7 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Mint or return an existing share token for a template.
     * 
     * @param id  
-    * @return CreateMeTemplateShareResponse
+    * @return TokenObject
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -273,11 +359,11 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createMeTemplateShare(id: java.util.UUID) : CreateMeTemplateShareResponse {
+    fun createMeTemplateShare(id: java.util.UUID) : TokenObject {
         val localVarResponse = createMeTemplateShareWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMeTemplateShareResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TokenObject
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -295,16 +381,16 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Mint or return an existing share token for a template.
     * 
     * @param id  
-    * @return ApiResponse<CreateMeTemplateShareResponse?>
+    * @return ApiResponse<TokenObject?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createMeTemplateShareWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateMeTemplateShareResponse?> {
+    fun createMeTemplateShareWithHttpInfo(id: java.util.UUID) : ApiResponse<TokenObject?> {
         val localVariableConfig = createMeTemplateShareRequestConfig(id = id)
 
-        return request<Unit, CreateMeTemplateShareResponse>(
+        return request<Unit, TokenObject>(
             localVariableConfig
         )
     }
@@ -541,7 +627,7 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
-    * The seller&#39;s default template for a category.
+    * The seller&#39;s default template for a category (no category: the default for all new listings).
     * Returns { template: null } rather than 404 when the seller has no default for that category — \&quot;no default\&quot; is a normal answer, not an error, and callers hydrate a form from it.
     * @return GetMeTemplateSuggestResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -571,7 +657,7 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
-    * The seller&#39;s default template for a category.
+    * The seller&#39;s default template for a category (no category: the default for all new listings).
     * Returns { template: null } rather than 404 when the seller has no default for that category — \&quot;no default\&quot; is a normal answer, not an error, and callers hydrate a form from it.
     * @return ApiResponse<GetMeTemplateSuggestResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -678,8 +764,19 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+     * enum for parameter scope
+     */
+     enum class Scope_listMeTemplates(val value: kotlin.String) {
+         @Json(name = "description") DESCRIPTION("description"),
+         @Json(name = "listing") LISTING("listing"),
+         ;
+     }
+
+    /**
     * List the seller&#39;s templates.
     * 
+    * @param scope  (optional)
+    * @param category  (optional)
     * @return ListMeTemplatesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -689,8 +786,8 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listMeTemplates() : ListMeTemplatesResponse {
-        val localVarResponse = listMeTemplatesWithHttpInfo()
+    fun listMeTemplates(scope: Scope_listMeTemplates? = null, category: kotlin.String? = null) : ListMeTemplatesResponse {
+        val localVarResponse = listMeTemplatesWithHttpInfo(scope = scope, category = category)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListMeTemplatesResponse
@@ -710,14 +807,16 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * List the seller&#39;s templates.
     * 
+    * @param scope  (optional)
+    * @param category  (optional)
     * @return ApiResponse<ListMeTemplatesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listMeTemplatesWithHttpInfo() : ApiResponse<ListMeTemplatesResponse?> {
-        val localVariableConfig = listMeTemplatesRequestConfig()
+    fun listMeTemplatesWithHttpInfo(scope: Scope_listMeTemplates? = null, category: kotlin.String? = null) : ApiResponse<ListMeTemplatesResponse?> {
+        val localVariableConfig = listMeTemplatesRequestConfig(scope = scope, category = category)
 
         return request<Unit, ListMeTemplatesResponse>(
             localVariableConfig
@@ -727,11 +826,21 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation listMeTemplates
     *
+    * @param scope  (optional)
+    * @param category  (optional)
     * @return RequestConfig
     */
-    fun listMeTemplatesRequestConfig() : RequestConfig<Unit> {
+    fun listMeTemplatesRequestConfig(scope: Scope_listMeTemplates? = null, category: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (scope != null) {
+                    put("scope", listOf(scope.toString()))
+                }
+                if (category != null) {
+                    put("category", listOf(category.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -748,6 +857,7 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Patch a template.
     * 
     * @param id  
+    * @param createMeTemplateRequest  
     * @return ListMeTemplatesItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -757,8 +867,8 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateMeTemplate(id: java.util.UUID) : ListMeTemplatesItem {
-        val localVarResponse = updateMeTemplateWithHttpInfo(id = id)
+    fun updateMeTemplate(id: java.util.UUID, createMeTemplateRequest: CreateMeTemplateRequest) : ListMeTemplatesItem {
+        val localVarResponse = updateMeTemplateWithHttpInfo(id = id, createMeTemplateRequest = createMeTemplateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListMeTemplatesItem
@@ -779,16 +889,17 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Patch a template.
     * 
     * @param id  
+    * @param createMeTemplateRequest  
     * @return ApiResponse<ListMeTemplatesItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateMeTemplateWithHttpInfo(id: java.util.UUID) : ApiResponse<ListMeTemplatesItem?> {
-        val localVariableConfig = updateMeTemplateRequestConfig(id = id)
+    fun updateMeTemplateWithHttpInfo(id: java.util.UUID, createMeTemplateRequest: CreateMeTemplateRequest) : ApiResponse<ListMeTemplatesItem?> {
+        val localVariableConfig = updateMeTemplateRequestConfig(id = id, createMeTemplateRequest = createMeTemplateRequest)
 
-        return request<Unit, ListMeTemplatesItem>(
+        return request<CreateMeTemplateRequest, ListMeTemplatesItem>(
             localVariableConfig
         )
     }
@@ -797,12 +908,14 @@ class TemplatesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateMeTemplate
     *
     * @param id  
+    * @param createMeTemplateRequest  
     * @return RequestConfig
     */
-    fun updateMeTemplateRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateMeTemplateRequestConfig(id: java.util.UUID, createMeTemplateRequest: CreateMeTemplateRequest) : RequestConfig<CreateMeTemplateRequest> {
+        val localVariableBody = createMeTemplateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

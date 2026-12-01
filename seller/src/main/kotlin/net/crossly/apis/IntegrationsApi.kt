@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,11 +22,82 @@ package net.crossly.apis
 
 import java.io.IOException
 
-import net.crossly.models.common.CreateNotificationIntegrationTestResponse
+import net.crossly.models.crm.CreateCrmIntegrationRequest
+import net.crossly.models.crm.CreateCrmIntegrationResponse
+import net.crossly.models.crm.CreateCrmIntegrationTestResponse
+import net.crossly.models.design.CreateDesignToolImportRequest
+import net.crossly.models.design.CreateDesignToolImportResponse
+import net.crossly.models.email.CreateEmailProviderRequest
+import net.crossly.models.email.CreateEmailProviderResponse
+import net.crossly.models.email.CreateEmailProviderTestRequest
+import net.crossly.models.email.CreateEmailProviderTestResponse
+import net.crossly.models.email.CreateEmailProviderWebhookUrlResponse
+import net.crossly.models.integration.CreateIntegrationLinearIssueRequest
+import net.crossly.models.integration.CreateIntegrationLinearIssueResponse
+import net.crossly.models.integration.CreateIntegrationQuickbookDocRepostResponse
+import net.crossly.models.integration.CreateIntegrationQuickbookStartResponse
+import net.crossly.models.integration.CreateIntegrationSlackTestResponse
+import net.crossly.models.notification.CreateNotificationIntegrationRequest
+import net.crossly.models.notification.CreateNotificationIntegrationResponse
+import net.crossly.models.notification.CreateNotificationIntegrationTestResponse
+import net.crossly.models.common.CreateNotifyActionResponse
+import net.crossly.models.print.CreatePrintMailCredentialRequest
+import net.crossly.models.print.CreatePrintMailCredentialResponse
+import net.crossly.models.print.CreatePrintMailCredentialTestByIdResponse
+import net.crossly.models.print.CreatePrintMailCredentialTestRequest
+import net.crossly.models.print.CreatePrintMailCredentialTestResponse
+import net.crossly.models.discord.DeleteDiscordResponse
+import net.crossly.models.integration.DeleteIntegrationLinearResponse
+import net.crossly.models.integration.DeleteIntegrationSentryResponse
+import net.crossly.models.live.DeleteLiveClipResponse
 import net.crossly.models.common.Error
-import net.crossly.models.common.IdResponse
-import net.crossly.models.common.ListNotificationIntegrationsResponse
+import net.crossly.models.design.GetDesignToolResponse
+import net.crossly.models.discord.GetDiscordResponse
+import net.crossly.models.integration.GetIntegrationLinearResponse
+import net.crossly.models.integration.GetIntegrationQuickbookResponse
+import net.crossly.models.integration.GetIntegrationResponse
+import net.crossly.models.integration.GetIntegrationSentryResponse
+import net.crossly.models.integration.GetIntegrationSlackChannelResponse
+import net.crossly.models.integration.GetIntegrationSlackResponse
+import net.crossly.models.integration.GetIntegrationSupabaseResponse
+import net.crossly.models.print.GetPrintMailEstimateResponse
+import net.crossly.models.common.IntegrationNotionResponse
+import net.crossly.models.common.IntegrationResponse
+import net.crossly.models.common.IntegrationResponse2
+import net.crossly.models.common.IntegrationResponse3
+import net.crossly.models.crm.ListCrmIntegrationLogsResponse
+import net.crossly.models.crm.ListCrmIntegrationsResponse
+import net.crossly.models.integration.ListIntegrationLinearIssuesResponse
+import net.crossly.models.integration.ListIntegrationLinearTeamLabelsResponse
+import net.crossly.models.integration.ListIntegrationLinearTeamsResponse
+import net.crossly.models.integration.ListIntegrationNotionPagesResponse
+import net.crossly.models.integration.ListIntegrationQuickbookAccountsResponse
+import net.crossly.models.integration.ListIntegrationQuickbookDocsResponse
+import net.crossly.models.integration.ListIntegrationQuickbookTaxCodesResponse
+import net.crossly.models.integration.ListIntegrationSentryActionsResponse
+import net.crossly.models.integration.ListIntegrationSentryLinksResponse
+import net.crossly.models.integration.ListIntegrationSupabaseProjectsResponse
+import net.crossly.models.notification.ListNotificationIntegrationsResponse
+import net.crossly.models.print.ListPrintMailCredentialsResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.common.SuccessResponse
+import net.crossly.models.common.TokenObject
+import net.crossly.models.crm.UpdateCrmIntegrationRequest
+import net.crossly.models.design.UpdateDesignToolResponse
+import net.crossly.models.discord.UpdateDiscordAlertRequest
+import net.crossly.models.discord.UpdateDiscordAlertResponse
+import net.crossly.models.email.UpdateEmailProviderRequest
+import net.crossly.models.email.UpdateEmailProviderResponse
+import net.crossly.models.integration.UpdateIntegrationLinearRequest
+import net.crossly.models.integration.UpdateIntegrationLinearResponse
+import net.crossly.models.integration.UpdateIntegrationNotionPageRequest
+import net.crossly.models.integration.UpdateIntegrationNotionSettingRequest
+import net.crossly.models.integration.UpdateIntegrationQuickbookSettingRequest
+import net.crossly.models.integration.UpdateIntegrationSlackRequest
+import net.crossly.models.integration.UpdateIntegrationSlackResponse
+import net.crossly.models.integration.UpdateIntegrationSupabaseProjectRequest
+import net.crossly.models.notification.UpdateNotificationIntegrationRequest
+import net.crossly.models.print.UpdatePrintMailCredentialRequest
 
 import com.squareup.moshi.Json
 
@@ -52,9 +123,10 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Add a Slack/Discord/Webhook destination.
+    * Connect a custom webhook CRM or Mailchimp. HubSpot, Salesforce, Pipedrive and Zoho connect by signing in from the dashboard.
     * 
-    * @return IdResponse
+    * @param createCrmIntegrationRequest  (optional)
+    * @return CreateCrmIntegrationResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -63,11 +135,11 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createNotificationIntegration() : IdResponse {
-        val localVarResponse = createNotificationIntegrationWithHttpInfo()
+    fun createCrmIntegration(createCrmIntegrationRequest: CreateCrmIntegrationRequest? = null) : CreateCrmIntegrationResponse {
+        val localVarResponse = createCrmIntegrationWithHttpInfo(createCrmIntegrationRequest = createCrmIntegrationRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as IdResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCrmIntegrationResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -82,18 +154,1193 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Add a Slack/Discord/Webhook destination.
+    * Connect a custom webhook CRM or Mailchimp. HubSpot, Salesforce, Pipedrive and Zoho connect by signing in from the dashboard.
     * 
-    * @return ApiResponse<IdResponse?>
+    * @param createCrmIntegrationRequest  (optional)
+    * @return ApiResponse<CreateCrmIntegrationResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createNotificationIntegrationWithHttpInfo() : ApiResponse<IdResponse?> {
-        val localVariableConfig = createNotificationIntegrationRequestConfig()
+    fun createCrmIntegrationWithHttpInfo(createCrmIntegrationRequest: CreateCrmIntegrationRequest? = null) : ApiResponse<CreateCrmIntegrationResponse?> {
+        val localVariableConfig = createCrmIntegrationRequestConfig(createCrmIntegrationRequest = createCrmIntegrationRequest)
 
-        return request<Unit, IdResponse>(
+        return request<CreateCrmIntegrationRequest, CreateCrmIntegrationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createCrmIntegration
+    *
+    * @param createCrmIntegrationRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createCrmIntegrationRequestConfig(createCrmIntegrationRequest: CreateCrmIntegrationRequest? = null) : RequestConfig<CreateCrmIntegrationRequest> {
+        val localVariableBody = createCrmIntegrationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/crm/integrations",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Send a sample buyer to the CRM and report whether it arrived, in one sanitized line.
+    * 
+    * @param id  
+    * @return CreateCrmIntegrationTestResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createCrmIntegrationTest(id: kotlin.String) : CreateCrmIntegrationTestResponse {
+        val localVarResponse = createCrmIntegrationTestWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCrmIntegrationTestResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Send a sample buyer to the CRM and report whether it arrived, in one sanitized line.
+    * 
+    * @param id  
+    * @return ApiResponse<CreateCrmIntegrationTestResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createCrmIntegrationTestWithHttpInfo(id: kotlin.String) : ApiResponse<CreateCrmIntegrationTestResponse?> {
+        val localVariableConfig = createCrmIntegrationTestRequestConfig(id = id)
+
+        return request<Unit, CreateCrmIntegrationTestResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createCrmIntegrationTest
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createCrmIntegrationTestRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/crm/integrations/{id}/test".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Import Figma frames or Canva pages as images on the Crossly CDN, for the site editor, share cards, ad creatives, Branding drops or lookbooks.
+    * 
+    * @param createDesignToolImportRequest  (optional)
+    * @return CreateDesignToolImportResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createDesignToolImport(createDesignToolImportRequest: CreateDesignToolImportRequest? = null) : CreateDesignToolImportResponse {
+        val localVarResponse = createDesignToolImportWithHttpInfo(createDesignToolImportRequest = createDesignToolImportRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDesignToolImportResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Import Figma frames or Canva pages as images on the Crossly CDN, for the site editor, share cards, ad creatives, Branding drops or lookbooks.
+    * 
+    * @param createDesignToolImportRequest  (optional)
+    * @return ApiResponse<CreateDesignToolImportResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDesignToolImportWithHttpInfo(createDesignToolImportRequest: CreateDesignToolImportRequest? = null) : ApiResponse<CreateDesignToolImportResponse?> {
+        val localVariableConfig = createDesignToolImportRequestConfig(createDesignToolImportRequest = createDesignToolImportRequest)
+
+        return request<CreateDesignToolImportRequest, CreateDesignToolImportResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDesignToolImport
+    *
+    * @param createDesignToolImportRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createDesignToolImportRequestConfig(createDesignToolImportRequest: CreateDesignToolImportRequest? = null) : RequestConfig<CreateDesignToolImportRequest> {
+        val localVariableBody = createDesignToolImportRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/design-tools/import",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Connect an email sender (16 providers). The key is encrypted; the event webhook URL is returned once.
+    * 
+    * @param createEmailProviderRequest  (optional)
+    * @return CreateEmailProviderResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createEmailProvider(createEmailProviderRequest: CreateEmailProviderRequest? = null) : CreateEmailProviderResponse {
+        val localVarResponse = createEmailProviderWithHttpInfo(createEmailProviderRequest = createEmailProviderRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateEmailProviderResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Connect an email sender (16 providers). The key is encrypted; the event webhook URL is returned once.
+    * 
+    * @param createEmailProviderRequest  (optional)
+    * @return ApiResponse<CreateEmailProviderResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createEmailProviderWithHttpInfo(createEmailProviderRequest: CreateEmailProviderRequest? = null) : ApiResponse<CreateEmailProviderResponse?> {
+        val localVariableConfig = createEmailProviderRequestConfig(createEmailProviderRequest = createEmailProviderRequest)
+
+        return request<CreateEmailProviderRequest, CreateEmailProviderResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createEmailProvider
+    *
+    * @param createEmailProviderRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createEmailProviderRequestConfig(createEmailProviderRequest: CreateEmailProviderRequest? = null) : RequestConfig<CreateEmailProviderRequest> {
+        val localVariableBody = createEmailProviderRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/email-providers",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Send a real test email through the sender; the result is one sanitized line.
+    * 
+    * @param id  
+    * @param createEmailProviderTestRequest  (optional)
+    * @return CreateEmailProviderTestResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createEmailProviderTest(id: kotlin.String, createEmailProviderTestRequest: CreateEmailProviderTestRequest? = null) : CreateEmailProviderTestResponse {
+        val localVarResponse = createEmailProviderTestWithHttpInfo(id = id, createEmailProviderTestRequest = createEmailProviderTestRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateEmailProviderTestResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Send a real test email through the sender; the result is one sanitized line.
+    * 
+    * @param id  
+    * @param createEmailProviderTestRequest  (optional)
+    * @return ApiResponse<CreateEmailProviderTestResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createEmailProviderTestWithHttpInfo(id: kotlin.String, createEmailProviderTestRequest: CreateEmailProviderTestRequest? = null) : ApiResponse<CreateEmailProviderTestResponse?> {
+        val localVariableConfig = createEmailProviderTestRequestConfig(id = id, createEmailProviderTestRequest = createEmailProviderTestRequest)
+
+        return request<CreateEmailProviderTestRequest, CreateEmailProviderTestResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createEmailProviderTest
+    *
+    * @param id  
+    * @param createEmailProviderTestRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createEmailProviderTestRequestConfig(id: kotlin.String, createEmailProviderTestRequest: CreateEmailProviderTestRequest? = null) : RequestConfig<CreateEmailProviderTestRequest> {
+        val localVariableBody = createEmailProviderTestRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/email-providers/{id}/test".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Make a new event webhook URL for the sender (the old one stops working). It is returned once.
+    * 
+    * @param id  
+    * @return CreateEmailProviderWebhookUrlResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createEmailProviderWebhookUrl(id: kotlin.String) : CreateEmailProviderWebhookUrlResponse {
+        val localVarResponse = createEmailProviderWebhookUrlWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateEmailProviderWebhookUrlResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Make a new event webhook URL for the sender (the old one stops working). It is returned once.
+    * 
+    * @param id  
+    * @return ApiResponse<CreateEmailProviderWebhookUrlResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createEmailProviderWebhookUrlWithHttpInfo(id: kotlin.String) : ApiResponse<CreateEmailProviderWebhookUrlResponse?> {
+        val localVariableConfig = createEmailProviderWebhookUrlRequestConfig(id = id)
+
+        return request<Unit, CreateEmailProviderWebhookUrlResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createEmailProviderWebhookUrl
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createEmailProviderWebhookUrlRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/email-providers/{id}/webhook-url".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Create a Linear issue from a listing, order, inventory item, workflow or marketplace connection, in the connection&#39;s team (or &#x60;teamId&#x60;). The body links back to the record in Crossly.
+    * 
+    * @param createIntegrationLinearIssueRequest  (optional)
+    * @return CreateIntegrationLinearIssueResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createIntegrationLinearIssue(createIntegrationLinearIssueRequest: CreateIntegrationLinearIssueRequest? = null) : CreateIntegrationLinearIssueResponse {
+        val localVarResponse = createIntegrationLinearIssueWithHttpInfo(createIntegrationLinearIssueRequest = createIntegrationLinearIssueRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateIntegrationLinearIssueResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Create a Linear issue from a listing, order, inventory item, workflow or marketplace connection, in the connection&#39;s team (or &#x60;teamId&#x60;). The body links back to the record in Crossly.
+    * 
+    * @param createIntegrationLinearIssueRequest  (optional)
+    * @return ApiResponse<CreateIntegrationLinearIssueResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createIntegrationLinearIssueWithHttpInfo(createIntegrationLinearIssueRequest: CreateIntegrationLinearIssueRequest? = null) : ApiResponse<CreateIntegrationLinearIssueResponse?> {
+        val localVariableConfig = createIntegrationLinearIssueRequestConfig(createIntegrationLinearIssueRequest = createIntegrationLinearIssueRequest)
+
+        return request<CreateIntegrationLinearIssueRequest, CreateIntegrationLinearIssueResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createIntegrationLinearIssue
+    *
+    * @param createIntegrationLinearIssueRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createIntegrationLinearIssueRequestConfig(createIntegrationLinearIssueRequest: CreateIntegrationLinearIssueRequest? = null) : RequestConfig<CreateIntegrationLinearIssueRequest> {
+        val localVariableBody = createIntegrationLinearIssueRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/integrations/linear/issues",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The Notion consent URL to open in a browser. Share one page in Notion&#39;s picker; Crossly makes its databases there.
+    * 
+    * @return IntegrationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createIntegrationNotionConnectUrl() : IntegrationResponse {
+        val localVarResponse = createIntegrationNotionConnectUrlWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The Notion consent URL to open in a browser. Share one page in Notion&#39;s picker; Crossly makes its databases there.
+    * 
+    * @return ApiResponse<IntegrationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createIntegrationNotionConnectUrlWithHttpInfo() : ApiResponse<IntegrationResponse?> {
+        val localVariableConfig = createIntegrationNotionConnectUrlRequestConfig()
+
+        return request<Unit, IntegrationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createIntegrationNotionConnectUrl
+    *
+    * @return RequestConfig
+    */
+    fun createIntegrationNotionConnectUrlRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/integrations/notion/connect-url",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Sync now: queue a full sync (changed rows written, rows gone from Crossly moved to the Notion trash).
+    * 
+    * @return IntegrationResponse2
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createIntegrationNotionSync() : IntegrationResponse2 {
+        val localVarResponse = createIntegrationNotionSyncWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationResponse2
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Sync now: queue a full sync (changed rows written, rows gone from Crossly moved to the Notion trash).
+    * 
+    * @return ApiResponse<IntegrationResponse2?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createIntegrationNotionSyncWithHttpInfo() : ApiResponse<IntegrationResponse2?> {
+        val localVariableConfig = createIntegrationNotionSyncRequestConfig()
+
+        return request<Unit, IntegrationResponse2>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createIntegrationNotionSync
+    *
+    * @return RequestConfig
+    */
+    fun createIntegrationNotionSyncRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/integrations/notion/sync",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Create the default accounts and items the company is missing (Marketplace Sales, Marketplace Fees, …) and map them.
+    * 
+    * @return CreateIntegrationQuickbookStartResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createIntegrationQuickbookAccountDefault() : CreateIntegrationQuickbookStartResponse {
+        val localVarResponse = createIntegrationQuickbookAccountDefaultWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateIntegrationQuickbookStartResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Create the default accounts and items the company is missing (Marketplace Sales, Marketplace Fees, …) and map them.
+    * 
+    * @return ApiResponse<CreateIntegrationQuickbookStartResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createIntegrationQuickbookAccountDefaultWithHttpInfo() : ApiResponse<CreateIntegrationQuickbookStartResponse?> {
+        val localVariableConfig = createIntegrationQuickbookAccountDefaultRequestConfig()
+
+        return request<Unit, CreateIntegrationQuickbookStartResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createIntegrationQuickbookAccountDefault
+    *
+    * @return RequestConfig
+    */
+    fun createIntegrationQuickbookAccountDefaultRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/integrations/quickbooks/accounts/defaults",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Intuit&#39;s consent URL to open in a browser. Connecting lands on the QuickBooks settings page.
+    * 
+    * @return IntegrationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createIntegrationQuickbookConnectUrl() : IntegrationResponse {
+        val localVarResponse = createIntegrationQuickbookConnectUrlWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Intuit&#39;s consent URL to open in a browser. Connecting lands on the QuickBooks settings page.
+    * 
+    * @return ApiResponse<IntegrationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createIntegrationQuickbookConnectUrlWithHttpInfo() : ApiResponse<IntegrationResponse?> {
+        val localVariableConfig = createIntegrationQuickbookConnectUrlRequestConfig()
+
+        return request<Unit, IntegrationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createIntegrationQuickbookConnectUrl
+    *
+    * @return RequestConfig
+    */
+    fun createIntegrationQuickbookConnectUrlRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/integrations/quickbooks/connect-url",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Post a failed document, or one deleted or voided in QuickBooks, again (queued with the next sync).
+    * 
+    * @param id  
+    * @return CreateIntegrationQuickbookDocRepostResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createIntegrationQuickbookDocRepost(id: kotlin.String) : CreateIntegrationQuickbookDocRepostResponse {
+        val localVarResponse = createIntegrationQuickbookDocRepostWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateIntegrationQuickbookDocRepostResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Post a failed document, or one deleted or voided in QuickBooks, again (queued with the next sync).
+    * 
+    * @param id  
+    * @return ApiResponse<CreateIntegrationQuickbookDocRepostResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createIntegrationQuickbookDocRepostWithHttpInfo(id: kotlin.String) : ApiResponse<CreateIntegrationQuickbookDocRepostResponse?> {
+        val localVariableConfig = createIntegrationQuickbookDocRepostRequestConfig(id = id)
+
+        return request<Unit, CreateIntegrationQuickbookDocRepostResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createIntegrationQuickbookDocRepost
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createIntegrationQuickbookDocRepostRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/integrations/quickbooks/docs/{id}/repost".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Start syncing with the current settings: posts every sale since the start date, then keeps posting daily.
+    * 
+    * @return CreateIntegrationQuickbookStartResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createIntegrationQuickbookStart() : CreateIntegrationQuickbookStartResponse {
+        val localVarResponse = createIntegrationQuickbookStartWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateIntegrationQuickbookStartResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Start syncing with the current settings: posts every sale since the start date, then keeps posting daily.
+    * 
+    * @return ApiResponse<CreateIntegrationQuickbookStartResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createIntegrationQuickbookStartWithHttpInfo() : ApiResponse<CreateIntegrationQuickbookStartResponse?> {
+        val localVariableConfig = createIntegrationQuickbookStartRequestConfig()
+
+        return request<Unit, CreateIntegrationQuickbookStartResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createIntegrationQuickbookStart
+    *
+    * @return RequestConfig
+    */
+    fun createIntegrationQuickbookStartRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/integrations/quickbooks/start",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Sync now: queue a sync (new sales and refunds assigned and posted, failed documents retried).
+    * 
+    * @return IntegrationResponse2
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createIntegrationQuickbookSync() : IntegrationResponse2 {
+        val localVarResponse = createIntegrationQuickbookSyncWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationResponse2
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Sync now: queue a sync (new sales and refunds assigned and posted, failed documents retried).
+    * 
+    * @return ApiResponse<IntegrationResponse2?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createIntegrationQuickbookSyncWithHttpInfo() : ApiResponse<IntegrationResponse2?> {
+        val localVariableConfig = createIntegrationQuickbookSyncRequestConfig()
+
+        return request<Unit, IntegrationResponse2>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createIntegrationQuickbookSync
+    *
+    * @return RequestConfig
+    */
+    fun createIntegrationQuickbookSyncRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/integrations/quickbooks/sync",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Post a test message to the chosen channel.
+    * 
+    * @param id  
+    * @return CreateIntegrationSlackTestResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createIntegrationSlackTest(id: kotlin.String) : CreateIntegrationSlackTestResponse {
+        val localVarResponse = createIntegrationSlackTestWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateIntegrationSlackTestResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Post a test message to the chosen channel.
+    * 
+    * @param id  
+    * @return ApiResponse<CreateIntegrationSlackTestResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createIntegrationSlackTestWithHttpInfo(id: kotlin.String) : ApiResponse<CreateIntegrationSlackTestResponse?> {
+        val localVariableConfig = createIntegrationSlackTestRequestConfig(id = id)
+
+        return request<Unit, CreateIntegrationSlackTestResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createIntegrationSlackTest
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createIntegrationSlackTestRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/integrations/slack/{id}/test".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The Supabase consent URL to open in a browser. After consent the seller lands on Settings › Integrations › Supabase to pick a project.
+    * 
+    * @return IntegrationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createIntegrationSupabaseConnectUrl() : IntegrationResponse {
+        val localVarResponse = createIntegrationSupabaseConnectUrlWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The Supabase consent URL to open in a browser. After consent the seller lands on Settings › Integrations › Supabase to pick a project.
+    * 
+    * @return ApiResponse<IntegrationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createIntegrationSupabaseConnectUrlWithHttpInfo() : ApiResponse<IntegrationResponse?> {
+        val localVariableConfig = createIntegrationSupabaseConnectUrlRequestConfig()
+
+        return request<Unit, IntegrationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createIntegrationSupabaseConnectUrl
+    *
+    * @return RequestConfig
+    */
+    fun createIntegrationSupabaseConnectUrlRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/integrations/supabase/connect-url",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Sync now: queue a full sync (every row upserted, rows gone from Crossly removed).
+    * 
+    * @return IntegrationResponse2
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createIntegrationSupabaseSync() : IntegrationResponse2 {
+        val localVarResponse = createIntegrationSupabaseSyncWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationResponse2
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Sync now: queue a full sync (every row upserted, rows gone from Crossly removed).
+    * 
+    * @return ApiResponse<IntegrationResponse2?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createIntegrationSupabaseSyncWithHttpInfo() : ApiResponse<IntegrationResponse2?> {
+        val localVariableConfig = createIntegrationSupabaseSyncRequestConfig()
+
+        return request<Unit, IntegrationResponse2>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createIntegrationSupabaseSync
+    *
+    * @return RequestConfig
+    */
+    fun createIntegrationSupabaseSyncRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/integrations/supabase/sync",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Deprecated alias: add a Slack/Discord/JSON webhook for automations. Use POST /api/v1/webhooks with kind.
+    * 
+    * @param createNotificationIntegrationRequest  
+    * @return CreateNotificationIntegrationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createNotificationIntegration(createNotificationIntegrationRequest: CreateNotificationIntegrationRequest) : CreateNotificationIntegrationResponse {
+        val localVarResponse = createNotificationIntegrationWithHttpInfo(createNotificationIntegrationRequest = createNotificationIntegrationRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateNotificationIntegrationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Deprecated alias: add a Slack/Discord/JSON webhook for automations. Use POST /api/v1/webhooks with kind.
+    * 
+    * @param createNotificationIntegrationRequest  
+    * @return ApiResponse<CreateNotificationIntegrationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createNotificationIntegrationWithHttpInfo(createNotificationIntegrationRequest: CreateNotificationIntegrationRequest) : ApiResponse<CreateNotificationIntegrationResponse?> {
+        val localVariableConfig = createNotificationIntegrationRequestConfig(createNotificationIntegrationRequest = createNotificationIntegrationRequest)
+
+        return request<CreateNotificationIntegrationRequest, CreateNotificationIntegrationResponse>(
             localVariableConfig
         )
     }
@@ -101,12 +1348,14 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createNotificationIntegration
     *
+    * @param createNotificationIntegrationRequest  
     * @return RequestConfig
     */
-    fun createNotificationIntegrationRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createNotificationIntegrationRequestConfig(createNotificationIntegrationRequest: CreateNotificationIntegrationRequest) : RequestConfig<CreateNotificationIntegrationRequest> {
+        val localVariableBody = createNotificationIntegrationRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -119,7 +1368,7 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Fire a canned test message to a notification destination.
+    * Deprecated alias: send a test message to a destination. Use POST /api/v1/webhooks/{id}/test.
     * 
     * @param id  
     * @return CreateNotificationIntegrationTestResponse
@@ -150,7 +1399,7 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Fire a canned test message to a notification destination.
+    * Deprecated alias: send a test message to a destination. Use POST /api/v1/webhooks/{id}/test.
     * 
     * @param id  
     * @return ApiResponse<CreateNotificationIntegrationTestResponse?>
@@ -189,7 +1438,1112 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Delete a notification destination.
+    * Decide a notification action from its signed token (an offer, a reprice, a label buy, a workflow approval). Single use; the token must be your own. Errors: expired (410), already decided (409).
+    * 
+    * @param tokenObject  
+    * @return CreateNotifyActionResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createNotifyAction(tokenObject: TokenObject) : CreateNotifyActionResponse {
+        val localVarResponse = createNotifyActionWithHttpInfo(tokenObject = tokenObject)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateNotifyActionResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Decide a notification action from its signed token (an offer, a reprice, a label buy, a workflow approval). Single use; the token must be your own. Errors: expired (410), already decided (409).
+    * 
+    * @param tokenObject  
+    * @return ApiResponse<CreateNotifyActionResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createNotifyActionWithHttpInfo(tokenObject: TokenObject) : ApiResponse<CreateNotifyActionResponse?> {
+        val localVariableConfig = createNotifyActionRequestConfig(tokenObject = tokenObject)
+
+        return request<TokenObject, CreateNotifyActionResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createNotifyAction
+    *
+    * @param tokenObject  
+    * @return RequestConfig
+    */
+    fun createNotifyActionRequestConfig(tokenObject: TokenObject) : RequestConfig<TokenObject> {
+        val localVariableBody = tokenObject
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/notify/actions",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Save a Lob or PostGrid key (tested against the provider first), with the return address and your per-piece prices.
+    * 
+    * @param createPrintMailCredentialRequest  (optional)
+    * @return CreatePrintMailCredentialResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createPrintMailCredential(createPrintMailCredentialRequest: CreatePrintMailCredentialRequest? = null) : CreatePrintMailCredentialResponse {
+        val localVarResponse = createPrintMailCredentialWithHttpInfo(createPrintMailCredentialRequest = createPrintMailCredentialRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreatePrintMailCredentialResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Save a Lob or PostGrid key (tested against the provider first), with the return address and your per-piece prices.
+    * 
+    * @param createPrintMailCredentialRequest  (optional)
+    * @return ApiResponse<CreatePrintMailCredentialResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createPrintMailCredentialWithHttpInfo(createPrintMailCredentialRequest: CreatePrintMailCredentialRequest? = null) : ApiResponse<CreatePrintMailCredentialResponse?> {
+        val localVariableConfig = createPrintMailCredentialRequestConfig(createPrintMailCredentialRequest = createPrintMailCredentialRequest)
+
+        return request<CreatePrintMailCredentialRequest, CreatePrintMailCredentialResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createPrintMailCredential
+    *
+    * @param createPrintMailCredentialRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createPrintMailCredentialRequestConfig(createPrintMailCredentialRequest: CreatePrintMailCredentialRequest? = null) : RequestConfig<CreatePrintMailCredentialRequest> {
+        val localVariableBody = createPrintMailCredentialRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/print-mail/credentials",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Check a Lob or PostGrid key with the provider before saving it. Saves nothing, mails nothing.
+    * 
+    * @param createPrintMailCredentialTestRequest  (optional)
+    * @return CreatePrintMailCredentialTestResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createPrintMailCredentialTest(createPrintMailCredentialTestRequest: CreatePrintMailCredentialTestRequest? = null) : CreatePrintMailCredentialTestResponse {
+        val localVarResponse = createPrintMailCredentialTestWithHttpInfo(createPrintMailCredentialTestRequest = createPrintMailCredentialTestRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreatePrintMailCredentialTestResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Check a Lob or PostGrid key with the provider before saving it. Saves nothing, mails nothing.
+    * 
+    * @param createPrintMailCredentialTestRequest  (optional)
+    * @return ApiResponse<CreatePrintMailCredentialTestResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createPrintMailCredentialTestWithHttpInfo(createPrintMailCredentialTestRequest: CreatePrintMailCredentialTestRequest? = null) : ApiResponse<CreatePrintMailCredentialTestResponse?> {
+        val localVariableConfig = createPrintMailCredentialTestRequestConfig(createPrintMailCredentialTestRequest = createPrintMailCredentialTestRequest)
+
+        return request<CreatePrintMailCredentialTestRequest, CreatePrintMailCredentialTestResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createPrintMailCredentialTest
+    *
+    * @param createPrintMailCredentialTestRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createPrintMailCredentialTestRequestConfig(createPrintMailCredentialTestRequest: CreatePrintMailCredentialTestRequest? = null) : RequestConfig<CreatePrintMailCredentialTestRequest> {
+        val localVariableBody = createPrintMailCredentialTestRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/print-mail/credentials/test",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Re-check a saved Lob or PostGrid key; the result is one sanitized line.
+    * 
+    * @param id  
+    * @return CreatePrintMailCredentialTestByIdResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createPrintMailCredentialTestById(id: kotlin.String) : CreatePrintMailCredentialTestByIdResponse {
+        val localVarResponse = createPrintMailCredentialTestByIdWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreatePrintMailCredentialTestByIdResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Re-check a saved Lob or PostGrid key; the result is one sanitized line.
+    * 
+    * @param id  
+    * @return ApiResponse<CreatePrintMailCredentialTestByIdResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createPrintMailCredentialTestByIdWithHttpInfo(id: kotlin.String) : ApiResponse<CreatePrintMailCredentialTestByIdResponse?> {
+        val localVariableConfig = createPrintMailCredentialTestByIdRequestConfig(id = id)
+
+        return request<Unit, CreatePrintMailCredentialTestByIdResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createPrintMailCredentialTestById
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createPrintMailCredentialTestByIdRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/print-mail/credentials/{id}/test".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Disconnect a CRM. Buyers stop flowing to it; its delivery log goes with it.
+    * 
+    * @param id  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteCrmIntegration(id: kotlin.String) : DeleteLiveClipResponse {
+        val localVarResponse = deleteCrmIntegrationWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Disconnect a CRM. Buyers stop flowing to it; its delivery log goes with it.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteLiveClipResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteCrmIntegrationWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = deleteCrmIntegrationRequestConfig(id = id)
+
+        return request<Unit, DeleteLiveClipResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteCrmIntegration
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteCrmIntegrationRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/crm/integrations/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Disconnect Figma or Canva for the store.
+    * 
+    * @param tool  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteDesignTool(tool: kotlin.String) : DeleteLiveClipResponse {
+        val localVarResponse = deleteDesignToolWithHttpInfo(tool = tool)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Disconnect Figma or Canva for the store.
+    * 
+    * @param tool  
+    * @return ApiResponse<DeleteLiveClipResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteDesignToolWithHttpInfo(tool: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = deleteDesignToolRequestConfig(tool = tool)
+
+        return request<Unit, DeleteLiveClipResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteDesignTool
+    *
+    * @param tool  
+    * @return RequestConfig
+    */
+    fun deleteDesignToolRequestConfig(tool: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/design-tools/{tool}".replace("{"+"tool"+"}", "$tool"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Disconnect your Discord account: alerts and store commands stop.
+    * 
+    * @return DeleteDiscordResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteDiscord() : DeleteDiscordResponse {
+        val localVarResponse = deleteDiscordWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteDiscordResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Disconnect your Discord account: alerts and store commands stop.
+    * 
+    * @return ApiResponse<DeleteDiscordResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteDiscordWithHttpInfo() : ApiResponse<DeleteDiscordResponse?> {
+        val localVariableConfig = deleteDiscordRequestConfig()
+
+        return request<Unit, DeleteDiscordResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteDiscord
+    *
+    * @return RequestConfig
+    */
+    fun deleteDiscordRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/discord",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Turn off a store feed you set up in a Discord channel.
+    * 
+    * @param id  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteDiscordFeed(id: kotlin.String) : DeleteLiveClipResponse {
+        val localVarResponse = deleteDiscordFeedWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Turn off a store feed you set up in a Discord channel.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteLiveClipResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteDiscordFeedWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = deleteDiscordFeedRequestConfig(id = id)
+
+        return request<Unit, DeleteLiveClipResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteDiscordFeed
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteDiscordFeedRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/discord/feeds/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Disconnect an email sender. The next newest becomes the default.
+    * 
+    * @param id  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteEmailProvider(id: kotlin.String) : DeleteLiveClipResponse {
+        val localVarResponse = deleteEmailProviderWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Disconnect an email sender. The next newest becomes the default.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteLiveClipResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteEmailProviderWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = deleteEmailProviderRequestConfig(id = id)
+
+        return request<Unit, DeleteLiveClipResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteEmailProvider
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteEmailProviderRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/email-providers/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Disconnect Linear from the store: the token is revoked at Linear and deleted from Crossly.
+    * 
+    * @return DeleteIntegrationLinearResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteIntegrationLinear() : DeleteIntegrationLinearResponse {
+        val localVarResponse = deleteIntegrationLinearWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteIntegrationLinearResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Disconnect Linear from the store: the token is revoked at Linear and deleted from Crossly.
+    * 
+    * @return ApiResponse<DeleteIntegrationLinearResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteIntegrationLinearWithHttpInfo() : ApiResponse<DeleteIntegrationLinearResponse?> {
+        val localVariableConfig = deleteIntegrationLinearRequestConfig()
+
+        return request<Unit, DeleteIntegrationLinearResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteIntegrationLinear
+    *
+    * @return RequestConfig
+    */
+    fun deleteIntegrationLinearRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/integrations/linear",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Disconnect Notion for this store: Crossly revokes and forgets its token and stops syncing. The databases stay in Notion.
+    * 
+    * @return IntegrationResponse3
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteIntegrationNotion() : IntegrationResponse3 {
+        val localVarResponse = deleteIntegrationNotionWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationResponse3
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Disconnect Notion for this store: Crossly revokes and forgets its token and stops syncing. The databases stay in Notion.
+    * 
+    * @return ApiResponse<IntegrationResponse3?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteIntegrationNotionWithHttpInfo() : ApiResponse<IntegrationResponse3?> {
+        val localVariableConfig = deleteIntegrationNotionRequestConfig()
+
+        return request<Unit, IntegrationResponse3>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteIntegrationNotion
+    *
+    * @return RequestConfig
+    */
+    fun deleteIntegrationNotionRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/integrations/notion",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Disconnect QuickBooks for this store: Crossly revokes and forgets its tokens and stops posting. Posted documents stay in QuickBooks.
+    * 
+    * @return IntegrationResponse3
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteIntegrationQuickbook() : IntegrationResponse3 {
+        val localVarResponse = deleteIntegrationQuickbookWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationResponse3
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Disconnect QuickBooks for this store: Crossly revokes and forgets its tokens and stops posting. Posted documents stay in QuickBooks.
+    * 
+    * @return ApiResponse<IntegrationResponse3?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteIntegrationQuickbookWithHttpInfo() : ApiResponse<IntegrationResponse3?> {
+        val localVariableConfig = deleteIntegrationQuickbookRequestConfig()
+
+        return request<Unit, IntegrationResponse3>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteIntegrationQuickbook
+    *
+    * @return RequestConfig
+    */
+    fun deleteIntegrationQuickbookRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/integrations/quickbooks",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Disconnect the store&#39;s Sentry integration (its tokens are deleted).
+    * 
+    * @return DeleteIntegrationSentryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteIntegrationSentry() : DeleteIntegrationSentryResponse {
+        val localVarResponse = deleteIntegrationSentryWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteIntegrationSentryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Disconnect the store&#39;s Sentry integration (its tokens are deleted).
+    * 
+    * @return ApiResponse<DeleteIntegrationSentryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteIntegrationSentryWithHttpInfo() : ApiResponse<DeleteIntegrationSentryResponse?> {
+        val localVariableConfig = deleteIntegrationSentryRequestConfig()
+
+        return request<Unit, DeleteIntegrationSentryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteIntegrationSentry
+    *
+    * @return RequestConfig
+    */
+    fun deleteIntegrationSentryRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/integrations/sentry",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Unlink one Sentry issue from its Crossly record.
+    * 
+    * @param id  
+    * @return SuccessResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteIntegrationSentryLink(id: kotlin.String) : SuccessResponse {
+        val localVarResponse = deleteIntegrationSentryLinkWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as SuccessResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Unlink one Sentry issue from its Crossly record.
+    * 
+    * @param id  
+    * @return ApiResponse<SuccessResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteIntegrationSentryLinkWithHttpInfo(id: kotlin.String) : ApiResponse<SuccessResponse?> {
+        val localVariableConfig = deleteIntegrationSentryLinkRequestConfig(id = id)
+
+        return request<Unit, SuccessResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteIntegrationSentryLink
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteIntegrationSentryLinkRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/integrations/sentry/links/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Disconnect a Slack workspace from the store: Slack revokes the bot token and Crossly deletes it.
+    * 
+    * @param id  
+    * @return OkResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteIntegrationSlack(id: kotlin.String) : OkResponse {
+        val localVarResponse = deleteIntegrationSlackWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Disconnect a Slack workspace from the store: Slack revokes the bot token and Crossly deletes it.
+    * 
+    * @param id  
+    * @return ApiResponse<OkResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteIntegrationSlackWithHttpInfo(id: kotlin.String) : ApiResponse<OkResponse?> {
+        val localVariableConfig = deleteIntegrationSlackRequestConfig(id = id)
+
+        return request<Unit, OkResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteIntegrationSlack
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteIntegrationSlackRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/integrations/slack/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Disconnect Supabase: Crossly forgets its tokens and stops syncing. The crossly tables stay in the project.
+    * 
+    * @return IntegrationResponse3
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteIntegrationSupabase() : IntegrationResponse3 {
+        val localVarResponse = deleteIntegrationSupabaseWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationResponse3
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Disconnect Supabase: Crossly forgets its tokens and stops syncing. The crossly tables stay in the project.
+    * 
+    * @return ApiResponse<IntegrationResponse3?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteIntegrationSupabaseWithHttpInfo() : ApiResponse<IntegrationResponse3?> {
+        val localVariableConfig = deleteIntegrationSupabaseRequestConfig()
+
+        return request<Unit, IntegrationResponse3>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteIntegrationSupabase
+    *
+    * @return RequestConfig
+    */
+    fun deleteIntegrationSupabaseRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/integrations/supabase",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Deprecated alias: delete a notification destination. Use DELETE /api/v1/webhooks/{id}.
     * 
     * @param id  
     * @return OkResponse
@@ -220,7 +2574,7 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Delete a notification destination.
+    * Deprecated alias: delete a notification destination. Use DELETE /api/v1/webhooks/{id}.
     * 
     * @param id  
     * @return ApiResponse<OkResponse?>
@@ -259,7 +2613,1872 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * List Slack/Discord/Webhook destinations for notify.* automation actions.
+    * Remove a print and mail account.
+    * 
+    * @param id  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deletePrintMailCredential(id: kotlin.String) : DeleteLiveClipResponse {
+        val localVarResponse = deletePrintMailCredentialWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Remove a print and mail account.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteLiveClipResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deletePrintMailCredentialWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = deletePrintMailCredentialRequestConfig(id = id)
+
+        return request<Unit, DeleteLiveClipResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deletePrintMailCredential
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deletePrintMailCredentialRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/print-mail/credentials/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Whether Figma or Canva is connected for the store, and as whom. Never the token.
+    * 
+    * @param tool  
+    * @return GetDesignToolResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getDesignTool(tool: kotlin.String) : GetDesignToolResponse {
+        val localVarResponse = getDesignToolWithHttpInfo(tool = tool)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDesignToolResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Whether Figma or Canva is connected for the store, and as whom. Never the token.
+    * 
+    * @param tool  
+    * @return ApiResponse<GetDesignToolResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getDesignToolWithHttpInfo(tool: kotlin.String) : ApiResponse<GetDesignToolResponse?> {
+        val localVariableConfig = getDesignToolRequestConfig(tool = tool)
+
+        return request<Unit, GetDesignToolResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getDesignTool
+    *
+    * @param tool  
+    * @return RequestConfig
+    */
+    fun getDesignToolRequestConfig(tool: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/design-tools/{tool}".replace("{"+"tool"+"}", "$tool"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your Crossly Discord app link: Discord account, whether DMs reach you, install links, alert settings and channel feeds.
+    * 
+    * @return GetDiscordResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getDiscord() : GetDiscordResponse {
+        val localVarResponse = getDiscordWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDiscordResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your Crossly Discord app link: Discord account, whether DMs reach you, install links, alert settings and channel feeds.
+    * 
+    * @return ApiResponse<GetDiscordResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getDiscordWithHttpInfo() : ApiResponse<GetDiscordResponse?> {
+        val localVariableConfig = getDiscordRequestConfig()
+
+        return request<Unit, GetDiscordResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getDiscord
+    *
+    * @return RequestConfig
+    */
+    fun getDiscordRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/discord",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Every connected integration of the store (AI, CRM, email senders, design apps) as uniform rows.
+    * 
+    * @return GetIntegrationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getIntegration() : GetIntegrationResponse {
+        val localVarResponse = getIntegrationWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetIntegrationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Every connected integration of the store (AI, CRM, email senders, design apps) as uniform rows.
+    * 
+    * @return ApiResponse<GetIntegrationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getIntegrationWithHttpInfo() : ApiResponse<GetIntegrationResponse?> {
+        val localVariableConfig = getIntegrationRequestConfig()
+
+        return request<Unit, GetIntegrationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getIntegration
+    *
+    * @return RequestConfig
+    */
+    fun getIntegrationRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The store&#39;s Linear connection: workspace, team, project, labels, event toggles and status (never a token). &#x60;configured&#x60; is false when this deployment has no Linear app.
+    * 
+    * @return GetIntegrationLinearResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getIntegrationLinear() : GetIntegrationLinearResponse {
+        val localVarResponse = getIntegrationLinearWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetIntegrationLinearResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s Linear connection: workspace, team, project, labels, event toggles and status (never a token). &#x60;configured&#x60; is false when this deployment has no Linear app.
+    * 
+    * @return ApiResponse<GetIntegrationLinearResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getIntegrationLinearWithHttpInfo() : ApiResponse<GetIntegrationLinearResponse?> {
+        val localVariableConfig = getIntegrationLinearRequestConfig()
+
+        return request<Unit, GetIntegrationLinearResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getIntegrationLinear
+    *
+    * @return RequestConfig
+    */
+    fun getIntegrationLinearRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/linear",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The store&#39;s Notion sync: workspace, parent page, the Crossly databases, last sync, rows per database, the last error.
+    * 
+    * @return IntegrationNotionResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getIntegrationNotion() : IntegrationNotionResponse {
+        val localVarResponse = getIntegrationNotionWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationNotionResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s Notion sync: workspace, parent page, the Crossly databases, last sync, rows per database, the last error.
+    * 
+    * @return ApiResponse<IntegrationNotionResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getIntegrationNotionWithHttpInfo() : ApiResponse<IntegrationNotionResponse?> {
+        val localVariableConfig = getIntegrationNotionRequestConfig()
+
+        return request<Unit, IntegrationNotionResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getIntegrationNotion
+    *
+    * @return RequestConfig
+    */
+    fun getIntegrationNotionRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/notion",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The store&#39;s QuickBooks Online connection: company, settings, last sync, failed and out-of-sync documents, the last error.
+    * 
+    * @return GetIntegrationQuickbookResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getIntegrationQuickbook() : GetIntegrationQuickbookResponse {
+        val localVarResponse = getIntegrationQuickbookWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetIntegrationQuickbookResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s QuickBooks Online connection: company, settings, last sync, failed and out-of-sync documents, the last error.
+    * 
+    * @return ApiResponse<GetIntegrationQuickbookResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getIntegrationQuickbookWithHttpInfo() : ApiResponse<GetIntegrationQuickbookResponse?> {
+        val localVariableConfig = getIntegrationQuickbookRequestConfig()
+
+        return request<Unit, GetIntegrationQuickbookResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getIntegrationQuickbook
+    *
+    * @return RequestConfig
+    */
+    fun getIntegrationQuickbookRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/quickbooks",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The store&#39;s Sentry integration: configured, install link, linked org and status.
+    * 
+    * @return GetIntegrationSentryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getIntegrationSentry() : GetIntegrationSentryResponse {
+        val localVarResponse = getIntegrationSentryWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetIntegrationSentryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s Sentry integration: configured, install link, linked org and status.
+    * 
+    * @return ApiResponse<GetIntegrationSentryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getIntegrationSentryWithHttpInfo() : ApiResponse<GetIntegrationSentryResponse?> {
+        val localVariableConfig = getIntegrationSentryRequestConfig()
+
+        return request<Unit, GetIntegrationSentryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getIntegrationSentry
+    *
+    * @return RequestConfig
+    */
+    fun getIntegrationSentryRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/sentry",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The store&#39;s Slack workspaces: channel, event toggles and status (never a token). &#x60;configured&#x60; is false when this deployment has no Slack app.
+    * 
+    * @return GetIntegrationSlackResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getIntegrationSlack() : GetIntegrationSlackResponse {
+        val localVarResponse = getIntegrationSlackWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetIntegrationSlackResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s Slack workspaces: channel, event toggles and status (never a token). &#x60;configured&#x60; is false when this deployment has no Slack app.
+    * 
+    * @return ApiResponse<GetIntegrationSlackResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getIntegrationSlackWithHttpInfo() : ApiResponse<GetIntegrationSlackResponse?> {
+        val localVariableConfig = getIntegrationSlackRequestConfig()
+
+        return request<Unit, GetIntegrationSlackResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getIntegrationSlack
+    *
+    * @return RequestConfig
+    */
+    fun getIntegrationSlackRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/slack",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Channels the Crossly bot can see in that workspace (public, and private ones it was invited to).
+    * 
+    * @param id  
+    * @return GetIntegrationSlackChannelResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getIntegrationSlackChannel(id: kotlin.String) : GetIntegrationSlackChannelResponse {
+        val localVarResponse = getIntegrationSlackChannelWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetIntegrationSlackChannelResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Channels the Crossly bot can see in that workspace (public, and private ones it was invited to).
+    * 
+    * @param id  
+    * @return ApiResponse<GetIntegrationSlackChannelResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getIntegrationSlackChannelWithHttpInfo(id: kotlin.String) : ApiResponse<GetIntegrationSlackChannelResponse?> {
+        val localVariableConfig = getIntegrationSlackChannelRequestConfig(id = id)
+
+        return request<Unit, GetIntegrationSlackChannelResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getIntegrationSlackChannel
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getIntegrationSlackChannelRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/slack/{id}/channels".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Supabase sync status: the project, the crossly schema version, last sync, row counts per table, the last error.
+    * 
+    * @return GetIntegrationSupabaseResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getIntegrationSupabase() : GetIntegrationSupabaseResponse {
+        val localVarResponse = getIntegrationSupabaseWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetIntegrationSupabaseResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Supabase sync status: the project, the crossly schema version, last sync, row counts per table, the last error.
+    * 
+    * @return ApiResponse<GetIntegrationSupabaseResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getIntegrationSupabaseWithHttpInfo() : ApiResponse<GetIntegrationSupabaseResponse?> {
+        val localVariableConfig = getIntegrationSupabaseRequestConfig()
+
+        return request<Unit, GetIntegrationSupabaseResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getIntegrationSupabase
+    *
+    * @return RequestConfig
+    */
+    fun getIntegrationSupabaseRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/supabase",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter format
+     */
+     enum class Format_getPrintMailEstimate(val value: kotlin.String) {
+         @Json(name = "postcard_4x6") POSTCARD_4X6("postcard_4x6"),
+         @Json(name = "postcard_6x9") POSTCARD_6X9("postcard_6x9"),
+         @Json(name = "postcard_6x11") POSTCARD_6X11("postcard_6x11"),
+         @Json(name = "booklet_8x5") BOOKLET_8X5("booklet_8x5"),
+         ;
+     }
+
+    /**
+    * Estimate a printed lookbook send: pieces × the seller&#39;s own per-piece price, per format the account&#39;s provider prints.
+    * 
+    * @param lookbookId  
+    * @param count  
+    * @param credentialId  (optional)
+    * @param format  (optional)
+    * @return GetPrintMailEstimateResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getPrintMailEstimate(lookbookId: kotlin.String, count: java.math.BigDecimal, credentialId: kotlin.String? = null, format: Format_getPrintMailEstimate? = null) : GetPrintMailEstimateResponse {
+        val localVarResponse = getPrintMailEstimateWithHttpInfo(lookbookId = lookbookId, count = count, credentialId = credentialId, format = format)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetPrintMailEstimateResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Estimate a printed lookbook send: pieces × the seller&#39;s own per-piece price, per format the account&#39;s provider prints.
+    * 
+    * @param lookbookId  
+    * @param count  
+    * @param credentialId  (optional)
+    * @param format  (optional)
+    * @return ApiResponse<GetPrintMailEstimateResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getPrintMailEstimateWithHttpInfo(lookbookId: kotlin.String, count: java.math.BigDecimal, credentialId: kotlin.String? = null, format: Format_getPrintMailEstimate? = null) : ApiResponse<GetPrintMailEstimateResponse?> {
+        val localVariableConfig = getPrintMailEstimateRequestConfig(lookbookId = lookbookId, count = count, credentialId = credentialId, format = format)
+
+        return request<Unit, GetPrintMailEstimateResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getPrintMailEstimate
+    *
+    * @param lookbookId  
+    * @param count  
+    * @param credentialId  (optional)
+    * @param format  (optional)
+    * @return RequestConfig
+    */
+    fun getPrintMailEstimateRequestConfig(lookbookId: kotlin.String, count: java.math.BigDecimal, credentialId: kotlin.String? = null, format: Format_getPrintMailEstimate? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("lookbookId", listOf(lookbookId.toString()))
+                put("count", listOf(count.toString()))
+                if (credentialId != null) {
+                    put("credentialId", listOf(credentialId.toString()))
+                }
+                if (format != null) {
+                    put("format", listOf(format.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/print-mail/estimate",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listCrmIntegrationLogs(val value: kotlin.String) {
+         @Json(name = "pending") PENDING("pending"),
+         @Json(name = "sent") SENT("sent"),
+         @Json(name = "failed") FAILED("failed"),
+         @Json(name = "retrying") RETRYING("retrying"),
+         ;
+     }
+
+    /**
+    * A CRM connection&#39;s delivery log, newest first, paged; filter by status.
+    * 
+    * @param id  
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @param status  (optional)
+    * @return ListCrmIntegrationLogsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listCrmIntegrationLogs(id: kotlin.String, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null, status: Status_listCrmIntegrationLogs? = null) : ListCrmIntegrationLogsResponse {
+        val localVarResponse = listCrmIntegrationLogsWithHttpInfo(id = id, page = page, pageSize = pageSize, status = status)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListCrmIntegrationLogsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A CRM connection&#39;s delivery log, newest first, paged; filter by status.
+    * 
+    * @param id  
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @param status  (optional)
+    * @return ApiResponse<ListCrmIntegrationLogsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listCrmIntegrationLogsWithHttpInfo(id: kotlin.String, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null, status: Status_listCrmIntegrationLogs? = null) : ApiResponse<ListCrmIntegrationLogsResponse?> {
+        val localVariableConfig = listCrmIntegrationLogsRequestConfig(id = id, page = page, pageSize = pageSize, status = status)
+
+        return request<Unit, ListCrmIntegrationLogsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listCrmIntegrationLogs
+    *
+    * @param id  
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @param status  (optional)
+    * @return RequestConfig
+    */
+    fun listCrmIntegrationLogsRequestConfig(id: kotlin.String, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null, status: Status_listCrmIntegrationLogs? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/crm/integrations/{id}/logs".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The store&#39;s CRM connections: provider, name, sync settings, health. Secrets are redacted.
+    * 
+    * @return ListCrmIntegrationsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listCrmIntegrations() : ListCrmIntegrationsResponse {
+        val localVarResponse = listCrmIntegrationsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListCrmIntegrationsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s CRM connections: provider, name, sync settings, health. Secrets are redacted.
+    * 
+    * @return ApiResponse<ListCrmIntegrationsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listCrmIntegrationsWithHttpInfo() : ApiResponse<ListCrmIntegrationsResponse?> {
+        val localVariableConfig = listCrmIntegrationsRequestConfig()
+
+        return request<Unit, ListCrmIntegrationsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listCrmIntegrations
+    *
+    * @return RequestConfig
+    */
+    fun listCrmIntegrationsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/crm/integrations",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter recordType
+     */
+     enum class RecordType_listIntegrationLinearIssues(val value: kotlin.String) {
+         @Json(name = "connection") CONNECTION("connection"),
+         @Json(name = "listing") LISTING("listing"),
+         @Json(name = "workflow") WORKFLOW("workflow"),
+         @Json(name = "order") ORDER("order"),
+         @Json(name = "inventory_item") INVENTORY_ITEM("inventory_item"),
+         ;
+     }
+
+    /**
+     * enum for parameter state
+     */
+     enum class State_listIntegrationLinearIssues(val value: kotlin.String) {
+         @Json(name = "open") OPEN("open"),
+         @Json(name = "resolved") RESOLVED("resolved"),
+         ;
+     }
+
+    /**
+    * Linear issues Crossly filed for the store (newest first): by store events and by hand. Filter by &#x60;recordType&#x60; + &#x60;recordId&#x60;, or &#x60;state&#x60;.
+    * 
+    * @param recordType  (optional)
+    * @param recordId  (optional)
+    * @param state  (optional)
+    * @param limit  (optional)
+    * @return ListIntegrationLinearIssuesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listIntegrationLinearIssues(recordType: RecordType_listIntegrationLinearIssues? = null, recordId: kotlin.String? = null, state: State_listIntegrationLinearIssues? = null, limit: java.math.BigDecimal? = null) : ListIntegrationLinearIssuesResponse {
+        val localVarResponse = listIntegrationLinearIssuesWithHttpInfo(recordType = recordType, recordId = recordId, state = state, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListIntegrationLinearIssuesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Linear issues Crossly filed for the store (newest first): by store events and by hand. Filter by &#x60;recordType&#x60; + &#x60;recordId&#x60;, or &#x60;state&#x60;.
+    * 
+    * @param recordType  (optional)
+    * @param recordId  (optional)
+    * @param state  (optional)
+    * @param limit  (optional)
+    * @return ApiResponse<ListIntegrationLinearIssuesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listIntegrationLinearIssuesWithHttpInfo(recordType: RecordType_listIntegrationLinearIssues? = null, recordId: kotlin.String? = null, state: State_listIntegrationLinearIssues? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListIntegrationLinearIssuesResponse?> {
+        val localVariableConfig = listIntegrationLinearIssuesRequestConfig(recordType = recordType, recordId = recordId, state = state, limit = limit)
+
+        return request<Unit, ListIntegrationLinearIssuesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listIntegrationLinearIssues
+    *
+    * @param recordType  (optional)
+    * @param recordId  (optional)
+    * @param state  (optional)
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun listIntegrationLinearIssuesRequestConfig(recordType: RecordType_listIntegrationLinearIssues? = null, recordId: kotlin.String? = null, state: State_listIntegrationLinearIssues? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (recordType != null) {
+                    put("recordType", listOf(recordType.toString()))
+                }
+                if (recordId != null) {
+                    put("recordId", listOf(recordId.toString()))
+                }
+                if (state != null) {
+                    put("state", listOf(state.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/linear/issues",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A Linear team&#39;s labels and the workspace&#39;s labels, for &#x60;labelIds&#x60;.
+    * 
+    * @param teamId  
+    * @return ListIntegrationLinearTeamLabelsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listIntegrationLinearTeamLabels(teamId: kotlin.String) : ListIntegrationLinearTeamLabelsResponse {
+        val localVarResponse = listIntegrationLinearTeamLabelsWithHttpInfo(teamId = teamId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListIntegrationLinearTeamLabelsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A Linear team&#39;s labels and the workspace&#39;s labels, for &#x60;labelIds&#x60;.
+    * 
+    * @param teamId  
+    * @return ApiResponse<ListIntegrationLinearTeamLabelsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listIntegrationLinearTeamLabelsWithHttpInfo(teamId: kotlin.String) : ApiResponse<ListIntegrationLinearTeamLabelsResponse?> {
+        val localVariableConfig = listIntegrationLinearTeamLabelsRequestConfig(teamId = teamId)
+
+        return request<Unit, ListIntegrationLinearTeamLabelsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listIntegrationLinearTeamLabels
+    *
+    * @param teamId  
+    * @return RequestConfig
+    */
+    fun listIntegrationLinearTeamLabelsRequestConfig(teamId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/linear/teams/{teamId}/labels".replace("{"+"teamId"+"}", "$teamId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A Linear team&#39;s projects, for &#x60;projectId&#x60;.
+    * 
+    * @param teamId  
+    * @return ListIntegrationQuickbookTaxCodesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listIntegrationLinearTeamProjects(teamId: kotlin.String) : ListIntegrationQuickbookTaxCodesResponse {
+        val localVarResponse = listIntegrationLinearTeamProjectsWithHttpInfo(teamId = teamId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListIntegrationQuickbookTaxCodesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A Linear team&#39;s projects, for &#x60;projectId&#x60;.
+    * 
+    * @param teamId  
+    * @return ApiResponse<ListIntegrationQuickbookTaxCodesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listIntegrationLinearTeamProjectsWithHttpInfo(teamId: kotlin.String) : ApiResponse<ListIntegrationQuickbookTaxCodesResponse?> {
+        val localVariableConfig = listIntegrationLinearTeamProjectsRequestConfig(teamId = teamId)
+
+        return request<Unit, ListIntegrationQuickbookTaxCodesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listIntegrationLinearTeamProjects
+    *
+    * @param teamId  
+    * @return RequestConfig
+    */
+    fun listIntegrationLinearTeamProjectsRequestConfig(teamId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/linear/teams/{teamId}/projects".replace("{"+"teamId"+"}", "$teamId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Teams in the connected Linear workspace, for &#x60;teamId&#x60;.
+    * 
+    * @return ListIntegrationLinearTeamsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listIntegrationLinearTeams() : ListIntegrationLinearTeamsResponse {
+        val localVarResponse = listIntegrationLinearTeamsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListIntegrationLinearTeamsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Teams in the connected Linear workspace, for &#x60;teamId&#x60;.
+    * 
+    * @return ApiResponse<ListIntegrationLinearTeamsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listIntegrationLinearTeamsWithHttpInfo() : ApiResponse<ListIntegrationLinearTeamsResponse?> {
+        val localVariableConfig = listIntegrationLinearTeamsRequestConfig()
+
+        return request<Unit, ListIntegrationLinearTeamsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listIntegrationLinearTeams
+    *
+    * @return RequestConfig
+    */
+    fun listIntegrationLinearTeamsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/linear/teams",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The Notion pages shared with Crossly (id, title, url, icon), to pick the one the databases go under.
+    * 
+    * @return ListIntegrationNotionPagesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listIntegrationNotionPages() : ListIntegrationNotionPagesResponse {
+        val localVarResponse = listIntegrationNotionPagesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListIntegrationNotionPagesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The Notion pages shared with Crossly (id, title, url, icon), to pick the one the databases go under.
+    * 
+    * @return ApiResponse<ListIntegrationNotionPagesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listIntegrationNotionPagesWithHttpInfo() : ApiResponse<ListIntegrationNotionPagesResponse?> {
+        val localVariableConfig = listIntegrationNotionPagesRequestConfig()
+
+        return request<Unit, ListIntegrationNotionPagesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listIntegrationNotionPages
+    *
+    * @return RequestConfig
+    */
+    fun listIntegrationNotionPagesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/notion/pages",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The QuickBooks company&#39;s active accounts (id, name, type), for the account mapping.
+    * 
+    * @return ListIntegrationQuickbookAccountsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listIntegrationQuickbookAccounts() : ListIntegrationQuickbookAccountsResponse {
+        val localVarResponse = listIntegrationQuickbookAccountsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListIntegrationQuickbookAccountsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The QuickBooks company&#39;s active accounts (id, name, type), for the account mapping.
+    * 
+    * @return ApiResponse<ListIntegrationQuickbookAccountsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listIntegrationQuickbookAccountsWithHttpInfo() : ApiResponse<ListIntegrationQuickbookAccountsResponse?> {
+        val localVariableConfig = listIntegrationQuickbookAccountsRequestConfig()
+
+        return request<Unit, ListIntegrationQuickbookAccountsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listIntegrationQuickbookAccounts
+    *
+    * @return RequestConfig
+    */
+    fun listIntegrationQuickbookAccountsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/quickbooks/accounts",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listIntegrationQuickbookDocs(val value: kotlin.String) {
+         @Json(name = "pending") PENDING("pending"),
+         @Json(name = "failed") FAILED("failed"),
+         @Json(name = "posted") POSTED("posted"),
+         @Json(name = "deleted_in_qbo") DELETED_IN_QBO("deleted_in_qbo"),
+         ;
+     }
+
+    /**
+    * Sync history: the QuickBooks documents Crossly posted or will post, newest first, with status and error. Page with &#x60;cursor&#x60;.
+    * 
+    * @param status  (optional)
+    * @param limit  (optional)
+    * @param cursor  (optional)
+    * @return ListIntegrationQuickbookDocsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listIntegrationQuickbookDocs(status: Status_listIntegrationQuickbookDocs? = null, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : ListIntegrationQuickbookDocsResponse {
+        val localVarResponse = listIntegrationQuickbookDocsWithHttpInfo(status = status, limit = limit, cursor = cursor)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListIntegrationQuickbookDocsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Sync history: the QuickBooks documents Crossly posted or will post, newest first, with status and error. Page with &#x60;cursor&#x60;.
+    * 
+    * @param status  (optional)
+    * @param limit  (optional)
+    * @param cursor  (optional)
+    * @return ApiResponse<ListIntegrationQuickbookDocsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listIntegrationQuickbookDocsWithHttpInfo(status: Status_listIntegrationQuickbookDocs? = null, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : ApiResponse<ListIntegrationQuickbookDocsResponse?> {
+        val localVariableConfig = listIntegrationQuickbookDocsRequestConfig(status = status, limit = limit, cursor = cursor)
+
+        return request<Unit, ListIntegrationQuickbookDocsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listIntegrationQuickbookDocs
+    *
+    * @param status  (optional)
+    * @param limit  (optional)
+    * @param cursor  (optional)
+    * @return RequestConfig
+    */
+    fun listIntegrationQuickbookDocsRequestConfig(status: Status_listIntegrationQuickbookDocs? = null, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/quickbooks/docs",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The QuickBooks company&#39;s tax codes (companies outside the US pick the exempt one every line carries).
+    * 
+    * @return ListIntegrationQuickbookTaxCodesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listIntegrationQuickbookTaxCodes() : ListIntegrationQuickbookTaxCodesResponse {
+        val localVarResponse = listIntegrationQuickbookTaxCodesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListIntegrationQuickbookTaxCodesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The QuickBooks company&#39;s tax codes (companies outside the US pick the exempt one every line carries).
+    * 
+    * @return ApiResponse<ListIntegrationQuickbookTaxCodesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listIntegrationQuickbookTaxCodesWithHttpInfo() : ApiResponse<ListIntegrationQuickbookTaxCodesResponse?> {
+        val localVariableConfig = listIntegrationQuickbookTaxCodesRequestConfig()
+
+        return request<Unit, ListIntegrationQuickbookTaxCodesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listIntegrationQuickbookTaxCodes
+    *
+    * @return RequestConfig
+    */
+    fun listIntegrationQuickbookTaxCodesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/quickbooks/tax-codes",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The Sentry Alert Action log: each alert event Crossly acted on and what it did.
+    * 
+    * @return ListIntegrationSentryActionsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listIntegrationSentryActions() : ListIntegrationSentryActionsResponse {
+        val localVarResponse = listIntegrationSentryActionsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListIntegrationSentryActionsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The Sentry Alert Action log: each alert event Crossly acted on and what it did.
+    * 
+    * @return ApiResponse<ListIntegrationSentryActionsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listIntegrationSentryActionsWithHttpInfo() : ApiResponse<ListIntegrationSentryActionsResponse?> {
+        val localVariableConfig = listIntegrationSentryActionsRequestConfig()
+
+        return request<Unit, ListIntegrationSentryActionsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listIntegrationSentryActions
+    *
+    * @return RequestConfig
+    */
+    fun listIntegrationSentryActionsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/sentry/actions",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter recordType
+     */
+     enum class RecordType_listIntegrationSentryLinks(val value: kotlin.String) {
+         @Json(name = "listing") LISTING("listing"),
+         @Json(name = "workflow_run") WORKFLOW_RUN("workflow_run"),
+         @Json(name = "order") ORDER("order"),
+         ;
+     }
+
+    /**
+    * Sentry issues linked to the store&#39;s listings, orders and workflow runs.
+    * 
+    * @param recordType  (optional)
+    * @param recordId  (optional)
+    * @param limit  (optional)
+    * @return ListIntegrationSentryLinksResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listIntegrationSentryLinks(recordType: RecordType_listIntegrationSentryLinks? = null, recordId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListIntegrationSentryLinksResponse {
+        val localVarResponse = listIntegrationSentryLinksWithHttpInfo(recordType = recordType, recordId = recordId, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListIntegrationSentryLinksResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Sentry issues linked to the store&#39;s listings, orders and workflow runs.
+    * 
+    * @param recordType  (optional)
+    * @param recordId  (optional)
+    * @param limit  (optional)
+    * @return ApiResponse<ListIntegrationSentryLinksResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listIntegrationSentryLinksWithHttpInfo(recordType: RecordType_listIntegrationSentryLinks? = null, recordId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListIntegrationSentryLinksResponse?> {
+        val localVariableConfig = listIntegrationSentryLinksRequestConfig(recordType = recordType, recordId = recordId, limit = limit)
+
+        return request<Unit, ListIntegrationSentryLinksResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listIntegrationSentryLinks
+    *
+    * @param recordType  (optional)
+    * @param recordId  (optional)
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun listIntegrationSentryLinksRequestConfig(recordType: RecordType_listIntegrationSentryLinks? = null, recordId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (recordType != null) {
+                    put("recordType", listOf(recordType.toString()))
+                }
+                if (recordId != null) {
+                    put("recordId", listOf(recordId.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/sentry/links",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The connected Supabase account&#39;s projects (ref, name, region, status), to pick one.
+    * 
+    * @return ListIntegrationSupabaseProjectsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listIntegrationSupabaseProjects() : ListIntegrationSupabaseProjectsResponse {
+        val localVarResponse = listIntegrationSupabaseProjectsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListIntegrationSupabaseProjectsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The connected Supabase account&#39;s projects (ref, name, region, status), to pick one.
+    * 
+    * @return ApiResponse<ListIntegrationSupabaseProjectsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listIntegrationSupabaseProjectsWithHttpInfo() : ApiResponse<ListIntegrationSupabaseProjectsResponse?> {
+        val localVariableConfig = listIntegrationSupabaseProjectsRequestConfig()
+
+        return request<Unit, ListIntegrationSupabaseProjectsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listIntegrationSupabaseProjects
+    *
+    * @return RequestConfig
+    */
+    fun listIntegrationSupabaseProjectsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/integrations/supabase/projects",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Deprecated (one release; use GET /api/v1/webhooks): every webhook of the seller as an old-style notification destination (provider slack/discord/webhook, plus kind), and any destination not yet copied to webhooks.
     * 
     * @return ListNotificationIntegrationsResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -289,7 +4508,7 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * List Slack/Discord/Webhook destinations for notify.* automation actions.
+    * Deprecated (one release; use GET /api/v1/webhooks): every webhook of the seller as an old-style notification destination (provider slack/discord/webhook, plus kind), and any destination not yet copied to webhooks.
     * 
     * @return ApiResponse<ListNotificationIntegrationsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -326,9 +4545,799 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Edit a notification destination.
+    * The store&#39;s Lob and PostGrid accounts: mode, key as last 4, return address, per-piece prices.
+    * 
+    * @return ListPrintMailCredentialsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listPrintMailCredentials() : ListPrintMailCredentialsResponse {
+        val localVarResponse = listPrintMailCredentialsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListPrintMailCredentialsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store&#39;s Lob and PostGrid accounts: mode, key as last 4, return address, per-piece prices.
+    * 
+    * @return ApiResponse<ListPrintMailCredentialsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listPrintMailCredentialsWithHttpInfo() : ApiResponse<ListPrintMailCredentialsResponse?> {
+        val localVariableConfig = listPrintMailCredentialsRequestConfig()
+
+        return request<Unit, ListPrintMailCredentialsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listPrintMailCredentials
+    *
+    * @return RequestConfig
+    */
+    fun listPrintMailCredentialsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/print-mail/credentials",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Rename, pause, re-key or change what a CRM receives (sources, opted-in only, field mapping). Blank secrets keep the stored ones.
     * 
     * @param id  
+    * @param updateCrmIntegrationRequest  (optional)
+    * @return CreateCrmIntegrationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateCrmIntegration(id: kotlin.String, updateCrmIntegrationRequest: UpdateCrmIntegrationRequest? = null) : CreateCrmIntegrationResponse {
+        val localVarResponse = updateCrmIntegrationWithHttpInfo(id = id, updateCrmIntegrationRequest = updateCrmIntegrationRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCrmIntegrationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Rename, pause, re-key or change what a CRM receives (sources, opted-in only, field mapping). Blank secrets keep the stored ones.
+    * 
+    * @param id  
+    * @param updateCrmIntegrationRequest  (optional)
+    * @return ApiResponse<CreateCrmIntegrationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateCrmIntegrationWithHttpInfo(id: kotlin.String, updateCrmIntegrationRequest: UpdateCrmIntegrationRequest? = null) : ApiResponse<CreateCrmIntegrationResponse?> {
+        val localVariableConfig = updateCrmIntegrationRequestConfig(id = id, updateCrmIntegrationRequest = updateCrmIntegrationRequest)
+
+        return request<UpdateCrmIntegrationRequest, CreateCrmIntegrationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateCrmIntegration
+    *
+    * @param id  
+    * @param updateCrmIntegrationRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateCrmIntegrationRequestConfig(id: kotlin.String, updateCrmIntegrationRequest: UpdateCrmIntegrationRequest? = null) : RequestConfig<UpdateCrmIntegrationRequest> {
+        val localVariableBody = updateCrmIntegrationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/crm/integrations/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Connect Figma with a personal access token, or save your own Canva Connect app (client id + secret; finish the Canva sign-in in the dashboard).
+    * 
+    * @param tool  
+    * @param tokenObject  (optional)
+    * @return UpdateDesignToolResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateDesignTool(tool: kotlin.String, tokenObject: TokenObject? = null) : UpdateDesignToolResponse {
+        val localVarResponse = updateDesignToolWithHttpInfo(tool = tool, tokenObject = tokenObject)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateDesignToolResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Connect Figma with a personal access token, or save your own Canva Connect app (client id + secret; finish the Canva sign-in in the dashboard).
+    * 
+    * @param tool  
+    * @param tokenObject  (optional)
+    * @return ApiResponse<UpdateDesignToolResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateDesignToolWithHttpInfo(tool: kotlin.String, tokenObject: TokenObject? = null) : ApiResponse<UpdateDesignToolResponse?> {
+        val localVariableConfig = updateDesignToolRequestConfig(tool = tool, tokenObject = tokenObject)
+
+        return request<TokenObject, UpdateDesignToolResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateDesignTool
+    *
+    * @param tool  
+    * @param tokenObject  (optional)
+    * @return RequestConfig
+    */
+    fun updateDesignToolRequestConfig(tool: kotlin.String, tokenObject: TokenObject? = null) : RequestConfig<TokenObject> {
+        val localVariableBody = tokenObject
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/design-tools/{tool}".replace("{"+"tool"+"}", "$tool"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Which alerts reach you in Discord, and instant or one daily summary at an hour of your timezone.
+    * 
+    * @param updateDiscordAlertRequest  (optional)
+    * @return UpdateDiscordAlertResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateDiscordAlert(updateDiscordAlertRequest: UpdateDiscordAlertRequest? = null) : UpdateDiscordAlertResponse {
+        val localVarResponse = updateDiscordAlertWithHttpInfo(updateDiscordAlertRequest = updateDiscordAlertRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateDiscordAlertResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Which alerts reach you in Discord, and instant or one daily summary at an hour of your timezone.
+    * 
+    * @param updateDiscordAlertRequest  (optional)
+    * @return ApiResponse<UpdateDiscordAlertResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateDiscordAlertWithHttpInfo(updateDiscordAlertRequest: UpdateDiscordAlertRequest? = null) : ApiResponse<UpdateDiscordAlertResponse?> {
+        val localVariableConfig = updateDiscordAlertRequestConfig(updateDiscordAlertRequest = updateDiscordAlertRequest)
+
+        return request<UpdateDiscordAlertRequest, UpdateDiscordAlertResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateDiscordAlert
+    *
+    * @param updateDiscordAlertRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateDiscordAlertRequestConfig(updateDiscordAlertRequest: UpdateDiscordAlertRequest? = null) : RequestConfig<UpdateDiscordAlertRequest> {
+        val localVariableBody = updateDiscordAlertRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/discord/alerts",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Edit an email sender: label, from address, reply-to, default, settings. Blank secrets keep the stored ones.
+    * 
+    * @param id  
+    * @param updateEmailProviderRequest  (optional)
+    * @return UpdateEmailProviderResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateEmailProvider(id: kotlin.String, updateEmailProviderRequest: UpdateEmailProviderRequest? = null) : UpdateEmailProviderResponse {
+        val localVarResponse = updateEmailProviderWithHttpInfo(id = id, updateEmailProviderRequest = updateEmailProviderRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateEmailProviderResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Edit an email sender: label, from address, reply-to, default, settings. Blank secrets keep the stored ones.
+    * 
+    * @param id  
+    * @param updateEmailProviderRequest  (optional)
+    * @return ApiResponse<UpdateEmailProviderResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateEmailProviderWithHttpInfo(id: kotlin.String, updateEmailProviderRequest: UpdateEmailProviderRequest? = null) : ApiResponse<UpdateEmailProviderResponse?> {
+        val localVariableConfig = updateEmailProviderRequestConfig(id = id, updateEmailProviderRequest = updateEmailProviderRequest)
+
+        return request<UpdateEmailProviderRequest, UpdateEmailProviderResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateEmailProvider
+    *
+    * @param id  
+    * @param updateEmailProviderRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateEmailProviderRequestConfig(id: kotlin.String, updateEmailProviderRequest: UpdateEmailProviderRequest? = null) : RequestConfig<UpdateEmailProviderRequest> {
+        val localVariableBody = updateEmailProviderRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/email-providers/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set the team issues are filed in (&#x60;teamId&#x60;, null stops automatic issues), the project and labels, and which store events file an issue (&#x60;events&#x60;).
+    * 
+    * @param updateIntegrationLinearRequest  (optional)
+    * @return UpdateIntegrationLinearResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateIntegrationLinear(updateIntegrationLinearRequest: UpdateIntegrationLinearRequest? = null) : UpdateIntegrationLinearResponse {
+        val localVarResponse = updateIntegrationLinearWithHttpInfo(updateIntegrationLinearRequest = updateIntegrationLinearRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateIntegrationLinearResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set the team issues are filed in (&#x60;teamId&#x60;, null stops automatic issues), the project and labels, and which store events file an issue (&#x60;events&#x60;).
+    * 
+    * @param updateIntegrationLinearRequest  (optional)
+    * @return ApiResponse<UpdateIntegrationLinearResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateIntegrationLinearWithHttpInfo(updateIntegrationLinearRequest: UpdateIntegrationLinearRequest? = null) : ApiResponse<UpdateIntegrationLinearResponse?> {
+        val localVariableConfig = updateIntegrationLinearRequestConfig(updateIntegrationLinearRequest = updateIntegrationLinearRequest)
+
+        return request<UpdateIntegrationLinearRequest, UpdateIntegrationLinearResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateIntegrationLinear
+    *
+    * @param updateIntegrationLinearRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateIntegrationLinearRequestConfig(updateIntegrationLinearRequest: UpdateIntegrationLinearRequest? = null) : RequestConfig<UpdateIntegrationLinearRequest> {
+        val localVariableBody = updateIntegrationLinearRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/integrations/linear",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Sync under this Notion page: makes the Crossly Sales and Inventory databases (and Listings, when on) there now and queues the first full sync.
+    * 
+    * @param updateIntegrationNotionPageRequest  (optional)
+    * @return IntegrationNotionResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateIntegrationNotionPage(updateIntegrationNotionPageRequest: UpdateIntegrationNotionPageRequest? = null) : IntegrationNotionResponse {
+        val localVarResponse = updateIntegrationNotionPageWithHttpInfo(updateIntegrationNotionPageRequest = updateIntegrationNotionPageRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationNotionResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Sync under this Notion page: makes the Crossly Sales and Inventory databases (and Listings, when on) there now and queues the first full sync.
+    * 
+    * @param updateIntegrationNotionPageRequest  (optional)
+    * @return ApiResponse<IntegrationNotionResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateIntegrationNotionPageWithHttpInfo(updateIntegrationNotionPageRequest: UpdateIntegrationNotionPageRequest? = null) : ApiResponse<IntegrationNotionResponse?> {
+        val localVariableConfig = updateIntegrationNotionPageRequestConfig(updateIntegrationNotionPageRequest = updateIntegrationNotionPageRequest)
+
+        return request<UpdateIntegrationNotionPageRequest, IntegrationNotionResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateIntegrationNotionPage
+    *
+    * @param updateIntegrationNotionPageRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateIntegrationNotionPageRequestConfig(updateIntegrationNotionPageRequest: UpdateIntegrationNotionPageRequest? = null) : RequestConfig<UpdateIntegrationNotionPageRequest> {
+        val localVariableBody = updateIntegrationNotionPageRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/integrations/notion/page",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Turn the optional Crossly Listings database on or off.
+    * 
+    * @param updateIntegrationNotionSettingRequest  (optional)
+    * @return IntegrationNotionResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateIntegrationNotionSetting(updateIntegrationNotionSettingRequest: UpdateIntegrationNotionSettingRequest? = null) : IntegrationNotionResponse {
+        val localVarResponse = updateIntegrationNotionSettingWithHttpInfo(updateIntegrationNotionSettingRequest = updateIntegrationNotionSettingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as IntegrationNotionResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Turn the optional Crossly Listings database on or off.
+    * 
+    * @param updateIntegrationNotionSettingRequest  (optional)
+    * @return ApiResponse<IntegrationNotionResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateIntegrationNotionSettingWithHttpInfo(updateIntegrationNotionSettingRequest: UpdateIntegrationNotionSettingRequest? = null) : ApiResponse<IntegrationNotionResponse?> {
+        val localVariableConfig = updateIntegrationNotionSettingRequestConfig(updateIntegrationNotionSettingRequest = updateIntegrationNotionSettingRequest)
+
+        return request<UpdateIntegrationNotionSettingRequest, IntegrationNotionResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateIntegrationNotionSetting
+    *
+    * @param updateIntegrationNotionSettingRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateIntegrationNotionSettingRequestConfig(updateIntegrationNotionSettingRequest: UpdateIntegrationNotionSettingRequest? = null) : RequestConfig<UpdateIntegrationNotionSettingRequest> {
+        val localVariableBody = updateIntegrationNotionSettingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/integrations/notion/settings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change the sync settings: summary or per-order mode, start date, time zone, clearing account mode, COGS posting, the account mapping (role → QuickBooks account id) and the tax code.
+    * 
+    * @param updateIntegrationQuickbookSettingRequest  (optional)
+    * @return GetIntegrationQuickbookResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateIntegrationQuickbookSetting(updateIntegrationQuickbookSettingRequest: UpdateIntegrationQuickbookSettingRequest? = null) : GetIntegrationQuickbookResponse {
+        val localVarResponse = updateIntegrationQuickbookSettingWithHttpInfo(updateIntegrationQuickbookSettingRequest = updateIntegrationQuickbookSettingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetIntegrationQuickbookResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change the sync settings: summary or per-order mode, start date, time zone, clearing account mode, COGS posting, the account mapping (role → QuickBooks account id) and the tax code.
+    * 
+    * @param updateIntegrationQuickbookSettingRequest  (optional)
+    * @return ApiResponse<GetIntegrationQuickbookResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateIntegrationQuickbookSettingWithHttpInfo(updateIntegrationQuickbookSettingRequest: UpdateIntegrationQuickbookSettingRequest? = null) : ApiResponse<GetIntegrationQuickbookResponse?> {
+        val localVariableConfig = updateIntegrationQuickbookSettingRequestConfig(updateIntegrationQuickbookSettingRequest = updateIntegrationQuickbookSettingRequest)
+
+        return request<UpdateIntegrationQuickbookSettingRequest, GetIntegrationQuickbookResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateIntegrationQuickbookSetting
+    *
+    * @param updateIntegrationQuickbookSettingRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateIntegrationQuickbookSettingRequestConfig(updateIntegrationQuickbookSettingRequest: UpdateIntegrationQuickbookSettingRequest? = null) : RequestConfig<UpdateIntegrationQuickbookSettingRequest> {
+        val localVariableBody = updateIntegrationQuickbookSettingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/integrations/quickbooks/settings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set the channel Crossly posts to (&#x60;channelId&#x60;, null to stop) and which events it posts (&#x60;notify&#x60;).
+    * 
+    * @param id  
+    * @param updateIntegrationSlackRequest  (optional)
+    * @return UpdateIntegrationSlackResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateIntegrationSlack(id: kotlin.String, updateIntegrationSlackRequest: UpdateIntegrationSlackRequest? = null) : UpdateIntegrationSlackResponse {
+        val localVarResponse = updateIntegrationSlackWithHttpInfo(id = id, updateIntegrationSlackRequest = updateIntegrationSlackRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateIntegrationSlackResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set the channel Crossly posts to (&#x60;channelId&#x60;, null to stop) and which events it posts (&#x60;notify&#x60;).
+    * 
+    * @param id  
+    * @param updateIntegrationSlackRequest  (optional)
+    * @return ApiResponse<UpdateIntegrationSlackResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateIntegrationSlackWithHttpInfo(id: kotlin.String, updateIntegrationSlackRequest: UpdateIntegrationSlackRequest? = null) : ApiResponse<UpdateIntegrationSlackResponse?> {
+        val localVariableConfig = updateIntegrationSlackRequestConfig(id = id, updateIntegrationSlackRequest = updateIntegrationSlackRequest)
+
+        return request<UpdateIntegrationSlackRequest, UpdateIntegrationSlackResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateIntegrationSlack
+    *
+    * @param id  
+    * @param updateIntegrationSlackRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateIntegrationSlackRequestConfig(id: kotlin.String, updateIntegrationSlackRequest: UpdateIntegrationSlackRequest? = null) : RequestConfig<UpdateIntegrationSlackRequest> {
+        val localVariableBody = updateIntegrationSlackRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/integrations/slack/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Sync into this Supabase project: creates the crossly schema there now and queues the first full sync.
+    * 
+    * @param updateIntegrationSupabaseProjectRequest  (optional)
+    * @return GetIntegrationSupabaseResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateIntegrationSupabaseProject(updateIntegrationSupabaseProjectRequest: UpdateIntegrationSupabaseProjectRequest? = null) : GetIntegrationSupabaseResponse {
+        val localVarResponse = updateIntegrationSupabaseProjectWithHttpInfo(updateIntegrationSupabaseProjectRequest = updateIntegrationSupabaseProjectRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetIntegrationSupabaseResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Sync into this Supabase project: creates the crossly schema there now and queues the first full sync.
+    * 
+    * @param updateIntegrationSupabaseProjectRequest  (optional)
+    * @return ApiResponse<GetIntegrationSupabaseResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateIntegrationSupabaseProjectWithHttpInfo(updateIntegrationSupabaseProjectRequest: UpdateIntegrationSupabaseProjectRequest? = null) : ApiResponse<GetIntegrationSupabaseResponse?> {
+        val localVariableConfig = updateIntegrationSupabaseProjectRequestConfig(updateIntegrationSupabaseProjectRequest = updateIntegrationSupabaseProjectRequest)
+
+        return request<UpdateIntegrationSupabaseProjectRequest, GetIntegrationSupabaseResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateIntegrationSupabaseProject
+    *
+    * @param updateIntegrationSupabaseProjectRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateIntegrationSupabaseProjectRequestConfig(updateIntegrationSupabaseProjectRequest: UpdateIntegrationSupabaseProjectRequest? = null) : RequestConfig<UpdateIntegrationSupabaseProjectRequest> {
+        val localVariableBody = updateIntegrationSupabaseProjectRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/integrations/supabase/project",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Deprecated alias: edit a notification destination. Use PATCH /api/v1/webhooks/{id}.
+    * 
+    * @param id  
+    * @param updateNotificationIntegrationRequest  
     * @return OkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -338,8 +5347,8 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateNotificationIntegration(id: java.util.UUID) : OkResponse {
-        val localVarResponse = updateNotificationIntegrationWithHttpInfo(id = id)
+    fun updateNotificationIntegration(id: java.util.UUID, updateNotificationIntegrationRequest: UpdateNotificationIntegrationRequest) : OkResponse {
+        val localVarResponse = updateNotificationIntegrationWithHttpInfo(id = id, updateNotificationIntegrationRequest = updateNotificationIntegrationRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
@@ -357,19 +5366,20 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Edit a notification destination.
+    * Deprecated alias: edit a notification destination. Use PATCH /api/v1/webhooks/{id}.
     * 
     * @param id  
+    * @param updateNotificationIntegrationRequest  
     * @return ApiResponse<OkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateNotificationIntegrationWithHttpInfo(id: java.util.UUID) : ApiResponse<OkResponse?> {
-        val localVariableConfig = updateNotificationIntegrationRequestConfig(id = id)
+    fun updateNotificationIntegrationWithHttpInfo(id: java.util.UUID, updateNotificationIntegrationRequest: UpdateNotificationIntegrationRequest) : ApiResponse<OkResponse?> {
+        val localVariableConfig = updateNotificationIntegrationRequestConfig(id = id, updateNotificationIntegrationRequest = updateNotificationIntegrationRequest)
 
-        return request<Unit, OkResponse>(
+        return request<UpdateNotificationIntegrationRequest, OkResponse>(
             localVariableConfig
         )
     }
@@ -378,17 +5388,93 @@ class IntegrationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation updateNotificationIntegration
     *
     * @param id  
+    * @param updateNotificationIntegrationRequest  
     * @return RequestConfig
     */
-    fun updateNotificationIntegrationRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateNotificationIntegrationRequestConfig(id: java.util.UUID, updateNotificationIntegrationRequest: UpdateNotificationIntegrationRequest) : RequestConfig<UpdateNotificationIntegrationRequest> {
+        val localVariableBody = updateNotificationIntegrationRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.PATCH,
             path = "/v1/notification-integrations/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change a print and mail account: label, return address, per-piece prices (cents per format).
+    * 
+    * @param id  
+    * @param updatePrintMailCredentialRequest  (optional)
+    * @return CreatePrintMailCredentialResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updatePrintMailCredential(id: kotlin.String, updatePrintMailCredentialRequest: UpdatePrintMailCredentialRequest? = null) : CreatePrintMailCredentialResponse {
+        val localVarResponse = updatePrintMailCredentialWithHttpInfo(id = id, updatePrintMailCredentialRequest = updatePrintMailCredentialRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreatePrintMailCredentialResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change a print and mail account: label, return address, per-piece prices (cents per format).
+    * 
+    * @param id  
+    * @param updatePrintMailCredentialRequest  (optional)
+    * @return ApiResponse<CreatePrintMailCredentialResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updatePrintMailCredentialWithHttpInfo(id: kotlin.String, updatePrintMailCredentialRequest: UpdatePrintMailCredentialRequest? = null) : ApiResponse<CreatePrintMailCredentialResponse?> {
+        val localVariableConfig = updatePrintMailCredentialRequestConfig(id = id, updatePrintMailCredentialRequest = updatePrintMailCredentialRequest)
+
+        return request<UpdatePrintMailCredentialRequest, CreatePrintMailCredentialResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updatePrintMailCredential
+    *
+    * @param id  
+    * @param updatePrintMailCredentialRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updatePrintMailCredentialRequestConfig(id: kotlin.String, updatePrintMailCredentialRequest: UpdatePrintMailCredentialRequest? = null) : RequestConfig<UpdatePrintMailCredentialRequest> {
+        val localVariableBody = updatePrintMailCredentialRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/print-mail/credentials/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

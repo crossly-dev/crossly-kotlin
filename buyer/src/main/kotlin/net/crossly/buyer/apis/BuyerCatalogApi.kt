@@ -22,11 +22,17 @@ package net.crossly.buyer.apis
 
 import java.io.IOException
 
+import net.crossly.buyer.models.common.CreateBuyerIdentifyRequest
 import net.crossly.buyer.models.common.CreateBuyerIdentifyResponse
+import net.crossly.buyer.models.lockon.CreateBuyerLockonConfirmRequest
 import net.crossly.buyer.models.lockon.CreateBuyerLockonConfirmResponse
+import net.crossly.buyer.models.lockon.CreateBuyerLockonObserveRequest
+import net.crossly.buyer.models.lockon.CreateBuyerLockonRequest
 import net.crossly.buyer.models.lockon.CreateBuyerLockonResponse
+import net.crossly.buyer.models.scan.CreateBuyerScanRequest
 import net.crossly.buyer.models.scan.CreateBuyerScanResponse
 import net.crossly.buyer.models.scan.CreateBuyerScanSessionEndResponse
+import net.crossly.buyer.models.scan.CreateBuyerScanSessionRequest
 import net.crossly.buyer.models.scan.CreateBuyerScanSessionResponse
 import net.crossly.buyer.models.common.Error
 import net.crossly.buyer.models.common.GetBuyerAnywhereResponse
@@ -69,6 +75,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Identify a held object and return a HUD-ready answer.
     * The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolves in ~50ms for nothing; failing that, self-hosted CLIP matches the catalogue; failing that, a vision model names it (the only rung that costs anything, capped per buyer per day). &#x60;hud&#x60; is pre-formatted for a 600×600 lens — one headline, one subline, up to three fact chips and exactly ONE action, because a pinch cannot choose between buttons. A vision label is WORDS, never an identity: it names the thing so the buyer can search, and never drives a price comparison.
+    * @param createBuyerIdentifyRequest  
     * @return CreateBuyerIdentifyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -78,8 +85,8 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerIdentify() : CreateBuyerIdentifyResponse {
-        val localVarResponse = createBuyerIdentifyWithHttpInfo()
+    fun createBuyerIdentify(createBuyerIdentifyRequest: CreateBuyerIdentifyRequest) : CreateBuyerIdentifyResponse {
+        val localVarResponse = createBuyerIdentifyWithHttpInfo(createBuyerIdentifyRequest = createBuyerIdentifyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerIdentifyResponse
@@ -99,16 +106,17 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Identify a held object and return a HUD-ready answer.
     * The gesture endpoint for Live Shop. Runs a cost ladder: a decoded BARCODE resolves in ~50ms for nothing; failing that, self-hosted CLIP matches the catalogue; failing that, a vision model names it (the only rung that costs anything, capped per buyer per day). &#x60;hud&#x60; is pre-formatted for a 600×600 lens — one headline, one subline, up to three fact chips and exactly ONE action, because a pinch cannot choose between buttons. A vision label is WORDS, never an identity: it names the thing so the buyer can search, and never drives a price comparison.
+    * @param createBuyerIdentifyRequest  
     * @return ApiResponse<CreateBuyerIdentifyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerIdentifyWithHttpInfo() : ApiResponse<CreateBuyerIdentifyResponse?> {
-        val localVariableConfig = createBuyerIdentifyRequestConfig()
+    fun createBuyerIdentifyWithHttpInfo(createBuyerIdentifyRequest: CreateBuyerIdentifyRequest) : ApiResponse<CreateBuyerIdentifyResponse?> {
+        val localVariableConfig = createBuyerIdentifyRequestConfig(createBuyerIdentifyRequest = createBuyerIdentifyRequest)
 
-        return request<Unit, CreateBuyerIdentifyResponse>(
+        return request<CreateBuyerIdentifyRequest, CreateBuyerIdentifyResponse>(
             localVariableConfig
         )
     }
@@ -116,12 +124,14 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createBuyerIdentify
     *
+    * @param createBuyerIdentifyRequest  
     * @return RequestConfig
     */
-    fun createBuyerIdentifyRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerIdentifyRequestConfig(createBuyerIdentifyRequest: CreateBuyerIdentifyRequest) : RequestConfig<CreateBuyerIdentifyRequest> {
+        val localVariableBody = createBuyerIdentifyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -136,6 +146,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Lock on to an object the buyer is holding.
     * Open this when on-device tracking acquires an object, then post observations to it as the buyer turns the thing over. The answer improves as evidence arrives — the style code inside a shoe settles what the front of it could not.
+    * @param createBuyerLockonRequest  
     * @return CreateBuyerLockonResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -145,8 +156,8 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerLockon() : CreateBuyerLockonResponse {
-        val localVarResponse = createBuyerLockonWithHttpInfo()
+    fun createBuyerLockon(createBuyerLockonRequest: CreateBuyerLockonRequest) : CreateBuyerLockonResponse {
+        val localVarResponse = createBuyerLockonWithHttpInfo(createBuyerLockonRequest = createBuyerLockonRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerLockonResponse
@@ -166,16 +177,17 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Lock on to an object the buyer is holding.
     * Open this when on-device tracking acquires an object, then post observations to it as the buyer turns the thing over. The answer improves as evidence arrives — the style code inside a shoe settles what the front of it could not.
+    * @param createBuyerLockonRequest  
     * @return ApiResponse<CreateBuyerLockonResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerLockonWithHttpInfo() : ApiResponse<CreateBuyerLockonResponse?> {
-        val localVariableConfig = createBuyerLockonRequestConfig()
+    fun createBuyerLockonWithHttpInfo(createBuyerLockonRequest: CreateBuyerLockonRequest) : ApiResponse<CreateBuyerLockonResponse?> {
+        val localVariableConfig = createBuyerLockonRequestConfig(createBuyerLockonRequest = createBuyerLockonRequest)
 
-        return request<Unit, CreateBuyerLockonResponse>(
+        return request<CreateBuyerLockonRequest, CreateBuyerLockonResponse>(
             localVariableConfig
         )
     }
@@ -183,12 +195,14 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createBuyerLockon
     *
+    * @param createBuyerLockonRequest  
     * @return RequestConfig
     */
-    fun createBuyerLockonRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerLockonRequestConfig(createBuyerLockonRequest: CreateBuyerLockonRequest) : RequestConfig<CreateBuyerLockonRequest> {
+        val localVariableBody = createBuyerLockonRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -204,6 +218,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * The buyer picked one of the candidates.
     * Promotes a text match to a CONFIRMED identity — the strongest evidence in the system, because a person holding the object said yes. Validated against the candidates we actually offered, so it cannot be claimed about an arbitrary product.
     * @param id  
+    * @param createBuyerLockonConfirmRequest  
     * @return CreateBuyerLockonConfirmResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -213,8 +228,8 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerLockonConfirm(id: java.util.UUID) : CreateBuyerLockonConfirmResponse {
-        val localVarResponse = createBuyerLockonConfirmWithHttpInfo(id = id)
+    fun createBuyerLockonConfirm(id: java.util.UUID, createBuyerLockonConfirmRequest: CreateBuyerLockonConfirmRequest) : CreateBuyerLockonConfirmResponse {
+        val localVarResponse = createBuyerLockonConfirmWithHttpInfo(id = id, createBuyerLockonConfirmRequest = createBuyerLockonConfirmRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerLockonConfirmResponse
@@ -235,16 +250,17 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * The buyer picked one of the candidates.
     * Promotes a text match to a CONFIRMED identity — the strongest evidence in the system, because a person holding the object said yes. Validated against the candidates we actually offered, so it cannot be claimed about an arbitrary product.
     * @param id  
+    * @param createBuyerLockonConfirmRequest  
     * @return ApiResponse<CreateBuyerLockonConfirmResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerLockonConfirmWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBuyerLockonConfirmResponse?> {
-        val localVariableConfig = createBuyerLockonConfirmRequestConfig(id = id)
+    fun createBuyerLockonConfirmWithHttpInfo(id: java.util.UUID, createBuyerLockonConfirmRequest: CreateBuyerLockonConfirmRequest) : ApiResponse<CreateBuyerLockonConfirmResponse?> {
+        val localVariableConfig = createBuyerLockonConfirmRequestConfig(id = id, createBuyerLockonConfirmRequest = createBuyerLockonConfirmRequest)
 
-        return request<Unit, CreateBuyerLockonConfirmResponse>(
+        return request<CreateBuyerLockonConfirmRequest, CreateBuyerLockonConfirmResponse>(
             localVariableConfig
         )
     }
@@ -253,12 +269,14 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createBuyerLockonConfirm
     *
     * @param id  
+    * @param createBuyerLockonConfirmRequest  
     * @return RequestConfig
     */
-    fun createBuyerLockonConfirmRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerLockonConfirmRequestConfig(id: java.util.UUID, createBuyerLockonConfirmRequest: CreateBuyerLockonConfirmRequest) : RequestConfig<CreateBuyerLockonConfirmRequest> {
+        val localVariableBody = createBuyerLockonConfirmRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -274,6 +292,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Add what this frame revealed, and get the current best answer.
     * Send only what you LEARNED: a decoded barcode, newly-read OCR text, or a frame when neither settled it. Do not post every frame — tracking and decoding happen on-device for free, and this endpoint is for evidence, not video. Evidence is RANKED (confirmed &gt; barcode &gt; ocr &gt; visual), so a late weak reading can never overwrite a strong early one. When text evidence finds several products, &#x60;candidates&#x60; comes back for the buyer to pick from — a vision label is words, and only a human confirmation turns it into an identity we will price against.
     * @param id  
+    * @param createBuyerLockonObserveRequest  (optional)
     * @return CreateBuyerLockonConfirmResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -283,8 +302,8 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerLockonObserve(id: java.util.UUID) : CreateBuyerLockonConfirmResponse {
-        val localVarResponse = createBuyerLockonObserveWithHttpInfo(id = id)
+    fun createBuyerLockonObserve(id: java.util.UUID, createBuyerLockonObserveRequest: CreateBuyerLockonObserveRequest? = null) : CreateBuyerLockonConfirmResponse {
+        val localVarResponse = createBuyerLockonObserveWithHttpInfo(id = id, createBuyerLockonObserveRequest = createBuyerLockonObserveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerLockonConfirmResponse
@@ -305,16 +324,17 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Add what this frame revealed, and get the current best answer.
     * Send only what you LEARNED: a decoded barcode, newly-read OCR text, or a frame when neither settled it. Do not post every frame — tracking and decoding happen on-device for free, and this endpoint is for evidence, not video. Evidence is RANKED (confirmed &gt; barcode &gt; ocr &gt; visual), so a late weak reading can never overwrite a strong early one. When text evidence finds several products, &#x60;candidates&#x60; comes back for the buyer to pick from — a vision label is words, and only a human confirmation turns it into an identity we will price against.
     * @param id  
+    * @param createBuyerLockonObserveRequest  (optional)
     * @return ApiResponse<CreateBuyerLockonConfirmResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerLockonObserveWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBuyerLockonConfirmResponse?> {
-        val localVariableConfig = createBuyerLockonObserveRequestConfig(id = id)
+    fun createBuyerLockonObserveWithHttpInfo(id: java.util.UUID, createBuyerLockonObserveRequest: CreateBuyerLockonObserveRequest? = null) : ApiResponse<CreateBuyerLockonConfirmResponse?> {
+        val localVariableConfig = createBuyerLockonObserveRequestConfig(id = id, createBuyerLockonObserveRequest = createBuyerLockonObserveRequest)
 
-        return request<Unit, CreateBuyerLockonConfirmResponse>(
+        return request<CreateBuyerLockonObserveRequest, CreateBuyerLockonConfirmResponse>(
             localVariableConfig
         )
     }
@@ -323,12 +343,14 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createBuyerLockonObserve
     *
     * @param id  
+    * @param createBuyerLockonObserveRequest  (optional)
     * @return RequestConfig
     */
-    fun createBuyerLockonObserveRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerLockonObserveRequestConfig(id: java.util.UUID, createBuyerLockonObserveRequest: CreateBuyerLockonObserveRequest? = null) : RequestConfig<CreateBuyerLockonObserveRequest> {
+        val localVariableBody = createBuyerLockonObserveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -343,6 +365,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Identify a physical item and find the cheapest place to buy it.
     * Send a barcode identifier OR a photo. A BARCODE establishes identity, so the response carries a full price verdict across Crossly and other retailers. A PHOTO establishes resemblance only: you get visual matches from the Crossly catalogue, and a price verdict ONLY if the matched listing carries a real identifier. When it does not, &#x60;comparable&#x60; is false and there is no verdict — a price comparison built on a visual guess is a claim about a different product. Most second-hand items have no identifier by nature, so this is expected rather than a failure.
+    * @param createBuyerScanRequest  
     * @return CreateBuyerScanResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -352,8 +375,8 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerScan() : CreateBuyerScanResponse {
-        val localVarResponse = createBuyerScanWithHttpInfo()
+    fun createBuyerScan(createBuyerScanRequest: CreateBuyerScanRequest) : CreateBuyerScanResponse {
+        val localVarResponse = createBuyerScanWithHttpInfo(createBuyerScanRequest = createBuyerScanRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerScanResponse
@@ -373,16 +396,17 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Identify a physical item and find the cheapest place to buy it.
     * Send a barcode identifier OR a photo. A BARCODE establishes identity, so the response carries a full price verdict across Crossly and other retailers. A PHOTO establishes resemblance only: you get visual matches from the Crossly catalogue, and a price verdict ONLY if the matched listing carries a real identifier. When it does not, &#x60;comparable&#x60; is false and there is no verdict — a price comparison built on a visual guess is a claim about a different product. Most second-hand items have no identifier by nature, so this is expected rather than a failure.
+    * @param createBuyerScanRequest  
     * @return ApiResponse<CreateBuyerScanResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerScanWithHttpInfo() : ApiResponse<CreateBuyerScanResponse?> {
-        val localVariableConfig = createBuyerScanRequestConfig()
+    fun createBuyerScanWithHttpInfo(createBuyerScanRequest: CreateBuyerScanRequest) : ApiResponse<CreateBuyerScanResponse?> {
+        val localVariableConfig = createBuyerScanRequestConfig(createBuyerScanRequest = createBuyerScanRequest)
 
-        return request<Unit, CreateBuyerScanResponse>(
+        return request<CreateBuyerScanRequest, CreateBuyerScanResponse>(
             localVariableConfig
         )
     }
@@ -390,12 +414,14 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createBuyerScan
     *
+    * @param createBuyerScanRequest  
     * @return RequestConfig
     */
-    fun createBuyerScanRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerScanRequestConfig(createBuyerScanRequest: CreateBuyerScanRequest) : RequestConfig<CreateBuyerScanRequest> {
+        val localVariableBody = createBuyerScanRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -410,6 +436,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Open a Live Shop session.
     * Call this when the glasses connect, then pass the returned id as &#x60;sessionId&#x60; on each scan. Opening a session CLOSES any other live one — a person is in one shop at a time, and two live sessions split a trip across both.
+    * @param createBuyerScanSessionRequest  (optional)
     * @return CreateBuyerScanSessionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -419,8 +446,8 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerScanSession() : CreateBuyerScanSessionResponse {
-        val localVarResponse = createBuyerScanSessionWithHttpInfo()
+    fun createBuyerScanSession(createBuyerScanSessionRequest: CreateBuyerScanSessionRequest? = null) : CreateBuyerScanSessionResponse {
+        val localVarResponse = createBuyerScanSessionWithHttpInfo(createBuyerScanSessionRequest = createBuyerScanSessionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerScanSessionResponse
@@ -440,16 +467,17 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Open a Live Shop session.
     * Call this when the glasses connect, then pass the returned id as &#x60;sessionId&#x60; on each scan. Opening a session CLOSES any other live one — a person is in one shop at a time, and two live sessions split a trip across both.
+    * @param createBuyerScanSessionRequest  (optional)
     * @return ApiResponse<CreateBuyerScanSessionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerScanSessionWithHttpInfo() : ApiResponse<CreateBuyerScanSessionResponse?> {
-        val localVariableConfig = createBuyerScanSessionRequestConfig()
+    fun createBuyerScanSessionWithHttpInfo(createBuyerScanSessionRequest: CreateBuyerScanSessionRequest? = null) : ApiResponse<CreateBuyerScanSessionResponse?> {
+        val localVariableConfig = createBuyerScanSessionRequestConfig(createBuyerScanSessionRequest = createBuyerScanSessionRequest)
 
-        return request<Unit, CreateBuyerScanSessionResponse>(
+        return request<CreateBuyerScanSessionRequest, CreateBuyerScanSessionResponse>(
             localVariableConfig
         )
     }
@@ -457,12 +485,14 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createBuyerScanSession
     *
+    * @param createBuyerScanSessionRequest  (optional)
     * @return RequestConfig
     */
-    fun createBuyerScanSessionRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerScanSessionRequestConfig(createBuyerScanSessionRequest: CreateBuyerScanSessionRequest? = null) : RequestConfig<CreateBuyerScanSessionRequest> {
+        val localVariableBody = createBuyerScanSessionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -545,8 +575,25 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
+     * enum for parameter ns
+     */
+     enum class Ns_getBuyerAnywhere(val value: kotlin.String) {
+         @Json(name = "discogs") DISCOGS("discogs"),
+         @Json(name = "tcgplayer") TCGPLAYER("tcgplayer"),
+         @Json(name = "gtin") GTIN("gtin"),
+         @Json(name = "style_code") STYLE_CODE("style_code"),
+         @Json(name = "lego_set") LEGO_SET("lego_set"),
+         @Json(name = "asin") ASIN("asin"),
+         ;
+     }
+
+    /**
     * Cheapest source for an item — Crossly first, then other retailers.
     * Answers with a VERDICT, not a list: crossly_best, offsite_cheaper, offsite_only or no_match. Offsite offers come from licensed affiliate product feeds, are ranked CHEAPEST-FIRST — commission only ever breaks a sub-$1 tie — and only appear when they beat the price you passed in. &#x60;shippingUnknown: true&#x60; means a compared price omitted postage, so present the result as \&quot;before postage\&quot; rather than as a delivered total. Crossly wins ties within $1; beyond that the honest answer wins.
+    * @param ns An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. 
+    * @param `value`  
+    * @param pagePriceCents What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. (optional)
+    * @param currency  (optional)
     * @return GetBuyerAnywhereResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -556,8 +603,8 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getBuyerAnywhere() : GetBuyerAnywhereResponse {
-        val localVarResponse = getBuyerAnywhereWithHttpInfo()
+    fun getBuyerAnywhere(ns: Ns_getBuyerAnywhere, `value`: kotlin.String, pagePriceCents: java.math.BigDecimal? = null, currency: kotlin.String? = null) : GetBuyerAnywhereResponse {
+        val localVarResponse = getBuyerAnywhereWithHttpInfo(ns = ns, `value` = `value`, pagePriceCents = pagePriceCents, currency = currency)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetBuyerAnywhereResponse
@@ -577,14 +624,18 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Cheapest source for an item — Crossly first, then other retailers.
     * Answers with a VERDICT, not a list: crossly_best, offsite_cheaper, offsite_only or no_match. Offsite offers come from licensed affiliate product feeds, are ranked CHEAPEST-FIRST — commission only ever breaks a sub-$1 tie — and only appear when they beat the price you passed in. &#x60;shippingUnknown: true&#x60; means a compared price omitted postage, so present the result as \&quot;before postage\&quot; rather than as a delivered total. Crossly wins ties within $1; beyond that the honest answer wins.
+    * @param ns An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. 
+    * @param `value`  
+    * @param pagePriceCents What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. (optional)
+    * @param currency  (optional)
     * @return ApiResponse<GetBuyerAnywhereResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getBuyerAnywhereWithHttpInfo() : ApiResponse<GetBuyerAnywhereResponse?> {
-        val localVariableConfig = getBuyerAnywhereRequestConfig()
+    fun getBuyerAnywhereWithHttpInfo(ns: Ns_getBuyerAnywhere, `value`: kotlin.String, pagePriceCents: java.math.BigDecimal? = null, currency: kotlin.String? = null) : ApiResponse<GetBuyerAnywhereResponse?> {
+        val localVariableConfig = getBuyerAnywhereRequestConfig(ns = ns, `value` = `value`, pagePriceCents = pagePriceCents, currency = currency)
 
         return request<Unit, GetBuyerAnywhereResponse>(
             localVariableConfig
@@ -594,11 +645,25 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation getBuyerAnywhere
     *
+    * @param ns An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. 
+    * @param `value`  
+    * @param pagePriceCents What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. (optional)
+    * @param currency  (optional)
     * @return RequestConfig
     */
-    fun getBuyerAnywhereRequestConfig() : RequestConfig<Unit> {
+    fun getBuyerAnywhereRequestConfig(ns: Ns_getBuyerAnywhere, `value`: kotlin.String, pagePriceCents: java.math.BigDecimal? = null, currency: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("ns", listOf(ns.toString()))
+                put("value", listOf(`value`.toString()))
+                if (pagePriceCents != null) {
+                    put("pagePriceCents", listOf(pagePriceCents.toString()))
+                }
+                if (currency != null) {
+                    put("currency", listOf(currency.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -902,7 +967,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getBuyerCatalogListingShipping(slug: kotlin.String, zip: kotlin.String?, state: kotlin.String?, country: kotlin.String?, quantity: kotlin.Int?) : GetBuyerCatalogListingShippingResponse {
+    fun getBuyerCatalogListingShipping(slug: kotlin.String, zip: kotlin.String? = null, state: kotlin.String? = null, country: kotlin.String? = null, quantity: kotlin.Int? = null) : GetBuyerCatalogListingShippingResponse {
         val localVarResponse = getBuyerCatalogListingShippingWithHttpInfo(slug = slug, zip = zip, state = state, country = country, quantity = quantity)
 
         return when (localVarResponse.responseType) {
@@ -934,7 +999,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getBuyerCatalogListingShippingWithHttpInfo(slug: kotlin.String, zip: kotlin.String?, state: kotlin.String?, country: kotlin.String?, quantity: kotlin.Int?) : ApiResponse<GetBuyerCatalogListingShippingResponse?> {
+    fun getBuyerCatalogListingShippingWithHttpInfo(slug: kotlin.String, zip: kotlin.String? = null, state: kotlin.String? = null, country: kotlin.String? = null, quantity: kotlin.Int? = null) : ApiResponse<GetBuyerCatalogListingShippingResponse?> {
         val localVariableConfig = getBuyerCatalogListingShippingRequestConfig(slug = slug, zip = zip, state = state, country = country, quantity = quantity)
 
         return request<Unit, GetBuyerCatalogListingShippingResponse>(
@@ -952,7 +1017,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * @param quantity  (optional)
     * @return RequestConfig
     */
-    fun getBuyerCatalogListingShippingRequestConfig(slug: kotlin.String, zip: kotlin.String?, state: kotlin.String?, country: kotlin.String?, quantity: kotlin.Int?) : RequestConfig<Unit> {
+    fun getBuyerCatalogListingShippingRequestConfig(slug: kotlin.String, zip: kotlin.String? = null, state: kotlin.String? = null, country: kotlin.String? = null, quantity: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -997,7 +1062,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getBuyerListingLandedCost(slug: kotlin.String, country: kotlin.String, postalCode: kotlin.String?, quantity: kotlin.Int?) : GetBuyerListingLandedCostResponse {
+    fun getBuyerListingLandedCost(slug: kotlin.String, country: kotlin.String, postalCode: kotlin.String? = null, quantity: kotlin.Int? = null) : GetBuyerListingLandedCostResponse {
         val localVarResponse = getBuyerListingLandedCostWithHttpInfo(slug = slug, country = country, postalCode = postalCode, quantity = quantity)
 
         return when (localVarResponse.responseType) {
@@ -1028,7 +1093,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getBuyerListingLandedCostWithHttpInfo(slug: kotlin.String, country: kotlin.String, postalCode: kotlin.String?, quantity: kotlin.Int?) : ApiResponse<GetBuyerListingLandedCostResponse?> {
+    fun getBuyerListingLandedCostWithHttpInfo(slug: kotlin.String, country: kotlin.String, postalCode: kotlin.String? = null, quantity: kotlin.Int? = null) : ApiResponse<GetBuyerListingLandedCostResponse?> {
         val localVariableConfig = getBuyerListingLandedCostRequestConfig(slug = slug, country = country, postalCode = postalCode, quantity = quantity)
 
         return request<Unit, GetBuyerListingLandedCostResponse>(
@@ -1045,7 +1110,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * @param quantity  (optional)
     * @return RequestConfig
     */
-    fun getBuyerListingLandedCostRequestConfig(slug: kotlin.String, country: kotlin.String, postalCode: kotlin.String?, quantity: kotlin.Int?) : RequestConfig<Unit> {
+    fun getBuyerListingLandedCostRequestConfig(slug: kotlin.String, country: kotlin.String, postalCode: kotlin.String? = null, quantity: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1181,6 +1246,33 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
      }
 
     /**
+     * enum for parameter freeShipping
+     */
+     enum class FreeShipping_listBuyerCatalogBrowse(val value: kotlin.String) {
+         @Json(name = "true") TRUE("true"),
+         @Json(name = "false") FALSE("false"),
+         ;
+     }
+
+    /**
+     * enum for parameter localPickup
+     */
+     enum class LocalPickup_listBuyerCatalogBrowse(val value: kotlin.String) {
+         @Json(name = "true") TRUE("true"),
+         @Json(name = "false") FALSE("false"),
+         ;
+     }
+
+    /**
+     * enum for parameter deals
+     */
+     enum class Deals_listBuyerCatalogBrowse(val value: kotlin.String) {
+         @Json(name = "true") TRUE("true"),
+         @Json(name = "false") FALSE("false"),
+         ;
+     }
+
+    /**
     * Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
     * Page-numbered and capped at 50 pages of up to 60, like the storefront. For walking the whole catalogue use /v1/buyer/catalog/search, which pages by cursor. Prices are integer CENTS (&#x60;minPriceCents&#x3D;2500&#x60; is $25.00). &#x60;sold&#x3D;true&#x60; returns recent sales of matching listings (last 90 days) with &#x60;soldPriceCents&#x60; and &#x60;soldAt&#x60;, instead of live stock.
     * @param q Free text; every word must appear in the title or brand. (optional)
@@ -1195,6 +1287,15 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * @param maxPriceCents Highest price, in cents. (optional)
     * @param page 1-indexed page. (optional, default to 1)
     * @param limit Rows per page. (optional, default to 24)
+    * @param brand  (optional)
+    * @param condition  (optional)
+    * @param category  (optional)
+    * @param subcategory  (optional)
+    * @param freeShipping  (optional)
+    * @param localPickup  (optional)
+    * @param deals  (optional)
+    * @param state  (optional)
+    * @param zip  (optional)
     * @return ListBuyerCatalogBrowseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1204,8 +1305,8 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBuyerCatalogBrowse(q: kotlin.String?, format: Format_listBuyerCatalogBrowse?, returns: Returns_listBuyerCatalogBrowse?, sold: Sold_listBuyerCatalogBrowse?, size: kotlin.String?, color: kotlin.String?, shipsTo: kotlin.String?, sort: Sort_listBuyerCatalogBrowse?, minPriceCents: kotlin.Int?, maxPriceCents: kotlin.Int?, page: kotlin.Int?, limit: kotlin.Int?) : ListBuyerCatalogBrowseResponse {
-        val localVarResponse = listBuyerCatalogBrowseWithHttpInfo(q = q, format = format, returns = returns, sold = sold, size = size, color = color, shipsTo = shipsTo, sort = sort, minPriceCents = minPriceCents, maxPriceCents = maxPriceCents, page = page, limit = limit)
+    fun listBuyerCatalogBrowse(q: kotlin.String? = null, format: Format_listBuyerCatalogBrowse? = null, returns: Returns_listBuyerCatalogBrowse? = null, sold: Sold_listBuyerCatalogBrowse? = null, size: kotlin.String? = null, color: kotlin.String? = null, shipsTo: kotlin.String? = null, sort: Sort_listBuyerCatalogBrowse? = null, minPriceCents: kotlin.Int? = null, maxPriceCents: kotlin.Int? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null, brand: kotlin.String? = null, condition: kotlin.String? = null, category: kotlin.String? = null, subcategory: kotlin.String? = null, freeShipping: FreeShipping_listBuyerCatalogBrowse? = null, localPickup: LocalPickup_listBuyerCatalogBrowse? = null, deals: Deals_listBuyerCatalogBrowse? = null, state: kotlin.String? = null, zip: kotlin.String? = null) : ListBuyerCatalogBrowseResponse {
+        val localVarResponse = listBuyerCatalogBrowseWithHttpInfo(q = q, format = format, returns = returns, sold = sold, size = size, color = color, shipsTo = shipsTo, sort = sort, minPriceCents = minPriceCents, maxPriceCents = maxPriceCents, page = page, limit = limit, brand = brand, condition = condition, category = category, subcategory = subcategory, freeShipping = freeShipping, localPickup = localPickup, deals = deals, state = state, zip = zip)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListBuyerCatalogBrowseResponse
@@ -1237,14 +1338,23 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * @param maxPriceCents Highest price, in cents. (optional)
     * @param page 1-indexed page. (optional, default to 1)
     * @param limit Rows per page. (optional, default to 24)
+    * @param brand  (optional)
+    * @param condition  (optional)
+    * @param category  (optional)
+    * @param subcategory  (optional)
+    * @param freeShipping  (optional)
+    * @param localPickup  (optional)
+    * @param deals  (optional)
+    * @param state  (optional)
+    * @param zip  (optional)
     * @return ApiResponse<ListBuyerCatalogBrowseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBuyerCatalogBrowseWithHttpInfo(q: kotlin.String?, format: Format_listBuyerCatalogBrowse?, returns: Returns_listBuyerCatalogBrowse?, sold: Sold_listBuyerCatalogBrowse?, size: kotlin.String?, color: kotlin.String?, shipsTo: kotlin.String?, sort: Sort_listBuyerCatalogBrowse?, minPriceCents: kotlin.Int?, maxPriceCents: kotlin.Int?, page: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListBuyerCatalogBrowseResponse?> {
-        val localVariableConfig = listBuyerCatalogBrowseRequestConfig(q = q, format = format, returns = returns, sold = sold, size = size, color = color, shipsTo = shipsTo, sort = sort, minPriceCents = minPriceCents, maxPriceCents = maxPriceCents, page = page, limit = limit)
+    fun listBuyerCatalogBrowseWithHttpInfo(q: kotlin.String? = null, format: Format_listBuyerCatalogBrowse? = null, returns: Returns_listBuyerCatalogBrowse? = null, sold: Sold_listBuyerCatalogBrowse? = null, size: kotlin.String? = null, color: kotlin.String? = null, shipsTo: kotlin.String? = null, sort: Sort_listBuyerCatalogBrowse? = null, minPriceCents: kotlin.Int? = null, maxPriceCents: kotlin.Int? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null, brand: kotlin.String? = null, condition: kotlin.String? = null, category: kotlin.String? = null, subcategory: kotlin.String? = null, freeShipping: FreeShipping_listBuyerCatalogBrowse? = null, localPickup: LocalPickup_listBuyerCatalogBrowse? = null, deals: Deals_listBuyerCatalogBrowse? = null, state: kotlin.String? = null, zip: kotlin.String? = null) : ApiResponse<ListBuyerCatalogBrowseResponse?> {
+        val localVariableConfig = listBuyerCatalogBrowseRequestConfig(q = q, format = format, returns = returns, sold = sold, size = size, color = color, shipsTo = shipsTo, sort = sort, minPriceCents = minPriceCents, maxPriceCents = maxPriceCents, page = page, limit = limit, brand = brand, condition = condition, category = category, subcategory = subcategory, freeShipping = freeShipping, localPickup = localPickup, deals = deals, state = state, zip = zip)
 
         return request<Unit, ListBuyerCatalogBrowseResponse>(
             localVariableConfig
@@ -1266,9 +1376,18 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * @param maxPriceCents Highest price, in cents. (optional)
     * @param page 1-indexed page. (optional, default to 1)
     * @param limit Rows per page. (optional, default to 24)
+    * @param brand  (optional)
+    * @param condition  (optional)
+    * @param category  (optional)
+    * @param subcategory  (optional)
+    * @param freeShipping  (optional)
+    * @param localPickup  (optional)
+    * @param deals  (optional)
+    * @param state  (optional)
+    * @param zip  (optional)
     * @return RequestConfig
     */
-    fun listBuyerCatalogBrowseRequestConfig(q: kotlin.String?, format: Format_listBuyerCatalogBrowse?, returns: Returns_listBuyerCatalogBrowse?, sold: Sold_listBuyerCatalogBrowse?, size: kotlin.String?, color: kotlin.String?, shipsTo: kotlin.String?, sort: Sort_listBuyerCatalogBrowse?, minPriceCents: kotlin.Int?, maxPriceCents: kotlin.Int?, page: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listBuyerCatalogBrowseRequestConfig(q: kotlin.String? = null, format: Format_listBuyerCatalogBrowse? = null, returns: Returns_listBuyerCatalogBrowse? = null, sold: Sold_listBuyerCatalogBrowse? = null, size: kotlin.String? = null, color: kotlin.String? = null, shipsTo: kotlin.String? = null, sort: Sort_listBuyerCatalogBrowse? = null, minPriceCents: kotlin.Int? = null, maxPriceCents: kotlin.Int? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null, brand: kotlin.String? = null, condition: kotlin.String? = null, category: kotlin.String? = null, subcategory: kotlin.String? = null, freeShipping: FreeShipping_listBuyerCatalogBrowse? = null, localPickup: LocalPickup_listBuyerCatalogBrowse? = null, deals: Deals_listBuyerCatalogBrowse? = null, state: kotlin.String? = null, zip: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1307,6 +1426,33 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
                 }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
+                }
+                if (brand != null) {
+                    put("brand", listOf(brand.toString()))
+                }
+                if (condition != null) {
+                    put("condition", listOf(condition.toString()))
+                }
+                if (category != null) {
+                    put("category", listOf(category.toString()))
+                }
+                if (subcategory != null) {
+                    put("subcategory", listOf(subcategory.toString()))
+                }
+                if (freeShipping != null) {
+                    put("freeShipping", listOf(freeShipping.toString()))
+                }
+                if (localPickup != null) {
+                    put("localPickup", listOf(localPickup.toString()))
+                }
+                if (deals != null) {
+                    put("deals", listOf(deals.toString()))
+                }
+                if (state != null) {
+                    put("state", listOf(state.toString()))
+                }
+                if (zip != null) {
+                    put("zip", listOf(zip.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -1392,8 +1538,39 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
+     * enum for parameter inStockOnly
+     */
+     enum class InStockOnly_listBuyerCatalogSearch(val value: kotlin.String) {
+         @Json(name = "true") TRUE("true"),
+         @Json(name = "false") FALSE("false"),
+         ;
+     }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class Sort_listBuyerCatalogSearch(val value: kotlin.String) {
+         @Json(name = "newest") NEWEST("newest"),
+         @Json(name = "price_low") PRICE_LOW("price_low"),
+         @Json(name = "price_high") PRICE_HIGH("price_high"),
+         ;
+     }
+
+    /**
     * Search the Crossly catalogue.
     * Keyset-paginated. Pass the &#x60;nextCursor&#x60; you were given back as &#x60;cursor&#x60;; page 500 costs the same as page 1. Cursors are opaque — do not parse them. Responses carry an ETag: send it back as If-None-Match and an unchanged page answers 304, which is free. &#x60;sort&#x3D;popular&#x60; is deliberately unavailable, because a cursor into a continuously-reordering list silently skips rows.
+    * @param q  (optional)
+    * @param brand  (optional)
+    * @param category  (optional)
+    * @param condition  (optional)
+    * @param seller  (optional)
+    * @param minPriceCents  (optional)
+    * @param maxPriceCents  (optional)
+    * @param listedAfter  (optional)
+    * @param inStockOnly  (optional)
+    * @param sort  (optional)
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return ListBuyerCatalogSearchResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1403,8 +1580,8 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBuyerCatalogSearch() : ListBuyerCatalogSearchResponse {
-        val localVarResponse = listBuyerCatalogSearchWithHttpInfo()
+    fun listBuyerCatalogSearch(q: kotlin.String? = null, brand: kotlin.String? = null, category: kotlin.String? = null, condition: kotlin.String? = null, seller: kotlin.String? = null, minPriceCents: java.math.BigDecimal? = null, maxPriceCents: java.math.BigDecimal? = null, listedAfter: kotlin.String? = null, inStockOnly: InStockOnly_listBuyerCatalogSearch? = null, sort: Sort_listBuyerCatalogSearch? = null, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : ListBuyerCatalogSearchResponse {
+        val localVarResponse = listBuyerCatalogSearchWithHttpInfo(q = q, brand = brand, category = category, condition = condition, seller = seller, minPriceCents = minPriceCents, maxPriceCents = maxPriceCents, listedAfter = listedAfter, inStockOnly = inStockOnly, sort = sort, limit = limit, cursor = cursor)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListBuyerCatalogSearchResponse
@@ -1424,14 +1601,26 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Search the Crossly catalogue.
     * Keyset-paginated. Pass the &#x60;nextCursor&#x60; you were given back as &#x60;cursor&#x60;; page 500 costs the same as page 1. Cursors are opaque — do not parse them. Responses carry an ETag: send it back as If-None-Match and an unchanged page answers 304, which is free. &#x60;sort&#x3D;popular&#x60; is deliberately unavailable, because a cursor into a continuously-reordering list silently skips rows.
+    * @param q  (optional)
+    * @param brand  (optional)
+    * @param category  (optional)
+    * @param condition  (optional)
+    * @param seller  (optional)
+    * @param minPriceCents  (optional)
+    * @param maxPriceCents  (optional)
+    * @param listedAfter  (optional)
+    * @param inStockOnly  (optional)
+    * @param sort  (optional)
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return ApiResponse<ListBuyerCatalogSearchResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBuyerCatalogSearchWithHttpInfo() : ApiResponse<ListBuyerCatalogSearchResponse?> {
-        val localVariableConfig = listBuyerCatalogSearchRequestConfig()
+    fun listBuyerCatalogSearchWithHttpInfo(q: kotlin.String? = null, brand: kotlin.String? = null, category: kotlin.String? = null, condition: kotlin.String? = null, seller: kotlin.String? = null, minPriceCents: java.math.BigDecimal? = null, maxPriceCents: java.math.BigDecimal? = null, listedAfter: kotlin.String? = null, inStockOnly: InStockOnly_listBuyerCatalogSearch? = null, sort: Sort_listBuyerCatalogSearch? = null, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : ApiResponse<ListBuyerCatalogSearchResponse?> {
+        val localVariableConfig = listBuyerCatalogSearchRequestConfig(q = q, brand = brand, category = category, condition = condition, seller = seller, minPriceCents = minPriceCents, maxPriceCents = maxPriceCents, listedAfter = listedAfter, inStockOnly = inStockOnly, sort = sort, limit = limit, cursor = cursor)
 
         return request<Unit, ListBuyerCatalogSearchResponse>(
             localVariableConfig
@@ -1441,11 +1630,61 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation listBuyerCatalogSearch
     *
+    * @param q  (optional)
+    * @param brand  (optional)
+    * @param category  (optional)
+    * @param condition  (optional)
+    * @param seller  (optional)
+    * @param minPriceCents  (optional)
+    * @param maxPriceCents  (optional)
+    * @param listedAfter  (optional)
+    * @param inStockOnly  (optional)
+    * @param sort  (optional)
+    * @param limit  (optional)
+    * @param cursor  (optional)
     * @return RequestConfig
     */
-    fun listBuyerCatalogSearchRequestConfig() : RequestConfig<Unit> {
+    fun listBuyerCatalogSearchRequestConfig(q: kotlin.String? = null, brand: kotlin.String? = null, category: kotlin.String? = null, condition: kotlin.String? = null, seller: kotlin.String? = null, minPriceCents: java.math.BigDecimal? = null, maxPriceCents: java.math.BigDecimal? = null, listedAfter: kotlin.String? = null, inStockOnly: InStockOnly_listBuyerCatalogSearch? = null, sort: Sort_listBuyerCatalogSearch? = null, limit: java.math.BigDecimal? = null, cursor: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (brand != null) {
+                    put("brand", listOf(brand.toString()))
+                }
+                if (category != null) {
+                    put("category", listOf(category.toString()))
+                }
+                if (condition != null) {
+                    put("condition", listOf(condition.toString()))
+                }
+                if (seller != null) {
+                    put("seller", listOf(seller.toString()))
+                }
+                if (minPriceCents != null) {
+                    put("minPriceCents", listOf(minPriceCents.toString()))
+                }
+                if (maxPriceCents != null) {
+                    put("maxPriceCents", listOf(maxPriceCents.toString()))
+                }
+                if (listedAfter != null) {
+                    put("listedAfter", listOf(listedAfter.toString()))
+                }
+                if (inStockOnly != null) {
+                    put("inStockOnly", listOf(inStockOnly.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1472,7 +1711,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBuyerCatalogSellers(q: kotlin.String, limit: kotlin.Int?) : ListBuyerCatalogSellersResponse {
+    fun listBuyerCatalogSellers(q: kotlin.String, limit: kotlin.Int? = null) : ListBuyerCatalogSellersResponse {
         val localVarResponse = listBuyerCatalogSellersWithHttpInfo(q = q, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -1501,7 +1740,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBuyerCatalogSellersWithHttpInfo(q: kotlin.String, limit: kotlin.Int?) : ApiResponse<ListBuyerCatalogSellersResponse?> {
+    fun listBuyerCatalogSellersWithHttpInfo(q: kotlin.String, limit: kotlin.Int? = null) : ApiResponse<ListBuyerCatalogSellersResponse?> {
         val localVariableConfig = listBuyerCatalogSellersRequestConfig(q = q, limit = limit)
 
         return request<Unit, ListBuyerCatalogSellersResponse>(
@@ -1516,7 +1755,7 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * @param limit How many shops to return. (optional, default to 12)
     * @return RequestConfig
     */
-    fun listBuyerCatalogSellersRequestConfig(q: kotlin.String, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listBuyerCatalogSellersRequestConfig(q: kotlin.String, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {

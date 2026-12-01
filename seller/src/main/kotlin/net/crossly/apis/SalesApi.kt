@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,6 +22,7 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.common.CreateSaleBulkDeleteRequest
 import net.crossly.models.common.CreateSaleBulkDeleteResponse
 import net.crossly.models.common.Error
 import net.crossly.models.common.ListSalesResponse
@@ -52,6 +53,7 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Bulk soft-delete sales rows.
     * 
+    * @param createSaleBulkDeleteRequest  
     * @return CreateSaleBulkDeleteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -61,8 +63,8 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createSaleBulkDelete() : CreateSaleBulkDeleteResponse {
-        val localVarResponse = createSaleBulkDeleteWithHttpInfo()
+    fun createSaleBulkDelete(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) : CreateSaleBulkDeleteResponse {
+        val localVarResponse = createSaleBulkDeleteWithHttpInfo(createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateSaleBulkDeleteResponse
@@ -82,16 +84,17 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * Bulk soft-delete sales rows.
     * 
+    * @param createSaleBulkDeleteRequest  
     * @return ApiResponse<CreateSaleBulkDeleteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createSaleBulkDeleteWithHttpInfo() : ApiResponse<CreateSaleBulkDeleteResponse?> {
-        val localVariableConfig = createSaleBulkDeleteRequestConfig()
+    fun createSaleBulkDeleteWithHttpInfo(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) : ApiResponse<CreateSaleBulkDeleteResponse?> {
+        val localVariableConfig = createSaleBulkDeleteRequestConfig(createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
-        return request<Unit, CreateSaleBulkDeleteResponse>(
+        return request<CreateSaleBulkDeleteRequest, CreateSaleBulkDeleteResponse>(
             localVariableConfig
         )
     }
@@ -99,12 +102,14 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation createSaleBulkDelete
     *
+    * @param createSaleBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun createSaleBulkDeleteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createSaleBulkDeleteRequestConfig(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) : RequestConfig<CreateSaleBulkDeleteRequest> {
+        val localVariableBody = createSaleBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -119,6 +124,8 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * List sales (each unique sale event).
     * 
+    * @param page  (optional, default to 1)
+    * @param limit  (optional, default to 25)
     * @return ListSalesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -128,8 +135,8 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSales() : ListSalesResponse {
-        val localVarResponse = listSalesWithHttpInfo()
+    fun listSales(page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListSalesResponse {
+        val localVarResponse = listSalesWithHttpInfo(page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListSalesResponse
@@ -149,14 +156,16 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * List sales (each unique sale event).
     * 
+    * @param page  (optional, default to 1)
+    * @param limit  (optional, default to 25)
     * @return ApiResponse<ListSalesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSalesWithHttpInfo() : ApiResponse<ListSalesResponse?> {
-        val localVariableConfig = listSalesRequestConfig()
+    fun listSalesWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListSalesResponse?> {
+        val localVariableConfig = listSalesRequestConfig(page = page, limit = limit)
 
         return request<Unit, ListSalesResponse>(
             localVariableConfig
@@ -166,11 +175,21 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     /**
     * To obtain the request config of the operation listSales
     *
+    * @param page  (optional, default to 1)
+    * @param limit  (optional, default to 25)
     * @return RequestConfig
     */
-    fun listSalesRequestConfig() : RequestConfig<Unit> {
+    fun listSalesRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 

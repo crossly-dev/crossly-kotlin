@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,14 +22,20 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.bulk.CreateBulkBatchIdentifyRequest
 import net.crossly.models.bulk.CreateBulkBatchIdentifyResponse
+import net.crossly.models.bulk.CreateBulkBatchItemBulkRequest
+import net.crossly.models.bulk.CreateBulkBatchItemRequest
 import net.crossly.models.bulk.CreateBulkBatchItemResponse
+import net.crossly.models.bulk.CreateBulkBatchPublishRequest
 import net.crossly.models.bulk.CreateBulkBatchPublishResponse
 import net.crossly.models.common.Error
 import net.crossly.models.bulk.GetBulkBatchResponse
 import net.crossly.models.bulk.ListBulkBatchesItem
 import net.crossly.models.bulk.ListBulkBatchesResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.bulk.UpdateBulkBatchItemRequest
+import net.crossly.models.bulk.UpdateBulkBatchRequest
 import net.crossly.models.common.UpdatedResponse
 
 import com.squareup.moshi.Json
@@ -126,6 +132,7 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
     * 
     * @param id  
+    * @param createBulkBatchIdentifyRequest  (optional)
     * @return CreateBulkBatchIdentifyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -135,8 +142,8 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBulkBatchIdentify(id: java.util.UUID) : CreateBulkBatchIdentifyResponse {
-        val localVarResponse = createBulkBatchIdentifyWithHttpInfo(id = id)
+    fun createBulkBatchIdentify(id: java.util.UUID, createBulkBatchIdentifyRequest: CreateBulkBatchIdentifyRequest? = null) : CreateBulkBatchIdentifyResponse {
+        val localVarResponse = createBulkBatchIdentifyWithHttpInfo(id = id, createBulkBatchIdentifyRequest = createBulkBatchIdentifyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBulkBatchIdentifyResponse
@@ -157,16 +164,17 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
     * 
     * @param id  
+    * @param createBulkBatchIdentifyRequest  (optional)
     * @return ApiResponse<CreateBulkBatchIdentifyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBulkBatchIdentifyWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBulkBatchIdentifyResponse?> {
-        val localVariableConfig = createBulkBatchIdentifyRequestConfig(id = id)
+    fun createBulkBatchIdentifyWithHttpInfo(id: java.util.UUID, createBulkBatchIdentifyRequest: CreateBulkBatchIdentifyRequest? = null) : ApiResponse<CreateBulkBatchIdentifyResponse?> {
+        val localVariableConfig = createBulkBatchIdentifyRequestConfig(id = id, createBulkBatchIdentifyRequest = createBulkBatchIdentifyRequest)
 
-        return request<Unit, CreateBulkBatchIdentifyResponse>(
+        return request<CreateBulkBatchIdentifyRequest, CreateBulkBatchIdentifyResponse>(
             localVariableConfig
         )
     }
@@ -175,12 +183,14 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation createBulkBatchIdentify
     *
     * @param id  
+    * @param createBulkBatchIdentifyRequest  (optional)
     * @return RequestConfig
     */
-    fun createBulkBatchIdentifyRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBulkBatchIdentifyRequestConfig(id: java.util.UUID, createBulkBatchIdentifyRequest: CreateBulkBatchIdentifyRequest? = null) : RequestConfig<CreateBulkBatchIdentifyRequest> {
+        val localVariableBody = createBulkBatchIdentifyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -196,6 +206,7 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Append one item (every photo of it, primary first).
     * 
     * @param id  
+    * @param createBulkBatchItemRequest  
     * @return CreateBulkBatchItemResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -205,8 +216,8 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBulkBatchItem(id: java.util.UUID) : CreateBulkBatchItemResponse {
-        val localVarResponse = createBulkBatchItemWithHttpInfo(id = id)
+    fun createBulkBatchItem(id: java.util.UUID, createBulkBatchItemRequest: CreateBulkBatchItemRequest) : CreateBulkBatchItemResponse {
+        val localVarResponse = createBulkBatchItemWithHttpInfo(id = id, createBulkBatchItemRequest = createBulkBatchItemRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBulkBatchItemResponse
@@ -227,16 +238,17 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Append one item (every photo of it, primary first).
     * 
     * @param id  
+    * @param createBulkBatchItemRequest  
     * @return ApiResponse<CreateBulkBatchItemResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBulkBatchItemWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBulkBatchItemResponse?> {
-        val localVariableConfig = createBulkBatchItemRequestConfig(id = id)
+    fun createBulkBatchItemWithHttpInfo(id: java.util.UUID, createBulkBatchItemRequest: CreateBulkBatchItemRequest) : ApiResponse<CreateBulkBatchItemResponse?> {
+        val localVariableConfig = createBulkBatchItemRequestConfig(id = id, createBulkBatchItemRequest = createBulkBatchItemRequest)
 
-        return request<Unit, CreateBulkBatchItemResponse>(
+        return request<CreateBulkBatchItemRequest, CreateBulkBatchItemResponse>(
             localVariableConfig
         )
     }
@@ -245,12 +257,14 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation createBulkBatchItem
     *
     * @param id  
+    * @param createBulkBatchItemRequest  
     * @return RequestConfig
     */
-    fun createBulkBatchItemRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBulkBatchItemRequestConfig(id: java.util.UUID, createBulkBatchItemRequest: CreateBulkBatchItemRequest) : RequestConfig<CreateBulkBatchItemRequest> {
+        val localVariableBody = createBulkBatchItemRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -266,6 +280,7 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Set price/quantity/condition/status on many items.
     * 
     * @param id  
+    * @param createBulkBatchItemBulkRequest  
     * @return UpdatedResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -275,8 +290,8 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBulkBatchItemBulk(id: java.util.UUID) : UpdatedResponse {
-        val localVarResponse = createBulkBatchItemBulkWithHttpInfo(id = id)
+    fun createBulkBatchItemBulk(id: java.util.UUID, createBulkBatchItemBulkRequest: CreateBulkBatchItemBulkRequest) : UpdatedResponse {
+        val localVarResponse = createBulkBatchItemBulkWithHttpInfo(id = id, createBulkBatchItemBulkRequest = createBulkBatchItemBulkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdatedResponse
@@ -297,16 +312,17 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Set price/quantity/condition/status on many items.
     * 
     * @param id  
+    * @param createBulkBatchItemBulkRequest  
     * @return ApiResponse<UpdatedResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBulkBatchItemBulkWithHttpInfo(id: java.util.UUID) : ApiResponse<UpdatedResponse?> {
-        val localVariableConfig = createBulkBatchItemBulkRequestConfig(id = id)
+    fun createBulkBatchItemBulkWithHttpInfo(id: java.util.UUID, createBulkBatchItemBulkRequest: CreateBulkBatchItemBulkRequest) : ApiResponse<UpdatedResponse?> {
+        val localVariableConfig = createBulkBatchItemBulkRequestConfig(id = id, createBulkBatchItemBulkRequest = createBulkBatchItemBulkRequest)
 
-        return request<Unit, UpdatedResponse>(
+        return request<CreateBulkBatchItemBulkRequest, UpdatedResponse>(
             localVariableConfig
         )
     }
@@ -315,12 +331,14 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation createBulkBatchItemBulk
     *
     * @param id  
+    * @param createBulkBatchItemBulkRequest  
     * @return RequestConfig
     */
-    fun createBulkBatchItemBulkRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBulkBatchItemBulkRequestConfig(id: java.util.UUID, createBulkBatchItemBulkRequest: CreateBulkBatchItemBulkRequest) : RequestConfig<CreateBulkBatchItemBulkRequest> {
+        val localVariableBody = createBulkBatchItemBulkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -336,6 +354,7 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
     * 
     * @param id  
+    * @param createBulkBatchPublishRequest  (optional)
     * @return CreateBulkBatchPublishResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -345,8 +364,8 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBulkBatchPublish(id: java.util.UUID) : CreateBulkBatchPublishResponse {
-        val localVarResponse = createBulkBatchPublishWithHttpInfo(id = id)
+    fun createBulkBatchPublish(id: java.util.UUID, createBulkBatchPublishRequest: CreateBulkBatchPublishRequest? = null) : CreateBulkBatchPublishResponse {
+        val localVarResponse = createBulkBatchPublishWithHttpInfo(id = id, createBulkBatchPublishRequest = createBulkBatchPublishRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBulkBatchPublishResponse
@@ -367,16 +386,17 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
     * 
     * @param id  
+    * @param createBulkBatchPublishRequest  (optional)
     * @return ApiResponse<CreateBulkBatchPublishResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBulkBatchPublishWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBulkBatchPublishResponse?> {
-        val localVariableConfig = createBulkBatchPublishRequestConfig(id = id)
+    fun createBulkBatchPublishWithHttpInfo(id: java.util.UUID, createBulkBatchPublishRequest: CreateBulkBatchPublishRequest? = null) : ApiResponse<CreateBulkBatchPublishResponse?> {
+        val localVariableConfig = createBulkBatchPublishRequestConfig(id = id, createBulkBatchPublishRequest = createBulkBatchPublishRequest)
 
-        return request<Unit, CreateBulkBatchPublishResponse>(
+        return request<CreateBulkBatchPublishRequest, CreateBulkBatchPublishResponse>(
             localVariableConfig
         )
     }
@@ -385,12 +405,14 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation createBulkBatchPublish
     *
     * @param id  
+    * @param createBulkBatchPublishRequest  (optional)
     * @return RequestConfig
     */
-    fun createBulkBatchPublishRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBulkBatchPublishRequestConfig(id: java.util.UUID, createBulkBatchPublishRequest: CreateBulkBatchPublishRequest? = null) : RequestConfig<CreateBulkBatchPublishRequest> {
+        val localVariableBody = createBulkBatchPublishRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -625,7 +647,7 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listBulkBatches(limit: kotlin.Int?) : ListBulkBatchesResponse {
+    fun listBulkBatches(limit: kotlin.Int? = null) : ListBulkBatchesResponse {
         val localVarResponse = listBulkBatchesWithHttpInfo(limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -653,7 +675,7 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listBulkBatchesWithHttpInfo(limit: kotlin.Int?) : ApiResponse<ListBulkBatchesResponse?> {
+    fun listBulkBatchesWithHttpInfo(limit: kotlin.Int? = null) : ApiResponse<ListBulkBatchesResponse?> {
         val localVariableConfig = listBulkBatchesRequestConfig(limit = limit)
 
         return request<Unit, ListBulkBatchesResponse>(
@@ -667,7 +689,7 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listBulkBatchesRequestConfig(limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listBulkBatchesRequestConfig(limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -691,6 +713,7 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Change batch settings, or set stage \&quot;identify\&quot; when capture is done.
     * 
     * @param id  
+    * @param updateBulkBatchRequest  
     * @return ListBulkBatchesItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -700,8 +723,8 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBulkBatch(id: java.util.UUID) : ListBulkBatchesItem {
-        val localVarResponse = updateBulkBatchWithHttpInfo(id = id)
+    fun updateBulkBatch(id: java.util.UUID, updateBulkBatchRequest: UpdateBulkBatchRequest) : ListBulkBatchesItem {
+        val localVarResponse = updateBulkBatchWithHttpInfo(id = id, updateBulkBatchRequest = updateBulkBatchRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListBulkBatchesItem
@@ -722,16 +745,17 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Change batch settings, or set stage \&quot;identify\&quot; when capture is done.
     * 
     * @param id  
+    * @param updateBulkBatchRequest  
     * @return ApiResponse<ListBulkBatchesItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBulkBatchWithHttpInfo(id: java.util.UUID) : ApiResponse<ListBulkBatchesItem?> {
-        val localVariableConfig = updateBulkBatchRequestConfig(id = id)
+    fun updateBulkBatchWithHttpInfo(id: java.util.UUID, updateBulkBatchRequest: UpdateBulkBatchRequest) : ApiResponse<ListBulkBatchesItem?> {
+        val localVariableConfig = updateBulkBatchRequestConfig(id = id, updateBulkBatchRequest = updateBulkBatchRequest)
 
-        return request<Unit, ListBulkBatchesItem>(
+        return request<UpdateBulkBatchRequest, ListBulkBatchesItem>(
             localVariableConfig
         )
     }
@@ -740,12 +764,14 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation updateBulkBatch
     *
     * @param id  
+    * @param updateBulkBatchRequest  
     * @return RequestConfig
     */
-    fun updateBulkBatchRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBulkBatchRequestConfig(id: java.util.UUID, updateBulkBatchRequest: UpdateBulkBatchRequest) : RequestConfig<UpdateBulkBatchRequest> {
+        val localVariableBody = updateBulkBatchRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -761,6 +787,7 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Correct one item (match, title, price, photos…).
     * 
     * @param id  
+    * @param updateBulkBatchItemRequest  
     * @return CreateBulkBatchItemResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -770,8 +797,8 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBulkBatchItem(id: java.util.UUID) : CreateBulkBatchItemResponse {
-        val localVarResponse = updateBulkBatchItemWithHttpInfo(id = id)
+    fun updateBulkBatchItem(id: java.util.UUID, updateBulkBatchItemRequest: UpdateBulkBatchItemRequest) : CreateBulkBatchItemResponse {
+        val localVarResponse = updateBulkBatchItemWithHttpInfo(id = id, updateBulkBatchItemRequest = updateBulkBatchItemRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBulkBatchItemResponse
@@ -792,16 +819,17 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Correct one item (match, title, price, photos…).
     * 
     * @param id  
+    * @param updateBulkBatchItemRequest  
     * @return ApiResponse<CreateBulkBatchItemResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBulkBatchItemWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateBulkBatchItemResponse?> {
-        val localVariableConfig = updateBulkBatchItemRequestConfig(id = id)
+    fun updateBulkBatchItemWithHttpInfo(id: java.util.UUID, updateBulkBatchItemRequest: UpdateBulkBatchItemRequest) : ApiResponse<CreateBulkBatchItemResponse?> {
+        val localVariableConfig = updateBulkBatchItemRequestConfig(id = id, updateBulkBatchItemRequest = updateBulkBatchItemRequest)
 
-        return request<Unit, CreateBulkBatchItemResponse>(
+        return request<UpdateBulkBatchItemRequest, CreateBulkBatchItemResponse>(
             localVariableConfig
         )
     }
@@ -810,12 +838,14 @@ class BulkBatchesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation updateBulkBatchItem
     *
     * @param id  
+    * @param updateBulkBatchItemRequest  
     * @return RequestConfig
     */
-    fun updateBulkBatchItemRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBulkBatchItemRequestConfig(id: java.util.UUID, updateBulkBatchItemRequest: UpdateBulkBatchItemRequest) : RequestConfig<UpdateBulkBatchItemRequest> {
+        val localVariableBody = updateBulkBatchItemRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

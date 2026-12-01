@@ -55,7 +55,7 @@ Configure PersonalAccessToken:
 
 <a name="createMobilePushToken"></a>
 # **createMobilePushToken**
-> OkResponse createMobilePushToken()
+> OkResponse createMobilePushToken(createMobilePushTokenRequest)
 
 Register an Expo push token for this user.
 
@@ -66,8 +66,9 @@ Register an Expo push token for this user.
 //import net.crossly.models.*
 
 val apiInstance = MobileApi()
+val createMobilePushTokenRequest : CreateMobilePushTokenRequest =  // CreateMobilePushTokenRequest | 
 try {
-    val result : OkResponse = apiInstance.createMobilePushToken()
+    val result : OkResponse = apiInstance.createMobilePushToken(createMobilePushTokenRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling MobileApi#createMobilePushToken")
@@ -79,7 +80,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMobilePushTokenRequest** | **CreateMobilePushTokenRequest**|  |
 
 ### Return type
 
@@ -93,7 +97,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteMobilePushToken"></a>

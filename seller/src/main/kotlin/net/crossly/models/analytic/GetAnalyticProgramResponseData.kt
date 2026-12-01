@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,7 +20,7 @@
 
 package net.crossly.models.analytic
 
-import net.crossly.models.common.FromTo2
+import net.crossly.models.listing.CreateListingTagRenameRequest
 import net.crossly.models.analytic.GetAnalyticProgramResponseDataBreakdown
 import net.crossly.models.analytic.GetAnalyticProgramResponseDataDimension
 import net.crossly.models.analytic.GetAnalyticProgramResponseDataKpis
@@ -52,7 +52,7 @@ data class GetAnalyticProgramResponseData (
     val label: kotlin.String,
 
     @Json(name = "range")
-    val range: FromTo2,
+    val range: CreateListingTagRenameRequest,
 
     @Json(name = "kpis")
     val kpis: kotlin.collections.List<GetAnalyticProgramResponseDataKpis>,
@@ -79,15 +79,17 @@ data class GetAnalyticProgramResponseData (
     /**
      * 
      *
-     * Values: WORLDS,WHOLESALE,ADS,RENTALS,FUNDING,VAULT,DISCOUNTS,BRANDING,DROPS,EVENTS,MARKET,TEAM,REFERRALS,DEVELOPER_MINUS_APPS
+     * Values: VAULT,RENTALS,LIVE,WORLDS,MARKETING,WHOLESALE,ADS,FUNDING,DISCOUNTS,BRANDING,DROPS,EVENTS,MARKET,TEAM,REFERRALS,DEVELOPER_MINUS_APPS
      */
     enum class Program(val value: kotlin.String) {
+        @Json(name = "vault") VAULT("vault"),
+        @Json(name = "rentals") RENTALS("rentals"),
+        @Json(name = "live") LIVE("live"),
         @Json(name = "worlds") WORLDS("worlds"),
+        @Json(name = "marketing") MARKETING("marketing"),
         @Json(name = "wholesale") WHOLESALE("wholesale"),
         @Json(name = "ads") ADS("ads"),
-        @Json(name = "rentals") RENTALS("rentals"),
         @Json(name = "funding") FUNDING("funding"),
-        @Json(name = "vault") VAULT("vault"),
         @Json(name = "discounts") DISCOUNTS("discounts"),
         @Json(name = "branding") BRANDING("branding"),
         @Json(name = "drops") DROPS("drops"),

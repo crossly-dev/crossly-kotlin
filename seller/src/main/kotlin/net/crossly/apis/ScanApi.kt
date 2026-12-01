@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -63,7 +63,7 @@ class ScanApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listScanCaptures(status: kotlin.String?, limit: kotlin.Int?) : ListScanCapturesResponse {
+    fun listScanCaptures(status: kotlin.String? = null, limit: kotlin.Int? = null) : ListScanCapturesResponse {
         val localVarResponse = listScanCapturesWithHttpInfo(status = status, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -92,7 +92,7 @@ class ScanApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listScanCapturesWithHttpInfo(status: kotlin.String?, limit: kotlin.Int?) : ApiResponse<ListScanCapturesResponse?> {
+    fun listScanCapturesWithHttpInfo(status: kotlin.String? = null, limit: kotlin.Int? = null) : ApiResponse<ListScanCapturesResponse?> {
         val localVariableConfig = listScanCapturesRequestConfig(status = status, limit = limit)
 
         return request<Unit, ListScanCapturesResponse>(
@@ -107,7 +107,7 @@ class ScanApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * @param limit  (optional, default to 25)
     * @return RequestConfig
     */
-    fun listScanCapturesRequestConfig(status: kotlin.String?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listScanCapturesRequestConfig(status: kotlin.String? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -144,7 +144,7 @@ class ScanApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listScanModels(variantIds: kotlin.String?, inventoryItemIds: kotlin.String?) : ListScanModelsResponse {
+    fun listScanModels(variantIds: kotlin.String? = null, inventoryItemIds: kotlin.String? = null) : ListScanModelsResponse {
         val localVarResponse = listScanModelsWithHttpInfo(variantIds = variantIds, inventoryItemIds = inventoryItemIds)
 
         return when (localVarResponse.responseType) {
@@ -173,7 +173,7 @@ class ScanApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listScanModelsWithHttpInfo(variantIds: kotlin.String?, inventoryItemIds: kotlin.String?) : ApiResponse<ListScanModelsResponse?> {
+    fun listScanModelsWithHttpInfo(variantIds: kotlin.String? = null, inventoryItemIds: kotlin.String? = null) : ApiResponse<ListScanModelsResponse?> {
         val localVariableConfig = listScanModelsRequestConfig(variantIds = variantIds, inventoryItemIds = inventoryItemIds)
 
         return request<Unit, ListScanModelsResponse>(
@@ -188,7 +188,7 @@ class ScanApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * @param inventoryItemIds Comma-separated inventory item ids, max 200. (optional)
     * @return RequestConfig
     */
-    fun listScanModelsRequestConfig(variantIds: kotlin.String?, inventoryItemIds: kotlin.String?) : RequestConfig<Unit> {
+    fun listScanModelsRequestConfig(variantIds: kotlin.String? = null, inventoryItemIds: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {

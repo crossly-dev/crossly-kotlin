@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,6 +32,7 @@ import com.squareup.moshi.Json
  * @param cents 
  * @param status 'requested' (waiting on the seller) | 'approved' (waiting on payment) | 'paid' | 'declined' | 'expired'.
  * @param createdAt 
+ * @param freeDays Days of it a loyalty perk gave free (rental_free_extension; `cents` is for the rest). Migration 1521.
  * @param stripePaymentIntentId 
  * @param decidedAt 
  */
@@ -56,6 +57,10 @@ data class CreateRentalExtensionDecideResponseData (
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
+
+    /* Days of it a loyalty perk gave free (rental_free_extension; `cents` is for the rest). Migration 1521. */
+    @Json(name = "freeDays")
+    val freeDays: java.math.BigDecimal? = null,
 
     @Json(name = "stripePaymentIntentId")
     val stripePaymentIntentId: kotlin.String? = null,

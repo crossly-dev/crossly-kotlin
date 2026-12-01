@@ -59,11 +59,11 @@ data class CreateBuyerAgentSessionResponseBriefPending (
     /**
      * 
      *
-     * Values: RETURN,CANCEL,DISPUTE
+     * Values: CANCEL,RETURN,DISPUTE
      */
     enum class Kind(val value: kotlin.String) {
-        @Json(name = "return") RETURN("return"),
         @Json(name = "cancel") CANCEL("cancel"),
+        @Json(name = "return") RETURN("return"),
         @Json(name = "dispute") DISPUTE("dispute");
     }
 }

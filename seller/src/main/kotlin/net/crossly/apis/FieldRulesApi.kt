@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,11 +22,15 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.field.CreateFieldRulePreviewRequest
 import net.crossly.models.field.CreateFieldRulePreviewResponse
+import net.crossly.models.field.CreateFieldRuleReorderRequest
+import net.crossly.models.field.CreateFieldRuleRequest
 import net.crossly.models.common.Error
 import net.crossly.models.field.ListFieldRulesItem
 import net.crossly.models.field.ListFieldRulesResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.field.UpdateFieldRuleRequest
 
 import com.squareup.moshi.Json
 
@@ -54,6 +58,7 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Create a per-channel field rule.
     * 
+    * @param createFieldRuleRequest  
     * @return ListFieldRulesItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +68,8 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFieldRule() : ListFieldRulesItem {
-        val localVarResponse = createFieldRuleWithHttpInfo()
+    fun createFieldRule(createFieldRuleRequest: CreateFieldRuleRequest) : ListFieldRulesItem {
+        val localVarResponse = createFieldRuleWithHttpInfo(createFieldRuleRequest = createFieldRuleRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListFieldRulesItem
@@ -84,16 +89,17 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Create a per-channel field rule.
     * 
+    * @param createFieldRuleRequest  
     * @return ApiResponse<ListFieldRulesItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFieldRuleWithHttpInfo() : ApiResponse<ListFieldRulesItem?> {
-        val localVariableConfig = createFieldRuleRequestConfig()
+    fun createFieldRuleWithHttpInfo(createFieldRuleRequest: CreateFieldRuleRequest) : ApiResponse<ListFieldRulesItem?> {
+        val localVariableConfig = createFieldRuleRequestConfig(createFieldRuleRequest = createFieldRuleRequest)
 
-        return request<Unit, ListFieldRulesItem>(
+        return request<CreateFieldRuleRequest, ListFieldRulesItem>(
             localVariableConfig
         )
     }
@@ -101,12 +107,14 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createFieldRule
     *
+    * @param createFieldRuleRequest  
     * @return RequestConfig
     */
-    fun createFieldRuleRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFieldRuleRequestConfig(createFieldRuleRequest: CreateFieldRuleRequest) : RequestConfig<CreateFieldRuleRequest> {
+        val localVariableBody = createFieldRuleRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -121,6 +129,7 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Preview field-rule output for a listing on one channel.
     * 
+    * @param createFieldRulePreviewRequest  
     * @return CreateFieldRulePreviewResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -130,8 +139,8 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFieldRulePreview() : CreateFieldRulePreviewResponse {
-        val localVarResponse = createFieldRulePreviewWithHttpInfo()
+    fun createFieldRulePreview(createFieldRulePreviewRequest: CreateFieldRulePreviewRequest) : CreateFieldRulePreviewResponse {
+        val localVarResponse = createFieldRulePreviewWithHttpInfo(createFieldRulePreviewRequest = createFieldRulePreviewRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFieldRulePreviewResponse
@@ -151,16 +160,17 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Preview field-rule output for a listing on one channel.
     * 
+    * @param createFieldRulePreviewRequest  
     * @return ApiResponse<CreateFieldRulePreviewResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFieldRulePreviewWithHttpInfo() : ApiResponse<CreateFieldRulePreviewResponse?> {
-        val localVariableConfig = createFieldRulePreviewRequestConfig()
+    fun createFieldRulePreviewWithHttpInfo(createFieldRulePreviewRequest: CreateFieldRulePreviewRequest) : ApiResponse<CreateFieldRulePreviewResponse?> {
+        val localVariableConfig = createFieldRulePreviewRequestConfig(createFieldRulePreviewRequest = createFieldRulePreviewRequest)
 
-        return request<Unit, CreateFieldRulePreviewResponse>(
+        return request<CreateFieldRulePreviewRequest, CreateFieldRulePreviewResponse>(
             localVariableConfig
         )
     }
@@ -168,12 +178,14 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createFieldRulePreview
     *
+    * @param createFieldRulePreviewRequest  
     * @return RequestConfig
     */
-    fun createFieldRulePreviewRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFieldRulePreviewRequestConfig(createFieldRulePreviewRequest: CreateFieldRulePreviewRequest) : RequestConfig<CreateFieldRulePreviewRequest> {
+        val localVariableBody = createFieldRulePreviewRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -188,6 +200,7 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Set the run order of several field rules.
     * 
+    * @param createFieldRuleReorderRequest  
     * @return OkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -197,8 +210,8 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFieldRuleReorder() : OkResponse {
-        val localVarResponse = createFieldRuleReorderWithHttpInfo()
+    fun createFieldRuleReorder(createFieldRuleReorderRequest: CreateFieldRuleReorderRequest) : OkResponse {
+        val localVarResponse = createFieldRuleReorderWithHttpInfo(createFieldRuleReorderRequest = createFieldRuleReorderRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
@@ -218,16 +231,17 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Set the run order of several field rules.
     * 
+    * @param createFieldRuleReorderRequest  
     * @return ApiResponse<OkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFieldRuleReorderWithHttpInfo() : ApiResponse<OkResponse?> {
-        val localVariableConfig = createFieldRuleReorderRequestConfig()
+    fun createFieldRuleReorderWithHttpInfo(createFieldRuleReorderRequest: CreateFieldRuleReorderRequest) : ApiResponse<OkResponse?> {
+        val localVariableConfig = createFieldRuleReorderRequestConfig(createFieldRuleReorderRequest = createFieldRuleReorderRequest)
 
-        return request<Unit, OkResponse>(
+        return request<CreateFieldRuleReorderRequest, OkResponse>(
             localVariableConfig
         )
     }
@@ -235,12 +249,14 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createFieldRuleReorder
     *
+    * @param createFieldRuleReorderRequest  
     * @return RequestConfig
     */
-    fun createFieldRuleReorderRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFieldRuleReorderRequestConfig(createFieldRuleReorderRequest: CreateFieldRuleReorderRequest) : RequestConfig<CreateFieldRuleReorderRequest> {
+        val localVariableBody = createFieldRuleReorderRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -405,7 +421,7 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listFieldRules(platform: kotlin.String?) : ListFieldRulesResponse {
+    fun listFieldRules(platform: kotlin.String? = null) : ListFieldRulesResponse {
         val localVarResponse = listFieldRulesWithHttpInfo(platform = platform)
 
         return when (localVarResponse.responseType) {
@@ -433,7 +449,7 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listFieldRulesWithHttpInfo(platform: kotlin.String?) : ApiResponse<ListFieldRulesResponse?> {
+    fun listFieldRulesWithHttpInfo(platform: kotlin.String? = null) : ApiResponse<ListFieldRulesResponse?> {
         val localVariableConfig = listFieldRulesRequestConfig(platform = platform)
 
         return request<Unit, ListFieldRulesResponse>(
@@ -447,7 +463,7 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @param platform  (optional)
     * @return RequestConfig
     */
-    fun listFieldRulesRequestConfig(platform: kotlin.String?) : RequestConfig<Unit> {
+    fun listFieldRulesRequestConfig(platform: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -471,6 +487,7 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Update a field rule.
     * 
     * @param id  
+    * @param updateFieldRuleRequest  
     * @return ListFieldRulesItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -480,8 +497,8 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateFieldRule(id: java.util.UUID) : ListFieldRulesItem {
-        val localVarResponse = updateFieldRuleWithHttpInfo(id = id)
+    fun updateFieldRule(id: java.util.UUID, updateFieldRuleRequest: UpdateFieldRuleRequest) : ListFieldRulesItem {
+        val localVarResponse = updateFieldRuleWithHttpInfo(id = id, updateFieldRuleRequest = updateFieldRuleRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListFieldRulesItem
@@ -502,16 +519,17 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Update a field rule.
     * 
     * @param id  
+    * @param updateFieldRuleRequest  
     * @return ApiResponse<ListFieldRulesItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateFieldRuleWithHttpInfo(id: java.util.UUID) : ApiResponse<ListFieldRulesItem?> {
-        val localVariableConfig = updateFieldRuleRequestConfig(id = id)
+    fun updateFieldRuleWithHttpInfo(id: java.util.UUID, updateFieldRuleRequest: UpdateFieldRuleRequest) : ApiResponse<ListFieldRulesItem?> {
+        val localVariableConfig = updateFieldRuleRequestConfig(id = id, updateFieldRuleRequest = updateFieldRuleRequest)
 
-        return request<Unit, ListFieldRulesItem>(
+        return request<UpdateFieldRuleRequest, ListFieldRulesItem>(
             localVariableConfig
         )
     }
@@ -520,12 +538,14 @@ class FieldRulesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation updateFieldRule
     *
     * @param id  
+    * @param updateFieldRuleRequest  
     * @return RequestConfig
     */
-    fun updateFieldRuleRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateFieldRuleRequestConfig(id: java.util.UUID, updateFieldRuleRequest: UpdateFieldRuleRequest) : RequestConfig<UpdateFieldRuleRequest> {
+        val localVariableBody = updateFieldRuleRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

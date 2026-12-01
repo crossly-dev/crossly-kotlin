@@ -210,7 +210,7 @@ Configure PersonalAccessToken:
 
 <a name="getPayoutEstimate"></a>
 # **getPayoutEstimate**
-> GetPayoutEstimateResponse getPayoutEstimate()
+> GetPayoutEstimateResponse getPayoutEstimate(platform, priceCents, shippingCents, shippingPaidBy, weightOz)
 
 What one platform nets at a given price, after fees and shipping.
 
@@ -221,8 +221,13 @@ What one platform nets at a given price, after fees and shipping.
 //import net.crossly.models.*
 
 val apiInstance = PayoutApi()
+val platform : kotlin.String = platform_example // kotlin.String | The platform id (e.g. ebay, poshmark).
+val priceCents : java.math.BigDecimal = 8.14 // java.math.BigDecimal | The sale price, in cents.
+val shippingCents : java.math.BigDecimal = 8.14 // java.math.BigDecimal | Shipping charged or paid, in cents.
+val shippingPaidBy : kotlin.String = shippingPaidBy_example // kotlin.String | 
+val weightOz : java.math.BigDecimal = 8.14 // java.math.BigDecimal | Package weight in ounces, for platforms whose label cost depends on it.
 try {
-    val result : GetPayoutEstimateResponse = apiInstance.getPayoutEstimate()
+    val result : GetPayoutEstimateResponse = apiInstance.getPayoutEstimate(platform, priceCents, shippingCents, shippingPaidBy, weightOz)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling PayoutApi#getPayoutEstimate")
@@ -234,7 +239,14 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **kotlin.String**| The platform id (e.g. ebay, poshmark). |
+ **priceCents** | **java.math.BigDecimal**| The sale price, in cents. |
+ **shippingCents** | **java.math.BigDecimal**| Shipping charged or paid, in cents. | [optional]
+ **shippingPaidBy** | **kotlin.String**|  | [optional] [enum: buyer, seller]
+ **weightOz** | **java.math.BigDecimal**| Package weight in ounces, for platforms whose label cost depends on it. | [optional]
 
 ### Return type
 

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,27 +22,74 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.common.BodyRequest
+import net.crossly.models.common.CreateSaleBulkDeleteRequest
+import net.crossly.models.storefront.CreateStorefrontConsignmentConsignorAgreementRequest
+import net.crossly.models.storefront.CreateStorefrontConsignmentConsignorAgreementResponse
+import net.crossly.models.storefront.CreateStorefrontConsignmentConsignorPayoutRequest
+import net.crossly.models.storefront.CreateStorefrontConsignmentConsignorPayoutResponse
+import net.crossly.models.storefront.CreateStorefrontConsignmentConsignorRequest
+import net.crossly.models.storefront.CreateStorefrontConsignmentConsignorResponse
+import net.crossly.models.storefront.CreateStorefrontConsignmentIntakeAcceptRequest
+import net.crossly.models.storefront.CreateStorefrontConsignmentIntakeAcceptResponse
+import net.crossly.models.storefront.CreateStorefrontConsignmentIntakeDeclineRequest
+import net.crossly.models.storefront.CreateStorefrontConsignmentIntakeDeclineResponse
+import net.crossly.models.storefront.CreateStorefrontConsignmentItemResolveRequest
+import net.crossly.models.storefront.CreateStorefrontConsignmentItemResolveResponse
+import net.crossly.models.storefront.CreateStorefrontHighlightItemRequest
+import net.crossly.models.storefront.CreateStorefrontHighlightRequest
 import net.crossly.models.storefront.CreateStorefrontHighlightResponse
 import net.crossly.models.storefront.CreateStorefrontProfileSuggestShelveResponse
+import net.crossly.models.storefront.CreateStorefrontReviewImportRequest
+import net.crossly.models.storefront.CreateStorefrontReviewImportResponse
+import net.crossly.models.storefront.CreateStorefrontReviewSuggestReplyRequest
+import net.crossly.models.storefront.CreateStorefrontReviewSuggestReplyResponse
+import net.crossly.models.storefront.CreateStorefrontSectionRequest
+import net.crossly.models.storefront.CreateStorefrontSitePostRequest
 import net.crossly.models.storefront.CreateStorefrontSitePreviewResponse
 import net.crossly.models.storefront.CreateStorefrontSiteResolveResponse
 import net.crossly.models.storefront.CreateStorefrontSiteSuggestResponse
-import net.crossly.models.common.DeleteStoryResponse
+import net.crossly.models.storefront.CreateStorefrontTradeSitePublishRequest
+import net.crossly.models.storefront.CreateStorefrontTradeSiteResolveRequest
+import net.crossly.models.storefront.CreateStorefrontTradeSiteStarterRequest
+import net.crossly.models.live.DeleteLiveClipResponse
+import net.crossly.models.story.DeleteStoryResponse
+import net.crossly.models.common.EnabledRequest
 import net.crossly.models.common.Error
+import net.crossly.models.storefront.GetStorefrontConsignmentConsignorResponse
+import net.crossly.models.storefront.GetStorefrontConsignmentConsignorStatementResponse
+import net.crossly.models.storefront.GetStorefrontConsignmentNeedsYouResponse
+import net.crossly.models.storefront.GetStorefrontConsignmentSettingResponse
 import net.crossly.models.storefront.GetStorefrontMerchResponse
 import net.crossly.models.storefront.GetStorefrontProfileResponse
 import net.crossly.models.storefront.GetStorefrontResponse
+import net.crossly.models.storefront.GetStorefrontReviewSummaryResponse
 import net.crossly.models.storefront.GetStorefrontShippingResponse
+import net.crossly.models.storefront.ListStorefrontConsignmentConsignorsResponse
+import net.crossly.models.storefront.ListStorefrontConsignmentIntakesResponse
 import net.crossly.models.storefront.ListStorefrontHighlightsResponse
+import net.crossly.models.storefront.ListStorefrontReviewsResponse
+import net.crossly.models.storefront.ListStorefrontSitePostsResponse
 import net.crossly.models.storefront.ListStorefrontSiteVersionsResponse
 import net.crossly.models.storefront.ListStorefrontStoryArchiveResponse
+import net.crossly.models.vault.ListVaultMarketSupplyDeclaredValuesItem
 import net.crossly.models.common.StorefrontHighlightResponse
 import net.crossly.models.common.StorefrontResponse2
 import net.crossly.models.common.StorefrontResponse3
 import net.crossly.models.common.StorefrontResponse4
 import net.crossly.models.common.StorefrontSectionResponse
-import net.crossly.models.group.UpdateGroupBuyResponse
+import net.crossly.models.common.StorefrontSitePostResponse
+import net.crossly.models.storefront.UpdateStorefrontConsignmentConsignorRequest
+import net.crossly.models.storefront.UpdateStorefrontConsignmentSettingRequest
+import net.crossly.models.storefront.UpdateStorefrontHighlightRequest
 import net.crossly.models.storefront.UpdateStorefrontProfileResponse
+import net.crossly.models.storefront.UpdateStorefrontRequest
+import net.crossly.models.storefront.UpdateStorefrontReviewRequest
+import net.crossly.models.storefront.UpdateStorefrontReviewResponse
+import net.crossly.models.storefront.UpdateStorefrontSectionRequest
+import net.crossly.models.storefront.UpdateStorefrontShippingRequest
+import net.crossly.models.storefront.UpdateStorefrontTradeSiteDraftRequest
+import net.crossly.models.storefront.UpdateStorefrontTradeSiteGatingRequest
 
 import com.squareup.moshi.Json
 
@@ -68,8 +115,524 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+    * Add a consignor and their first agreement (the store’s default terms unless &#x60;agreement&#x60; is sent). A Stripe Connect payout method needs their &#x60;stripeAccountId&#x60;.
+    * 
+    * @param createStorefrontConsignmentConsignorRequest  (optional)
+    * @return CreateStorefrontConsignmentConsignorResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontConsignmentConsignor(createStorefrontConsignmentConsignorRequest: CreateStorefrontConsignmentConsignorRequest? = null) : CreateStorefrontConsignmentConsignorResponse {
+        val localVarResponse = createStorefrontConsignmentConsignorWithHttpInfo(createStorefrontConsignmentConsignorRequest = createStorefrontConsignmentConsignorRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStorefrontConsignmentConsignorResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Add a consignor and their first agreement (the store’s default terms unless &#x60;agreement&#x60; is sent). A Stripe Connect payout method needs their &#x60;stripeAccountId&#x60;.
+    * 
+    * @param createStorefrontConsignmentConsignorRequest  (optional)
+    * @return ApiResponse<CreateStorefrontConsignmentConsignorResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontConsignmentConsignorWithHttpInfo(createStorefrontConsignmentConsignorRequest: CreateStorefrontConsignmentConsignorRequest? = null) : ApiResponse<CreateStorefrontConsignmentConsignorResponse?> {
+        val localVariableConfig = createStorefrontConsignmentConsignorRequestConfig(createStorefrontConsignmentConsignorRequest = createStorefrontConsignmentConsignorRequest)
+
+        return request<CreateStorefrontConsignmentConsignorRequest, CreateStorefrontConsignmentConsignorResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontConsignmentConsignor
+    *
+    * @param createStorefrontConsignmentConsignorRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createStorefrontConsignmentConsignorRequestConfig(createStorefrontConsignmentConsignorRequest: CreateStorefrontConsignmentConsignorRequest? = null) : RequestConfig<CreateStorefrontConsignmentConsignorRequest> {
+        val localVariableBody = createStorefrontConsignmentConsignorRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/consignment/consignors",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A new agreement for a consignor (new terms, or their signature: &#x60;signed&#x60; + &#x60;signatureName&#x60;). Items taken in from now on use it; items already in keep the split they came in on.
+    * 
+    * @param id  
+    * @param createStorefrontConsignmentConsignorAgreementRequest  (optional)
+    * @return CreateStorefrontConsignmentConsignorAgreementResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontConsignmentConsignorAgreement(id: kotlin.String, createStorefrontConsignmentConsignorAgreementRequest: CreateStorefrontConsignmentConsignorAgreementRequest? = null) : CreateStorefrontConsignmentConsignorAgreementResponse {
+        val localVarResponse = createStorefrontConsignmentConsignorAgreementWithHttpInfo(id = id, createStorefrontConsignmentConsignorAgreementRequest = createStorefrontConsignmentConsignorAgreementRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStorefrontConsignmentConsignorAgreementResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A new agreement for a consignor (new terms, or their signature: &#x60;signed&#x60; + &#x60;signatureName&#x60;). Items taken in from now on use it; items already in keep the split they came in on.
+    * 
+    * @param id  
+    * @param createStorefrontConsignmentConsignorAgreementRequest  (optional)
+    * @return ApiResponse<CreateStorefrontConsignmentConsignorAgreementResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontConsignmentConsignorAgreementWithHttpInfo(id: kotlin.String, createStorefrontConsignmentConsignorAgreementRequest: CreateStorefrontConsignmentConsignorAgreementRequest? = null) : ApiResponse<CreateStorefrontConsignmentConsignorAgreementResponse?> {
+        val localVariableConfig = createStorefrontConsignmentConsignorAgreementRequestConfig(id = id, createStorefrontConsignmentConsignorAgreementRequest = createStorefrontConsignmentConsignorAgreementRequest)
+
+        return request<CreateStorefrontConsignmentConsignorAgreementRequest, CreateStorefrontConsignmentConsignorAgreementResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontConsignmentConsignorAgreement
+    *
+    * @param id  
+    * @param createStorefrontConsignmentConsignorAgreementRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createStorefrontConsignmentConsignorAgreementRequestConfig(id: kotlin.String, createStorefrontConsignmentConsignorAgreementRequest: CreateStorefrontConsignmentConsignorAgreementRequest? = null) : RequestConfig<CreateStorefrontConsignmentConsignorAgreementRequest> {
+        val localVariableBody = createStorefrontConsignmentConsignorAgreementRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/consignment/consignors/{id}/agreements".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Make one of your inventory items this consignor’s, on their current agreement (its sales then book their share as cost of goods).
+    * 
+    * @param id  
+    * @param listVaultMarketSupplyDeclaredValuesItem  (optional)
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontConsignmentConsignorItem(id: kotlin.String, listVaultMarketSupplyDeclaredValuesItem: ListVaultMarketSupplyDeclaredValuesItem? = null) : DeleteLiveClipResponse {
+        val localVarResponse = createStorefrontConsignmentConsignorItemWithHttpInfo(id = id, listVaultMarketSupplyDeclaredValuesItem = listVaultMarketSupplyDeclaredValuesItem)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Make one of your inventory items this consignor’s, on their current agreement (its sales then book their share as cost of goods).
+    * 
+    * @param id  
+    * @param listVaultMarketSupplyDeclaredValuesItem  (optional)
+    * @return ApiResponse<DeleteLiveClipResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontConsignmentConsignorItemWithHttpInfo(id: kotlin.String, listVaultMarketSupplyDeclaredValuesItem: ListVaultMarketSupplyDeclaredValuesItem? = null) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = createStorefrontConsignmentConsignorItemRequestConfig(id = id, listVaultMarketSupplyDeclaredValuesItem = listVaultMarketSupplyDeclaredValuesItem)
+
+        return request<ListVaultMarketSupplyDeclaredValuesItem, DeleteLiveClipResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontConsignmentConsignorItem
+    *
+    * @param id  
+    * @param listVaultMarketSupplyDeclaredValuesItem  (optional)
+    * @return RequestConfig
+    */
+    fun createStorefrontConsignmentConsignorItemRequestConfig(id: kotlin.String, listVaultMarketSupplyDeclaredValuesItem: ListVaultMarketSupplyDeclaredValuesItem? = null) : RequestConfig<ListVaultMarketSupplyDeclaredValuesItem> {
+        val localVariableBody = listVaultMarketSupplyDeclaredValuesItem
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/consignment/consignors/{id}/items".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Mark money paid to a consignor (&#x60;amountCents&#x60;, at most what is owed). &#x60;method&#x60; manual (default) or stripe_connect_transfer with the &#x60;stripeTransferId&#x60; you made.
+    * 
+    * @param id  
+    * @param createStorefrontConsignmentConsignorPayoutRequest  (optional)
+    * @return CreateStorefrontConsignmentConsignorPayoutResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontConsignmentConsignorPayout(id: kotlin.String, createStorefrontConsignmentConsignorPayoutRequest: CreateStorefrontConsignmentConsignorPayoutRequest? = null) : CreateStorefrontConsignmentConsignorPayoutResponse {
+        val localVarResponse = createStorefrontConsignmentConsignorPayoutWithHttpInfo(id = id, createStorefrontConsignmentConsignorPayoutRequest = createStorefrontConsignmentConsignorPayoutRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStorefrontConsignmentConsignorPayoutResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Mark money paid to a consignor (&#x60;amountCents&#x60;, at most what is owed). &#x60;method&#x60; manual (default) or stripe_connect_transfer with the &#x60;stripeTransferId&#x60; you made.
+    * 
+    * @param id  
+    * @param createStorefrontConsignmentConsignorPayoutRequest  (optional)
+    * @return ApiResponse<CreateStorefrontConsignmentConsignorPayoutResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontConsignmentConsignorPayoutWithHttpInfo(id: kotlin.String, createStorefrontConsignmentConsignorPayoutRequest: CreateStorefrontConsignmentConsignorPayoutRequest? = null) : ApiResponse<CreateStorefrontConsignmentConsignorPayoutResponse?> {
+        val localVariableConfig = createStorefrontConsignmentConsignorPayoutRequestConfig(id = id, createStorefrontConsignmentConsignorPayoutRequest = createStorefrontConsignmentConsignorPayoutRequest)
+
+        return request<CreateStorefrontConsignmentConsignorPayoutRequest, CreateStorefrontConsignmentConsignorPayoutResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontConsignmentConsignorPayout
+    *
+    * @param id  
+    * @param createStorefrontConsignmentConsignorPayoutRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createStorefrontConsignmentConsignorPayoutRequestConfig(id: kotlin.String, createStorefrontConsignmentConsignorPayoutRequest: CreateStorefrontConsignmentConsignorPayoutRequest? = null) : RequestConfig<CreateStorefrontConsignmentConsignorPayoutRequest> {
+        val localVariableBody = createStorefrontConsignmentConsignorPayoutRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/consignment/consignors/{id}/payouts".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Accept a lot into inventory: one item per &#x60;items&#x60; entry (else &#x60;itemCount&#x60; items from the description), for &#x60;consignorId&#x60; or a new consignor from the sender. Items with photos get a Magic List AI draft (&#x60;magicDraft&#x60;, default true); nothing is published.
+    * 
+    * @param id  
+    * @param createStorefrontConsignmentIntakeAcceptRequest  (optional)
+    * @return CreateStorefrontConsignmentIntakeAcceptResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontConsignmentIntakeAccept(id: kotlin.String, createStorefrontConsignmentIntakeAcceptRequest: CreateStorefrontConsignmentIntakeAcceptRequest? = null) : CreateStorefrontConsignmentIntakeAcceptResponse {
+        val localVarResponse = createStorefrontConsignmentIntakeAcceptWithHttpInfo(id = id, createStorefrontConsignmentIntakeAcceptRequest = createStorefrontConsignmentIntakeAcceptRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStorefrontConsignmentIntakeAcceptResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Accept a lot into inventory: one item per &#x60;items&#x60; entry (else &#x60;itemCount&#x60; items from the description), for &#x60;consignorId&#x60; or a new consignor from the sender. Items with photos get a Magic List AI draft (&#x60;magicDraft&#x60;, default true); nothing is published.
+    * 
+    * @param id  
+    * @param createStorefrontConsignmentIntakeAcceptRequest  (optional)
+    * @return ApiResponse<CreateStorefrontConsignmentIntakeAcceptResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontConsignmentIntakeAcceptWithHttpInfo(id: kotlin.String, createStorefrontConsignmentIntakeAcceptRequest: CreateStorefrontConsignmentIntakeAcceptRequest? = null) : ApiResponse<CreateStorefrontConsignmentIntakeAcceptResponse?> {
+        val localVariableConfig = createStorefrontConsignmentIntakeAcceptRequestConfig(id = id, createStorefrontConsignmentIntakeAcceptRequest = createStorefrontConsignmentIntakeAcceptRequest)
+
+        return request<CreateStorefrontConsignmentIntakeAcceptRequest, CreateStorefrontConsignmentIntakeAcceptResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontConsignmentIntakeAccept
+    *
+    * @param id  
+    * @param createStorefrontConsignmentIntakeAcceptRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createStorefrontConsignmentIntakeAcceptRequestConfig(id: kotlin.String, createStorefrontConsignmentIntakeAcceptRequest: CreateStorefrontConsignmentIntakeAcceptRequest? = null) : RequestConfig<CreateStorefrontConsignmentIntakeAcceptRequest> {
+        val localVariableBody = createStorefrontConsignmentIntakeAcceptRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/consignment/intakes/{id}/accept".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Decline a lot, with an optional &#x60;reason&#x60;.
+    * 
+    * @param id  
+    * @param createStorefrontConsignmentIntakeDeclineRequest  (optional)
+    * @return CreateStorefrontConsignmentIntakeDeclineResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontConsignmentIntakeDecline(id: kotlin.String, createStorefrontConsignmentIntakeDeclineRequest: CreateStorefrontConsignmentIntakeDeclineRequest? = null) : CreateStorefrontConsignmentIntakeDeclineResponse {
+        val localVarResponse = createStorefrontConsignmentIntakeDeclineWithHttpInfo(id = id, createStorefrontConsignmentIntakeDeclineRequest = createStorefrontConsignmentIntakeDeclineRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStorefrontConsignmentIntakeDeclineResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Decline a lot, with an optional &#x60;reason&#x60;.
+    * 
+    * @param id  
+    * @param createStorefrontConsignmentIntakeDeclineRequest  (optional)
+    * @return ApiResponse<CreateStorefrontConsignmentIntakeDeclineResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontConsignmentIntakeDeclineWithHttpInfo(id: kotlin.String, createStorefrontConsignmentIntakeDeclineRequest: CreateStorefrontConsignmentIntakeDeclineRequest? = null) : ApiResponse<CreateStorefrontConsignmentIntakeDeclineResponse?> {
+        val localVariableConfig = createStorefrontConsignmentIntakeDeclineRequestConfig(id = id, createStorefrontConsignmentIntakeDeclineRequest = createStorefrontConsignmentIntakeDeclineRequest)
+
+        return request<CreateStorefrontConsignmentIntakeDeclineRequest, CreateStorefrontConsignmentIntakeDeclineResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontConsignmentIntakeDecline
+    *
+    * @param id  
+    * @param createStorefrontConsignmentIntakeDeclineRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createStorefrontConsignmentIntakeDeclineRequestConfig(id: kotlin.String, createStorefrontConsignmentIntakeDeclineRequest: CreateStorefrontConsignmentIntakeDeclineRequest? = null) : RequestConfig<CreateStorefrontConsignmentIntakeDeclineRequest> {
+        val localVariableBody = createStorefrontConsignmentIntakeDeclineRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/consignment/intakes/{id}/decline".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Settle a consigned item (by inventory item id): returned or donated (archives it), bought_out (you buy it at the floor price: their share is owed), reduced or extended (due again in 30 days).
+    * 
+    * @param id  
+    * @param createStorefrontConsignmentItemResolveRequest  (optional)
+    * @return CreateStorefrontConsignmentItemResolveResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontConsignmentItemResolve(id: kotlin.String, createStorefrontConsignmentItemResolveRequest: CreateStorefrontConsignmentItemResolveRequest? = null) : CreateStorefrontConsignmentItemResolveResponse {
+        val localVarResponse = createStorefrontConsignmentItemResolveWithHttpInfo(id = id, createStorefrontConsignmentItemResolveRequest = createStorefrontConsignmentItemResolveRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStorefrontConsignmentItemResolveResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Settle a consigned item (by inventory item id): returned or donated (archives it), bought_out (you buy it at the floor price: their share is owed), reduced or extended (due again in 30 days).
+    * 
+    * @param id  
+    * @param createStorefrontConsignmentItemResolveRequest  (optional)
+    * @return ApiResponse<CreateStorefrontConsignmentItemResolveResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontConsignmentItemResolveWithHttpInfo(id: kotlin.String, createStorefrontConsignmentItemResolveRequest: CreateStorefrontConsignmentItemResolveRequest? = null) : ApiResponse<CreateStorefrontConsignmentItemResolveResponse?> {
+        val localVariableConfig = createStorefrontConsignmentItemResolveRequestConfig(id = id, createStorefrontConsignmentItemResolveRequest = createStorefrontConsignmentItemResolveRequest)
+
+        return request<CreateStorefrontConsignmentItemResolveRequest, CreateStorefrontConsignmentItemResolveResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontConsignmentItemResolve
+    *
+    * @param id  
+    * @param createStorefrontConsignmentItemResolveRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createStorefrontConsignmentItemResolveRequestConfig(id: kotlin.String, createStorefrontConsignmentItemResolveRequest: CreateStorefrontConsignmentItemResolveRequest? = null) : RequestConfig<CreateStorefrontConsignmentItemResolveRequest> {
+        val localVariableBody = createStorefrontConsignmentItemResolveRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/consignment/items/{id}/resolve".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
     * 
+    * @param createStorefrontHighlightRequest  (optional)
     * @return CreateStorefrontHighlightResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -79,8 +642,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createStorefrontHighlight() : CreateStorefrontHighlightResponse {
-        val localVarResponse = createStorefrontHighlightWithHttpInfo()
+    fun createStorefrontHighlight(createStorefrontHighlightRequest: CreateStorefrontHighlightRequest? = null) : CreateStorefrontHighlightResponse {
+        val localVarResponse = createStorefrontHighlightWithHttpInfo(createStorefrontHighlightRequest = createStorefrontHighlightRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStorefrontHighlightResponse
@@ -100,16 +663,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Create a highlight: title (up to 24 characters), optional coverUrl, and optional storyIds (your live or archived stories) to save into it. Up to 50 per store.
     * 
+    * @param createStorefrontHighlightRequest  (optional)
     * @return ApiResponse<CreateStorefrontHighlightResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createStorefrontHighlightWithHttpInfo() : ApiResponse<CreateStorefrontHighlightResponse?> {
-        val localVariableConfig = createStorefrontHighlightRequestConfig()
+    fun createStorefrontHighlightWithHttpInfo(createStorefrontHighlightRequest: CreateStorefrontHighlightRequest? = null) : ApiResponse<CreateStorefrontHighlightResponse?> {
+        val localVariableConfig = createStorefrontHighlightRequestConfig(createStorefrontHighlightRequest = createStorefrontHighlightRequest)
 
-        return request<Unit, CreateStorefrontHighlightResponse>(
+        return request<CreateStorefrontHighlightRequest, CreateStorefrontHighlightResponse>(
             localVariableConfig
         )
     }
@@ -117,12 +681,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createStorefrontHighlight
     *
+    * @param createStorefrontHighlightRequest  (optional)
     * @return RequestConfig
     */
-    fun createStorefrontHighlightRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createStorefrontHighlightRequestConfig(createStorefrontHighlightRequest: CreateStorefrontHighlightRequest? = null) : RequestConfig<CreateStorefrontHighlightRequest> {
+        val localVariableBody = createStorefrontHighlightRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -138,6 +704,7 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
     * 
     * @param id  
+    * @param createStorefrontHighlightItemRequest  (optional)
     * @return StorefrontHighlightResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -147,8 +714,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createStorefrontHighlightItem(id: kotlin.String) : StorefrontHighlightResponse {
-        val localVarResponse = createStorefrontHighlightItemWithHttpInfo(id = id)
+    fun createStorefrontHighlightItem(id: kotlin.String, createStorefrontHighlightItemRequest: CreateStorefrontHighlightItemRequest? = null) : StorefrontHighlightResponse {
+        val localVarResponse = createStorefrontHighlightItemWithHttpInfo(id = id, createStorefrontHighlightItemRequest = createStorefrontHighlightItemRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontHighlightResponse
@@ -169,16 +736,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Save stories into a highlight (appended in the order given). Each is copied, so it stays after the story expires. A story already in the highlight is skipped.
     * 
     * @param id  
+    * @param createStorefrontHighlightItemRequest  (optional)
     * @return ApiResponse<StorefrontHighlightResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createStorefrontHighlightItemWithHttpInfo(id: kotlin.String) : ApiResponse<StorefrontHighlightResponse?> {
-        val localVariableConfig = createStorefrontHighlightItemRequestConfig(id = id)
+    fun createStorefrontHighlightItemWithHttpInfo(id: kotlin.String, createStorefrontHighlightItemRequest: CreateStorefrontHighlightItemRequest? = null) : ApiResponse<StorefrontHighlightResponse?> {
+        val localVariableConfig = createStorefrontHighlightItemRequestConfig(id = id, createStorefrontHighlightItemRequest = createStorefrontHighlightItemRequest)
 
-        return request<Unit, StorefrontHighlightResponse>(
+        return request<CreateStorefrontHighlightItemRequest, StorefrontHighlightResponse>(
             localVariableConfig
         )
     }
@@ -187,12 +755,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation createStorefrontHighlightItem
     *
     * @param id  
+    * @param createStorefrontHighlightItemRequest  (optional)
     * @return RequestConfig
     */
-    fun createStorefrontHighlightItemRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createStorefrontHighlightItemRequestConfig(id: kotlin.String, createStorefrontHighlightItemRequest: CreateStorefrontHighlightItemRequest? = null) : RequestConfig<CreateStorefrontHighlightItemRequest> {
+        val localVariableBody = createStorefrontHighlightItemRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -272,8 +842,228 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+    * Copy new feedback from eBay and Etsy now (or just &#x60;platform&#x60;). Each result says how many were added and updated, or why it did not run (not connected, already running).
+    * 
+    * @param createStorefrontReviewImportRequest  (optional)
+    * @return CreateStorefrontReviewImportResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontReviewImport(createStorefrontReviewImportRequest: CreateStorefrontReviewImportRequest? = null) : CreateStorefrontReviewImportResponse {
+        val localVarResponse = createStorefrontReviewImportWithHttpInfo(createStorefrontReviewImportRequest = createStorefrontReviewImportRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStorefrontReviewImportResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Copy new feedback from eBay and Etsy now (or just &#x60;platform&#x60;). Each result says how many were added and updated, or why it did not run (not connected, already running).
+    * 
+    * @param createStorefrontReviewImportRequest  (optional)
+    * @return ApiResponse<CreateStorefrontReviewImportResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontReviewImportWithHttpInfo(createStorefrontReviewImportRequest: CreateStorefrontReviewImportRequest? = null) : ApiResponse<CreateStorefrontReviewImportResponse?> {
+        val localVariableConfig = createStorefrontReviewImportRequestConfig(createStorefrontReviewImportRequest = createStorefrontReviewImportRequest)
+
+        return request<CreateStorefrontReviewImportRequest, CreateStorefrontReviewImportResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontReviewImport
+    *
+    * @param createStorefrontReviewImportRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createStorefrontReviewImportRequestConfig(createStorefrontReviewImportRequest: CreateStorefrontReviewImportRequest? = null) : RequestConfig<CreateStorefrontReviewImportRequest> {
+        val localVariableBody = createStorefrontReviewImportRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/reviews/import",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Reply to a review in public (2-1000 characters). A Crossly buyer is told about your first reply; posting again edits it. A reply to imported feedback shows on Crossly only.
+    * 
+    * @param id  
+    * @param bodyRequest  (optional)
+    * @return UpdateStorefrontReviewResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontReviewReply(id: kotlin.String, bodyRequest: BodyRequest? = null) : UpdateStorefrontReviewResponse {
+        val localVarResponse = createStorefrontReviewReplyWithHttpInfo(id = id, bodyRequest = bodyRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateStorefrontReviewResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Reply to a review in public (2-1000 characters). A Crossly buyer is told about your first reply; posting again edits it. A reply to imported feedback shows on Crossly only.
+    * 
+    * @param id  
+    * @param bodyRequest  (optional)
+    * @return ApiResponse<UpdateStorefrontReviewResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontReviewReplyWithHttpInfo(id: kotlin.String, bodyRequest: BodyRequest? = null) : ApiResponse<UpdateStorefrontReviewResponse?> {
+        val localVariableConfig = createStorefrontReviewReplyRequestConfig(id = id, bodyRequest = bodyRequest)
+
+        return request<BodyRequest, UpdateStorefrontReviewResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontReviewReply
+    *
+    * @param id  
+    * @param bodyRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createStorefrontReviewReplyRequestConfig(id: kotlin.String, bodyRequest: BodyRequest? = null) : RequestConfig<BodyRequest> {
+        val localVariableBody = bodyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/reviews/{id}/reply".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Up to three AI drafts of a reply to a review, on your store’s AI routing (scope review-reply). Nothing is posted.
+    * 
+    * @param id  
+    * @param createStorefrontReviewSuggestReplyRequest  (optional)
+    * @return CreateStorefrontReviewSuggestReplyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontReviewSuggestReply(id: kotlin.String, createStorefrontReviewSuggestReplyRequest: CreateStorefrontReviewSuggestReplyRequest? = null) : CreateStorefrontReviewSuggestReplyResponse {
+        val localVarResponse = createStorefrontReviewSuggestReplyWithHttpInfo(id = id, createStorefrontReviewSuggestReplyRequest = createStorefrontReviewSuggestReplyRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStorefrontReviewSuggestReplyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Up to three AI drafts of a reply to a review, on your store’s AI routing (scope review-reply). Nothing is posted.
+    * 
+    * @param id  
+    * @param createStorefrontReviewSuggestReplyRequest  (optional)
+    * @return ApiResponse<CreateStorefrontReviewSuggestReplyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontReviewSuggestReplyWithHttpInfo(id: kotlin.String, createStorefrontReviewSuggestReplyRequest: CreateStorefrontReviewSuggestReplyRequest? = null) : ApiResponse<CreateStorefrontReviewSuggestReplyResponse?> {
+        val localVariableConfig = createStorefrontReviewSuggestReplyRequestConfig(id = id, createStorefrontReviewSuggestReplyRequest = createStorefrontReviewSuggestReplyRequest)
+
+        return request<CreateStorefrontReviewSuggestReplyRequest, CreateStorefrontReviewSuggestReplyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontReviewSuggestReply
+    *
+    * @param id  
+    * @param createStorefrontReviewSuggestReplyRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createStorefrontReviewSuggestReplyRequestConfig(id: kotlin.String, createStorefrontReviewSuggestReplyRequest: CreateStorefrontReviewSuggestReplyRequest? = null) : RequestConfig<CreateStorefrontReviewSuggestReplyRequest> {
+        val localVariableBody = createStorefrontReviewSuggestReplyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/reviews/{id}/suggest-reply".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
     * 
+    * @param createStorefrontSectionRequest  (optional)
     * @return StorefrontSectionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -283,8 +1073,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createStorefrontSection() : StorefrontSectionResponse {
-        val localVarResponse = createStorefrontSectionWithHttpInfo()
+    fun createStorefrontSection(createStorefrontSectionRequest: CreateStorefrontSectionRequest? = null) : StorefrontSectionResponse {
+        val localVarResponse = createStorefrontSectionWithHttpInfo(createStorefrontSectionRequest = createStorefrontSectionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontSectionResponse
@@ -304,16 +1094,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Add a section at the bottom: kind hero | listings | collections | about | policies | social | announcement | faq (default listings), with its config.
     * 
+    * @param createStorefrontSectionRequest  (optional)
     * @return ApiResponse<StorefrontSectionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createStorefrontSectionWithHttpInfo() : ApiResponse<StorefrontSectionResponse?> {
-        val localVariableConfig = createStorefrontSectionRequestConfig()
+    fun createStorefrontSectionWithHttpInfo(createStorefrontSectionRequest: CreateStorefrontSectionRequest? = null) : ApiResponse<StorefrontSectionResponse?> {
+        val localVariableConfig = createStorefrontSectionRequestConfig(createStorefrontSectionRequest = createStorefrontSectionRequest)
 
-        return request<Unit, StorefrontSectionResponse>(
+        return request<CreateStorefrontSectionRequest, StorefrontSectionResponse>(
             localVariableConfig
         )
     }
@@ -321,9 +1112,152 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createStorefrontSection
     *
+    * @param createStorefrontSectionRequest  (optional)
     * @return RequestConfig
     */
-    fun createStorefrontSectionRequestConfig() : RequestConfig<Unit> {
+    fun createStorefrontSectionRequestConfig(createStorefrontSectionRequest: CreateStorefrontSectionRequest? = null) : RequestConfig<CreateStorefrontSectionRequest> {
+        val localVariableBody = createStorefrontSectionRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/sections",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Create a Journal post as a draft: {slug?, content?: {title, excerpt, coverImageUrl, tags, seo, sections}}. The slug comes from the title when omitted.
+    * 
+    * @param createStorefrontSitePostRequest  (optional)
+    * @return StorefrontSitePostResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontSitePost(createStorefrontSitePostRequest: CreateStorefrontSitePostRequest? = null) : StorefrontSitePostResponse {
+        val localVarResponse = createStorefrontSitePostWithHttpInfo(createStorefrontSitePostRequest = createStorefrontSitePostRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontSitePostResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Create a Journal post as a draft: {slug?, content?: {title, excerpt, coverImageUrl, tags, seo, sections}}. The slug comes from the title when omitted.
+    * 
+    * @param createStorefrontSitePostRequest  (optional)
+    * @return ApiResponse<StorefrontSitePostResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontSitePostWithHttpInfo(createStorefrontSitePostRequest: CreateStorefrontSitePostRequest? = null) : ApiResponse<StorefrontSitePostResponse?> {
+        val localVariableConfig = createStorefrontSitePostRequestConfig(createStorefrontSitePostRequest = createStorefrontSitePostRequest)
+
+        return request<CreateStorefrontSitePostRequest, StorefrontSitePostResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontSitePost
+    *
+    * @param createStorefrontSitePostRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createStorefrontSitePostRequestConfig(createStorefrontSitePostRequest: CreateStorefrontSitePostRequest? = null) : RequestConfig<CreateStorefrontSitePostRequest> {
+        val localVariableBody = createStorefrontSitePostRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/site/posts",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Publish a Journal post: its draft goes live at /journal/:slug, in the RSS feed and the sitemap.
+    * 
+    * @param id  
+    * @return StorefrontSitePostResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontSitePostPublish(id: kotlin.String) : StorefrontSitePostResponse {
+        val localVarResponse = createStorefrontSitePostPublishWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontSitePostResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Publish a Journal post: its draft goes live at /journal/:slug, in the RSS feed and the sitemap.
+    * 
+    * @param id  
+    * @return ApiResponse<StorefrontSitePostResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontSitePostPublishWithHttpInfo(id: kotlin.String) : ApiResponse<StorefrontSitePostResponse?> {
+        val localVariableConfig = createStorefrontSitePostPublishRequestConfig(id = id)
+
+        return request<Unit, StorefrontSitePostResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontSitePostPublish
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createStorefrontSitePostPublishRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -331,7 +1265,77 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
 
         return RequestConfig(
             method = RequestMethod.POST,
-            path = "/v1/storefront/sections",
+            path = "/v1/storefront/site/posts/{id}/publish".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Take a Journal post down (its draft is kept).
+    * 
+    * @param id  
+    * @return StorefrontSitePostResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createStorefrontSitePostUnpublish(id: kotlin.String) : StorefrontSitePostResponse {
+        val localVarResponse = createStorefrontSitePostUnpublishWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontSitePostResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Take a Journal post down (its draft is kept).
+    * 
+    * @param id  
+    * @return ApiResponse<StorefrontSitePostResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createStorefrontSitePostUnpublishWithHttpInfo(id: kotlin.String) : ApiResponse<StorefrontSitePostResponse?> {
+        val localVariableConfig = createStorefrontSitePostUnpublishRequestConfig(id = id)
+
+        return request<Unit, StorefrontSitePostResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createStorefrontSitePostUnpublish
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createStorefrontSitePostUnpublishRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/storefront/site/posts/{id}/unpublish".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -746,6 +1750,7 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Publish the trade site draft (a version is kept).
     * 
+    * @param createStorefrontTradeSitePublishRequest  (optional)
     * @return StorefrontResponse2
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -755,8 +1760,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createStorefrontTradeSitePublish() : StorefrontResponse2 {
-        val localVarResponse = createStorefrontTradeSitePublishWithHttpInfo()
+    fun createStorefrontTradeSitePublish(createStorefrontTradeSitePublishRequest: CreateStorefrontTradeSitePublishRequest? = null) : StorefrontResponse2 {
+        val localVarResponse = createStorefrontTradeSitePublishWithHttpInfo(createStorefrontTradeSitePublishRequest = createStorefrontTradeSitePublishRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontResponse2
@@ -776,16 +1781,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Publish the trade site draft (a version is kept).
     * 
+    * @param createStorefrontTradeSitePublishRequest  (optional)
     * @return ApiResponse<StorefrontResponse2?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createStorefrontTradeSitePublishWithHttpInfo() : ApiResponse<StorefrontResponse2?> {
-        val localVariableConfig = createStorefrontTradeSitePublishRequestConfig()
+    fun createStorefrontTradeSitePublishWithHttpInfo(createStorefrontTradeSitePublishRequest: CreateStorefrontTradeSitePublishRequest? = null) : ApiResponse<StorefrontResponse2?> {
+        val localVariableConfig = createStorefrontTradeSitePublishRequestConfig(createStorefrontTradeSitePublishRequest = createStorefrontTradeSitePublishRequest)
 
-        return request<Unit, StorefrontResponse2>(
+        return request<CreateStorefrontTradeSitePublishRequest, StorefrontResponse2>(
             localVariableConfig
         )
     }
@@ -793,12 +1799,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createStorefrontTradeSitePublish
     *
+    * @param createStorefrontTradeSitePublishRequest  (optional)
     * @return RequestConfig
     */
-    fun createStorefrontTradeSitePublishRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createStorefrontTradeSitePublishRequestConfig(createStorefrontTradeSitePublishRequest: CreateStorefrontTradeSitePublishRequest? = null) : RequestConfig<CreateStorefrontTradeSitePublishRequest> {
+        val localVariableBody = createStorefrontTradeSitePublishRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -813,6 +1821,7 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
     * 
+    * @param createStorefrontTradeSiteResolveRequest  (optional)
     * @return CreateStorefrontSiteResolveResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -822,8 +1831,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createStorefrontTradeSiteResolve() : CreateStorefrontSiteResolveResponse {
-        val localVarResponse = createStorefrontTradeSiteResolveWithHttpInfo()
+    fun createStorefrontTradeSiteResolve(createStorefrontTradeSiteResolveRequest: CreateStorefrontTradeSiteResolveRequest? = null) : CreateStorefrontSiteResolveResponse {
+        val localVarResponse = createStorefrontTradeSiteResolveWithHttpInfo(createStorefrontTradeSiteResolveRequest = createStorefrontTradeSiteResolveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStorefrontSiteResolveResponse
@@ -843,16 +1852,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * The listings a ListingSource selects on your trade site: only items in your active wholesale catalogs (narrowed further by source.catalogIds), and how many match.
     * 
+    * @param createStorefrontTradeSiteResolveRequest  (optional)
     * @return ApiResponse<CreateStorefrontSiteResolveResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createStorefrontTradeSiteResolveWithHttpInfo() : ApiResponse<CreateStorefrontSiteResolveResponse?> {
-        val localVariableConfig = createStorefrontTradeSiteResolveRequestConfig()
+    fun createStorefrontTradeSiteResolveWithHttpInfo(createStorefrontTradeSiteResolveRequest: CreateStorefrontTradeSiteResolveRequest? = null) : ApiResponse<CreateStorefrontSiteResolveResponse?> {
+        val localVariableConfig = createStorefrontTradeSiteResolveRequestConfig(createStorefrontTradeSiteResolveRequest = createStorefrontTradeSiteResolveRequest)
 
-        return request<Unit, CreateStorefrontSiteResolveResponse>(
+        return request<CreateStorefrontTradeSiteResolveRequest, CreateStorefrontSiteResolveResponse>(
             localVariableConfig
         )
     }
@@ -860,12 +1870,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createStorefrontTradeSiteResolve
     *
+    * @param createStorefrontTradeSiteResolveRequest  (optional)
     * @return RequestConfig
     */
-    fun createStorefrontTradeSiteResolveRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createStorefrontTradeSiteResolveRequestConfig(createStorefrontTradeSiteResolveRequest: CreateStorefrontTradeSiteResolveRequest? = null) : RequestConfig<CreateStorefrontTradeSiteResolveRequest> {
+        val localVariableBody = createStorefrontTradeSiteResolveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -880,6 +1892,7 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
     * 
+    * @param createStorefrontTradeSiteStarterRequest  (optional)
     * @return StorefrontResponse2
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -889,8 +1902,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createStorefrontTradeSiteStarter() : StorefrontResponse2 {
-        val localVarResponse = createStorefrontTradeSiteStarterWithHttpInfo()
+    fun createStorefrontTradeSiteStarter(createStorefrontTradeSiteStarterRequest: CreateStorefrontTradeSiteStarterRequest? = null) : StorefrontResponse2 {
+        val localVarResponse = createStorefrontTradeSiteStarterWithHttpInfo(createStorefrontTradeSiteStarterRequest = createStorefrontTradeSiteStarterRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontResponse2
@@ -910,16 +1923,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Replace the trade site draft with a trade starter (trade_classic, trade_line_sheet, trade_brand_house, trade_apply_first). The current draft is kept as a version first.
     * 
+    * @param createStorefrontTradeSiteStarterRequest  (optional)
     * @return ApiResponse<StorefrontResponse2?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createStorefrontTradeSiteStarterWithHttpInfo() : ApiResponse<StorefrontResponse2?> {
-        val localVariableConfig = createStorefrontTradeSiteStarterRequestConfig()
+    fun createStorefrontTradeSiteStarterWithHttpInfo(createStorefrontTradeSiteStarterRequest: CreateStorefrontTradeSiteStarterRequest? = null) : ApiResponse<StorefrontResponse2?> {
+        val localVariableConfig = createStorefrontTradeSiteStarterRequestConfig(createStorefrontTradeSiteStarterRequest = createStorefrontTradeSiteStarterRequest)
 
-        return request<Unit, StorefrontResponse2>(
+        return request<CreateStorefrontTradeSiteStarterRequest, StorefrontResponse2>(
             localVariableConfig
         )
     }
@@ -927,12 +1941,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation createStorefrontTradeSiteStarter
     *
+    * @param createStorefrontTradeSiteStarterRequest  (optional)
     * @return RequestConfig
     */
-    fun createStorefrontTradeSiteStarterRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createStorefrontTradeSiteStarterRequestConfig(createStorefrontTradeSiteStarterRequest: CreateStorefrontTradeSiteStarterRequest? = null) : RequestConfig<CreateStorefrontTradeSiteStarterRequest> {
+        val localVariableBody = createStorefrontTradeSiteStarterRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1158,7 +2174,7 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Remove a section. Listings on a removed shelf stay live.
     * 
     * @param id  
-    * @return UpdateGroupBuyResponse
+    * @return DeleteLiveClipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -1167,11 +2183,11 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteStorefrontSection(id: kotlin.String) : UpdateGroupBuyResponse {
+    fun deleteStorefrontSection(id: kotlin.String) : DeleteLiveClipResponse {
         val localVarResponse = deleteStorefrontSectionWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -1189,16 +2205,16 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Remove a section. Listings on a removed shelf stay live.
     * 
     * @param id  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteStorefrontSectionWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
+    fun deleteStorefrontSectionWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
         val localVariableConfig = deleteStorefrontSectionRequestConfig(id = id)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<Unit, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -1218,6 +2234,76 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
         return RequestConfig(
             method = RequestMethod.DELETE,
             path = "/v1/storefront/sections/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Delete a Journal post.
+    * 
+    * @param id  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteStorefrontSitePost(id: kotlin.String) : DeleteLiveClipResponse {
+        val localVarResponse = deleteStorefrontSitePostWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Delete a Journal post.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteLiveClipResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteStorefrontSitePostWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = deleteStorefrontSitePostRequestConfig(id = id)
+
+        return request<Unit, DeleteLiveClipResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteStorefrontSitePost
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteStorefrontSitePostRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/storefront/site/posts/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1285,6 +2371,294 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/storefront",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One consignor: their agreements (newest &#x3D; current), items (active, sold, ended, with share and due date) and payouts.
+    * 
+    * @param id  
+    * @return GetStorefrontConsignmentConsignorResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStorefrontConsignmentConsignor(id: kotlin.String) : GetStorefrontConsignmentConsignorResponse {
+        val localVarResponse = getStorefrontConsignmentConsignorWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStorefrontConsignmentConsignorResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One consignor: their agreements (newest &#x3D; current), items (active, sold, ended, with share and due date) and payouts.
+    * 
+    * @param id  
+    * @return ApiResponse<GetStorefrontConsignmentConsignorResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStorefrontConsignmentConsignorWithHttpInfo(id: kotlin.String) : ApiResponse<GetStorefrontConsignmentConsignorResponse?> {
+        val localVariableConfig = getStorefrontConsignmentConsignorRequestConfig(id = id)
+
+        return request<Unit, GetStorefrontConsignmentConsignorResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStorefrontConsignmentConsignor
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getStorefrontConsignmentConsignorRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/storefront/consignment/consignors/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A consignor’s statement for &#x60;month&#x60; (YYYY-MM): opening owed, the month’s sales (gross and their share), buyouts and payouts, closing owed.
+    * 
+    * @param id  
+    * @param month  
+    * @return GetStorefrontConsignmentConsignorStatementResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStorefrontConsignmentConsignorStatement(id: kotlin.String, month: kotlin.String) : GetStorefrontConsignmentConsignorStatementResponse {
+        val localVarResponse = getStorefrontConsignmentConsignorStatementWithHttpInfo(id = id, month = month)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStorefrontConsignmentConsignorStatementResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A consignor’s statement for &#x60;month&#x60; (YYYY-MM): opening owed, the month’s sales (gross and their share), buyouts and payouts, closing owed.
+    * 
+    * @param id  
+    * @param month  
+    * @return ApiResponse<GetStorefrontConsignmentConsignorStatementResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStorefrontConsignmentConsignorStatementWithHttpInfo(id: kotlin.String, month: kotlin.String) : ApiResponse<GetStorefrontConsignmentConsignorStatementResponse?> {
+        val localVariableConfig = getStorefrontConsignmentConsignorStatementRequestConfig(id = id, month = month)
+
+        return request<Unit, GetStorefrontConsignmentConsignorStatementResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStorefrontConsignmentConsignorStatement
+    *
+    * @param id  
+    * @param month  
+    * @return RequestConfig
+    */
+    fun getStorefrontConsignmentConsignorStatementRequestConfig(id: kotlin.String, month: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("month", listOf(month.toString()))
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/storefront/consignment/consignors/{id}/statement".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * What waits on you: intakes to review and consigned items unsold past their agreement’s duration (each with the action the agreement names).
+    * 
+    * @param limit  (optional)
+    * @return GetStorefrontConsignmentNeedsYouResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStorefrontConsignmentNeedsYou(limit: java.math.BigDecimal? = null) : GetStorefrontConsignmentNeedsYouResponse {
+        val localVarResponse = getStorefrontConsignmentNeedsYouWithHttpInfo(limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStorefrontConsignmentNeedsYouResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * What waits on you: intakes to review and consigned items unsold past their agreement’s duration (each with the action the agreement names).
+    * 
+    * @param limit  (optional)
+    * @return ApiResponse<GetStorefrontConsignmentNeedsYouResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStorefrontConsignmentNeedsYouWithHttpInfo(limit: java.math.BigDecimal? = null) : ApiResponse<GetStorefrontConsignmentNeedsYouResponse?> {
+        val localVariableConfig = getStorefrontConsignmentNeedsYouRequestConfig(limit = limit)
+
+        return request<Unit, GetStorefrontConsignmentNeedsYouResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStorefrontConsignmentNeedsYou
+    *
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun getStorefrontConsignmentNeedsYouRequestConfig(limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/storefront/consignment/needs-you",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your store’s consignment settings: whether the public Consign with us page takes lots, whether the shop profile shows its block, the intro, and the default terms (consignor split in basis points, floor price, days kept, what happens when unsold).
+    * 
+    * @return GetStorefrontConsignmentSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStorefrontConsignmentSetting() : GetStorefrontConsignmentSettingResponse {
+        val localVarResponse = getStorefrontConsignmentSettingWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStorefrontConsignmentSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your store’s consignment settings: whether the public Consign with us page takes lots, whether the shop profile shows its block, the intro, and the default terms (consignor split in basis points, floor price, days kept, what happens when unsold).
+    * 
+    * @return ApiResponse<GetStorefrontConsignmentSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStorefrontConsignmentSettingWithHttpInfo() : ApiResponse<GetStorefrontConsignmentSettingResponse?> {
+        val localVariableConfig = getStorefrontConsignmentSettingRequestConfig()
+
+        return request<Unit, GetStorefrontConsignmentSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStorefrontConsignmentSetting
+    *
+    * @return RequestConfig
+    */
+    fun getStorefrontConsignmentSettingRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/storefront/consignment/settings",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1426,7 +2800,74 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
-    * Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+    * The store’s rating across every source (average, count, per source) and, for eBay and Etsy, whether the store can import their feedback, how many reviews were copied and when.
+    * 
+    * @return GetStorefrontReviewSummaryResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStorefrontReviewSummary() : GetStorefrontReviewSummaryResponse {
+        val localVarResponse = getStorefrontReviewSummaryWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStorefrontReviewSummaryResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The store’s rating across every source (average, count, per source) and, for eBay and Etsy, whether the store can import their feedback, how many reviews were copied and when.
+    * 
+    * @return ApiResponse<GetStorefrontReviewSummaryResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStorefrontReviewSummaryWithHttpInfo() : ApiResponse<GetStorefrontReviewSummaryResponse?> {
+        val localVariableConfig = getStorefrontReviewSummaryRequestConfig()
+
+        return request<Unit, GetStorefrontReviewSummaryResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStorefrontReviewSummary
+    *
+    * @return RequestConfig
+    */
+    fun getStorefrontReviewSummaryRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/storefront/reviews/summary",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
     * 
     * @return GetStorefrontShippingResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -1456,7 +2897,7 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
-    * Your Crossly shipping policy (domestic and international services, which countries you ship to) and your default ship-from address.
+    * Your Crossly shipping policy (domestic and international services, which countries you ship to) and the default ship-from address of the store named by X-Storefront-Id (else your default store).
     * 
     * @return ApiResponse<GetStorefrontShippingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -1560,6 +3001,76 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+    * One Journal post: its draft, what is live, status and dates.
+    * 
+    * @param id  
+    * @return StorefrontSitePostResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getStorefrontSitePost(id: kotlin.String) : StorefrontSitePostResponse {
+        val localVarResponse = getStorefrontSitePostWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontSitePostResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One Journal post: its draft, what is live, status and dates.
+    * 
+    * @param id  
+    * @return ApiResponse<StorefrontSitePostResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getStorefrontSitePostWithHttpInfo(id: kotlin.String) : ApiResponse<StorefrontSitePostResponse?> {
+        val localVariableConfig = getStorefrontSitePostRequestConfig(id = id)
+
+        return request<Unit, StorefrontSitePostResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getStorefrontSitePost
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getStorefrontSitePostRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/storefront/site/posts/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Your store&#39;s trade (wholesale) site at /site/:slug/trade: the draft, what is live, whether it is on and its gating (public | prices_private | approved_only).
     * 
     * @return StorefrontResponse3
@@ -1620,6 +3131,222 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/storefront/trade-site",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listStorefrontConsignmentConsignors(val value: kotlin.String) {
+         @Json(name = "active") ACTIVE("active"),
+         @Json(name = "all") ALL("all"),
+         @Json(name = "archived") ARCHIVED("archived"),
+         ;
+     }
+
+    /**
+     * enum for parameter owed
+     */
+     enum class Owed_listStorefrontConsignmentConsignors(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "owed") OWED("owed"),
+         ;
+     }
+
+    /**
+    * Your consignors with items, sold and owed (cents). Filters: &#x60;q&#x60; (name, email, phone), &#x60;status&#x60; (active | archived | all), &#x60;owed&#x60; (owed | all), &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100).
+    * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param owed owed &#x3D; something is owed to them right now. (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ListStorefrontConsignmentConsignorsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listStorefrontConsignmentConsignors(q: kotlin.String? = null, status: Status_listStorefrontConsignmentConsignors? = null, owed: Owed_listStorefrontConsignmentConsignors? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListStorefrontConsignmentConsignorsResponse {
+        val localVarResponse = listStorefrontConsignmentConsignorsWithHttpInfo(q = q, status = status, owed = owed, page = page, pageSize = pageSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListStorefrontConsignmentConsignorsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your consignors with items, sold and owed (cents). Filters: &#x60;q&#x60; (name, email, phone), &#x60;status&#x60; (active | archived | all), &#x60;owed&#x60; (owed | all), &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100).
+    * 
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param owed owed &#x3D; something is owed to them right now. (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ApiResponse<ListStorefrontConsignmentConsignorsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listStorefrontConsignmentConsignorsWithHttpInfo(q: kotlin.String? = null, status: Status_listStorefrontConsignmentConsignors? = null, owed: Owed_listStorefrontConsignmentConsignors? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListStorefrontConsignmentConsignorsResponse?> {
+        val localVariableConfig = listStorefrontConsignmentConsignorsRequestConfig(q = q, status = status, owed = owed, page = page, pageSize = pageSize)
+
+        return request<Unit, ListStorefrontConsignmentConsignorsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listStorefrontConsignmentConsignors
+    *
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param owed owed &#x3D; something is owed to them right now. (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return RequestConfig
+    */
+    fun listStorefrontConsignmentConsignorsRequestConfig(q: kotlin.String? = null, status: Status_listStorefrontConsignmentConsignors? = null, owed: Owed_listStorefrontConsignmentConsignors? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (owed != null) {
+                    put("owed", listOf(owed.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/storefront/consignment/consignors",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listStorefrontConsignmentIntakes(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "pending") PENDING("pending"),
+         @Json(name = "accepted") ACCEPTED("accepted"),
+         @Json(name = "declined") DECLINED("declined"),
+         ;
+     }
+
+    /**
+    * Lots sent through your public Consign with us page. &#x60;status&#x60; pending (default) | accepted | declined | all, &#x60;page&#x60;, &#x60;pageSize&#x60;.
+    * 
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ListStorefrontConsignmentIntakesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listStorefrontConsignmentIntakes(status: Status_listStorefrontConsignmentIntakes? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListStorefrontConsignmentIntakesResponse {
+        val localVarResponse = listStorefrontConsignmentIntakesWithHttpInfo(status = status, page = page, pageSize = pageSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListStorefrontConsignmentIntakesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Lots sent through your public Consign with us page. &#x60;status&#x60; pending (default) | accepted | declined | all, &#x60;page&#x60;, &#x60;pageSize&#x60;.
+    * 
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ApiResponse<ListStorefrontConsignmentIntakesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listStorefrontConsignmentIntakesWithHttpInfo(status: Status_listStorefrontConsignmentIntakes? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListStorefrontConsignmentIntakesResponse?> {
+        val localVariableConfig = listStorefrontConsignmentIntakesRequestConfig(status = status, page = page, pageSize = pageSize)
+
+        return request<Unit, ListStorefrontConsignmentIntakesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listStorefrontConsignmentIntakes
+    *
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return RequestConfig
+    */
+    fun listStorefrontConsignmentIntakesRequestConfig(status: Status_listStorefrontConsignmentIntakes? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/storefront/consignment/intakes",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1694,6 +3421,179 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+     * enum for parameter source
+     */
+     enum class Source_listStorefrontReviews(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "ebay") EBAY("ebay"),
+         @Json(name = "etsy") ETSY("etsy"),
+         @Json(name = "crossly") CROSSLY("crossly"),
+         ;
+     }
+
+    /**
+     * enum for parameter rating
+     */
+     enum class Rating_listStorefrontReviews(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "1") _1("1"),
+         @Json(name = "2") _2("2"),
+         @Json(name = "3") _3("3"),
+         @Json(name = "4") _4("4"),
+         @Json(name = "5") _5("5"),
+         ;
+     }
+
+    /**
+     * enum for parameter reply
+     */
+     enum class Reply_listStorefrontReviews(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "replied") REPLIED("replied"),
+         @Json(name = "needs") NEEDS("needs"),
+         ;
+     }
+
+    /**
+     * enum for parameter visibility
+     */
+     enum class Visibility_listStorefrontReviews(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "featured") FEATURED("featured"),
+         @Json(name = "hidden") HIDDEN("hidden"),
+         @Json(name = "shown") SHOWN("shown"),
+         ;
+     }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class Sort_listStorefrontReviews(val value: kotlin.String) {
+         @Json(name = "newest") NEWEST("newest"),
+         @Json(name = "oldest") OLDEST("oldest"),
+         @Json(name = "lowest") LOWEST("lowest"),
+         @Json(name = "highest") HIGHEST("highest"),
+         ;
+     }
+
+    /**
+    * Your store’s reviews, Crossly and imported (eBay, Etsy), newest first. Filters: &#x60;q&#x60; (text or item), &#x60;source&#x60; (crossly | ebay | etsy | all), &#x60;rating&#x60; (1-5 | all), &#x60;reply&#x60; (needs | replied | all), &#x60;visibility&#x60; (shown | hidden | featured | all), &#x60;sort&#x60; (newest | oldest | lowest | highest), &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100).
+    * 
+    * @param q  (optional)
+    * @param source REVIEW_SOURCES, or all. (optional)
+    * @param rating  (optional)
+    * @param reply needs &#x3D; no reply yet; replied &#x3D; has one. (optional)
+    * @param visibility shown &#x3D; on the showcase; hidden &#x3D; taken off it; featured &#x3D; pinned. (optional)
+    * @param sort  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ListStorefrontReviewsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listStorefrontReviews(q: kotlin.String? = null, source: Source_listStorefrontReviews? = null, rating: Rating_listStorefrontReviews? = null, reply: Reply_listStorefrontReviews? = null, visibility: Visibility_listStorefrontReviews? = null, sort: Sort_listStorefrontReviews? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListStorefrontReviewsResponse {
+        val localVarResponse = listStorefrontReviewsWithHttpInfo(q = q, source = source, rating = rating, reply = reply, visibility = visibility, sort = sort, page = page, pageSize = pageSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListStorefrontReviewsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your store’s reviews, Crossly and imported (eBay, Etsy), newest first. Filters: &#x60;q&#x60; (text or item), &#x60;source&#x60; (crossly | ebay | etsy | all), &#x60;rating&#x60; (1-5 | all), &#x60;reply&#x60; (needs | replied | all), &#x60;visibility&#x60; (shown | hidden | featured | all), &#x60;sort&#x60; (newest | oldest | lowest | highest), &#x60;page&#x60;, &#x60;pageSize&#x60; (≤ 100).
+    * 
+    * @param q  (optional)
+    * @param source REVIEW_SOURCES, or all. (optional)
+    * @param rating  (optional)
+    * @param reply needs &#x3D; no reply yet; replied &#x3D; has one. (optional)
+    * @param visibility shown &#x3D; on the showcase; hidden &#x3D; taken off it; featured &#x3D; pinned. (optional)
+    * @param sort  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ApiResponse<ListStorefrontReviewsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listStorefrontReviewsWithHttpInfo(q: kotlin.String? = null, source: Source_listStorefrontReviews? = null, rating: Rating_listStorefrontReviews? = null, reply: Reply_listStorefrontReviews? = null, visibility: Visibility_listStorefrontReviews? = null, sort: Sort_listStorefrontReviews? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListStorefrontReviewsResponse?> {
+        val localVariableConfig = listStorefrontReviewsRequestConfig(q = q, source = source, rating = rating, reply = reply, visibility = visibility, sort = sort, page = page, pageSize = pageSize)
+
+        return request<Unit, ListStorefrontReviewsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listStorefrontReviews
+    *
+    * @param q  (optional)
+    * @param source REVIEW_SOURCES, or all. (optional)
+    * @param rating  (optional)
+    * @param reply needs &#x3D; no reply yet; replied &#x3D; has one. (optional)
+    * @param visibility shown &#x3D; on the showcase; hidden &#x3D; taken off it; featured &#x3D; pinned. (optional)
+    * @param sort  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return RequestConfig
+    */
+    fun listStorefrontReviewsRequestConfig(q: kotlin.String? = null, source: Source_listStorefrontReviews? = null, rating: Rating_listStorefrontReviews? = null, reply: Reply_listStorefrontReviews? = null, visibility: Visibility_listStorefrontReviews? = null, sort: Sort_listStorefrontReviews? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (source != null) {
+                    put("source", listOf(source.toString()))
+                }
+                if (rating != null) {
+                    put("rating", listOf(rating.toString()))
+                }
+                if (reply != null) {
+                    put("reply", listOf(reply.toString()))
+                }
+                if (visibility != null) {
+                    put("visibility", listOf(visibility.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/storefront/reviews",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Your storefront sections in display order: kind, title, visible, config, and listing ids for listings shelves.
     * 
     * @return StorefrontResponse4
@@ -1754,6 +3654,73 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/storefront/sections",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your website&#39;s Journal posts (drafts and published), newest change first.
+    * 
+    * @return ListStorefrontSitePostsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listStorefrontSitePosts() : ListStorefrontSitePostsResponse {
+        val localVarResponse = listStorefrontSitePostsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListStorefrontSitePostsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your website&#39;s Journal posts (drafts and published), newest change first.
+    * 
+    * @return ApiResponse<ListStorefrontSitePostsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listStorefrontSitePostsWithHttpInfo() : ApiResponse<ListStorefrontSitePostsResponse?> {
+        val localVariableConfig = listStorefrontSitePostsRequestConfig()
+
+        return request<Unit, ListStorefrontSitePostsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listStorefrontSitePosts
+    *
+    * @return RequestConfig
+    */
+    fun listStorefrontSitePostsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/storefront/site/posts",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1830,6 +3797,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before &#x3D; meta.nextCursor of the previous page.
     * 
+    * @param before  (optional)
+    * @param limit  (optional)
     * @return ListStorefrontStoryArchiveResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1839,8 +3808,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listStorefrontStoryArchive() : ListStorefrontStoryArchiveResponse {
-        val localVarResponse = listStorefrontStoryArchiveWithHttpInfo()
+    fun listStorefrontStoryArchive(before: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListStorefrontStoryArchiveResponse {
+        val localVarResponse = listStorefrontStoryArchiveWithHttpInfo(before = before, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListStorefrontStoryArchiveResponse
@@ -1860,14 +3829,16 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Your stories, live and expired, newest first: what can be saved to a highlight. Paginated: pass before &#x3D; meta.nextCursor of the previous page.
     * 
+    * @param before  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListStorefrontStoryArchiveResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listStorefrontStoryArchiveWithHttpInfo() : ApiResponse<ListStorefrontStoryArchiveResponse?> {
-        val localVariableConfig = listStorefrontStoryArchiveRequestConfig()
+    fun listStorefrontStoryArchiveWithHttpInfo(before: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListStorefrontStoryArchiveResponse?> {
+        val localVariableConfig = listStorefrontStoryArchiveRequestConfig(before = before, limit = limit)
 
         return request<Unit, ListStorefrontStoryArchiveResponse>(
             localVariableConfig
@@ -1877,11 +3848,21 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation listStorefrontStoryArchive
     *
+    * @param before  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listStorefrontStoryArchiveRequestConfig() : RequestConfig<Unit> {
+    fun listStorefrontStoryArchiveRequestConfig(before: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (before != null) {
+                    put("before", listOf(before.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1897,6 +3878,7 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Update your storefront design. Omitted fields are unchanged, null clears. published&#x3D;false keeps the design as a draft and buyers see the standard storefront.
     * 
+    * @param updateStorefrontRequest  (optional)
     * @return GetStorefrontResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1906,8 +3888,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateStorefront() : GetStorefrontResponse {
-        val localVarResponse = updateStorefrontWithHttpInfo()
+    fun updateStorefront(updateStorefrontRequest: UpdateStorefrontRequest? = null) : GetStorefrontResponse {
+        val localVarResponse = updateStorefrontWithHttpInfo(updateStorefrontRequest = updateStorefrontRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetStorefrontResponse
@@ -1927,16 +3909,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Update your storefront design. Omitted fields are unchanged, null clears. published&#x3D;false keeps the design as a draft and buyers see the standard storefront.
     * 
+    * @param updateStorefrontRequest  (optional)
     * @return ApiResponse<GetStorefrontResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateStorefrontWithHttpInfo() : ApiResponse<GetStorefrontResponse?> {
-        val localVariableConfig = updateStorefrontRequestConfig()
+    fun updateStorefrontWithHttpInfo(updateStorefrontRequest: UpdateStorefrontRequest? = null) : ApiResponse<GetStorefrontResponse?> {
+        val localVariableConfig = updateStorefrontRequestConfig(updateStorefrontRequest = updateStorefrontRequest)
 
-        return request<Unit, GetStorefrontResponse>(
+        return request<UpdateStorefrontRequest, GetStorefrontResponse>(
             localVariableConfig
         )
     }
@@ -1944,12 +3927,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation updateStorefront
     *
+    * @param updateStorefrontRequest  (optional)
     * @return RequestConfig
     */
-    fun updateStorefrontRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateStorefrontRequestConfig(updateStorefrontRequest: UpdateStorefrontRequest? = null) : RequestConfig<UpdateStorefrontRequest> {
+        val localVariableBody = updateStorefrontRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1962,9 +3947,155 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+    * Change a consignor’s contact, payout method, notes or default split, or archive them (&#x60;archived: true&#x60;).
+    * 
+    * @param id  
+    * @param updateStorefrontConsignmentConsignorRequest  (optional)
+    * @return CreateStorefrontConsignmentConsignorResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateStorefrontConsignmentConsignor(id: kotlin.String, updateStorefrontConsignmentConsignorRequest: UpdateStorefrontConsignmentConsignorRequest? = null) : CreateStorefrontConsignmentConsignorResponse {
+        val localVarResponse = updateStorefrontConsignmentConsignorWithHttpInfo(id = id, updateStorefrontConsignmentConsignorRequest = updateStorefrontConsignmentConsignorRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateStorefrontConsignmentConsignorResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change a consignor’s contact, payout method, notes or default split, or archive them (&#x60;archived: true&#x60;).
+    * 
+    * @param id  
+    * @param updateStorefrontConsignmentConsignorRequest  (optional)
+    * @return ApiResponse<CreateStorefrontConsignmentConsignorResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateStorefrontConsignmentConsignorWithHttpInfo(id: kotlin.String, updateStorefrontConsignmentConsignorRequest: UpdateStorefrontConsignmentConsignorRequest? = null) : ApiResponse<CreateStorefrontConsignmentConsignorResponse?> {
+        val localVariableConfig = updateStorefrontConsignmentConsignorRequestConfig(id = id, updateStorefrontConsignmentConsignorRequest = updateStorefrontConsignmentConsignorRequest)
+
+        return request<UpdateStorefrontConsignmentConsignorRequest, CreateStorefrontConsignmentConsignorResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateStorefrontConsignmentConsignor
+    *
+    * @param id  
+    * @param updateStorefrontConsignmentConsignorRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateStorefrontConsignmentConsignorRequestConfig(id: kotlin.String, updateStorefrontConsignmentConsignorRequest: UpdateStorefrontConsignmentConsignorRequest? = null) : RequestConfig<UpdateStorefrontConsignmentConsignorRequest> {
+        val localVariableBody = updateStorefrontConsignmentConsignorRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/storefront/consignment/consignors/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change the consignment settings: &#x60;accepting&#x60;, &#x60;showOnProfile&#x60;, &#x60;intro&#x60;, &#x60;terms&#x60; { splitBps, minPriceCents, durationDays, unsoldAction }.
+    * 
+    * @param updateStorefrontConsignmentSettingRequest  (optional)
+    * @return GetStorefrontConsignmentSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateStorefrontConsignmentSetting(updateStorefrontConsignmentSettingRequest: UpdateStorefrontConsignmentSettingRequest? = null) : GetStorefrontConsignmentSettingResponse {
+        val localVarResponse = updateStorefrontConsignmentSettingWithHttpInfo(updateStorefrontConsignmentSettingRequest = updateStorefrontConsignmentSettingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetStorefrontConsignmentSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change the consignment settings: &#x60;accepting&#x60;, &#x60;showOnProfile&#x60;, &#x60;intro&#x60;, &#x60;terms&#x60; { splitBps, minPriceCents, durationDays, unsoldAction }.
+    * 
+    * @param updateStorefrontConsignmentSettingRequest  (optional)
+    * @return ApiResponse<GetStorefrontConsignmentSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateStorefrontConsignmentSettingWithHttpInfo(updateStorefrontConsignmentSettingRequest: UpdateStorefrontConsignmentSettingRequest? = null) : ApiResponse<GetStorefrontConsignmentSettingResponse?> {
+        val localVariableConfig = updateStorefrontConsignmentSettingRequestConfig(updateStorefrontConsignmentSettingRequest = updateStorefrontConsignmentSettingRequest)
+
+        return request<UpdateStorefrontConsignmentSettingRequest, GetStorefrontConsignmentSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateStorefrontConsignmentSetting
+    *
+    * @param updateStorefrontConsignmentSettingRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateStorefrontConsignmentSettingRequestConfig(updateStorefrontConsignmentSettingRequest: UpdateStorefrontConsignmentSettingRequest? = null) : RequestConfig<UpdateStorefrontConsignmentSettingRequest> {
+        val localVariableBody = updateStorefrontConsignmentSettingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/storefront/consignment/settings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Rename a highlight or change its cover (coverUrl null &#x3D; use the first story).
     * 
     * @param id  
+    * @param updateStorefrontHighlightRequest  (optional)
     * @return StorefrontHighlightResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1974,8 +4105,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateStorefrontHighlight(id: kotlin.String) : StorefrontHighlightResponse {
-        val localVarResponse = updateStorefrontHighlightWithHttpInfo(id = id)
+    fun updateStorefrontHighlight(id: kotlin.String, updateStorefrontHighlightRequest: UpdateStorefrontHighlightRequest? = null) : StorefrontHighlightResponse {
+        val localVarResponse = updateStorefrontHighlightWithHttpInfo(id = id, updateStorefrontHighlightRequest = updateStorefrontHighlightRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontHighlightResponse
@@ -1996,16 +4127,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Rename a highlight or change its cover (coverUrl null &#x3D; use the first story).
     * 
     * @param id  
+    * @param updateStorefrontHighlightRequest  (optional)
     * @return ApiResponse<StorefrontHighlightResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateStorefrontHighlightWithHttpInfo(id: kotlin.String) : ApiResponse<StorefrontHighlightResponse?> {
-        val localVariableConfig = updateStorefrontHighlightRequestConfig(id = id)
+    fun updateStorefrontHighlightWithHttpInfo(id: kotlin.String, updateStorefrontHighlightRequest: UpdateStorefrontHighlightRequest? = null) : ApiResponse<StorefrontHighlightResponse?> {
+        val localVariableConfig = updateStorefrontHighlightRequestConfig(id = id, updateStorefrontHighlightRequest = updateStorefrontHighlightRequest)
 
-        return request<Unit, StorefrontHighlightResponse>(
+        return request<UpdateStorefrontHighlightRequest, StorefrontHighlightResponse>(
             localVariableConfig
         )
     }
@@ -2014,12 +4146,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation updateStorefrontHighlight
     *
     * @param id  
+    * @param updateStorefrontHighlightRequest  (optional)
     * @return RequestConfig
     */
-    fun updateStorefrontHighlightRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateStorefrontHighlightRequestConfig(id: kotlin.String, updateStorefrontHighlightRequest: UpdateStorefrontHighlightRequest? = null) : RequestConfig<UpdateStorefrontHighlightRequest> {
+        val localVariableBody = updateStorefrontHighlightRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2035,6 +4169,7 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Set the order of a highlight’s saved stories: every item id, first to last.
     * 
     * @param id  
+    * @param createSaleBulkDeleteRequest  (optional)
     * @return StorefrontHighlightResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2044,8 +4179,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateStorefrontHighlightItemOrder(id: kotlin.String) : StorefrontHighlightResponse {
-        val localVarResponse = updateStorefrontHighlightItemOrderWithHttpInfo(id = id)
+    fun updateStorefrontHighlightItemOrder(id: kotlin.String, createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = null) : StorefrontHighlightResponse {
+        val localVarResponse = updateStorefrontHighlightItemOrderWithHttpInfo(id = id, createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontHighlightResponse
@@ -2066,16 +4201,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Set the order of a highlight’s saved stories: every item id, first to last.
     * 
     * @param id  
+    * @param createSaleBulkDeleteRequest  (optional)
     * @return ApiResponse<StorefrontHighlightResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateStorefrontHighlightItemOrderWithHttpInfo(id: kotlin.String) : ApiResponse<StorefrontHighlightResponse?> {
-        val localVariableConfig = updateStorefrontHighlightItemOrderRequestConfig(id = id)
+    fun updateStorefrontHighlightItemOrderWithHttpInfo(id: kotlin.String, createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = null) : ApiResponse<StorefrontHighlightResponse?> {
+        val localVariableConfig = updateStorefrontHighlightItemOrderRequestConfig(id = id, createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
-        return request<Unit, StorefrontHighlightResponse>(
+        return request<CreateSaleBulkDeleteRequest, StorefrontHighlightResponse>(
             localVariableConfig
         )
     }
@@ -2084,12 +4220,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation updateStorefrontHighlightItemOrder
     *
     * @param id  
+    * @param createSaleBulkDeleteRequest  (optional)
     * @return RequestConfig
     */
-    fun updateStorefrontHighlightItemOrderRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateStorefrontHighlightItemOrderRequestConfig(id: kotlin.String, createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = null) : RequestConfig<CreateSaleBulkDeleteRequest> {
+        val localVariableBody = createSaleBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2104,6 +4242,7 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Set the highlight order in one call: every highlight id, first to last.
     * 
+    * @param createSaleBulkDeleteRequest  (optional)
     * @return ListStorefrontHighlightsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2113,8 +4252,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateStorefrontHighlightOrder() : ListStorefrontHighlightsResponse {
-        val localVarResponse = updateStorefrontHighlightOrderWithHttpInfo()
+    fun updateStorefrontHighlightOrder(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = null) : ListStorefrontHighlightsResponse {
+        val localVarResponse = updateStorefrontHighlightOrderWithHttpInfo(createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListStorefrontHighlightsResponse
@@ -2134,16 +4273,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Set the highlight order in one call: every highlight id, first to last.
     * 
+    * @param createSaleBulkDeleteRequest  (optional)
     * @return ApiResponse<ListStorefrontHighlightsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateStorefrontHighlightOrderWithHttpInfo() : ApiResponse<ListStorefrontHighlightsResponse?> {
-        val localVariableConfig = updateStorefrontHighlightOrderRequestConfig()
+    fun updateStorefrontHighlightOrderWithHttpInfo(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = null) : ApiResponse<ListStorefrontHighlightsResponse?> {
+        val localVariableConfig = updateStorefrontHighlightOrderRequestConfig(createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
-        return request<Unit, ListStorefrontHighlightsResponse>(
+        return request<CreateSaleBulkDeleteRequest, ListStorefrontHighlightsResponse>(
             localVariableConfig
         )
     }
@@ -2151,12 +4291,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation updateStorefrontHighlightOrder
     *
+    * @param createSaleBulkDeleteRequest  (optional)
     * @return RequestConfig
     */
-    fun updateStorefrontHighlightOrderRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateStorefrontHighlightOrderRequestConfig(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest? = null) : RequestConfig<CreateSaleBulkDeleteRequest> {
+        val localVariableBody = createSaleBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2236,9 +4378,84 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+    * Take a review off your showcase (&#x60;hidden&#x60;) or pin it to its front (&#x60;featured&#x60;). Hiding never removes a review from your public list or your rating.
+    * 
+    * @param id  
+    * @param updateStorefrontReviewRequest  (optional)
+    * @return UpdateStorefrontReviewResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateStorefrontReview(id: kotlin.String, updateStorefrontReviewRequest: UpdateStorefrontReviewRequest? = null) : UpdateStorefrontReviewResponse {
+        val localVarResponse = updateStorefrontReviewWithHttpInfo(id = id, updateStorefrontReviewRequest = updateStorefrontReviewRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateStorefrontReviewResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Take a review off your showcase (&#x60;hidden&#x60;) or pin it to its front (&#x60;featured&#x60;). Hiding never removes a review from your public list or your rating.
+    * 
+    * @param id  
+    * @param updateStorefrontReviewRequest  (optional)
+    * @return ApiResponse<UpdateStorefrontReviewResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateStorefrontReviewWithHttpInfo(id: kotlin.String, updateStorefrontReviewRequest: UpdateStorefrontReviewRequest? = null) : ApiResponse<UpdateStorefrontReviewResponse?> {
+        val localVariableConfig = updateStorefrontReviewRequestConfig(id = id, updateStorefrontReviewRequest = updateStorefrontReviewRequest)
+
+        return request<UpdateStorefrontReviewRequest, UpdateStorefrontReviewResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateStorefrontReview
+    *
+    * @param id  
+    * @param updateStorefrontReviewRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateStorefrontReviewRequestConfig(id: kotlin.String, updateStorefrontReviewRequest: UpdateStorefrontReviewRequest? = null) : RequestConfig<UpdateStorefrontReviewRequest> {
+        val localVariableBody = updateStorefrontReviewRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/storefront/reviews/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Rename, show/hide, refill (listings shelves) or reconfigure a section.
     * 
     * @param id  
+    * @param updateStorefrontSectionRequest  (optional)
     * @return StorefrontSectionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2248,8 +4465,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateStorefrontSection(id: kotlin.String) : StorefrontSectionResponse {
-        val localVarResponse = updateStorefrontSectionWithHttpInfo(id = id)
+    fun updateStorefrontSection(id: kotlin.String, updateStorefrontSectionRequest: UpdateStorefrontSectionRequest? = null) : StorefrontSectionResponse {
+        val localVarResponse = updateStorefrontSectionWithHttpInfo(id = id, updateStorefrontSectionRequest = updateStorefrontSectionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontSectionResponse
@@ -2270,16 +4487,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Rename, show/hide, refill (listings shelves) or reconfigure a section.
     * 
     * @param id  
+    * @param updateStorefrontSectionRequest  (optional)
     * @return ApiResponse<StorefrontSectionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateStorefrontSectionWithHttpInfo(id: kotlin.String) : ApiResponse<StorefrontSectionResponse?> {
-        val localVariableConfig = updateStorefrontSectionRequestConfig(id = id)
+    fun updateStorefrontSectionWithHttpInfo(id: kotlin.String, updateStorefrontSectionRequest: UpdateStorefrontSectionRequest? = null) : ApiResponse<StorefrontSectionResponse?> {
+        val localVariableConfig = updateStorefrontSectionRequestConfig(id = id, updateStorefrontSectionRequest = updateStorefrontSectionRequest)
 
-        return request<Unit, StorefrontSectionResponse>(
+        return request<UpdateStorefrontSectionRequest, StorefrontSectionResponse>(
             localVariableConfig
         )
     }
@@ -2288,12 +4506,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation updateStorefrontSection
     *
     * @param id  
+    * @param updateStorefrontSectionRequest  (optional)
     * @return RequestConfig
     */
-    fun updateStorefrontSectionRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateStorefrontSectionRequestConfig(id: kotlin.String, updateStorefrontSectionRequest: UpdateStorefrontSectionRequest? = null) : RequestConfig<UpdateStorefrontSectionRequest> {
+        val localVariableBody = updateStorefrontSectionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2308,6 +4528,7 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Set the section order in one atomic call: every section id, top to bottom.
     * 
+    * @param createSaleBulkDeleteRequest  
     * @return StorefrontResponse4
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2317,8 +4538,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateStorefrontSectionReorder() : StorefrontResponse4 {
-        val localVarResponse = updateStorefrontSectionReorderWithHttpInfo()
+    fun updateStorefrontSectionReorder(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) : StorefrontResponse4 {
+        val localVarResponse = updateStorefrontSectionReorderWithHttpInfo(createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontResponse4
@@ -2338,16 +4559,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Set the section order in one atomic call: every section id, top to bottom.
     * 
+    * @param createSaleBulkDeleteRequest  
     * @return ApiResponse<StorefrontResponse4?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateStorefrontSectionReorderWithHttpInfo() : ApiResponse<StorefrontResponse4?> {
-        val localVariableConfig = updateStorefrontSectionReorderRequestConfig()
+    fun updateStorefrontSectionReorderWithHttpInfo(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) : ApiResponse<StorefrontResponse4?> {
+        val localVariableConfig = updateStorefrontSectionReorderRequestConfig(createSaleBulkDeleteRequest = createSaleBulkDeleteRequest)
 
-        return request<Unit, StorefrontResponse4>(
+        return request<CreateSaleBulkDeleteRequest, StorefrontResponse4>(
             localVariableConfig
         )
     }
@@ -2355,12 +4577,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation updateStorefrontSectionReorder
     *
+    * @param createSaleBulkDeleteRequest  
     * @return RequestConfig
     */
-    fun updateStorefrontSectionReorderRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateStorefrontSectionReorderRequestConfig(createSaleBulkDeleteRequest: CreateSaleBulkDeleteRequest) : RequestConfig<CreateSaleBulkDeleteRequest> {
+        val localVariableBody = createSaleBulkDeleteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2373,8 +4597,9 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
-    * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+    * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
     * 
+    * @param updateStorefrontShippingRequest  
     * @return GetStorefrontShippingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2384,8 +4609,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateStorefrontShipping() : GetStorefrontShippingResponse {
-        val localVarResponse = updateStorefrontShippingWithHttpInfo()
+    fun updateStorefrontShipping(updateStorefrontShippingRequest: UpdateStorefrontShippingRequest) : GetStorefrontShippingResponse {
+        val localVarResponse = updateStorefrontShippingWithHttpInfo(updateStorefrontShippingRequest = updateStorefrontShippingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetStorefrontShippingResponse
@@ -2403,18 +4628,19 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
-    * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or your default ship-from address (any country; 422 for a sanctioned origin).
+    * Set your shipping policy (international.enabled, shipsTo worldwide or ISO codes, excludes) and/or the default ship-from address of the store named by X-Storefront-Id, else your default store (any country; 422 for a sanctioned origin).
     * 
+    * @param updateStorefrontShippingRequest  
     * @return ApiResponse<GetStorefrontShippingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateStorefrontShippingWithHttpInfo() : ApiResponse<GetStorefrontShippingResponse?> {
-        val localVariableConfig = updateStorefrontShippingRequestConfig()
+    fun updateStorefrontShippingWithHttpInfo(updateStorefrontShippingRequest: UpdateStorefrontShippingRequest) : ApiResponse<GetStorefrontShippingResponse?> {
+        val localVariableConfig = updateStorefrontShippingRequestConfig(updateStorefrontShippingRequest = updateStorefrontShippingRequest)
 
-        return request<Unit, GetStorefrontShippingResponse>(
+        return request<UpdateStorefrontShippingRequest, GetStorefrontShippingResponse>(
             localVariableConfig
         )
     }
@@ -2422,12 +4648,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation updateStorefrontShipping
     *
+    * @param updateStorefrontShippingRequest  
     * @return RequestConfig
     */
-    fun updateStorefrontShippingRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateStorefrontShippingRequestConfig(updateStorefrontShippingRequest: UpdateStorefrontShippingRequest) : RequestConfig<UpdateStorefrontShippingRequest> {
+        val localVariableBody = updateStorefrontShippingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2574,8 +4802,83 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+    * Save a Journal post&#39;s draft (complete content) and/or change its slug. Validated strictly and sanitized; buyers see nothing until you publish.
+    * 
+    * @param id  
+    * @param createStorefrontSitePostRequest  (optional)
+    * @return StorefrontSitePostResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateStorefrontSitePost(id: kotlin.String, createStorefrontSitePostRequest: CreateStorefrontSitePostRequest? = null) : StorefrontSitePostResponse {
+        val localVarResponse = updateStorefrontSitePostWithHttpInfo(id = id, createStorefrontSitePostRequest = createStorefrontSitePostRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontSitePostResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Save a Journal post&#39;s draft (complete content) and/or change its slug. Validated strictly and sanitized; buyers see nothing until you publish.
+    * 
+    * @param id  
+    * @param createStorefrontSitePostRequest  (optional)
+    * @return ApiResponse<StorefrontSitePostResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateStorefrontSitePostWithHttpInfo(id: kotlin.String, createStorefrontSitePostRequest: CreateStorefrontSitePostRequest? = null) : ApiResponse<StorefrontSitePostResponse?> {
+        val localVariableConfig = updateStorefrontSitePostRequestConfig(id = id, createStorefrontSitePostRequest = createStorefrontSitePostRequest)
+
+        return request<CreateStorefrontSitePostRequest, StorefrontSitePostResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateStorefrontSitePost
+    *
+    * @param id  
+    * @param createStorefrontSitePostRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateStorefrontSitePostRequestConfig(id: kotlin.String, createStorefrontSitePostRequest: CreateStorefrontSitePostRequest? = null) : RequestConfig<CreateStorefrontSitePostRequest> {
+        val localVariableBody = createStorefrontSitePostRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/storefront/site/posts/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
     * 
+    * @param updateStorefrontTradeSiteDraftRequest  (optional)
     * @return StorefrontResponse2
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2585,8 +4888,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateStorefrontTradeSiteDraft() : StorefrontResponse2 {
-        val localVarResponse = updateStorefrontTradeSiteDraftWithHttpInfo()
+    fun updateStorefrontTradeSiteDraft(updateStorefrontTradeSiteDraftRequest: UpdateStorefrontTradeSiteDraftRequest? = null) : StorefrontResponse2 {
+        val localVarResponse = updateStorefrontTradeSiteDraftWithHttpInfo(updateStorefrontTradeSiteDraftRequest = updateStorefrontTradeSiteDraftRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontResponse2
@@ -2606,16 +4909,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Save the trade site draft (a complete SiteDesign; trade sections included). Validated strictly and sanitized.
     * 
+    * @param updateStorefrontTradeSiteDraftRequest  (optional)
     * @return ApiResponse<StorefrontResponse2?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateStorefrontTradeSiteDraftWithHttpInfo() : ApiResponse<StorefrontResponse2?> {
-        val localVariableConfig = updateStorefrontTradeSiteDraftRequestConfig()
+    fun updateStorefrontTradeSiteDraftWithHttpInfo(updateStorefrontTradeSiteDraftRequest: UpdateStorefrontTradeSiteDraftRequest? = null) : ApiResponse<StorefrontResponse2?> {
+        val localVariableConfig = updateStorefrontTradeSiteDraftRequestConfig(updateStorefrontTradeSiteDraftRequest = updateStorefrontTradeSiteDraftRequest)
 
-        return request<Unit, StorefrontResponse2>(
+        return request<UpdateStorefrontTradeSiteDraftRequest, StorefrontResponse2>(
             localVariableConfig
         )
     }
@@ -2623,12 +4927,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation updateStorefrontTradeSiteDraft
     *
+    * @param updateStorefrontTradeSiteDraftRequest  (optional)
     * @return RequestConfig
     */
-    fun updateStorefrontTradeSiteDraftRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateStorefrontTradeSiteDraftRequestConfig(updateStorefrontTradeSiteDraftRequest: UpdateStorefrontTradeSiteDraftRequest? = null) : RequestConfig<UpdateStorefrontTradeSiteDraftRequest> {
+        val localVariableBody = updateStorefrontTradeSiteDraftRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2643,6 +4949,7 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Switch the trade site on (needs a publish first) or off.
     * 
+    * @param enabledRequest  (optional)
     * @return StorefrontResponse3
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2652,8 +4959,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateStorefrontTradeSiteEnabled() : StorefrontResponse3 {
-        val localVarResponse = updateStorefrontTradeSiteEnabledWithHttpInfo()
+    fun updateStorefrontTradeSiteEnabled(enabledRequest: EnabledRequest? = null) : StorefrontResponse3 {
+        val localVarResponse = updateStorefrontTradeSiteEnabledWithHttpInfo(enabledRequest = enabledRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontResponse3
@@ -2673,16 +4980,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Switch the trade site on (needs a publish first) or off.
     * 
+    * @param enabledRequest  (optional)
     * @return ApiResponse<StorefrontResponse3?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateStorefrontTradeSiteEnabledWithHttpInfo() : ApiResponse<StorefrontResponse3?> {
-        val localVariableConfig = updateStorefrontTradeSiteEnabledRequestConfig()
+    fun updateStorefrontTradeSiteEnabledWithHttpInfo(enabledRequest: EnabledRequest? = null) : ApiResponse<StorefrontResponse3?> {
+        val localVariableConfig = updateStorefrontTradeSiteEnabledRequestConfig(enabledRequest = enabledRequest)
 
-        return request<Unit, StorefrontResponse3>(
+        return request<EnabledRequest, StorefrontResponse3>(
             localVariableConfig
         )
     }
@@ -2690,12 +4998,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation updateStorefrontTradeSiteEnabled
     *
+    * @param enabledRequest  (optional)
     * @return RequestConfig
     */
-    fun updateStorefrontTradeSiteEnabledRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateStorefrontTradeSiteEnabledRequestConfig(enabledRequest: EnabledRequest? = null) : RequestConfig<EnabledRequest> {
+        val localVariableBody = enabledRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2710,6 +5020,7 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
     * 
+    * @param updateStorefrontTradeSiteGatingRequest  (optional)
     * @return StorefrontResponse3
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2719,8 +5030,8 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateStorefrontTradeSiteGating() : StorefrontResponse3 {
-        val localVarResponse = updateStorefrontTradeSiteGatingWithHttpInfo()
+    fun updateStorefrontTradeSiteGating(updateStorefrontTradeSiteGatingRequest: UpdateStorefrontTradeSiteGatingRequest? = null) : StorefrontResponse3 {
+        val localVarResponse = updateStorefrontTradeSiteGatingWithHttpInfo(updateStorefrontTradeSiteGatingRequest = updateStorefrontTradeSiteGatingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as StorefrontResponse3
@@ -2740,16 +5051,17 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * Who sees the trade site: public (everyone, with prices), prices_private (everyone, prices for approved buyers) or approved_only (approved buyers; others get the apply page).
     * 
+    * @param updateStorefrontTradeSiteGatingRequest  (optional)
     * @return ApiResponse<StorefrontResponse3?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateStorefrontTradeSiteGatingWithHttpInfo() : ApiResponse<StorefrontResponse3?> {
-        val localVariableConfig = updateStorefrontTradeSiteGatingRequestConfig()
+    fun updateStorefrontTradeSiteGatingWithHttpInfo(updateStorefrontTradeSiteGatingRequest: UpdateStorefrontTradeSiteGatingRequest? = null) : ApiResponse<StorefrontResponse3?> {
+        val localVariableConfig = updateStorefrontTradeSiteGatingRequestConfig(updateStorefrontTradeSiteGatingRequest = updateStorefrontTradeSiteGatingRequest)
 
-        return request<Unit, StorefrontResponse3>(
+        return request<UpdateStorefrontTradeSiteGatingRequest, StorefrontResponse3>(
             localVariableConfig
         )
     }
@@ -2757,12 +5069,14 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     /**
     * To obtain the request config of the operation updateStorefrontTradeSiteGating
     *
+    * @param updateStorefrontTradeSiteGatingRequest  (optional)
     * @return RequestConfig
     */
-    fun updateStorefrontTradeSiteGatingRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateStorefrontTradeSiteGatingRequestConfig(updateStorefrontTradeSiteGatingRequest: UpdateStorefrontTradeSiteGatingRequest? = null) : RequestConfig<UpdateStorefrontTradeSiteGatingRequest> {
+        val localVariableBody = updateStorefrontTradeSiteGatingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

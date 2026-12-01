@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,7 +20,7 @@
 
 package net.crossly.models.event
 
-import net.crossly.models.event.ListEventsItemDropRef
+import net.crossly.models.common.TypeId2
 
 import com.squareup.moshi.Json
 
@@ -131,7 +131,7 @@ data class DeleteEventResponseDataEvent (
     val liveStreamId: kotlin.String? = null,
 
     @Json(name = "dropRef")
-    val dropRef: ListEventsItemDropRef? = null,
+    val dropRef: TypeId2? = null,
 
     @Json(name = "discountCodeId")
     val discountCodeId: kotlin.String? = null,
@@ -144,12 +144,12 @@ data class DeleteEventResponseDataEvent (
     /**
      * 
      *
-     * Values: LIVE,ENDED,UPCOMING
+     * Values: LIVE,UPCOMING,ENDED
      */
     enum class Phase(val value: kotlin.String) {
         @Json(name = "live") LIVE("live"),
-        @Json(name = "ended") ENDED("ended"),
-        @Json(name = "upcoming") UPCOMING("upcoming");
+        @Json(name = "upcoming") UPCOMING("upcoming"),
+        @Json(name = "ended") ENDED("ended");
     }
 }
 

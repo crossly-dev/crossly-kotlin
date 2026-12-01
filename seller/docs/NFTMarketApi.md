@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 <a name="createNftMarketExternalResale"></a>
 # **createNftMarketExternalResale**
-> CreateNftMarketExternalResaleResponse createNftMarketExternalResale()
+> CreateNftMarketExternalResaleResponse createNftMarketExternalResale(createNftMarketExternalResaleRequest)
 
 Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
 
@@ -24,8 +24,9 @@ Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and
 //import net.crossly.models.*
 
 val apiInstance = NFTMarketApi()
+val createNftMarketExternalResaleRequest : CreateNftMarketExternalResaleRequest =  // CreateNftMarketExternalResaleRequest | 
 try {
-    val result : CreateNftMarketExternalResaleResponse = apiInstance.createNftMarketExternalResale()
+    val result : CreateNftMarketExternalResaleResponse = apiInstance.createNftMarketExternalResale(createNftMarketExternalResaleRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling NFTMarketApi#createNftMarketExternalResale")
@@ -37,7 +38,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createNftMarketExternalResaleRequest** | **CreateNftMarketExternalResaleRequest**|  |
 
 ### Return type
 
@@ -51,12 +55,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createNftMarketListing"></a>
 # **createNftMarketListing**
-> CreateNftMarketListingResponse createNftMarketListing()
+> CreateNftMarketListingResponse createNftMarketListing(createNftMarketListingRequest)
 
 List an NFT you own for resale on the Crossly marketplace.
 
@@ -67,8 +71,9 @@ List an NFT you own for resale on the Crossly marketplace.
 //import net.crossly.models.*
 
 val apiInstance = NFTMarketApi()
+val createNftMarketListingRequest : CreateNftMarketListingRequest =  // CreateNftMarketListingRequest | 
 try {
-    val result : CreateNftMarketListingResponse = apiInstance.createNftMarketListing()
+    val result : CreateNftMarketListingResponse = apiInstance.createNftMarketListing(createNftMarketListingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling NFTMarketApi#createNftMarketListing")
@@ -80,7 +85,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createNftMarketListingRequest** | **CreateNftMarketListingRequest**|  |
 
 ### Return type
 
@@ -94,7 +102,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createNftMarketListingCancel"></a>
@@ -146,7 +154,7 @@ Configure PersonalAccessToken:
 
 <a name="createNftMarketListingConfirmSale"></a>
 # **createNftMarketListingConfirmSale**
-> OkResponse createNftMarketListingConfirmSale(id)
+> OkResponse createNftMarketListingConfirmSale(id, createNftMarketListingConfirmSaleRequest)
 
 Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
 
@@ -158,8 +166,9 @@ Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds 
 
 val apiInstance = NFTMarketApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createNftMarketListingConfirmSaleRequest : CreateNftMarketListingConfirmSaleRequest =  // CreateNftMarketListingConfirmSaleRequest | 
 try {
-    val result : OkResponse = apiInstance.createNftMarketListingConfirmSale(id)
+    val result : OkResponse = apiInstance.createNftMarketListingConfirmSale(id, createNftMarketListingConfirmSaleRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling NFTMarketApi#createNftMarketListingConfirmSale")
@@ -175,6 +184,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createNftMarketListingConfirmSaleRequest** | **CreateNftMarketListingConfirmSaleRequest**|  |
 
 ### Return type
 
@@ -188,7 +198,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getNftMarketListing"></a>

@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperiencePlacePackage"></a>
 # **createWorldExperiencePlacePackage**
-> CreateWorldExperiencePlacePackageResponse createWorldExperiencePlacePackage(experienceId, placeId)
+> CreateWorldExperiencePlacePackageResponse createWorldExperiencePlacePackage(experienceId, placeId, createWorldExperiencePlacePackageRequest)
 
 Insert a copy of a package (default: the newest version, auto-update on).
 
@@ -33,8 +33,9 @@ Insert a copy of a package (default: the newest version, auto-update on).
 val apiInstance = WorldsPackagesApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val createWorldExperiencePlacePackageRequest : CreateWorldExperiencePlacePackageRequest =  // CreateWorldExperiencePlacePackageRequest | 
 try {
-    val result : CreateWorldExperiencePlacePackageResponse = apiInstance.createWorldExperiencePlacePackage(experienceId, placeId)
+    val result : CreateWorldExperiencePlacePackageResponse = apiInstance.createWorldExperiencePlacePackage(experienceId, placeId, createWorldExperiencePlacePackageRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsPackagesApi#createWorldExperiencePlacePackage")
@@ -51,6 +52,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **createWorldExperiencePlacePackageRequest** | **CreateWorldExperiencePlacePackageRequest**|  | [optional]
 
 ### Return type
 
@@ -64,12 +66,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlacePackageUpdate"></a>
 # **createWorldExperiencePlacePackageUpdate**
-> CreateWorldExperiencePlacePackageUpdateResponse createWorldExperiencePlacePackageUpdate(experienceId, placeId, nodeId)
+> CreateWorldExperiencePlacePackageUpdateResponse createWorldExperiencePlacePackageUpdate(experienceId, placeId, nodeId, createWorldExperiencePlacePackageUpdateRequest)
 
 Update a copy to a version (default newest). A copy edited in the place needs force: true (its edits are replaced).
 
@@ -83,8 +85,9 @@ val apiInstance = WorldsPackagesApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
 val nodeId : kotlin.String = nodeId_example // kotlin.String | 
+val createWorldExperiencePlacePackageUpdateRequest : CreateWorldExperiencePlacePackageUpdateRequest =  // CreateWorldExperiencePlacePackageUpdateRequest | 
 try {
-    val result : CreateWorldExperiencePlacePackageUpdateResponse = apiInstance.createWorldExperiencePlacePackageUpdate(experienceId, placeId, nodeId)
+    val result : CreateWorldExperiencePlacePackageUpdateResponse = apiInstance.createWorldExperiencePlacePackageUpdate(experienceId, placeId, nodeId, createWorldExperiencePlacePackageUpdateRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsPackagesApi#createWorldExperiencePlacePackageUpdate")
@@ -102,6 +105,7 @@ Name | Type | Description  | Notes
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
  **nodeId** | **kotlin.String**|  |
+ **createWorldExperiencePlacePackageUpdateRequest** | **CreateWorldExperiencePlacePackageUpdateRequest**|  | [optional]
 
 ### Return type
 
@@ -115,12 +119,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldPackage"></a>
 # **createWorldPackage**
-> GetWorldPackageResponse createWorldPackage()
+> GetWorldPackageResponse createWorldPackage(createWorldPackageRequest)
 
 Create a package (v1) from one node (place JSON) or from a node in a place — which then becomes copy v1, auto-updating.
 
@@ -131,8 +135,9 @@ Create a package (v1) from one node (place JSON) or from a node in a place — w
 //import net.crossly.models.*
 
 val apiInstance = WorldsPackagesApi()
+val createWorldPackageRequest : CreateWorldPackageRequest =  // CreateWorldPackageRequest | 
 try {
-    val result : GetWorldPackageResponse = apiInstance.createWorldPackage()
+    val result : GetWorldPackageResponse = apiInstance.createWorldPackage(createWorldPackageRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsPackagesApi#createWorldPackage")
@@ -144,7 +149,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldPackageRequest** | **CreateWorldPackageRequest**|  | [optional]
 
 ### Return type
 
@@ -158,12 +166,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldPackageToolbox"></a>
 # **createWorldPackageToolbox**
-> CreateWorldPackageToolboxResponse createWorldPackageToolbox(packageId)
+> CreateWorldPackageToolboxResponse createWorldPackageToolbox(packageId, createWorldPackageToolboxRequest)
 
 List the latest version in the Toolbox as an asset of kind package (Toolbox review and pricing rules apply).
 
@@ -175,8 +183,9 @@ List the latest version in the Toolbox as an asset of kind package (Toolbox revi
 
 val apiInstance = WorldsPackagesApi()
 val packageId : kotlin.String = packageId_example // kotlin.String | 
+val createWorldPackageToolboxRequest : CreateWorldPackageToolboxRequest =  // CreateWorldPackageToolboxRequest | 
 try {
-    val result : CreateWorldPackageToolboxResponse = apiInstance.createWorldPackageToolbox(packageId)
+    val result : CreateWorldPackageToolboxResponse = apiInstance.createWorldPackageToolbox(packageId, createWorldPackageToolboxRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsPackagesApi#createWorldPackageToolbox")
@@ -192,6 +201,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **packageId** | **kotlin.String**|  |
+ **createWorldPackageToolboxRequest** | **CreateWorldPackageToolboxRequest**|  | [optional]
 
 ### Return type
 
@@ -205,12 +215,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldPackageVersion"></a>
 # **createWorldPackageVersion**
-> CreateWorldPackageVersionResponse createWorldPackageVersion(packageId)
+> CreateWorldPackageVersionResponse createWorldPackageVersion(packageId, createWorldPackageVersionRequest)
 
 Publish a new version; every auto-updating, unmodified copy in your places is updated through its co-editing session. Returns what happened per place.
 
@@ -222,8 +232,9 @@ Publish a new version; every auto-updating, unmodified copy in your places is up
 
 val apiInstance = WorldsPackagesApi()
 val packageId : kotlin.String = packageId_example // kotlin.String | 
+val createWorldPackageVersionRequest : CreateWorldPackageVersionRequest =  // CreateWorldPackageVersionRequest | 
 try {
-    val result : CreateWorldPackageVersionResponse = apiInstance.createWorldPackageVersion(packageId)
+    val result : CreateWorldPackageVersionResponse = apiInstance.createWorldPackageVersion(packageId, createWorldPackageVersionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsPackagesApi#createWorldPackageVersion")
@@ -239,6 +250,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **packageId** | **kotlin.String**|  |
+ **createWorldPackageVersionRequest** | **CreateWorldPackageVersionRequest**|  | [optional]
 
 ### Return type
 
@@ -252,7 +264,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteWorldPackage"></a>
@@ -449,7 +461,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldPackages"></a>
 # **listWorldPackages**
-> ListWorldPackagesResponse listWorldPackages()
+> ListWorldPackagesResponse listWorldPackages(archived)
 
 Your package library: reusable models and modules, newest first, with how many places hold copies.
 
@@ -460,8 +472,9 @@ Your package library: reusable models and modules, newest first, with how many p
 //import net.crossly.models.*
 
 val apiInstance = WorldsPackagesApi()
+val archived : kotlin.Boolean = true // kotlin.Boolean | 
 try {
-    val result : ListWorldPackagesResponse = apiInstance.listWorldPackages()
+    val result : ListWorldPackagesResponse = apiInstance.listWorldPackages(archived)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsPackagesApi#listWorldPackages")
@@ -473,7 +486,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **kotlin.Boolean**|  | [optional]
 
 ### Return type
 
@@ -492,7 +508,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldExperiencePlacePackage"></a>
 # **updateWorldExperiencePlacePackage**
-> UpdateWorldExperiencePlacePackageResponse updateWorldExperiencePlacePackage(experienceId, placeId, nodeId)
+> UpdateWorldExperiencePlacePackageResponse updateWorldExperiencePlacePackage(experienceId, placeId, nodeId, updateWorldExperiencePlacePackageRequest)
 
 Turn auto-update on or off for one copy.
 
@@ -506,8 +522,9 @@ val apiInstance = WorldsPackagesApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
 val nodeId : kotlin.String = nodeId_example // kotlin.String | 
+val updateWorldExperiencePlacePackageRequest : UpdateWorldExperiencePlacePackageRequest =  // UpdateWorldExperiencePlacePackageRequest | 
 try {
-    val result : UpdateWorldExperiencePlacePackageResponse = apiInstance.updateWorldExperiencePlacePackage(experienceId, placeId, nodeId)
+    val result : UpdateWorldExperiencePlacePackageResponse = apiInstance.updateWorldExperiencePlacePackage(experienceId, placeId, nodeId, updateWorldExperiencePlacePackageRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsPackagesApi#updateWorldExperiencePlacePackage")
@@ -525,6 +542,7 @@ Name | Type | Description  | Notes
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
  **nodeId** | **kotlin.String**|  |
+ **updateWorldExperiencePlacePackageRequest** | **UpdateWorldExperiencePlacePackageRequest**|  | [optional]
 
 ### Return type
 
@@ -538,12 +556,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldPackage"></a>
 # **updateWorldPackage**
-> DeleteWorldPackageResponse updateWorldPackage(packageId)
+> DeleteWorldPackageResponse updateWorldPackage(packageId, updateWorldPackageRequest)
 
 Rename a package or change its description.
 
@@ -555,8 +573,9 @@ Rename a package or change its description.
 
 val apiInstance = WorldsPackagesApi()
 val packageId : kotlin.String = packageId_example // kotlin.String | 
+val updateWorldPackageRequest : UpdateWorldPackageRequest =  // UpdateWorldPackageRequest | 
 try {
-    val result : DeleteWorldPackageResponse = apiInstance.updateWorldPackage(packageId)
+    val result : DeleteWorldPackageResponse = apiInstance.updateWorldPackage(packageId, updateWorldPackageRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsPackagesApi#updateWorldPackage")
@@ -572,6 +591,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **packageId** | **kotlin.String**|  |
+ **updateWorldPackageRequest** | **UpdateWorldPackageRequest**|  | [optional]
 
 ### Return type
 
@@ -585,6 +605,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

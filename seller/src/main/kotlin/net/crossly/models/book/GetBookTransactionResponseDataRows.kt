@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,7 +27,9 @@ import com.squareup.moshi.Json
  * 
  *
  * @param id 
- * @param date 
+ * @param date The day this entry is booked on (the method's recognition date).
+ * @param saleDate The day the sale happened (local), whatever the method.
+ * @param entry 
  * @param platform 
  * @param status 
  * @param money True when the row carries money (completed or refunded).
@@ -47,6 +49,7 @@ import com.squareup.moshi.Json
  * @param orderId 
  * @param title 
  * @param feeSource 
+ * @param storeId The store it sold in; null/absent = the default store (books/stores.ts storeIdOfSale).
  */
 
 data class GetBookTransactionResponseDataRows (
@@ -54,8 +57,16 @@ data class GetBookTransactionResponseDataRows (
     @Json(name = "id")
     val id: kotlin.String,
 
+    /* The day this entry is booked on (the method's recognition date). */
     @Json(name = "date")
     val date: kotlin.String,
+
+    /* The day the sale happened (local), whatever the method. */
+    @Json(name = "saleDate")
+    val saleDate: kotlin.String,
+
+    @Json(name = "entry")
+    val entry: GetBookTransactionResponseDataRows.Entry,
 
     @Json(name = "platform")
     val platform: kotlin.String,
@@ -114,10 +125,23 @@ data class GetBookTransactionResponseDataRows (
     val title: kotlin.String? = null,
 
     @Json(name = "feeSource")
-    val feeSource: kotlin.String? = null
+    val feeSource: kotlin.String? = null,
+
+    /* The store it sold in; null/absent = the default store (books/stores.ts storeIdOfSale). */
+    @Json(name = "storeId")
+    val storeId: kotlin.String? = null
 
 ) {
 
+    /**
+     * 
+     *
+     * Values: SALE,REFUND
+     */
+    enum class Entry(val value: kotlin.String) {
+        @Json(name = "sale") SALE("sale"),
+        @Json(name = "refund") REFUND("refund");
+    }
     /**
      * 
      *

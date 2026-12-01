@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,12 +23,40 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.team.CreateTeamAcceptResponse
+import net.crossly.models.team.CreateTeamInvite2Request
+import net.crossly.models.team.CreateTeamInvite2Response
+import net.crossly.models.team.CreateTeamInviteRequest
 import net.crossly.models.team.CreateTeamInviteResponse
 import net.crossly.models.team.CreateTeamLeaveResponse
+import net.crossly.models.team.CreateTeamMemberStoreRequest
+import net.crossly.models.team.CreateTeamRevokeRequest
 import net.crossly.models.team.CreateTeamRevokeResponse
+import net.crossly.models.team.CreateTeamRoleRequest
+import net.crossly.models.team.CreateTeamRoleResponse
+import net.crossly.models.live.DeleteLiveClipResponse
+import net.crossly.models.team.DeleteTeamRoleResponse
 import net.crossly.models.common.Error
+import net.crossly.models.common.GetAssigneeResponse
+import net.crossly.models.team.GetTeamAlertRoutingResponse
+import net.crossly.models.team.GetTeamMemberGovernanceResponse
+import net.crossly.models.team.GetTeamMemberResponse
 import net.crossly.models.team.GetTeamResponse
+import net.crossly.models.team.GetTeamRoleResponse
+import net.crossly.models.team.GetTeamSecurityResponse
+import net.crossly.models.team.ListTeamInvitesResponse
+import net.crossly.models.team.ListTeamMembersResponse
+import net.crossly.models.team.ListTeamRolesResponse
+import net.crossly.models.team.ListTeamStoresResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.common.TeamMemberStoreResponse
+import net.crossly.models.common.TokenObject
+import net.crossly.models.team.UpdateTeamAlertRoutingRequest
+import net.crossly.models.team.UpdateTeamAlertRoutingResponse
+import net.crossly.models.team.UpdateTeamMemberGovernanceRequest
+import net.crossly.models.team.UpdateTeamMemberStoreRequest
+import net.crossly.models.team.UpdateTeamRequest
+import net.crossly.models.team.UpdateTeamRoleRequest
+import net.crossly.models.team.UpdateTeamSecurityRequest
 
 import com.squareup.moshi.Json
 
@@ -56,6 +84,7 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Accept a team invitation by the raw token from its link.
     * 
+    * @param tokenObject  
     * @return CreateTeamAcceptResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -65,8 +94,8 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTeamAccept() : CreateTeamAcceptResponse {
-        val localVarResponse = createTeamAcceptWithHttpInfo()
+    fun createTeamAccept(tokenObject: TokenObject) : CreateTeamAcceptResponse {
+        val localVarResponse = createTeamAcceptWithHttpInfo(tokenObject = tokenObject)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTeamAcceptResponse
@@ -86,16 +115,17 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Accept a team invitation by the raw token from its link.
     * 
+    * @param tokenObject  
     * @return ApiResponse<CreateTeamAcceptResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTeamAcceptWithHttpInfo() : ApiResponse<CreateTeamAcceptResponse?> {
-        val localVariableConfig = createTeamAcceptRequestConfig()
+    fun createTeamAcceptWithHttpInfo(tokenObject: TokenObject) : ApiResponse<CreateTeamAcceptResponse?> {
+        val localVariableConfig = createTeamAcceptRequestConfig(tokenObject = tokenObject)
 
-        return request<Unit, CreateTeamAcceptResponse>(
+        return request<TokenObject, CreateTeamAcceptResponse>(
             localVariableConfig
         )
     }
@@ -103,12 +133,14 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createTeamAccept
     *
+    * @param tokenObject  
     * @return RequestConfig
     */
-    fun createTeamAcceptRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTeamAcceptRequestConfig(tokenObject: TokenObject) : RequestConfig<TokenObject> {
+        val localVariableBody = tokenObject
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -121,8 +153,9 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Issue a team invitation; returns the one-time accept URL (nothing is emailed).
+    * Invite someone to one or more stores, each with its permissions; returns the one-time accept URL.
     * 
+    * @param createTeamInviteRequest  
     * @return CreateTeamInviteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -132,8 +165,8 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTeamInvite() : CreateTeamInviteResponse {
-        val localVarResponse = createTeamInviteWithHttpInfo()
+    fun createTeamInvite(createTeamInviteRequest: CreateTeamInviteRequest) : CreateTeamInviteResponse {
+        val localVarResponse = createTeamInviteWithHttpInfo(createTeamInviteRequest = createTeamInviteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTeamInviteResponse
@@ -151,18 +184,19 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Issue a team invitation; returns the one-time accept URL (nothing is emailed).
+    * Invite someone to one or more stores, each with its permissions; returns the one-time accept URL.
     * 
+    * @param createTeamInviteRequest  
     * @return ApiResponse<CreateTeamInviteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTeamInviteWithHttpInfo() : ApiResponse<CreateTeamInviteResponse?> {
-        val localVariableConfig = createTeamInviteRequestConfig()
+    fun createTeamInviteWithHttpInfo(createTeamInviteRequest: CreateTeamInviteRequest) : ApiResponse<CreateTeamInviteResponse?> {
+        val localVariableConfig = createTeamInviteRequestConfig(createTeamInviteRequest = createTeamInviteRequest)
 
-        return request<Unit, CreateTeamInviteResponse>(
+        return request<CreateTeamInviteRequest, CreateTeamInviteResponse>(
             localVariableConfig
         )
     }
@@ -170,12 +204,85 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createTeamInvite
     *
+    * @param createTeamInviteRequest  
     * @return RequestConfig
     */
-    fun createTeamInviteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createTeamInviteRequestConfig(createTeamInviteRequest: CreateTeamInviteRequest) : RequestConfig<CreateTeamInviteRequest> {
+        val localVariableBody = createTeamInviteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/team/invites",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Issue a team invitation; returns the one-time accept URL (nothing is emailed).
+    * 
+    * @param createTeamInvite2Request  
+    * @return CreateTeamInvite2Response
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createTeamInvite2(createTeamInvite2Request: CreateTeamInvite2Request) : CreateTeamInvite2Response {
+        val localVarResponse = createTeamInvite2WithHttpInfo(createTeamInvite2Request = createTeamInvite2Request)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTeamInvite2Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Issue a team invitation; returns the one-time accept URL (nothing is emailed).
+    * 
+    * @param createTeamInvite2Request  
+    * @return ApiResponse<CreateTeamInvite2Response?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createTeamInvite2WithHttpInfo(createTeamInvite2Request: CreateTeamInvite2Request) : ApiResponse<CreateTeamInvite2Response?> {
+        val localVariableConfig = createTeamInvite2RequestConfig(createTeamInvite2Request = createTeamInvite2Request)
+
+        return request<CreateTeamInvite2Request, CreateTeamInvite2Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createTeamInvite2
+    *
+    * @param createTeamInvite2Request  
+    * @return RequestConfig
+    */
+    fun createTeamInvite2RequestConfig(createTeamInvite2Request: CreateTeamInvite2Request) : RequestConfig<CreateTeamInvite2Request> {
+        val localVariableBody = createTeamInvite2Request
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -255,8 +362,83 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+    * Add a team member to a store with its permissions.
+    * 
+    * @param id  
+    * @param createTeamMemberStoreRequest  
+    * @return TeamMemberStoreResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createTeamMemberStore(id: kotlin.String, createTeamMemberStoreRequest: CreateTeamMemberStoreRequest) : TeamMemberStoreResponse {
+        val localVarResponse = createTeamMemberStoreWithHttpInfo(id = id, createTeamMemberStoreRequest = createTeamMemberStoreRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TeamMemberStoreResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Add a team member to a store with its permissions.
+    * 
+    * @param id  
+    * @param createTeamMemberStoreRequest  
+    * @return ApiResponse<TeamMemberStoreResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createTeamMemberStoreWithHttpInfo(id: kotlin.String, createTeamMemberStoreRequest: CreateTeamMemberStoreRequest) : ApiResponse<TeamMemberStoreResponse?> {
+        val localVariableConfig = createTeamMemberStoreRequestConfig(id = id, createTeamMemberStoreRequest = createTeamMemberStoreRequest)
+
+        return request<CreateTeamMemberStoreRequest, TeamMemberStoreResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createTeamMemberStore
+    *
+    * @param id  
+    * @param createTeamMemberStoreRequest  
+    * @return RequestConfig
+    */
+    fun createTeamMemberStoreRequestConfig(id: kotlin.String, createTeamMemberStoreRequest: CreateTeamMemberStoreRequest) : RequestConfig<CreateTeamMemberStoreRequest> {
+        val localVariableBody = createTeamMemberStoreRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/team/members/{id}/stores".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Revoke a pending invite OR an active team member.
     * 
+    * @param createTeamRevokeRequest  
     * @return CreateTeamRevokeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -266,8 +448,8 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createTeamRevoke() : CreateTeamRevokeResponse {
-        val localVarResponse = createTeamRevokeWithHttpInfo()
+    fun createTeamRevoke(createTeamRevokeRequest: CreateTeamRevokeRequest) : CreateTeamRevokeResponse {
+        val localVarResponse = createTeamRevokeWithHttpInfo(createTeamRevokeRequest = createTeamRevokeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTeamRevokeResponse
@@ -287,16 +469,17 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Revoke a pending invite OR an active team member.
     * 
+    * @param createTeamRevokeRequest  
     * @return ApiResponse<CreateTeamRevokeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createTeamRevokeWithHttpInfo() : ApiResponse<CreateTeamRevokeResponse?> {
-        val localVariableConfig = createTeamRevokeRequestConfig()
+    fun createTeamRevokeWithHttpInfo(createTeamRevokeRequest: CreateTeamRevokeRequest) : ApiResponse<CreateTeamRevokeResponse?> {
+        val localVariableConfig = createTeamRevokeRequestConfig(createTeamRevokeRequest = createTeamRevokeRequest)
 
-        return request<Unit, CreateTeamRevokeResponse>(
+        return request<CreateTeamRevokeRequest, CreateTeamRevokeResponse>(
             localVariableConfig
         )
     }
@@ -304,17 +487,300 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createTeamRevoke
     *
+    * @param createTeamRevokeRequest  
     * @return RequestConfig
     */
-    fun createTeamRevokeRequestConfig() : RequestConfig<Unit> {
+    fun createTeamRevokeRequestConfig(createTeamRevokeRequest: CreateTeamRevokeRequest) : RequestConfig<CreateTeamRevokeRequest> {
+        val localVariableBody = createTeamRevokeRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/team/revoke",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Save a custom team role: a name and the store permissions it holds.
+    * 
+    * @param createTeamRoleRequest  
+    * @return CreateTeamRoleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createTeamRole(createTeamRoleRequest: CreateTeamRoleRequest) : CreateTeamRoleResponse {
+        val localVarResponse = createTeamRoleWithHttpInfo(createTeamRoleRequest = createTeamRoleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTeamRoleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Save a custom team role: a name and the store permissions it holds.
+    * 
+    * @param createTeamRoleRequest  
+    * @return ApiResponse<CreateTeamRoleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createTeamRoleWithHttpInfo(createTeamRoleRequest: CreateTeamRoleRequest) : ApiResponse<CreateTeamRoleResponse?> {
+        val localVariableConfig = createTeamRoleRequestConfig(createTeamRoleRequest = createTeamRoleRequest)
+
+        return request<CreateTeamRoleRequest, CreateTeamRoleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createTeamRole
+    *
+    * @param createTeamRoleRequest  
+    * @return RequestConfig
+    */
+    fun createTeamRoleRequestConfig(createTeamRoleRequest: CreateTeamRoleRequest) : RequestConfig<CreateTeamRoleRequest> {
+        val localVariableBody = createTeamRoleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/team/roles",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Remove a team member from one store (their other stores stay).
+    * 
+    * @param id  
+    * @param store  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteTeamMemberStore(id: kotlin.String, store: kotlin.String) : DeleteLiveClipResponse {
+        val localVarResponse = deleteTeamMemberStoreWithHttpInfo(id = id, store = store)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Remove a team member from one store (their other stores stay).
+    * 
+    * @param id  
+    * @param store  
+    * @return ApiResponse<DeleteLiveClipResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteTeamMemberStoreWithHttpInfo(id: kotlin.String, store: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = deleteTeamMemberStoreRequestConfig(id = id, store = store)
+
+        return request<Unit, DeleteLiveClipResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteTeamMemberStore
+    *
+    * @param id  
+    * @param store  
+    * @return RequestConfig
+    */
+    fun deleteTeamMemberStoreRequestConfig(id: kotlin.String, store: kotlin.String) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
-            method = RequestMethod.POST,
-            path = "/v1/team/revoke",
+            method = RequestMethod.DELETE,
+            path = "/v1/team/members/{id}/stores/{store}".replace("{"+"id"+"}", "$id").replace("{"+"store"+"}", "$store"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Delete a saved team role; grants following it keep what they hold, as custom grants.
+    * 
+    * @param id  
+    * @return DeleteTeamRoleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteTeamRole(id: kotlin.String) : DeleteTeamRoleResponse {
+        val localVarResponse = deleteTeamRoleWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteTeamRoleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Delete a saved team role; grants following it keep what they hold, as custom grants.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteTeamRoleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteTeamRoleWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteTeamRoleResponse?> {
+        val localVariableConfig = deleteTeamRoleRequestConfig(id = id)
+
+        return request<Unit, DeleteTeamRoleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteTeamRole
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteTeamRoleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/team/roles/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The teammates work can be assigned to (active seats; isMe marks yours).
+    * 
+    * @return GetAssigneeResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAssignee() : GetAssigneeResponse {
+        val localVarResponse = getAssigneeWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAssigneeResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The teammates work can be assigned to (active seats; isMe marks yours).
+    * 
+    * @return ApiResponse<GetAssigneeResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAssigneeWithHttpInfo() : ApiResponse<GetAssigneeResponse?> {
+        val localVariableConfig = getAssigneeRequestConfig()
+
+        return request<Unit, GetAssigneeResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAssignee
+    *
+    * @return RequestConfig
+    */
+    fun getAssigneeRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/assignees",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -389,9 +855,865 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
+    * Who gets each alert group of a store: the owner, routed teammates, and the teammates&#39; channels.
+    * 
+    * @param storefrontId  (optional)
+    * @return GetTeamAlertRoutingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getTeamAlertRouting(storefrontId: kotlin.String? = null) : GetTeamAlertRoutingResponse {
+        val localVarResponse = getTeamAlertRoutingWithHttpInfo(storefrontId = storefrontId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetTeamAlertRoutingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Who gets each alert group of a store: the owner, routed teammates, and the teammates&#39; channels.
+    * 
+    * @param storefrontId  (optional)
+    * @return ApiResponse<GetTeamAlertRoutingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getTeamAlertRoutingWithHttpInfo(storefrontId: kotlin.String? = null) : ApiResponse<GetTeamAlertRoutingResponse?> {
+        val localVariableConfig = getTeamAlertRoutingRequestConfig(storefrontId = storefrontId)
+
+        return request<Unit, GetTeamAlertRoutingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getTeamAlertRouting
+    *
+    * @param storefrontId  (optional)
+    * @return RequestConfig
+    */
+    fun getTeamAlertRoutingRequestConfig(storefrontId: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (storefrontId != null) {
+                    put("storefrontId", listOf(storefrontId.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/team/alert-routing",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One team member: added, last active and the stores they staff.
+    * 
+    * @param id  
+    * @return GetTeamMemberResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getTeamMember(id: kotlin.String) : GetTeamMemberResponse {
+        val localVarResponse = getTeamMemberWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetTeamMemberResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One team member: added, last active and the stores they staff.
+    * 
+    * @param id  
+    * @return ApiResponse<GetTeamMemberResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getTeamMemberWithHttpInfo(id: kotlin.String) : ApiResponse<GetTeamMemberResponse?> {
+        val localVariableConfig = getTeamMemberRequestConfig(id = id)
+
+        return request<Unit, GetTeamMemberResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getTeamMember
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getTeamMemberRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/team/members/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A teammate&#39;s access window (end date) and working hours.
+    * 
+    * @param id  
+    * @return GetTeamMemberGovernanceResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getTeamMemberGovernance(id: kotlin.String) : GetTeamMemberGovernanceResponse {
+        val localVarResponse = getTeamMemberGovernanceWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetTeamMemberGovernanceResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A teammate&#39;s access window (end date) and working hours.
+    * 
+    * @param id  
+    * @return ApiResponse<GetTeamMemberGovernanceResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getTeamMemberGovernanceWithHttpInfo(id: kotlin.String) : ApiResponse<GetTeamMemberGovernanceResponse?> {
+        val localVariableConfig = getTeamMemberGovernanceRequestConfig(id = id)
+
+        return request<Unit, GetTeamMemberGovernanceResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getTeamMemberGovernance
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getTeamMemberGovernanceRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/team/members/{id}/governance".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A member&#39;s permissions and limits in one store (&#x60;all&#x60; &#x3D; all current and future stores).
+    * 
+    * @param id  
+    * @param store  
+    * @return TeamMemberStoreResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getTeamMemberStore(id: kotlin.String, store: kotlin.String) : TeamMemberStoreResponse {
+        val localVarResponse = getTeamMemberStoreWithHttpInfo(id = id, store = store)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TeamMemberStoreResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A member&#39;s permissions and limits in one store (&#x60;all&#x60; &#x3D; all current and future stores).
+    * 
+    * @param id  
+    * @param store  
+    * @return ApiResponse<TeamMemberStoreResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getTeamMemberStoreWithHttpInfo(id: kotlin.String, store: kotlin.String) : ApiResponse<TeamMemberStoreResponse?> {
+        val localVariableConfig = getTeamMemberStoreRequestConfig(id = id, store = store)
+
+        return request<Unit, TeamMemberStoreResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getTeamMemberStore
+    *
+    * @param id  
+    * @param store  
+    * @return RequestConfig
+    */
+    fun getTeamMemberStoreRequestConfig(id: kotlin.String, store: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/team/members/{id}/stores/{store}".replace("{"+"id"+"}", "$id").replace("{"+"store"+"}", "$store"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One saved team role with the store grants following it.
+    * 
+    * @param id  
+    * @return GetTeamRoleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getTeamRole(id: kotlin.String) : GetTeamRoleResponse {
+        val localVarResponse = getTeamRoleWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetTeamRoleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One saved team role with the store grants following it.
+    * 
+    * @param id  
+    * @return ApiResponse<GetTeamRoleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getTeamRoleWithHttpInfo(id: kotlin.String) : ApiResponse<GetTeamRoleResponse?> {
+        val localVariableConfig = getTeamRoleRequestConfig(id = id)
+
+        return request<Unit, GetTeamRoleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getTeamRole
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getTeamRoleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/team/roles/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The team&#39;s two-step sign-in rule, with which teammates have a second factor.
+    * 
+    * @return GetTeamSecurityResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getTeamSecurity() : GetTeamSecurityResponse {
+        val localVarResponse = getTeamSecurityWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetTeamSecurityResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The team&#39;s two-step sign-in rule, with which teammates have a second factor.
+    * 
+    * @return ApiResponse<GetTeamSecurityResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getTeamSecurityWithHttpInfo() : ApiResponse<GetTeamSecurityResponse?> {
+        val localVariableConfig = getTeamSecurityRequestConfig()
+
+        return request<Unit, GetTeamSecurityResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getTeamSecurity
+    *
+    * @return RequestConfig
+    */
+    fun getTeamSecurityRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/team/security",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listTeamInvites(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "expired") EXPIRED("expired"),
+         @Json(name = "pending") PENDING("pending"),
+         @Json(name = "accepted") ACCEPTED("accepted"),
+         @Json(name = "revoked") REVOKED("revoked"),
+         ;
+     }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class Sort_listTeamInvites(val value: kotlin.String) {
+         @Json(name = "email") EMAIL("email"),
+         @Json(name = "expires") EXPIRES("expires"),
+         @Json(name = "newest") NEWEST("newest"),
+         @Json(name = "oldest") OLDEST("oldest"),
+         ;
+     }
+
+    /**
+    * List team invitations with the stores each adds the person to.
+    * 
+    * @param store  (optional)
+    * @param status  (optional)
+    * @param sort  (optional)
+    * @param q  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ListTeamInvitesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listTeamInvites(store: kotlin.String? = null, status: Status_listTeamInvites? = null, sort: Sort_listTeamInvites? = null, q: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListTeamInvitesResponse {
+        val localVarResponse = listTeamInvitesWithHttpInfo(store = store, status = status, sort = sort, q = q, page = page, pageSize = pageSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListTeamInvitesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List team invitations with the stores each adds the person to.
+    * 
+    * @param store  (optional)
+    * @param status  (optional)
+    * @param sort  (optional)
+    * @param q  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ApiResponse<ListTeamInvitesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listTeamInvitesWithHttpInfo(store: kotlin.String? = null, status: Status_listTeamInvites? = null, sort: Sort_listTeamInvites? = null, q: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListTeamInvitesResponse?> {
+        val localVariableConfig = listTeamInvitesRequestConfig(store = store, status = status, sort = sort, q = q, page = page, pageSize = pageSize)
+
+        return request<Unit, ListTeamInvitesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listTeamInvites
+    *
+    * @param store  (optional)
+    * @param status  (optional)
+    * @param sort  (optional)
+    * @param q  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return RequestConfig
+    */
+    fun listTeamInvitesRequestConfig(store: kotlin.String? = null, status: Status_listTeamInvites? = null, sort: Sort_listTeamInvites? = null, q: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (store != null) {
+                    put("store", listOf(store.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/team/invites",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter status
+     */
+     enum class Status_listTeamMembers(val value: kotlin.String) {
+         @Json(name = "active") ACTIVE("active"),
+         @Json(name = "no_stores") NO_STORES("no_stores"),
+         ;
+     }
+
+    /**
+     * enum for parameter lastActive
+     */
+     enum class LastActive_listTeamMembers(val value: kotlin.String) {
+         @Json(name = "never") NEVER("never"),
+         @Json(name = "7d") _7D("7d"),
+         @Json(name = "30d") _30D("30d"),
+         @Json(name = "90d") _90D("90d"),
+         @Json(name = "over_90d") OVER_90D("over_90d"),
+         ;
+     }
+
+    /**
+     * enum for parameter sort
+     */
+     enum class Sort_listTeamMembers(val value: kotlin.String) {
+         @Json(name = "name") NAME("name"),
+         @Json(name = "added") ADDED("added"),
+         @Json(name = "last_active") LAST_ACTIVE("last_active"),
+         ;
+     }
+
+    /**
+    * List team members with the stores each staffs (search, store, preset, permission, status, last active).
+    * 
+    * @param store A store id, or &#39;all&#39; (members holding the all-stores entry). (optional)
+    * @param role A preset id (viewer…admin), &#39;custom&#39;, the account role &#39;account_admin&#39;, or &#x60;role:&lt;id&gt;&#x60; (a saved team role&#39;s followers). (optional)
+    * @param permission  (optional)
+    * @param status active &#x3D; reaches at least one store; no_stores &#x3D; a seat with no store yet. (optional)
+    * @param lastActive  (optional)
+    * @param sort  (optional)
+    * @param q  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ListTeamMembersResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listTeamMembers(store: kotlin.String? = null, role: kotlin.String? = null, permission: kotlin.String? = null, status: Status_listTeamMembers? = null, lastActive: LastActive_listTeamMembers? = null, sort: Sort_listTeamMembers? = null, q: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListTeamMembersResponse {
+        val localVarResponse = listTeamMembersWithHttpInfo(store = store, role = role, permission = permission, status = status, lastActive = lastActive, sort = sort, q = q, page = page, pageSize = pageSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListTeamMembersResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List team members with the stores each staffs (search, store, preset, permission, status, last active).
+    * 
+    * @param store A store id, or &#39;all&#39; (members holding the all-stores entry). (optional)
+    * @param role A preset id (viewer…admin), &#39;custom&#39;, the account role &#39;account_admin&#39;, or &#x60;role:&lt;id&gt;&#x60; (a saved team role&#39;s followers). (optional)
+    * @param permission  (optional)
+    * @param status active &#x3D; reaches at least one store; no_stores &#x3D; a seat with no store yet. (optional)
+    * @param lastActive  (optional)
+    * @param sort  (optional)
+    * @param q  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ApiResponse<ListTeamMembersResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listTeamMembersWithHttpInfo(store: kotlin.String? = null, role: kotlin.String? = null, permission: kotlin.String? = null, status: Status_listTeamMembers? = null, lastActive: LastActive_listTeamMembers? = null, sort: Sort_listTeamMembers? = null, q: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListTeamMembersResponse?> {
+        val localVariableConfig = listTeamMembersRequestConfig(store = store, role = role, permission = permission, status = status, lastActive = lastActive, sort = sort, q = q, page = page, pageSize = pageSize)
+
+        return request<Unit, ListTeamMembersResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listTeamMembers
+    *
+    * @param store A store id, or &#39;all&#39; (members holding the all-stores entry). (optional)
+    * @param role A preset id (viewer…admin), &#39;custom&#39;, the account role &#39;account_admin&#39;, or &#x60;role:&lt;id&gt;&#x60; (a saved team role&#39;s followers). (optional)
+    * @param permission  (optional)
+    * @param status active &#x3D; reaches at least one store; no_stores &#x3D; a seat with no store yet. (optional)
+    * @param lastActive  (optional)
+    * @param sort  (optional)
+    * @param q  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return RequestConfig
+    */
+    fun listTeamMembersRequestConfig(store: kotlin.String? = null, role: kotlin.String? = null, permission: kotlin.String? = null, status: Status_listTeamMembers? = null, lastActive: LastActive_listTeamMembers? = null, sort: Sort_listTeamMembers? = null, q: kotlin.String? = null, page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (store != null) {
+                    put("store", listOf(store.toString()))
+                }
+                if (role != null) {
+                    put("role", listOf(role.toString()))
+                }
+                if (permission != null) {
+                    put("permission", listOf(permission.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (lastActive != null) {
+                    put("lastActive", listOf(lastActive.toString()))
+                }
+                if (sort != null) {
+                    put("sort", listOf(sort.toString()))
+                }
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/team/members",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List the saved custom team roles, each with how many store grants follow it.
+    * 
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ListTeamRolesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listTeamRoles(page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ListTeamRolesResponse {
+        val localVarResponse = listTeamRolesWithHttpInfo(page = page, pageSize = pageSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListTeamRolesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List the saved custom team roles, each with how many store grants follow it.
+    * 
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ApiResponse<ListTeamRolesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listTeamRolesWithHttpInfo(page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : ApiResponse<ListTeamRolesResponse?> {
+        val localVariableConfig = listTeamRolesRequestConfig(page = page, pageSize = pageSize)
+
+        return request<Unit, ListTeamRolesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listTeamRoles
+    *
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return RequestConfig
+    */
+    fun listTeamRolesRequestConfig(page: java.math.BigDecimal? = null, pageSize: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/team/roles",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The stores whose team you may see, invite to and manage.
+    * 
+    * @return ListTeamStoresResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listTeamStores() : ListTeamStoresResponse {
+        val localVarResponse = listTeamStoresWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListTeamStoresResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The stores whose team you may see, invite to and manage.
+    * 
+    * @return ApiResponse<ListTeamStoresResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listTeamStoresWithHttpInfo() : ApiResponse<ListTeamStoresResponse?> {
+        val localVariableConfig = listTeamStoresRequestConfig()
+
+        return request<Unit, ListTeamStoresResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listTeamStores
+    *
+    * @return RequestConfig
+    */
+    fun listTeamStoresRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/team/stores",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Update a team member&#39;s scopes (owner only).
     * 
     * @param memberId  
+    * @param updateTeamRequest  
     * @return OkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -401,8 +1723,8 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateTeam(memberId: java.util.UUID) : OkResponse {
-        val localVarResponse = updateTeamWithHttpInfo(memberId = memberId)
+    fun updateTeam(memberId: java.util.UUID, updateTeamRequest: UpdateTeamRequest) : OkResponse {
+        val localVarResponse = updateTeamWithHttpInfo(memberId = memberId, updateTeamRequest = updateTeamRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
@@ -423,16 +1745,17 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Update a team member&#39;s scopes (owner only).
     * 
     * @param memberId  
+    * @param updateTeamRequest  
     * @return ApiResponse<OkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateTeamWithHttpInfo(memberId: java.util.UUID) : ApiResponse<OkResponse?> {
-        val localVariableConfig = updateTeamRequestConfig(memberId = memberId)
+    fun updateTeamWithHttpInfo(memberId: java.util.UUID, updateTeamRequest: UpdateTeamRequest) : ApiResponse<OkResponse?> {
+        val localVariableConfig = updateTeamRequestConfig(memberId = memberId, updateTeamRequest = updateTeamRequest)
 
-        return request<Unit, OkResponse>(
+        return request<UpdateTeamRequest, OkResponse>(
             localVariableConfig
         )
     }
@@ -441,17 +1764,386 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation updateTeam
     *
     * @param memberId  
+    * @param updateTeamRequest  
     * @return RequestConfig
     */
-    fun updateTeamRequestConfig(memberId: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateTeamRequestConfig(memberId: java.util.UUID, updateTeamRequest: UpdateTeamRequest) : RequestConfig<UpdateTeamRequest> {
+        val localVariableBody = updateTeamRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.PATCH,
             path = "/v1/team/{memberId}".replace("{"+"memberId"+"}", "$memberId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set who gets one alert group&#39;s alerts in a store (teammates, the owner, channels).
+    * 
+    * @param updateTeamAlertRoutingRequest  
+    * @return UpdateTeamAlertRoutingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateTeamAlertRouting(updateTeamAlertRoutingRequest: UpdateTeamAlertRoutingRequest) : UpdateTeamAlertRoutingResponse {
+        val localVarResponse = updateTeamAlertRoutingWithHttpInfo(updateTeamAlertRoutingRequest = updateTeamAlertRoutingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateTeamAlertRoutingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set who gets one alert group&#39;s alerts in a store (teammates, the owner, channels).
+    * 
+    * @param updateTeamAlertRoutingRequest  
+    * @return ApiResponse<UpdateTeamAlertRoutingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateTeamAlertRoutingWithHttpInfo(updateTeamAlertRoutingRequest: UpdateTeamAlertRoutingRequest) : ApiResponse<UpdateTeamAlertRoutingResponse?> {
+        val localVariableConfig = updateTeamAlertRoutingRequestConfig(updateTeamAlertRoutingRequest = updateTeamAlertRoutingRequest)
+
+        return request<UpdateTeamAlertRoutingRequest, UpdateTeamAlertRoutingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateTeamAlertRouting
+    *
+    * @param updateTeamAlertRoutingRequest  
+    * @return RequestConfig
+    */
+    fun updateTeamAlertRoutingRequestConfig(updateTeamAlertRoutingRequest: UpdateTeamAlertRoutingRequest) : RequestConfig<UpdateTeamAlertRoutingRequest> {
+        val localVariableBody = updateTeamAlertRoutingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/team/alert-routing",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set or clear a teammate&#39;s access window (end date) and working hours.
+    * 
+    * @param id  
+    * @param updateTeamMemberGovernanceRequest  
+    * @return GetTeamMemberGovernanceResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateTeamMemberGovernance(id: kotlin.String, updateTeamMemberGovernanceRequest: UpdateTeamMemberGovernanceRequest) : GetTeamMemberGovernanceResponse {
+        val localVarResponse = updateTeamMemberGovernanceWithHttpInfo(id = id, updateTeamMemberGovernanceRequest = updateTeamMemberGovernanceRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetTeamMemberGovernanceResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set or clear a teammate&#39;s access window (end date) and working hours.
+    * 
+    * @param id  
+    * @param updateTeamMemberGovernanceRequest  
+    * @return ApiResponse<GetTeamMemberGovernanceResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateTeamMemberGovernanceWithHttpInfo(id: kotlin.String, updateTeamMemberGovernanceRequest: UpdateTeamMemberGovernanceRequest) : ApiResponse<GetTeamMemberGovernanceResponse?> {
+        val localVariableConfig = updateTeamMemberGovernanceRequestConfig(id = id, updateTeamMemberGovernanceRequest = updateTeamMemberGovernanceRequest)
+
+        return request<UpdateTeamMemberGovernanceRequest, GetTeamMemberGovernanceResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateTeamMemberGovernance
+    *
+    * @param id  
+    * @param updateTeamMemberGovernanceRequest  
+    * @return RequestConfig
+    */
+    fun updateTeamMemberGovernanceRequestConfig(id: kotlin.String, updateTeamMemberGovernanceRequest: UpdateTeamMemberGovernanceRequest) : RequestConfig<UpdateTeamMemberGovernanceRequest> {
+        val localVariableBody = updateTeamMemberGovernanceRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/team/members/{id}/governance".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set a member&#39;s permissions and limits in one store.
+    * 
+    * @param id  
+    * @param store  
+    * @param updateTeamMemberStoreRequest  
+    * @return TeamMemberStoreResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateTeamMemberStore(id: kotlin.String, store: kotlin.String, updateTeamMemberStoreRequest: UpdateTeamMemberStoreRequest) : TeamMemberStoreResponse {
+        val localVarResponse = updateTeamMemberStoreWithHttpInfo(id = id, store = store, updateTeamMemberStoreRequest = updateTeamMemberStoreRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TeamMemberStoreResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set a member&#39;s permissions and limits in one store.
+    * 
+    * @param id  
+    * @param store  
+    * @param updateTeamMemberStoreRequest  
+    * @return ApiResponse<TeamMemberStoreResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateTeamMemberStoreWithHttpInfo(id: kotlin.String, store: kotlin.String, updateTeamMemberStoreRequest: UpdateTeamMemberStoreRequest) : ApiResponse<TeamMemberStoreResponse?> {
+        val localVariableConfig = updateTeamMemberStoreRequestConfig(id = id, store = store, updateTeamMemberStoreRequest = updateTeamMemberStoreRequest)
+
+        return request<UpdateTeamMemberStoreRequest, TeamMemberStoreResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateTeamMemberStore
+    *
+    * @param id  
+    * @param store  
+    * @param updateTeamMemberStoreRequest  
+    * @return RequestConfig
+    */
+    fun updateTeamMemberStoreRequestConfig(id: kotlin.String, store: kotlin.String, updateTeamMemberStoreRequest: UpdateTeamMemberStoreRequest) : RequestConfig<UpdateTeamMemberStoreRequest> {
+        val localVariableBody = updateTeamMemberStoreRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/team/members/{id}/stores/{store}".replace("{"+"id"+"}", "$id").replace("{"+"store"+"}", "$store"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change a saved team role; a permission change reaches every store grant following it.
+    * 
+    * @param id  
+    * @param updateTeamRoleRequest  
+    * @return CreateTeamRoleResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateTeamRole(id: kotlin.String, updateTeamRoleRequest: UpdateTeamRoleRequest) : CreateTeamRoleResponse {
+        val localVarResponse = updateTeamRoleWithHttpInfo(id = id, updateTeamRoleRequest = updateTeamRoleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateTeamRoleResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change a saved team role; a permission change reaches every store grant following it.
+    * 
+    * @param id  
+    * @param updateTeamRoleRequest  
+    * @return ApiResponse<CreateTeamRoleResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateTeamRoleWithHttpInfo(id: kotlin.String, updateTeamRoleRequest: UpdateTeamRoleRequest) : ApiResponse<CreateTeamRoleResponse?> {
+        val localVariableConfig = updateTeamRoleRequestConfig(id = id, updateTeamRoleRequest = updateTeamRoleRequest)
+
+        return request<UpdateTeamRoleRequest, CreateTeamRoleResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateTeamRole
+    *
+    * @param id  
+    * @param updateTeamRoleRequest  
+    * @return RequestConfig
+    */
+    fun updateTeamRoleRequestConfig(id: kotlin.String, updateTeamRoleRequest: UpdateTeamRoleRequest) : RequestConfig<UpdateTeamRoleRequest> {
+        val localVariableBody = updateTeamRoleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/team/roles/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Require (or stop requiring) two-step sign-in of every teammate.
+    * 
+    * @param updateTeamSecurityRequest  
+    * @return GetTeamSecurityResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateTeamSecurity(updateTeamSecurityRequest: UpdateTeamSecurityRequest) : GetTeamSecurityResponse {
+        val localVarResponse = updateTeamSecurityWithHttpInfo(updateTeamSecurityRequest = updateTeamSecurityRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetTeamSecurityResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Require (or stop requiring) two-step sign-in of every teammate.
+    * 
+    * @param updateTeamSecurityRequest  
+    * @return ApiResponse<GetTeamSecurityResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateTeamSecurityWithHttpInfo(updateTeamSecurityRequest: UpdateTeamSecurityRequest) : ApiResponse<GetTeamSecurityResponse?> {
+        val localVariableConfig = updateTeamSecurityRequestConfig(updateTeamSecurityRequest = updateTeamSecurityRequest)
+
+        return request<UpdateTeamSecurityRequest, GetTeamSecurityResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateTeamSecurity
+    *
+    * @param updateTeamSecurityRequest  
+    * @return RequestConfig
+    */
+    fun updateTeamSecurityRequestConfig(updateTeamSecurityRequest: UpdateTeamSecurityRequest) : RequestConfig<UpdateTeamSecurityRequest> {
+        val localVariableBody = updateTeamSecurityRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/team/security",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -42,13 +42,15 @@ import com.squareup.moshi.Json
  * @param arrivalConditionPhotos 
  * @param fulfillmentMethod 
  * @param notes 
+ * @param storefrontId 
  * @param source 
+ * @param assigneeMemberId 
  * @param inventoryItemId 
  * @param listingId 
  * @param platformListingId 
- * @param storefrontId 
  * @param handlingTimeDays 
  * @param platformOrderId 
+ * @param orderNumber 
  * @param reportedByAppId 
  * @param buyerUsername 
  * @param pickupPoint 
@@ -84,6 +86,7 @@ import com.squareup.moshi.Json
  * @param shipByAlertedAt 
  * @param lastStatusCheckAt 
  * @param lastChatCheckAt 
+ * @param lastTrackingCheckAt 
  * @param disputeReason 
  * @param disputePlatformCaseId 
  * @param disputeResolvedAt 
@@ -151,8 +154,14 @@ data class UpdateOrderResponse (
     @Json(name = "notes")
     val notes: kotlin.String? = null,
 
+    @Json(name = "storefrontId")
+    val storefrontId: kotlin.String? = null,
+
     @Json(name = "source")
     val source: kotlin.String? = null,
+
+    @Json(name = "assigneeMemberId")
+    val assigneeMemberId: kotlin.String? = null,
 
     @Json(name = "inventoryItemId")
     val inventoryItemId: kotlin.String? = null,
@@ -163,14 +172,14 @@ data class UpdateOrderResponse (
     @Json(name = "platformListingId")
     val platformListingId: kotlin.String? = null,
 
-    @Json(name = "storefrontId")
-    val storefrontId: kotlin.String? = null,
-
     @Json(name = "handlingTimeDays")
     val handlingTimeDays: java.math.BigDecimal? = null,
 
     @Json(name = "platformOrderId")
     val platformOrderId: kotlin.String? = null,
+
+    @Json(name = "orderNumber")
+    val orderNumber: kotlin.String? = null,
 
     @Json(name = "reportedByAppId")
     val reportedByAppId: kotlin.String? = null,
@@ -276,6 +285,9 @@ data class UpdateOrderResponse (
 
     @Json(name = "lastChatCheckAt")
     val lastChatCheckAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "lastTrackingCheckAt")
+    val lastTrackingCheckAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "disputeReason")
     val disputeReason: kotlin.String? = null,

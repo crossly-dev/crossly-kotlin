@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,9 +22,17 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.device.DeleteDeviceResponse
 import net.crossly.models.common.Error
 import net.crossly.models.connection.GetConnectionHealthResponse
-import net.crossly.models.common.ListDevicesResponse
+import net.crossly.models.device.GetDeviceOverviewResponse
+import net.crossly.models.device.GetDeviceSettingResponse
+import net.crossly.models.device.ListDeviceActivityResponse
+import net.crossly.models.device.ListDevicesResponse
+import net.crossly.models.device.UpdateDeviceRequest
+import net.crossly.models.device.UpdateDeviceResponse
+import net.crossly.models.device.UpdateDeviceSettingRequest
+import net.crossly.models.device.UpdateDeviceSettingResponse
 
 import com.squareup.moshi.Json
 
@@ -50,6 +58,76 @@ class ConnectionsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     }
 
     /**
+    * Unpair a machine. Its access ends at once and any waiting print job is cancelled.
+    * 
+    * @param id  
+    * @return DeleteDeviceResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteDevice(id: kotlin.String) : DeleteDeviceResponse {
+        val localVarResponse = deleteDeviceWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteDeviceResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Unpair a machine. Its access ends at once and any waiting print job is cancelled.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteDeviceResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteDeviceWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteDeviceResponse?> {
+        val localVariableConfig = deleteDeviceRequestConfig(id = id)
+
+        return request<Unit, DeleteDeviceResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteDevice
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteDeviceRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/devices/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Health of each connected marketplace account, with a plain-English diagnosis.
     * One entry per ACCOUNT, not per platform — a healthy slot 1 must not speak for a dead slot 2. States that were never measured are reported as \&quot;unknown\&quot; rather than as failures.
     * @param includeUnconnected  (optional)
@@ -62,7 +140,7 @@ class ConnectionsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getConnectionHealth(includeUnconnected: kotlin.Boolean?) : GetConnectionHealthResponse {
+    fun getConnectionHealth(includeUnconnected: kotlin.Boolean? = null) : GetConnectionHealthResponse {
         val localVarResponse = getConnectionHealthWithHttpInfo(includeUnconnected = includeUnconnected)
 
         return when (localVarResponse.responseType) {
@@ -90,7 +168,7 @@ class ConnectionsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getConnectionHealthWithHttpInfo(includeUnconnected: kotlin.Boolean?) : ApiResponse<GetConnectionHealthResponse?> {
+    fun getConnectionHealthWithHttpInfo(includeUnconnected: kotlin.Boolean? = null) : ApiResponse<GetConnectionHealthResponse?> {
         val localVariableConfig = getConnectionHealthRequestConfig(includeUnconnected = includeUnconnected)
 
         return request<Unit, GetConnectionHealthResponse>(
@@ -104,7 +182,7 @@ class ConnectionsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * @param includeUnconnected  (optional)
     * @return RequestConfig
     */
-    fun getConnectionHealthRequestConfig(includeUnconnected: kotlin.Boolean?) : RequestConfig<Unit> {
+    fun getConnectionHealthRequestConfig(includeUnconnected: kotlin.Boolean? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -118,6 +196,237 @@ class ConnectionsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/connection-health",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Everything Crossly runs on: the browser extension, paired computers, the seller app and print agents.
+    * extension: the newest release, whether a browser is talking to Crossly now, each browser profile with its last heartbeat and build, and the cookie accounts the extension keeps signed in. desktop: the paired computers. phones: the seller-app sign-ins (null when they could not be read) and the phones with alerts on. print: the paired computers that can print.
+    * @return GetDeviceOverviewResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getDeviceOverview() : GetDeviceOverviewResponse {
+        val localVarResponse = getDeviceOverviewWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDeviceOverviewResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Everything Crossly runs on: the browser extension, paired computers, the seller app and print agents.
+    * extension: the newest release, whether a browser is talking to Crossly now, each browser profile with its last heartbeat and build, and the cookie accounts the extension keeps signed in. desktop: the paired computers. phones: the seller-app sign-ins (null when they could not be read) and the phones with alerts on. print: the paired computers that can print.
+    * @return ApiResponse<GetDeviceOverviewResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getDeviceOverviewWithHttpInfo() : ApiResponse<GetDeviceOverviewResponse?> {
+        val localVariableConfig = getDeviceOverviewRequestConfig()
+
+        return request<Unit, GetDeviceOverviewResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getDeviceOverview
+    *
+    * @return RequestConfig
+    */
+    fun getDeviceOverviewRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/devices/overview",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * A paired computer&#39;s own controls: keep-warm accounts, backups, printing defaults.
+    * Also returns what each control may choose from: the connected accounts the computer can keep signed in, its printers, the label sizes it can print, and Crossly’s defaults. A null setting follows the default.
+    * @param id  
+    * @return GetDeviceSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getDeviceSetting(id: kotlin.String) : GetDeviceSettingResponse {
+        val localVarResponse = getDeviceSettingWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDeviceSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A paired computer&#39;s own controls: keep-warm accounts, backups, printing defaults.
+    * Also returns what each control may choose from: the connected accounts the computer can keep signed in, its printers, the label sizes it can print, and Crossly’s defaults. A null setting follows the default.
+    * @param id  
+    * @return ApiResponse<GetDeviceSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getDeviceSettingWithHttpInfo(id: kotlin.String) : ApiResponse<GetDeviceSettingResponse?> {
+        val localVariableConfig = getDeviceSettingRequestConfig(id = id)
+
+        return request<Unit, GetDeviceSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getDeviceSetting
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getDeviceSettingRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/devices/{id}/settings".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter kind
+     */
+     enum class Kind_listDeviceActivity(val value: kotlin.String) {
+         @Json(name = "keep_warm") KEEP_WARM("keep_warm"),
+         @Json(name = "backup") BACKUP("backup"),
+         @Json(name = "print") PRINT("print"),
+         ;
+     }
+
+    /**
+    * What a paired computer did: keep-warm visits, backups and print jobs, newest first.
+    * 
+    * @param id  
+    * @param kind  (optional)
+    * @param limit  (optional)
+    * @return ListDeviceActivityResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listDeviceActivity(id: kotlin.String, kind: Kind_listDeviceActivity? = null, limit: kotlin.Int? = null) : ListDeviceActivityResponse {
+        val localVarResponse = listDeviceActivityWithHttpInfo(id = id, kind = kind, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListDeviceActivityResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * What a paired computer did: keep-warm visits, backups and print jobs, newest first.
+    * 
+    * @param id  
+    * @param kind  (optional)
+    * @param limit  (optional)
+    * @return ApiResponse<ListDeviceActivityResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listDeviceActivityWithHttpInfo(id: kotlin.String, kind: Kind_listDeviceActivity? = null, limit: kotlin.Int? = null) : ApiResponse<ListDeviceActivityResponse?> {
+        val localVariableConfig = listDeviceActivityRequestConfig(id = id, kind = kind, limit = limit)
+
+        return request<Unit, ListDeviceActivityResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listDeviceActivity
+    *
+    * @param id  
+    * @param kind  (optional)
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun listDeviceActivityRequestConfig(id: kotlin.String, kind: Kind_listDeviceActivity? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (kind != null) {
+                    put("kind", listOf(kind.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/devices/{id}/activity".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -185,6 +494,154 @@ class ConnectionsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/devices",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Rename a paired machine.
+    * 
+    * @param id  
+    * @param updateDeviceRequest  
+    * @return UpdateDeviceResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateDevice(id: kotlin.String, updateDeviceRequest: UpdateDeviceRequest) : UpdateDeviceResponse {
+        val localVarResponse = updateDeviceWithHttpInfo(id = id, updateDeviceRequest = updateDeviceRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateDeviceResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Rename a paired machine.
+    * 
+    * @param id  
+    * @param updateDeviceRequest  
+    * @return ApiResponse<UpdateDeviceResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateDeviceWithHttpInfo(id: kotlin.String, updateDeviceRequest: UpdateDeviceRequest) : ApiResponse<UpdateDeviceResponse?> {
+        val localVariableConfig = updateDeviceRequestConfig(id = id, updateDeviceRequest = updateDeviceRequest)
+
+        return request<UpdateDeviceRequest, UpdateDeviceResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateDevice
+    *
+    * @param id  
+    * @param updateDeviceRequest  
+    * @return RequestConfig
+    */
+    fun updateDeviceRequestConfig(id: kotlin.String, updateDeviceRequest: UpdateDeviceRequest) : RequestConfig<UpdateDeviceRequest> {
+        val localVariableBody = updateDeviceRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/devices/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change a paired computer&#39;s controls. Any subset; null resets a field to Crossly&#39;s default.
+    * keepWarmAccountIds: null &#x3D; every eligible connected account, [] &#x3D; none. The computer picks the change up on its next policy refresh (within the hour); print defaults apply to the next job queued.
+    * @param id  
+    * @param updateDeviceSettingRequest  
+    * @return UpdateDeviceSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateDeviceSetting(id: kotlin.String, updateDeviceSettingRequest: UpdateDeviceSettingRequest) : UpdateDeviceSettingResponse {
+        val localVarResponse = updateDeviceSettingWithHttpInfo(id = id, updateDeviceSettingRequest = updateDeviceSettingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateDeviceSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change a paired computer&#39;s controls. Any subset; null resets a field to Crossly&#39;s default.
+    * keepWarmAccountIds: null &#x3D; every eligible connected account, [] &#x3D; none. The computer picks the change up on its next policy refresh (within the hour); print defaults apply to the next job queued.
+    * @param id  
+    * @param updateDeviceSettingRequest  
+    * @return ApiResponse<UpdateDeviceSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateDeviceSettingWithHttpInfo(id: kotlin.String, updateDeviceSettingRequest: UpdateDeviceSettingRequest) : ApiResponse<UpdateDeviceSettingResponse?> {
+        val localVariableConfig = updateDeviceSettingRequestConfig(id = id, updateDeviceSettingRequest = updateDeviceSettingRequest)
+
+        return request<UpdateDeviceSettingRequest, UpdateDeviceSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateDeviceSetting
+    *
+    * @param id  
+    * @param updateDeviceSettingRequest  
+    * @return RequestConfig
+    */
+    fun updateDeviceSettingRequestConfig(id: kotlin.String, updateDeviceSettingRequest: UpdateDeviceSettingRequest) : RequestConfig<UpdateDeviceSettingRequest> {
+        val localVariableBody = updateDeviceSettingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/devices/{id}/settings".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

@@ -24,7 +24,7 @@ Method | HTTP request | Description
 
 <a name="createToolboxAsset"></a>
 # **createToolboxAsset**
-> ToolboxAssetResponse createToolboxAsset()
+> ToolboxAssetResponse createToolboxAsset(createToolboxAssetRequest)
 
 Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then reviewed. Free by default; paid needs Pro and a verified identity.
 
@@ -35,8 +35,9 @@ Publish an asset (place nodes). Scanned (lint, text, credits, uploads) then revi
 //import net.crossly.models.*
 
 val apiInstance = ToolboxApi()
+val createToolboxAssetRequest : CreateToolboxAssetRequest =  // CreateToolboxAssetRequest | 
 try {
-    val result : ToolboxAssetResponse = apiInstance.createToolboxAsset()
+    val result : ToolboxAssetResponse = apiInstance.createToolboxAsset(createToolboxAssetRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ToolboxApi#createToolboxAsset")
@@ -48,7 +49,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createToolboxAssetRequest** | **CreateToolboxAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -62,7 +66,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createToolboxAssetPurchase"></a>
@@ -161,7 +165,7 @@ Configure PersonalAccessToken:
 
 <a name="createToolboxAssetUse"></a>
 # **createToolboxAssetUse**
-> CreateToolboxAssetUseResponse createToolboxAssetUse(assetId)
+> CreateToolboxAssetUseResponse createToolboxAssetUse(assetId, createToolboxAssetUseRequest)
 
 Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:true also inserts them into the place&#39;s live session. Paid assets need the experience owner&#39;s licence.
 
@@ -173,8 +177,9 @@ Get the asset&#39;s nodes stamped with its id for a place you can edit; insert:t
 
 val apiInstance = ToolboxApi()
 val assetId : kotlin.String = assetId_example // kotlin.String | 
+val createToolboxAssetUseRequest : CreateToolboxAssetUseRequest =  // CreateToolboxAssetUseRequest | 
 try {
-    val result : CreateToolboxAssetUseResponse = apiInstance.createToolboxAssetUse(assetId)
+    val result : CreateToolboxAssetUseResponse = apiInstance.createToolboxAssetUse(assetId, createToolboxAssetUseRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ToolboxApi#createToolboxAssetUse")
@@ -190,6 +195,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **kotlin.String**|  |
+ **createToolboxAssetUseRequest** | **CreateToolboxAssetUseRequest**|  | [optional]
 
 ### Return type
 
@@ -203,12 +209,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createToolboxAssetVersion"></a>
 # **createToolboxAssetVersion**
-> ToolboxAssetResponse createToolboxAssetVersion(assetId)
+> ToolboxAssetResponse createToolboxAssetVersion(assetId, createToolboxAssetVersionRequest)
 
 A new version (reviewed); the live one keeps serving until it is approved.
 
@@ -220,8 +226,9 @@ A new version (reviewed); the live one keeps serving until it is approved.
 
 val apiInstance = ToolboxApi()
 val assetId : kotlin.String = assetId_example // kotlin.String | 
+val createToolboxAssetVersionRequest : CreateToolboxAssetVersionRequest =  // CreateToolboxAssetVersionRequest | 
 try {
-    val result : ToolboxAssetResponse = apiInstance.createToolboxAssetVersion(assetId)
+    val result : ToolboxAssetResponse = apiInstance.createToolboxAssetVersion(assetId, createToolboxAssetVersionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ToolboxApi#createToolboxAssetVersion")
@@ -237,6 +244,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **kotlin.String**|  |
+ **createToolboxAssetVersionRequest** | **CreateToolboxAssetVersionRequest**|  | [optional]
 
 ### Return type
 
@@ -250,12 +258,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createToolboxPurchaseRefund"></a>
 # **createToolboxPurchaseRefund**
-> CreateWorldMeReceiptRefundResponse createToolboxPurchaseRefund(purchaseId)
+> CreateWorldMeReceiptRefundResponse createToolboxPurchaseRefund(purchaseId, reasonRequest2)
 
 Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
 
@@ -267,8 +275,9 @@ Refund a licence within 14 days while no published version of yours uses the ass
 
 val apiInstance = ToolboxApi()
 val purchaseId : kotlin.String = purchaseId_example // kotlin.String | 
+val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
 try {
-    val result : CreateWorldMeReceiptRefundResponse = apiInstance.createToolboxPurchaseRefund(purchaseId)
+    val result : CreateWorldMeReceiptRefundResponse = apiInstance.createToolboxPurchaseRefund(purchaseId, reasonRequest2)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ToolboxApi#createToolboxPurchaseRefund")
@@ -284,6 +293,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **purchaseId** | **kotlin.String**|  |
+ **reasonRequest2** | **ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -297,7 +307,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteToolboxAssetRatingMine"></a>
@@ -490,7 +500,7 @@ Configure PersonalAccessToken:
 
 <a name="listToolboxAssets"></a>
 # **listToolboxAssets**
-> ListToolboxAssetsResponse listToolboxAssets()
+> ListToolboxAssetsResponse listToolboxAssets(q, kind, price, sort, minRating, cursor, limit)
 
 Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#x60;owned&#x60; says whether you may insert it now.
 
@@ -501,8 +511,15 @@ Search the Toolbox: models, scripts, sounds, images, packages. Free and paid; &#
 //import net.crossly.models.*
 
 val apiInstance = ToolboxApi()
+val q : kotlin.String = q_example // kotlin.String | 
+val kind : kotlin.String = kind_example // kotlin.String | 
+val price : kotlin.String = price_example // kotlin.String | 
+val sort : kotlin.String = sort_example // kotlin.String | 
+val minRating : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val cursor : kotlin.String = cursor_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListToolboxAssetsResponse = apiInstance.listToolboxAssets()
+    val result : ListToolboxAssetsResponse = apiInstance.listToolboxAssets(q, kind, price, sort, minRating, cursor, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ToolboxApi#listToolboxAssets")
@@ -514,7 +531,16 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **kotlin.String**|  | [optional]
+ **kind** | **kotlin.String**|  | [optional] [enum: package, image, model, script, sound, animation, plugin]
+ **price** | **kotlin.String**|  | [optional] [enum: free, all, paid]
+ **sort** | **kotlin.String**|  | [optional] [enum: price, new, top_rated, popular]
+ **minRating** | **java.math.BigDecimal**|  | [optional]
+ **cursor** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -619,7 +645,7 @@ Configure PersonalAccessToken:
 
 <a name="listToolboxSales"></a>
 # **listToolboxSales**
-> ListToolboxSalesResponse listToolboxSales()
+> ListToolboxSalesResponse listToolboxSales(cursor, limit)
 
 Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
 
@@ -630,8 +656,10 @@ Your Toolbox sales: gross, net, your 80% share after refunds. Never who bought.
 //import net.crossly.models.*
 
 val apiInstance = ToolboxApi()
+val cursor : kotlin.String = cursor_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListToolboxSalesResponse = apiInstance.listToolboxSales()
+    val result : ListToolboxSalesResponse = apiInstance.listToolboxSales(cursor, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ToolboxApi#listToolboxSales")
@@ -643,7 +671,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -662,7 +694,7 @@ Configure PersonalAccessToken:
 
 <a name="updateToolboxAsset"></a>
 # **updateToolboxAsset**
-> ToolboxAssetResponse updateToolboxAsset(assetId)
+> ToolboxAssetResponse updateToolboxAsset(assetId, updateToolboxAssetRequest)
 
 Edit name, description, tags, thumbnail or price.
 
@@ -674,8 +706,9 @@ Edit name, description, tags, thumbnail or price.
 
 val apiInstance = ToolboxApi()
 val assetId : kotlin.String = assetId_example // kotlin.String | 
+val updateToolboxAssetRequest : UpdateToolboxAssetRequest =  // UpdateToolboxAssetRequest | 
 try {
-    val result : ToolboxAssetResponse = apiInstance.updateToolboxAsset(assetId)
+    val result : ToolboxAssetResponse = apiInstance.updateToolboxAsset(assetId, updateToolboxAssetRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ToolboxApi#updateToolboxAsset")
@@ -691,6 +724,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **kotlin.String**|  |
+ **updateToolboxAssetRequest** | **UpdateToolboxAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -704,12 +738,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateToolboxAssetRatingMine"></a>
 # **updateToolboxAssetRatingMine**
-> UpdateToolboxAssetRatingMineResponse updateToolboxAssetRatingMine(assetId)
+> UpdateToolboxAssetRatingMineResponse updateToolboxAssetRatingMine(assetId, updateToolboxAssetRatingMineRequest)
 
 Rate an asset you bought or installed: 1–5 stars and an optional review (1000 characters). Not your own.
 
@@ -721,8 +755,9 @@ Rate an asset you bought or installed: 1–5 stars and an optional review (1000 
 
 val apiInstance = ToolboxApi()
 val assetId : kotlin.String = assetId_example // kotlin.String | 
+val updateToolboxAssetRatingMineRequest : UpdateToolboxAssetRatingMineRequest =  // UpdateToolboxAssetRatingMineRequest | 
 try {
-    val result : UpdateToolboxAssetRatingMineResponse = apiInstance.updateToolboxAssetRatingMine(assetId)
+    val result : UpdateToolboxAssetRatingMineResponse = apiInstance.updateToolboxAssetRatingMine(assetId, updateToolboxAssetRatingMineRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ToolboxApi#updateToolboxAssetRatingMine")
@@ -738,6 +773,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **assetId** | **kotlin.String**|  |
+ **updateToolboxAssetRatingMineRequest** | **UpdateToolboxAssetRatingMineRequest**|  | [optional]
 
 ### Return type
 
@@ -751,6 +787,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

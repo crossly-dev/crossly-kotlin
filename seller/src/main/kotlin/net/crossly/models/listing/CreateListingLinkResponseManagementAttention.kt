@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -51,12 +51,12 @@ data class CreateListingLinkResponseManagementAttention (
     /**
      * 
      *
-     * Values: DELIST,UPDATE,RELIST,SUBMIT_TRACKING,REMOVE_TRACKING,CANCEL_ORDER,REFUND_ORDER,MESSAGE_BUYER
+     * Values: RELIST,DELIST,UPDATE,SUBMIT_TRACKING,REMOVE_TRACKING,CANCEL_ORDER,REFUND_ORDER,MESSAGE_BUYER
      */
     enum class Type(val value: kotlin.String) {
+        @Json(name = "relist") RELIST("relist"),
         @Json(name = "delist") DELIST("delist"),
         @Json(name = "update") UPDATE("update"),
-        @Json(name = "relist") RELIST("relist"),
         @Json(name = "submit_tracking") SUBMIT_TRACKING("submit_tracking"),
         @Json(name = "remove_tracking") REMOVE_TRACKING("remove_tracking"),
         @Json(name = "cancel_order") CANCEL_ORDER("cancel_order"),
@@ -66,14 +66,14 @@ data class CreateListingLinkResponseManagementAttention (
     /**
      * 
      *
-     * Values: PENDING,COMPLETED,CANCELLED,FAILED,EXPIRED,ACKED
+     * Values: EXPIRED,PENDING,COMPLETED,CANCELLED,FAILED,ACKED
      */
     enum class State(val value: kotlin.String) {
+        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "pending") PENDING("pending"),
         @Json(name = "completed") COMPLETED("completed"),
         @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "failed") FAILED("failed"),
-        @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "acked") ACKED("acked");
     }
 }

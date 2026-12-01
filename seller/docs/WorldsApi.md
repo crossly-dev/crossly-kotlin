@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**createWorldExperienceExperimentStart**](WorldsApi.md#createWorldExperienceExperimentStart) | **POST** /v1/worlds/experiences/{experienceId}/experiments/{experimentId}/start | Start: running servers begin assigning players by their per-experience id.
 [**createWorldExperienceExperimentStop**](WorldsApi.md#createWorldExperienceExperimentStop) | **POST** /v1/worlds/experiences/{experienceId}/experiments/{experimentId}/stop | Stop: every player sees the base config again.
 [**createWorldExperienceJoin**](WorldsApi.md#createWorldExperienceJoin) | **POST** /v1/worlds/experiences/{experienceId}/join | Join as the token&#39;s owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
+[**createWorldExperienceLocalizationImport**](WorldsApi.md#createWorldExperienceLocalizationImport) | **POST** /v1/worlds/experiences/{experienceId}/localization/import | Import a sheet: { csv } with a \&quot;key\&quot; column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
 [**createWorldExperienceModerationAppeal**](WorldsApi.md#createWorldExperienceModerationAppeal) | **POST** /v1/worlds/experiences/{experienceId}/moderation/appeals | Appeal a moderation decision on your game within 6 months (183 days): { kind: action | game | version | asset, targetId (from GET …/moderation/appeals targets), reason (20-4000 characters), evidence?: up to 5 https links }. The older shape { actionId, statement } still appeals an action. One open appeal per decision; a different reviewer answers and you are notified.
 [**createWorldExperienceOpen**](WorldsApi.md#createWorldExperienceOpen) | **POST** /v1/worlds/experiences/{experienceId}/open | Open the experience to players (needs a published start place).
 [**createWorldExperiencePlace**](WorldsApi.md#createWorldExperiencePlace) | **POST** /v1/worlds/experiences/{experienceId}/places | Add a place (at most 10 per experience in P1).
@@ -50,6 +51,7 @@ Method | HTTP request | Description
 [**createWorldTransferRequestDecline**](WorldsApi.md#createWorldTransferRequestDecline) | **POST** /v1/worlds/transfer-requests/{requestId}/decline | Decline a transfer asked of you; nothing changes.
 [**deleteWorldExperience**](WorldsApi.md#deleteWorldExperience) | **DELETE** /v1/worlds/experiences/{experienceId} | Delete a game (a tombstone, restorable for 30 days). Body { confirmName } &#x3D; the game&#39;s name.
 [**deleteWorldExperienceBan**](WorldsApi.md#deleteWorldExperienceBan) | **DELETE** /v1/worlds/experiences/{experienceId}/bans/{sub} | Lift your experience&#39;s ban on a player. Bans placed by Crossly safety are lifted only by appeal.
+[**deleteWorldExperienceLocalization**](WorldsApi.md#deleteWorldExperienceLocalization) | **DELETE** /v1/worlds/experiences/{experienceId}/localization/{locale} | Remove one language (its name, description and strings).
 [**deleteWorldExperiencePlaytester**](WorldsApi.md#deleteWorldExperiencePlaytester) | **DELETE** /v1/worlds/experiences/{experienceId}/playtesters/{userId} | Remove a playtester.
 [**deleteWorldParentalInvite**](WorldsApi.md#deleteWorldParentalInvite) | **DELETE** /v1/worlds/parental/invite | Withdraw a pending parent invite.
 [**getWorldChart**](WorldsApi.md#getWorldChart) | **GET** /v1/worlds/charts/{chart} | A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre&#x3D; cuts it to one genre. Organic only: nothing paid.
@@ -63,6 +65,8 @@ Method | HTTP request | Description
 [**getWorldExperienceChatSetting**](WorldsApi.md#getWorldExperienceChatSetting) | **GET** /v1/worlds/experiences/{experienceId}/chat-settings | The game&#39;s text chat setting and filter level.
 [**getWorldExperienceConfig**](WorldsApi.md#getWorldExperienceConfig) | **GET** /v1/worlds/experiences/{experienceId}/configs | The remote config document ({ values, rules }) and its version.
 [**getWorldExperienceExperiment**](WorldsApi.md#getWorldExperienceExperiment) | **GET** /v1/worlds/experiences/{experienceId}/experiments/{experimentId} | Results per variant: n, mean, lift, fixed and always-valid 95% intervals, the verdict and a sample-size estimate.
+[**getWorldExperienceLocalization**](WorldsApi.md#getWorldExperienceLocalization) | **GET** /v1/worlds/experiences/{experienceId}/localization | A game&#39;s translations: per language its name, description and in-game strings (key -&gt; text), the English source (the game&#39;s Details and string table) and what each language still misses.
+[**getWorldExperienceLocalizationExport**](WorldsApi.md#getWorldExperienceLocalizationExport) | **GET** /v1/worlds/experiences/{experienceId}/localization/export | The game&#39;s translations as one CSV sheet (key, en, then each language; ?locales&#x3D;es,fr picks the columns).
 [**getWorldExperienceMaturity**](WorldsApi.md#getWorldExperienceMaturity) | **GET** /v1/worlds/experiences/{experienceId}/maturity | The content maturity questionnaire: questions, answers, the published rating and any rating waiting for the next publish.
 [**getWorldExperienceModeration**](WorldsApi.md#getWorldExperienceModeration) | **GET** /v1/worlds/experiences/{experienceId}/moderation | Moderation status of your experience: holds (unlisted / taken down), the latest review, the automated scan, strikes, trusted-lane status, open reports and live bans.
 [**getWorldExperienceModerationAppeal**](WorldsApi.md#getWorldExperienceModerationAppeal) | **GET** /v1/worlds/experiences/{experienceId}/moderation/appeals | What you can appeal on your game and every appeal of it: data.targets (Crossly&#39;s actions, a moderation hold, rejected versions, blocked assets; each with appealableUntil and its latest appeal) and data.appeals (newest first: kind, status open | upheld | overturned, reason, evidence, the reviewer&#39;s note).
@@ -118,6 +122,7 @@ Method | HTTP request | Description
 [**updateWorldExperienceConfigValue**](WorldsApi.md#updateWorldExperienceConfigValue) | **PATCH** /v1/worlds/experiences/{experienceId}/configs/values | Set and/or remove individual config keys.
 [**updateWorldExperienceEvent**](WorldsApi.md#updateWorldExperienceEvent) | **PATCH** /v1/worlds/experiences/{experienceId}/events/{eventId} | Reschedule or change a scheduled event; a live event may only move its end.
 [**updateWorldExperienceExperiment**](WorldsApi.md#updateWorldExperienceExperiment) | **PATCH** /v1/worlds/experiences/{experienceId}/experiments/{experimentId} | Edit a draft (a running experiment may only rename or reword).
+[**updateWorldExperienceLocalization**](WorldsApi.md#updateWorldExperienceLocalization) | **PUT** /v1/worlds/experiences/{experienceId}/localization | Save languages: { locales: { es: { name, description, strings: { \&quot;shop.title\&quot;: \&quot;Tienda\&quot; } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
 [**updateWorldExperienceMaturity**](WorldsApi.md#updateWorldExperienceMaturity) | **PUT** /v1/worlds/experiences/{experienceId}/maturity | Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
 [**updateWorldExperiencePlace**](WorldsApi.md#updateWorldExperiencePlace) | **PATCH** /v1/worlds/experiences/{experienceId}/places/{placeId} | Place settings: name, max players (1-50), fill target, social slots, empty shutdown.
 [**updateWorldExperiencePlaceDraft**](WorldsApi.md#updateWorldExperiencePlaceDraft) | **PUT** /v1/worlds/experiences/{experienceId}/places/{placeId}/draft | Save the draft. baseRevision is the revision you loaded (0 for none); a newer save elsewhere answers 409 draft_conflict.
@@ -133,7 +138,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperience"></a>
 # **createWorldExperience**
-> CreateWorldExperienceResponse createWorldExperience()
+> CreateWorldExperienceResponse createWorldExperience(createWorldExperienceRequest)
 
 Create an experience with a start place (no version yet). Counts against the plan&#39;s experience limit.
 
@@ -144,8 +149,9 @@ Create an experience with a start place (no version yet). Counts against the pla
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val createWorldExperienceRequest : CreateWorldExperienceRequest =  // CreateWorldExperienceRequest | 
 try {
-    val result : CreateWorldExperienceResponse = apiInstance.createWorldExperience()
+    val result : CreateWorldExperienceResponse = apiInstance.createWorldExperience(createWorldExperienceRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperience")
@@ -157,7 +163,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldExperienceRequest** | **CreateWorldExperienceRequest**|  | [optional]
 
 ### Return type
 
@@ -171,12 +180,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceAccess"></a>
 # **createWorldExperienceAccess**
-> WorldExperienceResponse createWorldExperienceAccess(experienceId)
+> WorldExperienceResponse createWorldExperienceAccess(experienceId, createWorldExperienceAccessRequest)
 
 Who can play: private, friends, unlisted or public (public/unlisted need a reviewed publish).
 
@@ -188,8 +197,9 @@ Who can play: private, friends, unlisted or public (public/unlisted need a revie
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceAccessRequest : CreateWorldExperienceAccessRequest =  // CreateWorldExperienceAccessRequest | 
 try {
-    val result : WorldExperienceResponse = apiInstance.createWorldExperienceAccess(experienceId)
+    val result : WorldExperienceResponse = apiInstance.createWorldExperienceAccess(experienceId, createWorldExperienceAccessRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceAccess")
@@ -205,6 +215,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceAccessRequest** | **CreateWorldExperienceAccessRequest**|  | [optional]
 
 ### Return type
 
@@ -218,7 +229,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceAlertAck"></a>
@@ -272,7 +283,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperienceAnalyticQuery"></a>
 # **createWorldExperienceAnalyticQuery**
-> CreateWorldExperienceAnalyticQueryResponse createWorldExperienceAnalyticQuery(experienceId)
+> CreateWorldExperienceAnalyticQueryResponse createWorldExperienceAnalyticQuery(experienceId, createWorldExperienceAnalyticQueryRequest)
 
 Query one custom event over ≤ 31 days: count, sum, avg or players, by day or hour, optionally grouped by a field. Groups under 50 players are suppressed.
 
@@ -284,8 +295,9 @@ Query one custom event over ≤ 31 days: count, sum, avg or players, by day or h
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceAnalyticQueryRequest : CreateWorldExperienceAnalyticQueryRequest =  // CreateWorldExperienceAnalyticQueryRequest | 
 try {
-    val result : CreateWorldExperienceAnalyticQueryResponse = apiInstance.createWorldExperienceAnalyticQuery(experienceId)
+    val result : CreateWorldExperienceAnalyticQueryResponse = apiInstance.createWorldExperienceAnalyticQuery(experienceId, createWorldExperienceAnalyticQueryRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceAnalyticQuery")
@@ -301,6 +313,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceAnalyticQueryRequest** | **CreateWorldExperienceAnalyticQueryRequest**|  | [optional]
 
 ### Return type
 
@@ -314,7 +327,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceArchive"></a>
@@ -366,7 +379,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperienceBan"></a>
 # **createWorldExperienceBan**
-> GetWorldExperienceBanResponse createWorldExperienceBan(experienceId)
+> GetWorldExperienceBanResponse createWorldExperienceBan(experienceId, createWorldExperienceBanRequest)
 
 Ban a player from your experience: { sub, duration (seconds, null &#x3D; permanent), reason, displayReason?, applyToAlts? }. Enforced at join and on every running server.
 
@@ -378,8 +391,9 @@ Ban a player from your experience: { sub, duration (seconds, null &#x3D; permane
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceBanRequest : CreateWorldExperienceBanRequest =  // CreateWorldExperienceBanRequest | 
 try {
-    val result : GetWorldExperienceBanResponse = apiInstance.createWorldExperienceBan(experienceId)
+    val result : GetWorldExperienceBanResponse = apiInstance.createWorldExperienceBan(experienceId, createWorldExperienceBanRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceBan")
@@ -395,6 +409,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceBanRequest** | **CreateWorldExperienceBanRequest**|  | [optional]
 
 ### Return type
 
@@ -408,7 +423,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceClose"></a>
@@ -460,7 +475,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperienceConfigRollback"></a>
 # **createWorldExperienceConfigRollback**
-> WorldExperienceConfigResponse createWorldExperienceConfigRollback(experienceId)
+> WorldExperienceConfigResponse createWorldExperienceConfigRollback(experienceId, createWorldExperienceConfigRollbackRequest)
 
 Instant rollback: an earlier version becomes the newest one.
 
@@ -472,8 +487,9 @@ Instant rollback: an earlier version becomes the newest one.
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceConfigRollbackRequest : CreateWorldExperienceConfigRollbackRequest =  // CreateWorldExperienceConfigRollbackRequest | 
 try {
-    val result : WorldExperienceConfigResponse = apiInstance.createWorldExperienceConfigRollback(experienceId)
+    val result : WorldExperienceConfigResponse = apiInstance.createWorldExperienceConfigRollback(experienceId, createWorldExperienceConfigRollbackRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceConfigRollback")
@@ -489,6 +505,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceConfigRollbackRequest** | **CreateWorldExperienceConfigRollbackRequest**|  | [optional]
 
 ### Return type
 
@@ -502,12 +519,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceEvent"></a>
 # **createWorldExperienceEvent**
-> WorldExperienceEventResponse createWorldExperienceEvent(experienceId)
+> WorldExperienceEventResponse createWorldExperienceEvent(experienceId, createWorldExperienceEventRequest)
 
 Schedule a live event: start and end, config values while live, an optional Messaging topic the platform publishes to at start and end.
 
@@ -519,8 +536,9 @@ Schedule a live event: start and end, config values while live, an optional Mess
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceEventRequest : CreateWorldExperienceEventRequest =  // CreateWorldExperienceEventRequest | 
 try {
-    val result : WorldExperienceEventResponse = apiInstance.createWorldExperienceEvent(experienceId)
+    val result : WorldExperienceEventResponse = apiInstance.createWorldExperienceEvent(experienceId, createWorldExperienceEventRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceEvent")
@@ -536,6 +554,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceEventRequest** | **CreateWorldExperienceEventRequest**|  | [optional]
 
 ### Return type
 
@@ -549,7 +568,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceEventCancel"></a>
@@ -603,7 +622,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperienceExperiment"></a>
 # **createWorldExperienceExperiment**
-> WorldExperienceExperimentResponse createWorldExperienceExperiment(experienceId)
+> WorldExperienceExperimentResponse createWorldExperienceExperiment(experienceId, createWorldExperienceExperimentRequest)
 
 Create a draft experiment: 2–5 variants of config values with traffic weights (+ holdout &#x3D; 100), targeting, a primary metric and guardrails, minimum 7 days.
 
@@ -615,8 +634,9 @@ Create a draft experiment: 2–5 variants of config values with traffic weights 
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceExperimentRequest : CreateWorldExperienceExperimentRequest =  // CreateWorldExperienceExperimentRequest | 
 try {
-    val result : WorldExperienceExperimentResponse = apiInstance.createWorldExperienceExperiment(experienceId)
+    val result : WorldExperienceExperimentResponse = apiInstance.createWorldExperienceExperiment(experienceId, createWorldExperienceExperimentRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceExperiment")
@@ -632,6 +652,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceExperimentRequest** | **CreateWorldExperienceExperimentRequest**|  | [optional]
 
 ### Return type
 
@@ -645,12 +666,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceExperimentShip"></a>
 # **createWorldExperienceExperimentShip**
-> WorldExperienceExperimentResponse createWorldExperienceExperimentShip(experienceId, experimentId)
+> WorldExperienceExperimentResponse createWorldExperienceExperimentShip(experienceId, experimentId, createWorldExperienceExperimentShipRequest)
 
 Ship a variant: its values become the base config for everyone and the experiment ends.
 
@@ -663,8 +684,9 @@ Ship a variant: its values become the base config for everyone and the experimen
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val experimentId : kotlin.String = experimentId_example // kotlin.String | 
+val createWorldExperienceExperimentShipRequest : CreateWorldExperienceExperimentShipRequest =  // CreateWorldExperienceExperimentShipRequest | 
 try {
-    val result : WorldExperienceExperimentResponse = apiInstance.createWorldExperienceExperimentShip(experienceId, experimentId)
+    val result : WorldExperienceExperimentResponse = apiInstance.createWorldExperienceExperimentShip(experienceId, experimentId, createWorldExperienceExperimentShipRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceExperimentShip")
@@ -681,6 +703,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **experimentId** | **kotlin.String**|  |
+ **createWorldExperienceExperimentShipRequest** | **CreateWorldExperienceExperimentShipRequest**|  | [optional]
 
 ### Return type
 
@@ -694,7 +717,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceExperimentStart"></a>
@@ -748,7 +771,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperienceExperimentStop"></a>
 # **createWorldExperienceExperimentStop**
-> WorldExperienceExperimentResponse createWorldExperienceExperimentStop(experienceId, experimentId)
+> WorldExperienceExperimentResponse createWorldExperienceExperimentStop(experienceId, experimentId, reasonRequest2)
 
 Stop: every player sees the base config again.
 
@@ -761,8 +784,9 @@ Stop: every player sees the base config again.
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val experimentId : kotlin.String = experimentId_example // kotlin.String | 
+val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
 try {
-    val result : WorldExperienceExperimentResponse = apiInstance.createWorldExperienceExperimentStop(experienceId, experimentId)
+    val result : WorldExperienceExperimentResponse = apiInstance.createWorldExperienceExperimentStop(experienceId, experimentId, reasonRequest2)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceExperimentStop")
@@ -779,6 +803,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **experimentId** | **kotlin.String**|  |
+ **reasonRequest2** | **ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -792,12 +817,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceJoin"></a>
 # **createWorldExperienceJoin**
-> CreateWorldExperienceJoinResponse createWorldExperienceJoin(experienceId)
+> CreateWorldExperienceJoinResponse createWorldExperienceJoin(experienceId, createWorldExperienceJoinRequest)
 
 Join as the token&#39;s owner: a server and a 60-second single-use ticket for wss …/v1/realtime/worlds/{serverId}. 202 while a new server boots.
 
@@ -809,8 +834,9 @@ Join as the token&#39;s owner: a server and a 60-second single-use ticket for ws
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceJoinRequest : CreateWorldExperienceJoinRequest =  // CreateWorldExperienceJoinRequest | 
 try {
-    val result : CreateWorldExperienceJoinResponse = apiInstance.createWorldExperienceJoin(experienceId)
+    val result : CreateWorldExperienceJoinResponse = apiInstance.createWorldExperienceJoin(experienceId, createWorldExperienceJoinRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceJoin")
@@ -826,6 +852,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceJoinRequest** | **CreateWorldExperienceJoinRequest**|  | [optional]
 
 ### Return type
 
@@ -839,7 +866,56 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createWorldExperienceLocalizationImport"></a>
+# **createWorldExperienceLocalizationImport**
+> CreateWorldExperienceLocalizationImportResponse createWorldExperienceLocalizationImport(experienceId, createInventoryCsvImportRequest)
+
+Import a sheet: { csv } with a \&quot;key\&quot; column then one column per language code; rows @name and @description carry the game listing. { dryRun: true } previews (issues with line and column) without saving; an error refuses the whole import.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorldsApi()
+val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createInventoryCsvImportRequest : CreateInventoryCsvImportRequest =  // CreateInventoryCsvImportRequest | 
+try {
+    val result : CreateWorldExperienceLocalizationImportResponse = apiInstance.createWorldExperienceLocalizationImport(experienceId, createInventoryCsvImportRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorldsApi#createWorldExperienceLocalizationImport")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorldsApi#createWorldExperienceLocalizationImport")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **kotlin.String**|  |
+ **createInventoryCsvImportRequest** | **CreateInventoryCsvImportRequest**|  | [optional]
+
+### Return type
+
+**CreateWorldExperienceLocalizationImportResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceModerationAppeal"></a>
@@ -938,7 +1014,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperiencePlace"></a>
 # **createWorldExperiencePlace**
-> WorldExperiencePlaceResponse createWorldExperiencePlace(experienceId)
+> WorldExperiencePlaceResponse createWorldExperiencePlace(experienceId, createWorldExperiencePlaceRequest)
 
 Add a place (at most 10 per experience in P1).
 
@@ -950,8 +1026,9 @@ Add a place (at most 10 per experience in P1).
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperiencePlaceRequest : CreateWorldExperiencePlaceRequest =  // CreateWorldExperiencePlaceRequest | 
 try {
-    val result : WorldExperiencePlaceResponse = apiInstance.createWorldExperiencePlace(experienceId)
+    val result : WorldExperiencePlaceResponse = apiInstance.createWorldExperiencePlace(experienceId, createWorldExperiencePlaceRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperiencePlace")
@@ -967,6 +1044,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperiencePlaceRequest** | **CreateWorldExperiencePlaceRequest**|  | [optional]
 
 ### Return type
 
@@ -980,12 +1058,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlaceCheck"></a>
 # **createWorldExperiencePlaceCheck**
-> CreateWorldExperiencePlaceCheckResponse createWorldExperiencePlaceCheck(experienceId, placeId)
+> CreateWorldExperiencePlaceCheckResponse createWorldExperiencePlaceCheck(experienceId, placeId, createWorldExperiencePlaceCheckRequest)
 
 Run the publish checks (script lint, budgets, shop-object listings) on a project. Writes nothing.
 
@@ -998,8 +1076,9 @@ Run the publish checks (script lint, budgets, shop-object listings) on a project
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val createWorldExperiencePlaceCheckRequest : CreateWorldExperiencePlaceCheckRequest =  // CreateWorldExperiencePlaceCheckRequest | 
 try {
-    val result : CreateWorldExperiencePlaceCheckResponse = apiInstance.createWorldExperiencePlaceCheck(experienceId, placeId)
+    val result : CreateWorldExperiencePlaceCheckResponse = apiInstance.createWorldExperiencePlaceCheck(experienceId, placeId, createWorldExperiencePlaceCheckRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperiencePlaceCheck")
@@ -1016,6 +1095,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **createWorldExperiencePlaceCheckRequest** | **CreateWorldExperiencePlaceCheckRequest**|  | [optional]
 
 ### Return type
 
@@ -1029,12 +1109,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlacePublish"></a>
 # **createWorldExperiencePlacePublish**
-> WorldExperienceResponse2 createWorldExperiencePlacePublish(experienceId, placeId)
+> WorldExperienceResponse2 createWorldExperiencePlacePublish(experienceId, placeId, createWorldExperiencePlacePublishRequest)
 
 Step 1: run checks and freeze a version (the saved draft, or an uploaded versionId). Blocking problems answer 400 with the list.
 
@@ -1047,8 +1127,9 @@ Step 1: run checks and freeze a version (the saved draft, or an uploaded version
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val createWorldExperiencePlacePublishRequest : CreateWorldExperiencePlacePublishRequest =  // CreateWorldExperiencePlacePublishRequest | 
 try {
-    val result : WorldExperienceResponse2 = apiInstance.createWorldExperiencePlacePublish(experienceId, placeId)
+    val result : WorldExperienceResponse2 = apiInstance.createWorldExperiencePlacePublish(experienceId, placeId, createWorldExperiencePlacePublishRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperiencePlacePublish")
@@ -1065,6 +1146,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **createWorldExperiencePlacePublishRequest** | **CreateWorldExperiencePlacePublishRequest**|  | [optional]
 
 ### Return type
 
@@ -1078,7 +1160,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlaceStart"></a>
@@ -1181,7 +1263,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperiencePlaceVersion"></a>
 # **createWorldExperiencePlaceVersion**
-> WorldExperiencePlaceVersionResponse createWorldExperiencePlaceVersion(experienceId, placeId)
+> WorldExperiencePlaceVersionResponse createWorldExperiencePlaceVersion(experienceId, placeId, createWorldExperiencePlaceVersionRequest)
 
 Upload a version bundle (crossly-worlds-project/1). Not live until published.
 
@@ -1194,8 +1276,9 @@ Upload a version bundle (crossly-worlds-project/1). Not live until published.
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val createWorldExperiencePlaceVersionRequest : CreateWorldExperiencePlaceVersionRequest =  // CreateWorldExperiencePlaceVersionRequest | 
 try {
-    val result : WorldExperiencePlaceVersionResponse = apiInstance.createWorldExperiencePlaceVersion(experienceId, placeId)
+    val result : WorldExperiencePlaceVersionResponse = apiInstance.createWorldExperiencePlaceVersion(experienceId, placeId, createWorldExperiencePlaceVersionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperiencePlaceVersion")
@@ -1212,6 +1295,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **createWorldExperiencePlaceVersionRequest** | **CreateWorldExperiencePlaceVersionRequest**|  | [optional]
 
 ### Return type
 
@@ -1225,7 +1309,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePlaceVersionPublish"></a>
@@ -1332,7 +1416,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperiencePlaytester"></a>
 # **createWorldExperiencePlaytester**
-> CreateWorldExperiencePlaytesterResponse createWorldExperiencePlaytester(experienceId)
+> CreateWorldExperiencePlaytesterResponse createWorldExperiencePlaytester(experienceId, createWorldExperiencePlaytesterRequest)
 
 Add a playtester by Crossly handle (max 200 per game).
 
@@ -1344,8 +1428,9 @@ Add a playtester by Crossly handle (max 200 per game).
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperiencePlaytesterRequest : CreateWorldExperiencePlaytesterRequest =  // CreateWorldExperiencePlaytesterRequest | 
 try {
-    val result : CreateWorldExperiencePlaytesterResponse = apiInstance.createWorldExperiencePlaytester(experienceId)
+    val result : CreateWorldExperiencePlaytesterResponse = apiInstance.createWorldExperiencePlaytester(experienceId, createWorldExperiencePlaytesterRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperiencePlaytester")
@@ -1361,6 +1446,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperiencePlaytesterRequest** | **CreateWorldExperiencePlaytesterRequest**|  | [optional]
 
 ### Return type
 
@@ -1374,7 +1460,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePublishCancel"></a>
@@ -1428,7 +1514,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperiencePublishHalt"></a>
 # **createWorldExperiencePublishHalt**
-> WorldExperienceResponse2 createWorldExperiencePublishHalt(experienceId, requestId)
+> WorldExperienceResponse2 createWorldExperiencePublishHalt(experienceId, requestId, reasonRequest2)
 
 Stop a rollout: new joins go back to the current version.
 
@@ -1441,8 +1527,9 @@ Stop a rollout: new joins go back to the current version.
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val requestId : kotlin.String = requestId_example // kotlin.String | 
+val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
 try {
-    val result : WorldExperienceResponse2 = apiInstance.createWorldExperiencePublishHalt(experienceId, requestId)
+    val result : WorldExperienceResponse2 = apiInstance.createWorldExperiencePublishHalt(experienceId, requestId, reasonRequest2)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperiencePublishHalt")
@@ -1459,6 +1546,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **requestId** | **kotlin.String**|  |
+ **reasonRequest2** | **ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -1472,12 +1560,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePublishRollout"></a>
 # **createWorldExperiencePublishRollout**
-> WorldExperienceResponse2 createWorldExperiencePublishRollout(experienceId, requestId)
+> WorldExperienceResponse2 createWorldExperiencePublishRollout(experienceId, requestId, createWorldExperiencePublishRolloutRequest)
 
 Step 7: serve the approved version to percent (1–100) of new joins; 100 makes it current. Crash-heavy rollouts halt automatically.
 
@@ -1490,8 +1578,9 @@ Step 7: serve the approved version to percent (1–100) of new joins; 100 makes 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val requestId : kotlin.String = requestId_example // kotlin.String | 
+val createWorldExperiencePublishRolloutRequest : CreateWorldExperiencePublishRolloutRequest =  // CreateWorldExperiencePublishRolloutRequest | 
 try {
-    val result : WorldExperienceResponse2 = apiInstance.createWorldExperiencePublishRollout(experienceId, requestId)
+    val result : WorldExperienceResponse2 = apiInstance.createWorldExperiencePublishRollout(experienceId, requestId, createWorldExperiencePublishRolloutRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperiencePublishRollout")
@@ -1508,6 +1597,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **requestId** | **kotlin.String**|  |
+ **createWorldExperiencePublishRolloutRequest** | **CreateWorldExperiencePublishRolloutRequest**|  | [optional]
 
 ### Return type
 
@@ -1521,7 +1611,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperiencePublishSubmit"></a>
@@ -1575,7 +1665,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperienceReservedServer"></a>
 # **createWorldExperienceReservedServer**
-> CreateWorldExperienceReservedServerResponse createWorldExperienceReservedServer(experienceId)
+> CreateWorldExperienceReservedServerResponse createWorldExperienceReservedServer(experienceId, createWorldExperienceReservedServerRequest)
 
 An access code for a reserved server of a place (teleports, matches, tournaments). The code is shown once.
 
@@ -1587,8 +1677,9 @@ An access code for a reserved server of a place (teleports, matches, tournaments
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceReservedServerRequest : CreateWorldExperienceReservedServerRequest =  // CreateWorldExperienceReservedServerRequest | 
 try {
-    val result : CreateWorldExperienceReservedServerResponse = apiInstance.createWorldExperienceReservedServer(experienceId)
+    val result : CreateWorldExperienceReservedServerResponse = apiInstance.createWorldExperienceReservedServer(experienceId, createWorldExperienceReservedServerRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceReservedServer")
@@ -1604,6 +1695,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceReservedServerRequest** | **CreateWorldExperienceReservedServerRequest**|  | [optional]
 
 ### Return type
 
@@ -1617,7 +1709,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceRestore"></a>
@@ -1669,7 +1761,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperienceServerShutdown"></a>
 # **createWorldExperienceServerShutdown**
-> CreateWorldExperienceServerShutdownResponse createWorldExperienceServerShutdown(experienceId)
+> CreateWorldExperienceServerShutdownResponse createWorldExperienceServerShutdown(experienceId, createWorldExperienceServerShutdownRequest)
 
 Shut down servers: mode soft (default) teleports players to fresh servers of the current version first; hard stops now. scope all | outdated (only servers not on a served version).
 
@@ -1681,8 +1773,9 @@ Shut down servers: mode soft (default) teleports players to fresh servers of the
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceServerShutdownRequest : CreateWorldExperienceServerShutdownRequest =  // CreateWorldExperienceServerShutdownRequest | 
 try {
-    val result : CreateWorldExperienceServerShutdownResponse = apiInstance.createWorldExperienceServerShutdown(experienceId)
+    val result : CreateWorldExperienceServerShutdownResponse = apiInstance.createWorldExperienceServerShutdown(experienceId, createWorldExperienceServerShutdownRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceServerShutdown")
@@ -1698,6 +1791,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceServerShutdownRequest** | **CreateWorldExperienceServerShutdownRequest**|  | [optional]
 
 ### Return type
 
@@ -1711,12 +1805,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldExperienceTransferRequest"></a>
 # **createWorldExperienceTransferRequest**
-> WorldResponse2 createWorldExperienceTransferRequest(experienceId)
+> WorldResponse2 createWorldExperienceTransferRequest(experienceId, createWorldExperienceTransferRequestRequest)
 
 Ask another Crossly account (handle or email) to take over a 3D game you own. One waiting request per game; it expires after 14 days.
 
@@ -1728,8 +1822,9 @@ Ask another Crossly account (handle or email) to take over a 3D game you own. On
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceTransferRequestRequest : CreateWorldExperienceTransferRequestRequest =  // CreateWorldExperienceTransferRequestRequest | 
 try {
-    val result : WorldResponse2 = apiInstance.createWorldExperienceTransferRequest(experienceId)
+    val result : WorldResponse2 = apiInstance.createWorldExperienceTransferRequest(experienceId, createWorldExperienceTransferRequestRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceTransferRequest")
@@ -1745,6 +1840,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceTransferRequestRequest** | **CreateWorldExperienceTransferRequestRequest**|  | [optional]
 
 ### Return type
 
@@ -1758,12 +1854,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldMatureVerify"></a>
 # **createWorldMatureVerify**
-> CreateWorldMatureVerifyResponse createWorldMatureVerify()
+> CreateWorldMatureVerifyResponse createWorldMatureVerify(createWorldMatureVerifyRequest)
 
 Start the ID check Mature needs (Stripe Identity: photo ID + selfie; the date of birth is read off the ID). Returns a hosted URL and client secret, or alreadyVerified.
 
@@ -1774,8 +1870,9 @@ Start the ID check Mature needs (Stripe Identity: photo ID + selfie; the date of
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val createWorldMatureVerifyRequest : CreateWorldMatureVerifyRequest =  // CreateWorldMatureVerifyRequest | 
 try {
-    val result : CreateWorldMatureVerifyResponse = apiInstance.createWorldMatureVerify()
+    val result : CreateWorldMatureVerifyResponse = apiInstance.createWorldMatureVerify(createWorldMatureVerifyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldMatureVerify")
@@ -1787,7 +1884,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldMatureVerifyRequest** | **CreateWorldMatureVerifyRequest**|  | [optional]
 
 ### Return type
 
@@ -1801,12 +1901,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldParentalAccept"></a>
 # **createWorldParentalAccept**
-> WorldParentalResponse createWorldParentalAccept()
+> WorldParentalResponse createWorldParentalAccept(createWorldParentalAcceptRequest)
 
 Accept a child&#39;s invite as the parent: { code, pin }. The parent must be an ID-verified adult (18+ by the date of birth on the ID). The PIN protects every later change.
 
@@ -1817,8 +1917,9 @@ Accept a child&#39;s invite as the parent: { code, pin }. The parent must be an 
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val createWorldParentalAcceptRequest : CreateWorldParentalAcceptRequest =  // CreateWorldParentalAcceptRequest | 
 try {
-    val result : WorldParentalResponse = apiInstance.createWorldParentalAccept()
+    val result : WorldParentalResponse = apiInstance.createWorldParentalAccept(createWorldParentalAcceptRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldParentalAccept")
@@ -1830,7 +1931,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldParentalAcceptRequest** | **CreateWorldParentalAcceptRequest**|  | [optional]
 
 ### Return type
 
@@ -1844,12 +1948,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldParentalChildrenPin"></a>
 # **createWorldParentalChildrenPin**
-> CreateWorldParentalChildrenPinResponse createWorldParentalChildrenPin(childId)
+> CreateWorldParentalChildrenPinResponse createWorldParentalChildrenPin(childId, createWorldParentalChildrenPinRequest)
 
 Change the parent PIN: { pin, newPin } (4-8 digits). Five wrong PINs lock changes for 15 minutes.
 
@@ -1861,8 +1965,9 @@ Change the parent PIN: { pin, newPin } (4-8 digits). Five wrong PINs lock change
 
 val apiInstance = WorldsApi()
 val childId : kotlin.String = childId_example // kotlin.String | 
+val createWorldParentalChildrenPinRequest : CreateWorldParentalChildrenPinRequest =  // CreateWorldParentalChildrenPinRequest | 
 try {
-    val result : CreateWorldParentalChildrenPinResponse = apiInstance.createWorldParentalChildrenPin(childId)
+    val result : CreateWorldParentalChildrenPinResponse = apiInstance.createWorldParentalChildrenPin(childId, createWorldParentalChildrenPinRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldParentalChildrenPin")
@@ -1878,6 +1983,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **childId** | **kotlin.String**|  |
+ **createWorldParentalChildrenPinRequest** | **CreateWorldParentalChildrenPinRequest**|  | [optional]
 
 ### Return type
 
@@ -1891,12 +1997,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldParentalChildrenUnlink"></a>
 # **createWorldParentalChildrenUnlink**
-> CreateWorldParentalChildrenUnlinkResponse createWorldParentalChildrenUnlink(childId)
+> DeleteDiscordResponse createWorldParentalChildrenUnlink(childId, createWorldParentalChildrenUnlinkRequest)
 
 Remove the parent link (and its limits) with your PIN: { pin }.
 
@@ -1908,8 +2014,9 @@ Remove the parent link (and its limits) with your PIN: { pin }.
 
 val apiInstance = WorldsApi()
 val childId : kotlin.String = childId_example // kotlin.String | 
+val createWorldParentalChildrenUnlinkRequest : CreateWorldParentalChildrenUnlinkRequest =  // CreateWorldParentalChildrenUnlinkRequest | 
 try {
-    val result : CreateWorldParentalChildrenUnlinkResponse = apiInstance.createWorldParentalChildrenUnlink(childId)
+    val result : DeleteDiscordResponse = apiInstance.createWorldParentalChildrenUnlink(childId, createWorldParentalChildrenUnlinkRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldParentalChildrenUnlink")
@@ -1925,10 +2032,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **childId** | **kotlin.String**|  |
+ **createWorldParentalChildrenUnlinkRequest** | **CreateWorldParentalChildrenUnlinkRequest**|  | [optional]
 
 ### Return type
 
-**CreateWorldParentalChildrenUnlinkResponse**
+**DeleteDiscordResponse**
 
 ### Authorization
 
@@ -1938,7 +2046,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldParentalInvite"></a>
@@ -1986,7 +2094,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldRatingCompute"></a>
 # **createWorldRatingCompute**
-> CreateWorldRatingComputeResponse createWorldRatingCompute()
+> CreateWorldRatingComputeResponse createWorldRatingCompute(createWorldRatingComputeRequest)
 
 Rate a set of questionnaire answers exactly as publishing does: { answers } → rating (null when refused), reasons, content descriptors, interactive notices and refusals.
 
@@ -1997,8 +2105,9 @@ Rate a set of questionnaire answers exactly as publishing does: { answers } → 
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val createWorldRatingComputeRequest : CreateWorldRatingComputeRequest =  // CreateWorldRatingComputeRequest | 
 try {
-    val result : CreateWorldRatingComputeResponse = apiInstance.createWorldRatingCompute()
+    val result : CreateWorldRatingComputeResponse = apiInstance.createWorldRatingCompute(createWorldRatingComputeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldRatingCompute")
@@ -2010,7 +2119,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldRatingComputeRequest** | **CreateWorldRatingComputeRequest**|  | [optional]
 
 ### Return type
 
@@ -2024,7 +2136,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldReport"></a>
@@ -2213,7 +2325,7 @@ Configure PersonalAccessToken:
 
 <a name="deleteWorldExperience"></a>
 # **deleteWorldExperience**
-> DeleteWorldExperienceResponse deleteWorldExperience(experienceId)
+> DeleteWorldExperienceResponse deleteWorldExperience(experienceId, deleteWorldExperienceRequest)
 
 Delete a game (a tombstone, restorable for 30 days). Body { confirmName } &#x3D; the game&#39;s name.
 
@@ -2225,8 +2337,9 @@ Delete a game (a tombstone, restorable for 30 days). Body { confirmName } &#x3D;
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val deleteWorldExperienceRequest : DeleteWorldExperienceRequest =  // DeleteWorldExperienceRequest | 
 try {
-    val result : DeleteWorldExperienceResponse = apiInstance.deleteWorldExperience(experienceId)
+    val result : DeleteWorldExperienceResponse = apiInstance.deleteWorldExperience(experienceId, deleteWorldExperienceRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#deleteWorldExperience")
@@ -2242,6 +2355,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **deleteWorldExperienceRequest** | **DeleteWorldExperienceRequest**|  | [optional]
 
 ### Return type
 
@@ -2255,7 +2369,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteWorldExperienceBan"></a>
@@ -2295,6 +2409,55 @@ Name | Type | Description  | Notes
 ### Return type
 
 **DeleteWorldExperienceBanResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="deleteWorldExperienceLocalization"></a>
+# **deleteWorldExperienceLocalization**
+> WorldExperienceLocalizationResponse deleteWorldExperienceLocalization(experienceId, locale)
+
+Remove one language (its name, description and strings).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorldsApi()
+val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val locale : kotlin.String = locale_example // kotlin.String | 
+try {
+    val result : WorldExperienceLocalizationResponse = apiInstance.deleteWorldExperienceLocalization(experienceId, locale)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorldsApi#deleteWorldExperienceLocalization")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorldsApi#deleteWorldExperienceLocalization")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **kotlin.String**|  |
+ **locale** | **kotlin.String**|  |
+
+### Return type
+
+**WorldExperienceLocalizationResponse**
 
 ### Authorization
 
@@ -2401,7 +2564,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldChart"></a>
 # **getWorldChart**
-> GetWorldChartResponse getWorldChart(chart)
+> GetWorldChartResponse getWorldChart(chart, genre, limit)
 
 A chart: top-playing (players now), trending (this week vs last, retention-weighted), top-rated (Wilson lower bound of thumbs up, 10+ votes), new-rising, friends, most-favorited; ?genre&#x3D; cuts it to one genre. Organic only: nothing paid.
 
@@ -2413,8 +2576,10 @@ A chart: top-playing (players now), trending (this week vs last, retention-weigh
 
 val apiInstance = WorldsApi()
 val chart : kotlin.String = chart_example // kotlin.String | 
+val genre : kotlin.String = genre_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetWorldChartResponse = apiInstance.getWorldChart(chart)
+    val result : GetWorldChartResponse = apiInstance.getWorldChart(chart, genre, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#getWorldChart")
@@ -2430,6 +2595,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chart** | **kotlin.String**|  |
+ **genre** | **kotlin.String**|  | [optional] [enum: shopping, other, social, strategy, hangout, simulation, obby, adventure, roleplay, sports, arcade, card_games]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -2679,7 +2846,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldExperienceAnalytic"></a>
 # **getWorldExperienceAnalytic**
-> GetWorldExperienceAnalyticResponse getWorldExperienceAnalytic(experienceId, report)
+> GetWorldExperienceAnalyticResponse getWorldExperienceAnalytic(experienceId, report, from, to, segment, funnel, currency)
 
 An analytics report: overview, engagement, retention, monetization, funnels, economy, performance, custom or costs (fleet CPU-minutes, egress, estimated cost). ?from&#x3D;&amp;to&#x3D; (YYYY-MM-DD), retention ?segment&#x3D;, funnels ?funnel&#x3D;, economy ?currency&#x3D;.
 
@@ -2692,8 +2859,13 @@ An analytics report: overview, engagement, retention, monetization, funnels, eco
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val report : kotlin.String = report_example // kotlin.String | 
+val from : kotlin.String = from_example // kotlin.String | 
+val to : kotlin.String = to_example // kotlin.String | 
+val segment : kotlin.String = segment_example // kotlin.String | 
+val funnel : kotlin.String = funnel_example // kotlin.String | 
+val currency : kotlin.String = currency_example // kotlin.String | 
 try {
-    val result : GetWorldExperienceAnalyticResponse = apiInstance.getWorldExperienceAnalytic(experienceId, report)
+    val result : GetWorldExperienceAnalyticResponse = apiInstance.getWorldExperienceAnalytic(experienceId, report, from, to, segment, funnel, currency)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#getWorldExperienceAnalytic")
@@ -2710,6 +2882,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **report** | **kotlin.String**|  |
+ **from** | **kotlin.String**|  | [optional]
+ **to** | **kotlin.String**|  | [optional]
+ **segment** | **kotlin.String**|  | [optional]
+ **funnel** | **kotlin.String**|  | [optional]
+ **currency** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -2906,6 +3083,102 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetWorldExperienceExperimentResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getWorldExperienceLocalization"></a>
+# **getWorldExperienceLocalization**
+> WorldExperienceLocalizationResponse getWorldExperienceLocalization(experienceId)
+
+A game&#39;s translations: per language its name, description and in-game strings (key -&gt; text), the English source (the game&#39;s Details and string table) and what each language still misses.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorldsApi()
+val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+try {
+    val result : WorldExperienceLocalizationResponse = apiInstance.getWorldExperienceLocalization(experienceId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorldsApi#getWorldExperienceLocalization")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorldsApi#getWorldExperienceLocalization")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **kotlin.String**|  |
+
+### Return type
+
+**WorldExperienceLocalizationResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getWorldExperienceLocalizationExport"></a>
+# **getWorldExperienceLocalizationExport**
+> kotlin.String getWorldExperienceLocalizationExport(experienceId, locales)
+
+The game&#39;s translations as one CSV sheet (key, en, then each language; ?locales&#x3D;es,fr picks the columns).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorldsApi()
+val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val locales : kotlin.String = locales_example // kotlin.String | 
+try {
+    val result : kotlin.String = apiInstance.getWorldExperienceLocalizationExport(experienceId, locales)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorldsApi#getWorldExperienceLocalizationExport")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorldsApi#getWorldExperienceLocalizationExport")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **kotlin.String**|  |
+ **locales** | **kotlin.String**|  | [optional]
+
+### Return type
+
+**kotlin.String**
 
 ### Authorization
 
@@ -3711,7 +3984,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldParentalChildren"></a>
 # **getWorldParentalChildren**
-> WorldParentalResponse getWorldParentalChildren(childId)
+> WorldParentalResponse getWorldParentalChildren(childId, days)
 
 One linked account with ?days&#x3D; (1-90) of playtime per experience.
 
@@ -3723,8 +3996,9 @@ One linked account with ?days&#x3D; (1-90) of playtime per experience.
 
 val apiInstance = WorldsApi()
 val childId : kotlin.String = childId_example // kotlin.String | 
+val days : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : WorldParentalResponse = apiInstance.getWorldParentalChildren(childId)
+    val result : WorldParentalResponse = apiInstance.getWorldParentalChildren(childId, days)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#getWorldParentalChildren")
@@ -3740,6 +4014,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **childId** | **kotlin.String**|  |
+ **days** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -3930,7 +4205,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldSearch"></a>
 # **getWorldSearch**
-> GetWorldSearchResponse getWorldSearch()
+> GetWorldSearchResponse getWorldSearch(q, genre, rating, device, players, minThumbs, live, friends, limit)
 
 Search experiences by title, creator, tags and genre (typo-tolerant, synonyms such as obby / obstacle). Filters: genre, rating (everyone keeps to Everyone), device, players (one server holds at least N), minThumbs (percent), live, friends. No results suggests a chart.
 
@@ -3941,8 +4216,17 @@ Search experiences by title, creator, tags and genre (typo-tolerant, synonyms su
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val q : kotlin.String = q_example // kotlin.String | 
+val genre : kotlin.String = genre_example // kotlin.String | 
+val rating : kotlin.String = rating_example // kotlin.String | 
+val device : kotlin.String = device_example // kotlin.String | 
+val players : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val minThumbs : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val live : kotlin.String = live_example // kotlin.String | 
+val friends : kotlin.String = friends_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetWorldSearchResponse = apiInstance.getWorldSearch()
+    val result : GetWorldSearchResponse = apiInstance.getWorldSearch(q, genre, rating, device, players, minThumbs, live, friends, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#getWorldSearch")
@@ -3954,7 +4238,18 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **kotlin.String**|  | [optional]
+ **genre** | **kotlin.String**|  | [optional] [enum: shopping, other, social, strategy, hangout, simulation, obby, adventure, roleplay, sports, arcade, card_games]
+ **rating** | **kotlin.String**|  | [optional] [enum: everyone, teen, mature]
+ **device** | **kotlin.String**|  | [optional] [enum: desktop, tablet, phone, vr]
+ **players** | **java.math.BigDecimal**|  | [optional]
+ **minThumbs** | **java.math.BigDecimal**|  | [optional]
+ **live** | **kotlin.String**|  | [optional] [enum: 0, 1, true, false]
+ **friends** | **kotlin.String**|  | [optional] [enum: 0, 1, true, false]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -4110,7 +4405,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperienceAlerts"></a>
 # **listWorldExperienceAlerts**
-> ListWorldExperienceAlertsResponse listWorldExperienceAlerts(experienceId)
+> ListWorldExperienceAlertsResponse listWorldExperienceAlerts(experienceId, limit, cursor)
 
 Alerts that fired, newest first.
 
@@ -4122,8 +4417,10 @@ Alerts that fired, newest first.
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val cursor : kotlin.String = cursor_example // kotlin.String | 
 try {
-    val result : ListWorldExperienceAlertsResponse = apiInstance.listWorldExperienceAlerts(experienceId)
+    val result : ListWorldExperienceAlertsResponse = apiInstance.listWorldExperienceAlerts(experienceId, limit, cursor)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#listWorldExperienceAlerts")
@@ -4139,6 +4436,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **cursor** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -4157,7 +4456,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperienceAudit"></a>
 # **listWorldExperienceAudit**
-> ListWorldExperienceAuditResponse listWorldExperienceAudit(experienceId)
+> ListWorldExperienceAuditResponse listWorldExperienceAudit(experienceId, limit, cursor)
 
 The live-ops audit log: every config, experiment, event and alert change, who made it, when.
 
@@ -4169,8 +4468,10 @@ The live-ops audit log: every config, experiment, event and alert change, who ma
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val cursor : kotlin.String = cursor_example // kotlin.String | 
 try {
-    val result : ListWorldExperienceAuditResponse = apiInstance.listWorldExperienceAudit(experienceId)
+    val result : ListWorldExperienceAuditResponse = apiInstance.listWorldExperienceAudit(experienceId, limit, cursor)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#listWorldExperienceAudit")
@@ -4186,6 +4487,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **cursor** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -4204,7 +4507,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperienceBans"></a>
 # **listWorldExperienceBans**
-> ListWorldExperienceBansResponse listWorldExperienceBans(experienceId)
+> ListWorldExperienceBansResponse listWorldExperienceBans(experienceId, cursor, limit)
 
 Players banned from your experience (by pairwise sub), oldest first (cursor).
 
@@ -4216,8 +4519,10 @@ Players banned from your experience (by pairwise sub), oldest first (cursor).
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val cursor : kotlin.String = cursor_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWorldExperienceBansResponse = apiInstance.listWorldExperienceBans(experienceId)
+    val result : ListWorldExperienceBansResponse = apiInstance.listWorldExperienceBans(experienceId, cursor, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#listWorldExperienceBans")
@@ -4233,6 +4538,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **cursor** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -4251,7 +4558,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperienceConfigVersions"></a>
 # **listWorldExperienceConfigVersions**
-> ListWorldExperienceConfigVersionsResponse listWorldExperienceConfigVersions(experienceId)
+> ListWorldExperienceConfigVersionsResponse listWorldExperienceConfigVersions(experienceId, limit, cursor)
 
 Config history, newest first: who changed which keys, when.
 
@@ -4263,8 +4570,10 @@ Config history, newest first: who changed which keys, when.
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val cursor : kotlin.String = cursor_example // kotlin.String | 
 try {
-    val result : ListWorldExperienceConfigVersionsResponse = apiInstance.listWorldExperienceConfigVersions(experienceId)
+    val result : ListWorldExperienceConfigVersionsResponse = apiInstance.listWorldExperienceConfigVersions(experienceId, limit, cursor)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#listWorldExperienceConfigVersions")
@@ -4280,6 +4589,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **cursor** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -4298,7 +4609,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperienceEvents"></a>
 # **listWorldExperienceEvents**
-> ListWorldExperienceEventsResponse listWorldExperienceEvents(experienceId)
+> ListWorldExperienceEventsResponse listWorldExperienceEvents(experienceId, includeEnded)
 
 Scheduled and live events (?includeEnded&#x3D;true for history).
 
@@ -4310,8 +4621,9 @@ Scheduled and live events (?includeEnded&#x3D;true for history).
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val includeEnded : kotlin.Boolean = true // kotlin.Boolean | 
 try {
-    val result : ListWorldExperienceEventsResponse = apiInstance.listWorldExperienceEvents(experienceId)
+    val result : ListWorldExperienceEventsResponse = apiInstance.listWorldExperienceEvents(experienceId, includeEnded)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#listWorldExperienceEvents")
@@ -4327,6 +4639,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **includeEnded** | **kotlin.Boolean**|  | [optional]
 
 ### Return type
 
@@ -4392,7 +4705,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperienceModerationReports"></a>
 # **listWorldExperienceModerationReports**
-> ListWorldExperienceModerationReportsResponse listWorldExperienceModerationReports(experienceId)
+> ListWorldExperienceModerationReportsResponse listWorldExperienceModerationReports(experienceId, cursor, limit)
 
 Reports about your experience, newest first (cursor). Reporter identity, account ids and other players&#39; words are removed.
 
@@ -4404,8 +4717,10 @@ Reports about your experience, newest first (cursor). Reporter identity, account
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val cursor : kotlin.String = cursor_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWorldExperienceModerationReportsResponse = apiInstance.listWorldExperienceModerationReports(experienceId)
+    val result : ListWorldExperienceModerationReportsResponse = apiInstance.listWorldExperienceModerationReports(experienceId, cursor, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#listWorldExperienceModerationReports")
@@ -4421,6 +4736,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **cursor** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -4678,7 +4995,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldExperiences"></a>
 # **listWorldExperiences**
-> ListWorldExperiencesResponse listWorldExperiences()
+> ListWorldExperiencesResponse listWorldExperiences(cursor, limit)
 
 Your experiences, newest first; cursor-paged (?cursor&#x3D;&amp;limit&#x3D;).
 
@@ -4689,8 +5006,10 @@ Your experiences, newest first; cursor-paged (?cursor&#x3D;&amp;limit&#x3D;).
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val cursor : kotlin.String = cursor_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWorldExperiencesResponse = apiInstance.listWorldExperiences()
+    val result : ListWorldExperiencesResponse = apiInstance.listWorldExperiences(cursor, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#listWorldExperiences")
@@ -4702,7 +5021,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -4764,7 +5087,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldGameMine"></a>
 # **listWorldGameMine**
-> ListWorldGameMineResponse listWorldGameMine()
+> ListWorldGameMineResponse listWorldGameMine(q, status, engine, genre, template, owner, flag, sort)
 
 Every game you own or collaborate on, 3D worlds and Classic, filtered (?q&amp;status&amp;engine&amp;genre&amp;template&amp;owner&amp;flag&amp;sort; sort&#x3D;revenue &#x3D; highest earning first). Each row carries revenueCents: your creator-ledger earnings from it in USD cents (null for Classic).
 
@@ -4775,8 +5098,16 @@ Every game you own or collaborate on, 3D worlds and Classic, filtered (?q&amp;st
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val q : kotlin.String = q_example // kotlin.String | 
+val status : kotlin.String = status_example // kotlin.String | 
+val engine : kotlin.String = engine_example // kotlin.String | 
+val genre : kotlin.String = genre_example // kotlin.String | 
+val template : kotlin.String = template_example // kotlin.String | 
+val owner : kotlin.String = owner_example // kotlin.String | 
+val flag : kotlin.String = flag_example // kotlin.String | 
+val sort : kotlin.String = sort_example // kotlin.String | 
 try {
-    val result : ListWorldGameMineResponse = apiInstance.listWorldGameMine()
+    val result : ListWorldGameMineResponse = apiInstance.listWorldGameMine(q, status, engine, genre, template, owner, flag, sort)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#listWorldGameMine")
@@ -4788,7 +5119,17 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **kotlin.String**|  | [optional]
+ **status** | **kotlin.String**|  | [optional] [enum: active, all, draft, archived, private, unlisted, public, in_review, changes_requested, friends, deleted]
+ **engine** | **kotlin.String**|  | [optional] [enum: all, world, classic]
+ **genre** | **kotlin.String**|  | [optional]
+ **template** | **kotlin.String**|  | [optional]
+ **owner** | **kotlin.String**|  | [optional] [enum: all, shared, mine]
+ **flag** | **kotlin.String**|  | [optional] [enum: all, reports]
+ **sort** | **kotlin.String**|  | [optional] [enum: name, revenue, created, updated, players]
 
 ### Return type
 
@@ -4936,7 +5277,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldShopListings"></a>
 # **listWorldShopListings**
-> ListWorldShopListingsResponse listWorldShopListings()
+> ListWorldShopListingsResponse listWorldShopListings(q, limit, experienceId)
 
 Your live Crossly listings a game can show and sell (shop objects bind to their id).
 
@@ -4947,8 +5288,11 @@ Your live Crossly listings a game can show and sell (shop objects bind to their 
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val q : kotlin.String = q_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 try {
-    val result : ListWorldShopListingsResponse = apiInstance.listWorldShopListings()
+    val result : ListWorldShopListingsResponse = apiInstance.listWorldShopListings(q, limit, experienceId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#listWorldShopListings")
@@ -4960,7 +5304,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **experienceId** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -4979,7 +5328,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldTransferRequests"></a>
 # **listWorldTransferRequests**
-> ListWorldTransferRequestsResponse listWorldTransferRequests()
+> ListWorldTransferRequestsResponse listWorldTransferRequests(direction, status, experienceId)
 
 Ownership transfer requests you were asked (incoming) or sent (outgoing), newest first (?direction&amp;status&amp;experienceId).
 
@@ -4990,8 +5339,11 @@ Ownership transfer requests you were asked (incoming) or sent (outgoing), newest
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val direction : kotlin.String = direction_example // kotlin.String | 
+val status : kotlin.String = status_example // kotlin.String | 
+val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 try {
-    val result : ListWorldTransferRequestsResponse = apiInstance.listWorldTransferRequests()
+    val result : ListWorldTransferRequestsResponse = apiInstance.listWorldTransferRequests(direction, status, experienceId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#listWorldTransferRequests")
@@ -5003,7 +5355,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **direction** | **kotlin.String**|  | [optional] [enum: all, incoming, outgoing]
+ **status** | **kotlin.String**|  | [optional] [enum: all, expired, pending, cancelled, accepted, declined]
+ **experienceId** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -5065,7 +5422,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldExperience"></a>
 # **updateWorldExperience**
-> WorldExperienceResponse updateWorldExperience(experienceId)
+> WorldExperienceResponse updateWorldExperience(experienceId, updateWorldExperienceRequest)
 
 Edit name, description, genre, rating or icon.
 
@@ -5077,8 +5434,9 @@ Edit name, description, genre, rating or icon.
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val updateWorldExperienceRequest : UpdateWorldExperienceRequest =  // UpdateWorldExperienceRequest | 
 try {
-    val result : WorldExperienceResponse = apiInstance.updateWorldExperience(experienceId)
+    val result : WorldExperienceResponse = apiInstance.updateWorldExperience(experienceId, updateWorldExperienceRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperience")
@@ -5094,6 +5452,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **updateWorldExperienceRequest** | **UpdateWorldExperienceRequest**|  | [optional]
 
 ### Return type
 
@@ -5107,12 +5466,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceAccessLimit"></a>
 # **updateWorldExperienceAccessLimit**
-> GetWorldExperienceAccessLimitResponse updateWorldExperienceAccessLimit(experienceId)
+> GetWorldExperienceAccessLimitResponse updateWorldExperienceAccessLimit(experienceId, updateWorldExperienceAccessLimitRequest)
 
 Limit who can play: { crewOnly } (only members of the owner&#39;s crew), { countryMode: all|allow|block, countries: [&#39;US&#39;, ...] }. The owner and team are never limited.
 
@@ -5124,8 +5483,9 @@ Limit who can play: { crewOnly } (only members of the owner&#39;s crew), { count
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val updateWorldExperienceAccessLimitRequest : UpdateWorldExperienceAccessLimitRequest =  // UpdateWorldExperienceAccessLimitRequest | 
 try {
-    val result : GetWorldExperienceAccessLimitResponse = apiInstance.updateWorldExperienceAccessLimit(experienceId)
+    val result : GetWorldExperienceAccessLimitResponse = apiInstance.updateWorldExperienceAccessLimit(experienceId, updateWorldExperienceAccessLimitRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperienceAccessLimit")
@@ -5141,6 +5501,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **updateWorldExperienceAccessLimitRequest** | **UpdateWorldExperienceAccessLimitRequest**|  | [optional]
 
 ### Return type
 
@@ -5154,12 +5515,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceAlertSetting"></a>
 # **updateWorldExperienceAlertSetting**
-> GetWorldExperienceAlertSettingResponse updateWorldExperienceAlertSetting(experienceId)
+> GetWorldExperienceAlertSettingResponse updateWorldExperienceAlertSetting(experienceId, updateWorldExperienceAlertSettingRequest)
 
 Change alert rules and quiet hours.
 
@@ -5171,8 +5532,9 @@ Change alert rules and quiet hours.
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val updateWorldExperienceAlertSettingRequest : UpdateWorldExperienceAlertSettingRequest =  // UpdateWorldExperienceAlertSettingRequest | 
 try {
-    val result : GetWorldExperienceAlertSettingResponse = apiInstance.updateWorldExperienceAlertSetting(experienceId)
+    val result : GetWorldExperienceAlertSettingResponse = apiInstance.updateWorldExperienceAlertSetting(experienceId, updateWorldExperienceAlertSettingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperienceAlertSetting")
@@ -5188,6 +5550,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **updateWorldExperienceAlertSettingRequest** | **UpdateWorldExperienceAlertSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -5201,12 +5564,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceChatSetting"></a>
 # **updateWorldExperienceChatSetting**
-> GetWorldExperienceChatSettingResponse updateWorldExperienceChatSetting(experienceId)
+> GetWorldExperienceChatSettingResponse updateWorldExperienceChatSetting(experienceId, updateWorldExperienceChatSettingRequest)
 
 Turn text chat off or use the strict filter for everyone (never looser than the platform).
 
@@ -5218,8 +5581,9 @@ Turn text chat off or use the strict filter for everyone (never looser than the 
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val updateWorldExperienceChatSettingRequest : UpdateWorldExperienceChatSettingRequest =  // UpdateWorldExperienceChatSettingRequest | 
 try {
-    val result : GetWorldExperienceChatSettingResponse = apiInstance.updateWorldExperienceChatSetting(experienceId)
+    val result : GetWorldExperienceChatSettingResponse = apiInstance.updateWorldExperienceChatSetting(experienceId, updateWorldExperienceChatSettingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperienceChatSetting")
@@ -5235,6 +5599,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **updateWorldExperienceChatSettingRequest** | **UpdateWorldExperienceChatSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -5248,12 +5613,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceConfig"></a>
 # **updateWorldExperienceConfig**
-> WorldExperienceConfigResponse updateWorldExperienceConfig(experienceId)
+> WorldExperienceConfigResponse updateWorldExperienceConfig(experienceId, updateWorldExperienceConfigRequest)
 
 Save the whole config document. Running servers get it within seconds (ConfigService.Changed). baseVersion guards against overwriting a newer save (409).
 
@@ -5265,8 +5630,9 @@ Save the whole config document. Running servers get it within seconds (ConfigSer
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val updateWorldExperienceConfigRequest : UpdateWorldExperienceConfigRequest =  // UpdateWorldExperienceConfigRequest | 
 try {
-    val result : WorldExperienceConfigResponse = apiInstance.updateWorldExperienceConfig(experienceId)
+    val result : WorldExperienceConfigResponse = apiInstance.updateWorldExperienceConfig(experienceId, updateWorldExperienceConfigRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperienceConfig")
@@ -5282,6 +5648,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **updateWorldExperienceConfigRequest** | **UpdateWorldExperienceConfigRequest**|  | [optional]
 
 ### Return type
 
@@ -5295,12 +5662,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceConfigValue"></a>
 # **updateWorldExperienceConfigValue**
-> WorldExperienceConfigResponse updateWorldExperienceConfigValue(experienceId)
+> WorldExperienceConfigResponse updateWorldExperienceConfigValue(experienceId, updateWorldExperienceConfigValueRequest)
 
 Set and/or remove individual config keys.
 
@@ -5312,8 +5679,9 @@ Set and/or remove individual config keys.
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val updateWorldExperienceConfigValueRequest : UpdateWorldExperienceConfigValueRequest =  // UpdateWorldExperienceConfigValueRequest | 
 try {
-    val result : WorldExperienceConfigResponse = apiInstance.updateWorldExperienceConfigValue(experienceId)
+    val result : WorldExperienceConfigResponse = apiInstance.updateWorldExperienceConfigValue(experienceId, updateWorldExperienceConfigValueRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperienceConfigValue")
@@ -5329,6 +5697,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **updateWorldExperienceConfigValueRequest** | **UpdateWorldExperienceConfigValueRequest**|  | [optional]
 
 ### Return type
 
@@ -5342,12 +5711,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceEvent"></a>
 # **updateWorldExperienceEvent**
-> WorldExperienceEventResponse updateWorldExperienceEvent(experienceId, eventId)
+> WorldExperienceEventResponse updateWorldExperienceEvent(experienceId, eventId, updateWorldExperienceEventRequest)
 
 Reschedule or change a scheduled event; a live event may only move its end.
 
@@ -5360,8 +5729,9 @@ Reschedule or change a scheduled event; a live event may only move its end.
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val eventId : kotlin.String = eventId_example // kotlin.String | 
+val updateWorldExperienceEventRequest : UpdateWorldExperienceEventRequest =  // UpdateWorldExperienceEventRequest | 
 try {
-    val result : WorldExperienceEventResponse = apiInstance.updateWorldExperienceEvent(experienceId, eventId)
+    val result : WorldExperienceEventResponse = apiInstance.updateWorldExperienceEvent(experienceId, eventId, updateWorldExperienceEventRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperienceEvent")
@@ -5378,6 +5748,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **eventId** | **kotlin.String**|  |
+ **updateWorldExperienceEventRequest** | **UpdateWorldExperienceEventRequest**|  | [optional]
 
 ### Return type
 
@@ -5391,12 +5762,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceExperiment"></a>
 # **updateWorldExperienceExperiment**
-> WorldExperienceExperimentResponse updateWorldExperienceExperiment(experienceId, experimentId)
+> WorldExperienceExperimentResponse updateWorldExperienceExperiment(experienceId, experimentId, updateWorldExperienceExperimentRequest)
 
 Edit a draft (a running experiment may only rename or reword).
 
@@ -5409,8 +5780,9 @@ Edit a draft (a running experiment may only rename or reword).
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val experimentId : kotlin.String = experimentId_example // kotlin.String | 
+val updateWorldExperienceExperimentRequest : UpdateWorldExperienceExperimentRequest =  // UpdateWorldExperienceExperimentRequest | 
 try {
-    val result : WorldExperienceExperimentResponse = apiInstance.updateWorldExperienceExperiment(experienceId, experimentId)
+    val result : WorldExperienceExperimentResponse = apiInstance.updateWorldExperienceExperiment(experienceId, experimentId, updateWorldExperienceExperimentRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperienceExperiment")
@@ -5427,6 +5799,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **experimentId** | **kotlin.String**|  |
+ **updateWorldExperienceExperimentRequest** | **UpdateWorldExperienceExperimentRequest**|  | [optional]
 
 ### Return type
 
@@ -5440,12 +5813,61 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="updateWorldExperienceLocalization"></a>
+# **updateWorldExperienceLocalization**
+> WorldExperienceLocalizationResponse updateWorldExperienceLocalization(experienceId, updateWorldExperienceLocalizationRequest)
+
+Save languages: { locales: { es: { name, description, strings: { \&quot;shop.title\&quot;: \&quot;Tienda\&quot; } } } }. Each language sent replaces that language; the rest stay. English holds the source string table (its name and description are the Details).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorldsApi()
+val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val updateWorldExperienceLocalizationRequest : UpdateWorldExperienceLocalizationRequest =  // UpdateWorldExperienceLocalizationRequest | 
+try {
+    val result : WorldExperienceLocalizationResponse = apiInstance.updateWorldExperienceLocalization(experienceId, updateWorldExperienceLocalizationRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorldsApi#updateWorldExperienceLocalization")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorldsApi#updateWorldExperienceLocalization")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **experienceId** | **kotlin.String**|  |
+ **updateWorldExperienceLocalizationRequest** | **UpdateWorldExperienceLocalizationRequest**|  | [optional]
+
+### Return type
+
+**WorldExperienceLocalizationResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceMaturity"></a>
 # **updateWorldExperienceMaturity**
-> UpdateWorldExperienceMaturityResponse updateWorldExperienceMaturity(experienceId)
+> UpdateWorldExperienceMaturityResponse updateWorldExperienceMaturity(experienceId, createWorldRatingComputeRequest)
 
 Answer the questionnaire: { answers }. A stricter rating applies now; a looser or first Mature rating waits for the next reviewed publish (takesEffect).
 
@@ -5457,8 +5879,9 @@ Answer the questionnaire: { answers }. A stricter rating applies now; a looser o
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldRatingComputeRequest : CreateWorldRatingComputeRequest =  // CreateWorldRatingComputeRequest | 
 try {
-    val result : UpdateWorldExperienceMaturityResponse = apiInstance.updateWorldExperienceMaturity(experienceId)
+    val result : UpdateWorldExperienceMaturityResponse = apiInstance.updateWorldExperienceMaturity(experienceId, createWorldRatingComputeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperienceMaturity")
@@ -5474,6 +5897,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldRatingComputeRequest** | **CreateWorldRatingComputeRequest**|  | [optional]
 
 ### Return type
 
@@ -5487,12 +5911,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperiencePlace"></a>
 # **updateWorldExperiencePlace**
-> WorldExperiencePlaceResponse updateWorldExperiencePlace(experienceId, placeId)
+> WorldExperiencePlaceResponse updateWorldExperiencePlace(experienceId, placeId, createWorldExperiencePlaceRequest)
 
 Place settings: name, max players (1-50), fill target, social slots, empty shutdown.
 
@@ -5505,8 +5929,9 @@ Place settings: name, max players (1-50), fill target, social slots, empty shutd
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val createWorldExperiencePlaceRequest : CreateWorldExperiencePlaceRequest =  // CreateWorldExperiencePlaceRequest | 
 try {
-    val result : WorldExperiencePlaceResponse = apiInstance.updateWorldExperiencePlace(experienceId, placeId)
+    val result : WorldExperiencePlaceResponse = apiInstance.updateWorldExperiencePlace(experienceId, placeId, createWorldExperiencePlaceRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperiencePlace")
@@ -5523,6 +5948,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **createWorldExperiencePlaceRequest** | **CreateWorldExperiencePlaceRequest**|  | [optional]
 
 ### Return type
 
@@ -5536,12 +5962,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperiencePlaceDraft"></a>
 # **updateWorldExperiencePlaceDraft**
-> GetWorldExperiencePlaceDraftResponse updateWorldExperiencePlaceDraft(experienceId, placeId)
+> GetWorldExperiencePlaceDraftResponse updateWorldExperiencePlaceDraft(experienceId, placeId, updateWorldExperiencePlaceDraftRequest)
 
 Save the draft. baseRevision is the revision you loaded (0 for none); a newer save elsewhere answers 409 draft_conflict.
 
@@ -5554,8 +5980,9 @@ Save the draft. baseRevision is the revision you loaded (0 for none); a newer sa
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
+val updateWorldExperiencePlaceDraftRequest : UpdateWorldExperiencePlaceDraftRequest =  // UpdateWorldExperiencePlaceDraftRequest | 
 try {
-    val result : GetWorldExperiencePlaceDraftResponse = apiInstance.updateWorldExperiencePlaceDraft(experienceId, placeId)
+    val result : GetWorldExperiencePlaceDraftResponse = apiInstance.updateWorldExperiencePlaceDraft(experienceId, placeId, updateWorldExperiencePlaceDraftRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperiencePlaceDraft")
@@ -5572,6 +5999,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
+ **updateWorldExperiencePlaceDraftRequest** | **UpdateWorldExperiencePlaceDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -5585,12 +6013,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperiencePlaceVersionNote"></a>
 # **updateWorldExperiencePlaceVersionNote**
-> UpdateWorldExperiencePlaceVersionNoteResponse updateWorldExperiencePlaceVersionNote(experienceId, placeId, versionId)
+> UpdateWorldExperiencePlaceVersionNoteResponse updateWorldExperiencePlaceVersionNote(experienceId, placeId, versionId, updateWorldExperiencePlaceVersionNoteRequest)
 
 Edit a release version&#39;s changelog (the game page&#39;s What&#39;s new): { notes } up to 2000 characters.
 
@@ -5604,8 +6032,9 @@ val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val placeId : kotlin.String = placeId_example // kotlin.String | 
 val versionId : kotlin.String = versionId_example // kotlin.String | 
+val updateWorldExperiencePlaceVersionNoteRequest : UpdateWorldExperiencePlaceVersionNoteRequest =  // UpdateWorldExperiencePlaceVersionNoteRequest | 
 try {
-    val result : UpdateWorldExperiencePlaceVersionNoteResponse = apiInstance.updateWorldExperiencePlaceVersionNote(experienceId, placeId, versionId)
+    val result : UpdateWorldExperiencePlaceVersionNoteResponse = apiInstance.updateWorldExperiencePlaceVersionNote(experienceId, placeId, versionId, updateWorldExperiencePlaceVersionNoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperiencePlaceVersionNote")
@@ -5623,6 +6052,7 @@ Name | Type | Description  | Notes
  **experienceId** | **kotlin.String**|  |
  **placeId** | **kotlin.String**|  |
  **versionId** | **kotlin.String**|  |
+ **updateWorldExperiencePlaceVersionNoteRequest** | **UpdateWorldExperiencePlaceVersionNoteRequest**|  | [optional]
 
 ### Return type
 
@@ -5636,12 +6066,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperiencePublish"></a>
 # **updateWorldExperiencePublish**
-> WorldExperienceResponse2 updateWorldExperiencePublish(experienceId, requestId)
+> WorldExperienceResponse2 updateWorldExperiencePublish(experienceId, requestId, updateWorldExperiencePublishRequest)
 
 Steps 2–5: details, rating questionnaire answers, access (private | friends | unlisted | public), money review acknowledgement.
 
@@ -5654,8 +6084,9 @@ Steps 2–5: details, rating questionnaire answers, access (private | friends | 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val requestId : kotlin.String = requestId_example // kotlin.String | 
+val updateWorldExperiencePublishRequest : UpdateWorldExperiencePublishRequest =  // UpdateWorldExperiencePublishRequest | 
 try {
-    val result : WorldExperienceResponse2 = apiInstance.updateWorldExperiencePublish(experienceId, requestId)
+    val result : WorldExperienceResponse2 = apiInstance.updateWorldExperiencePublish(experienceId, requestId, updateWorldExperiencePublishRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperiencePublish")
@@ -5672,6 +6103,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **requestId** | **kotlin.String**|  |
+ **updateWorldExperiencePublishRequest** | **UpdateWorldExperiencePublishRequest**|  | [optional]
 
 ### Return type
 
@@ -5685,12 +6117,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceShowcase"></a>
 # **updateWorldExperienceShowcase**
-> UpdateWorldExperienceShowcaseResponse updateWorldExperienceShowcase(experienceId)
+> UpdateWorldExperienceShowcaseResponse updateWorldExperienceShowcase(experienceId, updateBrandDropListingRequest)
 
 Set the showcased listings: { listingIds } (Crossly shop slugs of the owner&#39;s live listings, max 12, in order).
 
@@ -5702,8 +6134,9 @@ Set the showcased listings: { listingIds } (Crossly shop slugs of the owner&#39;
 
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val updateBrandDropListingRequest : UpdateBrandDropListingRequest =  // UpdateBrandDropListingRequest | 
 try {
-    val result : UpdateWorldExperienceShowcaseResponse = apiInstance.updateWorldExperienceShowcase(experienceId)
+    val result : UpdateWorldExperienceShowcaseResponse = apiInstance.updateWorldExperienceShowcase(experienceId, updateBrandDropListingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldExperienceShowcase")
@@ -5719,6 +6152,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest**|  | [optional]
 
 ### Return type
 
@@ -5732,12 +6166,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldFavorite"></a>
 # **updateWorldFavorite**
-> WorldResponse3 updateWorldFavorite()
+> WorldResponse3 updateWorldFavorite(updateWorldFavoriteRequest)
 
 Favourite or un-favourite an experience (idempotent).
 
@@ -5748,8 +6182,9 @@ Favourite or un-favourite an experience (idempotent).
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val updateWorldFavoriteRequest : UpdateWorldFavoriteRequest =  // UpdateWorldFavoriteRequest | 
 try {
-    val result : WorldResponse3 = apiInstance.updateWorldFavorite()
+    val result : WorldResponse3 = apiInstance.updateWorldFavorite(updateWorldFavoriteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldFavorite")
@@ -5761,7 +6196,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldFavoriteRequest** | **UpdateWorldFavoriteRequest**|  | [optional]
 
 ### Return type
 
@@ -5775,12 +6213,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldMature"></a>
 # **updateWorldMature**
-> GetWorldMatureResponse updateWorldMature()
+> GetWorldMatureResponse updateWorldMature(updateWorldMatureRequest)
 
 Switch \&quot;Show Mature experiences\&quot; on or off: { showMature }. On is refused while a final step blocks (too young, region, parental controls, safety hold); it never skips the ID check.
 
@@ -5791,8 +6229,9 @@ Switch \&quot;Show Mature experiences\&quot; on or off: { showMature }. On is re
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val updateWorldMatureRequest : UpdateWorldMatureRequest =  // UpdateWorldMatureRequest | 
 try {
-    val result : GetWorldMatureResponse = apiInstance.updateWorldMature()
+    val result : GetWorldMatureResponse = apiInstance.updateWorldMature(updateWorldMatureRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldMature")
@@ -5804,7 +6243,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldMatureRequest** | **UpdateWorldMatureRequest**|  | [optional]
 
 ### Return type
 
@@ -5818,12 +6260,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldMePref"></a>
 # **updateWorldMePref**
-> GetWorldMePrefResponse updateWorldMePref()
+> GetWorldMePrefResponse updateWorldMePref(updateWorldMePrefRequest)
 
 Set your Crossly Carnival choices.
 
@@ -5834,8 +6276,9 @@ Set your Crossly Carnival choices.
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val updateWorldMePrefRequest : UpdateWorldMePrefRequest =  // UpdateWorldMePrefRequest | 
 try {
-    val result : GetWorldMePrefResponse = apiInstance.updateWorldMePref()
+    val result : GetWorldMePrefResponse = apiInstance.updateWorldMePref(updateWorldMePrefRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldMePref")
@@ -5847,7 +6290,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldMePrefRequest** | **UpdateWorldMePrefRequest**|  | [optional]
 
 ### Return type
 
@@ -5861,12 +6307,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldParentalChildren"></a>
 # **updateWorldParentalChildren**
-> WorldParentalResponse updateWorldParentalChildren(childId)
+> WorldParentalResponse updateWorldParentalChildren(childId, updateWorldParentalChildrenRequest)
 
 Change a linked account&#39;s limits with your PIN: { pin, settings: { maxRating: everyone|teen, chat: on|friends|off, monthlySpendLimitCents (0 &#x3D; no purchases, null &#x3D; no limit) } }. Enforced server-side at join, chat, the purchase prompt and checkout.
 
@@ -5878,8 +6324,9 @@ Change a linked account&#39;s limits with your PIN: { pin, settings: { maxRating
 
 val apiInstance = WorldsApi()
 val childId : kotlin.String = childId_example // kotlin.String | 
+val updateWorldParentalChildrenRequest : UpdateWorldParentalChildrenRequest =  // UpdateWorldParentalChildrenRequest | 
 try {
-    val result : WorldParentalResponse = apiInstance.updateWorldParentalChildren(childId)
+    val result : WorldParentalResponse = apiInstance.updateWorldParentalChildren(childId, updateWorldParentalChildrenRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldParentalChildren")
@@ -5895,6 +6342,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **childId** | **kotlin.String**|  |
+ **updateWorldParentalChildrenRequest** | **UpdateWorldParentalChildrenRequest**|  | [optional]
 
 ### Return type
 
@@ -5908,12 +6356,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldVote"></a>
 # **updateWorldVote**
-> WorldResponse3 updateWorldVote()
+> WorldResponse3 updateWorldVote(updateWorldVoteRequest)
 
 Thumbs up, down, or null to withdraw: one vote per player per experience, counted only after 10 minutes of play (403 vote_needs_playtime before). A light ranking signal.
 
@@ -5924,8 +6372,9 @@ Thumbs up, down, or null to withdraw: one vote per player per experience, counte
 //import net.crossly.models.*
 
 val apiInstance = WorldsApi()
+val updateWorldVoteRequest : UpdateWorldVoteRequest =  // UpdateWorldVoteRequest | 
 try {
-    val result : WorldResponse3 = apiInstance.updateWorldVote()
+    val result : WorldResponse3 = apiInstance.updateWorldVote(updateWorldVoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#updateWorldVote")
@@ -5937,7 +6386,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldVoteRequest** | **UpdateWorldVoteRequest**|  | [optional]
 
 ### Return type
 
@@ -5951,6 +6403,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

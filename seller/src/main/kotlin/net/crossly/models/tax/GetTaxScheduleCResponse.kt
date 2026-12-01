@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,9 +32,11 @@ import com.squareup.moshi.Json
  * 
  *
  * @param year 
- * @param grossReceipts 
+ * @param accountingMethod Line F, the accounting method the books (and so every line) are kept on.
+ * @param grossReceipts Line 1: sales, rental income and tips.
  * @param returnsAndAllowances 
  * @param netSales 
+ * @param otherIncome Line 6: rental deposits kept (damage claims recovered, deposits forfeited).
  * @param expenses 
  * @param totalExpenses Line 28. Part II only: cost of goods is line 4, not an expense.
  * @param netProfit Line 31.
@@ -52,6 +54,11 @@ data class GetTaxScheduleCResponse (
     @Json(name = "year")
     val year: java.math.BigDecimal,
 
+    /* Line F, the accounting method the books (and so every line) are kept on. */
+    @Json(name = "accountingMethod")
+    val accountingMethod: GetTaxScheduleCResponse.AccountingMethod,
+
+    /* Line 1: sales, rental income and tips. */
     @Json(name = "grossReceipts")
     val grossReceipts: java.math.BigDecimal,
 
@@ -60,6 +67,10 @@ data class GetTaxScheduleCResponse (
 
     @Json(name = "netSales")
     val netSales: java.math.BigDecimal,
+
+    /* Line 6: rental deposits kept (damage claims recovered, deposits forfeited). */
+    @Json(name = "otherIncome")
+    val otherIncome: java.math.BigDecimal,
 
     @Json(name = "expenses")
     val expenses: GetTaxScheduleCResponseExpenses,
@@ -94,5 +105,16 @@ data class GetTaxScheduleCResponse (
     @Json(name = "address")
     val address: kotlin.String? = null
 
-)
+) {
+
+    /**
+     * Line F, the accounting method the books (and so every line) are kept on.
+     *
+     * Values: CASH,ACCRUAL
+     */
+    enum class AccountingMethod(val value: kotlin.String) {
+        @Json(name = "cash") CASH("cash"),
+        @Json(name = "accrual") ACCRUAL("accrual");
+    }
+}
 

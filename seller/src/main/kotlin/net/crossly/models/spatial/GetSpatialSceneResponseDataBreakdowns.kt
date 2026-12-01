@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -43,7 +43,7 @@ data class GetSpatialSceneResponseDataBreakdowns (
     /**
      * 
      *
-     * Values: brand,label,status,age,condition,size,title,valueOption,set,team,year,grade,game,franchise,era,genre,colour,exhibitor
+     * Values: brand,label,status,age,condition,size,title,valueOption,set,year,team,grade,game,franchise,era,genre,colour,exhibitor
      */
     enum class Facet(val value: kotlin.String) {
         @Json(name = "brand") brand("brand"),
@@ -55,8 +55,8 @@ data class GetSpatialSceneResponseDataBreakdowns (
         @Json(name = "title") title("title"),
         @Json(name = "value") valueOption("value"),
         @Json(name = "set") set("set"),
-        @Json(name = "team") team("team"),
         @Json(name = "year") year("year"),
+        @Json(name = "team") team("team"),
         @Json(name = "grade") grade("grade"),
         @Json(name = "game") game("game"),
         @Json(name = "franchise") franchise("franchise"),

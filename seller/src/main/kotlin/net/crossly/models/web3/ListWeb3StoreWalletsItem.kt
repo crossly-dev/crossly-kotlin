@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,6 +20,7 @@
 
 package net.crossly.models.web3
 
+import net.crossly.models.web3.ListWeb3StoreWalletsItemMarketplacesItem
 
 import com.squareup.moshi.Json
 
@@ -32,6 +33,7 @@ import com.squareup.moshi.Json
  * @param linkedAt 
  * @param isDefault The store's default selling wallet on this network (1124): the one set with setDefaultStoreWallet, else the oldest link of the family. Exactly one per family that has a link.
  * @param autoImport 1187: a sync of this wallet adds new NFTs to this store's inventory.
+ * @param marketplaces 1197 (spec CN3): the NFT marketplaces this store lists from this wallet on (only its network's).
  * @param label 
  * @param verifiedAt 
  * @param linkedByUserId 
@@ -58,6 +60,10 @@ data class ListWeb3StoreWalletsItem (
     /* 1187: a sync of this wallet adds new NFTs to this store's inventory. */
     @Json(name = "autoImport")
     val autoImport: kotlin.Boolean,
+
+    /* 1197 (spec CN3): the NFT marketplaces this store lists from this wallet on (only its network's). */
+    @Json(name = "marketplaces")
+    val marketplaces: kotlin.collections.List<ListWeb3StoreWalletsItemMarketplacesItem>,
 
     @Json(name = "label")
     val label: kotlin.String? = null,

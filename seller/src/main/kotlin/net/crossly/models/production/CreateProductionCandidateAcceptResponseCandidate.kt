@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -32,19 +32,19 @@ import com.squareup.moshi.Json
  * @param createdAt 
  * @param updatedAt 
  * @param status 
- * @param cosmeticId 
  * @param merchantId 
+ * @param cosmeticId 
  * @param creatorSubjectId 
  * @param designerRoyaltyBps 
  * @param fundingAtEligibleCents 
  * @param distinctHoldersAtEligible 
  * @param holderPriority 
  * @param retailPriceCents 
+ * @param unitCostCents 
  * @param acceptedAt 
  * @param completedAt 
  * @param creatorUserId 
  * @param editionSize 
- * @param unitCostCents 
  * @param runCostCents 
  * @param holderPriceCents 
  * @param designBrief 
@@ -68,11 +68,11 @@ data class CreateProductionCandidateAcceptResponseCandidate (
     @Json(name = "status")
     val status: kotlin.String,
 
-    @Json(name = "cosmeticId")
-    val cosmeticId: kotlin.String,
-
     @Json(name = "merchantId")
     val merchantId: kotlin.String,
+
+    @Json(name = "cosmeticId")
+    val cosmeticId: kotlin.String,
 
     @Json(name = "creatorSubjectId")
     val creatorSubjectId: kotlin.String,
@@ -92,6 +92,9 @@ data class CreateProductionCandidateAcceptResponseCandidate (
     @Json(name = "retailPriceCents")
     val retailPriceCents: java.math.BigDecimal? = null,
 
+    @Json(name = "unitCostCents")
+    val unitCostCents: java.math.BigDecimal? = null,
+
     @Json(name = "acceptedAt")
     val acceptedAt: java.time.OffsetDateTime? = null,
 
@@ -103,9 +106,6 @@ data class CreateProductionCandidateAcceptResponseCandidate (
 
     @Json(name = "editionSize")
     val editionSize: java.math.BigDecimal? = null,
-
-    @Json(name = "unitCostCents")
-    val unitCostCents: java.math.BigDecimal? = null,
 
     @Json(name = "runCostCents")
     val runCostCents: java.math.BigDecimal? = null,

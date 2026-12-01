@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,9 +20,11 @@
 
 package net.crossly.models.product
 
-import net.crossly.models.product.GetProductFeedReportResponseItems
+import net.crossly.models.product.GetProductFeedIssueResponseItems
+import net.crossly.models.product.GetProductFeedReportResponseCurrency
 import net.crossly.models.product.GetProductFeedReportResponseSample
 import net.crossly.models.product.GetProductFeedReportResponseStats
+import net.crossly.models.product.GetProductFeedReportResponseStore
 
 import com.squareup.moshi.Json
 
@@ -34,6 +36,8 @@ import com.squareup.moshi.Json
  * @param truncated True when the catalogue is bigger than the scan cap and the counts cover only the first part.
  * @param items Items with at least one issue (errors first), capped.
  * @param sample The first few items exactly as the channel will receive them.
+ * @param store 
+ * @param currency 
  */
 
 data class GetProductFeedReportResponse (
@@ -51,11 +55,17 @@ data class GetProductFeedReportResponse (
 
     /* Items with at least one issue (errors first), capped. */
     @Json(name = "items")
-    val items: kotlin.collections.List<GetProductFeedReportResponseItems>,
+    val items: kotlin.collections.List<GetProductFeedIssueResponseItems>,
 
     /* The first few items exactly as the channel will receive them. */
     @Json(name = "sample")
-    val sample: kotlin.collections.List<GetProductFeedReportResponseSample>
+    val sample: kotlin.collections.List<GetProductFeedReportResponseSample>,
+
+    @Json(name = "store")
+    val store: GetProductFeedReportResponseStore,
+
+    @Json(name = "currency")
+    val currency: GetProductFeedReportResponseCurrency
 
 )
 

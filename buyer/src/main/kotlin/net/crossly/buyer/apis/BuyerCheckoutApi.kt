@@ -22,9 +22,11 @@ package net.crossly.buyer.apis
 
 import java.io.IOException
 
-import net.crossly.buyer.models.common.CreateBuyerCheckoutResponse
+import net.crossly.buyer.models.checkout.CreateBuyerCheckoutRequest
+import net.crossly.buyer.models.checkout.CreateBuyerCheckoutResponse
 import net.crossly.buyer.models.common.Error
-import net.crossly.buyer.models.common.GetBuyerCheckoutControlResponse
+import net.crossly.buyer.models.checkout.GetBuyerCheckoutControlResponse
+import net.crossly.buyer.models.checkout.UpdateBuyerCheckoutControlRequest
 
 import com.squareup.moshi.Json
 
@@ -52,6 +54,7 @@ class BuyerCheckoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Buy a listing without being present.
     * An Idempotency-Key header is REQUIRED — this endpoint refuses without one, because a retried request would otherwise buy the item twice and a retry is the most likely thing an automated buyer does. Derive the key from what you are buying and reuse it across retries; a fresh random value per attempt satisfies the check and keeps the bug. The item is QUOTED first and the delivered total is checked against both your maxTotalCents and this key&#39;s limits before anything is charged. Pass shippingServiceId to choose the shipping speed (default: the cheapest). On a listing with options (catalog detail &#x60;variants&#x60;), pass listingVariantId: without one the quote is refused and &#x60;details.options&#x60; names them. A card that demands 3-D Secure cannot be charged unattended; that answers 402 with &#x60;authentication_required&#x60; and the purchase must be finished on Crossly. Optional payInCurrency (e.g. \&quot;eur\&quot;) charges the card in that currency at the rate quoted in this request, including a 3% conversion charge; the response then carries chargeCurrency + chargeAmountMinor. Limits and maxTotalCents stay in USD cents. Pre-orders cannot be paid in another currency (422 currency_unavailable).
+    * @param createBuyerCheckoutRequest  
     * @return CreateBuyerCheckoutResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -61,8 +64,8 @@ class BuyerCheckoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBuyerCheckout() : CreateBuyerCheckoutResponse {
-        val localVarResponse = createBuyerCheckoutWithHttpInfo()
+    fun createBuyerCheckout(createBuyerCheckoutRequest: CreateBuyerCheckoutRequest) : CreateBuyerCheckoutResponse {
+        val localVarResponse = createBuyerCheckoutWithHttpInfo(createBuyerCheckoutRequest = createBuyerCheckoutRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBuyerCheckoutResponse
@@ -82,16 +85,17 @@ class BuyerCheckoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Buy a listing without being present.
     * An Idempotency-Key header is REQUIRED — this endpoint refuses without one, because a retried request would otherwise buy the item twice and a retry is the most likely thing an automated buyer does. Derive the key from what you are buying and reuse it across retries; a fresh random value per attempt satisfies the check and keeps the bug. The item is QUOTED first and the delivered total is checked against both your maxTotalCents and this key&#39;s limits before anything is charged. Pass shippingServiceId to choose the shipping speed (default: the cheapest). On a listing with options (catalog detail &#x60;variants&#x60;), pass listingVariantId: without one the quote is refused and &#x60;details.options&#x60; names them. A card that demands 3-D Secure cannot be charged unattended; that answers 402 with &#x60;authentication_required&#x60; and the purchase must be finished on Crossly. Optional payInCurrency (e.g. \&quot;eur\&quot;) charges the card in that currency at the rate quoted in this request, including a 3% conversion charge; the response then carries chargeCurrency + chargeAmountMinor. Limits and maxTotalCents stay in USD cents. Pre-orders cannot be paid in another currency (422 currency_unavailable).
+    * @param createBuyerCheckoutRequest  
     * @return ApiResponse<CreateBuyerCheckoutResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBuyerCheckoutWithHttpInfo() : ApiResponse<CreateBuyerCheckoutResponse?> {
-        val localVariableConfig = createBuyerCheckoutRequestConfig()
+    fun createBuyerCheckoutWithHttpInfo(createBuyerCheckoutRequest: CreateBuyerCheckoutRequest) : ApiResponse<CreateBuyerCheckoutResponse?> {
+        val localVariableConfig = createBuyerCheckoutRequestConfig(createBuyerCheckoutRequest = createBuyerCheckoutRequest)
 
-        return request<Unit, CreateBuyerCheckoutResponse>(
+        return request<CreateBuyerCheckoutRequest, CreateBuyerCheckoutResponse>(
             localVariableConfig
         )
     }
@@ -99,12 +103,14 @@ class BuyerCheckoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * To obtain the request config of the operation createBuyerCheckout
     *
+    * @param createBuyerCheckoutRequest  
     * @return RequestConfig
     */
-    fun createBuyerCheckoutRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBuyerCheckoutRequestConfig(createBuyerCheckoutRequest: CreateBuyerCheckoutRequest) : RequestConfig<CreateBuyerCheckoutRequest> {
+        val localVariableBody = createBuyerCheckoutRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -186,6 +192,7 @@ class BuyerCheckoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Switch this key on for spending, and set its limits.
     * A key can only ever raise or lower ITS OWN limits, and only if the token already carries buyer:checkout:write. Turning it off takes effect immediately.
+    * @param updateBuyerCheckoutControlRequest  
     * @return GetBuyerCheckoutControlResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -195,8 +202,8 @@ class BuyerCheckoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBuyerCheckoutControl() : GetBuyerCheckoutControlResponse {
-        val localVarResponse = updateBuyerCheckoutControlWithHttpInfo()
+    fun updateBuyerCheckoutControl(updateBuyerCheckoutControlRequest: UpdateBuyerCheckoutControlRequest) : GetBuyerCheckoutControlResponse {
+        val localVarResponse = updateBuyerCheckoutControlWithHttpInfo(updateBuyerCheckoutControlRequest = updateBuyerCheckoutControlRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetBuyerCheckoutControlResponse
@@ -216,16 +223,17 @@ class BuyerCheckoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Switch this key on for spending, and set its limits.
     * A key can only ever raise or lower ITS OWN limits, and only if the token already carries buyer:checkout:write. Turning it off takes effect immediately.
+    * @param updateBuyerCheckoutControlRequest  
     * @return ApiResponse<GetBuyerCheckoutControlResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBuyerCheckoutControlWithHttpInfo() : ApiResponse<GetBuyerCheckoutControlResponse?> {
-        val localVariableConfig = updateBuyerCheckoutControlRequestConfig()
+    fun updateBuyerCheckoutControlWithHttpInfo(updateBuyerCheckoutControlRequest: UpdateBuyerCheckoutControlRequest) : ApiResponse<GetBuyerCheckoutControlResponse?> {
+        val localVariableConfig = updateBuyerCheckoutControlRequestConfig(updateBuyerCheckoutControlRequest = updateBuyerCheckoutControlRequest)
 
-        return request<Unit, GetBuyerCheckoutControlResponse>(
+        return request<UpdateBuyerCheckoutControlRequest, GetBuyerCheckoutControlResponse>(
             localVariableConfig
         )
     }
@@ -233,12 +241,14 @@ class BuyerCheckoutApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * To obtain the request config of the operation updateBuyerCheckoutControl
     *
+    * @param updateBuyerCheckoutControlRequest  
     * @return RequestConfig
     */
-    fun updateBuyerCheckoutControlRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateBuyerCheckoutControlRequestConfig(updateBuyerCheckoutControlRequest: UpdateBuyerCheckoutControlRequest) : RequestConfig<UpdateBuyerCheckoutControlRequest> {
+        val localVariableBody = updateBuyerCheckoutControlRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

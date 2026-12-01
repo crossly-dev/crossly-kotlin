@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,8 +20,9 @@
 
 package net.crossly.models.inventory
 
-import net.crossly.models.inventory.CreateInventoryCsvImportResponseCapacity
+import net.crossly.models.imports.CreateImportCompetitorResponseCapacity
 import net.crossly.models.inventory.CreateInventoryCsvImportResponseProblems
+import net.crossly.models.inventory.CreateInventoryCsvImportResponseRows
 
 import com.squareup.moshi.Json
 
@@ -39,6 +40,7 @@ import com.squareup.moshi.Json
  * @param skippedOverLimit New rows left out because the monthly item limit was reached.
  * @param capacity 
  * @param dryRun True when nothing was written — a preview pass.
+ * @param rows Per-row outcome, in file order — only when the caller asked (`withRows`).
  */
 
 data class CreateInventoryCsvImportResponse (
@@ -75,11 +77,15 @@ data class CreateInventoryCsvImportResponse (
     val skippedOverLimit: java.math.BigDecimal,
 
     @Json(name = "capacity")
-    val capacity: CreateInventoryCsvImportResponseCapacity,
+    val capacity: CreateImportCompetitorResponseCapacity,
 
     /* True when nothing was written — a preview pass. */
     @Json(name = "dryRun")
-    val dryRun: kotlin.Boolean
+    val dryRun: kotlin.Boolean,
+
+    /* Per-row outcome, in file order — only when the caller asked (`withRows`). */
+    @Json(name = "rows")
+    val rows: kotlin.collections.List<CreateInventoryCsvImportResponseRows>? = null
 
 )
 

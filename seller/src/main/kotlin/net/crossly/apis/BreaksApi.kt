@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,11 +23,13 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.breaks.CreateBreakDrawResponse
+import net.crossly.models.breaks.CreateBreakRequest
 import net.crossly.models.breaks.CreateBreakResponse
+import net.crossly.models.breaks.CreateBreakSpotHitRequest
+import net.crossly.models.live.DeleteLiveClipResponse
 import net.crossly.models.common.Error
 import net.crossly.models.breaks.GetBreakResponse
 import net.crossly.models.breaks.ListBreaksResponse
-import net.crossly.models.group.UpdateGroupBuyResponse
 
 import com.squareup.moshi.Json
 
@@ -55,6 +57,7 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
     * 
+    * @param createBreakRequest  
     * @return CreateBreakResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -64,8 +67,8 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBreak() : CreateBreakResponse {
-        val localVarResponse = createBreakWithHttpInfo()
+    fun createBreak(createBreakRequest: CreateBreakRequest) : CreateBreakResponse {
+        val localVarResponse = createBreakWithHttpInfo(createBreakRequest = createBreakRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBreakResponse
@@ -85,16 +88,17 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * Start a break on one of your listings: pick (buyers choose a spot) or random (drawn). The seed is committed now and revealed at the draw.
     * 
+    * @param createBreakRequest  
     * @return ApiResponse<CreateBreakResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBreakWithHttpInfo() : ApiResponse<CreateBreakResponse?> {
-        val localVariableConfig = createBreakRequestConfig()
+    fun createBreakWithHttpInfo(createBreakRequest: CreateBreakRequest) : ApiResponse<CreateBreakResponse?> {
+        val localVariableConfig = createBreakRequestConfig(createBreakRequest = createBreakRequest)
 
-        return request<Unit, CreateBreakResponse>(
+        return request<CreateBreakRequest, CreateBreakResponse>(
             localVariableConfig
         )
     }
@@ -102,12 +106,14 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     /**
     * To obtain the request config of the operation createBreak
     *
+    * @param createBreakRequest  
     * @return RequestConfig
     */
-    fun createBreakRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBreakRequestConfig(createBreakRequest: CreateBreakRequest) : RequestConfig<CreateBreakRequest> {
+        val localVariableBody = createBreakRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -123,7 +129,7 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Cancel a break before any spot is paid for; after that, refund those orders instead (409).
     * 
     * @param id  
-    * @return UpdateGroupBuyResponse
+    * @return DeleteLiveClipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -132,11 +138,11 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBreakCancel(id: kotlin.String) : UpdateGroupBuyResponse {
+    fun createBreakCancel(id: kotlin.String) : DeleteLiveClipResponse {
         val localVarResponse = createBreakCancelWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -154,16 +160,16 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Cancel a break before any spot is paid for; after that, refund those orders instead (409).
     * 
     * @param id  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBreakCancelWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
+    fun createBreakCancelWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
         val localVariableConfig = createBreakCancelRequestConfig(id = id)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<Unit, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -263,7 +269,7 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Mark the product opened on stream.
     * 
     * @param id  
-    * @return UpdateGroupBuyResponse
+    * @return DeleteLiveClipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -272,11 +278,11 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBreakOpened(id: kotlin.String) : UpdateGroupBuyResponse {
+    fun createBreakOpened(id: kotlin.String) : DeleteLiveClipResponse {
         val localVarResponse = createBreakOpenedWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -294,16 +300,16 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * Mark the product opened on stream.
     * 
     * @param id  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBreakOpenedWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
+    fun createBreakOpenedWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
         val localVariableConfig = createBreakOpenedRequestConfig(id = id)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<Unit, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -334,7 +340,8 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param id  
     * @param spotId  
-    * @return UpdateGroupBuyResponse
+    * @param createBreakSpotHitRequest  
+    * @return DeleteLiveClipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -343,11 +350,11 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBreakSpotHit(id: kotlin.String, spotId: kotlin.String) : UpdateGroupBuyResponse {
-        val localVarResponse = createBreakSpotHitWithHttpInfo(id = id, spotId = spotId)
+    fun createBreakSpotHit(id: kotlin.String, spotId: kotlin.String, createBreakSpotHitRequest: CreateBreakSpotHitRequest) : DeleteLiveClipResponse {
+        val localVarResponse = createBreakSpotHitWithHttpInfo(id = id, spotId = spotId, createBreakSpotHitRequest = createBreakSpotHitRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -366,16 +373,17 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * 
     * @param id  
     * @param spotId  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @param createBreakSpotHitRequest  
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBreakSpotHitWithHttpInfo(id: kotlin.String, spotId: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
-        val localVariableConfig = createBreakSpotHitRequestConfig(id = id, spotId = spotId)
+    fun createBreakSpotHitWithHttpInfo(id: kotlin.String, spotId: kotlin.String, createBreakSpotHitRequest: CreateBreakSpotHitRequest) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = createBreakSpotHitRequestConfig(id = id, spotId = spotId, createBreakSpotHitRequest = createBreakSpotHitRequest)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<CreateBreakSpotHitRequest, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -385,12 +393,14 @@ class BreaksApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     *
     * @param id  
     * @param spotId  
+    * @param createBreakSpotHitRequest  
     * @return RequestConfig
     */
-    fun createBreakSpotHitRequestConfig(id: kotlin.String, spotId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createBreakSpotHitRequestConfig(id: kotlin.String, spotId: kotlin.String, createBreakSpotHitRequest: CreateBreakSpotHitRequest) : RequestConfig<CreateBreakSpotHitRequest> {
+        val localVariableBody = createBreakSpotHitRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

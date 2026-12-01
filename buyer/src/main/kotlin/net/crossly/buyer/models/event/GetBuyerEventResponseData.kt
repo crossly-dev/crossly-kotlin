@@ -136,12 +136,12 @@ data class GetBuyerEventResponseData (
     /**
      * 
      *
-     * Values: LIVE,ENDED,UPCOMING
+     * Values: LIVE,UPCOMING,ENDED
      */
     enum class Phase(val value: kotlin.String) {
         @Json(name = "live") LIVE("live"),
-        @Json(name = "ended") ENDED("ended"),
-        @Json(name = "upcoming") UPCOMING("upcoming");
+        @Json(name = "upcoming") UPCOMING("upcoming"),
+        @Json(name = "ended") ENDED("ended");
     }
 }
 

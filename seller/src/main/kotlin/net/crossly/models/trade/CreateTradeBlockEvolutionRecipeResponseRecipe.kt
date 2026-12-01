@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -31,13 +31,13 @@ import com.squareup.moshi.Json
  * @param active 
  * @param createdAt 
  * @param updatedAt 
- * @param version 
  * @param merchantId 
+ * @param version 
  * @param creatorSubjectId 
  * @param outputCosmeticId 
  * @param inputAVariantId 
- * @param reviewedAt 
  * @param note 
+ * @param reviewedAt 
  * @param inputACondition 
  * @param inputAGradeKey 
  * @param inputBVariantId 
@@ -63,11 +63,11 @@ data class CreateTradeBlockEvolutionRecipeResponseRecipe (
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
 
-    @Json(name = "version")
-    val version: java.math.BigDecimal,
-
     @Json(name = "merchantId")
     val merchantId: kotlin.String,
+
+    @Json(name = "version")
+    val version: java.math.BigDecimal,
 
     @Json(name = "creatorSubjectId")
     val creatorSubjectId: kotlin.String,
@@ -78,11 +78,11 @@ data class CreateTradeBlockEvolutionRecipeResponseRecipe (
     @Json(name = "inputAVariantId")
     val inputAVariantId: kotlin.String,
 
-    @Json(name = "reviewedAt")
-    val reviewedAt: java.time.OffsetDateTime? = null,
-
     @Json(name = "note")
     val note: kotlin.String? = null,
+
+    @Json(name = "reviewedAt")
+    val reviewedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "inputACondition")
     val inputACondition: kotlin.String? = null,

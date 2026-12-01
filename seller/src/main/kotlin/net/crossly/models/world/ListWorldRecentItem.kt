@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -166,13 +166,13 @@ data class ListWorldRecentItem (
     /**
      * 
      *
-     * Values: SHOPPING,OTHER,STRATEGY,SOCIAL,HANGOUT,SIMULATION,OBBY,ADVENTURE,ROLEPLAY,SPORTS,ARCADE,CARD_GAMES
+     * Values: SHOPPING,OTHER,SOCIAL,STRATEGY,HANGOUT,SIMULATION,OBBY,ADVENTURE,ROLEPLAY,SPORTS,ARCADE,CARD_GAMES
      */
     enum class Genre(val value: kotlin.String) {
         @Json(name = "shopping") SHOPPING("shopping"),
         @Json(name = "other") OTHER("other"),
-        @Json(name = "strategy") STRATEGY("strategy"),
         @Json(name = "social") SOCIAL("social"),
+        @Json(name = "strategy") STRATEGY("strategy"),
         @Json(name = "hangout") HANGOUT("hangout"),
         @Json(name = "simulation") SIMULATION("simulation"),
         @Json(name = "obby") OBBY("obby"),

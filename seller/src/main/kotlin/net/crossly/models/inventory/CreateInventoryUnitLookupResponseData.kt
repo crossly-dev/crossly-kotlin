@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,7 +27,13 @@ import com.squareup.moshi.Json
  * 
  *
  * @param found 
- * @param reason 
+ * @param unitId 
+ * @param inventoryItemId 
+ * @param orderId 
+ * @param status 
+ * @param matchedBy 
+ * @param serial The unit's serial (or IMEI, ...) as recorded, for the packer to read; null when it has none.
+ * @param passportCode The unit's live passport code, when it has one.
  */
 
 data class CreateInventoryUnitLookupResponseData (
@@ -35,8 +41,39 @@ data class CreateInventoryUnitLookupResponseData (
     @Json(name = "found")
     val found: kotlin.Boolean,
 
-    @Json(name = "reason")
-    val reason: kotlin.String
+    @Json(name = "unitId")
+    val unitId: kotlin.String? = null,
 
-)
+    @Json(name = "inventoryItemId")
+    val inventoryItemId: kotlin.String? = null,
+
+    @Json(name = "orderId")
+    val orderId: kotlin.String? = null,
+
+    @Json(name = "status")
+    val status: kotlin.String? = null,
+
+    @Json(name = "matchedBy")
+    val matchedBy: CreateInventoryUnitLookupResponseData.MatchedBy? = null,
+
+    /* The unit's serial (or IMEI, ...) as recorded, for the packer to read; null when it has none. */
+    @Json(name = "serial")
+    val serial: kotlin.String? = null,
+
+    /* The unit's live passport code, when it has one. */
+    @Json(name = "passportCode")
+    val passportCode: kotlin.String? = null
+
+) {
+
+    /**
+     * 
+     *
+     * Values: PASSPORT,SERIAL
+     */
+    enum class MatchedBy(val value: kotlin.String) {
+        @Json(name = "passport") PASSPORT("passport"),
+        @Json(name = "serial") SERIAL("serial");
+    }
+}
 

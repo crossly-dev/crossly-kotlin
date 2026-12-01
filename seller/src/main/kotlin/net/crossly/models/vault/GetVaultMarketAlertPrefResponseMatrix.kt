@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,16 +20,17 @@
 
 package net.crossly.models.vault
 
-import net.crossly.models.vault.GetVaultMarketAlertPrefResponseMatrixAccount
+import net.crossly.models.vault.GetVaultMarketAlertPrefResponseMatrixFill
 
 import com.squareup.moshi.Json
 
 /**
  * 
  *
+ * @param fill 
  * @param account 
  * @param price 
- * @param fill 
+ * @param follow 
  * @param auction 
  * @param prediction 
  * @param optionExpiry 
@@ -39,7 +40,6 @@ import com.squareup.moshi.Json
  * @param marketOpen 
  * @param receiptToken 
  * @param setGoal 
- * @param follow 
  * @param shareOffering 
  * @param shareVote 
  * @param optionSettlement 
@@ -48,56 +48,56 @@ import com.squareup.moshi.Json
 
 data class GetVaultMarketAlertPrefResponseMatrix (
 
+    @Json(name = "fill")
+    val fill: GetVaultMarketAlertPrefResponseMatrixFill,
+
     @Json(name = "account")
-    val account: GetVaultMarketAlertPrefResponseMatrixAccount,
+    val account: GetVaultMarketAlertPrefResponseMatrixFill,
 
     @Json(name = "price")
-    val price: GetVaultMarketAlertPrefResponseMatrixAccount,
-
-    @Json(name = "fill")
-    val fill: GetVaultMarketAlertPrefResponseMatrixAccount,
-
-    @Json(name = "auction")
-    val auction: GetVaultMarketAlertPrefResponseMatrixAccount,
-
-    @Json(name = "prediction")
-    val prediction: GetVaultMarketAlertPrefResponseMatrixAccount,
-
-    @Json(name = "option_expiry")
-    val optionExpiry: GetVaultMarketAlertPrefResponseMatrixAccount,
-
-    @Json(name = "margin_call")
-    val marginCall: GetVaultMarketAlertPrefResponseMatrixAccount,
-
-    @Json(name = "adl")
-    val adl: GetVaultMarketAlertPrefResponseMatrixAccount,
-
-    @Json(name = "p2p_loan")
-    val p2pLoan: GetVaultMarketAlertPrefResponseMatrixAccount,
-
-    @Json(name = "market_open")
-    val marketOpen: GetVaultMarketAlertPrefResponseMatrixAccount,
-
-    @Json(name = "receipt_token")
-    val receiptToken: GetVaultMarketAlertPrefResponseMatrixAccount,
-
-    @Json(name = "set_goal")
-    val setGoal: GetVaultMarketAlertPrefResponseMatrixAccount,
+    val price: GetVaultMarketAlertPrefResponseMatrixFill,
 
     @Json(name = "follow")
-    val follow: GetVaultMarketAlertPrefResponseMatrixAccount,
+    val follow: GetVaultMarketAlertPrefResponseMatrixFill,
+
+    @Json(name = "auction")
+    val auction: GetVaultMarketAlertPrefResponseMatrixFill,
+
+    @Json(name = "prediction")
+    val prediction: GetVaultMarketAlertPrefResponseMatrixFill,
+
+    @Json(name = "option_expiry")
+    val optionExpiry: GetVaultMarketAlertPrefResponseMatrixFill,
+
+    @Json(name = "margin_call")
+    val marginCall: GetVaultMarketAlertPrefResponseMatrixFill,
+
+    @Json(name = "adl")
+    val adl: GetVaultMarketAlertPrefResponseMatrixFill,
+
+    @Json(name = "p2p_loan")
+    val p2pLoan: GetVaultMarketAlertPrefResponseMatrixFill,
+
+    @Json(name = "market_open")
+    val marketOpen: GetVaultMarketAlertPrefResponseMatrixFill,
+
+    @Json(name = "receipt_token")
+    val receiptToken: GetVaultMarketAlertPrefResponseMatrixFill,
+
+    @Json(name = "set_goal")
+    val setGoal: GetVaultMarketAlertPrefResponseMatrixFill,
 
     @Json(name = "share_offering")
-    val shareOffering: GetVaultMarketAlertPrefResponseMatrixAccount,
+    val shareOffering: GetVaultMarketAlertPrefResponseMatrixFill,
 
     @Json(name = "share_vote")
-    val shareVote: GetVaultMarketAlertPrefResponseMatrixAccount,
+    val shareVote: GetVaultMarketAlertPrefResponseMatrixFill,
 
     @Json(name = "option_settlement")
-    val optionSettlement: GetVaultMarketAlertPrefResponseMatrixAccount,
+    val optionSettlement: GetVaultMarketAlertPrefResponseMatrixFill,
 
     @Json(name = "prediction_odds")
-    val predictionOdds: GetVaultMarketAlertPrefResponseMatrixAccount
+    val predictionOdds: GetVaultMarketAlertPrefResponseMatrixFill
 
 )
 

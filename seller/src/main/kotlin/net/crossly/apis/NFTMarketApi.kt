@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,10 +22,13 @@ package net.crossly.apis
 
 import java.io.IOException
 
-import net.crossly.models.common.CreateNftMarketExternalResaleResponse
-import net.crossly.models.common.CreateNftMarketListingResponse
+import net.crossly.models.nft.CreateNftMarketExternalResaleRequest
+import net.crossly.models.nft.CreateNftMarketExternalResaleResponse
+import net.crossly.models.nft.CreateNftMarketListingConfirmSaleRequest
+import net.crossly.models.nft.CreateNftMarketListingRequest
+import net.crossly.models.nft.CreateNftMarketListingResponse
 import net.crossly.models.common.Error
-import net.crossly.models.common.GetNftMarketListingResponse
+import net.crossly.models.nft.GetNftMarketListingResponse
 import net.crossly.models.common.OkResponse
 
 import com.squareup.moshi.Json
@@ -54,6 +57,7 @@ class NFTMarketApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
     * 
+    * @param createNftMarketExternalResaleRequest  
     * @return CreateNftMarketExternalResaleResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +67,8 @@ class NFTMarketApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createNftMarketExternalResale() : CreateNftMarketExternalResaleResponse {
-        val localVarResponse = createNftMarketExternalResaleWithHttpInfo()
+    fun createNftMarketExternalResale(createNftMarketExternalResaleRequest: CreateNftMarketExternalResaleRequest) : CreateNftMarketExternalResaleResponse {
+        val localVarResponse = createNftMarketExternalResaleWithHttpInfo(createNftMarketExternalResaleRequest = createNftMarketExternalResaleRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateNftMarketExternalResaleResponse
@@ -84,16 +88,17 @@ class NFTMarketApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Ops: record a Crossly NFT resold on ANY marketplace — maps mint → design and funds the pot. Admin PAT only.
     * 
+    * @param createNftMarketExternalResaleRequest  
     * @return ApiResponse<CreateNftMarketExternalResaleResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createNftMarketExternalResaleWithHttpInfo() : ApiResponse<CreateNftMarketExternalResaleResponse?> {
-        val localVariableConfig = createNftMarketExternalResaleRequestConfig()
+    fun createNftMarketExternalResaleWithHttpInfo(createNftMarketExternalResaleRequest: CreateNftMarketExternalResaleRequest) : ApiResponse<CreateNftMarketExternalResaleResponse?> {
+        val localVariableConfig = createNftMarketExternalResaleRequestConfig(createNftMarketExternalResaleRequest = createNftMarketExternalResaleRequest)
 
-        return request<Unit, CreateNftMarketExternalResaleResponse>(
+        return request<CreateNftMarketExternalResaleRequest, CreateNftMarketExternalResaleResponse>(
             localVariableConfig
         )
     }
@@ -101,12 +106,14 @@ class NFTMarketApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createNftMarketExternalResale
     *
+    * @param createNftMarketExternalResaleRequest  
     * @return RequestConfig
     */
-    fun createNftMarketExternalResaleRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createNftMarketExternalResaleRequestConfig(createNftMarketExternalResaleRequest: CreateNftMarketExternalResaleRequest) : RequestConfig<CreateNftMarketExternalResaleRequest> {
+        val localVariableBody = createNftMarketExternalResaleRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -121,6 +128,7 @@ class NFTMarketApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * List an NFT you own for resale on the Crossly marketplace.
     * 
+    * @param createNftMarketListingRequest  
     * @return CreateNftMarketListingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -130,8 +138,8 @@ class NFTMarketApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createNftMarketListing() : CreateNftMarketListingResponse {
-        val localVarResponse = createNftMarketListingWithHttpInfo()
+    fun createNftMarketListing(createNftMarketListingRequest: CreateNftMarketListingRequest) : CreateNftMarketListingResponse {
+        val localVarResponse = createNftMarketListingWithHttpInfo(createNftMarketListingRequest = createNftMarketListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateNftMarketListingResponse
@@ -151,16 +159,17 @@ class NFTMarketApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * List an NFT you own for resale on the Crossly marketplace.
     * 
+    * @param createNftMarketListingRequest  
     * @return ApiResponse<CreateNftMarketListingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createNftMarketListingWithHttpInfo() : ApiResponse<CreateNftMarketListingResponse?> {
-        val localVariableConfig = createNftMarketListingRequestConfig()
+    fun createNftMarketListingWithHttpInfo(createNftMarketListingRequest: CreateNftMarketListingRequest) : ApiResponse<CreateNftMarketListingResponse?> {
+        val localVariableConfig = createNftMarketListingRequestConfig(createNftMarketListingRequest = createNftMarketListingRequest)
 
-        return request<Unit, CreateNftMarketListingResponse>(
+        return request<CreateNftMarketListingRequest, CreateNftMarketListingResponse>(
             localVariableConfig
         )
     }
@@ -168,12 +177,14 @@ class NFTMarketApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createNftMarketListing
     *
+    * @param createNftMarketListingRequest  
     * @return RequestConfig
     */
-    fun createNftMarketListingRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createNftMarketListingRequestConfig(createNftMarketListingRequest: CreateNftMarketListingRequest) : RequestConfig<CreateNftMarketListingRequest> {
+        val localVariableBody = createNftMarketListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -259,6 +270,7 @@ class NFTMarketApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
     * 
     * @param id  
+    * @param createNftMarketListingConfirmSaleRequest  
     * @return OkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -268,8 +280,8 @@ class NFTMarketApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createNftMarketListingConfirmSale(id: kotlin.String) : OkResponse {
-        val localVarResponse = createNftMarketListingConfirmSaleWithHttpInfo(id = id)
+    fun createNftMarketListingConfirmSale(id: kotlin.String, createNftMarketListingConfirmSaleRequest: CreateNftMarketListingConfirmSaleRequest) : OkResponse {
+        val localVarResponse = createNftMarketListingConfirmSaleWithHttpInfo(id = id, createNftMarketListingConfirmSaleRequest = createNftMarketListingConfirmSaleRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
@@ -290,16 +302,17 @@ class NFTMarketApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
     * 
     * @param id  
+    * @param createNftMarketListingConfirmSaleRequest  
     * @return ApiResponse<OkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createNftMarketListingConfirmSaleWithHttpInfo(id: kotlin.String) : ApiResponse<OkResponse?> {
-        val localVariableConfig = createNftMarketListingConfirmSaleRequestConfig(id = id)
+    fun createNftMarketListingConfirmSaleWithHttpInfo(id: kotlin.String, createNftMarketListingConfirmSaleRequest: CreateNftMarketListingConfirmSaleRequest) : ApiResponse<OkResponse?> {
+        val localVariableConfig = createNftMarketListingConfirmSaleRequestConfig(id = id, createNftMarketListingConfirmSaleRequest = createNftMarketListingConfirmSaleRequest)
 
-        return request<Unit, OkResponse>(
+        return request<CreateNftMarketListingConfirmSaleRequest, OkResponse>(
             localVariableConfig
         )
     }
@@ -308,12 +321,14 @@ class NFTMarketApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createNftMarketListingConfirmSale
     *
     * @param id  
+    * @param createNftMarketListingConfirmSaleRequest  
     * @return RequestConfig
     */
-    fun createNftMarketListingConfirmSaleRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createNftMarketListingConfirmSaleRequestConfig(id: kotlin.String, createNftMarketListingConfirmSaleRequest: CreateNftMarketListingConfirmSaleRequest) : RequestConfig<CreateNftMarketListingConfirmSaleRequest> {
+        val localVariableBody = createNftMarketListingConfirmSaleRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

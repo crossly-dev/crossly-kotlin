@@ -5,6 +5,7 @@ All URIs are relative to *https://crossly.net/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createImport**](ImportsApi.md#createImport) | **POST** /v1/imports | Start a bulk-import job for an existing platform connection.
+[**createImportCompetitor**](ImportsApi.md#createImportCompetitor) | **POST** /v1/imports/competitor | Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
 [**getImport**](ImportsApi.md#getImport) | **GET** /v1/imports/{id} | Get one import job.
 [**getImportSite**](ImportsApi.md#getImportSite) | **GET** /v1/imports/sites | Which sites (eBay marketplaces) an account&#39;s listings are on, with counts — to choose what an import brings in.
 [**listImports**](ImportsApi.md#listImports) | **GET** /v1/imports | List bulk-import jobs.
@@ -12,7 +13,7 @@ Method | HTTP request | Description
 
 <a name="createImport"></a>
 # **createImport**
-> CreateImportResponse createImport()
+> CreateImportResponse createImport(createImportRequest)
 
 Start a bulk-import job for an existing platform connection.
 
@@ -23,8 +24,9 @@ Start a bulk-import job for an existing platform connection.
 //import net.crossly.models.*
 
 val apiInstance = ImportsApi()
+val createImportRequest : CreateImportRequest =  // CreateImportRequest | 
 try {
-    val result : CreateImportResponse = apiInstance.createImport()
+    val result : CreateImportResponse = apiInstance.createImport(createImportRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ImportsApi#createImport")
@@ -36,7 +38,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createImportRequest** | **CreateImportRequest**|  |
 
 ### Return type
 
@@ -50,7 +55,54 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createImportCompetitor"></a>
+# **createImportCompetitor**
+> CreateImportCompetitorResponse createImportCompetitor(createImportCompetitorRequest)
+
+Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = ImportsApi()
+val createImportCompetitorRequest : CreateImportCompetitorRequest =  // CreateImportCompetitorRequest | 
+try {
+    val result : CreateImportCompetitorResponse = apiInstance.createImportCompetitor(createImportCompetitorRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling ImportsApi#createImportCompetitor")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling ImportsApi#createImportCompetitor")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createImportCompetitorRequest** | **CreateImportCompetitorRequest**|  |
+
+### Return type
+
+**CreateImportCompetitorResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getImport"></a>

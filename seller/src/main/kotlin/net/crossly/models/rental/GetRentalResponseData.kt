@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,7 +28,7 @@ import net.crossly.models.rental.GetRentalResponseDataExtensions
 import net.crossly.models.rental.GetRentalResponseDataPayments
 import net.crossly.models.rental.GetRentalResponseDataShipping
 import net.crossly.models.rental.GetRentalResponseDataTimeline
-import net.crossly.models.common.RentalResponseDataInspection
+import net.crossly.models.common.ItemOk
 
 import com.squareup.moshi.Json
 
@@ -46,6 +46,7 @@ import com.squareup.moshi.Json
  * @param buyout 
  * @param inspection 
  * @param checklist 
+ * @param claimWindowDays 
  * @param cancellation 
  * @param actions 
  * @param payments 
@@ -79,6 +80,7 @@ import com.squareup.moshi.Json
  * @param threadId 
  * @param renterName 
  * @param returnPolicy 
+ * @param policy 
  * @param claimWindowEndsAt 
  * @param daysLeft 
  * @param shippedAt 
@@ -134,10 +136,13 @@ data class GetRentalResponseData (
     val buyout: GetRentalResponseDataBuyout,
 
     @Json(name = "inspection")
-    val inspection: kotlin.collections.List<RentalResponseDataInspection>,
+    val inspection: kotlin.collections.List<ItemOk>,
 
     @Json(name = "checklist")
     val checklist: kotlin.collections.List<kotlin.String>,
+
+    @Json(name = "claimWindowDays")
+    val claimWindowDays: java.math.BigDecimal,
 
     @Json(name = "cancellation")
     val cancellation: GetRentalResponseDataCancellation,
@@ -237,6 +242,9 @@ data class GetRentalResponseData (
 
     @Json(name = "returnPolicy")
     val returnPolicy: kotlin.String? = null,
+
+    @Json(name = "policy")
+    val policy: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
     @Json(name = "claimWindowEndsAt")
     val claimWindowEndsAt: kotlin.String? = null,

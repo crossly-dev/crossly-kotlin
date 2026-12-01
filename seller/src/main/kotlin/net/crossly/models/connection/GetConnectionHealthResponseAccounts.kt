@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -42,6 +42,7 @@ import com.squareup.moshi.Json
  * @param accountSlot 
  * @param label 
  * @param platformUsername 
+ * @param accountStatus The row's own status (null = never connected). The CN1 alert sweep reads it: only an `active` account alerts here, a needs_reauth one is connection_incidents'.
  * @param browser 
  * @param anchors 
  */
@@ -89,6 +90,10 @@ data class GetConnectionHealthResponseAccounts (
     @Json(name = "platformUsername")
     val platformUsername: kotlin.String? = null,
 
+    /* The row's own status (null = never connected). The CN1 alert sweep reads it: only an `active` account alerts here, a needs_reauth one is connection_incidents'. */
+    @Json(name = "accountStatus")
+    val accountStatus: GetConnectionHealthResponseAccounts.AccountStatus? = null,
+
     @Json(name = "browser")
     val browser: GetConnectionHealthResponseAccountsBrowser? = null,
 
@@ -117,24 +122,34 @@ data class GetConnectionHealthResponseAccounts (
     /**
      * 
      *
-     * Values: INFO,UNKNOWN,ERROR,WARN,OK
+     * Values: UNKNOWN,INFO,OK,ERROR,WARN
      */
     enum class Severity(val value: kotlin.String) {
-        @Json(name = "info") INFO("info"),
         @Json(name = "unknown") UNKNOWN("unknown"),
+        @Json(name = "info") INFO("info"),
+        @Json(name = "ok") OK("ok"),
         @Json(name = "error") ERROR("error"),
-        @Json(name = "warn") WARN("warn"),
-        @Json(name = "ok") OK("ok");
+        @Json(name = "warn") WARN("warn");
     }
     /**
      * 
      *
-     * Values: SELLER,CROSSLY,NOBODY
+     * Values: CROSSLY,SELLER,NOBODY
      */
     enum class Audience(val value: kotlin.String) {
-        @Json(name = "seller") SELLER("seller"),
         @Json(name = "crossly") CROSSLY("crossly"),
+        @Json(name = "seller") SELLER("seller"),
         @Json(name = "nobody") NOBODY("nobody");
+    }
+    /**
+     * The row's own status (null = never connected). The CN1 alert sweep reads it: only an `active` account alerts here, a needs_reauth one is connection_incidents'.
+     *
+     * Values: ACTIVE,ARCHIVED,NEEDS_REAUTH
+     */
+    enum class AccountStatus(val value: kotlin.String) {
+        @Json(name = "active") ACTIVE("active"),
+        @Json(name = "archived") ARCHIVED("archived"),
+        @Json(name = "needs_reauth") NEEDS_REAUTH("needs_reauth");
     }
 }
 

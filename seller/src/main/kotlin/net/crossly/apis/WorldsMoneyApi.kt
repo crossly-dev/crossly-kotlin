@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,7 +23,10 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.world.CreateWorldEarningPayoutAccountOnboardResponse
+import net.crossly.models.world.CreateWorldExperienceDropTableRequest
 import net.crossly.models.world.CreateWorldExperienceDropTableResponse
+import net.crossly.models.world.CreateWorldExperienceProductRequest
+import net.crossly.models.world.CreateWorldExperiencePurchaseRequest
 import net.crossly.models.world.CreateWorldExperiencePurchaseResponse
 import net.crossly.models.world.CreateWorldExperienceReceiptAckResponse
 import net.crossly.models.world.CreateWorldMeReceiptRefundResponse
@@ -44,6 +47,7 @@ import net.crossly.models.world.ListWorldExperienceDropTablesResponse
 import net.crossly.models.world.ListWorldExperienceProductsResponse
 import net.crossly.models.world.ListWorldExperienceReceiptsResponse
 import net.crossly.models.world.ListWorldMeSubscriptionsResponse
+import net.crossly.models.world.UpdateWorldExperienceProductRequest
 import net.crossly.models.common.WorldExperienceProductResponse
 
 import com.squareup.moshi.Json
@@ -140,6 +144,7 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
     * 
     * @param experienceId  
+    * @param createWorldExperienceDropTableRequest  (optional)
     * @return CreateWorldExperienceDropTableResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -149,8 +154,8 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceDropTable(experienceId: kotlin.String) : CreateWorldExperienceDropTableResponse {
-        val localVarResponse = createWorldExperienceDropTableWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceDropTable(experienceId: kotlin.String, createWorldExperienceDropTableRequest: CreateWorldExperienceDropTableRequest? = null) : CreateWorldExperienceDropTableResponse {
+        val localVarResponse = createWorldExperienceDropTableWithHttpInfo(experienceId = experienceId, createWorldExperienceDropTableRequest = createWorldExperienceDropTableRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperienceDropTableResponse
@@ -171,16 +176,17 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Declare a drop table for a paid random item: cosmetic or in-experience outcomes only. Crossly pre-simulates and hashes it.
     * 
     * @param experienceId  
+    * @param createWorldExperienceDropTableRequest  (optional)
     * @return ApiResponse<CreateWorldExperienceDropTableResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceDropTableWithHttpInfo(experienceId: kotlin.String) : ApiResponse<CreateWorldExperienceDropTableResponse?> {
-        val localVariableConfig = createWorldExperienceDropTableRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceDropTableWithHttpInfo(experienceId: kotlin.String, createWorldExperienceDropTableRequest: CreateWorldExperienceDropTableRequest? = null) : ApiResponse<CreateWorldExperienceDropTableResponse?> {
+        val localVariableConfig = createWorldExperienceDropTableRequestConfig(experienceId = experienceId, createWorldExperienceDropTableRequest = createWorldExperienceDropTableRequest)
 
-        return request<Unit, CreateWorldExperienceDropTableResponse>(
+        return request<CreateWorldExperienceDropTableRequest, CreateWorldExperienceDropTableResponse>(
             localVariableConfig
         )
     }
@@ -189,12 +195,14 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation createWorldExperienceDropTable
     *
     * @param experienceId  
+    * @param createWorldExperienceDropTableRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceDropTableRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceDropTableRequestConfig(experienceId: kotlin.String, createWorldExperienceDropTableRequest: CreateWorldExperienceDropTableRequest? = null) : RequestConfig<CreateWorldExperienceDropTableRequest> {
+        val localVariableBody = createWorldExperienceDropTableRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -210,6 +218,7 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
     * 
     * @param experienceId  
+    * @param createWorldExperienceProductRequest  (optional)
     * @return WorldExperienceProductResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -219,8 +228,8 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceProduct(experienceId: kotlin.String) : WorldExperienceProductResponse {
-        val localVarResponse = createWorldExperienceProductWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceProduct(experienceId: kotlin.String, createWorldExperienceProductRequest: CreateWorldExperienceProductRequest? = null) : WorldExperienceProductResponse {
+        val localVarResponse = createWorldExperienceProductWithHttpInfo(experienceId = experienceId, createWorldExperienceProductRequest = createWorldExperienceProductRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceProductResponse
@@ -241,16 +250,17 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Create a product: price 50-100,000 cents (a private server may be free), optional per-country prices. Paid random items need an approved drop table and are never tradeable.
     * 
     * @param experienceId  
+    * @param createWorldExperienceProductRequest  (optional)
     * @return ApiResponse<WorldExperienceProductResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceProductWithHttpInfo(experienceId: kotlin.String) : ApiResponse<WorldExperienceProductResponse?> {
-        val localVariableConfig = createWorldExperienceProductRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceProductWithHttpInfo(experienceId: kotlin.String, createWorldExperienceProductRequest: CreateWorldExperienceProductRequest? = null) : ApiResponse<WorldExperienceProductResponse?> {
+        val localVariableConfig = createWorldExperienceProductRequestConfig(experienceId = experienceId, createWorldExperienceProductRequest = createWorldExperienceProductRequest)
 
-        return request<Unit, WorldExperienceProductResponse>(
+        return request<CreateWorldExperienceProductRequest, WorldExperienceProductResponse>(
             localVariableConfig
         )
     }
@@ -259,12 +269,14 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation createWorldExperienceProduct
     *
     * @param experienceId  
+    * @param createWorldExperienceProductRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceProductRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceProductRequestConfig(experienceId: kotlin.String, createWorldExperienceProductRequest: CreateWorldExperienceProductRequest? = null) : RequestConfig<CreateWorldExperienceProductRequest> {
+        val localVariableBody = createWorldExperienceProductRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -353,6 +365,7 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
     * 
     * @param experienceId  
+    * @param createWorldExperiencePurchaseRequest  (optional)
     * @return CreateWorldExperiencePurchaseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -362,8 +375,8 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperiencePurchase(experienceId: kotlin.String) : CreateWorldExperiencePurchaseResponse {
-        val localVarResponse = createWorldExperiencePurchaseWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperiencePurchase(experienceId: kotlin.String, createWorldExperiencePurchaseRequest: CreateWorldExperiencePurchaseRequest? = null) : CreateWorldExperiencePurchaseResponse {
+        val localVarResponse = createWorldExperiencePurchaseWithHttpInfo(experienceId = experienceId, createWorldExperiencePurchaseRequest = createWorldExperiencePurchaseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperiencePurchaseResponse
@@ -384,16 +397,17 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Open a purchase sheet for a product (paid access, a pass…). Returns checkoutPath: the player pays only in the Crossly checkout.
     * 
     * @param experienceId  
+    * @param createWorldExperiencePurchaseRequest  (optional)
     * @return ApiResponse<CreateWorldExperiencePurchaseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperiencePurchaseWithHttpInfo(experienceId: kotlin.String) : ApiResponse<CreateWorldExperiencePurchaseResponse?> {
-        val localVariableConfig = createWorldExperiencePurchaseRequestConfig(experienceId = experienceId)
+    fun createWorldExperiencePurchaseWithHttpInfo(experienceId: kotlin.String, createWorldExperiencePurchaseRequest: CreateWorldExperiencePurchaseRequest? = null) : ApiResponse<CreateWorldExperiencePurchaseResponse?> {
+        val localVariableConfig = createWorldExperiencePurchaseRequestConfig(experienceId = experienceId, createWorldExperiencePurchaseRequest = createWorldExperiencePurchaseRequest)
 
-        return request<Unit, CreateWorldExperiencePurchaseResponse>(
+        return request<CreateWorldExperiencePurchaseRequest, CreateWorldExperiencePurchaseResponse>(
             localVariableConfig
         )
     }
@@ -402,12 +416,14 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation createWorldExperiencePurchase
     *
     * @param experienceId  
+    * @param createWorldExperiencePurchaseRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperiencePurchaseRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperiencePurchaseRequestConfig(experienceId: kotlin.String, createWorldExperiencePurchaseRequest: CreateWorldExperiencePurchaseRequest? = null) : RequestConfig<CreateWorldExperiencePurchaseRequest> {
+        val localVariableBody = createWorldExperiencePurchaseRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1253,6 +1269,8 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     /**
     * Your creator ledger, newest first: every earning and reversal. Cursor-paged.
     * 
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ListWorldEarningLedgerResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1262,8 +1280,8 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldEarningLedger() : ListWorldEarningLedgerResponse {
-        val localVarResponse = listWorldEarningLedgerWithHttpInfo()
+    fun listWorldEarningLedger(cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListWorldEarningLedgerResponse {
+        val localVarResponse = listWorldEarningLedgerWithHttpInfo(cursor = cursor, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldEarningLedgerResponse
@@ -1283,14 +1301,16 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     /**
     * Your creator ledger, newest first: every earning and reversal. Cursor-paged.
     * 
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListWorldEarningLedgerResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldEarningLedgerWithHttpInfo() : ApiResponse<ListWorldEarningLedgerResponse?> {
-        val localVariableConfig = listWorldEarningLedgerRequestConfig()
+    fun listWorldEarningLedgerWithHttpInfo(cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListWorldEarningLedgerResponse?> {
+        val localVariableConfig = listWorldEarningLedgerRequestConfig(cursor = cursor, limit = limit)
 
         return request<Unit, ListWorldEarningLedgerResponse>(
             localVariableConfig
@@ -1300,11 +1320,21 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     /**
     * To obtain the request config of the operation listWorldEarningLedger
     *
+    * @param cursor  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listWorldEarningLedgerRequestConfig() : RequestConfig<Unit> {
+    fun listWorldEarningLedgerRequestConfig(cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1528,6 +1558,9 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since&#x3D;.
     * 
     * @param experienceId  
+    * @param cursor  (optional)
+    * @param limit  (optional)
+    * @param since  (optional)
     * @return ListWorldExperienceReceiptsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1537,8 +1570,8 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorldExperienceReceipts(experienceId: kotlin.String) : ListWorldExperienceReceiptsResponse {
-        val localVarResponse = listWorldExperienceReceiptsWithHttpInfo(experienceId = experienceId)
+    fun listWorldExperienceReceipts(experienceId: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null, since: kotlin.String? = null) : ListWorldExperienceReceiptsResponse {
+        val localVarResponse = listWorldExperienceReceiptsWithHttpInfo(experienceId = experienceId, cursor = cursor, limit = limit, since = since)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorldExperienceReceiptsResponse
@@ -1559,14 +1592,17 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * Every purchase: orderId, sub, product, price, net, state (paid/delivered/granted/refunded/revoked). Cursor-paged; ?since&#x3D;.
     * 
     * @param experienceId  
+    * @param cursor  (optional)
+    * @param limit  (optional)
+    * @param since  (optional)
     * @return ApiResponse<ListWorldExperienceReceiptsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorldExperienceReceiptsWithHttpInfo(experienceId: kotlin.String) : ApiResponse<ListWorldExperienceReceiptsResponse?> {
-        val localVariableConfig = listWorldExperienceReceiptsRequestConfig(experienceId = experienceId)
+    fun listWorldExperienceReceiptsWithHttpInfo(experienceId: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null, since: kotlin.String? = null) : ApiResponse<ListWorldExperienceReceiptsResponse?> {
+        val localVariableConfig = listWorldExperienceReceiptsRequestConfig(experienceId = experienceId, cursor = cursor, limit = limit, since = since)
 
         return request<Unit, ListWorldExperienceReceiptsResponse>(
             localVariableConfig
@@ -1577,11 +1613,25 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * To obtain the request config of the operation listWorldExperienceReceipts
     *
     * @param experienceId  
+    * @param cursor  (optional)
+    * @param limit  (optional)
+    * @param since  (optional)
     * @return RequestConfig
     */
-    fun listWorldExperienceReceiptsRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
+    fun listWorldExperienceReceiptsRequestConfig(experienceId: kotlin.String, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null, since: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+                if (since != null) {
+                    put("since", listOf(since.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1666,6 +1716,7 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * 
     * @param experienceId  
     * @param productId  
+    * @param updateWorldExperienceProductRequest  (optional)
     * @return WorldExperienceProductResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1675,8 +1726,8 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceProduct(experienceId: kotlin.String, productId: kotlin.String) : WorldExperienceProductResponse {
-        val localVarResponse = updateWorldExperienceProductWithHttpInfo(experienceId = experienceId, productId = productId)
+    fun updateWorldExperienceProduct(experienceId: kotlin.String, productId: kotlin.String, updateWorldExperienceProductRequest: UpdateWorldExperienceProductRequest? = null) : WorldExperienceProductResponse {
+        val localVarResponse = updateWorldExperienceProductWithHttpInfo(experienceId = experienceId, productId = productId, updateWorldExperienceProductRequest = updateWorldExperienceProductRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorldExperienceProductResponse
@@ -1698,16 +1749,17 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     * 
     * @param experienceId  
     * @param productId  
+    * @param updateWorldExperienceProductRequest  (optional)
     * @return ApiResponse<WorldExperienceProductResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceProductWithHttpInfo(experienceId: kotlin.String, productId: kotlin.String) : ApiResponse<WorldExperienceProductResponse?> {
-        val localVariableConfig = updateWorldExperienceProductRequestConfig(experienceId = experienceId, productId = productId)
+    fun updateWorldExperienceProductWithHttpInfo(experienceId: kotlin.String, productId: kotlin.String, updateWorldExperienceProductRequest: UpdateWorldExperienceProductRequest? = null) : ApiResponse<WorldExperienceProductResponse?> {
+        val localVariableConfig = updateWorldExperienceProductRequestConfig(experienceId = experienceId, productId = productId, updateWorldExperienceProductRequest = updateWorldExperienceProductRequest)
 
-        return request<Unit, WorldExperienceProductResponse>(
+        return request<UpdateWorldExperienceProductRequest, WorldExperienceProductResponse>(
             localVariableConfig
         )
     }
@@ -1717,12 +1769,14 @@ class WorldsMoneyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(base
     *
     * @param experienceId  
     * @param productId  
+    * @param updateWorldExperienceProductRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceProductRequestConfig(experienceId: kotlin.String, productId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceProductRequestConfig(experienceId: kotlin.String, productId: kotlin.String, updateWorldExperienceProductRequest: UpdateWorldExperienceProductRequest? = null) : RequestConfig<UpdateWorldExperienceProductRequest> {
+        val localVariableBody = updateWorldExperienceProductRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

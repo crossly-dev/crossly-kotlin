@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -55,18 +55,18 @@ data class CreateLookbookResponseDataDesignBrand (
     /**
      * 
      *
-     * Values: SYSTEM,INTER,PLAYFAIR,DM_MINUS_SERIF,CORMORANT,SPACE_MINUS_GROTESK,SYNE,BEBAS,ARCHIVO_MINUS_BLACK,CAVEAT,MONO,SERIF
+     * Values: SYSTEM,INTER,SPACE_MINUS_GROTESK,PLAYFAIR,CORMORANT,ARCHIVO_MINUS_BLACK,DM_MINUS_SERIF,SYNE,BEBAS,CAVEAT,MONO,SERIF
      */
     enum class HeadingFont(val value: kotlin.String) {
         @Json(name = "system") SYSTEM("system"),
         @Json(name = "inter") INTER("inter"),
-        @Json(name = "playfair") PLAYFAIR("playfair"),
-        @Json(name = "dm-serif") DM_MINUS_SERIF("dm-serif"),
-        @Json(name = "cormorant") CORMORANT("cormorant"),
         @Json(name = "space-grotesk") SPACE_MINUS_GROTESK("space-grotesk"),
+        @Json(name = "playfair") PLAYFAIR("playfair"),
+        @Json(name = "cormorant") CORMORANT("cormorant"),
+        @Json(name = "archivo-black") ARCHIVO_MINUS_BLACK("archivo-black"),
+        @Json(name = "dm-serif") DM_MINUS_SERIF("dm-serif"),
         @Json(name = "syne") SYNE("syne"),
         @Json(name = "bebas") BEBAS("bebas"),
-        @Json(name = "archivo-black") ARCHIVO_MINUS_BLACK("archivo-black"),
         @Json(name = "caveat") CAVEAT("caveat"),
         @Json(name = "mono") MONO("mono"),
         @Json(name = "serif") SERIF("serif");
@@ -74,18 +74,18 @@ data class CreateLookbookResponseDataDesignBrand (
     /**
      * 
      *
-     * Values: SYSTEM,INTER,PLAYFAIR,DM_MINUS_SERIF,CORMORANT,SPACE_MINUS_GROTESK,SYNE,BEBAS,ARCHIVO_MINUS_BLACK,CAVEAT,MONO,SERIF
+     * Values: SYSTEM,INTER,SPACE_MINUS_GROTESK,PLAYFAIR,CORMORANT,ARCHIVO_MINUS_BLACK,DM_MINUS_SERIF,SYNE,BEBAS,CAVEAT,MONO,SERIF
      */
     enum class BodyFont(val value: kotlin.String) {
         @Json(name = "system") SYSTEM("system"),
         @Json(name = "inter") INTER("inter"),
-        @Json(name = "playfair") PLAYFAIR("playfair"),
-        @Json(name = "dm-serif") DM_MINUS_SERIF("dm-serif"),
-        @Json(name = "cormorant") CORMORANT("cormorant"),
         @Json(name = "space-grotesk") SPACE_MINUS_GROTESK("space-grotesk"),
+        @Json(name = "playfair") PLAYFAIR("playfair"),
+        @Json(name = "cormorant") CORMORANT("cormorant"),
+        @Json(name = "archivo-black") ARCHIVO_MINUS_BLACK("archivo-black"),
+        @Json(name = "dm-serif") DM_MINUS_SERIF("dm-serif"),
         @Json(name = "syne") SYNE("syne"),
         @Json(name = "bebas") BEBAS("bebas"),
-        @Json(name = "archivo-black") ARCHIVO_MINUS_BLACK("archivo-black"),
         @Json(name = "caveat") CAVEAT("caveat"),
         @Json(name = "mono") MONO("mono"),
         @Json(name = "serif") SERIF("serif");

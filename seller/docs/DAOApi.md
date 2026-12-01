@@ -11,12 +11,13 @@ Method | HTTP request | Description
 [**createDaoProposalVote**](DAOApi.md#createDaoProposalVote) | **POST** /v1/dao/proposals/{id}/vote | Cast or change a vote while the window is open.
 [**deleteDaoProposal**](DAOApi.md#deleteDaoProposal) | **DELETE** /v1/dao/proposals/{id} | Withdraw your own DRAFT.
 [**getDaoProposalTally**](DAOApi.md#getDaoProposalTally) | **GET** /v1/dao/proposals/{id}/tally | The live count.
+[**getDaoSubjectParticipation**](DAOApi.md#getDaoSubjectParticipation) | **GET** /v1/dao/subjects/{subjectId}/participation | One holder&#39;s participation: votes, voting power over time, share.
 [**listDaoProposals**](DAOApi.md#listDaoProposals) | **GET** /v1/dao/proposals | The proposal queue.
 
 
 <a name="createDaoProposal"></a>
 # **createDaoProposal**
-> CreateDaoProposalResponse createDaoProposal()
+> CreateDaoProposalResponse createDaoProposal(createDaoProposalRequest)
 
 Raise a proposal. Starts as a draft.
 
@@ -29,8 +30,9 @@ Requires staked CBX above &#x60;minProposeWeight&#x60;, and one in-flight propos
 //import net.crossly.models.*
 
 val apiInstance = DAOApi()
+val createDaoProposalRequest : CreateDaoProposalRequest =  // CreateDaoProposalRequest | 
 try {
-    val result : CreateDaoProposalResponse = apiInstance.createDaoProposal()
+    val result : CreateDaoProposalResponse = apiInstance.createDaoProposal(createDaoProposalRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DAOApi#createDaoProposal")
@@ -42,7 +44,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createDaoProposalRequest** | **CreateDaoProposalRequest**|  |
 
 ### Return type
 
@@ -56,7 +61,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createDaoProposalFinalise"></a>
@@ -110,7 +115,7 @@ Configure PersonalAccessToken:
 
 <a name="createDaoProposalOpen"></a>
 # **createDaoProposalOpen**
-> CreateDaoProposalOpenResponse createDaoProposalOpen(id)
+> CreateDaoProposalOpenResponse createDaoProposalOpen(id, createDaoProposalOpenRequest)
 
 Put your draft to a vote. Snapshots voting power.
 
@@ -124,8 +129,9 @@ ONLY THE PROPOSER may open their own draft. Opening puts something to a binding 
 
 val apiInstance = DAOApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createDaoProposalOpenRequest : CreateDaoProposalOpenRequest =  // CreateDaoProposalOpenRequest | 
 try {
-    val result : CreateDaoProposalOpenResponse = apiInstance.createDaoProposalOpen(id)
+    val result : CreateDaoProposalOpenResponse = apiInstance.createDaoProposalOpen(id, createDaoProposalOpenRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DAOApi#createDaoProposalOpen")
@@ -141,6 +147,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createDaoProposalOpenRequest** | **CreateDaoProposalOpenRequest**|  |
 
 ### Return type
 
@@ -154,12 +161,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createDaoProposalVeto"></a>
 # **createDaoProposalVeto**
-> CreateDaoProposalVetoResponse createDaoProposalVeto(id)
+> CreateDaoProposalVetoResponse createDaoProposalVeto(id, createDaoProposalVetoRequest)
 
 Operator block. There is no matching power to PASS.
 
@@ -173,8 +180,9 @@ DELIBERATELY ASYMMETRIC. A veto exists for the illegal and the ruinous — fundi
 
 val apiInstance = DAOApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createDaoProposalVetoRequest : CreateDaoProposalVetoRequest =  // CreateDaoProposalVetoRequest | 
 try {
-    val result : CreateDaoProposalVetoResponse = apiInstance.createDaoProposalVeto(id)
+    val result : CreateDaoProposalVetoResponse = apiInstance.createDaoProposalVeto(id, createDaoProposalVetoRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DAOApi#createDaoProposalVeto")
@@ -190,6 +198,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createDaoProposalVetoRequest** | **CreateDaoProposalVetoRequest**|  |
 
 ### Return type
 
@@ -203,12 +212,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createDaoProposalVote"></a>
 # **createDaoProposalVote**
-> CreateDaoProposalVoteResponse createDaoProposalVote(id)
+> CreateDaoProposalVoteResponse createDaoProposalVote(id, createDaoProposalVoteRequest)
 
 Cast or change a vote while the window is open.
 
@@ -222,8 +231,9 @@ Weight comes from the snapshot taken when the proposal opened, so staking afterw
 
 val apiInstance = DAOApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createDaoProposalVoteRequest : CreateDaoProposalVoteRequest =  // CreateDaoProposalVoteRequest | 
 try {
-    val result : CreateDaoProposalVoteResponse = apiInstance.createDaoProposalVote(id)
+    val result : CreateDaoProposalVoteResponse = apiInstance.createDaoProposalVote(id, createDaoProposalVoteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DAOApi#createDaoProposalVote")
@@ -239,6 +249,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createDaoProposalVoteRequest** | **CreateDaoProposalVoteRequest**|  |
 
 ### Return type
 
@@ -252,12 +263,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteDaoProposal"></a>
 # **deleteDaoProposal**
-> DeleteDaoProposalResponse deleteDaoProposal(id)
+> DeleteDaoProposalResponse deleteDaoProposal(id, subjectIdRequest)
 
 Withdraw your own DRAFT.
 
@@ -271,8 +282,9 @@ Drafts only. Withdrawing an OPEN proposal would discard votes already cast, whic
 
 val apiInstance = DAOApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val subjectIdRequest : SubjectIdRequest =  // SubjectIdRequest | 
 try {
-    val result : DeleteDaoProposalResponse = apiInstance.deleteDaoProposal(id)
+    val result : DeleteDaoProposalResponse = apiInstance.deleteDaoProposal(id, subjectIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DAOApi#deleteDaoProposal")
@@ -288,6 +300,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **subjectIdRequest** | **SubjectIdRequest**|  | [optional]
 
 ### Return type
 
@@ -301,7 +314,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getDaoProposalTally"></a>
@@ -353,9 +366,58 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getDaoSubjectParticipation"></a>
+# **getDaoSubjectParticipation**
+> GetDaoSubjectParticipationResponse getDaoSubjectParticipation(subjectId)
+
+One holder&#39;s participation: votes, voting power over time, share.
+
+Every vote the subject cast (with the frozen weight it carried), the voting power snapshotted for it at each proposal open (oldest first) with that proposal total, and the latest snapshot share of the total in bps. Amounts are strings of base units. Read-only; the subject must belong to the calling merchant.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = DAOApi()
+val subjectId : kotlin.String = subjectId_example // kotlin.String | 
+try {
+    val result : GetDaoSubjectParticipationResponse = apiInstance.getDaoSubjectParticipation(subjectId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling DAOApi#getDaoSubjectParticipation")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling DAOApi#getDaoSubjectParticipation")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **subjectId** | **kotlin.String**|  |
+
+### Return type
+
+**GetDaoSubjectParticipationResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="listDaoProposals"></a>
 # **listDaoProposals**
-> ListDaoProposalsResponse listDaoProposals()
+> ListDaoProposalsResponse listDaoProposals(status, limit)
 
 The proposal queue.
 
@@ -368,8 +430,10 @@ Staked CBX decides what the events pool funds. Voting power is size x tenure —
 //import net.crossly.models.*
 
 val apiInstance = DAOApi()
+val status : kotlin.String = status_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListDaoProposalsResponse = apiInstance.listDaoProposals()
+    val result : ListDaoProposalsResponse = apiInstance.listDaoProposals(status, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling DAOApi#listDaoProposals")
@@ -381,7 +445,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **kotlin.String**|  | [optional] [enum: expired, draft, open, rejected, passed, vetoed, executed]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 

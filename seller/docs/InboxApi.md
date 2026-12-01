@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createInboxAiSuggest**](InboxApi.md#createInboxAiSuggest) | **POST** /v1/inbox/ai-suggest | AI reply suggestion for a conversation.
 [**createInboxCannedResponse**](InboxApi.md#createInboxCannedResponse) | **POST** /v1/inbox/canned-responses | Create a canned response (added to the end of the list).
-[**createInboxConversationBulk**](InboxApi.md#createInboxConversationBulk) | **POST** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete conversations.
+[**createInboxConversationBulk**](InboxApi.md#createInboxConversationBulk) | **POST** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 [**createInboxConversationBulkAiRespond**](InboxApi.md#createInboxConversationBulkAiRespond) | **POST** /v1/inbox/conversations/bulk-ai-respond | AI reply suggestion for multiple conversations — draft or send.
 [**createInboxConversationOfferAction**](InboxApi.md#createInboxConversationOfferAction) | **POST** /v1/inbox/conversations/{id}/offer-action | Accept / counter / decline an active offer on a conversation.
 [**createInboxMessageTriage**](InboxApi.md#createInboxMessageTriage) | **POST** /v1/inbox/messages/{id}/triage | Manually re-triage a buyer message.
@@ -18,20 +18,23 @@ Method | HTTP request | Description
 [**createVideoRequestUploadUrl**](InboxApi.md#createVideoRequestUploadUrl) | **POST** /v1/video-requests/upload-url | A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
 [**deleteInboxCannedResponse**](InboxApi.md#deleteInboxCannedResponse) | **DELETE** /v1/inbox/canned-responses/{id} | Delete a canned response.
 [**getInbox**](InboxApi.md#getInbox) | **GET** /v1/inbox/{id} | Get one conversation with its messages and the item it is about (itemTitle, itemThumbnail, itemPrice, itemCurrency, itemUrl on the platform, listingId in Crossly, crosslyListingSlug, canSendOffer). An offer made in the thread is a message with offerAmount + offerStatus.
+[**getInboxAssignee**](InboxApi.md#getInboxAssignee) | **GET** /v1/inbox/assignees | Who a conversation can be assigned to: the account owner and every active teammate.
 [**getInboxCannedResponse**](InboxApi.md#getInboxCannedResponse) | **GET** /v1/inbox/canned-responses | List canned responses in the seller&#39;s order.
 [**getInboxConversationMessage**](InboxApi.md#getInboxConversationMessage) | **GET** /v1/inbox/conversations/{id}/messages | Paginated messages for a conversation.
 [**getInboxConversationUnreadCount**](InboxApi.md#getInboxConversationUnreadCount) | **GET** /v1/inbox/conversations/unread-count | Unread conversation count (threads only; /v1/inbox/counts adds offers).
 [**getInboxCount**](InboxApi.md#getInboxCount) | **GET** /v1/inbox/counts | Inbox badges: unread and needs-reply, split into conversations and offers.
-[**listInbox**](InboxApi.md#listInbox) | **GET** /v1/inbox | List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts.
+[**getInboxSetting**](InboxApi.md#getInboxSetting) | **GET** /v1/inbox/settings | Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+[**listInbox**](InboxApi.md#listInbox) | **GET** /v1/inbox | List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts; &#x60;assignee&#x60; (me | none | a user id) and &#x60;snoozed&#x60; to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
 [**listVideoRequests**](InboxApi.md#listVideoRequests) | **GET** /v1/video-requests | Buyers asking for a video of your items. status: open (default), answered, declined or all.
 [**updateInboxCannedResponse**](InboxApi.md#updateInboxCannedResponse) | **PUT** /v1/inbox/canned-responses/{id} | Update a canned response.
 [**updateInboxCannedResponseOrder**](InboxApi.md#updateInboxCannedResponseOrder) | **PUT** /v1/inbox/canned-responses/order | Reorder canned responses.
-[**updateInboxConversation**](InboxApi.md#updateInboxConversation) | **PATCH** /v1/inbox/conversations/{id} | Mark read / change status / close conversation.
+[**updateInboxConversation**](InboxApi.md#updateInboxConversation) | **PATCH** /v1/inbox/conversations/{id} | Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null &#x3D; unassign) or snooze it (snoozedUntil ISO, null &#x3D; bring it back).
+[**updateInboxSetting**](InboxApi.md#updateInboxSetting) | **PUT** /v1/inbox/settings | Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
 
 
 <a name="createInboxAiSuggest"></a>
 # **createInboxAiSuggest**
-> CreateInboxAiSuggestResponse createInboxAiSuggest()
+> CreateInboxAiSuggestResponse createInboxAiSuggest(createInboxAiSuggestRequest)
 
 AI reply suggestion for a conversation.
 
@@ -42,8 +45,9 @@ AI reply suggestion for a conversation.
 //import net.crossly.models.*
 
 val apiInstance = InboxApi()
+val createInboxAiSuggestRequest : CreateInboxAiSuggestRequest =  // CreateInboxAiSuggestRequest | 
 try {
-    val result : CreateInboxAiSuggestResponse = apiInstance.createInboxAiSuggest()
+    val result : CreateInboxAiSuggestResponse = apiInstance.createInboxAiSuggest(createInboxAiSuggestRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#createInboxAiSuggest")
@@ -55,7 +59,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInboxAiSuggestRequest** | **CreateInboxAiSuggestRequest**|  |
 
 ### Return type
 
@@ -69,12 +76,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInboxCannedResponse"></a>
 # **createInboxCannedResponse**
-> CreateInboxCannedResponseResponse createInboxCannedResponse()
+> CreateInboxCannedResponseResponse createInboxCannedResponse(createInboxCannedResponseRequest)
 
 Create a canned response (added to the end of the list).
 
@@ -85,8 +92,9 @@ Create a canned response (added to the end of the list).
 //import net.crossly.models.*
 
 val apiInstance = InboxApi()
+val createInboxCannedResponseRequest : CreateInboxCannedResponseRequest =  // CreateInboxCannedResponseRequest | 
 try {
-    val result : CreateInboxCannedResponseResponse = apiInstance.createInboxCannedResponse()
+    val result : CreateInboxCannedResponseResponse = apiInstance.createInboxCannedResponse(createInboxCannedResponseRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#createInboxCannedResponse")
@@ -98,7 +106,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInboxCannedResponseRequest** | **CreateInboxCannedResponseRequest**|  |
 
 ### Return type
 
@@ -112,14 +123,14 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInboxConversationBulk"></a>
 # **createInboxConversationBulk**
-> CreateInboxConversationBulkResponse createInboxConversationBulk()
+> CreateInboxConversationBulkResponse createInboxConversationBulk(createInboxConversationBulkRequest)
 
-Bulk mark read / mark unread / soft-delete conversations.
+Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 
 ### Example
 ```kotlin
@@ -128,8 +139,9 @@ Bulk mark read / mark unread / soft-delete conversations.
 //import net.crossly.models.*
 
 val apiInstance = InboxApi()
+val createInboxConversationBulkRequest : CreateInboxConversationBulkRequest =  // CreateInboxConversationBulkRequest | 
 try {
-    val result : CreateInboxConversationBulkResponse = apiInstance.createInboxConversationBulk()
+    val result : CreateInboxConversationBulkResponse = apiInstance.createInboxConversationBulk(createInboxConversationBulkRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#createInboxConversationBulk")
@@ -141,7 +153,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInboxConversationBulkRequest** | **CreateInboxConversationBulkRequest**|  |
 
 ### Return type
 
@@ -155,12 +170,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInboxConversationBulkAiRespond"></a>
 # **createInboxConversationBulkAiRespond**
-> CreateInboxConversationBulkAiRespondResponse createInboxConversationBulkAiRespond()
+> CreateInboxConversationBulkAiRespondResponse createInboxConversationBulkAiRespond(createInboxConversationBulkAiRespondRequest)
 
 AI reply suggestion for multiple conversations — draft or send.
 
@@ -171,8 +186,9 @@ AI reply suggestion for multiple conversations — draft or send.
 //import net.crossly.models.*
 
 val apiInstance = InboxApi()
+val createInboxConversationBulkAiRespondRequest : CreateInboxConversationBulkAiRespondRequest =  // CreateInboxConversationBulkAiRespondRequest | 
 try {
-    val result : CreateInboxConversationBulkAiRespondResponse = apiInstance.createInboxConversationBulkAiRespond()
+    val result : CreateInboxConversationBulkAiRespondResponse = apiInstance.createInboxConversationBulkAiRespond(createInboxConversationBulkAiRespondRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#createInboxConversationBulkAiRespond")
@@ -184,7 +200,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInboxConversationBulkAiRespondRequest** | **CreateInboxConversationBulkAiRespondRequest**|  |
 
 ### Return type
 
@@ -198,12 +217,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInboxConversationOfferAction"></a>
 # **createInboxConversationOfferAction**
-> UpdateInboxConversationResponse createInboxConversationOfferAction(id)
+> UpdateInboxConversationResponse createInboxConversationOfferAction(id, createInboxConversationOfferActionRequest)
 
 Accept / counter / decline an active offer on a conversation.
 
@@ -215,8 +234,9 @@ Accept / counter / decline an active offer on a conversation.
 
 val apiInstance = InboxApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createInboxConversationOfferActionRequest : CreateInboxConversationOfferActionRequest =  // CreateInboxConversationOfferActionRequest | 
 try {
-    val result : UpdateInboxConversationResponse = apiInstance.createInboxConversationOfferAction(id)
+    val result : UpdateInboxConversationResponse = apiInstance.createInboxConversationOfferAction(id, createInboxConversationOfferActionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#createInboxConversationOfferAction")
@@ -232,6 +252,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createInboxConversationOfferActionRequest** | **CreateInboxConversationOfferActionRequest**|  |
 
 ### Return type
 
@@ -245,7 +266,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInboxMessageTriage"></a>
@@ -297,7 +318,7 @@ Configure PersonalAccessToken:
 
 <a name="createInboxOffer"></a>
 # **createInboxOffer**
-> CreateInboxOfferResponse createInboxOffer(id)
+> CreateInboxOfferResponse createInboxOffer(id, createInboxOfferRequest)
 
 Accept, counter, or decline an offer on a conversation.
 
@@ -309,8 +330,9 @@ Accept, counter, or decline an offer on a conversation.
 
 val apiInstance = InboxApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createInboxOfferRequest : CreateInboxOfferRequest =  // CreateInboxOfferRequest | 
 try {
-    val result : CreateInboxOfferResponse = apiInstance.createInboxOffer(id)
+    val result : CreateInboxOfferResponse = apiInstance.createInboxOffer(id, createInboxOfferRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#createInboxOffer")
@@ -326,6 +348,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createInboxOfferRequest** | **CreateInboxOfferRequest**|  |
 
 ### Return type
 
@@ -339,12 +362,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInboxReply"></a>
 # **createInboxReply**
-> CreateInboxReplyResponse createInboxReply(id)
+> CreateInboxReplyResponse createInboxReply(id, bodyRequest)
 
 Send a reply to a conversation thread.
 
@@ -356,8 +379,9 @@ Send a reply to a conversation thread.
 
 val apiInstance = InboxApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val bodyRequest : BodyRequest =  // BodyRequest | 
 try {
-    val result : CreateInboxReplyResponse = apiInstance.createInboxReply(id)
+    val result : CreateInboxReplyResponse = apiInstance.createInboxReply(id, bodyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#createInboxReply")
@@ -373,6 +397,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **bodyRequest** | **BodyRequest**|  |
 
 ### Return type
 
@@ -386,7 +411,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInboxSendOffer"></a>
@@ -440,7 +465,7 @@ Configure PersonalAccessToken:
 
 <a name="createVideoRequestAnswer"></a>
 # **createVideoRequestAnswer**
-> CreateVideoRequestAnswerResponse createVideoRequestAnswer(id)
+> CreateVideoRequestAnswerResponse createVideoRequestAnswer(id, createVideoRequestAnswerRequest)
 
 Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-url, then PUT the file to uploadUrl). The buyer is notified and the clip shows on the listing.
 
@@ -452,8 +477,9 @@ Answer a video request with a clip you uploaded (POST /v1/video-requests/upload-
 
 val apiInstance = InboxApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVideoRequestAnswerRequest : CreateVideoRequestAnswerRequest =  // CreateVideoRequestAnswerRequest | 
 try {
-    val result : CreateVideoRequestAnswerResponse = apiInstance.createVideoRequestAnswer(id)
+    val result : CreateVideoRequestAnswerResponse = apiInstance.createVideoRequestAnswer(id, createVideoRequestAnswerRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#createVideoRequestAnswer")
@@ -469,6 +495,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVideoRequestAnswerRequest** | **CreateVideoRequestAnswerRequest**|  |
 
 ### Return type
 
@@ -482,12 +509,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVideoRequestDecline"></a>
 # **createVideoRequestDecline**
-> CreateVideoRequestAnswerResponse createVideoRequestDecline(id)
+> CreateVideoRequestAnswerResponse createVideoRequestDecline(id, createVideoRequestDeclineRequest)
 
 Decline a video request, with an optional note to the buyer.
 
@@ -499,8 +526,9 @@ Decline a video request, with an optional note to the buyer.
 
 val apiInstance = InboxApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVideoRequestDeclineRequest : CreateVideoRequestDeclineRequest =  // CreateVideoRequestDeclineRequest | 
 try {
-    val result : CreateVideoRequestAnswerResponse = apiInstance.createVideoRequestDecline(id)
+    val result : CreateVideoRequestAnswerResponse = apiInstance.createVideoRequestDecline(id, createVideoRequestDeclineRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#createVideoRequestDecline")
@@ -516,6 +544,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVideoRequestDeclineRequest** | **CreateVideoRequestDeclineRequest**|  | [optional]
 
 ### Return type
 
@@ -529,12 +558,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createVideoRequestUploadUrl"></a>
 # **createVideoRequestUploadUrl**
-> CreateVideoRequestUploadUrlResponse createVideoRequestUploadUrl()
+> CreateVideoRequestUploadUrlResponse createVideoRequestUploadUrl(createFundingInvoiceFileRequest)
 
 A presigned upload for a video answer: PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then answer with publicUrl.
 
@@ -545,8 +574,9 @@ A presigned upload for a video answer: PUT the file to uploadUrl with the same C
 //import net.crossly.models.*
 
 val apiInstance = InboxApi()
+val createFundingInvoiceFileRequest : CreateFundingInvoiceFileRequest =  // CreateFundingInvoiceFileRequest | 
 try {
-    val result : CreateVideoRequestUploadUrlResponse = apiInstance.createVideoRequestUploadUrl()
+    val result : CreateVideoRequestUploadUrlResponse = apiInstance.createVideoRequestUploadUrl(createFundingInvoiceFileRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#createVideoRequestUploadUrl")
@@ -558,7 +588,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createFundingInvoiceFileRequest** | **CreateFundingInvoiceFileRequest**|  |
 
 ### Return type
 
@@ -572,7 +605,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteInboxCannedResponse"></a>
@@ -656,6 +689,49 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetInboxResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getInboxAssignee"></a>
+# **getInboxAssignee**
+> GetInboxAssigneeResponse getInboxAssignee()
+
+Who a conversation can be assigned to: the account owner and every active teammate.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InboxApi()
+try {
+    val result : GetInboxAssigneeResponse = apiInstance.getInboxAssignee()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InboxApi#getInboxAssignee")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InboxApi#getInboxAssignee")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetInboxAssigneeResponse**
 
 ### Authorization
 
@@ -844,11 +920,54 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getInboxSetting"></a>
+# **getInboxSetting**
+> GetInboxSettingResponse getInboxSetting()
+
+Inbox settings: the needs-reply SLA thresholds (warnHours, breachHours) and the auto-assign rules.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InboxApi()
+try {
+    val result : GetInboxSettingResponse = apiInstance.getInboxSetting()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InboxApi#getInboxSetting")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InboxApi#getInboxSetting")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetInboxSettingResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="listInbox"></a>
 # **listInbox**
-> ListInboxResponse listInbox(page, limit, filter)
+> ListInboxResponse listInbox(page, limit, filter, assignee, snoozed)
 
-List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts.
+List conversations. &#x60;filter&#x60; narrows to the rows GET /v1/inbox/counts counts; &#x60;assignee&#x60; (me | none | a user id) and &#x60;snoozed&#x60; to the team-triage views. Each row carries assigneeUserId, snoozedUntil and firstUnansweredAt (the needs-reply clock).
 
 ### Example
 ```kotlin
@@ -860,8 +979,10 @@ val apiInstance = InboxApi()
 val page : kotlin.Int = 56 // kotlin.Int | 
 val limit : kotlin.Int = 56 // kotlin.Int | 
 val filter : kotlin.String = filter_example // kotlin.String | unread | needs_reply (services/inbox/attention.ts). Omit for all.
+val assignee : kotlin.String = assignee_example // kotlin.String | me (the caller) | none (unassigned) | a user id.
+val snoozed : kotlin.Boolean = true // kotlin.Boolean | true = only threads snoozed until later. Otherwise snoozed threads are left out until they wake.
 try {
-    val result : ListInboxResponse = apiInstance.listInbox(page, limit, filter)
+    val result : ListInboxResponse = apiInstance.listInbox(page, limit, filter, assignee, snoozed)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#listInbox")
@@ -879,6 +1000,8 @@ Name | Type | Description  | Notes
  **page** | **kotlin.Int**|  | [optional] [default to 1]
  **limit** | **kotlin.Int**|  | [optional] [default to 25]
  **filter** | **kotlin.String**| unread | needs_reply (services/inbox/attention.ts). Omit for all. | [optional] [enum: unread, needs_reply]
+ **assignee** | **kotlin.String**| me (the caller) | none (unassigned) | a user id. | [optional]
+ **snoozed** | **kotlin.Boolean**| true &#x3D; only threads snoozed until later. Otherwise snoozed threads are left out until they wake. | [optional]
 
 ### Return type
 
@@ -897,7 +1020,7 @@ Configure PersonalAccessToken:
 
 <a name="listVideoRequests"></a>
 # **listVideoRequests**
-> ListVideoRequestsResponse listVideoRequests()
+> ListVideoRequestsResponse listVideoRequests(status)
 
 Buyers asking for a video of your items. status: open (default), answered, declined or all.
 
@@ -908,8 +1031,9 @@ Buyers asking for a video of your items. status: open (default), answered, decli
 //import net.crossly.models.*
 
 val apiInstance = InboxApi()
+val status : kotlin.String = status_example // kotlin.String | 
 try {
-    val result : ListVideoRequestsResponse = apiInstance.listVideoRequests()
+    val result : ListVideoRequestsResponse = apiInstance.listVideoRequests(status)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#listVideoRequests")
@@ -921,7 +1045,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **kotlin.String**|  | [optional] [enum: all, open, declined, answered]
 
 ### Return type
 
@@ -940,7 +1067,7 @@ Configure PersonalAccessToken:
 
 <a name="updateInboxCannedResponse"></a>
 # **updateInboxCannedResponse**
-> CreateInboxCannedResponseResponse updateInboxCannedResponse(id)
+> CreateInboxCannedResponseResponse updateInboxCannedResponse(id, updateInboxCannedResponseRequest)
 
 Update a canned response.
 
@@ -952,8 +1079,9 @@ Update a canned response.
 
 val apiInstance = InboxApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateInboxCannedResponseRequest : UpdateInboxCannedResponseRequest =  // UpdateInboxCannedResponseRequest | 
 try {
-    val result : CreateInboxCannedResponseResponse = apiInstance.updateInboxCannedResponse(id)
+    val result : CreateInboxCannedResponseResponse = apiInstance.updateInboxCannedResponse(id, updateInboxCannedResponseRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#updateInboxCannedResponse")
@@ -969,6 +1097,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updateInboxCannedResponseRequest** | **UpdateInboxCannedResponseRequest**|  |
 
 ### Return type
 
@@ -982,7 +1111,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateInboxCannedResponseOrder"></a>
@@ -1036,9 +1165,9 @@ Configure PersonalAccessToken:
 
 <a name="updateInboxConversation"></a>
 # **updateInboxConversation**
-> UpdateInboxConversationResponse updateInboxConversation(id)
+> UpdateInboxConversationResponse updateInboxConversation(id, updateInboxConversationRequest)
 
-Mark read / change status / close conversation.
+Mark read / change status / close a conversation; assign it (assigneeUserId: the owner or an active teammate, null &#x3D; unassign) or snooze it (snoozedUntil ISO, null &#x3D; bring it back).
 
 ### Example
 ```kotlin
@@ -1048,8 +1177,9 @@ Mark read / change status / close conversation.
 
 val apiInstance = InboxApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateInboxConversationRequest : UpdateInboxConversationRequest =  // UpdateInboxConversationRequest | 
 try {
-    val result : UpdateInboxConversationResponse = apiInstance.updateInboxConversation(id)
+    val result : UpdateInboxConversationResponse = apiInstance.updateInboxConversation(id, updateInboxConversationRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InboxApi#updateInboxConversation")
@@ -1065,6 +1195,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updateInboxConversationRequest** | **UpdateInboxConversationRequest**|  |
 
 ### Return type
 
@@ -1078,6 +1209,53 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="updateInboxSetting"></a>
+# **updateInboxSetting**
+> GetInboxSettingResponse updateInboxSetting(updateInboxSettingRequest)
+
+Save the inbox settings: slaWarnHours / slaBreachHours (1-720, red at or after amber) and autoAssignRules (each names a platform and/or a label and an assigneeUserId on the team). Fields left out keep their value.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InboxApi()
+val updateInboxSettingRequest : UpdateInboxSettingRequest =  // UpdateInboxSettingRequest | 
+try {
+    val result : GetInboxSettingResponse = apiInstance.updateInboxSetting(updateInboxSettingRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InboxApi#updateInboxSetting")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InboxApi#updateInboxSetting")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateInboxSettingRequest** | **UpdateInboxSettingRequest**|  |
+
+### Return type
+
+**GetInboxSettingResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

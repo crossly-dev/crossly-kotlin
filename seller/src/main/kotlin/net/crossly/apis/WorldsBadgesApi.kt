@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,13 +22,16 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.world.CreateWorldExperienceBadgeRequest
 import net.crossly.models.world.CreateWorldExperienceBadgeResponse
 import net.crossly.models.common.Error
 import net.crossly.models.world.GetWorldBadgeMineResponse
 import net.crossly.models.world.GetWorldExperienceBadgeResponse
 import net.crossly.models.world.GetWorldGameBadgeResponse
 import net.crossly.models.world.GetWorldPlayerBadgeResponse
+import net.crossly.models.world.UpdateWorldBadgeProfileRequest
 import net.crossly.models.world.UpdateWorldBadgeProfileResponse
+import net.crossly.models.world.UpdateWorldExperienceBadgeRequest
 
 import com.squareup.moshi.Json
 
@@ -57,6 +60,7 @@ class WorldsBadgesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 &#x3D; the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
     * 
     * @param experienceId  
+    * @param createWorldExperienceBadgeRequest  (optional)
     * @return CreateWorldExperienceBadgeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -66,8 +70,8 @@ class WorldsBadgesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorldExperienceBadge(experienceId: kotlin.String) : CreateWorldExperienceBadgeResponse {
-        val localVarResponse = createWorldExperienceBadgeWithHttpInfo(experienceId = experienceId)
+    fun createWorldExperienceBadge(experienceId: kotlin.String, createWorldExperienceBadgeRequest: CreateWorldExperienceBadgeRequest? = null) : CreateWorldExperienceBadgeResponse {
+        val localVarResponse = createWorldExperienceBadgeWithHttpInfo(experienceId = experienceId, createWorldExperienceBadgeRequest = createWorldExperienceBadgeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperienceBadgeResponse
@@ -88,16 +92,17 @@ class WorldsBadgesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 &#x3D; the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
     * 
     * @param experienceId  
+    * @param createWorldExperienceBadgeRequest  (optional)
     * @return ApiResponse<CreateWorldExperienceBadgeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorldExperienceBadgeWithHttpInfo(experienceId: kotlin.String) : ApiResponse<CreateWorldExperienceBadgeResponse?> {
-        val localVariableConfig = createWorldExperienceBadgeRequestConfig(experienceId = experienceId)
+    fun createWorldExperienceBadgeWithHttpInfo(experienceId: kotlin.String, createWorldExperienceBadgeRequest: CreateWorldExperienceBadgeRequest? = null) : ApiResponse<CreateWorldExperienceBadgeResponse?> {
+        val localVariableConfig = createWorldExperienceBadgeRequestConfig(experienceId = experienceId, createWorldExperienceBadgeRequest = createWorldExperienceBadgeRequest)
 
-        return request<Unit, CreateWorldExperienceBadgeResponse>(
+        return request<CreateWorldExperienceBadgeRequest, CreateWorldExperienceBadgeResponse>(
             localVariableConfig
         )
     }
@@ -106,12 +111,14 @@ class WorldsBadgesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createWorldExperienceBadge
     *
     * @param experienceId  
+    * @param createWorldExperienceBadgeRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorldExperienceBadgeRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorldExperienceBadgeRequestConfig(experienceId: kotlin.String, createWorldExperienceBadgeRequest: CreateWorldExperienceBadgeRequest? = null) : RequestConfig<CreateWorldExperienceBadgeRequest> {
+        val localVariableBody = createWorldExperienceBadgeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -403,6 +410,7 @@ class WorldsBadgesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Show (or hide) the game badges you hold on your person page. Off by default.
     * 
+    * @param updateWorldBadgeProfileRequest  (optional)
     * @return UpdateWorldBadgeProfileResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -412,8 +420,8 @@ class WorldsBadgesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldBadgeProfile() : UpdateWorldBadgeProfileResponse {
-        val localVarResponse = updateWorldBadgeProfileWithHttpInfo()
+    fun updateWorldBadgeProfile(updateWorldBadgeProfileRequest: UpdateWorldBadgeProfileRequest? = null) : UpdateWorldBadgeProfileResponse {
+        val localVarResponse = updateWorldBadgeProfileWithHttpInfo(updateWorldBadgeProfileRequest = updateWorldBadgeProfileRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWorldBadgeProfileResponse
@@ -433,16 +441,17 @@ class WorldsBadgesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * Show (or hide) the game badges you hold on your person page. Off by default.
     * 
+    * @param updateWorldBadgeProfileRequest  (optional)
     * @return ApiResponse<UpdateWorldBadgeProfileResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldBadgeProfileWithHttpInfo() : ApiResponse<UpdateWorldBadgeProfileResponse?> {
-        val localVariableConfig = updateWorldBadgeProfileRequestConfig()
+    fun updateWorldBadgeProfileWithHttpInfo(updateWorldBadgeProfileRequest: UpdateWorldBadgeProfileRequest? = null) : ApiResponse<UpdateWorldBadgeProfileResponse?> {
+        val localVariableConfig = updateWorldBadgeProfileRequestConfig(updateWorldBadgeProfileRequest = updateWorldBadgeProfileRequest)
 
-        return request<Unit, UpdateWorldBadgeProfileResponse>(
+        return request<UpdateWorldBadgeProfileRequest, UpdateWorldBadgeProfileResponse>(
             localVariableConfig
         )
     }
@@ -450,12 +459,14 @@ class WorldsBadgesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation updateWorldBadgeProfile
     *
+    * @param updateWorldBadgeProfileRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldBadgeProfileRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldBadgeProfileRequestConfig(updateWorldBadgeProfileRequest: UpdateWorldBadgeProfileRequest? = null) : RequestConfig<UpdateWorldBadgeProfileRequest> {
+        val localVariableBody = updateWorldBadgeProfileRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -472,6 +483,7 @@ class WorldsBadgesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * 
     * @param experienceId  
     * @param badgeId  
+    * @param updateWorldExperienceBadgeRequest  (optional)
     * @return CreateWorldExperienceBadgeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -481,8 +493,8 @@ class WorldsBadgesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceBadge(experienceId: kotlin.String, badgeId: kotlin.String) : CreateWorldExperienceBadgeResponse {
-        val localVarResponse = updateWorldExperienceBadgeWithHttpInfo(experienceId = experienceId, badgeId = badgeId)
+    fun updateWorldExperienceBadge(experienceId: kotlin.String, badgeId: kotlin.String, updateWorldExperienceBadgeRequest: UpdateWorldExperienceBadgeRequest? = null) : CreateWorldExperienceBadgeResponse {
+        val localVarResponse = updateWorldExperienceBadgeWithHttpInfo(experienceId = experienceId, badgeId = badgeId, updateWorldExperienceBadgeRequest = updateWorldExperienceBadgeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldExperienceBadgeResponse
@@ -504,16 +516,17 @@ class WorldsBadgesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * 
     * @param experienceId  
     * @param badgeId  
+    * @param updateWorldExperienceBadgeRequest  (optional)
     * @return ApiResponse<CreateWorldExperienceBadgeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceBadgeWithHttpInfo(experienceId: kotlin.String, badgeId: kotlin.String) : ApiResponse<CreateWorldExperienceBadgeResponse?> {
-        val localVariableConfig = updateWorldExperienceBadgeRequestConfig(experienceId = experienceId, badgeId = badgeId)
+    fun updateWorldExperienceBadgeWithHttpInfo(experienceId: kotlin.String, badgeId: kotlin.String, updateWorldExperienceBadgeRequest: UpdateWorldExperienceBadgeRequest? = null) : ApiResponse<CreateWorldExperienceBadgeResponse?> {
+        val localVariableConfig = updateWorldExperienceBadgeRequestConfig(experienceId = experienceId, badgeId = badgeId, updateWorldExperienceBadgeRequest = updateWorldExperienceBadgeRequest)
 
-        return request<Unit, CreateWorldExperienceBadgeResponse>(
+        return request<UpdateWorldExperienceBadgeRequest, CreateWorldExperienceBadgeResponse>(
             localVariableConfig
         )
     }
@@ -523,12 +536,14 @@ class WorldsBadgesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     *
     * @param experienceId  
     * @param badgeId  
+    * @param updateWorldExperienceBadgeRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceBadgeRequestConfig(experienceId: kotlin.String, badgeId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceBadgeRequestConfig(experienceId: kotlin.String, badgeId: kotlin.String, updateWorldExperienceBadgeRequest: UpdateWorldExperienceBadgeRequest? = null) : RequestConfig<UpdateWorldExperienceBadgeRequest> {
+        val localVariableBody = updateWorldExperienceBadgeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

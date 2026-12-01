@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,41 +26,112 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param isCurrent 
+ * @param source 'atlas', or 'legacy' for an old Crossly session the bridge could still revive (v1 only, until 2027-01-15).
+ * @param status 
+ * @param deviceType 
  * @param id 
+ * @param device \"Chrome on macOS\".
+ * @param isCurrent The session making the call (cookie or bearer: Atlas marks exactly one).
+ * @param twoStep A second step was proven at sign-in (or by a later step-up).
  * @param userAgent 
- * @param ipAddress 
  * @param ipCountry 
+ * @param lastUsedAt = lastActiveAt (the v1 name since before Atlas).
+ * @param ipAddress 
+ * @param location \"New Brunswick, US\".
  * @param createdAt 
- * @param lastUsedAt 
+ * @param lastActiveAt 
  * @param expiresAt 
+ * @param signedInWith How it signed in: \"Google\", \"Password\", \"Passkey\"…; null for a session from before Atlas recorded it.
  */
 
 data class ListAuthSessionsItem (
 
-    @Json(name = "isCurrent")
-    val isCurrent: kotlin.Boolean,
+    /* 'atlas', or 'legacy' for an old Crossly session the bridge could still revive (v1 only, until 2027-01-15). */
+    @Json(name = "source")
+    val source: ListAuthSessionsItem.Source,
+
+    @Json(name = "status")
+    val status: ListAuthSessionsItem.Status,
+
+    @Json(name = "deviceType")
+    val deviceType: ListAuthSessionsItem.DeviceType,
 
     @Json(name = "id")
     val id: kotlin.String,
 
+    /* \"Chrome on macOS\". */
+    @Json(name = "device")
+    val device: kotlin.String,
+
+    /* The session making the call (cookie or bearer: Atlas marks exactly one). */
+    @Json(name = "isCurrent")
+    val isCurrent: kotlin.Boolean,
+
+    /* A second step was proven at sign-in (or by a later step-up). */
+    @Json(name = "twoStep")
+    val twoStep: kotlin.Boolean,
+
     @Json(name = "userAgent")
     val userAgent: kotlin.String? = null,
-
-    @Json(name = "ipAddress")
-    val ipAddress: kotlin.String? = null,
 
     @Json(name = "ipCountry")
     val ipCountry: kotlin.String? = null,
 
-    @Json(name = "createdAt")
-    val createdAt: kotlin.String? = null,
-
+    /* = lastActiveAt (the v1 name since before Atlas). */
     @Json(name = "lastUsedAt")
     val lastUsedAt: kotlin.String? = null,
 
-    @Json(name = "expiresAt")
-    val expiresAt: kotlin.String? = null
+    @Json(name = "ipAddress")
+    val ipAddress: kotlin.String? = null,
 
-)
+    /* \"New Brunswick, US\". */
+    @Json(name = "location")
+    val location: kotlin.String? = null,
+
+    @Json(name = "createdAt")
+    val createdAt: kotlin.String? = null,
+
+    @Json(name = "lastActiveAt")
+    val lastActiveAt: kotlin.String? = null,
+
+    @Json(name = "expiresAt")
+    val expiresAt: kotlin.String? = null,
+
+    /* How it signed in: \"Google\", \"Password\", \"Passkey\"…; null for a session from before Atlas recorded it. */
+    @Json(name = "signedInWith")
+    val signedInWith: kotlin.String? = null
+
+) {
+
+    /**
+     * 'atlas', or 'legacy' for an old Crossly session the bridge could still revive (v1 only, until 2027-01-15).
+     *
+     * Values: ATLAS,LEGACY
+     */
+    enum class Source(val value: kotlin.String) {
+        @Json(name = "atlas") ATLAS("atlas"),
+        @Json(name = "legacy") LEGACY("legacy");
+    }
+    /**
+     * 
+     *
+     * Values: ACTIVE,EXPIRED
+     */
+    enum class Status(val value: kotlin.String) {
+        @Json(name = "active") ACTIVE("active"),
+        @Json(name = "expired") EXPIRED("expired");
+    }
+    /**
+     * 
+     *
+     * Values: DESKTOP,MOBILE,TABLET,APP,UNKNOWN
+     */
+    enum class DeviceType(val value: kotlin.String) {
+        @Json(name = "desktop") DESKTOP("desktop"),
+        @Json(name = "mobile") MOBILE("mobile"),
+        @Json(name = "tablet") TABLET("tablet"),
+        @Json(name = "app") APP("app"),
+        @Json(name = "unknown") UNKNOWN("unknown");
+    }
+}
 

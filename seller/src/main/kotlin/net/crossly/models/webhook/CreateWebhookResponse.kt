@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,19 +26,29 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param secret 
  * @param id 
  * @param createdAt 
+ * @param kind 
+ * @param enabled 
+ * @param consecutiveFailures 
  * @param events 
  * @param url 
- * @param enabled 
+ * @param destination 
+ * @param eventDelivery 
+ * @param hasBotToken 
+ * @param headerNames json: the custom header NAMES (values are credentials and never leave the api).
+ * @param secret 
+ * @param name 
  * @param description 
+ * @param storefrontId 
+ * @param lastError 
+ * @param lastErrorAt 
+ * @param secretRotatedAt 
+ * @param lastDeliveryAt 
+ * @param oauthAppId 
  */
 
 data class CreateWebhookResponse (
-
-    @Json(name = "secret")
-    val secret: kotlin.String,
 
     @Json(name = "id")
     val id: kotlin.String,
@@ -46,17 +56,78 @@ data class CreateWebhookResponse (
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
+    @Json(name = "kind")
+    val kind: CreateWebhookResponse.Kind,
+
+    @Json(name = "enabled")
+    val enabled: kotlin.Boolean,
+
+    @Json(name = "consecutiveFailures")
+    val consecutiveFailures: java.math.BigDecimal,
+
     @Json(name = "events")
     val events: kotlin.collections.List<kotlin.String>,
 
     @Json(name = "url")
     val url: kotlin.String,
 
-    @Json(name = "enabled")
-    val enabled: kotlin.Boolean,
+    @Json(name = "destination")
+    val destination: kotlin.collections.Map<kotlin.String, kotlin.Any>,
+
+    @Json(name = "eventDelivery")
+    val eventDelivery: kotlin.Boolean,
+
+    @Json(name = "hasBotToken")
+    val hasBotToken: kotlin.Boolean,
+
+    /* json: the custom header NAMES (values are credentials and never leave the api). */
+    @Json(name = "headerNames")
+    val headerNames: kotlin.collections.List<kotlin.String>,
+
+    @Json(name = "secret")
+    val secret: kotlin.String? = null,
+
+    @Json(name = "name")
+    val name: kotlin.String? = null,
 
     @Json(name = "description")
-    val description: kotlin.String? = null
+    val description: kotlin.String? = null,
 
-)
+    @Json(name = "storefrontId")
+    val storefrontId: kotlin.String? = null,
+
+    @Json(name = "lastError")
+    val lastError: kotlin.String? = null,
+
+    @Json(name = "lastErrorAt")
+    val lastErrorAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "secretRotatedAt")
+    val secretRotatedAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "lastDeliveryAt")
+    val lastDeliveryAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "oauthAppId")
+    val oauthAppId: kotlin.String? = null
+
+) {
+
+    /**
+     * 
+     *
+     * Values: JSON,TEAMS,DISCORD,SLACK,TELEGRAM,GOOGLE_CHAT,MATTERMOST,BASECAMP,ZAPIER
+     */
+    enum class Kind(val value: kotlin.String) {
+        @Json(name = "json") JSON("json"),
+        @Json(name = "teams") TEAMS("teams"),
+        @Json(name = "discord") DISCORD("discord"),
+        @Json(name = "slack") SLACK("slack"),
+        @Json(name = "telegram") TELEGRAM("telegram"),
+        @Json(name = "google_chat") GOOGLE_CHAT("google_chat"),
+        @Json(name = "mattermost") MATTERMOST("mattermost"),
+        @Json(name = "basecamp") BASECAMP("basecamp"),
+        @Json(name = "zapier") ZAPIER("zapier");
+    }
+}
 

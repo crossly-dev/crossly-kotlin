@@ -9,16 +9,21 @@ Method | HTTP request | Description
 [**createAccountLogoutAll**](AccountApi.md#createAccountLogoutAll) | **POST** /v1/account/logout-all | Revoke every browser auth session for this user.
 [**createAccountReconfirmDeletion**](AccountApi.md#createAccountReconfirmDeletion) | **POST** /v1/account/reconfirm-deletion | Confirm again a deletion paused because the account was in use.
 [**createAccountRequestDeletion**](AccountApi.md#createAccountRequestDeletion) | **POST** /v1/account/request-deletion | Schedule account deletion after a grace period. Requires confirmEmail.
+[**createAuthSessionSignOut**](AccountApi.md#createAuthSessionSignOut) | **POST** /v1/auth/sessions/sign-out | Sign out several sessions at once.
 [**deleteAuthSession**](AccountApi.md#deleteAuthSession) | **DELETE** /v1/auth/sessions | Revoke all active browser sessions.
 [**deleteAuthSessionBySessionId**](AccountApi.md#deleteAuthSessionBySessionId) | **DELETE** /v1/auth/sessions/{sessionId} | Revoke a single browser session by id.
 [**deleteConnectedApp**](AccountApi.md#deleteConnectedApp) | **DELETE** /v1/connected-apps/{grantId} | Disconnect a third-party app. Its tokens stop working immediately.
 [**getAccountClosureChecklist**](AccountApi.md#getAccountClosureChecklist) | **GET** /v1/account/closure-checklist | What closing the account will and will not do, before you request it.
 [**getAccountDeletionStatus**](AccountApi.md#getAccountDeletionStatus) | **GET** /v1/account/deletion-status | Get the currently-pending deletion request, if any.
 [**getAccountIdentityVerification**](AccountApi.md#getAccountIdentityVerification) | **GET** /v1/account/identity-verification | Your identity verification: one status for the whole account, read by every feature that needs ID.
+[**getAccountNotificationPreference**](AccountApi.md#getAccountNotificationPreference) | **GET** /v1/account/notification-preferences | Which notifications reach you, per event and channel (email, push, in-app).
+[**getAccountSignInIdentity**](AccountApi.md#getAccountSignInIdentity) | **GET** /v1/account/sign-in-identity | How you sign in (Atlas): linked providers, password, passkeys, two-step.
 [**getMe**](AccountApi.md#getMe) | **GET** /v1/me | Identity check — authenticated user + PAT scopes + account state.
 [**getMembership**](AccountApi.md#getMembership) | **GET** /v1/membership | The caller&#39;s Crossly One membership status and benefits.
-[**listAuthSessions**](AccountApi.md#listAuthSessions) | **GET** /v1/auth/sessions | List active browser auth sessions.
-[**listConnectedApps**](AccountApi.md#listConnectedApps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account.
+[**listAuthSessions**](AccountApi.md#listAuthSessions) | **GET** /v1/auth/sessions | List, search and filter your sign-in sessions.
+[**listConnectedApps**](AccountApi.md#listConnectedApps) | **GET** /v1/connected-apps | List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
+[**updateAccountNotificationPreference**](AccountApi.md#updateAccountNotificationPreference) | **PUT** /v1/account/notification-preferences | Turn notifications on or off per event and channel (email, push, in-app).
+[**updateAccountNotificationPreference2**](AccountApi.md#updateAccountNotificationPreference2) | **PATCH** /v1/account/notification-preferences | Set quiet hours and the daily or weekly digest, for you or for one store you work in.
 
 
 <a name="createAccountCancelDeletion"></a>
@@ -158,7 +163,7 @@ Configure PersonalAccessToken:
 
 <a name="createAccountReconfirmDeletion"></a>
 # **createAccountReconfirmDeletion**
-> CreateAccountReconfirmDeletionResponse createAccountReconfirmDeletion()
+> CreateAccountReconfirmDeletionResponse createAccountReconfirmDeletion(createAccountReconfirmDeletionRequest)
 
 Confirm again a deletion paused because the account was in use.
 
@@ -169,8 +174,9 @@ Confirm again a deletion paused because the account was in use.
 //import net.crossly.models.*
 
 val apiInstance = AccountApi()
+val createAccountReconfirmDeletionRequest : CreateAccountReconfirmDeletionRequest =  // CreateAccountReconfirmDeletionRequest | 
 try {
-    val result : CreateAccountReconfirmDeletionResponse = apiInstance.createAccountReconfirmDeletion()
+    val result : CreateAccountReconfirmDeletionResponse = apiInstance.createAccountReconfirmDeletion(createAccountReconfirmDeletionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AccountApi#createAccountReconfirmDeletion")
@@ -182,7 +188,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAccountReconfirmDeletionRequest** | **CreateAccountReconfirmDeletionRequest**|  | [optional]
 
 ### Return type
 
@@ -196,12 +205,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createAccountRequestDeletion"></a>
 # **createAccountRequestDeletion**
-> CreateAccountRequestDeletionResponse createAccountRequestDeletion()
+> CreateAccountRequestDeletionResponse createAccountRequestDeletion(createAccountRequestDeletionRequest)
 
 Schedule account deletion after a grace period. Requires confirmEmail.
 
@@ -212,8 +221,9 @@ Schedule account deletion after a grace period. Requires confirmEmail.
 //import net.crossly.models.*
 
 val apiInstance = AccountApi()
+val createAccountRequestDeletionRequest : CreateAccountRequestDeletionRequest =  // CreateAccountRequestDeletionRequest | 
 try {
-    val result : CreateAccountRequestDeletionResponse = apiInstance.createAccountRequestDeletion()
+    val result : CreateAccountRequestDeletionResponse = apiInstance.createAccountRequestDeletion(createAccountRequestDeletionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AccountApi#createAccountRequestDeletion")
@@ -225,7 +235,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAccountRequestDeletionRequest** | **CreateAccountRequestDeletionRequest**|  | [optional]
 
 ### Return type
 
@@ -239,7 +252,54 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createAuthSessionSignOut"></a>
+# **createAuthSessionSignOut**
+> CreateAuthSessionSignOutResponse createAuthSessionSignOut(createAuthSessionSignOutRequest)
+
+Sign out several sessions at once.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AccountApi()
+val createAuthSessionSignOutRequest : CreateAuthSessionSignOutRequest =  // CreateAuthSessionSignOutRequest | 
+try {
+    val result : CreateAuthSessionSignOutResponse = apiInstance.createAuthSessionSignOut(createAuthSessionSignOutRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AccountApi#createAuthSessionSignOut")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AccountApi#createAuthSessionSignOut")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAuthSessionSignOutRequest** | **CreateAuthSessionSignOutRequest**|  |
+
+### Return type
+
+**CreateAuthSessionSignOutResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteAuthSession"></a>
@@ -510,6 +570,92 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getAccountNotificationPreference"></a>
+# **getAccountNotificationPreference**
+> GetAccountNotificationPreferenceResponse getAccountNotificationPreference()
+
+Which notifications reach you, per event and channel (email, push, in-app).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AccountApi()
+try {
+    val result : GetAccountNotificationPreferenceResponse = apiInstance.getAccountNotificationPreference()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AccountApi#getAccountNotificationPreference")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AccountApi#getAccountNotificationPreference")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getAccountSignInIdentity"></a>
+# **getAccountSignInIdentity**
+> GetAccountSignInIdentityResponse getAccountSignInIdentity()
+
+How you sign in (Atlas): linked providers, password, passkeys, two-step.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AccountApi()
+try {
+    val result : GetAccountSignInIdentityResponse = apiInstance.getAccountSignInIdentity()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AccountApi#getAccountSignInIdentity")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AccountApi#getAccountSignInIdentity")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAccountSignInIdentityResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getMe"></a>
 # **getMe**
 > GetMeResponse getMe()
@@ -600,9 +746,9 @@ Configure PersonalAccessToken:
 
 <a name="listAuthSessions"></a>
 # **listAuthSessions**
-> ListAuthSessionsResponse listAuthSessions()
+> ListAuthSessionsResponse listAuthSessions(q, status, deviceType, from, to, page, limit)
 
-List active browser auth sessions.
+List, search and filter your sign-in sessions.
 
 ### Example
 ```kotlin
@@ -611,8 +757,15 @@ List active browser auth sessions.
 //import net.crossly.models.*
 
 val apiInstance = AccountApi()
+val q : kotlin.String = q_example // kotlin.String | 
+val status : kotlin.String = status_example // kotlin.String | 
+val deviceType : kotlin.String = deviceType_example // kotlin.String | 
+val from : kotlin.String = from_example // kotlin.String | 
+val to : kotlin.String = to_example // kotlin.String | 
+val page : kotlin.Int = 56 // kotlin.Int | 
+val limit : kotlin.Int = 56 // kotlin.Int | 
 try {
-    val result : ListAuthSessionsResponse = apiInstance.listAuthSessions()
+    val result : ListAuthSessionsResponse = apiInstance.listAuthSessions(q, status, deviceType, from, to, page, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AccountApi#listAuthSessions")
@@ -624,7 +777,16 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **kotlin.String**|  | [optional]
+ **status** | **kotlin.String**|  | [optional] [enum: active, expired, all]
+ **deviceType** | **kotlin.String**|  | [optional] [enum: all, desktop, mobile, tablet, app, unknown]
+ **from** | **kotlin.String**|  | [optional]
+ **to** | **kotlin.String**|  | [optional]
+ **page** | **kotlin.Int**|  | [optional]
+ **limit** | **kotlin.Int**|  | [optional]
 
 ### Return type
 
@@ -645,7 +807,7 @@ Configure PersonalAccessToken:
 # **listConnectedApps**
 > ListConnectedAppsResponse listConnectedApps()
 
-List third-party OAuth apps with access to this account.
+List third-party OAuth apps with access to this account, each with its publisher (the store that owns it). Optional: q, scope, lastUsed (7d|30d|90d|never|stale), page, pageSize.
 
 ### Example
 ```kotlin
@@ -682,5 +844,99 @@ Configure PersonalAccessToken:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="updateAccountNotificationPreference"></a>
+# **updateAccountNotificationPreference**
+> GetAccountNotificationPreferenceResponse updateAccountNotificationPreference(updateAccountNotificationPreferenceRequest)
+
+Turn notifications on or off per event and channel (email, push, in-app).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AccountApi()
+val updateAccountNotificationPreferenceRequest : UpdateAccountNotificationPreferenceRequest =  // UpdateAccountNotificationPreferenceRequest | 
+try {
+    val result : GetAccountNotificationPreferenceResponse = apiInstance.updateAccountNotificationPreference(updateAccountNotificationPreferenceRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AccountApi#updateAccountNotificationPreference")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AccountApi#updateAccountNotificationPreference")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAccountNotificationPreferenceRequest** | **UpdateAccountNotificationPreferenceRequest**|  |
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="updateAccountNotificationPreference2"></a>
+# **updateAccountNotificationPreference2**
+> GetAccountNotificationPreferenceResponse updateAccountNotificationPreference2(updateAccountNotificationPreference2Request)
+
+Set quiet hours and the daily or weekly digest, for you or for one store you work in.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AccountApi()
+val updateAccountNotificationPreference2Request : UpdateAccountNotificationPreference2Request =  // UpdateAccountNotificationPreference2Request | 
+try {
+    val result : GetAccountNotificationPreferenceResponse = apiInstance.updateAccountNotificationPreference2(updateAccountNotificationPreference2Request)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AccountApi#updateAccountNotificationPreference2")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AccountApi#updateAccountNotificationPreference2")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAccountNotificationPreference2Request** | **UpdateAccountNotificationPreference2Request**|  |
+
+### Return type
+
+**GetAccountNotificationPreferenceResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

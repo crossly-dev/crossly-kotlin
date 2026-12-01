@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,6 +22,7 @@ package net.crossly.models.branding
 
 import net.crossly.models.branding.CreateBrandingDropResponseDataDropConfig
 import net.crossly.models.branding.ListBrandingDropsItemCounts
+import net.crossly.models.branding.ListBrandingDropsItemLinkedGroupBuy
 
 import com.squareup.moshi.Json
 
@@ -39,6 +40,7 @@ import com.squareup.moshi.Json
  * @param waves 
  * @param counts 
  * @param href 
+ * @param releasePlatforms Drop everywhere: the other marketplaces the drop releases on (config.release.platforms).
  * @param createdAt 
  * @param updatedAt 
  * @param description 
@@ -57,6 +59,9 @@ import com.squareup.moshi.Json
  * @param reviewNote 
  * @param unitsAvailable Units on offer now (released waves, else the format's units), null = the listings' stock.
  * @param currentPriceCents The dutch price right now, else the configured price.
+ * @param linkedGroupBuy 
+ * @param restockListings E5: the drop's Crossly listings with their stock now; only set by getSellerDrop.
+ * @param releases Drop everywhere: each marketplace's release state from the publish results; only set by getSellerDrop.
  */
 
 data class CreateBrandingDropResponseDataDrop (
@@ -93,6 +98,10 @@ data class CreateBrandingDropResponseDataDrop (
 
     @Json(name = "href")
     val href: kotlin.String,
+
+    /* Drop everywhere: the other marketplaces the drop releases on (config.release.platforms). */
+    @Json(name = "releasePlatforms")
+    val releasePlatforms: kotlin.collections.List<kotlin.String>,
 
     @Json(name = "createdAt")
     val createdAt: kotlin.String,
@@ -148,22 +157,33 @@ data class CreateBrandingDropResponseDataDrop (
 
     /* The dutch price right now, else the configured price. */
     @Json(name = "currentPriceCents")
-    val currentPriceCents: java.math.BigDecimal? = null
+    val currentPriceCents: java.math.BigDecimal? = null,
+
+    @Json(name = "linkedGroupBuy")
+    val linkedGroupBuy: ListBrandingDropsItemLinkedGroupBuy? = null,
+
+    /* E5: the drop's Crossly listings with their stock now; only set by getSellerDrop. */
+    @Json(name = "restockListings")
+    val restockListings: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>? = null,
+
+    /* Drop everywhere: each marketplace's release state from the publish results; only set by getSellerDrop. */
+    @Json(name = "releases")
+    val releases: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>? = null
 
 ) {
 
     /**
      * 
      *
-     * Values: LIVE,PAUSED,HIDDEN,ANNOUNCED,COUNTDOWN,OVER
+     * Values: LIVE,PAUSED,OVER,HIDDEN,ANNOUNCED,COUNTDOWN
      */
     enum class Phase(val value: kotlin.String) {
         @Json(name = "live") LIVE("live"),
         @Json(name = "paused") PAUSED("paused"),
+        @Json(name = "over") OVER("over"),
         @Json(name = "hidden") HIDDEN("hidden"),
         @Json(name = "announced") ANNOUNCED("announced"),
-        @Json(name = "countdown") COUNTDOWN("countdown"),
-        @Json(name = "over") OVER("over");
+        @Json(name = "countdown") COUNTDOWN("countdown");
     }
 }
 

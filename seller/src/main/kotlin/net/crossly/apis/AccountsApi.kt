@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,30 +22,60 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.account.CreateAccountRequest
 import net.crossly.models.account.CreateAccountResponse
 import net.crossly.models.connection.CreateConnectionCardnexusApiKeyResponse
+import net.crossly.models.connection.CreateConnectionEmailCheckResponse
+import net.crossly.models.connection.CreateConnectionEmailImapRequest
 import net.crossly.models.connection.CreateConnectionEmailImapResponse
+import net.crossly.models.connection.CreateConnectionEmailImapTestRequest
 import net.crossly.models.connection.CreateConnectionEmailImapTestResponse
 import net.crossly.models.connection.CreateConnectionLightspeedXTokenRequest
 import net.crossly.models.connection.CreateConnectionLightspeedXTokenResponse
+import net.crossly.models.connection.CreateConnectionSettingActionResponse
+import net.crossly.models.connection.CreateConnectionStoreAttachRequest
+import net.crossly.models.connection.CreateConnectionStoreAttachResponse
+import net.crossly.models.connection.CreateConnectionStoreCopyRequest
+import net.crossly.models.connection.CreateConnectionStoreCopyResponse
+import net.crossly.models.connection.CreateConnectionStoreDetachResponse
+import net.crossly.models.platform.CreatePlatformAccountConnectRequest
 import net.crossly.models.platform.CreatePlatformAccountConnectResponse
 import net.crossly.models.platform.CreatePlatformAccountDisconnectResponse
 import net.crossly.models.platform.CreatePlatformAccountHistoryImportRequest
 import net.crossly.models.platform.CreatePlatformAccountHistoryImportResponse
 import net.crossly.models.platform.CreatePlatformAccountRefreshStatusResponse
+import net.crossly.models.connection.DeleteConnectionEmailResponse
+import net.crossly.models.connection.DeleteConnectionOwnAppResponse
 import net.crossly.models.common.Error
+import net.crossly.models.channel.GetChannelAccountHistoryImportResponse
 import net.crossly.models.connection.GetConnectionEmailResponse
 import net.crossly.models.connection.GetConnectionExtensionOnlineResponse
 import net.crossly.models.connection.GetConnectionPolicyManagementOptionResponse
+import net.crossly.models.connection.GetConnectionSettingResponse
+import net.crossly.models.connection.GetConnectionStoreResponse
 import net.crossly.models.common.GetOauthInitResponse
 import net.crossly.models.platform.GetPlatformLimitResponse
 import net.crossly.models.account.ListAccountsResponse
+import net.crossly.models.connection.ListConnectionEmailEmailsResponse
+import net.crossly.models.connection.ListConnectionEmailResponse
+import net.crossly.models.connection.ListConnectionHealthResponse
+import net.crossly.models.connection.ListConnectionOwnAppsResponse
 import net.crossly.models.connection.ListConnectionPolicyManagementItem
 import net.crossly.models.connection.ListConnectionPolicyManagementResponse
 import net.crossly.models.connection.ListConnectionsResponse
+import net.crossly.models.platform.ListPlatformsResponse
 import net.crossly.models.common.OkResponse
 import net.crossly.models.common.SuccessResponse
+import net.crossly.models.channel.UpdateChannelAccountHistoryImportRequest
+import net.crossly.models.channel.UpdateChannelAccountHistoryImportResponse
+import net.crossly.models.connection.UpdateConnectionEmailImapRequest
+import net.crossly.models.connection.UpdateConnectionEmailResponse
+import net.crossly.models.connection.UpdateConnectionOwnAppRequest
+import net.crossly.models.connection.UpdateConnectionOwnAppResponse
+import net.crossly.models.connection.UpdateConnectionPolicyManagementRequest
+import net.crossly.models.platform.UpdatePlatformPreferenceRequest
 import net.crossly.models.platform.UpdatePlatformPreferenceResponse
+import net.crossly.models.web3.UpdateWeb3MarketplaceKeyRequest
 
 import com.squareup.moshi.Json
 
@@ -73,6 +103,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Connect a new platform account (kicks off OAuth or extension handshake).
     * 
+    * @param createAccountRequest  
     * @return CreateAccountResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -82,8 +113,8 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createAccount() : CreateAccountResponse {
-        val localVarResponse = createAccountWithHttpInfo()
+    fun createAccount(createAccountRequest: CreateAccountRequest) : CreateAccountResponse {
+        val localVarResponse = createAccountWithHttpInfo(createAccountRequest = createAccountRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAccountResponse
@@ -103,16 +134,17 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Connect a new platform account (kicks off OAuth or extension handshake).
     * 
+    * @param createAccountRequest  
     * @return ApiResponse<CreateAccountResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createAccountWithHttpInfo() : ApiResponse<CreateAccountResponse?> {
-        val localVariableConfig = createAccountRequestConfig()
+    fun createAccountWithHttpInfo(createAccountRequest: CreateAccountRequest) : ApiResponse<CreateAccountResponse?> {
+        val localVariableConfig = createAccountRequestConfig(createAccountRequest = createAccountRequest)
 
-        return request<Unit, CreateAccountResponse>(
+        return request<CreateAccountRequest, CreateAccountResponse>(
             localVariableConfig
         )
     }
@@ -120,12 +152,14 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createAccount
     *
+    * @param createAccountRequest  
     * @return RequestConfig
     */
-    fun createAccountRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createAccountRequestConfig(createAccountRequest: CreateAccountRequest) : RequestConfig<CreateAccountRequest> {
+        val localVariableBody = createAccountRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -140,6 +174,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Connect CardNexus with a personal API key (validated live before it is stored).
     * 
+    * @param updateWeb3MarketplaceKeyRequest  
     * @return CreateConnectionCardnexusApiKeyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -149,8 +184,8 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createConnectionCardnexusApiKey() : CreateConnectionCardnexusApiKeyResponse {
-        val localVarResponse = createConnectionCardnexusApiKeyWithHttpInfo()
+    fun createConnectionCardnexusApiKey(updateWeb3MarketplaceKeyRequest: UpdateWeb3MarketplaceKeyRequest) : CreateConnectionCardnexusApiKeyResponse {
+        val localVarResponse = createConnectionCardnexusApiKeyWithHttpInfo(updateWeb3MarketplaceKeyRequest = updateWeb3MarketplaceKeyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateConnectionCardnexusApiKeyResponse
@@ -170,16 +205,17 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * Connect CardNexus with a personal API key (validated live before it is stored).
     * 
+    * @param updateWeb3MarketplaceKeyRequest  
     * @return ApiResponse<CreateConnectionCardnexusApiKeyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createConnectionCardnexusApiKeyWithHttpInfo() : ApiResponse<CreateConnectionCardnexusApiKeyResponse?> {
-        val localVariableConfig = createConnectionCardnexusApiKeyRequestConfig()
+    fun createConnectionCardnexusApiKeyWithHttpInfo(updateWeb3MarketplaceKeyRequest: UpdateWeb3MarketplaceKeyRequest) : ApiResponse<CreateConnectionCardnexusApiKeyResponse?> {
+        val localVariableConfig = createConnectionCardnexusApiKeyRequestConfig(updateWeb3MarketplaceKeyRequest = updateWeb3MarketplaceKeyRequest)
 
-        return request<Unit, CreateConnectionCardnexusApiKeyResponse>(
+        return request<UpdateWeb3MarketplaceKeyRequest, CreateConnectionCardnexusApiKeyResponse>(
             localVariableConfig
         )
     }
@@ -187,12 +223,14 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createConnectionCardnexusApiKey
     *
+    * @param updateWeb3MarketplaceKeyRequest  
     * @return RequestConfig
     */
-    fun createConnectionCardnexusApiKeyRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createConnectionCardnexusApiKeyRequestConfig(updateWeb3MarketplaceKeyRequest: UpdateWeb3MarketplaceKeyRequest) : RequestConfig<UpdateWeb3MarketplaceKeyRequest> {
+        val localVariableBody = updateWeb3MarketplaceKeyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -205,8 +243,79 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Add an IMAP mailbox connection.
+    * Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
     * 
+    * @param id  
+    * @return CreateConnectionEmailCheckResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createConnectionEmailCheck(id: java.util.UUID) : CreateConnectionEmailCheckResponse {
+        val localVarResponse = createConnectionEmailCheckWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateConnectionEmailCheckResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
+    * 
+    * @param id  
+    * @return ApiResponse<CreateConnectionEmailCheckResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createConnectionEmailCheckWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateConnectionEmailCheckResponse?> {
+        val localVariableConfig = createConnectionEmailCheckRequestConfig(id = id)
+
+        return request<Unit, CreateConnectionEmailCheckResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createConnectionEmailCheck
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createConnectionEmailCheckRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/connections/email/{id}/check".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null &#x3D; all).
+    * 
+    * @param createConnectionEmailImapRequest  
     * @return CreateConnectionEmailImapResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -216,8 +325,8 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createConnectionEmailImap() : CreateConnectionEmailImapResponse {
-        val localVarResponse = createConnectionEmailImapWithHttpInfo()
+    fun createConnectionEmailImap(createConnectionEmailImapRequest: CreateConnectionEmailImapRequest) : CreateConnectionEmailImapResponse {
+        val localVarResponse = createConnectionEmailImapWithHttpInfo(createConnectionEmailImapRequest = createConnectionEmailImapRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateConnectionEmailImapResponse
@@ -235,18 +344,19 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Add an IMAP mailbox connection.
+    * Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null &#x3D; all).
     * 
+    * @param createConnectionEmailImapRequest  
     * @return ApiResponse<CreateConnectionEmailImapResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createConnectionEmailImapWithHttpInfo() : ApiResponse<CreateConnectionEmailImapResponse?> {
-        val localVariableConfig = createConnectionEmailImapRequestConfig()
+    fun createConnectionEmailImapWithHttpInfo(createConnectionEmailImapRequest: CreateConnectionEmailImapRequest) : ApiResponse<CreateConnectionEmailImapResponse?> {
+        val localVariableConfig = createConnectionEmailImapRequestConfig(createConnectionEmailImapRequest = createConnectionEmailImapRequest)
 
-        return request<Unit, CreateConnectionEmailImapResponse>(
+        return request<CreateConnectionEmailImapRequest, CreateConnectionEmailImapResponse>(
             localVariableConfig
         )
     }
@@ -254,12 +364,14 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createConnectionEmailImap
     *
+    * @param createConnectionEmailImapRequest  
     * @return RequestConfig
     */
-    fun createConnectionEmailImapRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createConnectionEmailImapRequestConfig(createConnectionEmailImapRequest: CreateConnectionEmailImapRequest) : RequestConfig<CreateConnectionEmailImapRequest> {
+        val localVariableBody = createConnectionEmailImapRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -272,8 +384,9 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Validate IMAP credentials without persisting.
+    * Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
     * 
+    * @param createConnectionEmailImapTestRequest  
     * @return CreateConnectionEmailImapTestResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -283,8 +396,8 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createConnectionEmailImapTest() : CreateConnectionEmailImapTestResponse {
-        val localVarResponse = createConnectionEmailImapTestWithHttpInfo()
+    fun createConnectionEmailImapTest(createConnectionEmailImapTestRequest: CreateConnectionEmailImapTestRequest) : CreateConnectionEmailImapTestResponse {
+        val localVarResponse = createConnectionEmailImapTestWithHttpInfo(createConnectionEmailImapTestRequest = createConnectionEmailImapTestRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateConnectionEmailImapTestResponse
@@ -302,18 +415,19 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Validate IMAP credentials without persisting.
+    * Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
     * 
+    * @param createConnectionEmailImapTestRequest  
     * @return ApiResponse<CreateConnectionEmailImapTestResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createConnectionEmailImapTestWithHttpInfo() : ApiResponse<CreateConnectionEmailImapTestResponse?> {
-        val localVariableConfig = createConnectionEmailImapTestRequestConfig()
+    fun createConnectionEmailImapTestWithHttpInfo(createConnectionEmailImapTestRequest: CreateConnectionEmailImapTestRequest) : ApiResponse<CreateConnectionEmailImapTestResponse?> {
+        val localVariableConfig = createConnectionEmailImapTestRequestConfig(createConnectionEmailImapTestRequest = createConnectionEmailImapTestRequest)
 
-        return request<Unit, CreateConnectionEmailImapTestResponse>(
+        return request<CreateConnectionEmailImapTestRequest, CreateConnectionEmailImapTestResponse>(
             localVariableConfig
         )
     }
@@ -321,12 +435,14 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation createConnectionEmailImapTest
     *
+    * @param createConnectionEmailImapTestRequest  
     * @return RequestConfig
     */
-    fun createConnectionEmailImapTestRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createConnectionEmailImapTestRequestConfig(createConnectionEmailImapTestRequest: CreateConnectionEmailImapTestRequest) : RequestConfig<CreateConnectionEmailImapTestRequest> {
+        val localVariableBody = createConnectionEmailImapTestRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -410,10 +526,33 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Express interest in a request_only platform.
+     * enum for parameter panelId
+     */
+     enum class PanelId_createConnectionSettingAction(val value: kotlin.String) {
+         @Json(name = "offer_defaults") OFFER_DEFAULTS("offer_defaults"),
+         @Json(name = "mercari_smart_pricing") MERCARI_SMART_PRICING("mercari_smart_pricing"),
+         @Json(name = "ebay_offers_and_policies") EBAY_OFFERS_AND_POLICIES("ebay_offers_and_policies"),
+         @Json(name = "poshmark_listing_defaults") POSHMARK_LISTING_DEFAULTS("poshmark_listing_defaults"),
+         @Json(name = "bump_defaults") BUMP_DEFAULTS("bump_defaults"),
+         @Json(name = "whatnot_defaults") WHATNOT_DEFAULTS("whatnot_defaults"),
+         ;
+     }
+
+    /**
+     * enum for parameter actionId
+     */
+     enum class ActionId_createConnectionSettingAction(val value: kotlin.String) {
+         @Json(name = "sync_business_policies") SYNC_BUSINESS_POLICIES("sync_business_policies"),
+         ;
+     }
+
+    /**
+    * Run a settings panel&#39;s action (sync_business_policies: import the eBay account&#39;s business policies as Crossly policies).
     * 
-    * @param platform  
-    * @return OkResponse
+    * @param accountId A marketplace account id (browser-session account or OAuth / key connection). 
+    * @param panelId The settings panel; which ones an account has depends on its marketplace. 
+    * @param actionId  
+    * @return CreateConnectionSettingActionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -422,11 +561,11 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createConnectionRequest(platform: kotlin.String) : OkResponse {
-        val localVarResponse = createConnectionRequestWithHttpInfo(platform = platform)
+    fun createConnectionSettingAction(accountId: java.util.UUID, panelId: PanelId_createConnectionSettingAction, actionId: ActionId_createConnectionSettingAction) : CreateConnectionSettingActionResponse {
+        val localVarResponse = createConnectionSettingActionWithHttpInfo(accountId = accountId, panelId = panelId, actionId = actionId)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateConnectionSettingActionResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -441,30 +580,34 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Express interest in a request_only platform.
+    * Run a settings panel&#39;s action (sync_business_policies: import the eBay account&#39;s business policies as Crossly policies).
     * 
-    * @param platform  
-    * @return ApiResponse<OkResponse?>
+    * @param accountId A marketplace account id (browser-session account or OAuth / key connection). 
+    * @param panelId The settings panel; which ones an account has depends on its marketplace. 
+    * @param actionId  
+    * @return ApiResponse<CreateConnectionSettingActionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createConnectionRequestWithHttpInfo(platform: kotlin.String) : ApiResponse<OkResponse?> {
-        val localVariableConfig = createConnectionRequestRequestConfig(platform = platform)
+    fun createConnectionSettingActionWithHttpInfo(accountId: java.util.UUID, panelId: PanelId_createConnectionSettingAction, actionId: ActionId_createConnectionSettingAction) : ApiResponse<CreateConnectionSettingActionResponse?> {
+        val localVariableConfig = createConnectionSettingActionRequestConfig(accountId = accountId, panelId = panelId, actionId = actionId)
 
-        return request<Unit, OkResponse>(
+        return request<Unit, CreateConnectionSettingActionResponse>(
             localVariableConfig
         )
     }
 
     /**
-    * To obtain the request config of the operation createConnectionRequest
+    * To obtain the request config of the operation createConnectionSettingAction
     *
-    * @param platform  
+    * @param accountId A marketplace account id (browser-session account or OAuth / key connection). 
+    * @param panelId The settings panel; which ones an account has depends on its marketplace. 
+    * @param actionId  
     * @return RequestConfig
     */
-    fun createConnectionRequestRequestConfig(platform: kotlin.String) : RequestConfig<Unit> {
+    fun createConnectionSettingActionRequestConfig(accountId: java.util.UUID, panelId: PanelId_createConnectionSettingAction, actionId: ActionId_createConnectionSettingAction) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -472,7 +615,220 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
 
         return RequestConfig(
             method = RequestMethod.POST,
-            path = "/v1/connections/{platform}/request".replace("{"+"platform"+"}", "$platform"),
+            path = "/v1/connections/{accountId}/settings/{panelId}/actions/{actionId}".replace("{"+"accountId"+"}", "$accountId").replace("{"+"panelId"+"}", "$panelId").replace("{"+"actionId"+"}", "$actionId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Let this store (X-Storefront-Id) use one of your marketplace accounts.
+    * 
+    * @param createConnectionStoreAttachRequest  (optional)
+    * @return CreateConnectionStoreAttachResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createConnectionStoreAttach(createConnectionStoreAttachRequest: CreateConnectionStoreAttachRequest? = null) : CreateConnectionStoreAttachResponse {
+        val localVarResponse = createConnectionStoreAttachWithHttpInfo(createConnectionStoreAttachRequest = createConnectionStoreAttachRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateConnectionStoreAttachResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Let this store (X-Storefront-Id) use one of your marketplace accounts.
+    * 
+    * @param createConnectionStoreAttachRequest  (optional)
+    * @return ApiResponse<CreateConnectionStoreAttachResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createConnectionStoreAttachWithHttpInfo(createConnectionStoreAttachRequest: CreateConnectionStoreAttachRequest? = null) : ApiResponse<CreateConnectionStoreAttachResponse?> {
+        val localVariableConfig = createConnectionStoreAttachRequestConfig(createConnectionStoreAttachRequest = createConnectionStoreAttachRequest)
+
+        return request<CreateConnectionStoreAttachRequest, CreateConnectionStoreAttachResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createConnectionStoreAttach
+    *
+    * @param createConnectionStoreAttachRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createConnectionStoreAttachRequestConfig(createConnectionStoreAttachRequest: CreateConnectionStoreAttachRequest? = null) : RequestConfig<CreateConnectionStoreAttachRequest> {
+        val localVariableBody = createConnectionStoreAttachRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/connections/stores/attach",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Let several of your stores use a marketplace account at once.
+    * 
+    * @param createConnectionStoreCopyRequest  (optional)
+    * @return CreateConnectionStoreCopyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createConnectionStoreCopy(createConnectionStoreCopyRequest: CreateConnectionStoreCopyRequest? = null) : CreateConnectionStoreCopyResponse {
+        val localVarResponse = createConnectionStoreCopyWithHttpInfo(createConnectionStoreCopyRequest = createConnectionStoreCopyRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateConnectionStoreCopyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Let several of your stores use a marketplace account at once.
+    * 
+    * @param createConnectionStoreCopyRequest  (optional)
+    * @return ApiResponse<CreateConnectionStoreCopyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createConnectionStoreCopyWithHttpInfo(createConnectionStoreCopyRequest: CreateConnectionStoreCopyRequest? = null) : ApiResponse<CreateConnectionStoreCopyResponse?> {
+        val localVariableConfig = createConnectionStoreCopyRequestConfig(createConnectionStoreCopyRequest = createConnectionStoreCopyRequest)
+
+        return request<CreateConnectionStoreCopyRequest, CreateConnectionStoreCopyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createConnectionStoreCopy
+    *
+    * @param createConnectionStoreCopyRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createConnectionStoreCopyRequestConfig(createConnectionStoreCopyRequest: CreateConnectionStoreCopyRequest? = null) : RequestConfig<CreateConnectionStoreCopyRequest> {
+        val localVariableBody = createConnectionStoreCopyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/connections/stores/copy",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Stop this store using a marketplace account. The account stays connected for your other stores.
+    * 
+    * @param createConnectionStoreAttachRequest  (optional)
+    * @return CreateConnectionStoreDetachResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createConnectionStoreDetach(createConnectionStoreAttachRequest: CreateConnectionStoreAttachRequest? = null) : CreateConnectionStoreDetachResponse {
+        val localVarResponse = createConnectionStoreDetachWithHttpInfo(createConnectionStoreAttachRequest = createConnectionStoreAttachRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateConnectionStoreDetachResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Stop this store using a marketplace account. The account stays connected for your other stores.
+    * 
+    * @param createConnectionStoreAttachRequest  (optional)
+    * @return ApiResponse<CreateConnectionStoreDetachResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createConnectionStoreDetachWithHttpInfo(createConnectionStoreAttachRequest: CreateConnectionStoreAttachRequest? = null) : ApiResponse<CreateConnectionStoreDetachResponse?> {
+        val localVariableConfig = createConnectionStoreDetachRequestConfig(createConnectionStoreAttachRequest = createConnectionStoreAttachRequest)
+
+        return request<CreateConnectionStoreAttachRequest, CreateConnectionStoreDetachResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createConnectionStoreDetach
+    *
+    * @param createConnectionStoreAttachRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createConnectionStoreDetachRequestConfig(createConnectionStoreAttachRequest: CreateConnectionStoreAttachRequest? = null) : RequestConfig<CreateConnectionStoreAttachRequest> {
+        val localVariableBody = createConnectionStoreAttachRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/connections/stores/detach",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -483,6 +839,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Revive or initiate connection for a cookie platform.
     * 
     * @param platform  
+    * @param createPlatformAccountConnectRequest  (optional)
     * @return CreatePlatformAccountConnectResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -492,8 +849,8 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createPlatformAccountConnect(platform: kotlin.String) : CreatePlatformAccountConnectResponse {
-        val localVarResponse = createPlatformAccountConnectWithHttpInfo(platform = platform)
+    fun createPlatformAccountConnect(platform: kotlin.String, createPlatformAccountConnectRequest: CreatePlatformAccountConnectRequest? = null) : CreatePlatformAccountConnectResponse {
+        val localVarResponse = createPlatformAccountConnectWithHttpInfo(platform = platform, createPlatformAccountConnectRequest = createPlatformAccountConnectRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatePlatformAccountConnectResponse
@@ -514,16 +871,17 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Revive or initiate connection for a cookie platform.
     * 
     * @param platform  
+    * @param createPlatformAccountConnectRequest  (optional)
     * @return ApiResponse<CreatePlatformAccountConnectResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createPlatformAccountConnectWithHttpInfo(platform: kotlin.String) : ApiResponse<CreatePlatformAccountConnectResponse?> {
-        val localVariableConfig = createPlatformAccountConnectRequestConfig(platform = platform)
+    fun createPlatformAccountConnectWithHttpInfo(platform: kotlin.String, createPlatformAccountConnectRequest: CreatePlatformAccountConnectRequest? = null) : ApiResponse<CreatePlatformAccountConnectResponse?> {
+        val localVariableConfig = createPlatformAccountConnectRequestConfig(platform = platform, createPlatformAccountConnectRequest = createPlatformAccountConnectRequest)
 
-        return request<Unit, CreatePlatformAccountConnectResponse>(
+        return request<CreatePlatformAccountConnectRequest, CreatePlatformAccountConnectResponse>(
             localVariableConfig
         )
     }
@@ -532,12 +890,14 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation createPlatformAccountConnect
     *
     * @param platform  
+    * @param createPlatformAccountConnectRequest  (optional)
     * @return RequestConfig
     */
-    fun createPlatformAccountConnectRequestConfig(platform: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createPlatformAccountConnectRequestConfig(platform: kotlin.String, createPlatformAccountConnectRequest: CreatePlatformAccountConnectRequest? = null) : RequestConfig<CreatePlatformAccountConnectRequest> {
+        val localVariableBody = createPlatformAccountConnectRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -620,7 +980,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Set how far back to backfill order history + active listings for a platform, and run it now.
+    * Set how far back to backfill order history + active listings for a platform account (or every pending account of the platform), and run it now.
     * 
     * @param platform  
     * @param createPlatformAccountHistoryImportRequest  
@@ -652,7 +1012,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Set how far back to backfill order history + active listings for a platform, and run it now.
+    * Set how far back to backfill order history + active listings for a platform account (or every pending account of the platform), and run it now.
     * 
     * @param platform  
     * @param createPlatformAccountHistoryImportRequest  
@@ -901,10 +1261,10 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Remove an IMAP mailbox connection.
+    * Disconnect an email connection.
     * 
     * @param id  
-    * @return SuccessResponse
+    * @return DeleteConnectionEmailResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -913,11 +1273,11 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteConnectionEmailImap(id: java.util.UUID) : SuccessResponse {
-        val localVarResponse = deleteConnectionEmailImapWithHttpInfo(id = id)
+    fun deleteConnectionEmail(id: java.util.UUID) : DeleteConnectionEmailResponse {
+        val localVarResponse = deleteConnectionEmailWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as SuccessResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteConnectionEmailResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -932,19 +1292,89 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Remove an IMAP mailbox connection.
+    * Disconnect an email connection.
     * 
     * @param id  
-    * @return ApiResponse<SuccessResponse?>
+    * @return ApiResponse<DeleteConnectionEmailResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteConnectionEmailImapWithHttpInfo(id: java.util.UUID) : ApiResponse<SuccessResponse?> {
+    fun deleteConnectionEmailWithHttpInfo(id: java.util.UUID) : ApiResponse<DeleteConnectionEmailResponse?> {
+        val localVariableConfig = deleteConnectionEmailRequestConfig(id = id)
+
+        return request<Unit, DeleteConnectionEmailResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteConnectionEmail
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun deleteConnectionEmailRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/connections/email/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Disconnect an email connection.
+    * 
+    * @param id  
+    * @return DeleteConnectionEmailResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteConnectionEmailImap(id: java.util.UUID) : DeleteConnectionEmailResponse {
+        val localVarResponse = deleteConnectionEmailImapWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteConnectionEmailResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Disconnect an email connection.
+    * 
+    * @param id  
+    * @return ApiResponse<DeleteConnectionEmailResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteConnectionEmailImapWithHttpInfo(id: java.util.UUID) : ApiResponse<DeleteConnectionEmailResponse?> {
         val localVariableConfig = deleteConnectionEmailImapRequestConfig(id = id)
 
-        return request<Unit, SuccessResponse>(
+        return request<Unit, DeleteConnectionEmailResponse>(
             localVariableConfig
         )
     }
@@ -971,8 +1401,149 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * List IMAP and email-OAuth connections.
+    * Remove your own developer app for a marketplace; the connections it authorized are switched off.
     * 
+    * @param platform  
+    * @return DeleteConnectionOwnAppResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteConnectionOwnApp(platform: kotlin.String) : DeleteConnectionOwnAppResponse {
+        val localVarResponse = deleteConnectionOwnAppWithHttpInfo(platform = platform)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteConnectionOwnAppResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Remove your own developer app for a marketplace; the connections it authorized are switched off.
+    * 
+    * @param platform  
+    * @return ApiResponse<DeleteConnectionOwnAppResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteConnectionOwnAppWithHttpInfo(platform: kotlin.String) : ApiResponse<DeleteConnectionOwnAppResponse?> {
+        val localVariableConfig = deleteConnectionOwnAppRequestConfig(platform = platform)
+
+        return request<Unit, DeleteConnectionOwnAppResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteConnectionOwnApp
+    *
+    * @param platform  
+    * @return RequestConfig
+    */
+    fun deleteConnectionOwnAppRequestConfig(platform: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/connections/own-apps/{platform}".replace("{"+"platform"+"}", "$platform"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Get one platform account&#39;s order-history import window (how far back its past sales and active listings import): days null &#x3D; All time, 0 &#x3D; None, N &#x3D; the last N days; chosen&#x3D;false &#x3D; never chosen.
+    * 
+    * @param accountId  
+    * @return GetChannelAccountHistoryImportResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getChannelAccountHistoryImport(accountId: java.util.UUID) : GetChannelAccountHistoryImportResponse {
+        val localVarResponse = getChannelAccountHistoryImportWithHttpInfo(accountId = accountId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetChannelAccountHistoryImportResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get one platform account&#39;s order-history import window (how far back its past sales and active listings import): days null &#x3D; All time, 0 &#x3D; None, N &#x3D; the last N days; chosen&#x3D;false &#x3D; never chosen.
+    * 
+    * @param accountId  
+    * @return ApiResponse<GetChannelAccountHistoryImportResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getChannelAccountHistoryImportWithHttpInfo(accountId: java.util.UUID) : ApiResponse<GetChannelAccountHistoryImportResponse?> {
+        val localVariableConfig = getChannelAccountHistoryImportRequestConfig(accountId = accountId)
+
+        return request<Unit, GetChannelAccountHistoryImportResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getChannelAccountHistoryImport
+    *
+    * @param accountId  
+    * @return RequestConfig
+    */
+    fun getChannelAccountHistoryImportRequestConfig(accountId: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/channel-accounts/{accountId}/history-import".replace("{"+"accountId"+"}", "$accountId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
+    * 
+    * @param id  
     * @return GetConnectionEmailResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -982,8 +1553,8 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getConnectionEmail() : GetConnectionEmailResponse {
-        val localVarResponse = getConnectionEmailWithHttpInfo()
+    fun getConnectionEmail(id: java.util.UUID) : GetConnectionEmailResponse {
+        val localVarResponse = getConnectionEmailWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetConnectionEmailResponse
@@ -1001,16 +1572,17 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * List IMAP and email-OAuth connections.
+    * One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
     * 
+    * @param id  
     * @return ApiResponse<GetConnectionEmailResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getConnectionEmailWithHttpInfo() : ApiResponse<GetConnectionEmailResponse?> {
-        val localVariableConfig = getConnectionEmailRequestConfig()
+    fun getConnectionEmailWithHttpInfo(id: java.util.UUID) : ApiResponse<GetConnectionEmailResponse?> {
+        val localVariableConfig = getConnectionEmailRequestConfig(id = id)
 
         return request<Unit, GetConnectionEmailResponse>(
             localVariableConfig
@@ -1020,9 +1592,10 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     /**
     * To obtain the request config of the operation getConnectionEmail
     *
+    * @param id  
     * @return RequestConfig
     */
-    fun getConnectionEmailRequestConfig() : RequestConfig<Unit> {
+    fun getConnectionEmailRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -1030,7 +1603,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
 
         return RequestConfig(
             method = RequestMethod.GET,
-            path = "/v1/connections/email",
+            path = "/v1/connections/email/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1178,8 +1751,161 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+     * enum for parameter panelId
+     */
+     enum class PanelId_getConnectionSetting(val value: kotlin.String) {
+         @Json(name = "offer_defaults") OFFER_DEFAULTS("offer_defaults"),
+         @Json(name = "mercari_smart_pricing") MERCARI_SMART_PRICING("mercari_smart_pricing"),
+         @Json(name = "ebay_offers_and_policies") EBAY_OFFERS_AND_POLICIES("ebay_offers_and_policies"),
+         @Json(name = "poshmark_listing_defaults") POSHMARK_LISTING_DEFAULTS("poshmark_listing_defaults"),
+         @Json(name = "bump_defaults") BUMP_DEFAULTS("bump_defaults"),
+         @Json(name = "whatnot_defaults") WHATNOT_DEFAULTS("whatnot_defaults"),
+         ;
+     }
+
+    /**
+    * One of a marketplace account&#39;s settings panels: every field&#39;s saved value, else its default.
+    * 
+    * @param accountId A marketplace account id (browser-session account or OAuth / key connection). 
+    * @param panelId The settings panel; which ones an account has depends on its marketplace. 
+    * @return GetConnectionSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getConnectionSetting(accountId: java.util.UUID, panelId: PanelId_getConnectionSetting) : GetConnectionSettingResponse {
+        val localVarResponse = getConnectionSettingWithHttpInfo(accountId = accountId, panelId = panelId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetConnectionSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One of a marketplace account&#39;s settings panels: every field&#39;s saved value, else its default.
+    * 
+    * @param accountId A marketplace account id (browser-session account or OAuth / key connection). 
+    * @param panelId The settings panel; which ones an account has depends on its marketplace. 
+    * @return ApiResponse<GetConnectionSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getConnectionSettingWithHttpInfo(accountId: java.util.UUID, panelId: PanelId_getConnectionSetting) : ApiResponse<GetConnectionSettingResponse?> {
+        val localVariableConfig = getConnectionSettingRequestConfig(accountId = accountId, panelId = panelId)
+
+        return request<Unit, GetConnectionSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getConnectionSetting
+    *
+    * @param accountId A marketplace account id (browser-session account or OAuth / key connection). 
+    * @param panelId The settings panel; which ones an account has depends on its marketplace. 
+    * @return RequestConfig
+    */
+    fun getConnectionSettingRequestConfig(accountId: java.util.UUID, panelId: PanelId_getConnectionSetting) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/connections/{accountId}/settings/{panelId}".replace("{"+"accountId"+"}", "$accountId").replace("{"+"panelId"+"}", "$panelId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
+    * 
+    * @return GetConnectionStoreResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getConnectionStore() : GetConnectionStoreResponse {
+        val localVarResponse = getConnectionStoreWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetConnectionStoreResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
+    * 
+    * @return ApiResponse<GetConnectionStoreResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getConnectionStoreWithHttpInfo() : ApiResponse<GetConnectionStoreResponse?> {
+        val localVariableConfig = getConnectionStoreRequestConfig()
+
+        return request<Unit, GetConnectionStoreResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getConnectionStore
+    *
+    * @return RequestConfig
+    */
+    fun getConnectionStoreRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/connections/stores",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Return the OAuth authorize URL for an API-track platform.
-    * Most platforms return &#x60;{ url }&#x60; (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds &#x60;{ oneShot: true }&#x60;. WooCommerce requires &#x60;?siteUrl&#x3D;...&#x60;. Walmart returns &#x60;{ status: \&quot;request_only\&quot;, requestUrl, message }&#x60; instead of a URL because per-seller OAuth needs Solution Provider approval.
+    * Most platforms return &#x60;{ url }&#x60; (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds &#x60;{ oneShot: true }&#x60;. WooCommerce requires &#x60;?siteUrl&#x3D;...&#x60;. Walmart (and CardNexus before its approval link) returns &#x60;{ status: \&quot;own_credentials\&quot;, connectWith, docsUrl, message }&#x60;: connect with your own keys. An own_app marketplace (GET /api/v1/platforms) needs your app saved first (PUT /api/v1/connections/own-apps/:platform), else 400 own_app_required.
     * @param platform  
     * @param shop  (optional)
     * @param region  (optional)
@@ -1193,7 +1919,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getOauthInit(platform: kotlin.String, shop: kotlin.String?, region: kotlin.String?, siteUrl: kotlin.String?) : GetOauthInitResponse {
+    fun getOauthInit(platform: kotlin.String, shop: kotlin.String? = null, region: kotlin.String? = null, siteUrl: kotlin.String? = null) : GetOauthInitResponse {
         val localVarResponse = getOauthInitWithHttpInfo(platform = platform, shop = shop, region = region, siteUrl = siteUrl)
 
         return when (localVarResponse.responseType) {
@@ -1213,7 +1939,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
 
     /**
     * Return the OAuth authorize URL for an API-track platform.
-    * Most platforms return &#x60;{ url }&#x60; (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds &#x60;{ oneShot: true }&#x60;. WooCommerce requires &#x60;?siteUrl&#x3D;...&#x60;. Walmart returns &#x60;{ status: \&quot;request_only\&quot;, requestUrl, message }&#x60; instead of a URL because per-seller OAuth needs Solution Provider approval.
+    * Most platforms return &#x60;{ url }&#x60; (Shopify, Etsy, Amazon and the other marketplaces Atlas Connections connects: the URL Atlas returns for this seller). Bonanza adds &#x60;{ oneShot: true }&#x60;. WooCommerce requires &#x60;?siteUrl&#x3D;...&#x60;. Walmart (and CardNexus before its approval link) returns &#x60;{ status: \&quot;own_credentials\&quot;, connectWith, docsUrl, message }&#x60;: connect with your own keys. An own_app marketplace (GET /api/v1/platforms) needs your app saved first (PUT /api/v1/connections/own-apps/:platform), else 400 own_app_required.
     * @param platform  
     * @param shop  (optional)
     * @param region  (optional)
@@ -1224,7 +1950,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getOauthInitWithHttpInfo(platform: kotlin.String, shop: kotlin.String?, region: kotlin.String?, siteUrl: kotlin.String?) : ApiResponse<GetOauthInitResponse?> {
+    fun getOauthInitWithHttpInfo(platform: kotlin.String, shop: kotlin.String? = null, region: kotlin.String? = null, siteUrl: kotlin.String? = null) : ApiResponse<GetOauthInitResponse?> {
         val localVariableConfig = getOauthInitRequestConfig(platform = platform, shop = shop, region = region, siteUrl = siteUrl)
 
         return request<Unit, GetOauthInitResponse>(
@@ -1241,7 +1967,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param siteUrl  (optional)
     * @return RequestConfig
     */
-    fun getOauthInitRequestConfig(platform: kotlin.String, shop: kotlin.String?, region: kotlin.String?, siteUrl: kotlin.String?) : RequestConfig<Unit> {
+    fun getOauthInitRequestConfig(platform: kotlin.String, shop: kotlin.String? = null, region: kotlin.String? = null, siteUrl: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -1402,6 +2128,352 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * List email connections (mailboxes Crossly reads marketplace email from).
+    * 
+    * @return ListConnectionEmailResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listConnectionEmail() : ListConnectionEmailResponse {
+        val localVarResponse = listConnectionEmailWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListConnectionEmailResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List email connections (mailboxes Crossly reads marketplace email from).
+    * 
+    * @return ApiResponse<ListConnectionEmailResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listConnectionEmailWithHttpInfo() : ApiResponse<ListConnectionEmailResponse?> {
+        val localVariableConfig = listConnectionEmailRequestConfig()
+
+        return request<Unit, ListConnectionEmailResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listConnectionEmail
+    *
+    * @return RequestConfig
+    */
+    fun listConnectionEmailRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/connections/email",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter type
+     */
+     enum class Type_listConnectionEmailEmails(val value: kotlin.String) {
+         @Json(name = "sale") SALE("sale"),
+         @Json(name = "offer") OFFER("offer"),
+         @Json(name = "shipped") SHIPPED("shipped"),
+         @Json(name = "delist") DELIST("delist"),
+         @Json(name = "label") LABEL("label"),
+         @Json(name = "message") MESSAGE("message"),
+         @Json(name = "cancel") CANCEL("cancel"),
+         @Json(name = "payout") PAYOUT("payout"),
+         @Json(name = "notice") NOTICE("notice"),
+         ;
+     }
+
+    /**
+     * enum for parameter match
+     */
+     enum class Match_listConnectionEmailEmails(val value: kotlin.String) {
+         @Json(name = "matched") MATCHED("matched"),
+         @Json(name = "unmatched") UNMATCHED("unmatched"),
+         ;
+     }
+
+    /**
+    * An email connection&#39;s inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+    * 
+    * @param id  
+    * @param q  (optional)
+    * @param platform  (optional)
+    * @param type  (optional)
+    * @param match  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param cursor  (optional)
+    * @param limit  (optional, default to 25)
+    * @return ListConnectionEmailEmailsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listConnectionEmailEmails(id: java.util.UUID, q: kotlin.String? = null, platform: kotlin.String? = null, type: Type_listConnectionEmailEmails? = null, match: Match_listConnectionEmailEmails? = null, from: java.time.LocalDate? = null, to: java.time.LocalDate? = null, cursor: kotlin.String? = null, limit: kotlin.Int? = null) : ListConnectionEmailEmailsResponse {
+        val localVarResponse = listConnectionEmailEmailsWithHttpInfo(id = id, q = q, platform = platform, type = type, match = match, from = from, to = to, cursor = cursor, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListConnectionEmailEmailsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * An email connection&#39;s inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
+    * 
+    * @param id  
+    * @param q  (optional)
+    * @param platform  (optional)
+    * @param type  (optional)
+    * @param match  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param cursor  (optional)
+    * @param limit  (optional, default to 25)
+    * @return ApiResponse<ListConnectionEmailEmailsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listConnectionEmailEmailsWithHttpInfo(id: java.util.UUID, q: kotlin.String? = null, platform: kotlin.String? = null, type: Type_listConnectionEmailEmails? = null, match: Match_listConnectionEmailEmails? = null, from: java.time.LocalDate? = null, to: java.time.LocalDate? = null, cursor: kotlin.String? = null, limit: kotlin.Int? = null) : ApiResponse<ListConnectionEmailEmailsResponse?> {
+        val localVariableConfig = listConnectionEmailEmailsRequestConfig(id = id, q = q, platform = platform, type = type, match = match, from = from, to = to, cursor = cursor, limit = limit)
+
+        return request<Unit, ListConnectionEmailEmailsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listConnectionEmailEmails
+    *
+    * @param id  
+    * @param q  (optional)
+    * @param platform  (optional)
+    * @param type  (optional)
+    * @param match  (optional)
+    * @param from  (optional)
+    * @param to  (optional)
+    * @param cursor  (optional)
+    * @param limit  (optional, default to 25)
+    * @return RequestConfig
+    */
+    fun listConnectionEmailEmailsRequestConfig(id: java.util.UUID, q: kotlin.String? = null, platform: kotlin.String? = null, type: Type_listConnectionEmailEmails? = null, match: Match_listConnectionEmailEmails? = null, from: java.time.LocalDate? = null, to: java.time.LocalDate? = null, cursor: kotlin.String? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (platform != null) {
+                    put("platform", listOf(platform.toString()))
+                }
+                if (type != null) {
+                    put("type", listOf(type.toString()))
+                }
+                if (match != null) {
+                    put("match", listOf(match.toString()))
+                }
+                if (from != null) {
+                    put("from", listOf(parseDateToQueryString(from)))
+                }
+                if (to != null) {
+                    put("to", listOf(parseDateToQueryString(to)))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/connections/email/{id}/emails".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+    * 
+    * @return ListConnectionHealthResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listConnectionHealth() : ListConnectionHealthResponse {
+        val localVarResponse = listConnectionHealthWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListConnectionHealthResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
+    * 
+    * @return ApiResponse<ListConnectionHealthResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listConnectionHealthWithHttpInfo() : ApiResponse<ListConnectionHealthResponse?> {
+        val localVariableConfig = listConnectionHealthRequestConfig()
+
+        return request<Unit, ListConnectionHealthResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listConnectionHealth
+    *
+    * @return RequestConfig
+    */
+    fun listConnectionHealthRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/connections/health",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List the marketplaces you can connect with your own developer app, and what you&#39;ve saved.
+    * 
+    * @return ListConnectionOwnAppsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listConnectionOwnApps() : ListConnectionOwnAppsResponse {
+        val localVarResponse = listConnectionOwnAppsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListConnectionOwnAppsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List the marketplaces you can connect with your own developer app, and what you&#39;ve saved.
+    * 
+    * @return ApiResponse<ListConnectionOwnAppsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listConnectionOwnAppsWithHttpInfo() : ApiResponse<ListConnectionOwnAppsResponse?> {
+        val localVariableConfig = listConnectionOwnAppsRequestConfig()
+
+        return request<Unit, ListConnectionOwnAppsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listConnectionOwnApps
+    *
+    * @return RequestConfig
+    */
+    fun listConnectionOwnAppsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/connections/own-apps",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * List eBay and Etsy accounts with whether Crossly manages their policies.
     * One row per connected eBay or Etsy account: &#x60;eligible&#x60; (eBay only on EBAY_US), &#x60;managed&#x60; (Crossly keeps its policies / shipping profiles in step with your default presets) and sync &#x60;notes&#x60;.
     * @return ListConnectionPolicyManagementResponse
@@ -1469,7 +2541,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * List OAuth-connected API platforms.
+    * List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
     * 
     * @return ListConnectionsResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -1499,7 +2571,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * List OAuth-connected API platforms.
+    * List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
     * 
     * @return ApiResponse<ListConnectionsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -1536,10 +2608,9 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Edit an IMAP mailbox connection.
+    * List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.
     * 
-    * @param id  
-    * @return SuccessResponse
+    * @return ListPlatformsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -1548,11 +2619,11 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateConnectionEmailImap(id: java.util.UUID) : SuccessResponse {
-        val localVarResponse = updateConnectionEmailImapWithHttpInfo(id = id)
+    fun listPlatforms() : ListPlatformsResponse {
+        val localVarResponse = listPlatformsWithHttpInfo()
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as SuccessResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListPlatformsResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -1567,19 +2638,237 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
-    * Edit an IMAP mailbox connection.
+    * List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.
     * 
-    * @param id  
-    * @return ApiResponse<SuccessResponse?>
+    * @return ApiResponse<ListPlatformsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateConnectionEmailImapWithHttpInfo(id: java.util.UUID) : ApiResponse<SuccessResponse?> {
-        val localVariableConfig = updateConnectionEmailImapRequestConfig(id = id)
+    fun listPlatformsWithHttpInfo() : ApiResponse<ListPlatformsResponse?> {
+        val localVariableConfig = listPlatformsRequestConfig()
 
-        return request<Unit, SuccessResponse>(
+        return request<Unit, ListPlatformsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listPlatforms
+    *
+    * @return RequestConfig
+    */
+    fun listPlatformsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/platforms",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set one platform account&#39;s order-history import window (how far back its past sales and active listings import). Runs the one-time backfill now when the account has not had it yet.
+    * 
+    * @param accountId  
+    * @param updateChannelAccountHistoryImportRequest  
+    * @return UpdateChannelAccountHistoryImportResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateChannelAccountHistoryImport(accountId: java.util.UUID, updateChannelAccountHistoryImportRequest: UpdateChannelAccountHistoryImportRequest) : UpdateChannelAccountHistoryImportResponse {
+        val localVarResponse = updateChannelAccountHistoryImportWithHttpInfo(accountId = accountId, updateChannelAccountHistoryImportRequest = updateChannelAccountHistoryImportRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateChannelAccountHistoryImportResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set one platform account&#39;s order-history import window (how far back its past sales and active listings import). Runs the one-time backfill now when the account has not had it yet.
+    * 
+    * @param accountId  
+    * @param updateChannelAccountHistoryImportRequest  
+    * @return ApiResponse<UpdateChannelAccountHistoryImportResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateChannelAccountHistoryImportWithHttpInfo(accountId: java.util.UUID, updateChannelAccountHistoryImportRequest: UpdateChannelAccountHistoryImportRequest) : ApiResponse<UpdateChannelAccountHistoryImportResponse?> {
+        val localVariableConfig = updateChannelAccountHistoryImportRequestConfig(accountId = accountId, updateChannelAccountHistoryImportRequest = updateChannelAccountHistoryImportRequest)
+
+        return request<UpdateChannelAccountHistoryImportRequest, UpdateChannelAccountHistoryImportResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateChannelAccountHistoryImport
+    *
+    * @param accountId  
+    * @param updateChannelAccountHistoryImportRequest  
+    * @return RequestConfig
+    */
+    fun updateChannelAccountHistoryImportRequestConfig(accountId: java.util.UUID, updateChannelAccountHistoryImportRequest: UpdateChannelAccountHistoryImportRequest) : RequestConfig<UpdateChannelAccountHistoryImportRequest> {
+        val localVariableBody = updateChannelAccountHistoryImportRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/channel-accounts/{accountId}/history-import".replace("{"+"accountId"+"}", "$accountId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+    * 
+    * @param id  
+    * @param updateConnectionEmailImapRequest  
+    * @return UpdateConnectionEmailResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateConnectionEmail(id: java.util.UUID, updateConnectionEmailImapRequest: UpdateConnectionEmailImapRequest) : UpdateConnectionEmailResponse {
+        val localVarResponse = updateConnectionEmailWithHttpInfo(id = id, updateConnectionEmailImapRequest = updateConnectionEmailImapRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateConnectionEmailResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+    * 
+    * @param id  
+    * @param updateConnectionEmailImapRequest  
+    * @return ApiResponse<UpdateConnectionEmailResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateConnectionEmailWithHttpInfo(id: java.util.UUID, updateConnectionEmailImapRequest: UpdateConnectionEmailImapRequest) : ApiResponse<UpdateConnectionEmailResponse?> {
+        val localVariableConfig = updateConnectionEmailRequestConfig(id = id, updateConnectionEmailImapRequest = updateConnectionEmailImapRequest)
+
+        return request<UpdateConnectionEmailImapRequest, UpdateConnectionEmailResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateConnectionEmail
+    *
+    * @param id  
+    * @param updateConnectionEmailImapRequest  
+    * @return RequestConfig
+    */
+    fun updateConnectionEmailRequestConfig(id: java.util.UUID, updateConnectionEmailImapRequest: UpdateConnectionEmailImapRequest) : RequestConfig<UpdateConnectionEmailImapRequest> {
+        val localVariableBody = updateConnectionEmailImapRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/connections/email/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+    * 
+    * @param id  
+    * @param updateConnectionEmailImapRequest  
+    * @return UpdateConnectionEmailResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateConnectionEmailImap(id: java.util.UUID, updateConnectionEmailImapRequest: UpdateConnectionEmailImapRequest) : UpdateConnectionEmailResponse {
+        val localVarResponse = updateConnectionEmailImapWithHttpInfo(id = id, updateConnectionEmailImapRequest = updateConnectionEmailImapRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateConnectionEmailResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change an email connection: label, watchedPlatforms (null &#x3D; every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
+    * 
+    * @param id  
+    * @param updateConnectionEmailImapRequest  
+    * @return ApiResponse<UpdateConnectionEmailResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateConnectionEmailImapWithHttpInfo(id: java.util.UUID, updateConnectionEmailImapRequest: UpdateConnectionEmailImapRequest) : ApiResponse<UpdateConnectionEmailResponse?> {
+        val localVariableConfig = updateConnectionEmailImapRequestConfig(id = id, updateConnectionEmailImapRequest = updateConnectionEmailImapRequest)
+
+        return request<UpdateConnectionEmailImapRequest, UpdateConnectionEmailResponse>(
             localVariableConfig
         )
     }
@@ -1588,12 +2877,14 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updateConnectionEmailImap
     *
     * @param id  
+    * @param updateConnectionEmailImapRequest  
     * @return RequestConfig
     */
-    fun updateConnectionEmailImapRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateConnectionEmailImapRequestConfig(id: java.util.UUID, updateConnectionEmailImapRequest: UpdateConnectionEmailImapRequest) : RequestConfig<UpdateConnectionEmailImapRequest> {
+        val localVariableBody = updateConnectionEmailImapRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1606,9 +2897,84 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Save your own developer app for a marketplace (client id, secret and any required parameters).
+    * 
+    * @param platform  
+    * @param updateConnectionOwnAppRequest  
+    * @return UpdateConnectionOwnAppResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateConnectionOwnApp(platform: kotlin.String, updateConnectionOwnAppRequest: UpdateConnectionOwnAppRequest) : UpdateConnectionOwnAppResponse {
+        val localVarResponse = updateConnectionOwnAppWithHttpInfo(platform = platform, updateConnectionOwnAppRequest = updateConnectionOwnAppRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateConnectionOwnAppResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Save your own developer app for a marketplace (client id, secret and any required parameters).
+    * 
+    * @param platform  
+    * @param updateConnectionOwnAppRequest  
+    * @return ApiResponse<UpdateConnectionOwnAppResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateConnectionOwnAppWithHttpInfo(platform: kotlin.String, updateConnectionOwnAppRequest: UpdateConnectionOwnAppRequest) : ApiResponse<UpdateConnectionOwnAppResponse?> {
+        val localVariableConfig = updateConnectionOwnAppRequestConfig(platform = platform, updateConnectionOwnAppRequest = updateConnectionOwnAppRequest)
+
+        return request<UpdateConnectionOwnAppRequest, UpdateConnectionOwnAppResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateConnectionOwnApp
+    *
+    * @param platform  
+    * @param updateConnectionOwnAppRequest  
+    * @return RequestConfig
+    */
+    fun updateConnectionOwnAppRequestConfig(platform: kotlin.String, updateConnectionOwnAppRequest: UpdateConnectionOwnAppRequest) : RequestConfig<UpdateConnectionOwnAppRequest> {
+        val localVariableBody = updateConnectionOwnAppRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/connections/own-apps/{platform}".replace("{"+"platform"+"}", "$platform"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Turn Crossly policy management on or off for one eBay or Etsy account.
     * Body &#x60;{ managed: boolean }&#x60;. On: Crossly may overwrite that account&#39;s own policies with your default presets and queues a sync now (409 for an ineligible account, e.g. non-US eBay). Off: Crossly stops touching them. A connection that is not yours (or not eBay/Etsy) is a 404.
     * @param connectionId  
+    * @param updateConnectionPolicyManagementRequest  
     * @return ListConnectionPolicyManagementItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1618,8 +2984,8 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateConnectionPolicyManagement(connectionId: kotlin.String) : ListConnectionPolicyManagementItem {
-        val localVarResponse = updateConnectionPolicyManagementWithHttpInfo(connectionId = connectionId)
+    fun updateConnectionPolicyManagement(connectionId: kotlin.String, updateConnectionPolicyManagementRequest: UpdateConnectionPolicyManagementRequest) : ListConnectionPolicyManagementItem {
+        val localVarResponse = updateConnectionPolicyManagementWithHttpInfo(connectionId = connectionId, updateConnectionPolicyManagementRequest = updateConnectionPolicyManagementRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListConnectionPolicyManagementItem
@@ -1640,16 +3006,17 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Turn Crossly policy management on or off for one eBay or Etsy account.
     * Body &#x60;{ managed: boolean }&#x60;. On: Crossly may overwrite that account&#39;s own policies with your default presets and queues a sync now (409 for an ineligible account, e.g. non-US eBay). Off: Crossly stops touching them. A connection that is not yours (or not eBay/Etsy) is a 404.
     * @param connectionId  
+    * @param updateConnectionPolicyManagementRequest  
     * @return ApiResponse<ListConnectionPolicyManagementItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateConnectionPolicyManagementWithHttpInfo(connectionId: kotlin.String) : ApiResponse<ListConnectionPolicyManagementItem?> {
-        val localVariableConfig = updateConnectionPolicyManagementRequestConfig(connectionId = connectionId)
+    fun updateConnectionPolicyManagementWithHttpInfo(connectionId: kotlin.String, updateConnectionPolicyManagementRequest: UpdateConnectionPolicyManagementRequest) : ApiResponse<ListConnectionPolicyManagementItem?> {
+        val localVariableConfig = updateConnectionPolicyManagementRequestConfig(connectionId = connectionId, updateConnectionPolicyManagementRequest = updateConnectionPolicyManagementRequest)
 
-        return request<Unit, ListConnectionPolicyManagementItem>(
+        return request<UpdateConnectionPolicyManagementRequest, ListConnectionPolicyManagementItem>(
             localVariableConfig
         )
     }
@@ -1658,12 +3025,14 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updateConnectionPolicyManagement
     *
     * @param connectionId  
+    * @param updateConnectionPolicyManagementRequest  
     * @return RequestConfig
     */
-    fun updateConnectionPolicyManagementRequestConfig(connectionId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateConnectionPolicyManagementRequestConfig(connectionId: kotlin.String, updateConnectionPolicyManagementRequest: UpdateConnectionPolicyManagementRequest) : RequestConfig<UpdateConnectionPolicyManagementRequest> {
+        val localVariableBody = updateConnectionPolicyManagementRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1676,9 +3045,100 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+     * enum for parameter panelId
+     */
+     enum class PanelId_updateConnectionSetting(val value: kotlin.String) {
+         @Json(name = "offer_defaults") OFFER_DEFAULTS("offer_defaults"),
+         @Json(name = "mercari_smart_pricing") MERCARI_SMART_PRICING("mercari_smart_pricing"),
+         @Json(name = "ebay_offers_and_policies") EBAY_OFFERS_AND_POLICIES("ebay_offers_and_policies"),
+         @Json(name = "poshmark_listing_defaults") POSHMARK_LISTING_DEFAULTS("poshmark_listing_defaults"),
+         @Json(name = "bump_defaults") BUMP_DEFAULTS("bump_defaults"),
+         @Json(name = "whatnot_defaults") WHATNOT_DEFAULTS("whatnot_defaults"),
+         ;
+     }
+
+    /**
+    * Change some fields of a marketplace account&#39;s settings panel (null puts a field back to its default).
+    * 
+    * @param accountId A marketplace account id (browser-session account or OAuth / key connection). 
+    * @param panelId The settings panel; which ones an account has depends on its marketplace. 
+    * @param requestBody  
+    * @return GetConnectionSettingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateConnectionSetting(accountId: java.util.UUID, panelId: PanelId_updateConnectionSetting, requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : GetConnectionSettingResponse {
+        val localVarResponse = updateConnectionSettingWithHttpInfo(accountId = accountId, panelId = panelId, requestBody = requestBody)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetConnectionSettingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change some fields of a marketplace account&#39;s settings panel (null puts a field back to its default).
+    * 
+    * @param accountId A marketplace account id (browser-session account or OAuth / key connection). 
+    * @param panelId The settings panel; which ones an account has depends on its marketplace. 
+    * @param requestBody  
+    * @return ApiResponse<GetConnectionSettingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateConnectionSettingWithHttpInfo(accountId: java.util.UUID, panelId: PanelId_updateConnectionSetting, requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : ApiResponse<GetConnectionSettingResponse?> {
+        val localVariableConfig = updateConnectionSettingRequestConfig(accountId = accountId, panelId = panelId, requestBody = requestBody)
+
+        return request<kotlin.collections.Map<kotlin.String, kotlin.Any>, GetConnectionSettingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateConnectionSetting
+    *
+    * @param accountId A marketplace account id (browser-session account or OAuth / key connection). 
+    * @param panelId The settings panel; which ones an account has depends on its marketplace. 
+    * @param requestBody  
+    * @return RequestConfig
+    */
+    fun updateConnectionSettingRequestConfig(accountId: java.util.UUID, panelId: PanelId_updateConnectionSetting, requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : RequestConfig<kotlin.collections.Map<kotlin.String, kotlin.Any>> {
+        val localVariableBody = requestBody
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/connections/{accountId}/settings/{panelId}".replace("{"+"accountId"+"}", "$accountId").replace("{"+"panelId"+"}", "$panelId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Update per-platform connection preferences.
     * 
     * @param platform  
+    * @param updatePlatformPreferenceRequest  
     * @param connectionId  (optional)
     * @return UpdatePlatformPreferenceResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -1689,8 +3149,8 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updatePlatformPreference(platform: kotlin.String, connectionId: java.util.UUID?) : UpdatePlatformPreferenceResponse {
-        val localVarResponse = updatePlatformPreferenceWithHttpInfo(platform = platform, connectionId = connectionId)
+    fun updatePlatformPreference(platform: kotlin.String, updatePlatformPreferenceRequest: UpdatePlatformPreferenceRequest, connectionId: java.util.UUID? = null) : UpdatePlatformPreferenceResponse {
+        val localVarResponse = updatePlatformPreferenceWithHttpInfo(platform = platform, updatePlatformPreferenceRequest = updatePlatformPreferenceRequest, connectionId = connectionId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdatePlatformPreferenceResponse
@@ -1711,6 +3171,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Update per-platform connection preferences.
     * 
     * @param platform  
+    * @param updatePlatformPreferenceRequest  
     * @param connectionId  (optional)
     * @return ApiResponse<UpdatePlatformPreferenceResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -1718,10 +3179,10 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updatePlatformPreferenceWithHttpInfo(platform: kotlin.String, connectionId: java.util.UUID?) : ApiResponse<UpdatePlatformPreferenceResponse?> {
-        val localVariableConfig = updatePlatformPreferenceRequestConfig(platform = platform, connectionId = connectionId)
+    fun updatePlatformPreferenceWithHttpInfo(platform: kotlin.String, updatePlatformPreferenceRequest: UpdatePlatformPreferenceRequest, connectionId: java.util.UUID? = null) : ApiResponse<UpdatePlatformPreferenceResponse?> {
+        val localVariableConfig = updatePlatformPreferenceRequestConfig(platform = platform, updatePlatformPreferenceRequest = updatePlatformPreferenceRequest, connectionId = connectionId)
 
-        return request<Unit, UpdatePlatformPreferenceResponse>(
+        return request<UpdatePlatformPreferenceRequest, UpdatePlatformPreferenceResponse>(
             localVariableConfig
         )
     }
@@ -1730,11 +3191,12 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation updatePlatformPreference
     *
     * @param platform  
+    * @param updatePlatformPreferenceRequest  
     * @param connectionId  (optional)
     * @return RequestConfig
     */
-    fun updatePlatformPreferenceRequestConfig(platform: kotlin.String, connectionId: java.util.UUID?) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updatePlatformPreferenceRequestConfig(platform: kotlin.String, updatePlatformPreferenceRequest: UpdatePlatformPreferenceRequest, connectionId: java.util.UUID? = null) : RequestConfig<UpdatePlatformPreferenceRequest> {
+        val localVariableBody = updatePlatformPreferenceRequest
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 if (connectionId != null) {
@@ -1742,6 +3204,7 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

@@ -108,20 +108,20 @@ data class GetBuyerVaultMarketOptionPositionResponsePositionsContract (
     /**
      * 
      *
-     * Values: MONTHLY,WEEKLY
+     * Values: WEEKLY,MONTHLY
      */
     enum class Cycle(val value: kotlin.String) {
-        @Json(name = "monthly") MONTHLY("monthly"),
-        @Json(name = "weekly") WEEKLY("weekly");
+        @Json(name = "weekly") WEEKLY("weekly"),
+        @Json(name = "monthly") MONTHLY("monthly");
     }
     /**
      * 
      *
-     * Values: OPEN,EXPIRED,DELISTED,SETTLED,FROZEN
+     * Values: EXPIRED,OPEN,DELISTED,SETTLED,FROZEN
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "open") OPEN("open"),
         @Json(name = "expired") EXPIRED("expired"),
+        @Json(name = "open") OPEN("open"),
         @Json(name = "delisted") DELISTED("delisted"),
         @Json(name = "settled") SETTLED("settled"),
         @Json(name = "frozen") FROZEN("frozen");

@@ -9,7 +9,7 @@ Method | HTTP request | Description
 
 <a name="createSpatialAuctionRoomBid"></a>
 # **createSpatialAuctionRoomBid**
-> CreateSpatialAuctionRoomBidResponse createSpatialAuctionRoomBid(sceneId)
+> CreateSpatialAuctionRoomBidResponse createSpatialAuctionRoomBid(sceneId, createSpatialAuctionRoomBidRequest)
 
 Bid on the lot currently up in a room.
 
@@ -23,8 +23,9 @@ Bids on whatever the auctioneer has up RIGHT NOW. Pass &#x60;lotId&#x60; to say 
 
 val apiInstance = BuyerApi()
 val sceneId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createSpatialAuctionRoomBidRequest : CreateSpatialAuctionRoomBidRequest =  // CreateSpatialAuctionRoomBidRequest | 
 try {
-    val result : CreateSpatialAuctionRoomBidResponse = apiInstance.createSpatialAuctionRoomBid(sceneId)
+    val result : CreateSpatialAuctionRoomBidResponse = apiInstance.createSpatialAuctionRoomBid(sceneId, createSpatialAuctionRoomBidRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#createSpatialAuctionRoomBid")
@@ -40,6 +41,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **sceneId** | **java.util.UUID**|  |
+ **createSpatialAuctionRoomBidRequest** | **CreateSpatialAuctionRoomBidRequest**|  |
 
 ### Return type
 
@@ -53,6 +55,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

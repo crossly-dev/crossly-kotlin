@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,20 +22,37 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.sponsored.CreateSponsoredAdBoostRemoveRequest
+import net.crossly.models.wholesale.CreateWholesaleBuyerInviteRequest
 import net.crossly.models.wholesale.CreateWholesaleBuyerInviteResponse
+import net.crossly.models.wholesale.CreateWholesaleBuyerRemoveRequest
 import net.crossly.models.wholesale.CreateWholesaleBuyerRemoveResponse
+import net.crossly.models.wholesale.CreateWholesaleCatalogAccessResendResponse
+import net.crossly.models.wholesale.CreateWholesaleCatalogItemRequest
 import net.crossly.models.wholesale.CreateWholesaleCatalogItemResponse
+import net.crossly.models.wholesale.CreateWholesaleCatalogRequest
 import net.crossly.models.wholesale.CreateWholesaleCatalogResponse
 import net.crossly.models.wholesale.CreateWholesaleDropReleaseResponse
+import net.crossly.models.wholesale.CreateWholesaleDropRequest
 import net.crossly.models.wholesale.CreateWholesaleDropResponse
+import net.crossly.models.wholesale.CreateWholesaleFreightRequestAnswerRequest
 import net.crossly.models.wholesale.CreateWholesaleFreightRequestAnswerResponse
 import net.crossly.models.wholesale.CreateWholesaleGroupMemberResponse
+import net.crossly.models.wholesale.CreateWholesaleGroupRequest
 import net.crossly.models.wholesale.CreateWholesaleGroupResponse
+import net.crossly.models.wholesale.CreateWholesaleInvoiceCreditNoteRequest
 import net.crossly.models.wholesale.CreateWholesaleInvoiceCreditNoteResponse
+import net.crossly.models.wholesale.CreateWholesaleInvoiceMarkPaidRequest
 import net.crossly.models.wholesale.CreateWholesaleInvoiceSendResponse
+import net.crossly.models.wholesale.CreateWholesaleProfileShipsFromValidateRequest
 import net.crossly.models.wholesale.CreateWholesaleProfileShipsFromValidateResponse
+import net.crossly.models.wholesale.CreateWholesaleQuoteAnswerRequest
+import net.crossly.models.wholesale.CreateWholesaleRequestDecideRequest
 import net.crossly.models.wholesale.CreateWholesaleRequestDecideResponse
+import net.crossly.models.wholesale.CreateWholesaleTierBulkRequest
 import net.crossly.models.wholesale.CreateWholesaleTierBulkResponse
+import net.crossly.models.live.DeleteLiveClipResponse
+import net.crossly.models.wholesale.DeleteWholesaleCatalogAccessResponse
 import net.crossly.models.common.Error
 import net.crossly.models.wholesale.GetWholesaleCatalogLineSheetResponse
 import net.crossly.models.wholesale.GetWholesaleCatalogShareResponse
@@ -56,11 +73,21 @@ import net.crossly.models.wholesale.ListWholesaleOrdersResponse
 import net.crossly.models.wholesale.ListWholesaleQuotesResponse
 import net.crossly.models.wholesale.ListWholesaleRequestsResponse
 import net.crossly.models.wholesale.ListWholesaleSetupStepsResponse
-import net.crossly.models.group.UpdateGroupBuyResponse
+import net.crossly.models.common.NoteRequest
+import net.crossly.models.common.ReasonRequest2
+import net.crossly.models.wholesale.UpdateWholesaleBuyerTermRequest
 import net.crossly.models.wholesale.UpdateWholesaleBuyerTermResponse
+import net.crossly.models.wholesale.UpdateWholesaleCatalogItemByPlatformListingIdRequest
+import net.crossly.models.wholesale.UpdateWholesaleCatalogItemRequest
 import net.crossly.models.wholesale.UpdateWholesaleCatalogItemResponse
+import net.crossly.models.wholesale.UpdateWholesaleCatalogRequest
+import net.crossly.models.wholesale.UpdateWholesaleDropRequest
+import net.crossly.models.wholesale.UpdateWholesaleGroupRequest
+import net.crossly.models.wholesale.UpdateWholesaleListingTierRequest
 import net.crossly.models.wholesale.UpdateWholesaleListingTierResponse
+import net.crossly.models.wholesale.UpdateWholesaleProfileRequest
 import net.crossly.models.wholesale.UpdateWholesaleProfileResponse
+import net.crossly.models.wholesale.UpdateWholesaleReserveRequest
 import net.crossly.models.common.WholesaleInvoiceResponse
 import net.crossly.models.common.WholesaleQuoteResponse
 
@@ -90,6 +117,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
     * 
+    * @param createWholesaleBuyerInviteRequest  (optional)
     * @return CreateWholesaleBuyerInviteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -99,8 +127,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleBuyerInvite() : CreateWholesaleBuyerInviteResponse {
-        val localVarResponse = createWholesaleBuyerInviteWithHttpInfo()
+    fun createWholesaleBuyerInvite(createWholesaleBuyerInviteRequest: CreateWholesaleBuyerInviteRequest? = null) : CreateWholesaleBuyerInviteResponse {
+        val localVarResponse = createWholesaleBuyerInviteWithHttpInfo(createWholesaleBuyerInviteRequest = createWholesaleBuyerInviteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleBuyerInviteResponse
@@ -120,16 +148,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Invite a buyer by email to one or more of your catalogs. Binds to their account now if they have one, or when they sign up.
     * 
+    * @param createWholesaleBuyerInviteRequest  (optional)
     * @return ApiResponse<CreateWholesaleBuyerInviteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleBuyerInviteWithHttpInfo() : ApiResponse<CreateWholesaleBuyerInviteResponse?> {
-        val localVariableConfig = createWholesaleBuyerInviteRequestConfig()
+    fun createWholesaleBuyerInviteWithHttpInfo(createWholesaleBuyerInviteRequest: CreateWholesaleBuyerInviteRequest? = null) : ApiResponse<CreateWholesaleBuyerInviteResponse?> {
+        val localVariableConfig = createWholesaleBuyerInviteRequestConfig(createWholesaleBuyerInviteRequest = createWholesaleBuyerInviteRequest)
 
-        return request<Unit, CreateWholesaleBuyerInviteResponse>(
+        return request<CreateWholesaleBuyerInviteRequest, CreateWholesaleBuyerInviteResponse>(
             localVariableConfig
         )
     }
@@ -137,12 +166,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createWholesaleBuyerInvite
     *
+    * @param createWholesaleBuyerInviteRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleBuyerInviteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleBuyerInviteRequestConfig(createWholesaleBuyerInviteRequest: CreateWholesaleBuyerInviteRequest? = null) : RequestConfig<CreateWholesaleBuyerInviteRequest> {
+        val localVariableBody = createWholesaleBuyerInviteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -157,6 +188,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
     * 
+    * @param createWholesaleBuyerRemoveRequest  (optional)
     * @return CreateWholesaleBuyerRemoveResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -166,8 +198,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleBuyerRemove() : CreateWholesaleBuyerRemoveResponse {
-        val localVarResponse = createWholesaleBuyerRemoveWithHttpInfo()
+    fun createWholesaleBuyerRemove(createWholesaleBuyerRemoveRequest: CreateWholesaleBuyerRemoveRequest? = null) : CreateWholesaleBuyerRemoveResponse {
+        val localVarResponse = createWholesaleBuyerRemoveWithHttpInfo(createWholesaleBuyerRemoveRequest = createWholesaleBuyerRemoveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleBuyerRemoveResponse
@@ -187,16 +219,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Revoke every catalog grant a buyer (or invited email) has with you. Their terms and invoices are kept.
     * 
+    * @param createWholesaleBuyerRemoveRequest  (optional)
     * @return ApiResponse<CreateWholesaleBuyerRemoveResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleBuyerRemoveWithHttpInfo() : ApiResponse<CreateWholesaleBuyerRemoveResponse?> {
-        val localVariableConfig = createWholesaleBuyerRemoveRequestConfig()
+    fun createWholesaleBuyerRemoveWithHttpInfo(createWholesaleBuyerRemoveRequest: CreateWholesaleBuyerRemoveRequest? = null) : ApiResponse<CreateWholesaleBuyerRemoveResponse?> {
+        val localVariableConfig = createWholesaleBuyerRemoveRequestConfig(createWholesaleBuyerRemoveRequest = createWholesaleBuyerRemoveRequest)
 
-        return request<Unit, CreateWholesaleBuyerRemoveResponse>(
+        return request<CreateWholesaleBuyerRemoveRequest, CreateWholesaleBuyerRemoveResponse>(
             localVariableConfig
         )
     }
@@ -204,12 +237,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createWholesaleBuyerRemove
     *
+    * @param createWholesaleBuyerRemoveRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleBuyerRemoveRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleBuyerRemoveRequestConfig(createWholesaleBuyerRemoveRequest: CreateWholesaleBuyerRemoveRequest? = null) : RequestConfig<CreateWholesaleBuyerRemoveRequest> {
+        val localVariableBody = createWholesaleBuyerRemoveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -224,6 +259,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
     * 
+    * @param createWholesaleCatalogRequest  (optional)
     * @return CreateWholesaleCatalogResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -233,8 +269,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleCatalog() : CreateWholesaleCatalogResponse {
-        val localVarResponse = createWholesaleCatalogWithHttpInfo()
+    fun createWholesaleCatalog(createWholesaleCatalogRequest: CreateWholesaleCatalogRequest? = null) : CreateWholesaleCatalogResponse {
+        val localVarResponse = createWholesaleCatalogWithHttpInfo(createWholesaleCatalogRequest = createWholesaleCatalogRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleCatalogResponse
@@ -254,16 +290,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a catalog. visibility public | public_prices_private (prices for approved buyers) | private_discoverable (listed, opened on approval) | link (anyone with the URL) | invite (named buyers only; \&quot;private\&quot; is accepted as invite); autoApprove never | verified | all; the cascade terms (minOrderQuantity, casePack, leadTimeDays, verifiedOnly, priceVisibility, maxPerOrder, backorder, restockEta, preset ids) default every item; listed advertises a public catalog in the wholesale directory (never its prices).
     * 
+    * @param createWholesaleCatalogRequest  (optional)
     * @return ApiResponse<CreateWholesaleCatalogResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleCatalogWithHttpInfo() : ApiResponse<CreateWholesaleCatalogResponse?> {
-        val localVariableConfig = createWholesaleCatalogRequestConfig()
+    fun createWholesaleCatalogWithHttpInfo(createWholesaleCatalogRequest: CreateWholesaleCatalogRequest? = null) : ApiResponse<CreateWholesaleCatalogResponse?> {
+        val localVariableConfig = createWholesaleCatalogRequestConfig(createWholesaleCatalogRequest = createWholesaleCatalogRequest)
 
-        return request<Unit, CreateWholesaleCatalogResponse>(
+        return request<CreateWholesaleCatalogRequest, CreateWholesaleCatalogResponse>(
             localVariableConfig
         )
     }
@@ -271,12 +308,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createWholesaleCatalog
     *
+    * @param createWholesaleCatalogRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleCatalogRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleCatalogRequestConfig(createWholesaleCatalogRequest: CreateWholesaleCatalogRequest? = null) : RequestConfig<CreateWholesaleCatalogRequest> {
+        val localVariableBody = createWholesaleCatalogRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -289,9 +328,83 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+    * 
+    * @param id  
+    * @param grantId  
+    * @return CreateWholesaleCatalogAccessResendResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createWholesaleCatalogAccessResend(id: kotlin.String, grantId: kotlin.String) : CreateWholesaleCatalogAccessResendResponse {
+        val localVarResponse = createWholesaleCatalogAccessResendWithHttpInfo(id = id, grantId = grantId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleCatalogAccessResendResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Email a pending catalog invite again (an invited address with no Crossly account yet). One send per invite every 15 minutes: 429 with Retry-After inside that window. grantId is the catalogs[].grantId of GET /wholesale/buyers. Uses the X-Storefront-Id store.
+    * 
+    * @param id  
+    * @param grantId  
+    * @return ApiResponse<CreateWholesaleCatalogAccessResendResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createWholesaleCatalogAccessResendWithHttpInfo(id: kotlin.String, grantId: kotlin.String) : ApiResponse<CreateWholesaleCatalogAccessResendResponse?> {
+        val localVariableConfig = createWholesaleCatalogAccessResendRequestConfig(id = id, grantId = grantId)
+
+        return request<Unit, CreateWholesaleCatalogAccessResendResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createWholesaleCatalogAccessResend
+    *
+    * @param id  
+    * @param grantId  
+    * @return RequestConfig
+    */
+    fun createWholesaleCatalogAccessResendRequestConfig(id: kotlin.String, grantId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/wholesale/catalogs/{id}/access/{grantId}/resend".replace("{"+"id"+"}", "$id").replace("{"+"grantId"+"}", "$grantId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
     * 
     * @param id  
+    * @param createWholesaleCatalogItemRequest  (optional)
     * @return CreateWholesaleCatalogItemResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -301,8 +414,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleCatalogItem(id: kotlin.String) : CreateWholesaleCatalogItemResponse {
-        val localVarResponse = createWholesaleCatalogItemWithHttpInfo(id = id)
+    fun createWholesaleCatalogItem(id: kotlin.String, createWholesaleCatalogItemRequest: CreateWholesaleCatalogItemRequest? = null) : CreateWholesaleCatalogItemResponse {
+        val localVarResponse = createWholesaleCatalogItemWithHttpInfo(id = id, createWholesaleCatalogItemRequest = createWholesaleCatalogItemRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleCatalogItemResponse
@@ -323,16 +436,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Add your Crossly listings to a catalog (up to 500), each with an optional wholesalePriceCents, minOrderQuantity and casePack. Items already in the catalog have their terms updated.
     * 
     * @param id  
+    * @param createWholesaleCatalogItemRequest  (optional)
     * @return ApiResponse<CreateWholesaleCatalogItemResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleCatalogItemWithHttpInfo(id: kotlin.String) : ApiResponse<CreateWholesaleCatalogItemResponse?> {
-        val localVariableConfig = createWholesaleCatalogItemRequestConfig(id = id)
+    fun createWholesaleCatalogItemWithHttpInfo(id: kotlin.String, createWholesaleCatalogItemRequest: CreateWholesaleCatalogItemRequest? = null) : ApiResponse<CreateWholesaleCatalogItemResponse?> {
+        val localVariableConfig = createWholesaleCatalogItemRequestConfig(id = id, createWholesaleCatalogItemRequest = createWholesaleCatalogItemRequest)
 
-        return request<Unit, CreateWholesaleCatalogItemResponse>(
+        return request<CreateWholesaleCatalogItemRequest, CreateWholesaleCatalogItemResponse>(
             localVariableConfig
         )
     }
@@ -341,12 +455,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createWholesaleCatalogItem
     *
     * @param id  
+    * @param createWholesaleCatalogItemRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleCatalogItemRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleCatalogItemRequestConfig(id: kotlin.String, createWholesaleCatalogItemRequest: CreateWholesaleCatalogItemRequest? = null) : RequestConfig<CreateWholesaleCatalogItemRequest> {
+        val localVariableBody = createWholesaleCatalogItemRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -361,6 +477,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
     * 
+    * @param createWholesaleDropRequest  (optional)
     * @return CreateWholesaleDropResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -370,8 +487,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleDrop() : CreateWholesaleDropResponse {
-        val localVarResponse = createWholesaleDropWithHttpInfo()
+    fun createWholesaleDrop(createWholesaleDropRequest: CreateWholesaleDropRequest? = null) : CreateWholesaleDropResponse {
+        val localVarResponse = createWholesaleDropWithHttpInfo(createWholesaleDropRequest = createWholesaleDropRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleDropResponse
@@ -391,16 +508,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a draft trade drop: name, dropAt (ISO; when it opens), audience trade|catalog (+ audienceCatalogId), kind release|prebook. A pre-book needs depositBps (100-9900) and shipBy (YYYY-MM-DD), and takes balanceNetDays (0-90) for the balance invoice. listingIds are your listing ids, each on Crossly. A pre-book makes its listings pre-orders, so buyers pay the deposit at checkout. Schedule it with PATCH status \&quot;scheduled\&quot;.
     * 
+    * @param createWholesaleDropRequest  (optional)
     * @return ApiResponse<CreateWholesaleDropResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleDropWithHttpInfo() : ApiResponse<CreateWholesaleDropResponse?> {
-        val localVariableConfig = createWholesaleDropRequestConfig()
+    fun createWholesaleDropWithHttpInfo(createWholesaleDropRequest: CreateWholesaleDropRequest? = null) : ApiResponse<CreateWholesaleDropResponse?> {
+        val localVariableConfig = createWholesaleDropRequestConfig(createWholesaleDropRequest = createWholesaleDropRequest)
 
-        return request<Unit, CreateWholesaleDropResponse>(
+        return request<CreateWholesaleDropRequest, CreateWholesaleDropResponse>(
             localVariableConfig
         )
     }
@@ -408,12 +526,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createWholesaleDrop
     *
+    * @param createWholesaleDropRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleDropRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleDropRequestConfig(createWholesaleDropRequest: CreateWholesaleDropRequest? = null) : RequestConfig<CreateWholesaleDropRequest> {
+        val localVariableBody = createWholesaleDropRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -499,6 +619,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Answer an open freight request with a figure in CENTS (and an optional note).
     * 
     * @param id  
+    * @param createWholesaleFreightRequestAnswerRequest  (optional)
     * @return CreateWholesaleFreightRequestAnswerResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -508,8 +629,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleFreightRequestAnswer(id: kotlin.String) : CreateWholesaleFreightRequestAnswerResponse {
-        val localVarResponse = createWholesaleFreightRequestAnswerWithHttpInfo(id = id)
+    fun createWholesaleFreightRequestAnswer(id: kotlin.String, createWholesaleFreightRequestAnswerRequest: CreateWholesaleFreightRequestAnswerRequest? = null) : CreateWholesaleFreightRequestAnswerResponse {
+        val localVarResponse = createWholesaleFreightRequestAnswerWithHttpInfo(id = id, createWholesaleFreightRequestAnswerRequest = createWholesaleFreightRequestAnswerRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleFreightRequestAnswerResponse
@@ -530,16 +651,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Answer an open freight request with a figure in CENTS (and an optional note).
     * 
     * @param id  
+    * @param createWholesaleFreightRequestAnswerRequest  (optional)
     * @return ApiResponse<CreateWholesaleFreightRequestAnswerResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleFreightRequestAnswerWithHttpInfo(id: kotlin.String) : ApiResponse<CreateWholesaleFreightRequestAnswerResponse?> {
-        val localVariableConfig = createWholesaleFreightRequestAnswerRequestConfig(id = id)
+    fun createWholesaleFreightRequestAnswerWithHttpInfo(id: kotlin.String, createWholesaleFreightRequestAnswerRequest: CreateWholesaleFreightRequestAnswerRequest? = null) : ApiResponse<CreateWholesaleFreightRequestAnswerResponse?> {
+        val localVariableConfig = createWholesaleFreightRequestAnswerRequestConfig(id = id, createWholesaleFreightRequestAnswerRequest = createWholesaleFreightRequestAnswerRequest)
 
-        return request<Unit, CreateWholesaleFreightRequestAnswerResponse>(
+        return request<CreateWholesaleFreightRequestAnswerRequest, CreateWholesaleFreightRequestAnswerResponse>(
             localVariableConfig
         )
     }
@@ -548,12 +670,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createWholesaleFreightRequestAnswer
     *
     * @param id  
+    * @param createWholesaleFreightRequestAnswerRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleFreightRequestAnswerRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleFreightRequestAnswerRequestConfig(id: kotlin.String, createWholesaleFreightRequestAnswerRequest: CreateWholesaleFreightRequestAnswerRequest? = null) : RequestConfig<CreateWholesaleFreightRequestAnswerRequest> {
+        val localVariableBody = createWholesaleFreightRequestAnswerRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -568,6 +692,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
     * 
+    * @param createWholesaleGroupRequest  (optional)
     * @return CreateWholesaleGroupResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -577,8 +702,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleGroup() : CreateWholesaleGroupResponse {
-        val localVarResponse = createWholesaleGroupWithHttpInfo()
+    fun createWholesaleGroup(createWholesaleGroupRequest: CreateWholesaleGroupRequest? = null) : CreateWholesaleGroupResponse {
+        val localVarResponse = createWholesaleGroupWithHttpInfo(createWholesaleGroupRequest = createWholesaleGroupRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleGroupResponse
@@ -598,16 +723,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a customer group with a discount in basis points (up to 9000). A buyer in several groups gets the best rate, never a stacked one.
     * 
+    * @param createWholesaleGroupRequest  (optional)
     * @return ApiResponse<CreateWholesaleGroupResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleGroupWithHttpInfo() : ApiResponse<CreateWholesaleGroupResponse?> {
-        val localVariableConfig = createWholesaleGroupRequestConfig()
+    fun createWholesaleGroupWithHttpInfo(createWholesaleGroupRequest: CreateWholesaleGroupRequest? = null) : ApiResponse<CreateWholesaleGroupResponse?> {
+        val localVariableConfig = createWholesaleGroupRequestConfig(createWholesaleGroupRequest = createWholesaleGroupRequest)
 
-        return request<Unit, CreateWholesaleGroupResponse>(
+        return request<CreateWholesaleGroupRequest, CreateWholesaleGroupResponse>(
             localVariableConfig
         )
     }
@@ -615,12 +741,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createWholesaleGroup
     *
+    * @param createWholesaleGroupRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleGroupRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleGroupRequestConfig(createWholesaleGroupRequest: CreateWholesaleGroupRequest? = null) : RequestConfig<CreateWholesaleGroupRequest> {
+        val localVariableBody = createWholesaleGroupRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -636,6 +764,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Add a buyer to a group by account id or by the email of an existing Crossly account.
     * 
     * @param id  
+    * @param createWholesaleBuyerRemoveRequest  (optional)
     * @return CreateWholesaleGroupMemberResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -645,8 +774,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleGroupMember(id: kotlin.String) : CreateWholesaleGroupMemberResponse {
-        val localVarResponse = createWholesaleGroupMemberWithHttpInfo(id = id)
+    fun createWholesaleGroupMember(id: kotlin.String, createWholesaleBuyerRemoveRequest: CreateWholesaleBuyerRemoveRequest? = null) : CreateWholesaleGroupMemberResponse {
+        val localVarResponse = createWholesaleGroupMemberWithHttpInfo(id = id, createWholesaleBuyerRemoveRequest = createWholesaleBuyerRemoveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleGroupMemberResponse
@@ -667,16 +796,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Add a buyer to a group by account id or by the email of an existing Crossly account.
     * 
     * @param id  
+    * @param createWholesaleBuyerRemoveRequest  (optional)
     * @return ApiResponse<CreateWholesaleGroupMemberResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleGroupMemberWithHttpInfo(id: kotlin.String) : ApiResponse<CreateWholesaleGroupMemberResponse?> {
-        val localVariableConfig = createWholesaleGroupMemberRequestConfig(id = id)
+    fun createWholesaleGroupMemberWithHttpInfo(id: kotlin.String, createWholesaleBuyerRemoveRequest: CreateWholesaleBuyerRemoveRequest? = null) : ApiResponse<CreateWholesaleGroupMemberResponse?> {
+        val localVariableConfig = createWholesaleGroupMemberRequestConfig(id = id, createWholesaleBuyerRemoveRequest = createWholesaleBuyerRemoveRequest)
 
-        return request<Unit, CreateWholesaleGroupMemberResponse>(
+        return request<CreateWholesaleBuyerRemoveRequest, CreateWholesaleGroupMemberResponse>(
             localVariableConfig
         )
     }
@@ -685,12 +815,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createWholesaleGroupMember
     *
     * @param id  
+    * @param createWholesaleBuyerRemoveRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleGroupMemberRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleGroupMemberRequestConfig(id: kotlin.String, createWholesaleBuyerRemoveRequest: CreateWholesaleBuyerRemoveRequest? = null) : RequestConfig<CreateWholesaleBuyerRemoveRequest> {
+        val localVariableBody = createWholesaleBuyerRemoveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -706,6 +838,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered &lt;invoice&gt;-CN&lt;n&gt;; settling the rest closes the invoice paid. Not a refund.
     * 
     * @param id  
+    * @param createWholesaleInvoiceCreditNoteRequest  (optional)
     * @return CreateWholesaleInvoiceCreditNoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -715,8 +848,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleInvoiceCreditNote(id: kotlin.String) : CreateWholesaleInvoiceCreditNoteResponse {
-        val localVarResponse = createWholesaleInvoiceCreditNoteWithHttpInfo(id = id)
+    fun createWholesaleInvoiceCreditNote(id: kotlin.String, createWholesaleInvoiceCreditNoteRequest: CreateWholesaleInvoiceCreditNoteRequest? = null) : CreateWholesaleInvoiceCreditNoteResponse {
+        val localVarResponse = createWholesaleInvoiceCreditNoteWithHttpInfo(id = id, createWholesaleInvoiceCreditNoteRequest = createWholesaleInvoiceCreditNoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleInvoiceCreditNoteResponse
@@ -737,16 +870,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Issue a credit note on an on-account invoice (short shipment, damaged, pricing error, returned, goodwill, other): at most the balance due. Numbered &lt;invoice&gt;-CN&lt;n&gt;; settling the rest closes the invoice paid. Not a refund.
     * 
     * @param id  
+    * @param createWholesaleInvoiceCreditNoteRequest  (optional)
     * @return ApiResponse<CreateWholesaleInvoiceCreditNoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleInvoiceCreditNoteWithHttpInfo(id: kotlin.String) : ApiResponse<CreateWholesaleInvoiceCreditNoteResponse?> {
-        val localVariableConfig = createWholesaleInvoiceCreditNoteRequestConfig(id = id)
+    fun createWholesaleInvoiceCreditNoteWithHttpInfo(id: kotlin.String, createWholesaleInvoiceCreditNoteRequest: CreateWholesaleInvoiceCreditNoteRequest? = null) : ApiResponse<CreateWholesaleInvoiceCreditNoteResponse?> {
+        val localVariableConfig = createWholesaleInvoiceCreditNoteRequestConfig(id = id, createWholesaleInvoiceCreditNoteRequest = createWholesaleInvoiceCreditNoteRequest)
 
-        return request<Unit, CreateWholesaleInvoiceCreditNoteResponse>(
+        return request<CreateWholesaleInvoiceCreditNoteRequest, CreateWholesaleInvoiceCreditNoteResponse>(
             localVariableConfig
         )
     }
@@ -755,12 +889,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createWholesaleInvoiceCreditNote
     *
     * @param id  
+    * @param createWholesaleInvoiceCreditNoteRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleInvoiceCreditNoteRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleInvoiceCreditNoteRequestConfig(id: kotlin.String, createWholesaleInvoiceCreditNoteRequest: CreateWholesaleInvoiceCreditNoteRequest? = null) : RequestConfig<CreateWholesaleInvoiceCreditNoteRequest> {
+        val localVariableBody = createWholesaleInvoiceCreditNoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -846,6 +982,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly&#39;s fee and the tax it remits are charged to your billing card.
     * 
     * @param id  
+    * @param createWholesaleInvoiceMarkPaidRequest  (optional)
     * @return WholesaleInvoiceResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -855,8 +992,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleInvoiceMarkPaid(id: kotlin.String) : WholesaleInvoiceResponse {
-        val localVarResponse = createWholesaleInvoiceMarkPaidWithHttpInfo(id = id)
+    fun createWholesaleInvoiceMarkPaid(id: kotlin.String, createWholesaleInvoiceMarkPaidRequest: CreateWholesaleInvoiceMarkPaidRequest? = null) : WholesaleInvoiceResponse {
+        val localVarResponse = createWholesaleInvoiceMarkPaidWithHttpInfo(id = id, createWholesaleInvoiceMarkPaidRequest = createWholesaleInvoiceMarkPaidRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WholesaleInvoiceResponse
@@ -877,16 +1014,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Record a payment the buyer made to you directly: method ach | check | wire | card | other, a reference, and amountCents (omit for the whole balance). When the invoice is settled, Crossly&#39;s fee and the tax it remits are charged to your billing card.
     * 
     * @param id  
+    * @param createWholesaleInvoiceMarkPaidRequest  (optional)
     * @return ApiResponse<WholesaleInvoiceResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleInvoiceMarkPaidWithHttpInfo(id: kotlin.String) : ApiResponse<WholesaleInvoiceResponse?> {
-        val localVariableConfig = createWholesaleInvoiceMarkPaidRequestConfig(id = id)
+    fun createWholesaleInvoiceMarkPaidWithHttpInfo(id: kotlin.String, createWholesaleInvoiceMarkPaidRequest: CreateWholesaleInvoiceMarkPaidRequest? = null) : ApiResponse<WholesaleInvoiceResponse?> {
+        val localVariableConfig = createWholesaleInvoiceMarkPaidRequestConfig(id = id, createWholesaleInvoiceMarkPaidRequest = createWholesaleInvoiceMarkPaidRequest)
 
-        return request<Unit, WholesaleInvoiceResponse>(
+        return request<CreateWholesaleInvoiceMarkPaidRequest, WholesaleInvoiceResponse>(
             localVariableConfig
         )
     }
@@ -895,12 +1033,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createWholesaleInvoiceMarkPaid
     *
     * @param id  
+    * @param createWholesaleInvoiceMarkPaidRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleInvoiceMarkPaidRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleInvoiceMarkPaidRequestConfig(id: kotlin.String, createWholesaleInvoiceMarkPaidRequest: CreateWholesaleInvoiceMarkPaidRequest? = null) : RequestConfig<CreateWholesaleInvoiceMarkPaidRequest> {
+        val localVariableBody = createWholesaleInvoiceMarkPaidRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1056,6 +1196,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer&#39;s credit.
     * 
     * @param id  
+    * @param noteRequest  (optional)
     * @return WholesaleInvoiceResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1065,8 +1206,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleInvoiceWriteOff(id: kotlin.String) : WholesaleInvoiceResponse {
-        val localVarResponse = createWholesaleInvoiceWriteOffWithHttpInfo(id = id)
+    fun createWholesaleInvoiceWriteOff(id: kotlin.String, noteRequest: NoteRequest? = null) : WholesaleInvoiceResponse {
+        val localVarResponse = createWholesaleInvoiceWriteOffWithHttpInfo(id = id, noteRequest = noteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WholesaleInvoiceResponse
@@ -1087,16 +1228,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Write off what is left on an invoice (bad debt): it closes as written_off and stops counting against the buyer&#39;s credit.
     * 
     * @param id  
+    * @param noteRequest  (optional)
     * @return ApiResponse<WholesaleInvoiceResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleInvoiceWriteOffWithHttpInfo(id: kotlin.String) : ApiResponse<WholesaleInvoiceResponse?> {
-        val localVariableConfig = createWholesaleInvoiceWriteOffRequestConfig(id = id)
+    fun createWholesaleInvoiceWriteOffWithHttpInfo(id: kotlin.String, noteRequest: NoteRequest? = null) : ApiResponse<WholesaleInvoiceResponse?> {
+        val localVariableConfig = createWholesaleInvoiceWriteOffRequestConfig(id = id, noteRequest = noteRequest)
 
-        return request<Unit, WholesaleInvoiceResponse>(
+        return request<NoteRequest, WholesaleInvoiceResponse>(
             localVariableConfig
         )
     }
@@ -1105,12 +1247,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createWholesaleInvoiceWriteOff
     *
     * @param id  
+    * @param noteRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleInvoiceWriteOffRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleInvoiceWriteOffRequestConfig(id: kotlin.String, noteRequest: NoteRequest? = null) : RequestConfig<NoteRequest> {
+        val localVariableBody = noteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1125,6 +1269,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
     * 
+    * @param createWholesaleProfileShipsFromValidateRequest  (optional)
     * @return CreateWholesaleProfileShipsFromValidateResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1134,8 +1279,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleProfileShipsFromValidate() : CreateWholesaleProfileShipsFromValidateResponse {
-        val localVarResponse = createWholesaleProfileShipsFromValidateWithHttpInfo()
+    fun createWholesaleProfileShipsFromValidate(createWholesaleProfileShipsFromValidateRequest: CreateWholesaleProfileShipsFromValidateRequest? = null) : CreateWholesaleProfileShipsFromValidateResponse {
+        val localVarResponse = createWholesaleProfileShipsFromValidateWithHttpInfo(createWholesaleProfileShipsFromValidateRequest = createWholesaleProfileShipsFromValidateRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleProfileShipsFromValidateResponse
@@ -1155,16 +1300,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Check a ships-from origin ({ postalCode, country, city?, region? }) with the shipping validator without saving it. 400 invalid_ships_from with the issues; 422 for an embargoed origin.
     * 
+    * @param createWholesaleProfileShipsFromValidateRequest  (optional)
     * @return ApiResponse<CreateWholesaleProfileShipsFromValidateResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleProfileShipsFromValidateWithHttpInfo() : ApiResponse<CreateWholesaleProfileShipsFromValidateResponse?> {
-        val localVariableConfig = createWholesaleProfileShipsFromValidateRequestConfig()
+    fun createWholesaleProfileShipsFromValidateWithHttpInfo(createWholesaleProfileShipsFromValidateRequest: CreateWholesaleProfileShipsFromValidateRequest? = null) : ApiResponse<CreateWholesaleProfileShipsFromValidateResponse?> {
+        val localVariableConfig = createWholesaleProfileShipsFromValidateRequestConfig(createWholesaleProfileShipsFromValidateRequest = createWholesaleProfileShipsFromValidateRequest)
 
-        return request<Unit, CreateWholesaleProfileShipsFromValidateResponse>(
+        return request<CreateWholesaleProfileShipsFromValidateRequest, CreateWholesaleProfileShipsFromValidateResponse>(
             localVariableConfig
         )
     }
@@ -1172,12 +1318,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createWholesaleProfileShipsFromValidate
     *
+    * @param createWholesaleProfileShipsFromValidateRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleProfileShipsFromValidateRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleProfileShipsFromValidateRequestConfig(createWholesaleProfileShipsFromValidateRequest: CreateWholesaleProfileShipsFromValidateRequest? = null) : RequestConfig<CreateWholesaleProfileShipsFromValidateRequest> {
+        val localVariableBody = createWholesaleProfileShipsFromValidateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1193,6 +1341,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
     * 
     * @param id  
+    * @param createWholesaleQuoteAnswerRequest  (optional)
     * @return WholesaleQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1202,8 +1351,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleQuoteAnswer(id: kotlin.String) : WholesaleQuoteResponse {
-        val localVarResponse = createWholesaleQuoteAnswerWithHttpInfo(id = id)
+    fun createWholesaleQuoteAnswer(id: kotlin.String, createWholesaleQuoteAnswerRequest: CreateWholesaleQuoteAnswerRequest? = null) : WholesaleQuoteResponse {
+        val localVarResponse = createWholesaleQuoteAnswerWithHttpInfo(id = id, createWholesaleQuoteAnswerRequest = createWholesaleQuoteAnswerRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WholesaleQuoteResponse
@@ -1224,16 +1373,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Answer (or revise) a quote: a unit price in CENTS per item you quote, an expiresAt (ISO, at most 90 days out) and an optional note. Items left out are not quoted. The buyer is notified and can accept until expiry.
     * 
     * @param id  
+    * @param createWholesaleQuoteAnswerRequest  (optional)
     * @return ApiResponse<WholesaleQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleQuoteAnswerWithHttpInfo(id: kotlin.String) : ApiResponse<WholesaleQuoteResponse?> {
-        val localVariableConfig = createWholesaleQuoteAnswerRequestConfig(id = id)
+    fun createWholesaleQuoteAnswerWithHttpInfo(id: kotlin.String, createWholesaleQuoteAnswerRequest: CreateWholesaleQuoteAnswerRequest? = null) : ApiResponse<WholesaleQuoteResponse?> {
+        val localVariableConfig = createWholesaleQuoteAnswerRequestConfig(id = id, createWholesaleQuoteAnswerRequest = createWholesaleQuoteAnswerRequest)
 
-        return request<Unit, WholesaleQuoteResponse>(
+        return request<CreateWholesaleQuoteAnswerRequest, WholesaleQuoteResponse>(
             localVariableConfig
         )
     }
@@ -1242,12 +1392,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createWholesaleQuoteAnswer
     *
     * @param id  
+    * @param createWholesaleQuoteAnswerRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleQuoteAnswerRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleQuoteAnswerRequestConfig(id: kotlin.String, createWholesaleQuoteAnswerRequest: CreateWholesaleQuoteAnswerRequest? = null) : RequestConfig<CreateWholesaleQuoteAnswerRequest> {
+        val localVariableBody = createWholesaleQuoteAnswerRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1263,6 +1415,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Decline a quote request, with an optional reason the buyer sees.
     * 
     * @param id  
+    * @param reasonRequest2  (optional)
     * @return WholesaleQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1272,8 +1425,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleQuoteDecline(id: kotlin.String) : WholesaleQuoteResponse {
-        val localVarResponse = createWholesaleQuoteDeclineWithHttpInfo(id = id)
+    fun createWholesaleQuoteDecline(id: kotlin.String, reasonRequest2: ReasonRequest2? = null) : WholesaleQuoteResponse {
+        val localVarResponse = createWholesaleQuoteDeclineWithHttpInfo(id = id, reasonRequest2 = reasonRequest2)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WholesaleQuoteResponse
@@ -1294,16 +1447,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Decline a quote request, with an optional reason the buyer sees.
     * 
     * @param id  
+    * @param reasonRequest2  (optional)
     * @return ApiResponse<WholesaleQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleQuoteDeclineWithHttpInfo(id: kotlin.String) : ApiResponse<WholesaleQuoteResponse?> {
-        val localVariableConfig = createWholesaleQuoteDeclineRequestConfig(id = id)
+    fun createWholesaleQuoteDeclineWithHttpInfo(id: kotlin.String, reasonRequest2: ReasonRequest2? = null) : ApiResponse<WholesaleQuoteResponse?> {
+        val localVariableConfig = createWholesaleQuoteDeclineRequestConfig(id = id, reasonRequest2 = reasonRequest2)
 
-        return request<Unit, WholesaleQuoteResponse>(
+        return request<ReasonRequest2, WholesaleQuoteResponse>(
             localVariableConfig
         )
     }
@@ -1312,12 +1466,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createWholesaleQuoteDecline
     *
     * @param id  
+    * @param reasonRequest2  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleQuoteDeclineRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleQuoteDeclineRequestConfig(id: kotlin.String, reasonRequest2: ReasonRequest2? = null) : RequestConfig<ReasonRequest2> {
+        val localVariableBody = reasonRequest2
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1333,6 +1489,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
     * 
     * @param id  
+    * @param createWholesaleRequestDecideRequest  (optional)
     * @return CreateWholesaleRequestDecideResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1342,8 +1499,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleRequestDecide(id: kotlin.String) : CreateWholesaleRequestDecideResponse {
-        val localVarResponse = createWholesaleRequestDecideWithHttpInfo(id = id)
+    fun createWholesaleRequestDecide(id: kotlin.String, createWholesaleRequestDecideRequest: CreateWholesaleRequestDecideRequest? = null) : CreateWholesaleRequestDecideResponse {
+        val localVarResponse = createWholesaleRequestDecideWithHttpInfo(id = id, createWholesaleRequestDecideRequest = createWholesaleRequestDecideRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleRequestDecideResponse
@@ -1364,16 +1521,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Approve (grants access to that catalog; optional groupId adds the buyer to a customer group) or decline (optional reason) an access request.
     * 
     * @param id  
+    * @param createWholesaleRequestDecideRequest  (optional)
     * @return ApiResponse<CreateWholesaleRequestDecideResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleRequestDecideWithHttpInfo(id: kotlin.String) : ApiResponse<CreateWholesaleRequestDecideResponse?> {
-        val localVariableConfig = createWholesaleRequestDecideRequestConfig(id = id)
+    fun createWholesaleRequestDecideWithHttpInfo(id: kotlin.String, createWholesaleRequestDecideRequest: CreateWholesaleRequestDecideRequest? = null) : ApiResponse<CreateWholesaleRequestDecideResponse?> {
+        val localVariableConfig = createWholesaleRequestDecideRequestConfig(id = id, createWholesaleRequestDecideRequest = createWholesaleRequestDecideRequest)
 
-        return request<Unit, CreateWholesaleRequestDecideResponse>(
+        return request<CreateWholesaleRequestDecideRequest, CreateWholesaleRequestDecideResponse>(
             localVariableConfig
         )
     }
@@ -1382,12 +1540,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createWholesaleRequestDecide
     *
     * @param id  
+    * @param createWholesaleRequestDecideRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleRequestDecideRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleRequestDecideRequestConfig(id: kotlin.String, createWholesaleRequestDecideRequest: CreateWholesaleRequestDecideRequest? = null) : RequestConfig<CreateWholesaleRequestDecideRequest> {
+        val localVariableBody = createWholesaleRequestDecideRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1402,6 +1562,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
     * 
+    * @param createWholesaleTierBulkRequest  (optional)
     * @return CreateWholesaleTierBulkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1411,8 +1572,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleTierBulk() : CreateWholesaleTierBulkResponse {
-        val localVarResponse = createWholesaleTierBulkWithHttpInfo()
+    fun createWholesaleTierBulk(createWholesaleTierBulkRequest: CreateWholesaleTierBulkRequest? = null) : CreateWholesaleTierBulkResponse {
+        val localVarResponse = createWholesaleTierBulkWithHttpInfo(createWholesaleTierBulkRequest = createWholesaleTierBulkRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleTierBulkResponse
@@ -1432,16 +1593,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * One ladder for many listings: breaks as [{ minQuantity, discountBps }] off each listing&#39;s own price. Returns how many were updated and which were skipped and why.
     * 
+    * @param createWholesaleTierBulkRequest  (optional)
     * @return ApiResponse<CreateWholesaleTierBulkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleTierBulkWithHttpInfo() : ApiResponse<CreateWholesaleTierBulkResponse?> {
-        val localVariableConfig = createWholesaleTierBulkRequestConfig()
+    fun createWholesaleTierBulkWithHttpInfo(createWholesaleTierBulkRequest: CreateWholesaleTierBulkRequest? = null) : ApiResponse<CreateWholesaleTierBulkResponse?> {
+        val localVariableConfig = createWholesaleTierBulkRequestConfig(createWholesaleTierBulkRequest = createWholesaleTierBulkRequest)
 
-        return request<Unit, CreateWholesaleTierBulkResponse>(
+        return request<CreateWholesaleTierBulkRequest, CreateWholesaleTierBulkResponse>(
             localVariableConfig
         )
     }
@@ -1449,12 +1611,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createWholesaleTierBulk
     *
+    * @param createWholesaleTierBulkRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleTierBulkRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWholesaleTierBulkRequestConfig(createWholesaleTierBulkRequest: CreateWholesaleTierBulkRequest? = null) : RequestConfig<CreateWholesaleTierBulkRequest> {
+        val localVariableBody = createWholesaleTierBulkRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1470,7 +1634,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Switch a buyer&#39;s account terms off. Invoices already issued are unaffected.
     * 
     * @param buyerUserId  
-    * @return UpdateGroupBuyResponse
+    * @return DeleteLiveClipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -1479,11 +1643,11 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteWholesaleBuyerTerm(buyerUserId: kotlin.String) : UpdateGroupBuyResponse {
+    fun deleteWholesaleBuyerTerm(buyerUserId: kotlin.String) : DeleteLiveClipResponse {
         val localVarResponse = deleteWholesaleBuyerTermWithHttpInfo(buyerUserId = buyerUserId)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -1501,16 +1665,16 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Switch a buyer&#39;s account terms off. Invoices already issued are unaffected.
     * 
     * @param buyerUserId  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteWholesaleBuyerTermWithHttpInfo(buyerUserId: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
+    fun deleteWholesaleBuyerTermWithHttpInfo(buyerUserId: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
         val localVariableConfig = deleteWholesaleBuyerTermRequestConfig(buyerUserId = buyerUserId)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<Unit, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -1540,7 +1704,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
     * 
     * @param id  
-    * @return UpdateGroupBuyResponse
+    * @return DeleteLiveClipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -1549,11 +1713,11 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteWholesaleCatalog(id: kotlin.String) : UpdateGroupBuyResponse {
+    fun deleteWholesaleCatalog(id: kotlin.String) : DeleteLiveClipResponse {
         val localVarResponse = deleteWholesaleCatalogWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -1571,16 +1735,16 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Delete a catalog with its items, grants and access requests. Orders and invoices are untouched.
     * 
     * @param id  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteWholesaleCatalogWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
+    fun deleteWholesaleCatalogWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
         val localVariableConfig = deleteWholesaleCatalogRequestConfig(id = id)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<Unit, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -1607,11 +1771,11 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
-    * Take an item out of a catalog. The listing itself is untouched.
+    * Revoke one buyer&#39;s (or invited address&#39;s) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
     * 
     * @param id  
-    * @param platformListingId  
-    * @return UpdateGroupBuyResponse
+    * @param grantId  
+    * @return DeleteWholesaleCatalogAccessResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -1620,11 +1784,84 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteWholesaleCatalogItem(id: kotlin.String, platformListingId: kotlin.String) : UpdateGroupBuyResponse {
+    fun deleteWholesaleCatalogAccess(id: kotlin.String, grantId: kotlin.String) : DeleteWholesaleCatalogAccessResponse {
+        val localVarResponse = deleteWholesaleCatalogAccessWithHttpInfo(id = id, grantId = grantId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteWholesaleCatalogAccessResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Revoke one buyer&#39;s (or invited address&#39;s) access to this ONE catalog; their other catalogs, terms, groups and invoices are kept. /wholesale/buyers/remove revokes every catalog. Uses the X-Storefront-Id store.
+    * 
+    * @param id  
+    * @param grantId  
+    * @return ApiResponse<DeleteWholesaleCatalogAccessResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteWholesaleCatalogAccessWithHttpInfo(id: kotlin.String, grantId: kotlin.String) : ApiResponse<DeleteWholesaleCatalogAccessResponse?> {
+        val localVariableConfig = deleteWholesaleCatalogAccessRequestConfig(id = id, grantId = grantId)
+
+        return request<Unit, DeleteWholesaleCatalogAccessResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteWholesaleCatalogAccess
+    *
+    * @param id  
+    * @param grantId  
+    * @return RequestConfig
+    */
+    fun deleteWholesaleCatalogAccessRequestConfig(id: kotlin.String, grantId: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/wholesale/catalogs/{id}/access/{grantId}".replace("{"+"id"+"}", "$id").replace("{"+"grantId"+"}", "$grantId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Take an item out of a catalog. The listing itself is untouched.
+    * 
+    * @param id  
+    * @param platformListingId  
+    * @return DeleteLiveClipResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteWholesaleCatalogItem(id: kotlin.String, platformListingId: kotlin.String) : DeleteLiveClipResponse {
         val localVarResponse = deleteWholesaleCatalogItemWithHttpInfo(id = id, platformListingId = platformListingId)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -1643,16 +1880,16 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * 
     * @param id  
     * @param platformListingId  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteWholesaleCatalogItemWithHttpInfo(id: kotlin.String, platformListingId: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
+    fun deleteWholesaleCatalogItemWithHttpInfo(id: kotlin.String, platformListingId: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
         val localVariableConfig = deleteWholesaleCatalogItemRequestConfig(id = id, platformListingId = platformListingId)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<Unit, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -1683,7 +1920,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Delete a customer group. Its members keep any other group or account rate.
     * 
     * @param id  
-    * @return UpdateGroupBuyResponse
+    * @return DeleteLiveClipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -1692,11 +1929,11 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteWholesaleGroup(id: kotlin.String) : UpdateGroupBuyResponse {
+    fun deleteWholesaleGroup(id: kotlin.String) : DeleteLiveClipResponse {
         val localVarResponse = deleteWholesaleGroupWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -1714,16 +1951,16 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Delete a customer group. Its members keep any other group or account rate.
     * 
     * @param id  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteWholesaleGroupWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
+    fun deleteWholesaleGroupWithHttpInfo(id: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
         val localVariableConfig = deleteWholesaleGroupRequestConfig(id = id)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<Unit, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -1754,7 +1991,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * 
     * @param id  
     * @param buyerUserId  
-    * @return UpdateGroupBuyResponse
+    * @return DeleteLiveClipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -1763,11 +2000,11 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteWholesaleGroupMember(id: kotlin.String, buyerUserId: kotlin.String) : UpdateGroupBuyResponse {
+    fun deleteWholesaleGroupMember(id: kotlin.String, buyerUserId: kotlin.String) : DeleteLiveClipResponse {
         val localVarResponse = deleteWholesaleGroupMemberWithHttpInfo(id = id, buyerUserId = buyerUserId)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -1786,16 +2023,16 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * 
     * @param id  
     * @param buyerUserId  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteWholesaleGroupMemberWithHttpInfo(id: kotlin.String, buyerUserId: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
+    fun deleteWholesaleGroupMemberWithHttpInfo(id: kotlin.String, buyerUserId: kotlin.String) : ApiResponse<DeleteLiveClipResponse?> {
         val localVariableConfig = deleteWholesaleGroupMemberRequestConfig(id = id, buyerUserId = buyerUserId)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<Unit, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -2446,6 +2683,9 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * The trade terms that apply to a catalog item (?catalogId&amp;platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
     * 
+    * @param catalogId  (optional)
+    * @param platformListingId  (optional)
+    * @param storefrontId  (optional)
     * @return GetWholesaleTermPreviewResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2455,8 +2695,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWholesaleTermPreview() : GetWholesaleTermPreviewResponse {
-        val localVarResponse = getWholesaleTermPreviewWithHttpInfo()
+    fun getWholesaleTermPreview(catalogId: kotlin.String? = null, platformListingId: kotlin.String? = null, storefrontId: kotlin.String? = null) : GetWholesaleTermPreviewResponse {
+        val localVarResponse = getWholesaleTermPreviewWithHttpInfo(catalogId = catalogId, platformListingId = platformListingId, storefrontId = storefrontId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWholesaleTermPreviewResponse
@@ -2476,14 +2716,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * The trade terms that apply to a catalog item (?catalogId&amp;platformListingId), a catalog (?catalogId) or the trade profile alone, each with its source (item, catalog, profile, default), plus the return, payment and shipping policies they resolve to.
     * 
+    * @param catalogId  (optional)
+    * @param platformListingId  (optional)
+    * @param storefrontId  (optional)
     * @return ApiResponse<GetWholesaleTermPreviewResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWholesaleTermPreviewWithHttpInfo() : ApiResponse<GetWholesaleTermPreviewResponse?> {
-        val localVariableConfig = getWholesaleTermPreviewRequestConfig()
+    fun getWholesaleTermPreviewWithHttpInfo(catalogId: kotlin.String? = null, platformListingId: kotlin.String? = null, storefrontId: kotlin.String? = null) : ApiResponse<GetWholesaleTermPreviewResponse?> {
+        val localVariableConfig = getWholesaleTermPreviewRequestConfig(catalogId = catalogId, platformListingId = platformListingId, storefrontId = storefrontId)
 
         return request<Unit, GetWholesaleTermPreviewResponse>(
             localVariableConfig
@@ -2493,11 +2736,25 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation getWholesaleTermPreview
     *
+    * @param catalogId  (optional)
+    * @param platformListingId  (optional)
+    * @param storefrontId  (optional)
     * @return RequestConfig
     */
-    fun getWholesaleTermPreviewRequestConfig() : RequestConfig<Unit> {
+    fun getWholesaleTermPreviewRequestConfig(catalogId: kotlin.String? = null, platformListingId: kotlin.String? = null, storefrontId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (catalogId != null) {
+                    put("catalogId", listOf(catalogId.toString()))
+                }
+                if (platformListingId != null) {
+                    put("platformListingId", listOf(platformListingId.toString()))
+                }
+                if (storefrontId != null) {
+                    put("storefrontId", listOf(storefrontId.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -2715,8 +2972,22 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listWholesaleDrops(val value: kotlin.String) {
+         @Json(name = "draft") DRAFT("draft"),
+         @Json(name = "live") LIVE("live"),
+         @Json(name = "cancelled") CANCELLED("cancelled"),
+         @Json(name = "scheduled") SCHEDULED("scheduled"),
+         @Json(name = "ended") ENDED("ended"),
+         @Json(name = "sold_out") SOLD_OUT("sold_out"),
+         ;
+     }
+
+    /**
     * Your trade drops and pre-books: audience (trade &#x3D; your approved trade buyers, catalog &#x3D; whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
     * 
+    * @param status  (optional)
     * @return ListWholesaleDropsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2726,8 +2997,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWholesaleDrops() : ListWholesaleDropsResponse {
-        val localVarResponse = listWholesaleDropsWithHttpInfo()
+    fun listWholesaleDrops(status: Status_listWholesaleDrops? = null) : ListWholesaleDropsResponse {
+        val localVarResponse = listWholesaleDropsWithHttpInfo(status = status)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWholesaleDropsResponse
@@ -2747,14 +3018,15 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Your trade drops and pre-books: audience (trade &#x3D; your approved trade buyers, catalog &#x3D; whoever can open audienceCatalogId), kind (release | prebook), deposit, ship date, status, and for a pre-book its reservation totals (buyers, units, deposits taken, balances still to invoice).
     * 
+    * @param status  (optional)
     * @return ApiResponse<ListWholesaleDropsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWholesaleDropsWithHttpInfo() : ApiResponse<ListWholesaleDropsResponse?> {
-        val localVariableConfig = listWholesaleDropsRequestConfig()
+    fun listWholesaleDropsWithHttpInfo(status: Status_listWholesaleDrops? = null) : ApiResponse<ListWholesaleDropsResponse?> {
+        val localVariableConfig = listWholesaleDropsRequestConfig(status = status)
 
         return request<Unit, ListWholesaleDropsResponse>(
             localVariableConfig
@@ -2764,11 +3036,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation listWholesaleDrops
     *
+    * @param status  (optional)
     * @return RequestConfig
     */
-    fun listWholesaleDropsRequestConfig() : RequestConfig<Unit> {
+    fun listWholesaleDropsRequestConfig(status: Status_listWholesaleDrops? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -2916,8 +3194,25 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listWholesaleInvoices(val value: kotlin.String) {
+         @Json(name = "partial") PARTIAL("partial"),
+         @Json(name = "open") OPEN("open"),
+         @Json(name = "void") VOID("void"),
+         @Json(name = "paid") PAID("paid"),
+         @Json(name = "written_off") WRITTEN_OFF("written_off"),
+         @Json(name = "overdue") OVERDUE("overdue"),
+         @Json(name = "unpaid") UNPAID("unpaid"),
+         ;
+     }
+
+    /**
     * On-account invoices, newest first, with balance due. ?status&#x3D;unpaid for open, partial and overdue together.
     * 
+    * @param status  (optional)
+    * @param buyerUserId  (optional)
+    * @param limit  (optional)
     * @return ListWholesaleInvoicesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2927,8 +3222,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWholesaleInvoices() : ListWholesaleInvoicesResponse {
-        val localVarResponse = listWholesaleInvoicesWithHttpInfo()
+    fun listWholesaleInvoices(status: Status_listWholesaleInvoices? = null, buyerUserId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListWholesaleInvoicesResponse {
+        val localVarResponse = listWholesaleInvoicesWithHttpInfo(status = status, buyerUserId = buyerUserId, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWholesaleInvoicesResponse
@@ -2948,14 +3243,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * On-account invoices, newest first, with balance due. ?status&#x3D;unpaid for open, partial and overdue together.
     * 
+    * @param status  (optional)
+    * @param buyerUserId  (optional)
+    * @param limit  (optional)
     * @return ApiResponse<ListWholesaleInvoicesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWholesaleInvoicesWithHttpInfo() : ApiResponse<ListWholesaleInvoicesResponse?> {
-        val localVariableConfig = listWholesaleInvoicesRequestConfig()
+    fun listWholesaleInvoicesWithHttpInfo(status: Status_listWholesaleInvoices? = null, buyerUserId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListWholesaleInvoicesResponse?> {
+        val localVariableConfig = listWholesaleInvoicesRequestConfig(status = status, buyerUserId = buyerUserId, limit = limit)
 
         return request<Unit, ListWholesaleInvoicesResponse>(
             localVariableConfig
@@ -2965,11 +3263,25 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation listWholesaleInvoices
     *
+    * @param status  (optional)
+    * @param buyerUserId  (optional)
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listWholesaleInvoicesRequestConfig() : RequestConfig<Unit> {
+    fun listWholesaleInvoicesRequestConfig(status: Status_listWholesaleInvoices? = null, buyerUserId: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (buyerUserId != null) {
+                    put("buyerUserId", listOf(buyerUserId.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -3050,8 +3362,24 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listWholesaleQuotes(val value: kotlin.String) {
+         @Json(name = "all") ALL("all"),
+         @Json(name = "expired") EXPIRED("expired"),
+         @Json(name = "open") OPEN("open"),
+         @Json(name = "accepted") ACCEPTED("accepted"),
+         @Json(name = "declined") DECLINED("declined"),
+         @Json(name = "requested") REQUESTED("requested"),
+         @Json(name = "withdrawn") WITHDRAWN("withdrawn"),
+         @Json(name = "answered") ANSWERED("answered"),
+         ;
+     }
+
+    /**
     * Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status&#x3D;open lists the ones waiting on you or the buyer.
     * 
+    * @param status  (optional)
     * @return ListWholesaleQuotesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3061,8 +3389,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWholesaleQuotes() : ListWholesaleQuotesResponse {
-        val localVarResponse = listWholesaleQuotesWithHttpInfo()
+    fun listWholesaleQuotes(status: Status_listWholesaleQuotes? = null) : ListWholesaleQuotesResponse {
+        val localVarResponse = listWholesaleQuotesWithHttpInfo(status = status)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWholesaleQuotesResponse
@@ -3082,14 +3410,15 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Quote requests (RFQ) from trade buyers: items with quantity and target price, your quoted prices and expiry. ?status&#x3D;open lists the ones waiting on you or the buyer.
     * 
+    * @param status  (optional)
     * @return ApiResponse<ListWholesaleQuotesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWholesaleQuotesWithHttpInfo() : ApiResponse<ListWholesaleQuotesResponse?> {
-        val localVariableConfig = listWholesaleQuotesRequestConfig()
+    fun listWholesaleQuotesWithHttpInfo(status: Status_listWholesaleQuotes? = null) : ApiResponse<ListWholesaleQuotesResponse?> {
+        val localVariableConfig = listWholesaleQuotesRequestConfig(status = status)
 
         return request<Unit, ListWholesaleQuotesResponse>(
             localVariableConfig
@@ -3099,11 +3428,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation listWholesaleQuotes
     *
+    * @param status  (optional)
     * @return RequestConfig
     */
-    fun listWholesaleQuotesRequestConfig() : RequestConfig<Unit> {
+    fun listWholesaleQuotesRequestConfig(status: Status_listWholesaleQuotes? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -3254,6 +3589,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Set a buyer&#39;s account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null &#x3D; no limit) and discountPercentBps (their negotiated rate).
     * 
     * @param buyerUserId  
+    * @param updateWholesaleBuyerTermRequest  (optional)
     * @return UpdateWholesaleBuyerTermResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3263,8 +3599,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWholesaleBuyerTerm(buyerUserId: kotlin.String) : UpdateWholesaleBuyerTermResponse {
-        val localVarResponse = updateWholesaleBuyerTermWithHttpInfo(buyerUserId = buyerUserId)
+    fun updateWholesaleBuyerTerm(buyerUserId: kotlin.String, updateWholesaleBuyerTermRequest: UpdateWholesaleBuyerTermRequest? = null) : UpdateWholesaleBuyerTermResponse {
+        val localVarResponse = updateWholesaleBuyerTermWithHttpInfo(buyerUserId = buyerUserId, updateWholesaleBuyerTermRequest = updateWholesaleBuyerTermRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWholesaleBuyerTermResponse
@@ -3285,16 +3621,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Set a buyer&#39;s account terms: netDays (0-120) for paying on account, creditLimitCents (the most they may owe you at once; null &#x3D; no limit) and discountPercentBps (their negotiated rate).
     * 
     * @param buyerUserId  
+    * @param updateWholesaleBuyerTermRequest  (optional)
     * @return ApiResponse<UpdateWholesaleBuyerTermResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWholesaleBuyerTermWithHttpInfo(buyerUserId: kotlin.String) : ApiResponse<UpdateWholesaleBuyerTermResponse?> {
-        val localVariableConfig = updateWholesaleBuyerTermRequestConfig(buyerUserId = buyerUserId)
+    fun updateWholesaleBuyerTermWithHttpInfo(buyerUserId: kotlin.String, updateWholesaleBuyerTermRequest: UpdateWholesaleBuyerTermRequest? = null) : ApiResponse<UpdateWholesaleBuyerTermResponse?> {
+        val localVariableConfig = updateWholesaleBuyerTermRequestConfig(buyerUserId = buyerUserId, updateWholesaleBuyerTermRequest = updateWholesaleBuyerTermRequest)
 
-        return request<Unit, UpdateWholesaleBuyerTermResponse>(
+        return request<UpdateWholesaleBuyerTermRequest, UpdateWholesaleBuyerTermResponse>(
             localVariableConfig
         )
     }
@@ -3303,12 +3640,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateWholesaleBuyerTerm
     *
     * @param buyerUserId  
+    * @param updateWholesaleBuyerTermRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWholesaleBuyerTermRequestConfig(buyerUserId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWholesaleBuyerTermRequestConfig(buyerUserId: kotlin.String, updateWholesaleBuyerTermRequest: UpdateWholesaleBuyerTermRequest? = null) : RequestConfig<UpdateWholesaleBuyerTermRequest> {
+        val localVariableBody = updateWholesaleBuyerTermRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3324,6 +3663,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
     * 
     * @param id  
+    * @param updateWholesaleCatalogRequest  (optional)
     * @return CreateWholesaleCatalogResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3333,8 +3673,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWholesaleCatalog(id: kotlin.String) : CreateWholesaleCatalogResponse {
-        val localVarResponse = updateWholesaleCatalogWithHttpInfo(id = id)
+    fun updateWholesaleCatalog(id: kotlin.String, updateWholesaleCatalogRequest: UpdateWholesaleCatalogRequest? = null) : CreateWholesaleCatalogResponse {
+        val localVarResponse = updateWholesaleCatalogWithHttpInfo(id = id, updateWholesaleCatalogRequest = updateWholesaleCatalogRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleCatalogResponse
@@ -3355,16 +3695,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Edit a catalog: name, slug, description, cover image, visibility, opening-order minimum, trade gate, directory listing, active.
     * 
     * @param id  
+    * @param updateWholesaleCatalogRequest  (optional)
     * @return ApiResponse<CreateWholesaleCatalogResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWholesaleCatalogWithHttpInfo(id: kotlin.String) : ApiResponse<CreateWholesaleCatalogResponse?> {
-        val localVariableConfig = updateWholesaleCatalogRequestConfig(id = id)
+    fun updateWholesaleCatalogWithHttpInfo(id: kotlin.String, updateWholesaleCatalogRequest: UpdateWholesaleCatalogRequest? = null) : ApiResponse<CreateWholesaleCatalogResponse?> {
+        val localVariableConfig = updateWholesaleCatalogRequestConfig(id = id, updateWholesaleCatalogRequest = updateWholesaleCatalogRequest)
 
-        return request<Unit, CreateWholesaleCatalogResponse>(
+        return request<UpdateWholesaleCatalogRequest, CreateWholesaleCatalogResponse>(
             localVariableConfig
         )
     }
@@ -3373,12 +3714,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateWholesaleCatalog
     *
     * @param id  
+    * @param updateWholesaleCatalogRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWholesaleCatalogRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWholesaleCatalogRequestConfig(id: kotlin.String, updateWholesaleCatalogRequest: UpdateWholesaleCatalogRequest? = null) : RequestConfig<UpdateWholesaleCatalogRequest> {
+        val localVariableBody = updateWholesaleCatalogRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3394,6 +3737,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
     * 
     * @param id  
+    * @param updateWholesaleCatalogItemRequest  (optional)
     * @return UpdateWholesaleCatalogItemResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3403,8 +3747,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWholesaleCatalogItem(id: kotlin.String) : UpdateWholesaleCatalogItemResponse {
-        val localVarResponse = updateWholesaleCatalogItemWithHttpInfo(id = id)
+    fun updateWholesaleCatalogItem(id: kotlin.String, updateWholesaleCatalogItemRequest: UpdateWholesaleCatalogItemRequest? = null) : UpdateWholesaleCatalogItemResponse {
+        val localVarResponse = updateWholesaleCatalogItemWithHttpInfo(id = id, updateWholesaleCatalogItemRequest = updateWholesaleCatalogItemRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWholesaleCatalogItemResponse
@@ -3425,16 +3769,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Change many catalog items at once: items[] sets each row (trade price, MOQ, case pack, lead time, max per order, backorder, restock date, verified-only, price visibility, preset ids); or platformListingIds + set applies the same values to each, set.pctOffRetailBps pricing each from its retail price.
     * 
     * @param id  
+    * @param updateWholesaleCatalogItemRequest  (optional)
     * @return ApiResponse<UpdateWholesaleCatalogItemResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWholesaleCatalogItemWithHttpInfo(id: kotlin.String) : ApiResponse<UpdateWholesaleCatalogItemResponse?> {
-        val localVariableConfig = updateWholesaleCatalogItemRequestConfig(id = id)
+    fun updateWholesaleCatalogItemWithHttpInfo(id: kotlin.String, updateWholesaleCatalogItemRequest: UpdateWholesaleCatalogItemRequest? = null) : ApiResponse<UpdateWholesaleCatalogItemResponse?> {
+        val localVariableConfig = updateWholesaleCatalogItemRequestConfig(id = id, updateWholesaleCatalogItemRequest = updateWholesaleCatalogItemRequest)
 
-        return request<Unit, UpdateWholesaleCatalogItemResponse>(
+        return request<UpdateWholesaleCatalogItemRequest, UpdateWholesaleCatalogItemResponse>(
             localVariableConfig
         )
     }
@@ -3443,12 +3788,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateWholesaleCatalogItem
     *
     * @param id  
+    * @param updateWholesaleCatalogItemRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWholesaleCatalogItemRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWholesaleCatalogItemRequestConfig(id: kotlin.String, updateWholesaleCatalogItemRequest: UpdateWholesaleCatalogItemRequest? = null) : RequestConfig<UpdateWholesaleCatalogItemRequest> {
+        val localVariableBody = updateWholesaleCatalogItemRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3465,7 +3812,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * 
     * @param id  
     * @param platformListingId  
-    * @return UpdateGroupBuyResponse
+    * @param updateWholesaleCatalogItemByPlatformListingIdRequest  (optional)
+    * @return DeleteLiveClipResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -3474,11 +3822,11 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWholesaleCatalogItemByPlatformListingId(id: kotlin.String, platformListingId: kotlin.String) : UpdateGroupBuyResponse {
-        val localVarResponse = updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(id = id, platformListingId = platformListingId)
+    fun updateWholesaleCatalogItemByPlatformListingId(id: kotlin.String, platformListingId: kotlin.String, updateWholesaleCatalogItemByPlatformListingIdRequest: UpdateWholesaleCatalogItemByPlatformListingIdRequest? = null) : DeleteLiveClipResponse {
+        val localVarResponse = updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(id = id, platformListingId = platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest = updateWholesaleCatalogItemByPlatformListingIdRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateGroupBuyResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DeleteLiveClipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -3497,16 +3845,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * 
     * @param id  
     * @param platformListingId  
-    * @return ApiResponse<UpdateGroupBuyResponse?>
+    * @param updateWholesaleCatalogItemByPlatformListingIdRequest  (optional)
+    * @return ApiResponse<DeleteLiveClipResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(id: kotlin.String, platformListingId: kotlin.String) : ApiResponse<UpdateGroupBuyResponse?> {
-        val localVariableConfig = updateWholesaleCatalogItemByPlatformListingIdRequestConfig(id = id, platformListingId = platformListingId)
+    fun updateWholesaleCatalogItemByPlatformListingIdWithHttpInfo(id: kotlin.String, platformListingId: kotlin.String, updateWholesaleCatalogItemByPlatformListingIdRequest: UpdateWholesaleCatalogItemByPlatformListingIdRequest? = null) : ApiResponse<DeleteLiveClipResponse?> {
+        val localVariableConfig = updateWholesaleCatalogItemByPlatformListingIdRequestConfig(id = id, platformListingId = platformListingId, updateWholesaleCatalogItemByPlatformListingIdRequest = updateWholesaleCatalogItemByPlatformListingIdRequest)
 
-        return request<Unit, UpdateGroupBuyResponse>(
+        return request<UpdateWholesaleCatalogItemByPlatformListingIdRequest, DeleteLiveClipResponse>(
             localVariableConfig
         )
     }
@@ -3516,12 +3865,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     *
     * @param id  
     * @param platformListingId  
+    * @param updateWholesaleCatalogItemByPlatformListingIdRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWholesaleCatalogItemByPlatformListingIdRequestConfig(id: kotlin.String, platformListingId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWholesaleCatalogItemByPlatformListingIdRequestConfig(id: kotlin.String, platformListingId: kotlin.String, updateWholesaleCatalogItemByPlatformListingIdRequest: UpdateWholesaleCatalogItemByPlatformListingIdRequest? = null) : RequestConfig<UpdateWholesaleCatalogItemByPlatformListingIdRequest> {
+        val localVariableBody = updateWholesaleCatalogItemByPlatformListingIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3537,6 +3888,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
     * 
     * @param id  
+    * @param createSponsoredAdBoostRemoveRequest  (optional)
     * @return ListWholesaleCatalogItemsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3546,8 +3898,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWholesaleCatalogItemOrder(id: kotlin.String) : ListWholesaleCatalogItemsResponse {
-        val localVarResponse = updateWholesaleCatalogItemOrderWithHttpInfo(id = id)
+    fun updateWholesaleCatalogItemOrder(id: kotlin.String, createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest? = null) : ListWholesaleCatalogItemsResponse {
+        val localVarResponse = updateWholesaleCatalogItemOrderWithHttpInfo(id = id, createSponsoredAdBoostRemoveRequest = createSponsoredAdBoostRemoveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWholesaleCatalogItemsResponse
@@ -3568,16 +3920,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Set the merchandising order: platform listing ids, first to last. Items left out keep their relative order after these.
     * 
     * @param id  
+    * @param createSponsoredAdBoostRemoveRequest  (optional)
     * @return ApiResponse<ListWholesaleCatalogItemsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWholesaleCatalogItemOrderWithHttpInfo(id: kotlin.String) : ApiResponse<ListWholesaleCatalogItemsResponse?> {
-        val localVariableConfig = updateWholesaleCatalogItemOrderRequestConfig(id = id)
+    fun updateWholesaleCatalogItemOrderWithHttpInfo(id: kotlin.String, createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest? = null) : ApiResponse<ListWholesaleCatalogItemsResponse?> {
+        val localVariableConfig = updateWholesaleCatalogItemOrderRequestConfig(id = id, createSponsoredAdBoostRemoveRequest = createSponsoredAdBoostRemoveRequest)
 
-        return request<Unit, ListWholesaleCatalogItemsResponse>(
+        return request<CreateSponsoredAdBoostRemoveRequest, ListWholesaleCatalogItemsResponse>(
             localVariableConfig
         )
     }
@@ -3586,12 +3939,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateWholesaleCatalogItemOrder
     *
     * @param id  
+    * @param createSponsoredAdBoostRemoveRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWholesaleCatalogItemOrderRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWholesaleCatalogItemOrderRequestConfig(id: kotlin.String, createSponsoredAdBoostRemoveRequest: CreateSponsoredAdBoostRemoveRequest? = null) : RequestConfig<CreateSponsoredAdBoostRemoveRequest> {
+        val localVariableBody = createSponsoredAdBoostRemoveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3607,6 +3962,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Edit a trade drop (any create field but kind), schedule it (status \&quot;scheduled\&quot;, with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
     * 
     * @param id  
+    * @param updateWholesaleDropRequest  (optional)
     * @return CreateWholesaleDropResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3616,8 +3972,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWholesaleDrop(id: kotlin.String) : CreateWholesaleDropResponse {
-        val localVarResponse = updateWholesaleDropWithHttpInfo(id = id)
+    fun updateWholesaleDrop(id: kotlin.String, updateWholesaleDropRequest: UpdateWholesaleDropRequest? = null) : CreateWholesaleDropResponse {
+        val localVarResponse = updateWholesaleDropWithHttpInfo(id = id, updateWholesaleDropRequest = updateWholesaleDropRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleDropResponse
@@ -3638,16 +3994,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Edit a trade drop (any create field but kind), schedule it (status \&quot;scheduled\&quot;, with dropAt in the future) or cancel it. A live drop can only be cancelled or have endsAt / perCustomerLimit changed.
     * 
     * @param id  
+    * @param updateWholesaleDropRequest  (optional)
     * @return ApiResponse<CreateWholesaleDropResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWholesaleDropWithHttpInfo(id: kotlin.String) : ApiResponse<CreateWholesaleDropResponse?> {
-        val localVariableConfig = updateWholesaleDropRequestConfig(id = id)
+    fun updateWholesaleDropWithHttpInfo(id: kotlin.String, updateWholesaleDropRequest: UpdateWholesaleDropRequest? = null) : ApiResponse<CreateWholesaleDropResponse?> {
+        val localVariableConfig = updateWholesaleDropRequestConfig(id = id, updateWholesaleDropRequest = updateWholesaleDropRequest)
 
-        return request<Unit, CreateWholesaleDropResponse>(
+        return request<UpdateWholesaleDropRequest, CreateWholesaleDropResponse>(
             localVariableConfig
         )
     }
@@ -3656,12 +4013,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateWholesaleDrop
     *
     * @param id  
+    * @param updateWholesaleDropRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWholesaleDropRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWholesaleDropRequestConfig(id: kotlin.String, updateWholesaleDropRequest: UpdateWholesaleDropRequest? = null) : RequestConfig<UpdateWholesaleDropRequest> {
+        val localVariableBody = updateWholesaleDropRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3677,6 +4036,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Rename a group, change its discount, or pause it (active&#x3D;false).
     * 
     * @param id  
+    * @param updateWholesaleGroupRequest  (optional)
     * @return CreateWholesaleGroupResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3686,8 +4046,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWholesaleGroup(id: kotlin.String) : CreateWholesaleGroupResponse {
-        val localVarResponse = updateWholesaleGroupWithHttpInfo(id = id)
+    fun updateWholesaleGroup(id: kotlin.String, updateWholesaleGroupRequest: UpdateWholesaleGroupRequest? = null) : CreateWholesaleGroupResponse {
+        val localVarResponse = updateWholesaleGroupWithHttpInfo(id = id, updateWholesaleGroupRequest = updateWholesaleGroupRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWholesaleGroupResponse
@@ -3708,16 +4068,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Rename a group, change its discount, or pause it (active&#x3D;false).
     * 
     * @param id  
+    * @param updateWholesaleGroupRequest  (optional)
     * @return ApiResponse<CreateWholesaleGroupResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWholesaleGroupWithHttpInfo(id: kotlin.String) : ApiResponse<CreateWholesaleGroupResponse?> {
-        val localVariableConfig = updateWholesaleGroupRequestConfig(id = id)
+    fun updateWholesaleGroupWithHttpInfo(id: kotlin.String, updateWholesaleGroupRequest: UpdateWholesaleGroupRequest? = null) : ApiResponse<CreateWholesaleGroupResponse?> {
+        val localVariableConfig = updateWholesaleGroupRequestConfig(id = id, updateWholesaleGroupRequest = updateWholesaleGroupRequest)
 
-        return request<Unit, CreateWholesaleGroupResponse>(
+        return request<UpdateWholesaleGroupRequest, CreateWholesaleGroupResponse>(
             localVariableConfig
         )
     }
@@ -3726,12 +4087,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateWholesaleGroup
     *
     * @param id  
+    * @param updateWholesaleGroupRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWholesaleGroupRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWholesaleGroupRequestConfig(id: kotlin.String, updateWholesaleGroupRequest: UpdateWholesaleGroupRequest? = null) : RequestConfig<UpdateWholesaleGroupRequest> {
+        val localVariableBody = updateWholesaleGroupRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3747,6 +4110,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Replace one listing&#39;s quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
     * 
     * @param platformListingId  
+    * @param updateWholesaleListingTierRequest  (optional)
     * @return UpdateWholesaleListingTierResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3756,8 +4120,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWholesaleListingTier(platformListingId: kotlin.String) : UpdateWholesaleListingTierResponse {
-        val localVarResponse = updateWholesaleListingTierWithHttpInfo(platformListingId = platformListingId)
+    fun updateWholesaleListingTier(platformListingId: kotlin.String, updateWholesaleListingTierRequest: UpdateWholesaleListingTierRequest? = null) : UpdateWholesaleListingTierResponse {
+        val localVarResponse = updateWholesaleListingTierWithHttpInfo(platformListingId = platformListingId, updateWholesaleListingTierRequest = updateWholesaleListingTierRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWholesaleListingTierResponse
@@ -3778,16 +4142,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Replace one listing&#39;s quantity breaks: [{ minQuantity ≥ 2, unitPriceCents }], each cheaper than the last and than the list price. An empty list removes them. Applies to every buyer at checkout.
     * 
     * @param platformListingId  
+    * @param updateWholesaleListingTierRequest  (optional)
     * @return ApiResponse<UpdateWholesaleListingTierResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWholesaleListingTierWithHttpInfo(platformListingId: kotlin.String) : ApiResponse<UpdateWholesaleListingTierResponse?> {
-        val localVariableConfig = updateWholesaleListingTierRequestConfig(platformListingId = platformListingId)
+    fun updateWholesaleListingTierWithHttpInfo(platformListingId: kotlin.String, updateWholesaleListingTierRequest: UpdateWholesaleListingTierRequest? = null) : ApiResponse<UpdateWholesaleListingTierResponse?> {
+        val localVariableConfig = updateWholesaleListingTierRequestConfig(platformListingId = platformListingId, updateWholesaleListingTierRequest = updateWholesaleListingTierRequest)
 
-        return request<Unit, UpdateWholesaleListingTierResponse>(
+        return request<UpdateWholesaleListingTierRequest, UpdateWholesaleListingTierResponse>(
             localVariableConfig
         )
     }
@@ -3796,12 +4161,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateWholesaleListingTier
     *
     * @param platformListingId  
+    * @param updateWholesaleListingTierRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWholesaleListingTierRequestConfig(platformListingId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWholesaleListingTierRequestConfig(platformListingId: kotlin.String, updateWholesaleListingTierRequest: UpdateWholesaleListingTierRequest? = null) : RequestConfig<UpdateWholesaleListingTierRequest> {
+        val localVariableBody = updateWholesaleListingTierRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3816,6 +4183,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Save a store&#39;s trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
     * 
+    * @param updateWholesaleProfileRequest  (optional)
     * @return UpdateWholesaleProfileResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3825,8 +4193,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWholesaleProfile() : UpdateWholesaleProfileResponse {
-        val localVarResponse = updateWholesaleProfileWithHttpInfo()
+    fun updateWholesaleProfile(updateWholesaleProfileRequest: UpdateWholesaleProfileRequest? = null) : UpdateWholesaleProfileResponse {
+        val localVarResponse = updateWholesaleProfileWithHttpInfo(updateWholesaleProfileRequest = updateWholesaleProfileRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateWholesaleProfileResponse
@@ -3846,16 +4214,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Save a store&#39;s trade profile. Omitted fields are unchanged; null clears. shipsFrom is checked by the shipping validator (400 invalid_ships_from). The profile is the bottom of the trade-terms cascade: catalogs and items that leave a term empty inherit it — saving never rewrites catalogs. Preset ids must be your own presets of that kind.
     * 
+    * @param updateWholesaleProfileRequest  (optional)
     * @return ApiResponse<UpdateWholesaleProfileResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWholesaleProfileWithHttpInfo() : ApiResponse<UpdateWholesaleProfileResponse?> {
-        val localVariableConfig = updateWholesaleProfileRequestConfig()
+    fun updateWholesaleProfileWithHttpInfo(updateWholesaleProfileRequest: UpdateWholesaleProfileRequest? = null) : ApiResponse<UpdateWholesaleProfileResponse?> {
+        val localVariableConfig = updateWholesaleProfileRequestConfig(updateWholesaleProfileRequest = updateWholesaleProfileRequest)
 
-        return request<Unit, UpdateWholesaleProfileResponse>(
+        return request<UpdateWholesaleProfileRequest, UpdateWholesaleProfileResponse>(
             localVariableConfig
         )
     }
@@ -3863,12 +4232,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation updateWholesaleProfile
     *
+    * @param updateWholesaleProfileRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWholesaleProfileRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWholesaleProfileRequestConfig(updateWholesaleProfileRequest: UpdateWholesaleProfileRequest? = null) : RequestConfig<UpdateWholesaleProfileRequest> {
+        val localVariableBody = updateWholesaleProfileRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -3884,6 +4255,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
     * 
     * @param inventoryItemId  
+    * @param updateWholesaleReserveRequest  (optional)
     * @return GetWholesaleReserveResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -3893,8 +4265,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWholesaleReserve(inventoryItemId: kotlin.String) : GetWholesaleReserveResponse {
-        val localVarResponse = updateWholesaleReserveWithHttpInfo(inventoryItemId = inventoryItemId)
+    fun updateWholesaleReserve(inventoryItemId: kotlin.String, updateWholesaleReserveRequest: UpdateWholesaleReserveRequest? = null) : GetWholesaleReserveResponse {
+        val localVarResponse = updateWholesaleReserveWithHttpInfo(inventoryItemId = inventoryItemId, updateWholesaleReserveRequest = updateWholesaleReserveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWholesaleReserveResponse
@@ -3915,16 +4287,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Reserve N units of an inventory item for wholesale: retail channels advertise the rest and come down when only the reserve is left. 0 clears it.
     * 
     * @param inventoryItemId  
+    * @param updateWholesaleReserveRequest  (optional)
     * @return ApiResponse<GetWholesaleReserveResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWholesaleReserveWithHttpInfo(inventoryItemId: kotlin.String) : ApiResponse<GetWholesaleReserveResponse?> {
-        val localVariableConfig = updateWholesaleReserveRequestConfig(inventoryItemId = inventoryItemId)
+    fun updateWholesaleReserveWithHttpInfo(inventoryItemId: kotlin.String, updateWholesaleReserveRequest: UpdateWholesaleReserveRequest? = null) : ApiResponse<GetWholesaleReserveResponse?> {
+        val localVariableConfig = updateWholesaleReserveRequestConfig(inventoryItemId = inventoryItemId, updateWholesaleReserveRequest = updateWholesaleReserveRequest)
 
-        return request<Unit, GetWholesaleReserveResponse>(
+        return request<UpdateWholesaleReserveRequest, GetWholesaleReserveResponse>(
             localVariableConfig
         )
     }
@@ -3933,12 +4306,14 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateWholesaleReserve
     *
     * @param inventoryItemId  
+    * @param updateWholesaleReserveRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWholesaleReserveRequestConfig(inventoryItemId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWholesaleReserveRequestConfig(inventoryItemId: kotlin.String, updateWholesaleReserveRequest: UpdateWholesaleReserveRequest? = null) : RequestConfig<UpdateWholesaleReserveRequest> {
+        val localVariableBody = updateWholesaleReserveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

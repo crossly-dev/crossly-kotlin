@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 <a name="createSourcingReceipt"></a>
 # **createSourcingReceipt**
-> CreateSourcingReceiptResponse createSourcingReceipt()
+> CreateSourcingReceiptResponse createSourcingReceipt(createSourcingReceiptRequest)
 
 Append a parsed receipt to the sourcing ledger.
 
@@ -23,8 +23,9 @@ Append a parsed receipt to the sourcing ledger.
 //import net.crossly.models.*
 
 val apiInstance = SourcingApi()
+val createSourcingReceiptRequest : CreateSourcingReceiptRequest =  // CreateSourcingReceiptRequest | 
 try {
-    val result : CreateSourcingReceiptResponse = apiInstance.createSourcingReceipt()
+    val result : CreateSourcingReceiptResponse = apiInstance.createSourcingReceipt(createSourcingReceiptRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SourcingApi#createSourcingReceipt")
@@ -36,7 +37,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSourcingReceiptRequest** | **CreateSourcingReceiptRequest**|  |
 
 ### Return type
 
@@ -50,7 +54,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getSourcingReceipt"></a>

@@ -20,6 +20,9 @@ Method | HTTP request | Description
 [**createSpatialSceneUnpin**](WorldApi.md#createSpatialSceneUnpin) | **POST** /v1/spatial/scenes/{id}/unpin | Clear every pin in one of your rooms, so it arranges itself again.
 [**createSpatialSceneVisibility**](WorldApi.md#createSpatialSceneVisibility) | **POST** /v1/spatial/scenes/{id}/visibility | Make one of your rooms private, unlisted (anyone with the link) or public (in the lobby and searchable).
 [**createSpatialSceneWarehouseStock**](WorldApi.md#createSpatialSceneWarehouseStock) | **POST** /v1/spatial/scenes/{id}/warehouse/stock | Put an inventory item (or unit) on a rack in one of your warehouse rooms.
+[**createSpatialStreetAdmissionAccept**](WorldApi.md#createSpatialStreetAdmissionAccept) | **POST** /v1/spatial/streets/admissions/{id}/accept | Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+[**createSpatialStreetAdmissionDecline**](WorldApi.md#createSpatialStreetAdmissionDecline) | **POST** /v1/spatial/streets/admissions/{id}/decline | Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+[**createSpatialStreetAdmissionWithdraw**](WorldApi.md#createSpatialStreetAdmissionWithdraw) | **POST** /v1/spatial/streets/admissions/{id}/withdraw | Take back a street admission your store sent: its shop application, or an invitation from its street.
 [**createSpatialStreetApply**](WorldApi.md#createSpatialStreetApply) | **POST** /v1/spatial/streets/{slug}/apply | Ask to open your shop on a street whose owner reviews applications.
 [**createSpatialStreetInvite**](WorldApi.md#createSpatialStreetInvite) | **POST** /v1/spatial/streets/{slug}/invite | Invite a shop (by its slug) to open on a street you own.
 [**createWorldAttendantTestChat**](WorldApi.md#createWorldAttendantTestChat) | **POST** /v1/world/attendant/test-chat | One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
@@ -107,7 +110,7 @@ Method | HTTP request | Description
 [**createWorldStaffAssignmentRateWorker**](WorldApi.md#createWorldStaffAssignmentRateWorker) | **POST** /v1/world/staff/assignments/{id}/rate-worker | Rate the worker of one of your seats.
 [**createWorldStaffPosting**](WorldApi.md#createWorldStaffPosting) | **POST** /v1/world/staff/postings | Post a job: a showroom, stall or convention, pay, recurrence and rules.
 [**createWorldStaffPostingStatus**](WorldApi.md#createWorldStaffPostingStatus) | **POST** /v1/world/staff/postings/{id}/status | Open, pause or close a posting.
-[**createWorldStreetOwnedUpkeepPay**](WorldApi.md#createWorldStreetOwnedUpkeepPay) | **POST** /v1/world/streets/owned/{id}/upkeep/pay | Pay your street&#39;s upkeep forward.
+[**createWorldStreetOwnedUpkeepPay**](WorldApi.md#createWorldStreetOwnedUpkeepPay) | **POST** /v1/world/streets/owned/{id}/upkeep/pay | Pay your store&#39;s street upkeep forward.
 [**createWorldVenueBookingCancel**](WorldApi.md#createWorldVenueBookingCancel) | **POST** /v1/world/venue-bookings/{id}/cancel | Cancel a hall rental: the whole rent back until 7 days before the first day, nothing after.
 [**createWorldWorkAssignmentRateEmployer**](WorldApi.md#createWorldWorkAssignmentRateEmployer) | **POST** /v1/world/work/assignments/{id}/rate-employer | Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 [**createWorldWorkPostingApply**](WorldApi.md#createWorldWorkPostingApply) | **POST** /v1/world/work/postings/{id}/apply | Apply for a job.
@@ -213,8 +216,10 @@ Method | HTTP request | Description
 [**getWorldSpaceCanHost**](WorldApi.md#getWorldSpaceCanHost) | **GET** /v1/world/spaces/can-host | Whether you may open a Space: sellers only, at most two active.
 [**getWorldStaffPosting**](WorldApi.md#getWorldStaffPosting) | **GET** /v1/world/staff/postings/{id} | One of your postings, with its shifts.
 [**getWorldStaffReputation**](WorldApi.md#getWorldStaffReputation) | **GET** /v1/world/staff/reputation | Your employer reputation, rated by the people who worked your public jobs.
+[**getWorldStand**](WorldApi.md#getWorldStand) | **GET** /v1/world/stands/{kind}/{id} | The stands of one of your places: kind plot (the showroom standing on it; none &#x3D; no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+[**getWorldStandShop**](WorldApi.md#getWorldStandShop) | **GET** /v1/world/stands/shop | The stands of your shop (its primary showroom&#39;s visible fixtures, in order): index (what a drop&#39;s world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
 [**getWorldStreetFund**](WorldApi.md#getWorldStreetFund) | **GET** /v1/world/streets/{slug}/fund | A street&#39;s fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.
-[**getWorldStreetOwned**](WorldApi.md#getWorldStreetOwned) | **GET** /v1/world/streets/owned/{id} | A street you own: tenants, applications, upkeep, look, fund.
+[**getWorldStreetOwned**](WorldApi.md#getWorldStreetOwned) | **GET** /v1/world/streets/owned/{id} | A street your store owns: tenants, applications, upkeep, look, fund, and the owning &#x60;store&#x60;.
 [**getWorldStreetTrespassBarrier**](WorldApi.md#getWorldStreetTrespassBarrier) | **GET** /v1/world/streets/{slug}/trespass-barriers | Plot numbers on the street you are trespassed from.
 [**getWorldTrialLeaderboard**](WorldApi.md#getWorldTrialLeaderboard) | **GET** /v1/world/trials/{course}/leaderboard | A Time Trials course&#39;s boards, as the board beside it in the Commons shows them: data.course, week, weekly (this week&#39;s ten fastest: rank, name, short, named, ms, at) and allTime (the ten fastest ever, each person once). A name shows only for somebody who chose to be seen by name in the world; everyone else is \&quot;A player\&quot;. 404 for an unknown course; course 1 is commons-loop.
 [**getWorldTrialMine**](WorldApi.md#getWorldTrialMine) | **GET** /v1/world/trials/mine | Your Hoverboard Time Trials bests: data.week (its Monday, YYYY-MM-DD, UTC) and courses, each with course (id, name, parMs, rings, lengthM), week (your best lap this week in ms, your place on the weekly board, laps finished, and the split at each ring) or null, and allTime (your best ever in ms, your place on the all-time board, when) or null. Laps are timed by Crossly from where it saw you ride in the world; nothing here writes one.
@@ -338,7 +343,7 @@ Method | HTTP request | Description
 [**updateWorldSpaceHolderGate**](WorldApi.md#updateWorldSpaceHolderGate) | **PUT** /v1/world/spaces/{slug}/holder-gate | Make your Space holders-only: only holders of an NFT collection join it (others can look in). Send null to open it again. Returns &#x60;{ gate }&#x60;.
 [**updateWorldStaffPosting**](WorldApi.md#updateWorldStaffPosting) | **PUT** /v1/world/staff/postings/{id} | Replace a posting; its future unstaffed shifts are re-made.
 [**updateWorldStallBookingBooth**](WorldApi.md#updateWorldStallBookingBooth) | **PUT** /v1/world/stalls/bookings/{id}/booth | Dress the booth of a stall you booked (decor you hold).
-[**updateWorldStreetOwnedTheme**](WorldApi.md#updateWorldStreetOwnedTheme) | **PUT** /v1/world/streets/owned/{id}/theme | Set your street&#39;s theme.
+[**updateWorldStreetOwnedTheme**](WorldApi.md#updateWorldStreetOwnedTheme) | **PUT** /v1/world/streets/owned/{id}/theme | Set your store&#39;s street theme.
 
 
 <a name="createGamePackBreak"></a>
@@ -386,7 +391,7 @@ Configure PersonalAccessToken:
 
 <a name="createGamePackBreakPick"></a>
 # **createGamePackBreakPick**
-> CreateGamePackBreakPickResponse createGamePackBreakPick(id)
+> CreateGamePackBreakPickResponse createGamePackBreakPick(id, createGamePackBreakPickRequest)
 
 Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.
 
@@ -398,8 +403,9 @@ Pick the pull you think is worth the most: every lowest open ask is revealed, an
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createGamePackBreakPickRequest : CreateGamePackBreakPickRequest =  // CreateGamePackBreakPickRequest | 
 try {
-    val result : CreateGamePackBreakPickResponse = apiInstance.createGamePackBreakPick(id)
+    val result : CreateGamePackBreakPickResponse = apiInstance.createGamePackBreakPick(id, createGamePackBreakPickRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createGamePackBreakPick")
@@ -415,6 +421,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createGamePackBreakPickRequest** | **CreateGamePackBreakPickRequest**|  | [optional]
 
 ### Return type
 
@@ -428,12 +435,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createShowroom"></a>
 # **createShowroom**
-> CreateShowroomResponse createShowroom(storefrontId)
+> CreateShowroomResponse createShowroom(createShowroomRequest, storefrontId)
 
 Add a showroom. The first is included; an extra one has a monthly fee and is added in the dashboard (402 world_payment_failed here).
 
@@ -444,9 +451,10 @@ Add a showroom. The first is included; an extra one has a monthly fee and is add
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createShowroomRequest : CreateShowroomRequest =  // CreateShowroomRequest | 
 val storefrontId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Which store (else X-Storefront-Id, else your default store).
 try {
-    val result : CreateShowroomResponse = apiInstance.createShowroom(storefrontId)
+    val result : CreateShowroomResponse = apiInstance.createShowroom(createShowroomRequest, storefrontId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createShowroom")
@@ -461,6 +469,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **createShowroomRequest** | **CreateShowroomRequest**|  |
  **storefrontId** | **java.util.UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -475,12 +484,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createShowroomPlacement"></a>
 # **createShowroomPlacement**
-> CreateShowroomPlacementResponse createShowroomPlacement(id, storefrontId)
+> CreateShowroomPlacementResponse createShowroomPlacement(id, createShowroomPlacementRequest, storefrontId)
 
 Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).
 
@@ -492,9 +501,10 @@ Stand a showroom on a plot your store owns or rents (403 when it does not; 409 w
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createShowroomPlacementRequest : CreateShowroomPlacementRequest =  // CreateShowroomPlacementRequest | 
 val storefrontId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Which store (else X-Storefront-Id, else your default store).
 try {
-    val result : CreateShowroomPlacementResponse = apiInstance.createShowroomPlacement(id, storefrontId)
+    val result : CreateShowroomPlacementResponse = apiInstance.createShowroomPlacement(id, createShowroomPlacementRequest, storefrontId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createShowroomPlacement")
@@ -510,6 +520,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createShowroomPlacementRequest** | **CreateShowroomPlacementRequest**|  |
  **storefrontId** | **java.util.UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -524,12 +535,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSpatialInviteAccept"></a>
 # **createSpatialInviteAccept**
-> CreateSpatialInviteAcceptResponse createSpatialInviteAccept()
+> CreateSpatialInviteAcceptResponse createSpatialInviteAccept(createOrderPackScanRequest)
 
 Redeem an invite code (dashes optional); returns the room it opens.
 
@@ -540,8 +551,9 @@ Redeem an invite code (dashes optional); returns the room it opens.
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createOrderPackScanRequest : CreateOrderPackScanRequest =  // CreateOrderPackScanRequest | 
 try {
-    val result : CreateSpatialInviteAcceptResponse = apiInstance.createSpatialInviteAccept()
+    val result : CreateSpatialInviteAcceptResponse = apiInstance.createSpatialInviteAccept(createOrderPackScanRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createSpatialInviteAccept")
@@ -553,7 +565,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderPackScanRequest** | **CreateOrderPackScanRequest**|  |
 
 ### Return type
 
@@ -567,7 +582,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSpatialPropertyLeaseWithdraw"></a>
@@ -666,7 +681,7 @@ Configure PersonalAccessToken:
 
 <a name="createSpatialSceneGrant"></a>
 # **createSpatialSceneGrant**
-> CreateSpatialSceneGrantResponse createSpatialSceneGrant(id)
+> CreateSpatialSceneGrantResponse createSpatialSceneGrant(id, createSpatialSceneGrantRequest)
 
 Let a specific user into one of your rooms (visitor or staff), no code needed.
 
@@ -678,8 +693,9 @@ Let a specific user into one of your rooms (visitor or staff), no code needed.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createSpatialSceneGrantRequest : CreateSpatialSceneGrantRequest =  // CreateSpatialSceneGrantRequest | 
 try {
-    val result : CreateSpatialSceneGrantResponse = apiInstance.createSpatialSceneGrant(id)
+    val result : CreateSpatialSceneGrantResponse = apiInstance.createSpatialSceneGrant(id, createSpatialSceneGrantRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createSpatialSceneGrant")
@@ -695,6 +711,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createSpatialSceneGrantRequest** | **CreateSpatialSceneGrantRequest**|  |
 
 ### Return type
 
@@ -708,12 +725,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSpatialSceneInvite"></a>
 # **createSpatialSceneInvite**
-> CreateSpatialSceneInviteResponse createSpatialSceneInvite(id)
+> CreateSpatialSceneInviteResponse createSpatialSceneInvite(id, createSpatialSceneInviteRequest)
 
 Mint an invite code to one of your rooms (visitor or staff, optional expiry in hours). The code is in this response only: just its hash is stored.
 
@@ -725,8 +742,9 @@ Mint an invite code to one of your rooms (visitor or staff, optional expiry in h
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createSpatialSceneInviteRequest : CreateSpatialSceneInviteRequest =  // CreateSpatialSceneInviteRequest | 
 try {
-    val result : CreateSpatialSceneInviteResponse = apiInstance.createSpatialSceneInvite(id)
+    val result : CreateSpatialSceneInviteResponse = apiInstance.createSpatialSceneInvite(id, createSpatialSceneInviteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createSpatialSceneInvite")
@@ -742,6 +760,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createSpatialSceneInviteRequest** | **CreateSpatialSceneInviteRequest**|  | [optional]
 
 ### Return type
 
@@ -755,12 +774,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSpatialSceneNode"></a>
 # **createSpatialSceneNode**
-> CreateSpatialSceneNodeResponse createSpatialSceneNode(id)
+> CreateSpatialSceneNodeResponse createSpatialSceneNode(id, createSpatialSceneNodeRequest)
 
 Add a unit (rack, shelf, bin) to one of your warehouse rooms.
 
@@ -772,8 +791,9 @@ Add a unit (rack, shelf, bin) to one of your warehouse rooms.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createSpatialSceneNodeRequest : CreateSpatialSceneNodeRequest =  // CreateSpatialSceneNodeRequest | 
 try {
-    val result : CreateSpatialSceneNodeResponse = apiInstance.createSpatialSceneNode(id)
+    val result : CreateSpatialSceneNodeResponse = apiInstance.createSpatialSceneNode(id, createSpatialSceneNodeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createSpatialSceneNode")
@@ -789,6 +809,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createSpatialSceneNodeRequest** | **CreateSpatialSceneNodeRequest**|  |
 
 ### Return type
 
@@ -802,7 +823,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSpatialScenePlace"></a>
@@ -903,7 +924,7 @@ Configure PersonalAccessToken:
 
 <a name="createSpatialSceneShopPlace"></a>
 # **createSpatialSceneShopPlace**
-> CreateSpatialSceneShopPlaceResponse createSpatialSceneShopPlace(id)
+> CreateSpatialSceneShopPlaceResponse createSpatialSceneShopPlace(id, createSpatialSceneShopPlaceRequest)
 
 Place an inventory item in a section and display of your shop room.
 
@@ -915,8 +936,9 @@ Place an inventory item in a section and display of your shop room.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createSpatialSceneShopPlaceRequest : CreateSpatialSceneShopPlaceRequest =  // CreateSpatialSceneShopPlaceRequest | 
 try {
-    val result : CreateSpatialSceneShopPlaceResponse = apiInstance.createSpatialSceneShopPlace(id)
+    val result : CreateSpatialSceneShopPlaceResponse = apiInstance.createSpatialSceneShopPlace(id, createSpatialSceneShopPlaceRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createSpatialSceneShopPlace")
@@ -932,6 +954,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createSpatialSceneShopPlaceRequest** | **CreateSpatialSceneShopPlaceRequest**|  |
 
 ### Return type
 
@@ -945,7 +968,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSpatialSceneUnpin"></a>
@@ -1046,7 +1069,7 @@ Configure PersonalAccessToken:
 
 <a name="createSpatialSceneWarehouseStock"></a>
 # **createSpatialSceneWarehouseStock**
-> CreateSpatialScenePlaceResponse createSpatialSceneWarehouseStock(id)
+> CreateSpatialScenePlaceResponse createSpatialSceneWarehouseStock(id, createSpatialSceneWarehouseStockRequest)
 
 Put an inventory item (or unit) on a rack in one of your warehouse rooms.
 
@@ -1058,8 +1081,9 @@ Put an inventory item (or unit) on a rack in one of your warehouse rooms.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createSpatialSceneWarehouseStockRequest : CreateSpatialSceneWarehouseStockRequest =  // CreateSpatialSceneWarehouseStockRequest | 
 try {
-    val result : CreateSpatialScenePlaceResponse = apiInstance.createSpatialSceneWarehouseStock(id)
+    val result : CreateSpatialScenePlaceResponse = apiInstance.createSpatialSceneWarehouseStock(id, createSpatialSceneWarehouseStockRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createSpatialSceneWarehouseStock")
@@ -1075,10 +1099,152 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createSpatialSceneWarehouseStockRequest** | **CreateSpatialSceneWarehouseStockRequest**|  |
 
 ### Return type
 
 **CreateSpatialScenePlaceResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createSpatialStreetAdmissionAccept"></a>
+# **createSpatialStreetAdmissionAccept**
+> SpatialStreetAdmissionResponse createSpatialStreetAdmissionAccept(id)
+
+Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorldApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : SpatialStreetAdmissionResponse = apiInstance.createSpatialStreetAdmissionAccept(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorldApi#createSpatialStreetAdmissionAccept")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorldApi#createSpatialStreetAdmissionAccept")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="createSpatialStreetAdmissionDecline"></a>
+# **createSpatialStreetAdmissionDecline**
+> SpatialStreetAdmissionResponse createSpatialStreetAdmissionDecline(id)
+
+Decline a street admission: an application to a street your store owns, or an invitation to your store shop.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorldApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : SpatialStreetAdmissionResponse = apiInstance.createSpatialStreetAdmissionDecline(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorldApi#createSpatialStreetAdmissionDecline")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorldApi#createSpatialStreetAdmissionDecline")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="createSpatialStreetAdmissionWithdraw"></a>
+# **createSpatialStreetAdmissionWithdraw**
+> SpatialStreetAdmissionResponse createSpatialStreetAdmissionWithdraw(id)
+
+Take back a street admission your store sent: its shop application, or an invitation from its street.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorldApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : SpatialStreetAdmissionResponse = apiInstance.createSpatialStreetAdmissionWithdraw(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorldApi#createSpatialStreetAdmissionWithdraw")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorldApi#createSpatialStreetAdmissionWithdraw")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**SpatialStreetAdmissionResponse**
 
 ### Authorization
 
@@ -1140,7 +1306,7 @@ Configure PersonalAccessToken:
 
 <a name="createSpatialStreetInvite"></a>
 # **createSpatialStreetInvite**
-> CreateSpatialStreetApplyResponse createSpatialStreetInvite(slug)
+> CreateSpatialStreetApplyResponse createSpatialStreetInvite(slug, createSpatialStreetInviteRequest)
 
 Invite a shop (by its slug) to open on a street you own.
 
@@ -1152,8 +1318,9 @@ Invite a shop (by its slug) to open on a street you own.
 
 val apiInstance = WorldApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val createSpatialStreetInviteRequest : CreateSpatialStreetInviteRequest =  // CreateSpatialStreetInviteRequest | 
 try {
-    val result : CreateSpatialStreetApplyResponse = apiInstance.createSpatialStreetInvite(slug)
+    val result : CreateSpatialStreetApplyResponse = apiInstance.createSpatialStreetInvite(slug, createSpatialStreetInviteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createSpatialStreetInvite")
@@ -1169,6 +1336,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **createSpatialStreetInviteRequest** | **CreateSpatialStreetInviteRequest**|  |
 
 ### Return type
 
@@ -1182,12 +1350,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldAttendantTestChat"></a>
 # **createWorldAttendantTestChat**
-> CreateWorldAttendantTestChatResponse createWorldAttendantTestChat()
+> CreateWorldAttendantTestChatResponse createWorldAttendantTestChat(createWorldAttendantTestChatRequest)
 
 One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).
 
@@ -1198,8 +1366,9 @@ One test answer from your AI attendant, on your own AI key (409 ai_key_required 
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldAttendantTestChatRequest : CreateWorldAttendantTestChatRequest =  // CreateWorldAttendantTestChatRequest | 
 try {
-    val result : CreateWorldAttendantTestChatResponse = apiInstance.createWorldAttendantTestChat()
+    val result : CreateWorldAttendantTestChatResponse = apiInstance.createWorldAttendantTestChat(createWorldAttendantTestChatRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldAttendantTestChat")
@@ -1211,7 +1380,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldAttendantTestChatRequest** | **CreateWorldAttendantTestChatRequest**|  |
 
 ### Return type
 
@@ -1225,7 +1397,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldAvatarEquip"></a>
@@ -1324,7 +1496,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldAvatarWearable"></a>
 # **createWorldAvatarWearable**
-> CreateWorldAvatarWearableResponse createWorldAvatarWearable()
+> CreateWorldAvatarWearableResponse createWorldAvatarWearable(createWorldAvatarWearableRequest)
 
 Author a wearable for a body slot (a mesh profile and params, an asking price in COSM base units as a string). A submission: inactive until an operator approves it.
 
@@ -1335,8 +1507,9 @@ Author a wearable for a body slot (a mesh profile and params, an asking price in
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldAvatarWearableRequest : CreateWorldAvatarWearableRequest =  // CreateWorldAvatarWearableRequest | 
 try {
-    val result : CreateWorldAvatarWearableResponse = apiInstance.createWorldAvatarWearable()
+    val result : CreateWorldAvatarWearableResponse = apiInstance.createWorldAvatarWearable(createWorldAvatarWearableRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldAvatarWearable")
@@ -1348,7 +1521,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldAvatarWearableRequest** | **CreateWorldAvatarWearableRequest**|  | [optional]
 
 ### Return type
 
@@ -1362,7 +1538,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldContest"></a>
@@ -1504,7 +1680,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldConvention"></a>
 # **createWorldConvention**
-> CreateWorldConventionResponse createWorldConvention()
+> CreateWorldConventionResponse createWorldConvention(createWorldConventionRequest)
 
 Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).
 
@@ -1515,8 +1691,9 @@ Host a convention in one of your rooms: title, dates, tables and how sellers get
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldConventionRequest : CreateWorldConventionRequest =  // CreateWorldConventionRequest | 
 try {
-    val result : CreateWorldConventionResponse = apiInstance.createWorldConvention()
+    val result : CreateWorldConventionResponse = apiInstance.createWorldConvention(createWorldConventionRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldConvention")
@@ -1528,7 +1705,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldConventionRequest** | **CreateWorldConventionRequest**|  | [optional]
 
 ### Return type
 
@@ -1542,12 +1722,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldConventionAccept"></a>
 # **createWorldConventionAccept**
-> CreateWorldConventionAcceptResponse createWorldConventionAccept(id)
+> CreateWorldConventionAcceptResponse createWorldConventionAccept(id, createWorldConventionAcceptRequest)
 
 Accept: your own invitation (no body), or, as host, an application (username).
 
@@ -1559,8 +1739,9 @@ Accept: your own invitation (no body), or, as host, an application (username).
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldConventionAcceptRequest : CreateWorldConventionAcceptRequest =  // CreateWorldConventionAcceptRequest | 
 try {
-    val result : CreateWorldConventionAcceptResponse = apiInstance.createWorldConventionAccept(id)
+    val result : CreateWorldConventionAcceptResponse = apiInstance.createWorldConventionAccept(id, createWorldConventionAcceptRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldConventionAccept")
@@ -1576,6 +1757,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldConventionAcceptRequest** | **CreateWorldConventionAcceptRequest**|  | [optional]
 
 ### Return type
 
@@ -1589,7 +1771,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldConventionApply"></a>
@@ -1641,7 +1823,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldConventionBoothApply"></a>
 # **createWorldConventionBoothApply**
-> CreateWorldConventionBoothApplyResponse createWorldConventionBoothApply(id)
+> CreateWorldConventionBoothApplyResponse createWorldConventionBoothApply(id, createWorldConventionBoothApplyRequest)
 
 Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.
 
@@ -1653,8 +1835,9 @@ Apply for a booth tier (or book it at once in open mode): { tierId, note?, categ
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldConventionBoothApplyRequest : CreateWorldConventionBoothApplyRequest =  // CreateWorldConventionBoothApplyRequest | 
 try {
-    val result : CreateWorldConventionBoothApplyResponse = apiInstance.createWorldConventionBoothApply(id)
+    val result : CreateWorldConventionBoothApplyResponse = apiInstance.createWorldConventionBoothApply(id, createWorldConventionBoothApplyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldConventionBoothApply")
@@ -1670,6 +1853,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldConventionBoothApplyRequest** | **CreateWorldConventionBoothApplyRequest**|  | [optional]
 
 ### Return type
 
@@ -1683,12 +1867,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldConventionBoothFee"></a>
 # **createWorldConventionBoothFee**
-> CreateWorldConventionBoothFeeResponse createWorldConventionBoothFee(id)
+> CreateWorldConventionBoothFeeResponse createWorldConventionBoothFee(id, createWorldConventionBoothFeeRequest)
 
 Pay your booth fee to the organiser on a Worlds rail: { rail: \&quot;cash\&quot; | \&quot;cbx\&quot; }. Once per booth. Full-access token and Idempotency-Key required.
 
@@ -1700,8 +1884,9 @@ Pay your booth fee to the organiser on a Worlds rail: { rail: \&quot;cash\&quot;
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldConventionBoothFeeRequest : CreateWorldConventionBoothFeeRequest =  // CreateWorldConventionBoothFeeRequest | 
 try {
-    val result : CreateWorldConventionBoothFeeResponse = apiInstance.createWorldConventionBoothFee(id)
+    val result : CreateWorldConventionBoothFeeResponse = apiInstance.createWorldConventionBoothFee(id, createWorldConventionBoothFeeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldConventionBoothFee")
@@ -1717,6 +1902,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldConventionBoothFeeRequest** | **CreateWorldConventionBoothFeeRequest**|  | [optional]
 
 ### Return type
 
@@ -1730,12 +1916,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldConventionCheckIn"></a>
 # **createWorldConventionCheckIn**
-> CreateWorldConventionCheckInResponse createWorldConventionCheckIn(id)
+> CreateWorldConventionCheckInResponse createWorldConventionCheckIn(id, createWorldConventionCheckInRequest)
 
 Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.
 
@@ -1747,8 +1933,9 @@ Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldConventionCheckInRequest : CreateWorldConventionCheckInRequest =  // CreateWorldConventionCheckInRequest | 
 try {
-    val result : CreateWorldConventionCheckInResponse = apiInstance.createWorldConventionCheckIn(id)
+    val result : CreateWorldConventionCheckInResponse = apiInstance.createWorldConventionCheckIn(id, createWorldConventionCheckInRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldConventionCheckIn")
@@ -1764,6 +1951,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldConventionCheckInRequest** | **CreateWorldConventionCheckInRequest**|  | [optional]
 
 ### Return type
 
@@ -1777,12 +1965,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldConventionFull"></a>
 # **createWorldConventionFull**
-> GetWorldConventionManageResponse createWorldConventionFull()
+> GetWorldConventionManageResponse createWorldConventionFull(createWorldConventionFullRequest)
 
 Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.
 
@@ -1793,8 +1981,9 @@ Create a convention in full: venue + days (rented and paid now on the rail), hou
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldConventionFullRequest : CreateWorldConventionFullRequest =  // CreateWorldConventionFullRequest | 
 try {
-    val result : GetWorldConventionManageResponse = apiInstance.createWorldConventionFull()
+    val result : GetWorldConventionManageResponse = apiInstance.createWorldConventionFull(createWorldConventionFullRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldConventionFull")
@@ -1806,7 +1995,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldConventionFullRequest** | **CreateWorldConventionFullRequest**|  | [optional]
 
 ### Return type
 
@@ -1820,12 +2012,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldConventionInvite"></a>
 # **createWorldConventionInvite**
-> CreateWorldSpaceInviteResponse createWorldConventionInvite(id)
+> CreateWorldSpaceInviteResponse createWorldConventionInvite(id, createWorldConventionPaidRequest)
 
 Invite a seller (by shop handle) to a convention you host.
 
@@ -1837,8 +2029,9 @@ Invite a seller (by shop handle) to a convention you host.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldConventionPaidRequest : CreateWorldConventionPaidRequest =  // CreateWorldConventionPaidRequest | 
 try {
-    val result : CreateWorldSpaceInviteResponse = apiInstance.createWorldConventionInvite(id)
+    val result : CreateWorldSpaceInviteResponse = apiInstance.createWorldConventionInvite(id, createWorldConventionPaidRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldConventionInvite")
@@ -1854,6 +2047,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldConventionPaidRequest** | **CreateWorldConventionPaidRequest**|  | [optional]
 
 ### Return type
 
@@ -1867,12 +2061,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldConventionMessage"></a>
 # **createWorldConventionMessage**
-> CreateWorldConventionMessageResponse createWorldConventionMessage(id)
+> CreateWorldConventionMessageResponse createWorldConventionMessage(id, createWorldConventionMessageRequest)
 
 Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.
 
@@ -1884,8 +2078,9 @@ Send a convention message: { body, toUserId? }. The organiser writes to one sell
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldConventionMessageRequest : CreateWorldConventionMessageRequest =  // CreateWorldConventionMessageRequest | 
 try {
-    val result : CreateWorldConventionMessageResponse = apiInstance.createWorldConventionMessage(id)
+    val result : CreateWorldConventionMessageResponse = apiInstance.createWorldConventionMessage(id, createWorldConventionMessageRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldConventionMessage")
@@ -1901,6 +2096,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldConventionMessageRequest** | **CreateWorldConventionMessageRequest**|  | [optional]
 
 ### Return type
 
@@ -1914,12 +2110,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldConventionPaid"></a>
 # **createWorldConventionPaid**
-> UpdateGroupBuyResponse createWorldConventionPaid(id)
+> DeleteLiveClipResponse createWorldConventionPaid(id, createWorldConventionPaidRequest)
 
 As host, record that a seller (username) paid their table fee off-platform. Moves no money.
 
@@ -1931,8 +2127,9 @@ As host, record that a seller (username) paid their table fee off-platform. Move
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldConventionPaidRequest : CreateWorldConventionPaidRequest =  // CreateWorldConventionPaidRequest | 
 try {
-    val result : UpdateGroupBuyResponse = apiInstance.createWorldConventionPaid(id)
+    val result : DeleteLiveClipResponse = apiInstance.createWorldConventionPaid(id, createWorldConventionPaidRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldConventionPaid")
@@ -1948,10 +2145,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldConventionPaidRequest** | **CreateWorldConventionPaidRequest**|  | [optional]
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -1961,12 +2159,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldConventionSellerAssign"></a>
 # **createWorldConventionSellerAssign**
-> CreateWorldConventionSellerAssignResponse createWorldConventionSellerAssign(id)
+> CreateWorldConventionSellerAssignResponse createWorldConventionSellerAssign(id, createWorldConventionSellerAssignRequest)
 
 Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.
 
@@ -1978,8 +2176,9 @@ Move an accepted seller to another booth of their tier (swaps with whoever is th
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldConventionSellerAssignRequest : CreateWorldConventionSellerAssignRequest =  // CreateWorldConventionSellerAssignRequest | 
 try {
-    val result : CreateWorldConventionSellerAssignResponse = apiInstance.createWorldConventionSellerAssign(id)
+    val result : CreateWorldConventionSellerAssignResponse = apiInstance.createWorldConventionSellerAssign(id, createWorldConventionSellerAssignRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldConventionSellerAssign")
@@ -1995,6 +2194,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldConventionSellerAssignRequest** | **CreateWorldConventionSellerAssignRequest**|  | [optional]
 
 ### Return type
 
@@ -2008,12 +2208,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldConventionSellerDecide"></a>
 # **createWorldConventionSellerDecide**
-> CreateWorldConventionBoothApplyResponse createWorldConventionSellerDecide(id)
+> CreateWorldConventionBoothApplyResponse createWorldConventionSellerDecide(id, createWorldConventionSellerDecideRequest)
 
 Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.
 
@@ -2025,8 +2225,9 @@ Approve (terms frozen, a booth assigned) or decline an application: { exhibitorI
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldConventionSellerDecideRequest : CreateWorldConventionSellerDecideRequest =  // CreateWorldConventionSellerDecideRequest | 
 try {
-    val result : CreateWorldConventionBoothApplyResponse = apiInstance.createWorldConventionSellerDecide(id)
+    val result : CreateWorldConventionBoothApplyResponse = apiInstance.createWorldConventionSellerDecide(id, createWorldConventionSellerDecideRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldConventionSellerDecide")
@@ -2042,6 +2243,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldConventionSellerDecideRequest** | **CreateWorldConventionSellerDecideRequest**|  | [optional]
 
 ### Return type
 
@@ -2055,12 +2257,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldConventionWithdraw"></a>
 # **createWorldConventionWithdraw**
-> UpdateGroupBuyResponse createWorldConventionWithdraw(id)
+> DeleteLiveClipResponse createWorldConventionWithdraw(id, createWorldConventionWithdrawRequest)
 
 Withdraw your table or decline your invitation; as host, decline someone (username).
 
@@ -2072,8 +2274,9 @@ Withdraw your table or decline your invitation; as host, decline someone (userna
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldConventionWithdrawRequest : CreateWorldConventionWithdrawRequest =  // CreateWorldConventionWithdrawRequest | 
 try {
-    val result : UpdateGroupBuyResponse = apiInstance.createWorldConventionWithdraw(id)
+    val result : DeleteLiveClipResponse = apiInstance.createWorldConventionWithdraw(id, createWorldConventionWithdrawRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldConventionWithdraw")
@@ -2089,10 +2292,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldConventionWithdrawRequest** | **CreateWorldConventionWithdrawRequest**|  | [optional]
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -2102,7 +2306,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldCrew"></a>
@@ -2291,7 +2495,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldDecorDesign"></a>
 # **createWorldDecorDesign**
-> CreateWorldDecorDesignResponse createWorldDecorDesign()
+> CreateWorldDecorDesignResponse createWorldDecorDesign(createWorldDecorDesignRequest)
 
 Author a decor design (what it unlocks, a mesh profile and params, an asking price in COSM base units as a string). Inactive until an operator approves it.
 
@@ -2302,8 +2506,9 @@ Author a decor design (what it unlocks, a mesh profile and params, an asking pri
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldDecorDesignRequest : CreateWorldDecorDesignRequest =  // CreateWorldDecorDesignRequest | 
 try {
-    val result : CreateWorldDecorDesignResponse = apiInstance.createWorldDecorDesign()
+    val result : CreateWorldDecorDesignResponse = apiInstance.createWorldDecorDesign(createWorldDecorDesignRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldDecorDesign")
@@ -2315,7 +2520,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldDecorDesignRequest** | **CreateWorldDecorDesignRequest**|  | [optional]
 
 ### Return type
 
@@ -2329,7 +2537,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldDecorDesignSubmit"></a>
@@ -2381,7 +2589,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldDecorRetract"></a>
 # **createWorldDecorRetract**
-> CreateWorldDecorRetractResponse createWorldDecorRetract()
+> CreateWorldDecorRetractResponse createWorldDecorRetract(createWorldDecorRetractRequest)
 
 Take a placed decor piece back into your inventory; answers the inventory after.
 
@@ -2392,8 +2600,9 @@ Take a placed decor piece back into your inventory; answers the inventory after.
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldDecorRetractRequest : CreateWorldDecorRetractRequest =  // CreateWorldDecorRetractRequest | 
 try {
-    val result : CreateWorldDecorRetractResponse = apiInstance.createWorldDecorRetract()
+    val result : CreateWorldDecorRetractResponse = apiInstance.createWorldDecorRetract(createWorldDecorRetractRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldDecorRetract")
@@ -2405,7 +2614,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldDecorRetractRequest** | **CreateWorldDecorRetractRequest**|  | [optional]
 
 ### Return type
 
@@ -2419,7 +2631,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldDm"></a>
@@ -2569,7 +2781,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldGamePackage"></a>
 # **createWorldGamePackage**
-> CreateWorldGamePackageResponse createWorldGamePackage()
+> CreateWorldGamePackageResponse createWorldGamePackage(createWorldGamePackageRequest)
 
 Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.
 
@@ -2580,8 +2792,9 @@ Submit a game package version for review: files as { path, base64 } (game.json, 
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldGamePackageRequest : CreateWorldGamePackageRequest =  // CreateWorldGamePackageRequest | 
 try {
-    val result : CreateWorldGamePackageResponse = apiInstance.createWorldGamePackage()
+    val result : CreateWorldGamePackageResponse = apiInstance.createWorldGamePackage(createWorldGamePackageRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldGamePackage")
@@ -2593,7 +2806,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldGamePackageRequest** | **CreateWorldGamePackageRequest**|  | [optional]
 
 ### Return type
 
@@ -2607,12 +2823,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldGamePackageCheck"></a>
 # **createWorldGamePackageCheck**
-> CreateWorldGamePackageCheckResponse createWorldGamePackageCheck()
+> CreateWorldGamePackageCheckResponse createWorldGamePackageCheck(createTcgCreatorGameRequest)
 
 Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.
 
@@ -2623,8 +2839,9 @@ Validate a game package exactly as a submission is checked (the shared intake re
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createTcgCreatorGameRequest : CreateTcgCreatorGameRequest =  // CreateTcgCreatorGameRequest | 
 try {
-    val result : CreateWorldGamePackageCheckResponse = apiInstance.createWorldGamePackageCheck()
+    val result : CreateWorldGamePackageCheckResponse = apiInstance.createWorldGamePackageCheck(createTcgCreatorGameRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldGamePackageCheck")
@@ -2636,7 +2853,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createTcgCreatorGameRequest** | **CreateTcgCreatorGameRequest**|  | [optional]
 
 ### Return type
 
@@ -2650,12 +2870,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldGamePackagePublish"></a>
 # **createWorldGamePackagePublish**
-> CreateWorldGamePackagePublishResponse createWorldGamePackagePublish(id)
+> CreateWorldGamePackagePublishResponse createWorldGamePackagePublish(id, createWorldGamePackagePublishRequest)
 
 Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.
 
@@ -2667,8 +2887,9 @@ Make an approved version the one every placed copy runs (rollback or roll-forwar
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldGamePackagePublishRequest : CreateWorldGamePackagePublishRequest =  // CreateWorldGamePackagePublishRequest | 
 try {
-    val result : CreateWorldGamePackagePublishResponse = apiInstance.createWorldGamePackagePublish(id)
+    val result : CreateWorldGamePackagePublishResponse = apiInstance.createWorldGamePackagePublish(id, createWorldGamePackagePublishRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldGamePackagePublish")
@@ -2684,6 +2905,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldGamePackagePublishRequest** | **CreateWorldGamePackagePublishRequest**|  | [optional]
 
 ### Return type
 
@@ -2697,7 +2919,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldGamePackageRestore"></a>
@@ -2845,7 +3067,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldGameRating"></a>
 # **createWorldGameRating**
-> CreateWorldGameRatingResponse createWorldGameRating(id)
+> CreateWorldGameRatingResponse createWorldGameRating(id, createWorldGameRatingRequest)
 
 Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.
 
@@ -2857,8 +3079,9 @@ Rate a game you played, 1 to 5 stars (rating again replaces it). Only players th
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldGameRatingRequest : CreateWorldGameRatingRequest =  // CreateWorldGameRatingRequest | 
 try {
-    val result : CreateWorldGameRatingResponse = apiInstance.createWorldGameRating(id)
+    val result : CreateWorldGameRatingResponse = apiInstance.createWorldGameRating(id, createWorldGameRatingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldGameRating")
@@ -2874,6 +3097,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldGameRatingRequest** | **CreateWorldGameRatingRequest**|  | [optional]
 
 ### Return type
 
@@ -2887,12 +3111,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldGameReport"></a>
 # **createWorldGameReport**
-> CreateWorldGameReportResponse createWorldGameReport(id)
+> CreateWorldGameReportResponse createWorldGameReport(id, createWorldGameReportRequest)
 
 Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.
 
@@ -2904,8 +3128,9 @@ Report a game: reason broken | unfair | offensive | scam | other, optional detai
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldGameReportRequest : CreateWorldGameReportRequest =  // CreateWorldGameReportRequest | 
 try {
-    val result : CreateWorldGameReportResponse = apiInstance.createWorldGameReport(id)
+    val result : CreateWorldGameReportResponse = apiInstance.createWorldGameReport(id, createWorldGameReportRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldGameReport")
@@ -2921,6 +3146,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldGameReportRequest** | **CreateWorldGameReportRequest**|  | [optional]
 
 ### Return type
 
@@ -2934,7 +3160,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldGameStoreCheckout"></a>
@@ -2988,7 +3214,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldGrailMatch"></a>
 # **createWorldGrailMatch**
-> CreateWorldGrailMatchResponse createWorldGrailMatch()
+> CreateWorldGrailMatchResponse createWorldGrailMatch(createWorldGrailMatchRequest)
 
 Grail glints: send the ids on show somewhere (listingIds -- listings.id, inventoryIds, skuIds -- catalogue market SKUs; up to 400 each) and get back data.listingIds / data.inventoryIds / data.skuIds: the ones that are things you already want -- an open bid, a watched or wishlisted listing (or one selling the same SKU), a market watch, or a card your deck is missing. Read-only.
 
@@ -2999,8 +3225,9 @@ Grail glints: send the ids on show somewhere (listingIds -- listings.id, invento
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldGrailMatchRequest : CreateWorldGrailMatchRequest =  // CreateWorldGrailMatchRequest | 
 try {
-    val result : CreateWorldGrailMatchResponse = apiInstance.createWorldGrailMatch()
+    val result : CreateWorldGrailMatchResponse = apiInstance.createWorldGrailMatch(createWorldGrailMatchRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldGrailMatch")
@@ -3012,7 +3239,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldGrailMatchRequest** | **CreateWorldGrailMatchRequest**|  | [optional]
 
 ### Return type
 
@@ -3026,12 +3256,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldHallLoan"></a>
 # **createWorldHallLoan**
-> CreateWorldHallLoanResponse createWorldHallLoan()
+> CreateWorldHallLoanResponse createWorldHallLoan(createWorldHallLoanRequest)
 
 Lend a piece from your vault to this week&#39;s Hall of Grails exhibition: { vaultItemId, credit: &#39;name&#39; | &#39;anonymous&#39; }. It shows under your plaque until the exhibition ends; it stays in your vault (still listable and withdrawable), and stops showing if it leaves.
 
@@ -3042,8 +3272,9 @@ Lend a piece from your vault to this week&#39;s Hall of Grails exhibition: { vau
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldHallLoanRequest : CreateWorldHallLoanRequest =  // CreateWorldHallLoanRequest | 
 try {
-    val result : CreateWorldHallLoanResponse = apiInstance.createWorldHallLoan()
+    val result : CreateWorldHallLoanResponse = apiInstance.createWorldHallLoan(createWorldHallLoanRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldHallLoan")
@@ -3055,7 +3286,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldHallLoanRequest** | **CreateWorldHallLoanRequest**|  | [optional]
 
 ### Return type
 
@@ -3069,12 +3303,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldHomeAsk"></a>
 # **createWorldHomeAsk**
-> CreateWorldHomeAskResponse createWorldHomeAsk(slug)
+> CreateWorldHomeAskResponse createWorldHomeAsk(slug, createWorldHomeAskRequest)
 
 Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).
 
@@ -3086,8 +3320,9 @@ Ask a home owner whether they would sell a piece you saw there (an item or a dec
 
 val apiInstance = WorldApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val createWorldHomeAskRequest : CreateWorldHomeAskRequest =  // CreateWorldHomeAskRequest | 
 try {
-    val result : CreateWorldHomeAskResponse = apiInstance.createWorldHomeAsk(slug)
+    val result : CreateWorldHomeAskResponse = apiInstance.createWorldHomeAsk(slug, createWorldHomeAskRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldHomeAsk")
@@ -3103,6 +3338,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **createWorldHomeAskRequest** | **CreateWorldHomeAskRequest**|  | [optional]
 
 ### Return type
 
@@ -3116,12 +3352,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldHomeGuestbook"></a>
 # **createWorldHomeGuestbook**
-> CreateWorldHomeGuestbookResponse createWorldHomeGuestbook(slug)
+> CreateWorldHomeGuestbookResponse createWorldHomeGuestbook(slug, bodyRequest)
 
 Sign a home guestbook (one short line).
 
@@ -3133,8 +3369,9 @@ Sign a home guestbook (one short line).
 
 val apiInstance = WorldApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val bodyRequest : BodyRequest =  // BodyRequest | 
 try {
-    val result : CreateWorldHomeGuestbookResponse = apiInstance.createWorldHomeGuestbook(slug)
+    val result : CreateWorldHomeGuestbookResponse = apiInstance.createWorldHomeGuestbook(slug, bodyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldHomeGuestbook")
@@ -3150,6 +3387,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **bodyRequest** | **BodyRequest**|  | [optional]
 
 ### Return type
 
@@ -3163,12 +3401,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldHomeGuestbookReport"></a>
 # **createWorldHomeGuestbookReport**
-> CreateWorldGameReportResponse createWorldHomeGuestbookReport(slug, id)
+> CreateWorldGameReportResponse createWorldHomeGuestbookReport(slug, id, createWorldHomeGuestbookReportRequest)
 
 Report a guestbook entry to moderation.
 
@@ -3181,8 +3419,9 @@ Report a guestbook entry to moderation.
 val apiInstance = WorldApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldHomeGuestbookReportRequest : CreateWorldHomeGuestbookReportRequest =  // CreateWorldHomeGuestbookReportRequest | 
 try {
-    val result : CreateWorldGameReportResponse = apiInstance.createWorldHomeGuestbookReport(slug, id)
+    val result : CreateWorldGameReportResponse = apiInstance.createWorldHomeGuestbookReport(slug, id, createWorldHomeGuestbookReportRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldHomeGuestbookReport")
@@ -3199,6 +3438,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
  **id** | **kotlin.String**|  |
+ **createWorldHomeGuestbookReportRequest** | **CreateWorldHomeGuestbookReportRequest**|  | [optional]
 
 ### Return type
 
@@ -3212,7 +3452,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldHuntStart"></a>
@@ -3260,7 +3500,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldInteractiveAsset"></a>
 # **createWorldInteractiveAsset**
-> CreateWorldInteractiveAssetResponse createWorldInteractiveAsset()
+> CreateWorldInteractiveAssetResponse createWorldInteractiveAsset(createWorldInteractiveAssetRequest)
 
 Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64; purpose product (your designs, the default) or game (Carnival Studio files such as badge icons). Answers its sha256 and the path to reference from MML.
 
@@ -3271,8 +3511,9 @@ Upload one asset: kind glb (4 MB), wav (4 MB) or png (1 MB), the file as base64;
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldInteractiveAssetRequest : CreateWorldInteractiveAssetRequest =  // CreateWorldInteractiveAssetRequest | 
 try {
-    val result : CreateWorldInteractiveAssetResponse = apiInstance.createWorldInteractiveAsset()
+    val result : CreateWorldInteractiveAssetResponse = apiInstance.createWorldInteractiveAsset(createWorldInteractiveAssetRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldInteractiveAsset")
@@ -3284,7 +3525,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveAssetRequest** | **CreateWorldInteractiveAssetRequest**|  | [optional]
 
 ### Return type
 
@@ -3298,12 +3542,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldInteractiveDesign"></a>
 # **createWorldInteractiveDesign**
-> GetWorldInteractiveDesignResponse createWorldInteractiveDesign()
+> GetWorldInteractiveDesignResponse createWorldInteractiveDesign(createWorldInteractiveDesignRequest)
 
 Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
 
@@ -3314,8 +3558,9 @@ Create an interactive design: name, footprint (s, m, l or f), optional tint and 
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldInteractiveDesignRequest : CreateWorldInteractiveDesignRequest =  // CreateWorldInteractiveDesignRequest | 
 try {
-    val result : GetWorldInteractiveDesignResponse = apiInstance.createWorldInteractiveDesign()
+    val result : GetWorldInteractiveDesignResponse = apiInstance.createWorldInteractiveDesign(createWorldInteractiveDesignRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldInteractiveDesign")
@@ -3327,7 +3572,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveDesignRequest** | **CreateWorldInteractiveDesignRequest**|  | [optional]
 
 ### Return type
 
@@ -3341,7 +3589,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldInteractiveDesignCheck"></a>
@@ -3487,7 +3735,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldInteractiveReset"></a>
 # **createWorldInteractiveReset**
-> CreateWorldInteractiveResetResponse createWorldInteractiveReset()
+> CreateWorldInteractiveResetResponse createWorldInteractiveReset(createWorldInteractiveResetRequest)
 
 Wipe the stored state of an interactive piece standing in a place you own (a home or your boutique).
 
@@ -3498,8 +3746,9 @@ Wipe the stored state of an interactive piece standing in a place you own (a hom
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldInteractiveResetRequest : CreateWorldInteractiveResetRequest =  // CreateWorldInteractiveResetRequest | 
 try {
-    val result : CreateWorldInteractiveResetResponse = apiInstance.createWorldInteractiveReset()
+    val result : CreateWorldInteractiveResetResponse = apiInstance.createWorldInteractiveReset(createWorldInteractiveResetRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldInteractiveReset")
@@ -3511,7 +3760,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldInteractiveResetRequest** | **CreateWorldInteractiveResetRequest**|  | [optional]
 
 ### Return type
 
@@ -3525,12 +3777,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldJobAppraisalAnswer"></a>
 # **createWorldJobAppraisalAnswer**
-> CreateWorldJobAppraisalAnswerResponse createWorldJobAppraisalAnswer(id)
+> CreateWorldJobAppraisalAnswerResponse createWorldJobAppraisalAnswer(id, createWorldJobAppraisalAnswerRequest)
 
 Answer a price check: your estimate of the item value in CENTS and an optional note. Moves no money; the asker may accept it.
 
@@ -3542,8 +3794,9 @@ Answer a price check: your estimate of the item value in CENTS and an optional n
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldJobAppraisalAnswerRequest : CreateWorldJobAppraisalAnswerRequest =  // CreateWorldJobAppraisalAnswerRequest | 
 try {
-    val result : CreateWorldJobAppraisalAnswerResponse = apiInstance.createWorldJobAppraisalAnswer(id)
+    val result : CreateWorldJobAppraisalAnswerResponse = apiInstance.createWorldJobAppraisalAnswer(id, createWorldJobAppraisalAnswerRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldJobAppraisalAnswer")
@@ -3559,6 +3812,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldJobAppraisalAnswerRequest** | **CreateWorldJobAppraisalAnswerRequest**|  |
 
 ### Return type
 
@@ -3572,7 +3826,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldJobShiftClaim"></a>
@@ -3671,7 +3925,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldMarketBuy"></a>
 # **createWorldMarketBuy**
-> CreateWorldMarketBuyResponse createWorldMarketBuy(kind, id)
+> CreateWorldMarketBuyResponse createWorldMarketBuy(kind, id, createWorldMarketBuyRequest)
 
 Buy a plot or a street.
 
@@ -3684,8 +3938,9 @@ Buy a plot or a street.
 val apiInstance = WorldApi()
 val kind : kotlin.String = kind_example // kotlin.String | 
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldMarketBuyRequest : CreateWorldMarketBuyRequest =  // CreateWorldMarketBuyRequest | 
 try {
-    val result : CreateWorldMarketBuyResponse = apiInstance.createWorldMarketBuy(kind, id)
+    val result : CreateWorldMarketBuyResponse = apiInstance.createWorldMarketBuy(kind, id, createWorldMarketBuyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldMarketBuy")
@@ -3702,6 +3957,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **kind** | **kotlin.String**|  |
  **id** | **kotlin.String**|  |
+ **createWorldMarketBuyRequest** | **CreateWorldMarketBuyRequest**|  | [optional]
 
 ### Return type
 
@@ -3715,12 +3971,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldMarketListing"></a>
 # **createWorldMarketListing**
-> CreateWorldMarketListingResponse createWorldMarketListing()
+> CreateWorldMarketListingResponse createWorldMarketListing(createWorldMarketListingRequest)
 
 List a plot for sale or rent, or a street for sale.
 
@@ -3731,8 +3987,9 @@ List a plot for sale or rent, or a street for sale.
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldMarketListingRequest : CreateWorldMarketListingRequest =  // CreateWorldMarketListingRequest | 
 try {
-    val result : CreateWorldMarketListingResponse = apiInstance.createWorldMarketListing()
+    val result : CreateWorldMarketListingResponse = apiInstance.createWorldMarketListing(createWorldMarketListingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldMarketListing")
@@ -3744,7 +4001,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldMarketListingRequest** | **CreateWorldMarketListingRequest**|  |
 
 ### Return type
 
@@ -3758,12 +4018,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldMarketPlotRent"></a>
 # **createWorldMarketPlotRent**
-> CreateWorldMarketPlotRentResponse createWorldMarketPlotRent(id)
+> CreateWorldMarketPlotRentResponse createWorldMarketPlotRent(id, createWorldMarketBuyRequest)
 
 Rent a plot offered for lease.
 
@@ -3775,8 +4035,9 @@ Rent a plot offered for lease.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldMarketBuyRequest : CreateWorldMarketBuyRequest =  // CreateWorldMarketBuyRequest | 
 try {
-    val result : CreateWorldMarketPlotRentResponse = apiInstance.createWorldMarketPlotRent(id)
+    val result : CreateWorldMarketPlotRentResponse = apiInstance.createWorldMarketPlotRent(id, createWorldMarketBuyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldMarketPlotRent")
@@ -3792,6 +4053,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldMarketBuyRequest** | **CreateWorldMarketBuyRequest**|  | [optional]
 
 ### Return type
 
@@ -3805,7 +4067,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldOutfit"></a>
@@ -3947,7 +4209,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldPartyChat"></a>
 # **createWorldPartyChat**
-> WorldResponse createWorldPartyChat(id)
+> WorldResponse createWorldPartyChat(id, createWorldPartyChatRequest)
 
 Say something in your party chat (up to 2000 characters).
 
@@ -3959,8 +4221,9 @@ Say something in your party chat (up to 2000 characters).
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldPartyChatRequest : CreateWorldPartyChatRequest =  // CreateWorldPartyChatRequest | 
 try {
-    val result : WorldResponse = apiInstance.createWorldPartyChat(id)
+    val result : WorldResponse = apiInstance.createWorldPartyChat(id, createWorldPartyChatRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldPartyChat")
@@ -3976,6 +4239,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldPartyChatRequest** | **CreateWorldPartyChatRequest**|  | [optional]
 
 ### Return type
 
@@ -3989,12 +4253,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldPartyInvite"></a>
 # **createWorldPartyInvite**
-> CreateWorldPartyInviteResponse createWorldPartyInvite(id)
+> CreateWorldPartyInviteResponse createWorldPartyInvite(id, userIdRequest)
 
 Invite a friend (userId) to your party.
 
@@ -4006,8 +4270,9 @@ Invite a friend (userId) to your party.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val userIdRequest : UserIdRequest =  // UserIdRequest | 
 try {
-    val result : CreateWorldPartyInviteResponse = apiInstance.createWorldPartyInvite(id)
+    val result : CreateWorldPartyInviteResponse = apiInstance.createWorldPartyInvite(id, userIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldPartyInvite")
@@ -4023,6 +4288,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **userIdRequest** | **UserIdRequest**|  | [optional]
 
 ### Return type
 
@@ -4036,7 +4302,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldPartyInviteAccept"></a>
@@ -4135,7 +4401,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldPartyKick"></a>
 # **createWorldPartyKick**
-> CreateWorldPartyKickResponse createWorldPartyKick(id)
+> CreateWorldPartyKickResponse createWorldPartyKick(id, userIdRequest)
 
 As leader, remove a member (userId).
 
@@ -4147,8 +4413,9 @@ As leader, remove a member (userId).
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val userIdRequest : UserIdRequest =  // UserIdRequest | 
 try {
-    val result : CreateWorldPartyKickResponse = apiInstance.createWorldPartyKick(id)
+    val result : CreateWorldPartyKickResponse = apiInstance.createWorldPartyKick(id, userIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldPartyKick")
@@ -4164,6 +4431,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **userIdRequest** | **UserIdRequest**|  | [optional]
 
 ### Return type
 
@@ -4177,12 +4445,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldPartyLeader"></a>
 # **createWorldPartyLeader**
-> CreateWorldPartyLeaderResponse createWorldPartyLeader(id)
+> CreateWorldPartyLeaderResponse createWorldPartyLeader(id, userIdRequest)
 
 As leader, pass the lead to a member (userId).
 
@@ -4194,8 +4462,9 @@ As leader, pass the lead to a member (userId).
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val userIdRequest : UserIdRequest =  // UserIdRequest | 
 try {
-    val result : CreateWorldPartyLeaderResponse = apiInstance.createWorldPartyLeader(id)
+    val result : CreateWorldPartyLeaderResponse = apiInstance.createWorldPartyLeader(id, userIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldPartyLeader")
@@ -4211,6 +4480,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **userIdRequest** | **UserIdRequest**|  | [optional]
 
 ### Return type
 
@@ -4224,7 +4494,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldPartyLeave"></a>
@@ -4276,7 +4546,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldPartyWishlist"></a>
 # **createWorldPartyWishlist**
-> CreateWorldPartyWishlistResponse createWorldPartyWishlist(id)
+> CreateWorldPartyWishlistResponse createWorldPartyWishlist(id, createWorldPartyWishlistRequest)
 
 Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.
 
@@ -4288,8 +4558,9 @@ Add a listing (listingId, or its shop slug) to the party wishlist; answers the w
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldPartyWishlistRequest : CreateWorldPartyWishlistRequest =  // CreateWorldPartyWishlistRequest | 
 try {
-    val result : CreateWorldPartyWishlistResponse = apiInstance.createWorldPartyWishlist(id)
+    val result : CreateWorldPartyWishlistResponse = apiInstance.createWorldPartyWishlist(id, createWorldPartyWishlistRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldPartyWishlist")
@@ -4305,6 +4576,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldPartyWishlistRequest** | **CreateWorldPartyWishlistRequest**|  | [optional]
 
 ### Return type
 
@@ -4318,7 +4590,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldPartyWishlistVote"></a>
@@ -4421,7 +4693,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldPropertyPlotPhotoUploadUrl"></a>
 # **createWorldPropertyPlotPhotoUploadUrl**
-> CreateWorldPropertyPlotPhotoUploadUrlResponse createWorldPropertyPlotPhotoUploadUrl(plotId)
+> CreateWorldPropertyPlotPhotoUploadUrlResponse createWorldPropertyPlotPhotoUploadUrl(plotId, createWorldPropertyPlotPhotoUploadUrlRequest)
 
 A presigned upload for a plot&#39;s photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.
 
@@ -4433,8 +4705,9 @@ A presigned upload for a plot&#39;s photo (WebP/PNG/JPEG, up to 4 MB): PUT the i
 
 val apiInstance = WorldApi()
 val plotId : kotlin.String = plotId_example // kotlin.String | 
+val createWorldPropertyPlotPhotoUploadUrlRequest : CreateWorldPropertyPlotPhotoUploadUrlRequest =  // CreateWorldPropertyPlotPhotoUploadUrlRequest | 
 try {
-    val result : CreateWorldPropertyPlotPhotoUploadUrlResponse = apiInstance.createWorldPropertyPlotPhotoUploadUrl(plotId)
+    val result : CreateWorldPropertyPlotPhotoUploadUrlResponse = apiInstance.createWorldPropertyPlotPhotoUploadUrl(plotId, createWorldPropertyPlotPhotoUploadUrlRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldPropertyPlotPhotoUploadUrl")
@@ -4450,6 +4723,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plotId** | **kotlin.String**|  |
+ **createWorldPropertyPlotPhotoUploadUrlRequest** | **CreateWorldPropertyPlotPhotoUploadUrlRequest**|  |
 
 ### Return type
 
@@ -4463,12 +4737,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldPropertyPlotShowroom"></a>
 # **createWorldPropertyPlotShowroom**
-> CreateWorldPropertyPlotShowroomResponse createWorldPropertyPlotShowroom(plotId)
+> CreateWorldPropertyPlotShowroomResponse createWorldPropertyPlotShowroom(plotId, createWorldPropertyPlotShowroomRequest)
 
 Stand one of your showrooms on a plot you own or rent.
 
@@ -4480,8 +4754,9 @@ Stand one of your showrooms on a plot you own or rent.
 
 val apiInstance = WorldApi()
 val plotId : kotlin.String = plotId_example // kotlin.String | 
+val createWorldPropertyPlotShowroomRequest : CreateWorldPropertyPlotShowroomRequest =  // CreateWorldPropertyPlotShowroomRequest | 
 try {
-    val result : CreateWorldPropertyPlotShowroomResponse = apiInstance.createWorldPropertyPlotShowroom(plotId)
+    val result : CreateWorldPropertyPlotShowroomResponse = apiInstance.createWorldPropertyPlotShowroom(plotId, createWorldPropertyPlotShowroomRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldPropertyPlotShowroom")
@@ -4497,6 +4772,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plotId** | **kotlin.String**|  |
+ **createWorldPropertyPlotShowroomRequest** | **CreateWorldPropertyPlotShowroomRequest**|  |
 
 ### Return type
 
@@ -4510,12 +4786,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldPropertyTrespassed"></a>
 # **createWorldPropertyTrespassed**
-> ListWorldPropertyTrespassedResponse createWorldPropertyTrespassed()
+> ListWorldPropertyTrespassedResponse createWorldPropertyTrespassed(createWorldPropertyTrespassedRequest)
 
 Ban someone owner-wide or from one showroom.
 
@@ -4526,8 +4802,9 @@ Ban someone owner-wide or from one showroom.
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldPropertyTrespassedRequest : CreateWorldPropertyTrespassedRequest =  // CreateWorldPropertyTrespassedRequest | 
 try {
-    val result : ListWorldPropertyTrespassedResponse = apiInstance.createWorldPropertyTrespassed()
+    val result : ListWorldPropertyTrespassedResponse = apiInstance.createWorldPropertyTrespassed(createWorldPropertyTrespassedRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldPropertyTrespassed")
@@ -4539,7 +4816,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldPropertyTrespassedRequest** | **CreateWorldPropertyTrespassedRequest**|  |
 
 ### Return type
 
@@ -4553,12 +4833,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldSpace"></a>
 # **createWorldSpace**
-> CreateWorldSpaceResponse createWorldSpace()
+> CreateWorldSpaceResponse createWorldSpace(createWorldSpaceRequest)
 
 Open a Space (sellers only, at most two): slug, name, venue, optional membership and about.
 
@@ -4569,8 +4849,9 @@ Open a Space (sellers only, at most two): slug, name, venue, optional membership
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldSpaceRequest : CreateWorldSpaceRequest =  // CreateWorldSpaceRequest | 
 try {
-    val result : CreateWorldSpaceResponse = apiInstance.createWorldSpace()
+    val result : CreateWorldSpaceResponse = apiInstance.createWorldSpace(createWorldSpaceRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldSpace")
@@ -4582,7 +4863,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldSpaceRequest** | **CreateWorldSpaceRequest**|  |
 
 ### Return type
 
@@ -4596,12 +4880,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldSpaceEvent"></a>
 # **createWorldSpaceEvent**
-> CreateWorldSpaceEventResponse createWorldSpaceEvent(slug)
+> CreateWorldSpaceEventResponse createWorldSpaceEvent(slug, createWorldSpaceEventRequest)
 
 As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
 
@@ -4613,8 +4897,9 @@ As host or co-host, put an event on: title, kind, optional about, ISO start and 
 
 val apiInstance = WorldApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val createWorldSpaceEventRequest : CreateWorldSpaceEventRequest =  // CreateWorldSpaceEventRequest | 
 try {
-    val result : CreateWorldSpaceEventResponse = apiInstance.createWorldSpaceEvent(slug)
+    val result : CreateWorldSpaceEventResponse = apiInstance.createWorldSpaceEvent(slug, createWorldSpaceEventRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldSpaceEvent")
@@ -4630,6 +4915,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **createWorldSpaceEventRequest** | **CreateWorldSpaceEventRequest**|  |
 
 ### Return type
 
@@ -4643,12 +4929,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldSpaceEventRsvp"></a>
 # **createWorldSpaceEventRsvp**
-> CreateWorldSpaceEventRsvpResponse createWorldSpaceEventRsvp(slug, id)
+> CreateWorldSpaceEventRsvpResponse createWorldSpaceEventRsvp(slug, id, createWorldSpaceEventRsvpRequest)
 
 Say whether you are going to an event.
 
@@ -4661,8 +4947,9 @@ Say whether you are going to an event.
 val apiInstance = WorldApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldSpaceEventRsvpRequest : CreateWorldSpaceEventRsvpRequest =  // CreateWorldSpaceEventRsvpRequest | 
 try {
-    val result : CreateWorldSpaceEventRsvpResponse = apiInstance.createWorldSpaceEventRsvp(slug, id)
+    val result : CreateWorldSpaceEventRsvpResponse = apiInstance.createWorldSpaceEventRsvp(slug, id, createWorldSpaceEventRsvpRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldSpaceEventRsvp")
@@ -4679,6 +4966,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
  **id** | **kotlin.String**|  |
+ **createWorldSpaceEventRsvpRequest** | **CreateWorldSpaceEventRsvpRequest**|  |
 
 ### Return type
 
@@ -4692,12 +4980,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldSpaceInvite"></a>
 # **createWorldSpaceInvite**
-> CreateWorldSpaceInviteResponse createWorldSpaceInvite(slug)
+> CreateWorldSpaceInviteResponse createWorldSpaceInvite(slug, userIdRequest)
 
 Invite somebody (userId) to a Space.
 
@@ -4709,8 +4997,9 @@ Invite somebody (userId) to a Space.
 
 val apiInstance = WorldApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val userIdRequest : UserIdRequest =  // UserIdRequest | 
 try {
-    val result : CreateWorldSpaceInviteResponse = apiInstance.createWorldSpaceInvite(slug)
+    val result : CreateWorldSpaceInviteResponse = apiInstance.createWorldSpaceInvite(slug, userIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldSpaceInvite")
@@ -4726,6 +5015,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **userIdRequest** | **UserIdRequest**|  |
 
 ### Return type
 
@@ -4739,7 +5029,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldSpaceJoin"></a>
@@ -4838,7 +5128,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldSpaceRequestByUserId"></a>
 # **createWorldSpaceRequestByUserId**
-> CreateWorldSpaceRequestByUserIdResponse createWorldSpaceRequestByUserId(slug, userId)
+> CreateWorldSpaceRequestByUserIdResponse createWorldSpaceRequestByUserId(slug, userId, createWorldSpaceRequestByUserIdRequest)
 
 As host or co-host, accept or turn down a request to join.
 
@@ -4851,8 +5141,9 @@ As host or co-host, accept or turn down a request to join.
 val apiInstance = WorldApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
 val userId : kotlin.String = userId_example // kotlin.String | 
+val createWorldSpaceRequestByUserIdRequest : CreateWorldSpaceRequestByUserIdRequest =  // CreateWorldSpaceRequestByUserIdRequest | 
 try {
-    val result : CreateWorldSpaceRequestByUserIdResponse = apiInstance.createWorldSpaceRequestByUserId(slug, userId)
+    val result : CreateWorldSpaceRequestByUserIdResponse = apiInstance.createWorldSpaceRequestByUserId(slug, userId, createWorldSpaceRequestByUserIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldSpaceRequestByUserId")
@@ -4869,6 +5160,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
  **userId** | **kotlin.String**|  |
+ **createWorldSpaceRequestByUserIdRequest** | **CreateWorldSpaceRequestByUserIdRequest**|  |
 
 ### Return type
 
@@ -4882,12 +5174,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldSpaceRole"></a>
 # **createWorldSpaceRole**
-> CreateWorldSpaceRoleResponse createWorldSpaceRole(slug)
+> CreateWorldSpaceRoleResponse createWorldSpaceRole(slug, createWorldSpaceRoleRequest)
 
 As host, make a member a co-host or back to a member.
 
@@ -4899,8 +5191,9 @@ As host, make a member a co-host or back to a member.
 
 val apiInstance = WorldApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val createWorldSpaceRoleRequest : CreateWorldSpaceRoleRequest =  // CreateWorldSpaceRoleRequest | 
 try {
-    val result : CreateWorldSpaceRoleResponse = apiInstance.createWorldSpaceRole(slug)
+    val result : CreateWorldSpaceRoleResponse = apiInstance.createWorldSpaceRole(slug, createWorldSpaceRoleRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldSpaceRole")
@@ -4916,6 +5209,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **createWorldSpaceRoleRequest** | **CreateWorldSpaceRoleRequest**|  |
 
 ### Return type
 
@@ -4929,12 +5223,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldStaffApplicationDecide"></a>
 # **createWorldStaffApplicationDecide**
-> CreateWorldStaffApplicationDecideResponse createWorldStaffApplicationDecide(id)
+> CreateWorldStaffApplicationDecideResponse createWorldStaffApplicationDecide(id, createWorldStaffApplicationDecideRequest)
 
 Accept or decline an application.
 
@@ -4946,8 +5240,9 @@ Accept or decline an application.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldStaffApplicationDecideRequest : CreateWorldStaffApplicationDecideRequest =  // CreateWorldStaffApplicationDecideRequest | 
 try {
-    val result : CreateWorldStaffApplicationDecideResponse = apiInstance.createWorldStaffApplicationDecide(id)
+    val result : CreateWorldStaffApplicationDecideResponse = apiInstance.createWorldStaffApplicationDecide(id, createWorldStaffApplicationDecideRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldStaffApplicationDecide")
@@ -4963,6 +5258,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldStaffApplicationDecideRequest** | **CreateWorldStaffApplicationDecideRequest**|  |
 
 ### Return type
 
@@ -4976,12 +5272,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldStaffAssignmentRateWorker"></a>
 # **createWorldStaffAssignmentRateWorker**
-> CreateWorldStaffAssignmentRateWorkerResponse createWorldStaffAssignmentRateWorker(id)
+> CreateWorldStaffAssignmentRateWorkerResponse createWorldStaffAssignmentRateWorker(id, createWorldStaffAssignmentRateWorkerRequest)
 
 Rate the worker of one of your seats.
 
@@ -4993,8 +5289,9 @@ Rate the worker of one of your seats.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldStaffAssignmentRateWorkerRequest : CreateWorldStaffAssignmentRateWorkerRequest =  // CreateWorldStaffAssignmentRateWorkerRequest | 
 try {
-    val result : CreateWorldStaffAssignmentRateWorkerResponse = apiInstance.createWorldStaffAssignmentRateWorker(id)
+    val result : CreateWorldStaffAssignmentRateWorkerResponse = apiInstance.createWorldStaffAssignmentRateWorker(id, createWorldStaffAssignmentRateWorkerRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldStaffAssignmentRateWorker")
@@ -5010,6 +5307,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldStaffAssignmentRateWorkerRequest** | **CreateWorldStaffAssignmentRateWorkerRequest**|  |
 
 ### Return type
 
@@ -5023,12 +5321,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldStaffPosting"></a>
 # **createWorldStaffPosting**
-> WorldStaffPostingResponse createWorldStaffPosting()
+> WorldStaffPostingResponse createWorldStaffPosting(createWorldStaffPostingRequest)
 
 Post a job: a showroom, stall or convention, pay, recurrence and rules.
 
@@ -5039,8 +5337,9 @@ Post a job: a showroom, stall or convention, pay, recurrence and rules.
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val createWorldStaffPostingRequest : CreateWorldStaffPostingRequest =  // CreateWorldStaffPostingRequest | 
 try {
-    val result : WorldStaffPostingResponse = apiInstance.createWorldStaffPosting()
+    val result : WorldStaffPostingResponse = apiInstance.createWorldStaffPosting(createWorldStaffPostingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldStaffPosting")
@@ -5052,7 +5351,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createWorldStaffPostingRequest** | **CreateWorldStaffPostingRequest**|  |
 
 ### Return type
 
@@ -5066,12 +5368,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldStaffPostingStatus"></a>
 # **createWorldStaffPostingStatus**
-> WorldStaffPostingResponse createWorldStaffPostingStatus(id)
+> WorldStaffPostingResponse createWorldStaffPostingStatus(id, createWorldStaffPostingStatusRequest)
 
 Open, pause or close a posting.
 
@@ -5083,8 +5385,9 @@ Open, pause or close a posting.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldStaffPostingStatusRequest : CreateWorldStaffPostingStatusRequest =  // CreateWorldStaffPostingStatusRequest | 
 try {
-    val result : WorldStaffPostingResponse = apiInstance.createWorldStaffPostingStatus(id)
+    val result : WorldStaffPostingResponse = apiInstance.createWorldStaffPostingStatus(id, createWorldStaffPostingStatusRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldStaffPostingStatus")
@@ -5100,6 +5403,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldStaffPostingStatusRequest** | **CreateWorldStaffPostingStatusRequest**|  |
 
 ### Return type
 
@@ -5113,14 +5417,14 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldStreetOwnedUpkeepPay"></a>
 # **createWorldStreetOwnedUpkeepPay**
-> CreateWorldStreetOwnedUpkeepPayResponse createWorldStreetOwnedUpkeepPay(id)
+> CreateWorldStreetOwnedUpkeepPayResponse createWorldStreetOwnedUpkeepPay(id, createWorldStreetOwnedUpkeepPayRequest)
 
-Pay your street&#39;s upkeep forward.
+Pay your store&#39;s street upkeep forward.
 
 ### Example
 ```kotlin
@@ -5130,8 +5434,9 @@ Pay your street&#39;s upkeep forward.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldStreetOwnedUpkeepPayRequest : CreateWorldStreetOwnedUpkeepPayRequest =  // CreateWorldStreetOwnedUpkeepPayRequest | 
 try {
-    val result : CreateWorldStreetOwnedUpkeepPayResponse = apiInstance.createWorldStreetOwnedUpkeepPay(id)
+    val result : CreateWorldStreetOwnedUpkeepPayResponse = apiInstance.createWorldStreetOwnedUpkeepPay(id, createWorldStreetOwnedUpkeepPayRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldStreetOwnedUpkeepPay")
@@ -5147,6 +5452,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldStreetOwnedUpkeepPayRequest** | **CreateWorldStreetOwnedUpkeepPayRequest**|  |
 
 ### Return type
 
@@ -5160,7 +5466,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldVenueBookingCancel"></a>
@@ -5212,7 +5518,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldWorkAssignmentRateEmployer"></a>
 # **createWorldWorkAssignmentRateEmployer**
-> CreateWorldStaffAssignmentRateWorkerResponse createWorldWorkAssignmentRateEmployer(id)
+> CreateWorldStaffAssignmentRateWorkerResponse createWorldWorkAssignmentRateEmployer(id, createWorldWorkAssignmentRateEmployerRequest)
 
 Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.
 
@@ -5224,8 +5530,9 @@ Rate the employer of a public-job shift you worked: paid on time, job as describ
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldWorkAssignmentRateEmployerRequest : CreateWorldWorkAssignmentRateEmployerRequest =  // CreateWorldWorkAssignmentRateEmployerRequest | 
 try {
-    val result : CreateWorldStaffAssignmentRateWorkerResponse = apiInstance.createWorldWorkAssignmentRateEmployer(id)
+    val result : CreateWorldStaffAssignmentRateWorkerResponse = apiInstance.createWorldWorkAssignmentRateEmployer(id, createWorldWorkAssignmentRateEmployerRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldWorkAssignmentRateEmployer")
@@ -5241,6 +5548,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldWorkAssignmentRateEmployerRequest** | **CreateWorldWorkAssignmentRateEmployerRequest**|  |
 
 ### Return type
 
@@ -5254,12 +5562,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createWorldWorkPostingApply"></a>
 # **createWorldWorkPostingApply**
-> CreateWorldWorkPostingApplyResponse createWorldWorkPostingApply(id)
+> CreateWorldWorkPostingApplyResponse createWorldWorkPostingApply(id, createVideoRequestDeclineRequest)
 
 Apply for a job.
 
@@ -5271,8 +5579,9 @@ Apply for a job.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createVideoRequestDeclineRequest : CreateVideoRequestDeclineRequest =  // CreateVideoRequestDeclineRequest | 
 try {
-    val result : CreateWorldWorkPostingApplyResponse = apiInstance.createWorldWorkPostingApply(id)
+    val result : CreateWorldWorkPostingApplyResponse = apiInstance.createWorldWorkPostingApply(id, createVideoRequestDeclineRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#createWorldWorkPostingApply")
@@ -5288,6 +5597,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createVideoRequestDeclineRequest** | **CreateVideoRequestDeclineRequest**|  | [optional]
 
 ### Return type
 
@@ -5301,7 +5611,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteShowroom"></a>
@@ -5455,7 +5765,7 @@ Configure PersonalAccessToken:
 
 <a name="deleteSpatialSceneNode"></a>
 # **deleteSpatialSceneNode**
-> DeleteSpatialSceneNodeResponse deleteSpatialSceneNode(id)
+> DeleteSpatialSceneNodeResponse deleteSpatialSceneNode(id, deleteSpatialSceneNodeRequest)
 
 Remove units (by id, up to 500) from one of your warehouse rooms.
 
@@ -5467,8 +5777,9 @@ Remove units (by id, up to 500) from one of your warehouse rooms.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val deleteSpatialSceneNodeRequest : DeleteSpatialSceneNodeRequest =  // DeleteSpatialSceneNodeRequest | 
 try {
-    val result : DeleteSpatialSceneNodeResponse = apiInstance.deleteSpatialSceneNode(id)
+    val result : DeleteSpatialSceneNodeResponse = apiInstance.deleteSpatialSceneNode(id, deleteSpatialSceneNodeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#deleteSpatialSceneNode")
@@ -5484,6 +5795,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **deleteSpatialSceneNodeRequest** | **DeleteSpatialSceneNodeRequest**|  |
 
 ### Return type
 
@@ -5497,12 +5809,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteSpatialSceneWarehouseStock"></a>
 # **deleteSpatialSceneWarehouseStock**
-> DeleteSpatialSceneGrantResponse deleteSpatialSceneWarehouseStock(id)
+> DeleteSpatialSceneGrantResponse deleteSpatialSceneWarehouseStock(id, deleteSpatialSceneWarehouseStockRequest)
 
 Take an inventory item (or unit) off its rack.
 
@@ -5514,8 +5826,9 @@ Take an inventory item (or unit) off its rack.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val deleteSpatialSceneWarehouseStockRequest : DeleteSpatialSceneWarehouseStockRequest =  // DeleteSpatialSceneWarehouseStockRequest | 
 try {
-    val result : DeleteSpatialSceneGrantResponse = apiInstance.deleteSpatialSceneWarehouseStock(id)
+    val result : DeleteSpatialSceneGrantResponse = apiInstance.deleteSpatialSceneWarehouseStock(id, deleteSpatialSceneWarehouseStockRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#deleteSpatialSceneWarehouseStock")
@@ -5531,6 +5844,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **deleteSpatialSceneWarehouseStockRequest** | **DeleteSpatialSceneWarehouseStockRequest**|  |
 
 ### Return type
 
@@ -5544,7 +5858,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteSpatialStreetRequest"></a>
@@ -5738,7 +6052,7 @@ Configure PersonalAccessToken:
 
 <a name="deleteWorldGamePackage"></a>
 # **deleteWorldGamePackage**
-> DeleteWorldGamePackageResponse deleteWorldGamePackage(id)
+> DeleteWorldGamePackageResponse deleteWorldGamePackage(id, deleteWorldExperienceRequest)
 
 Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
 
@@ -5750,8 +6064,9 @@ Delete a Classic game: unpublished, then a tombstone restorable for 30 days.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val deleteWorldExperienceRequest : DeleteWorldExperienceRequest =  // DeleteWorldExperienceRequest | 
 try {
-    val result : DeleteWorldGamePackageResponse = apiInstance.deleteWorldGamePackage(id)
+    val result : DeleteWorldGamePackageResponse = apiInstance.deleteWorldGamePackage(id, deleteWorldExperienceRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#deleteWorldGamePackage")
@@ -5767,6 +6082,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **deleteWorldExperienceRequest** | **DeleteWorldExperienceRequest**|  | [optional]
 
 ### Return type
 
@@ -5780,7 +6096,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteWorldHallLoan"></a>
@@ -6218,7 +6534,7 @@ Configure PersonalAccessToken:
 
 <a name="deleteWorldPropertyTrespassed"></a>
 # **deleteWorldPropertyTrespassed**
-> DeleteSpatialSceneGrantResponse deleteWorldPropertyTrespassed(userId)
+> DeleteSpatialSceneGrantResponse deleteWorldPropertyTrespassed(userId, place)
 
 Lift a ban.
 
@@ -6230,8 +6546,9 @@ Lift a ban.
 
 val apiInstance = WorldApi()
 val userId : kotlin.String = userId_example // kotlin.String | 
+val place : kotlin.String = place_example // kotlin.String | 
 try {
-    val result : DeleteSpatialSceneGrantResponse = apiInstance.deleteWorldPropertyTrespassed(userId)
+    val result : DeleteSpatialSceneGrantResponse = apiInstance.deleteWorldPropertyTrespassed(userId, place)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#deleteWorldPropertyTrespassed")
@@ -6247,6 +6564,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **userId** | **kotlin.String**|  |
+ **place** | **kotlin.String**|  |
 
 ### Return type
 
@@ -8423,7 +8741,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldGamePackageStat"></a>
 # **getWorldGamePackageStat**
-> GetWorldGamePackageStatResponse getWorldGamePackageStat(id)
+> GetWorldGamePackageStatResponse getWorldGamePackageStat(id, days)
 
 Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days&#x3D;1-90.
 
@@ -8435,8 +8753,9 @@ Play stats for one of your Classic games: 30-day totals, the daily series the la
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val days : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetWorldGamePackageStatResponse = apiInstance.getWorldGamePackageStat(id)
+    val result : GetWorldGamePackageStatResponse = apiInstance.getWorldGamePackageStat(id, days)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#getWorldGamePackageStat")
@@ -8452,6 +8771,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **days** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -8517,7 +8837,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldGameTemplate"></a>
 # **getWorldGameTemplate**
-> GetWorldGameTemplateResponse getWorldGameTemplate(kind)
+> GetWorldGameTemplateResponse getWorldGameTemplate(kind, id, name)
 
 A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id&#x3D;my-game&amp;name&#x3D;My Game.
 
@@ -8529,8 +8849,10 @@ A fresh game package from a template (table, arena, object; collection is an NFT
 
 val apiInstance = WorldApi()
 val kind : kotlin.String = kind_example // kotlin.String | 
+val id : kotlin.String = id_example // kotlin.String | 
+val name : kotlin.String = name_example // kotlin.String | 
 try {
-    val result : GetWorldGameTemplateResponse = apiInstance.getWorldGameTemplate(kind)
+    val result : GetWorldGameTemplateResponse = apiInstance.getWorldGameTemplate(kind, id, name)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#getWorldGameTemplate")
@@ -8546,6 +8868,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **kind** | **kotlin.String**|  |
+ **id** | **kotlin.String**|  | [optional]
+ **name** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -9969,6 +10293,104 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getWorldStand"></a>
+# **getWorldStand**
+> GetWorldStandResponse getWorldStand(kind, id, storefrontId)
+
+The stands of one of your places: kind plot (the showroom standing on it; none &#x3D; no stands) or showroom. Same fields as /api/v1/world/stands/shop.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorldApi()
+val kind : kotlin.String = kind_example // kotlin.String | 
+val id : kotlin.String = id_example // kotlin.String | 
+val storefrontId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Which store (else X-Storefront-Id, else your default store).
+try {
+    val result : GetWorldStandResponse = apiInstance.getWorldStand(kind, id, storefrontId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorldApi#getWorldStand")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorldApi#getWorldStand")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **kotlin.String**|  |
+ **id** | **kotlin.String**|  |
+ **storefrontId** | **java.util.UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
+
+### Return type
+
+**GetWorldStandResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getWorldStandShop"></a>
+# **getWorldStandShop**
+> GetWorldStandResponse getWorldStandShop(storefrontId)
+
+The stands of your shop (its primary showroom&#39;s visible fixtures, in order): index (what a drop&#39;s world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = WorldApi()
+val storefrontId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Which store (else X-Storefront-Id, else your default store).
+try {
+    val result : GetWorldStandResponse = apiInstance.getWorldStandShop(storefrontId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling WorldApi#getWorldStandShop")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling WorldApi#getWorldStandShop")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefrontId** | **java.util.UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
+
+### Return type
+
+**GetWorldStandResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getWorldStreetFund"></a>
 # **getWorldStreetFund**
 > GetWorldStreetFundResponse getWorldStreetFund(slug)
@@ -10020,7 +10442,7 @@ Configure PersonalAccessToken:
 # **getWorldStreetOwned**
 > GetWorldStreetOwnedResponse getWorldStreetOwned(id)
 
-A street you own: tenants, applications, upkeep, look, fund.
+A street your store owns: tenants, applications, upkeep, look, fund, and the owning &#x60;store&#x60;.
 
 ### Example
 ```kotlin
@@ -10202,7 +10624,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldVenueQuote"></a>
 # **getWorldVenueQuote**
-> GetWorldVenueQuoteResponse getWorldVenueQuote(id)
+> GetWorldVenueQuoteResponse getWorldVenueQuote(id, startsOn, endsOn)
 
 What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.
 
@@ -10214,8 +10636,10 @@ What a hall costs for those days (startsOn, endsOn), the full-refund date, and w
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val startsOn : kotlin.String = startsOn_example // kotlin.String | 
+val endsOn : kotlin.String = endsOn_example // kotlin.String | 
 try {
-    val result : GetWorldVenueQuoteResponse = apiInstance.getWorldVenueQuote(id)
+    val result : GetWorldVenueQuoteResponse = apiInstance.getWorldVenueQuote(id, startsOn, endsOn)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#getWorldVenueQuote")
@@ -10231,6 +10655,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **startsOn** | **kotlin.String**|  |
+ **endsOn** | **kotlin.String**|  |
 
 ### Return type
 
@@ -10464,7 +10890,7 @@ Configure PersonalAccessToken:
 
 <a name="listShowroomItemSearch"></a>
 # **listShowroomItemSearch**
-> ListShowroomItemSearchResponse listShowroomItemSearch(id, storefrontId)
+> ListShowroomItemSearchResponse listShowroomItemSearch(id, storefrontId, q, brand, category, condition, listed)
 
 Search this store&#39;s in-stock items (title, brand, SKU) to put on a fixture or in a window slot; each with listed / passport / multi_unit badges.
 
@@ -10477,8 +10903,13 @@ Search this store&#39;s in-stock items (title, brand, SKU) to put on a fixture o
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
 val storefrontId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Which store (else X-Storefront-Id, else your default store).
+val q : kotlin.String = q_example // kotlin.String | 
+val brand : kotlin.String = brand_example // kotlin.String | 
+val category : kotlin.String = category_example // kotlin.String | 
+val condition : kotlin.String = condition_example // kotlin.String | 
+val listed : kotlin.String = listed_example // kotlin.String | 
 try {
-    val result : ListShowroomItemSearchResponse = apiInstance.listShowroomItemSearch(id, storefrontId)
+    val result : ListShowroomItemSearchResponse = apiInstance.listShowroomItemSearch(id, storefrontId, q, brand, category, condition, listed)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#listShowroomItemSearch")
@@ -10495,6 +10926,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
  **storefrontId** | **java.util.UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
+ **q** | **kotlin.String**|  | [optional]
+ **brand** | **kotlin.String**|  | [optional]
+ **category** | **kotlin.String**|  | [optional]
+ **condition** | **kotlin.String**|  | [optional]
+ **listed** | **kotlin.String**|  | [optional] [enum: any, unlisted, listed]
 
 ### Return type
 
@@ -10650,7 +11086,7 @@ Configure PersonalAccessToken:
 
 <a name="listSpatialSceneWarehouseUnplaced"></a>
 # **listSpatialSceneWarehouseUnplaced**
-> ListSpatialSceneWarehouseUnplacedResponse listSpatialSceneWarehouseUnplaced(id)
+> ListSpatialSceneWarehouseUnplacedResponse listSpatialSceneWarehouseUnplaced(id, q, limit)
 
 Stock not yet on a shelf in a warehouse room you can arrange (q filters by title).
 
@@ -10662,8 +11098,10 @@ Stock not yet on a shelf in a warehouse room you can arrange (q filters by title
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val q : kotlin.String = q_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListSpatialSceneWarehouseUnplacedResponse = apiInstance.listSpatialSceneWarehouseUnplaced(id)
+    val result : ListSpatialSceneWarehouseUnplacedResponse = apiInstance.listSpatialSceneWarehouseUnplaced(id, q, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#listSpatialSceneWarehouseUnplaced")
@@ -10679,6 +11117,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **q** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -11188,7 +11628,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldConventionMessages"></a>
 # **listWorldConventionMessages**
-> ListWorldConventionMessagesResponse listWorldConventionMessages(id)
+> ListWorldConventionMessagesResponse listWorldConventionMessages(id, with)
 
 Convention messages you may read: the organiser all of them (?with&#x3D;&lt;userId&gt; for one seller), an exhibitor theirs and the broadcasts.
 
@@ -11200,8 +11640,9 @@ Convention messages you may read: the organiser all of them (?with&#x3D;&lt;user
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val with : kotlin.String = with_example // kotlin.String | 
 try {
-    val result : ListWorldConventionMessagesResponse = apiInstance.listWorldConventionMessages(id)
+    val result : ListWorldConventionMessagesResponse = apiInstance.listWorldConventionMessages(id, with)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#listWorldConventionMessages")
@@ -11217,6 +11658,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **with** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -11589,7 +12031,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldDecorMarket"></a>
 # **listWorldDecorMarket**
-> ListWorldDecorMarketResponse listWorldDecorMarket()
+> ListWorldDecorMarketResponse listWorldDecorMarket(pair)
 
 Decor copies other people are reselling (asks in COSM); optional pair filter. Read only: listing and buying stay on crossly.net.
 
@@ -11600,8 +12042,9 @@ Decor copies other people are reselling (asks in COSM); optional pair filter. Re
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val pair : kotlin.String = pair_example // kotlin.String | 
 try {
-    val result : ListWorldDecorMarketResponse = apiInstance.listWorldDecorMarket()
+    val result : ListWorldDecorMarketResponse = apiInstance.listWorldDecorMarket(pair)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#listWorldDecorMarket")
@@ -11613,7 +12056,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pair** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -12285,7 +12731,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldJobBoard"></a>
 # **listWorldJobBoard**
-> ListWorldJobBoardResponse listWorldJobBoard()
+> ListWorldJobBoardResponse listWorldJobBoard(role, rail, basis, place, minPayCents, minEmployerRep, after, before, q, sort, limit)
 
 The public Job Board, filterable.
 
@@ -12296,8 +12742,19 @@ The public Job Board, filterable.
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val role : kotlin.String = role_example // kotlin.String | 
+val rail : kotlin.String = rail_example // kotlin.String | 
+val basis : kotlin.String = basis_example // kotlin.String | 
+val place : kotlin.String = place_example // kotlin.String | 
+val minPayCents : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val minEmployerRep : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val after : kotlin.String = after_example // kotlin.String | 
+val before : kotlin.String = before_example // kotlin.String | 
+val q : kotlin.String = q_example // kotlin.String | 
+val sort : kotlin.String = sort_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWorldJobBoardResponse = apiInstance.listWorldJobBoard()
+    val result : ListWorldJobBoardResponse = apiInstance.listWorldJobBoard(role, rail, basis, place, minPayCents, minEmployerRep, after, before, q, sort, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#listWorldJobBoard")
@@ -12309,7 +12766,20 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **role** | **kotlin.String**|  | [optional] [enum: host, stock, floor, appraiser, greeter, cashier, stylist, security]
+ **rail** | **kotlin.String**|  | [optional] [enum: cash, cbx, bucks]
+ **basis** | **kotlin.String**|  | [optional] [enum: shift, hour, commission]
+ **place** | **kotlin.String**|  | [optional] [enum: showroom, convention, stall]
+ **minPayCents** | **java.math.BigDecimal**|  | [optional]
+ **minEmployerRep** | **java.math.BigDecimal**|  | [optional]
+ **after** | **kotlin.String**|  | [optional]
+ **before** | **kotlin.String**|  | [optional]
+ **q** | **kotlin.String**|  | [optional]
+ **sort** | **kotlin.String**|  | [optional] [enum: pay, soonest, employer]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -12371,7 +12841,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldMarket"></a>
 # **listWorldMarket**
-> ListWorldMarketResponse listWorldMarket()
+> ListWorldMarketResponse listWorldMarket(kind, mode, street, theme, minPrice, maxPrice, size, traffic, sort, offset, limit)
 
 Plots and streets for sale or rent in the Worlds Market.
 
@@ -12382,8 +12852,19 @@ Plots and streets for sale or rent in the Worlds Market.
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val kind : kotlin.String = kind_example // kotlin.String | 
+val mode : kotlin.String = mode_example // kotlin.String | 
+val street : kotlin.String = street_example // kotlin.String | 
+val theme : kotlin.String = theme_example // kotlin.String | 
+val minPrice : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val maxPrice : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val size : kotlin.String = size_example // kotlin.String | 
+val traffic : kotlin.String = traffic_example // kotlin.String | 
+val sort : kotlin.String = sort_example // kotlin.String | 
+val offset : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWorldMarketResponse = apiInstance.listWorldMarket()
+    val result : ListWorldMarketResponse = apiInstance.listWorldMarket(kind, mode, street, theme, minPrice, maxPrice, size, traffic, sort, offset, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#listWorldMarket")
@@ -12395,7 +12876,20 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **kotlin.String**|  | [optional] [enum: plot, street]
+ **mode** | **kotlin.String**|  | [optional] [enum: sale, rent]
+ **street** | **kotlin.String**|  | [optional]
+ **theme** | **kotlin.String**|  | [optional]
+ **minPrice** | **java.math.BigDecimal**|  | [optional]
+ **maxPrice** | **java.math.BigDecimal**|  | [optional]
+ **size** | **kotlin.String**|  | [optional] [enum: small, large, medium]
+ **traffic** | **kotlin.String**|  | [optional] [enum: busy, steady, quiet]
+ **sort** | **kotlin.String**|  | [optional] [enum: newest, price_asc, price_desc, traffic_desc]
+ **offset** | **java.math.BigDecimal**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -12833,7 +13327,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldPromoted"></a>
 # **listWorldPromoted**
-> ListWorldPromotedResponse listWorldPromoted()
+> ListWorldPromotedResponse listWorldPromoted(kind, limit)
 
 Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled \&quot;Promoted\&quot;), with the token to send when one is opened.
 
@@ -12844,8 +13338,10 @@ Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, 
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val kind : kotlin.String = kind_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListWorldPromotedResponse = apiInstance.listWorldPromoted()
+    val result : ListWorldPromotedResponse = apiInstance.listWorldPromoted(kind, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#listWorldPromoted")
@@ -12857,7 +13353,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **kotlin.String**|  | [optional] [enum: showroom, convention]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -13048,7 +13548,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldProvenance"></a>
 # **listWorldProvenance**
-> ListWorldProvenanceResponse listWorldProvenance()
+> ListWorldProvenanceResponse listWorldProvenance(listingIds)
 
 Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds&#x3D;a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. \&quot;Found at The Sneaker Vault, Oct 2026\&quot; }]. Yours only.
 
@@ -13059,8 +13559,9 @@ Provenance trails: where in Crossly World your purchases were found, newest firs
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val listingIds : kotlin.String = listingIds_example // kotlin.String | 
 try {
-    val result : ListWorldProvenanceResponse = apiInstance.listWorldProvenance()
+    val result : ListWorldProvenanceResponse = apiInstance.listWorldProvenance(listingIds)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#listWorldProvenance")
@@ -13072,7 +13573,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **listingIds** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -13267,7 +13771,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldSpaces"></a>
 # **listWorldSpaces**
-> ListWorldSpacesResponse listWorldSpaces()
+> ListWorldSpacesResponse listWorldSpaces(venue)
 
 The Spaces directory: seller-hosted clubs with a venue, members and events (optional venue filter).
 
@@ -13278,8 +13782,9 @@ The Spaces directory: seller-hosted clubs with a venue, members and events (opti
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val venue : kotlin.String = venue_example // kotlin.String | 
 try {
-    val result : ListWorldSpacesResponse = apiInstance.listWorldSpaces()
+    val result : ListWorldSpacesResponse = apiInstance.listWorldSpaces(venue)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#listWorldSpaces")
@@ -13291,7 +13796,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **venue** | **kotlin.String**|  | [optional] [enum: stage, gallery, card_club, sneaker_meet, vintage_market, clubhouse]
 
 ### Return type
 
@@ -13310,7 +13818,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldStaffApplicants"></a>
 # **listWorldStaffApplicants**
-> ListWorldStaffApplicantsResponse listWorldStaffApplicants()
+> ListWorldStaffApplicantsResponse listWorldStaffApplicants(postingId)
 
 Who applied to your postings, with their worker reputation.
 
@@ -13321,8 +13829,9 @@ Who applied to your postings, with their worker reputation.
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val postingId : kotlin.String = postingId_example // kotlin.String | 
 try {
-    val result : ListWorldStaffApplicantsResponse = apiInstance.listWorldStaffApplicants()
+    val result : ListWorldStaffApplicantsResponse = apiInstance.listWorldStaffApplicants(postingId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#listWorldStaffApplicants")
@@ -13334,7 +13843,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postingId** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -13697,7 +14209,7 @@ Configure PersonalAccessToken:
 
 <a name="listWorldVenues"></a>
 # **listWorldVenues**
-> ListWorldVenuesResponse listWorldVenues()
+> ListWorldVenuesResponse listWorldVenues(from, to)
 
 The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).
 
@@ -13708,8 +14220,10 @@ The Convention Center halls for rent: size, floor, booths, price per day, and th
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val from : kotlin.String = from_example // kotlin.String | 
+val to : kotlin.String = to_example // kotlin.String | 
 try {
-    val result : ListWorldVenuesResponse = apiInstance.listWorldVenues()
+    val result : ListWorldVenuesResponse = apiInstance.listWorldVenues(from, to)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#listWorldVenues")
@@ -13721,7 +14235,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **kotlin.String**|  | [optional]
+ **to** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -13740,7 +14258,7 @@ Configure PersonalAccessToken:
 
 <a name="updateShowroom"></a>
 # **updateShowroom**
-> UpdateShowroomResponse updateShowroom(storefrontId)
+> UpdateShowroomResponse updateShowroom(updateShowroomRequest, storefrontId)
 
 Replace the whole showroom layout (room, fixtures, placements, settings). Validated as a whole: every item must be this store&#39;s, every pin must fit its fixture, no two pins share a slot. Send If-Match (or expectedVersion) to refuse with 409 version_conflict if it changed meanwhile.
 
@@ -13751,9 +14269,10 @@ Replace the whole showroom layout (room, fixtures, placements, settings). Valida
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val updateShowroomRequest : UpdateShowroomRequest =  // UpdateShowroomRequest | 
 val storefrontId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Which store (else X-Storefront-Id, else your default store).
 try {
-    val result : UpdateShowroomResponse = apiInstance.updateShowroom(storefrontId)
+    val result : UpdateShowroomResponse = apiInstance.updateShowroom(updateShowroomRequest, storefrontId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateShowroom")
@@ -13768,6 +14287,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **updateShowroomRequest** | **UpdateShowroomRequest**|  |
  **storefrontId** | **java.util.UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -13782,12 +14302,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateShowroom2"></a>
 # **updateShowroom2**
-> UpdateShowroom2Response updateShowroom2(storefrontId)
+> UpdateShowroom2Response updateShowroom2(updateShowroom2Request, storefrontId)
 
 Apply showroom ops in order, all or nothing: place, move, remove, fill (from a category / tag / brand / collection / search, in price, age, value or title order), sort, clear, add_fixture, update_fixture, remove_fixture, set_room, set_settings. Idempotent; refusals name the op (details.opIndex) with codes slot_occupied, item_not_in_store, fixture_capacity, unknown_fixture, unknown_display, version_conflict.
 
@@ -13798,9 +14318,10 @@ Apply showroom ops in order, all or nothing: place, move, remove, fill (from a c
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val updateShowroom2Request : UpdateShowroom2Request =  // UpdateShowroom2Request | 
 val storefrontId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Which store (else X-Storefront-Id, else your default store).
 try {
-    val result : UpdateShowroom2Response = apiInstance.updateShowroom2(storefrontId)
+    val result : UpdateShowroom2Response = apiInstance.updateShowroom2(updateShowroom2Request, storefrontId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateShowroom2")
@@ -13815,6 +14336,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **updateShowroom2Request** | **UpdateShowroom2Request**|  |
  **storefrontId** | **java.util.UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -13829,12 +14351,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateShowroom3"></a>
 # **updateShowroom3**
-> UpdateShowroom2Response updateShowroom3(id, storefrontId)
+> UpdateShowroom2Response updateShowroom3(id, updateShowroom2Request, storefrontId)
 
 Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v1/showroom).
 
@@ -13846,9 +14368,10 @@ Apply ops to one showroom in order, all or nothing (the same ops as PATCH /api/v
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateShowroom2Request : UpdateShowroom2Request =  // UpdateShowroom2Request | 
 val storefrontId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Which store (else X-Storefront-Id, else your default store).
 try {
-    val result : UpdateShowroom2Response = apiInstance.updateShowroom3(id, storefrontId)
+    val result : UpdateShowroom2Response = apiInstance.updateShowroom3(id, updateShowroom2Request, storefrontId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateShowroom3")
@@ -13864,6 +14387,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateShowroom2Request** | **UpdateShowroom2Request**|  |
  **storefrontId** | **java.util.UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -13878,12 +14402,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateShowroomById"></a>
 # **updateShowroomById**
-> UpdateShowroomResponse updateShowroomById(id, storefrontId)
+> UpdateShowroomResponse updateShowroomById(id, updateShowroomRequest, storefrontId)
 
 Replace one showroom&#39;s whole layout. If-Match (or expectedVersion) refuses with 409 version_conflict on a concurrent edit.
 
@@ -13895,9 +14419,10 @@ Replace one showroom&#39;s whole layout. If-Match (or expectedVersion) refuses w
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateShowroomRequest : UpdateShowroomRequest =  // UpdateShowroomRequest | 
 val storefrontId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | Which store (else X-Storefront-Id, else your default store).
 try {
-    val result : UpdateShowroomResponse = apiInstance.updateShowroomById(id, storefrontId)
+    val result : UpdateShowroomResponse = apiInstance.updateShowroomById(id, updateShowroomRequest, storefrontId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateShowroomById")
@@ -13913,6 +14438,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateShowroomRequest** | **UpdateShowroomRequest**|  |
  **storefrontId** | **java.util.UUID**| Which store (else X-Storefront-Id, else your default store). | [optional]
 
 ### Return type
@@ -13927,7 +14453,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateSpatialSceneCosmetic"></a>
@@ -13979,7 +14505,7 @@ Configure PersonalAccessToken:
 
 <a name="updateSpatialSceneNode"></a>
 # **updateSpatialSceneNode**
-> UpdateSpatialSceneNodeResponse updateSpatialSceneNode(id, nodeId)
+> UpdateSpatialSceneNodeResponse updateSpatialSceneNode(id, nodeId, updateSpatialSceneNodeRequest)
 
 Move a rack in one of your warehouse rooms (position in metres).
 
@@ -13992,8 +14518,9 @@ Move a rack in one of your warehouse rooms (position in metres).
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
 val nodeId : kotlin.String = nodeId_example // kotlin.String | 
+val updateSpatialSceneNodeRequest : UpdateSpatialSceneNodeRequest =  // UpdateSpatialSceneNodeRequest | 
 try {
-    val result : UpdateSpatialSceneNodeResponse = apiInstance.updateSpatialSceneNode(id, nodeId)
+    val result : UpdateSpatialSceneNodeResponse = apiInstance.updateSpatialSceneNode(id, nodeId, updateSpatialSceneNodeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateSpatialSceneNode")
@@ -14010,6 +14537,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
  **nodeId** | **kotlin.String**|  |
+ **updateSpatialSceneNodeRequest** | **UpdateSpatialSceneNodeRequest**|  |
 
 ### Return type
 
@@ -14023,12 +14551,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateSpatialSceneSetting"></a>
 # **updateSpatialSceneSetting**
-> SpatialSceneResponse updateSpatialSceneSetting(id)
+> SpatialSceneResponse updateSpatialSceneSetting(id, updateSpatialSceneSettingRequest)
 
 How one of your rooms is laid out and lit: grouping and sort keys, theme, overlay and the arrival camera. Cosmetics and the shop layout have their own writers.
 
@@ -14040,8 +14568,9 @@ How one of your rooms is laid out and lit: grouping and sort keys, theme, overla
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateSpatialSceneSettingRequest : UpdateSpatialSceneSettingRequest =  // UpdateSpatialSceneSettingRequest | 
 try {
-    val result : SpatialSceneResponse = apiInstance.updateSpatialSceneSetting(id)
+    val result : SpatialSceneResponse = apiInstance.updateSpatialSceneSetting(id, updateSpatialSceneSettingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateSpatialSceneSetting")
@@ -14057,6 +14586,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateSpatialSceneSettingRequest** | **UpdateSpatialSceneSettingRequest**|  | [optional]
 
 ### Return type
 
@@ -14070,12 +14600,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateSpatialSceneShopLayout"></a>
 # **updateSpatialSceneShopLayout**
-> UpdateSpatialSceneShopLayoutResponse updateSpatialSceneShopLayout(id)
+> UpdateSpatialSceneShopLayoutResponse updateSpatialSceneShopLayout(id, updateSpatialSceneShopLayoutRequest)
 
 Save your shop room&#39;s sections and displays (validated server-side; the response is the stored layout).
 
@@ -14087,8 +14617,9 @@ Save your shop room&#39;s sections and displays (validated server-side; the resp
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateSpatialSceneShopLayoutRequest : UpdateSpatialSceneShopLayoutRequest =  // UpdateSpatialSceneShopLayoutRequest | 
 try {
-    val result : UpdateSpatialSceneShopLayoutResponse = apiInstance.updateSpatialSceneShopLayout(id)
+    val result : UpdateSpatialSceneShopLayoutResponse = apiInstance.updateSpatialSceneShopLayout(id, updateSpatialSceneShopLayoutRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateSpatialSceneShopLayout")
@@ -14104,6 +14635,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateSpatialSceneShopLayoutRequest** | **UpdateSpatialSceneShopLayoutRequest**|  |
 
 ### Return type
 
@@ -14117,12 +14649,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateSpatialSceneWindow"></a>
 # **updateSpatialSceneWindow**
-> UpdateSpatialSceneWindowResponse updateSpatialSceneWindow(id)
+> UpdateSpatialSceneWindowResponse updateSpatialSceneWindow(id, updateBrandDropListingRequest)
 
 Choose up to three of your live Crossly listings for the street window of your shop, in slot order. Picks that sell drop out and the newest fill in; an empty list goes back to newest first.
 
@@ -14134,8 +14666,9 @@ Choose up to three of your live Crossly listings for the street window of your s
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateBrandDropListingRequest : UpdateBrandDropListingRequest =  // UpdateBrandDropListingRequest | 
 try {
-    val result : UpdateSpatialSceneWindowResponse = apiInstance.updateSpatialSceneWindow(id)
+    val result : UpdateSpatialSceneWindowResponse = apiInstance.updateSpatialSceneWindow(id, updateBrandDropListingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateSpatialSceneWindow")
@@ -14151,6 +14684,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest**|  |
 
 ### Return type
 
@@ -14164,7 +14698,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateSpatialStreetDecor"></a>
@@ -14216,7 +14750,7 @@ Configure PersonalAccessToken:
 
 <a name="updateSpatialStreetOwned"></a>
 # **updateSpatialStreetOwned**
-> SpatialStreetResponse updateSpatialStreetOwned(id)
+> SpatialStreetResponse updateSpatialStreetOwned(id, updateSpatialStreetOwnedRequest)
 
 Who may open a shop on a street you own (open, apply or invite).
 
@@ -14228,8 +14762,9 @@ Who may open a shop on a street you own (open, apply or invite).
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateSpatialStreetOwnedRequest : UpdateSpatialStreetOwnedRequest =  // UpdateSpatialStreetOwnedRequest | 
 try {
-    val result : SpatialStreetResponse = apiInstance.updateSpatialStreetOwned(id)
+    val result : SpatialStreetResponse = apiInstance.updateSpatialStreetOwned(id, updateSpatialStreetOwnedRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateSpatialStreetOwned")
@@ -14245,6 +14780,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateSpatialStreetOwnedRequest** | **UpdateSpatialStreetOwnedRequest**|  |
 
 ### Return type
 
@@ -14258,12 +14794,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldAttendant"></a>
 # **updateWorldAttendant**
-> UpdateWorldAttendantResponse updateWorldAttendant()
+> UpdateWorldAttendantResponse updateWorldAttendant(updateWorldAttendantRequest)
 
 Create or replace your AI attendant (BYOK: switching it on needs your AI key).
 
@@ -14274,8 +14810,9 @@ Create or replace your AI attendant (BYOK: switching it on needs your AI key).
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val updateWorldAttendantRequest : UpdateWorldAttendantRequest =  // UpdateWorldAttendantRequest | 
 try {
-    val result : UpdateWorldAttendantResponse = apiInstance.updateWorldAttendant()
+    val result : UpdateWorldAttendantResponse = apiInstance.updateWorldAttendant(updateWorldAttendantRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldAttendant")
@@ -14287,7 +14824,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAttendantRequest** | **UpdateWorldAttendantRequest**|  |
 
 ### Return type
 
@@ -14301,12 +14841,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldAvatarIdentity"></a>
 # **updateWorldAvatarIdentity**
-> UpdateWorldAvatarIdentityResponse updateWorldAvatarIdentity()
+> UpdateWorldAvatarIdentityResponse updateWorldAvatarIdentity(updateWorldAvatarIdentityRequest)
 
 Choose named or anonymous. Rooms you are already in keep the old answer until you rejoin.
 
@@ -14317,8 +14857,9 @@ Choose named or anonymous. Rooms you are already in keep the old answer until yo
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val updateWorldAvatarIdentityRequest : UpdateWorldAvatarIdentityRequest =  // UpdateWorldAvatarIdentityRequest | 
 try {
-    val result : UpdateWorldAvatarIdentityResponse = apiInstance.updateWorldAvatarIdentity()
+    val result : UpdateWorldAvatarIdentityResponse = apiInstance.updateWorldAvatarIdentity(updateWorldAvatarIdentityRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldAvatarIdentity")
@@ -14330,7 +14871,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAvatarIdentityRequest** | **UpdateWorldAvatarIdentityRequest**|  | [optional]
 
 ### Return type
 
@@ -14344,12 +14888,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldAvatarLook"></a>
 # **updateWorldAvatarLook**
-> UpdateWorldAvatarLookResponse updateWorldAvatarLook()
+> UpdateWorldAvatarLookResponse updateWorldAvatarLook(updateWorldAvatarLookRequest)
 
 Save your world look to the account, so every device starts from it. look: null stays anonymous. appearance.outfit &#x3D; { top, outer, bottom, shoes, hat } picks the basic outfit (GET /v1/world/avatar/basics).
 
@@ -14360,8 +14904,9 @@ Save your world look to the account, so every device starts from it. look: null 
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val updateWorldAvatarLookRequest : UpdateWorldAvatarLookRequest =  // UpdateWorldAvatarLookRequest | 
 try {
-    val result : UpdateWorldAvatarLookResponse = apiInstance.updateWorldAvatarLook()
+    val result : UpdateWorldAvatarLookResponse = apiInstance.updateWorldAvatarLook(updateWorldAvatarLookRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldAvatarLook")
@@ -14373,7 +14918,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldAvatarLookRequest** | **UpdateWorldAvatarLookRequest**|  | [optional]
 
 ### Return type
 
@@ -14387,7 +14935,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldAvatarNftBadge"></a>
@@ -14435,7 +14983,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldCapabilityWear"></a>
 # **updateWorldCapabilityWear**
-> GetWorldCapabilityWearResponse updateWorldCapabilityWear()
+> GetWorldCapabilityWearResponse updateWorldCapabilityWear(updateWorldCapabilityWearRequest)
 
 Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.
 
@@ -14446,8 +14994,9 @@ Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or 
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val updateWorldCapabilityWearRequest : UpdateWorldCapabilityWearRequest =  // UpdateWorldCapabilityWearRequest | 
 try {
-    val result : GetWorldCapabilityWearResponse = apiInstance.updateWorldCapabilityWear()
+    val result : GetWorldCapabilityWearResponse = apiInstance.updateWorldCapabilityWear(updateWorldCapabilityWearRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldCapabilityWear")
@@ -14459,7 +15008,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldCapabilityWearRequest** | **UpdateWorldCapabilityWearRequest**|  | [optional]
 
 ### Return type
 
@@ -14473,7 +15025,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldCollectionCapability"></a>
@@ -14527,7 +15079,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldControl"></a>
 # **updateWorldControl**
-> GetWorldControlResponse updateWorldControl()
+> GetWorldControlResponse updateWorldControl(updateWorldControlRequest)
 
 Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.
 
@@ -14538,8 +15090,9 @@ Save your world controls settings to the account (any subset of prefs; out-of-ra
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val updateWorldControlRequest : UpdateWorldControlRequest =  // UpdateWorldControlRequest | 
 try {
-    val result : GetWorldControlResponse = apiInstance.updateWorldControl()
+    val result : GetWorldControlResponse = apiInstance.updateWorldControl(updateWorldControlRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldControl")
@@ -14551,7 +15104,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldControlRequest** | **UpdateWorldControlRequest**|  | [optional]
 
 ### Return type
 
@@ -14565,12 +15121,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldConventionHall"></a>
 # **updateWorldConventionHall**
-> UpdateWorldConventionHallResponse updateWorldConventionHall(id)
+> UpdateWorldConventionHallResponse updateWorldConventionHall(id, updateWorldConventionHallRequest)
 
 Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.
 
@@ -14582,8 +15138,9 @@ Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisl
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateWorldConventionHallRequest : UpdateWorldConventionHallRequest =  // UpdateWorldConventionHallRequest | 
 try {
-    val result : UpdateWorldConventionHallResponse = apiInstance.updateWorldConventionHall(id)
+    val result : UpdateWorldConventionHallResponse = apiInstance.updateWorldConventionHall(id, updateWorldConventionHallRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldConventionHall")
@@ -14599,6 +15156,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateWorldConventionHallRequest** | **UpdateWorldConventionHallRequest**|  | [optional]
 
 ### Return type
 
@@ -14612,12 +15170,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldConventionMyBooth"></a>
 # **updateWorldConventionMyBooth**
-> UpdateWorldConventionMyBoothResponse updateWorldConventionMyBooth(id)
+> UpdateWorldConventionMyBoothResponse updateWorldConventionMyBooth(id, updateBrandDropListingRequest)
 
 Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.
 
@@ -14629,8 +15187,9 @@ Pick what your booth shows: { listingIds } — any of your live listings, up to 
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateBrandDropListingRequest : UpdateBrandDropListingRequest =  // UpdateBrandDropListingRequest | 
 try {
-    val result : UpdateWorldConventionMyBoothResponse = apiInstance.updateWorldConventionMyBooth(id)
+    val result : UpdateWorldConventionMyBoothResponse = apiInstance.updateWorldConventionMyBooth(id, updateBrandDropListingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldConventionMyBooth")
@@ -14646,6 +15205,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateBrandDropListingRequest** | **UpdateBrandDropListingRequest**|  | [optional]
 
 ### Return type
 
@@ -14659,12 +15219,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldConventionStatus"></a>
 # **updateWorldConventionStatus**
-> UpdateWorldConventionStatusResponse updateWorldConventionStatus(id)
+> UpdateWorldConventionStatusResponse updateWorldConventionStatus(id, updateWorldConventionStatusRequest)
 
 Open, start, end or cancel a convention you host.
 
@@ -14676,8 +15236,9 @@ Open, start, end or cancel a convention you host.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateWorldConventionStatusRequest : UpdateWorldConventionStatusRequest =  // UpdateWorldConventionStatusRequest | 
 try {
-    val result : UpdateWorldConventionStatusResponse = apiInstance.updateWorldConventionStatus(id)
+    val result : UpdateWorldConventionStatusResponse = apiInstance.updateWorldConventionStatus(id, updateWorldConventionStatusRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldConventionStatus")
@@ -14693,6 +15254,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateWorldConventionStatusRequest** | **UpdateWorldConventionStatusRequest**|  | [optional]
 
 ### Return type
 
@@ -14706,12 +15268,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldCosmDesignChainAutoUnlock"></a>
 # **updateWorldCosmDesignChainAutoUnlock**
-> CreateCosmDesignerChainAutoUnlockResponse updateWorldCosmDesignChainAutoUnlock(id)
+> CreateCosmDesignerChainAutoUnlockResponse updateWorldCosmDesignChainAutoUnlock(id, enabledRequest)
 
 Opt one of your COSM designs in or out of the free chain unlock it earns when popular (on by default). Answers its popularity.
 
@@ -14723,8 +15285,9 @@ Opt one of your COSM designs in or out of the free chain unlock it earns when po
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val enabledRequest : EnabledRequest =  // EnabledRequest | 
 try {
-    val result : CreateCosmDesignerChainAutoUnlockResponse = apiInstance.updateWorldCosmDesignChainAutoUnlock(id)
+    val result : CreateCosmDesignerChainAutoUnlockResponse = apiInstance.updateWorldCosmDesignChainAutoUnlock(id, enabledRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldCosmDesignChainAutoUnlock")
@@ -14740,6 +15303,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **enabledRequest** | **EnabledRequest**|  | [optional]
 
 ### Return type
 
@@ -14753,7 +15317,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldEmoteWheel"></a>
@@ -14805,7 +15369,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldFitValueShare"></a>
 # **updateWorldFitValueShare**
-> UpdateWorldFitValueShareResponse updateWorldFitValueShare()
+> UpdateWorldFitValueShareResponse updateWorldFitValueShare(updateWorldFitValueShareRequest)
 
 Whether people in a room can see what your outfit is worth.
 
@@ -14816,8 +15380,9 @@ Whether people in a room can see what your outfit is worth.
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val updateWorldFitValueShareRequest : UpdateWorldFitValueShareRequest =  // UpdateWorldFitValueShareRequest | 
 try {
-    val result : UpdateWorldFitValueShareResponse = apiInstance.updateWorldFitValueShare()
+    val result : UpdateWorldFitValueShareResponse = apiInstance.updateWorldFitValueShare(updateWorldFitValueShareRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldFitValueShare")
@@ -14829,7 +15394,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldFitValueShareRequest** | **UpdateWorldFitValueShareRequest**|  | [optional]
 
 ### Return type
 
@@ -14843,12 +15411,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldHome"></a>
 # **updateWorldHome**
-> WorldHomeResponse updateWorldHome()
+> WorldHomeResponse updateWorldHome(updateWorldHomeRequest)
 
 Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
 
@@ -14859,8 +15427,9 @@ Your home: privacy (open, friends, private), theme, and wall, floor and mood dec
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val updateWorldHomeRequest : UpdateWorldHomeRequest =  // UpdateWorldHomeRequest | 
 try {
-    val result : WorldHomeResponse = apiInstance.updateWorldHome()
+    val result : WorldHomeResponse = apiInstance.updateWorldHome(updateWorldHomeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldHome")
@@ -14872,7 +15441,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldHomeRequest** | **UpdateWorldHomeRequest**|  | [optional]
 
 ### Return type
 
@@ -14886,7 +15458,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldHomeBuilder"></a>
@@ -14938,7 +15510,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldHomeLayout"></a>
 # **updateWorldHomeLayout**
-> WorldHomeResponse updateWorldHomeLayout()
+> WorldHomeResponse updateWorldHomeLayout(updateWorldHomeLayoutRequest)
 
 Arrange your home: the full layout (up to 200 pieces you own), validated server-side.
 
@@ -14949,8 +15521,9 @@ Arrange your home: the full layout (up to 200 pieces you own), validated server-
 //import net.crossly.models.*
 
 val apiInstance = WorldApi()
+val updateWorldHomeLayoutRequest : UpdateWorldHomeLayoutRequest =  // UpdateWorldHomeLayoutRequest | 
 try {
-    val result : WorldHomeResponse = apiInstance.updateWorldHomeLayout()
+    val result : WorldHomeResponse = apiInstance.updateWorldHomeLayout(updateWorldHomeLayoutRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldHomeLayout")
@@ -14962,7 +15535,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldHomeLayoutRequest** | **UpdateWorldHomeLayoutRequest**|  | [optional]
 
 ### Return type
 
@@ -14976,12 +15552,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldHomeLayoutBySlug"></a>
 # **updateWorldHomeLayoutBySlug**
-> WorldHomeResponse updateWorldHomeLayoutBySlug(slug)
+> WorldHomeResponse updateWorldHomeLayoutBySlug(slug, updateWorldHomeLayoutRequest)
 
 Rearrange a home you co-build (never adding the owner bought pieces).
 
@@ -14993,8 +15569,9 @@ Rearrange a home you co-build (never adding the owner bought pieces).
 
 val apiInstance = WorldApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val updateWorldHomeLayoutRequest : UpdateWorldHomeLayoutRequest =  // UpdateWorldHomeLayoutRequest | 
 try {
-    val result : WorldHomeResponse = apiInstance.updateWorldHomeLayoutBySlug(slug)
+    val result : WorldHomeResponse = apiInstance.updateWorldHomeLayoutBySlug(slug, updateWorldHomeLayoutRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldHomeLayoutBySlug")
@@ -15010,6 +15587,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **updateWorldHomeLayoutRequest** | **UpdateWorldHomeLayoutRequest**|  | [optional]
 
 ### Return type
 
@@ -15023,12 +15601,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldInteractiveDesignDraft"></a>
 # **updateWorldInteractiveDesignDraft**
-> UpdateWorldInteractiveDesignDraftResponse updateWorldInteractiveDesignDraft(id)
+> UpdateWorldInteractiveDesignDraftResponse updateWorldInteractiveDesignDraft(id, updateWorldInteractiveDesignDraftRequest)
 
 Save the draft MML source (up to 64 KB); the response carries its static check.
 
@@ -15040,8 +15618,9 @@ Save the draft MML source (up to 64 KB); the response carries its static check.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateWorldInteractiveDesignDraftRequest : UpdateWorldInteractiveDesignDraftRequest =  // UpdateWorldInteractiveDesignDraftRequest | 
 try {
-    val result : UpdateWorldInteractiveDesignDraftResponse = apiInstance.updateWorldInteractiveDesignDraft(id)
+    val result : UpdateWorldInteractiveDesignDraftResponse = apiInstance.updateWorldInteractiveDesignDraft(id, updateWorldInteractiveDesignDraftRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldInteractiveDesignDraft")
@@ -15057,6 +15636,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateWorldInteractiveDesignDraftRequest** | **UpdateWorldInteractiveDesignDraftRequest**|  | [optional]
 
 ### Return type
 
@@ -15070,12 +15650,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldListingHoldersOnly"></a>
 # **updateWorldListingHoldersOnly**
-> UpdateWorldListingHoldersOnlyResponse updateWorldListingHoldersOnly(id)
+> UpdateWorldListingHoldersOnlyResponse updateWorldListingHoldersOnly(id, enabledRequest)
 
 Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.
 
@@ -15087,8 +15667,9 @@ Reserve one of your listings for holders of a collection you declared a holders_
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val enabledRequest : EnabledRequest =  // EnabledRequest | 
 try {
-    val result : UpdateWorldListingHoldersOnlyResponse = apiInstance.updateWorldListingHoldersOnly(id)
+    val result : UpdateWorldListingHoldersOnlyResponse = apiInstance.updateWorldListingHoldersOnly(id, enabledRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldListingHoldersOnly")
@@ -15104,6 +15685,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **enabledRequest** | **EnabledRequest**|  | [optional]
 
 ### Return type
 
@@ -15117,7 +15699,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldOutfit"></a>
@@ -15218,7 +15800,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldPropertyPlotPhoto"></a>
 # **updateWorldPropertyPlotPhoto**
-> UpdateWorldPropertyPlotPhotoResponse updateWorldPropertyPlotPhoto(plotId)
+> UpdateWorldPropertyPlotPhotoResponse updateWorldPropertyPlotPhoto(plotId, updateWorldPropertyPlotPhotoRequest)
 
 Store a plot&#39;s photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot&#39;s current one) or an in-world capture.
 
@@ -15230,8 +15812,9 @@ Store a plot&#39;s photo: an image of its frontage you uploaded through POST ...
 
 val apiInstance = WorldApi()
 val plotId : kotlin.String = plotId_example // kotlin.String | 
+val updateWorldPropertyPlotPhotoRequest : UpdateWorldPropertyPlotPhotoRequest =  // UpdateWorldPropertyPlotPhotoRequest | 
 try {
-    val result : UpdateWorldPropertyPlotPhotoResponse = apiInstance.updateWorldPropertyPlotPhoto(plotId)
+    val result : UpdateWorldPropertyPlotPhotoResponse = apiInstance.updateWorldPropertyPlotPhoto(plotId, updateWorldPropertyPlotPhotoRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldPropertyPlotPhoto")
@@ -15247,6 +15830,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **plotId** | **kotlin.String**|  |
+ **updateWorldPropertyPlotPhotoRequest** | **UpdateWorldPropertyPlotPhotoRequest**|  |
 
 ### Return type
 
@@ -15260,12 +15844,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldPropertyRenting"></a>
 # **updateWorldPropertyRenting**
-> UpdateWorldPropertyRentingResponse updateWorldPropertyRenting(leaseId)
+> UpdateWorldPropertyRentingResponse updateWorldPropertyRenting(leaseId, updateWorldPropertyRentingRequest)
 
 Turn weekly autopay on or off (card leases).
 
@@ -15277,8 +15861,9 @@ Turn weekly autopay on or off (card leases).
 
 val apiInstance = WorldApi()
 val leaseId : kotlin.String = leaseId_example // kotlin.String | 
+val updateWorldPropertyRentingRequest : UpdateWorldPropertyRentingRequest =  // UpdateWorldPropertyRentingRequest | 
 try {
-    val result : UpdateWorldPropertyRentingResponse = apiInstance.updateWorldPropertyRenting(leaseId)
+    val result : UpdateWorldPropertyRentingResponse = apiInstance.updateWorldPropertyRenting(leaseId, updateWorldPropertyRentingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldPropertyRenting")
@@ -15294,6 +15879,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **leaseId** | **kotlin.String**|  |
+ **updateWorldPropertyRentingRequest** | **UpdateWorldPropertyRentingRequest**|  |
 
 ### Return type
 
@@ -15307,7 +15893,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldQuestPin"></a>
@@ -15406,7 +15992,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldSpace"></a>
 # **updateWorldSpace**
-> UpdateWorldSpaceResponse updateWorldSpace(slug)
+> UpdateWorldSpaceResponse updateWorldSpace(slug, updateWorldSpaceRequest)
 
 As host, change a Space name, about or membership.
 
@@ -15418,8 +16004,9 @@ As host, change a Space name, about or membership.
 
 val apiInstance = WorldApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val updateWorldSpaceRequest : UpdateWorldSpaceRequest =  // UpdateWorldSpaceRequest | 
 try {
-    val result : UpdateWorldSpaceResponse = apiInstance.updateWorldSpace(slug)
+    val result : UpdateWorldSpaceResponse = apiInstance.updateWorldSpace(slug, updateWorldSpaceRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldSpace")
@@ -15435,6 +16022,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **updateWorldSpaceRequest** | **UpdateWorldSpaceRequest**|  |
 
 ### Return type
 
@@ -15448,7 +16036,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldSpaceHolderGate"></a>
@@ -15500,7 +16088,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldStaffPosting"></a>
 # **updateWorldStaffPosting**
-> WorldStaffPostingResponse updateWorldStaffPosting(id)
+> WorldStaffPostingResponse updateWorldStaffPosting(id, createWorldStaffPostingRequest)
 
 Replace a posting; its future unstaffed shifts are re-made.
 
@@ -15512,8 +16100,9 @@ Replace a posting; its future unstaffed shifts are re-made.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createWorldStaffPostingRequest : CreateWorldStaffPostingRequest =  // CreateWorldStaffPostingRequest | 
 try {
-    val result : WorldStaffPostingResponse = apiInstance.updateWorldStaffPosting(id)
+    val result : WorldStaffPostingResponse = apiInstance.updateWorldStaffPosting(id, createWorldStaffPostingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldStaffPosting")
@@ -15529,6 +16118,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createWorldStaffPostingRequest** | **CreateWorldStaffPostingRequest**|  |
 
 ### Return type
 
@@ -15542,7 +16132,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldStallBookingBooth"></a>
@@ -15594,9 +16184,9 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldStreetOwnedTheme"></a>
 # **updateWorldStreetOwnedTheme**
-> UpdateWorldStreetOwnedThemeResponse updateWorldStreetOwnedTheme(id)
+> UpdateWorldStreetOwnedThemeResponse updateWorldStreetOwnedTheme(id, updateWorldStreetOwnedThemeRequest)
 
-Set your street&#39;s theme.
+Set your store&#39;s street theme.
 
 ### Example
 ```kotlin
@@ -15606,8 +16196,9 @@ Set your street&#39;s theme.
 
 val apiInstance = WorldApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateWorldStreetOwnedThemeRequest : UpdateWorldStreetOwnedThemeRequest =  // UpdateWorldStreetOwnedThemeRequest | 
 try {
-    val result : UpdateWorldStreetOwnedThemeResponse = apiInstance.updateWorldStreetOwnedTheme(id)
+    val result : UpdateWorldStreetOwnedThemeResponse = apiInstance.updateWorldStreetOwnedTheme(id, updateWorldStreetOwnedThemeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldApi#updateWorldStreetOwnedTheme")
@@ -15623,6 +16214,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateWorldStreetOwnedThemeRequest** | **UpdateWorldStreetOwnedThemeRequest**|  |
 
 ### Return type
 
@@ -15636,6 +16228,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

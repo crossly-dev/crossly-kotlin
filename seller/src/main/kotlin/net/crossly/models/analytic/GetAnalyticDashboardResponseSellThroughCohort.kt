@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,9 +20,9 @@
 
 package net.crossly.models.analytic
 
-import net.crossly.models.common.FromTo2
+import net.crossly.models.listing.CreateListingTagRenameRequest
 import net.crossly.models.analytic.GetAnalyticDashboardResponseSellThroughCohortPrev
-import net.crossly.models.analytic.GetAnalyticOverviewResponseDataKpisNetSalesDelta
+import net.crossly.models.analytic.GetAnalyticOfferResponseDataKpisOffersDelta
 
 import com.squareup.moshi.Json
 
@@ -42,7 +42,7 @@ import com.squareup.moshi.Json
 data class GetAnalyticDashboardResponseSellThroughCohort (
 
     @Json(name = "window")
-    val window: FromTo2,
+    val window: CreateListingTagRenameRequest,
 
     @Json(name = "maturityDays")
     val maturityDays: java.math.BigDecimal,
@@ -57,7 +57,7 @@ data class GetAnalyticDashboardResponseSellThroughCohort (
     val immature: java.math.BigDecimal,
 
     @Json(name = "delta")
-    val delta: GetAnalyticOverviewResponseDataKpisNetSalesDelta,
+    val delta: GetAnalyticOfferResponseDataKpisOffersDelta,
 
     @Json(name = "rate")
     val rate: java.math.BigDecimal? = null,

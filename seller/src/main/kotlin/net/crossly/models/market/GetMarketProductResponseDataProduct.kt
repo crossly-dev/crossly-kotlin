@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -33,21 +33,21 @@ import com.squareup.moshi.Json
  * @param name 
  * @param createdAt 
  * @param status 
+ * @param featured 
  * @param categorySlug 
  * @param proposedVariants 
  * @param verification 
  * @param allowPreBid 
- * @param featured 
  * @param gradedGradeKeys 
  * @param tradesCount 
  * @param popularity 
  * @param colorFamily 
  * @param brand 
  * @param retailCents 
+ * @param externalId 
+ * @param approvedAt 
  * @param imageUrl 
  * @param approvedByUserId 
- * @param approvedAt 
- * @param externalId 
  * @param model 
  * @param colorway 
  * @param styleCode 
@@ -87,6 +87,9 @@ data class GetMarketProductResponseDataProduct (
     @Json(name = "status")
     val status: kotlin.String,
 
+    @Json(name = "featured")
+    val featured: kotlin.Boolean,
+
     @Json(name = "categorySlug")
     val categorySlug: kotlin.String,
 
@@ -98,9 +101,6 @@ data class GetMarketProductResponseDataProduct (
 
     @Json(name = "allowPreBid")
     val allowPreBid: kotlin.Boolean,
-
-    @Json(name = "featured")
-    val featured: kotlin.Boolean,
 
     @Json(name = "gradedGradeKeys")
     val gradedGradeKeys: kotlin.collections.List<kotlin.String>,
@@ -120,17 +120,17 @@ data class GetMarketProductResponseDataProduct (
     @Json(name = "retailCents")
     val retailCents: java.math.BigDecimal? = null,
 
+    @Json(name = "externalId")
+    val externalId: kotlin.String? = null,
+
+    @Json(name = "approvedAt")
+    val approvedAt: java.time.OffsetDateTime? = null,
+
     @Json(name = "imageUrl")
     val imageUrl: kotlin.String? = null,
 
     @Json(name = "approvedByUserId")
     val approvedByUserId: kotlin.String? = null,
-
-    @Json(name = "approvedAt")
-    val approvedAt: java.time.OffsetDateTime? = null,
-
-    @Json(name = "externalId")
-    val externalId: kotlin.String? = null,
 
     @Json(name = "model")
     val model: kotlin.String? = null,

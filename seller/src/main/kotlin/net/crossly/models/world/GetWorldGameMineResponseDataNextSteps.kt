@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -51,19 +51,19 @@ data class GetWorldGameMineResponseDataNextSteps (
     /**
      * 
      *
-     * Values: THUMBNAIL,ACCESS,PUBLISH,QUESTIONNAIRE,FIX_REVIEW
+     * Values: THUMBNAIL,PUBLISH,ACCESS,QUESTIONNAIRE,FIX_REVIEW
      */
     enum class Id(val value: kotlin.String) {
         @Json(name = "thumbnail") THUMBNAIL("thumbnail"),
-        @Json(name = "access") ACCESS("access"),
         @Json(name = "publish") PUBLISH("publish"),
+        @Json(name = "access") ACCESS("access"),
         @Json(name = "questionnaire") QUESTIONNAIRE("questionnaire"),
         @Json(name = "fix_review") FIX_REVIEW("fix_review");
     }
     /**
      * 
      *
-     * Values: SETTINGS,OVERVIEW,DETAILS,BADGES,REWARDS,ACCESS,PLACES,VERSIONS,ASSETS,SAFETY,COLLABORATORS,MONETIZE,LIVE_MINUS_OPS,SERVERS
+     * Values: SETTINGS,OVERVIEW,DETAILS,BADGES,REWARDS,ACCESS,PLACES,LOCALIZATION,VERSIONS,ASSETS,SAFETY,COLLABORATORS,MONETIZE,LIVE_MINUS_OPS,SERVERS
      */
     enum class Tab(val value: kotlin.String) {
         @Json(name = "settings") SETTINGS("settings"),
@@ -73,6 +73,7 @@ data class GetWorldGameMineResponseDataNextSteps (
         @Json(name = "rewards") REWARDS("rewards"),
         @Json(name = "access") ACCESS("access"),
         @Json(name = "places") PLACES("places"),
+        @Json(name = "localization") LOCALIZATION("localization"),
         @Json(name = "versions") VERSIONS("versions"),
         @Json(name = "assets") ASSETS("assets"),
         @Json(name = "safety") SAFETY("safety"),

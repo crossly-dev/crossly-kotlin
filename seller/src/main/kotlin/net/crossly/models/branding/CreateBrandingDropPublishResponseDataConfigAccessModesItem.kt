@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -26,7 +26,7 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: PUBLIC,LOYALTY_TIER,FOLLOWERS,TOKEN_HOLDERS,INVITE,WHOLESALE_BUYERS,VERIFIED_BUYERS
+ * Values: PUBLIC,FOLLOWERS,LOYALTY_TIER,WHOLESALE_BUYERS,TOKEN_HOLDERS,INVITE,VERIFIED_BUYERS
  */
 
 enum class CreateBrandingDropPublishResponseDataConfigAccessModesItem(val value: kotlin.String) {
@@ -34,20 +34,20 @@ enum class CreateBrandingDropPublishResponseDataConfigAccessModesItem(val value:
     @Json(name = "public")
     PUBLIC("public"),
 
+    @Json(name = "followers")
+    FOLLOWERS("followers"),
+
     @Json(name = "loyalty_tier")
     LOYALTY_TIER("loyalty_tier"),
 
-    @Json(name = "followers")
-    FOLLOWERS("followers"),
+    @Json(name = "wholesale_buyers")
+    WHOLESALE_BUYERS("wholesale_buyers"),
 
     @Json(name = "token_holders")
     TOKEN_HOLDERS("token_holders"),
 
     @Json(name = "invite")
     INVITE("invite"),
-
-    @Json(name = "wholesale_buyers")
-    WHOLESALE_BUYERS("wholesale_buyers"),
 
     @Json(name = "verified_buyers")
     VERIFIED_BUYERS("verified_buyers");

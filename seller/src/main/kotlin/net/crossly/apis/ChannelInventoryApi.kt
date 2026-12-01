@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -23,8 +23,11 @@ package net.crossly.apis
 import java.io.IOException
 
 import net.crossly.models.common.Error
-import net.crossly.models.channel.ListChannelInventoryItem
-import net.crossly.models.channel.ListChannelInventoryResponse
+import net.crossly.models.channel.GetChannelAccountDefaultResponse
+import net.crossly.models.channel.ListChannelAccountsItem
+import net.crossly.models.channel.ListChannelAccountsResponse
+import net.crossly.models.channel.UpdateChannelAccountDefaultRequest
+import net.crossly.models.channel.UpdateChannelInventoryRequest
 
 import com.squareup.moshi.Json
 
@@ -50,11 +53,10 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     }
 
     /**
-    * Reset a channel&#39;s inventory controls to the default (no cap, no buffer, sync on, end on sell-out).
+    * Reset a platform account&#39;s settings in the store to the defaults (no cap, no buffer, sync on, end on sell-out, republish automatically).
     * 
-    * @param platform  
-    * @param slot  
-    * @return ListChannelInventoryItem
+    * @param accountId  
+    * @return ListChannelAccountsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -63,11 +65,11 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteChannelInventory(platform: kotlin.String, slot: kotlin.Int) : ListChannelInventoryItem {
-        val localVarResponse = deleteChannelInventoryWithHttpInfo(platform = platform, slot = slot)
+    fun deleteChannelAccountSetting(accountId: java.util.UUID) : ListChannelAccountsItem {
+        val localVarResponse = deleteChannelAccountSettingWithHttpInfo(accountId = accountId)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as ListChannelInventoryItem
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListChannelAccountsItem
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -82,20 +84,95 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     }
 
     /**
-    * Reset a channel&#39;s inventory controls to the default (no cap, no buffer, sync on, end on sell-out).
+    * Reset a platform account&#39;s settings in the store to the defaults (no cap, no buffer, sync on, end on sell-out, republish automatically).
     * 
-    * @param platform  
-    * @param slot  
-    * @return ApiResponse<ListChannelInventoryItem?>
+    * @param accountId  
+    * @return ApiResponse<ListChannelAccountsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteChannelInventoryWithHttpInfo(platform: kotlin.String, slot: kotlin.Int) : ApiResponse<ListChannelInventoryItem?> {
+    fun deleteChannelAccountSettingWithHttpInfo(accountId: java.util.UUID) : ApiResponse<ListChannelAccountsItem?> {
+        val localVariableConfig = deleteChannelAccountSettingRequestConfig(accountId = accountId)
+
+        return request<Unit, ListChannelAccountsItem>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteChannelAccountSetting
+    *
+    * @param accountId  
+    * @return RequestConfig
+    */
+    fun deleteChannelAccountSettingRequestConfig(accountId: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/channel-accounts/{accountId}/settings".replace("{"+"accountId"+"}", "$accountId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Deprecated alias of DELETE /api/v1/channel-accounts/:accountId/settings (removed next release).
+    * 
+    * @param platform  
+    * @param slot  
+    * @return ListChannelAccountsItem
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    fun deleteChannelInventory(platform: kotlin.String, slot: kotlin.Int) : ListChannelAccountsItem {
+        @Suppress("DEPRECATION")
+        val localVarResponse = deleteChannelInventoryWithHttpInfo(platform = platform, slot = slot)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListChannelAccountsItem
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Deprecated alias of DELETE /api/v1/channel-accounts/:accountId/settings (removed next release).
+    * 
+    * @param platform  
+    * @param slot  
+    * @return ApiResponse<ListChannelAccountsItem?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    fun deleteChannelInventoryWithHttpInfo(platform: kotlin.String, slot: kotlin.Int) : ApiResponse<ListChannelAccountsItem?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = deleteChannelInventoryRequestConfig(platform = platform, slot = slot)
 
-        return request<Unit, ListChannelInventoryItem>(
+        return request<Unit, ListChannelAccountsItem>(
             localVariableConfig
         )
     }
@@ -107,6 +184,7 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     * @param slot  
     * @return RequestConfig
     */
+    @Deprecated(message = "This operation is deprecated.")
     fun deleteChannelInventoryRequestConfig(platform: kotlin.String, slot: kotlin.Int) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -123,11 +201,9 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     }
 
     /**
-    * Get one channel&#39;s inventory controls.
+    * Get the store&#39;s channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
     * 
-    * @param platform  
-    * @param slot  
-    * @return ListChannelInventoryItem
+    * @return GetChannelAccountDefaultResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -136,11 +212,11 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getChannelInventory(platform: kotlin.String, slot: kotlin.Int) : ListChannelInventoryItem {
-        val localVarResponse = getChannelInventoryWithHttpInfo(platform = platform, slot = slot)
+    fun getChannelAccountDefault() : GetChannelAccountDefaultResponse {
+        val localVarResponse = getChannelAccountDefaultWithHttpInfo()
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as ListChannelInventoryItem
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetChannelAccountDefaultResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -155,20 +231,163 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     }
 
     /**
-    * Get one channel&#39;s inventory controls.
+    * Get the store&#39;s channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
     * 
-    * @param platform  
-    * @param slot  
-    * @return ApiResponse<ListChannelInventoryItem?>
+    * @return ApiResponse<GetChannelAccountDefaultResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getChannelInventoryWithHttpInfo(platform: kotlin.String, slot: kotlin.Int) : ApiResponse<ListChannelInventoryItem?> {
+    fun getChannelAccountDefaultWithHttpInfo() : ApiResponse<GetChannelAccountDefaultResponse?> {
+        val localVariableConfig = getChannelAccountDefaultRequestConfig()
+
+        return request<Unit, GetChannelAccountDefaultResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getChannelAccountDefault
+    *
+    * @return RequestConfig
+    */
+    fun getChannelAccountDefaultRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/channel-accounts/defaults",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Get one platform account&#39;s inventory and restock settings in the store.
+    * 
+    * @param accountId  
+    * @return ListChannelAccountsItem
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getChannelAccountSetting(accountId: java.util.UUID) : ListChannelAccountsItem {
+        val localVarResponse = getChannelAccountSettingWithHttpInfo(accountId = accountId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListChannelAccountsItem
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Get one platform account&#39;s inventory and restock settings in the store.
+    * 
+    * @param accountId  
+    * @return ApiResponse<ListChannelAccountsItem?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getChannelAccountSettingWithHttpInfo(accountId: java.util.UUID) : ApiResponse<ListChannelAccountsItem?> {
+        val localVariableConfig = getChannelAccountSettingRequestConfig(accountId = accountId)
+
+        return request<Unit, ListChannelAccountsItem>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getChannelAccountSetting
+    *
+    * @param accountId  
+    * @return RequestConfig
+    */
+    fun getChannelAccountSettingRequestConfig(accountId: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/channel-accounts/{accountId}/settings".replace("{"+"accountId"+"}", "$accountId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Deprecated alias of GET /api/v1/channel-accounts/:accountId/settings (removed next release).
+    * 
+    * @param platform  
+    * @param slot  
+    * @return ListChannelAccountsItem
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    fun getChannelInventory(platform: kotlin.String, slot: kotlin.Int) : ListChannelAccountsItem {
+        @Suppress("DEPRECATION")
+        val localVarResponse = getChannelInventoryWithHttpInfo(platform = platform, slot = slot)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListChannelAccountsItem
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Deprecated alias of GET /api/v1/channel-accounts/:accountId/settings (removed next release).
+    * 
+    * @param platform  
+    * @param slot  
+    * @return ApiResponse<ListChannelAccountsItem?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    fun getChannelInventoryWithHttpInfo(platform: kotlin.String, slot: kotlin.Int) : ApiResponse<ListChannelAccountsItem?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = getChannelInventoryRequestConfig(platform = platform, slot = slot)
 
-        return request<Unit, ListChannelInventoryItem>(
+        return request<Unit, ListChannelAccountsItem>(
             localVariableConfig
         )
     }
@@ -180,6 +399,7 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     * @param slot  
     * @return RequestConfig
     */
+    @Deprecated(message = "This operation is deprecated.")
     fun getChannelInventoryRequestConfig(platform: kotlin.String, slot: kotlin.Int) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -196,9 +416,9 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     }
 
     /**
-    * List every sales channel with its inventory controls (cap, buffer, sync, out-of-stock action, exclusions).
+    * List every platform account of the store with its inventory and restock settings.
     * 
-    * @return ListChannelInventoryResponse
+    * @return ListChannelAccountsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -207,11 +427,11 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listChannelInventory() : ListChannelInventoryResponse {
-        val localVarResponse = listChannelInventoryWithHttpInfo()
+    fun listChannelAccounts() : ListChannelAccountsResponse {
+        val localVarResponse = listChannelAccountsWithHttpInfo()
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as ListChannelInventoryResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListChannelAccountsResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -226,18 +446,89 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     }
 
     /**
-    * List every sales channel with its inventory controls (cap, buffer, sync, out-of-stock action, exclusions).
+    * List every platform account of the store with its inventory and restock settings.
     * 
-    * @return ApiResponse<ListChannelInventoryResponse?>
+    * @return ApiResponse<ListChannelAccountsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listChannelInventoryWithHttpInfo() : ApiResponse<ListChannelInventoryResponse?> {
+    fun listChannelAccountsWithHttpInfo() : ApiResponse<ListChannelAccountsResponse?> {
+        val localVariableConfig = listChannelAccountsRequestConfig()
+
+        return request<Unit, ListChannelAccountsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listChannelAccounts
+    *
+    * @return RequestConfig
+    */
+    fun listChannelAccountsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/channel-accounts",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Deprecated alias of GET /api/v1/channel-accounts (removed next release).
+    * 
+    * @return ListChannelAccountsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    fun listChannelInventory() : ListChannelAccountsResponse {
+        @Suppress("DEPRECATION")
+        val localVarResponse = listChannelInventoryWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListChannelAccountsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Deprecated alias of GET /api/v1/channel-accounts (removed next release).
+    * 
+    * @return ApiResponse<ListChannelAccountsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    fun listChannelInventoryWithHttpInfo() : ApiResponse<ListChannelAccountsResponse?> {
+        @Suppress("DEPRECATION")
         val localVariableConfig = listChannelInventoryRequestConfig()
 
-        return request<Unit, ListChannelInventoryResponse>(
+        return request<Unit, ListChannelAccountsResponse>(
             localVariableConfig
         )
     }
@@ -247,6 +538,7 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     *
     * @return RequestConfig
     */
+    @Deprecated(message = "This operation is deprecated.")
     fun listChannelInventoryRequestConfig() : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
@@ -263,11 +555,10 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     }
 
     /**
-    * Set a channel&#39;s quantity cap, buffer, sync toggle, out-of-stock action and exclusion lists (merge write).
+    * Set the store&#39;s channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
     * 
-    * @param platform  
-    * @param slot  
-    * @return ListChannelInventoryItem
+    * @param updateChannelAccountDefaultRequest  
+    * @return GetChannelAccountDefaultResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -276,11 +567,11 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateChannelInventory(platform: kotlin.String, slot: kotlin.Int) : ListChannelInventoryItem {
-        val localVarResponse = updateChannelInventoryWithHttpInfo(platform = platform, slot = slot)
+    fun updateChannelAccountDefault(updateChannelAccountDefaultRequest: UpdateChannelAccountDefaultRequest) : GetChannelAccountDefaultResponse {
+        val localVarResponse = updateChannelAccountDefaultWithHttpInfo(updateChannelAccountDefaultRequest = updateChannelAccountDefaultRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as ListChannelInventoryItem
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetChannelAccountDefaultResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -295,20 +586,172 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     }
 
     /**
-    * Set a channel&#39;s quantity cap, buffer, sync toggle, out-of-stock action and exclusion lists (merge write).
+    * Set the store&#39;s channel defaults: stockPush (always | ask | never), what a manual stock edit does on every platform account without its own choice.
     * 
-    * @param platform  
-    * @param slot  
-    * @return ApiResponse<ListChannelInventoryItem?>
+    * @param updateChannelAccountDefaultRequest  
+    * @return ApiResponse<GetChannelAccountDefaultResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateChannelInventoryWithHttpInfo(platform: kotlin.String, slot: kotlin.Int) : ApiResponse<ListChannelInventoryItem?> {
-        val localVariableConfig = updateChannelInventoryRequestConfig(platform = platform, slot = slot)
+    fun updateChannelAccountDefaultWithHttpInfo(updateChannelAccountDefaultRequest: UpdateChannelAccountDefaultRequest) : ApiResponse<GetChannelAccountDefaultResponse?> {
+        val localVariableConfig = updateChannelAccountDefaultRequestConfig(updateChannelAccountDefaultRequest = updateChannelAccountDefaultRequest)
 
-        return request<Unit, ListChannelInventoryItem>(
+        return request<UpdateChannelAccountDefaultRequest, GetChannelAccountDefaultResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateChannelAccountDefault
+    *
+    * @param updateChannelAccountDefaultRequest  
+    * @return RequestConfig
+    */
+    fun updateChannelAccountDefaultRequestConfig(updateChannelAccountDefaultRequest: UpdateChannelAccountDefaultRequest) : RequestConfig<UpdateChannelAccountDefaultRequest> {
+        val localVariableBody = updateChannelAccountDefaultRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/channel-accounts/defaults",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set a platform account&#39;s quantity cap, buffer, sync toggle, out-of-stock action, exclusions, restock auto-republish and stockPush (always | ask | never; null &#x3D; the store default) in the store (merge write).
+    * 
+    * @param accountId  
+    * @param updateChannelInventoryRequest  
+    * @return ListChannelAccountsItem
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateChannelAccountSetting(accountId: java.util.UUID, updateChannelInventoryRequest: UpdateChannelInventoryRequest) : ListChannelAccountsItem {
+        val localVarResponse = updateChannelAccountSettingWithHttpInfo(accountId = accountId, updateChannelInventoryRequest = updateChannelInventoryRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListChannelAccountsItem
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set a platform account&#39;s quantity cap, buffer, sync toggle, out-of-stock action, exclusions, restock auto-republish and stockPush (always | ask | never; null &#x3D; the store default) in the store (merge write).
+    * 
+    * @param accountId  
+    * @param updateChannelInventoryRequest  
+    * @return ApiResponse<ListChannelAccountsItem?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateChannelAccountSettingWithHttpInfo(accountId: java.util.UUID, updateChannelInventoryRequest: UpdateChannelInventoryRequest) : ApiResponse<ListChannelAccountsItem?> {
+        val localVariableConfig = updateChannelAccountSettingRequestConfig(accountId = accountId, updateChannelInventoryRequest = updateChannelInventoryRequest)
+
+        return request<UpdateChannelInventoryRequest, ListChannelAccountsItem>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateChannelAccountSetting
+    *
+    * @param accountId  
+    * @param updateChannelInventoryRequest  
+    * @return RequestConfig
+    */
+    fun updateChannelAccountSettingRequestConfig(accountId: java.util.UUID, updateChannelInventoryRequest: UpdateChannelInventoryRequest) : RequestConfig<UpdateChannelInventoryRequest> {
+        val localVariableBody = updateChannelInventoryRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/channel-accounts/{accountId}/settings".replace("{"+"accountId"+"}", "$accountId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Deprecated alias of PUT /api/v1/channel-accounts/:accountId/settings (removed next release).
+    * 
+    * @param platform  
+    * @param slot  
+    * @param updateChannelInventoryRequest  
+    * @return ListChannelAccountsItem
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    fun updateChannelInventory(platform: kotlin.String, slot: kotlin.Int, updateChannelInventoryRequest: UpdateChannelInventoryRequest) : ListChannelAccountsItem {
+        @Suppress("DEPRECATION")
+        val localVarResponse = updateChannelInventoryWithHttpInfo(platform = platform, slot = slot, updateChannelInventoryRequest = updateChannelInventoryRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListChannelAccountsItem
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Deprecated alias of PUT /api/v1/channel-accounts/:accountId/settings (removed next release).
+    * 
+    * @param platform  
+    * @param slot  
+    * @param updateChannelInventoryRequest  
+    * @return ApiResponse<ListChannelAccountsItem?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    @Deprecated(message = "This operation is deprecated.")
+    fun updateChannelInventoryWithHttpInfo(platform: kotlin.String, slot: kotlin.Int, updateChannelInventoryRequest: UpdateChannelInventoryRequest) : ApiResponse<ListChannelAccountsItem?> {
+        @Suppress("DEPRECATION")
+        val localVariableConfig = updateChannelInventoryRequestConfig(platform = platform, slot = slot, updateChannelInventoryRequest = updateChannelInventoryRequest)
+
+        return request<UpdateChannelInventoryRequest, ListChannelAccountsItem>(
             localVariableConfig
         )
     }
@@ -318,12 +761,15 @@ class ChannelInventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient
     *
     * @param platform  
     * @param slot  
+    * @param updateChannelInventoryRequest  
     * @return RequestConfig
     */
-    fun updateChannelInventoryRequestConfig(platform: kotlin.String, slot: kotlin.Int) : RequestConfig<Unit> {
-        val localVariableBody = null
+    @Deprecated(message = "This operation is deprecated.")
+    fun updateChannelInventoryRequestConfig(platform: kotlin.String, slot: kotlin.Int, updateChannelInventoryRequest: UpdateChannelInventoryRequest) : RequestConfig<UpdateChannelInventoryRequest> {
+        val localVariableBody = updateChannelInventoryRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

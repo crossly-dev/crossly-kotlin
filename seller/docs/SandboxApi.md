@@ -61,7 +61,7 @@ Configure PersonalAccessToken:
 
 <a name="createSandboxSimulateInventory"></a>
 # **createSandboxSimulateInventory**
-> CreateInboxConversationBulkResponse createSandboxSimulateInventory()
+> CreateInboxConversationBulkResponse createSandboxSimulateInventory(createSandboxSimulateInventoryRequest)
 
 Change stock (set, increase or decrease); the new quantity is pushed to every channel.
 
@@ -72,8 +72,9 @@ Change stock (set, increase or decrease); the new quantity is pushed to every ch
 //import net.crossly.models.*
 
 val apiInstance = SandboxApi()
+val createSandboxSimulateInventoryRequest : CreateSandboxSimulateInventoryRequest =  // CreateSandboxSimulateInventoryRequest | 
 try {
-    val result : CreateInboxConversationBulkResponse = apiInstance.createSandboxSimulateInventory()
+    val result : CreateInboxConversationBulkResponse = apiInstance.createSandboxSimulateInventory(createSandboxSimulateInventoryRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SandboxApi#createSandboxSimulateInventory")
@@ -85,7 +86,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateInventoryRequest** | **CreateSandboxSimulateInventoryRequest**|  |
 
 ### Return type
 
@@ -99,12 +103,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSandboxSimulateListingSoldOut"></a>
 # **createSandboxSimulateListingSoldOut**
-> CreateSandboxSimulateListingsoldOutResponse createSandboxSimulateListingSoldOut()
+> CreateSandboxSimulateListingsoldOutResponse createSandboxSimulateListingSoldOut(createSandboxSimulateListingsoldOutRequest)
 
 A listing sells out on a marketplace with no order (stock moves, other channels delist).
 
@@ -115,8 +119,9 @@ A listing sells out on a marketplace with no order (stock moves, other channels 
 //import net.crossly.models.*
 
 val apiInstance = SandboxApi()
+val createSandboxSimulateListingsoldOutRequest : CreateSandboxSimulateListingsoldOutRequest =  // CreateSandboxSimulateListingsoldOutRequest | 
 try {
-    val result : CreateSandboxSimulateListingsoldOutResponse = apiInstance.createSandboxSimulateListingSoldOut()
+    val result : CreateSandboxSimulateListingsoldOutResponse = apiInstance.createSandboxSimulateListingSoldOut(createSandboxSimulateListingsoldOutRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SandboxApi#createSandboxSimulateListingSoldOut")
@@ -128,7 +133,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateListingsoldOutRequest** | **CreateSandboxSimulateListingsoldOutRequest**|  |
 
 ### Return type
 
@@ -142,12 +150,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSandboxSimulateOrder"></a>
 # **createSandboxSimulateOrder**
-> CreateSandboxSimulateOrderResponse createSandboxSimulateOrder()
+> CreateSandboxSimulateOrderResponse createSandboxSimulateOrder(createSandboxSimulateOrderRequest)
 
 Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
 
@@ -158,8 +166,9 @@ Simulate a sale through the real sale pipeline (order.created, sale.detected, st
 //import net.crossly.models.*
 
 val apiInstance = SandboxApi()
+val createSandboxSimulateOrderRequest : CreateSandboxSimulateOrderRequest =  // CreateSandboxSimulateOrderRequest | 
 try {
-    val result : CreateSandboxSimulateOrderResponse = apiInstance.createSandboxSimulateOrder()
+    val result : CreateSandboxSimulateOrderResponse = apiInstance.createSandboxSimulateOrder(createSandboxSimulateOrderRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SandboxApi#createSandboxSimulateOrder")
@@ -171,7 +180,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderRequest** | **CreateSandboxSimulateOrderRequest**|  |
 
 ### Return type
 
@@ -185,12 +197,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSandboxSimulateOrderAddress"></a>
 # **createSandboxSimulateOrderAddress**
-> CreateSandboxSimulateOrderaddressResponse createSandboxSimulateOrderAddress()
+> CreateSandboxSimulateOrderaddressResponse createSandboxSimulateOrderAddress(createSandboxSimulateOrderaddressRequest)
 
 The buyer address of an order simulated with address \&quot;delayed\&quot; arrives now (order.address_available).
 
@@ -201,8 +213,9 @@ The buyer address of an order simulated with address \&quot;delayed\&quot; arriv
 //import net.crossly.models.*
 
 val apiInstance = SandboxApi()
+val createSandboxSimulateOrderaddressRequest : CreateSandboxSimulateOrderaddressRequest =  // CreateSandboxSimulateOrderaddressRequest | 
 try {
-    val result : CreateSandboxSimulateOrderaddressResponse = apiInstance.createSandboxSimulateOrderAddress()
+    val result : CreateSandboxSimulateOrderaddressResponse = apiInstance.createSandboxSimulateOrderAddress(createSandboxSimulateOrderaddressRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SandboxApi#createSandboxSimulateOrderAddress")
@@ -214,7 +227,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrderaddressRequest** | **CreateSandboxSimulateOrderaddressRequest**|  |
 
 ### Return type
 
@@ -228,12 +244,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSandboxSimulateOrderCancelled"></a>
 # **createSandboxSimulateOrderCancelled**
-> CreateSandboxSimulateOrdercancelledResponse createSandboxSimulateOrderCancelled()
+> CreateSandboxSimulateOrdercancelledResponse createSandboxSimulateOrderCancelled(createSandboxSimulateOrdercancelledRequest)
 
 The buyer or the marketplace cancels an order (order.cancelled).
 
@@ -244,8 +260,9 @@ The buyer or the marketplace cancels an order (order.cancelled).
 //import net.crossly.models.*
 
 val apiInstance = SandboxApi()
+val createSandboxSimulateOrdercancelledRequest : CreateSandboxSimulateOrdercancelledRequest =  // CreateSandboxSimulateOrdercancelledRequest | 
 try {
-    val result : CreateSandboxSimulateOrdercancelledResponse = apiInstance.createSandboxSimulateOrderCancelled()
+    val result : CreateSandboxSimulateOrdercancelledResponse = apiInstance.createSandboxSimulateOrderCancelled(createSandboxSimulateOrdercancelledRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SandboxApi#createSandboxSimulateOrderCancelled")
@@ -257,7 +274,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrdercancelledRequest** | **CreateSandboxSimulateOrdercancelledRequest**|  |
 
 ### Return type
 
@@ -271,12 +291,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSandboxSimulateOrderDelivered"></a>
 # **createSandboxSimulateOrderDelivered**
-> CreateSandboxSimulateOrderdeliveredResponse createSandboxSimulateOrderDelivered()
+> CreateSandboxSimulateOrderdeliveredResponse createSandboxSimulateOrderDelivered(createSandboxSimulateOrdercancelledRequest)
 
 The carrier delivers a shipped order (order.delivered).
 
@@ -287,8 +307,9 @@ The carrier delivers a shipped order (order.delivered).
 //import net.crossly.models.*
 
 val apiInstance = SandboxApi()
+val createSandboxSimulateOrdercancelledRequest : CreateSandboxSimulateOrdercancelledRequest =  // CreateSandboxSimulateOrdercancelledRequest | 
 try {
-    val result : CreateSandboxSimulateOrderdeliveredResponse = apiInstance.createSandboxSimulateOrderDelivered()
+    val result : CreateSandboxSimulateOrderdeliveredResponse = apiInstance.createSandboxSimulateOrderDelivered(createSandboxSimulateOrdercancelledRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SandboxApi#createSandboxSimulateOrderDelivered")
@@ -300,7 +321,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateOrdercancelledRequest** | **CreateSandboxSimulateOrdercancelledRequest**|  |
 
 ### Return type
 
@@ -314,12 +338,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSandboxSimulateRefund"></a>
 # **createSandboxSimulateRefund**
-> CreateSandboxSimulateRefundResponse createSandboxSimulateRefund()
+> CreateSandboxSimulateRefundResponse createSandboxSimulateRefund(createSandboxSimulateRefundRequest)
 
 Refund an order in full or in part (refund.issued).
 
@@ -330,8 +354,9 @@ Refund an order in full or in part (refund.issued).
 //import net.crossly.models.*
 
 val apiInstance = SandboxApi()
+val createSandboxSimulateRefundRequest : CreateSandboxSimulateRefundRequest =  // CreateSandboxSimulateRefundRequest | 
 try {
-    val result : CreateSandboxSimulateRefundResponse = apiInstance.createSandboxSimulateRefund()
+    val result : CreateSandboxSimulateRefundResponse = apiInstance.createSandboxSimulateRefund(createSandboxSimulateRefundRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SandboxApi#createSandboxSimulateRefund")
@@ -343,7 +368,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSandboxSimulateRefundRequest** | **CreateSandboxSimulateRefundRequest**|  |
 
 ### Return type
 
@@ -357,7 +385,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getSandbox"></a>
@@ -405,7 +433,7 @@ Configure PersonalAccessToken:
 
 <a name="listSandboxEvents"></a>
 # **listSandboxEvents**
-> ListSandboxEventsResponse listSandboxEvents()
+> ListSandboxEventsResponse listSandboxEvents(limit)
 
 The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
 
@@ -416,8 +444,9 @@ The simulated marketplaces&#39; call log: verb, channel, outcome, latency.
 //import net.crossly.models.*
 
 val apiInstance = SandboxApi()
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListSandboxEventsResponse = apiInstance.listSandboxEvents()
+    val result : ListSandboxEventsResponse = apiInstance.listSandboxEvents(limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SandboxApi#listSandboxEvents")
@@ -429,7 +458,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 

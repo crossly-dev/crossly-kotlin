@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,9 +27,9 @@ import com.squareup.moshi.Json
  * 
  *
  * @param top 
+ * @param bottom 
  * @param shoes 
  * @param outer 
- * @param bottom 
  * @param hat 
  */
 
@@ -38,14 +38,14 @@ data class GetWorldAvatarBasicResponseDataWornSlot (
     @Json(name = "top")
     val top: GetWorldAvatarBasicResponseDataWornSlot.Top,
 
+    @Json(name = "bottom")
+    val bottom: GetWorldAvatarBasicResponseDataWornSlot.Bottom,
+
     @Json(name = "shoes")
     val shoes: GetWorldAvatarBasicResponseDataWornSlot.Shoes,
 
     @Json(name = "outer")
     val outer: GetWorldAvatarBasicResponseDataWornSlot.Outer,
-
-    @Json(name = "bottom")
-    val bottom: GetWorldAvatarBasicResponseDataWornSlot.Bottom,
 
     @Json(name = "hat")
     val hat: GetWorldAvatarBasicResponseDataWornSlot.Hat
@@ -58,6 +58,19 @@ data class GetWorldAvatarBasicResponseDataWornSlot (
      * Values: HEAD,BODY,OUTER,LEGS,FEET,BACK
      */
     enum class Top(val value: kotlin.String) {
+        @Json(name = "avatar_head") HEAD("avatar_head"),
+        @Json(name = "avatar_body") BODY("avatar_body"),
+        @Json(name = "avatar_outer") OUTER("avatar_outer"),
+        @Json(name = "avatar_legs") LEGS("avatar_legs"),
+        @Json(name = "avatar_feet") FEET("avatar_feet"),
+        @Json(name = "avatar_back") BACK("avatar_back");
+    }
+    /**
+     * 
+     *
+     * Values: HEAD,BODY,OUTER,LEGS,FEET,BACK
+     */
+    enum class Bottom(val value: kotlin.String) {
         @Json(name = "avatar_head") HEAD("avatar_head"),
         @Json(name = "avatar_body") BODY("avatar_body"),
         @Json(name = "avatar_outer") OUTER("avatar_outer"),
@@ -84,19 +97,6 @@ data class GetWorldAvatarBasicResponseDataWornSlot (
      * Values: HEAD,BODY,OUTER,LEGS,FEET,BACK
      */
     enum class Outer(val value: kotlin.String) {
-        @Json(name = "avatar_head") HEAD("avatar_head"),
-        @Json(name = "avatar_body") BODY("avatar_body"),
-        @Json(name = "avatar_outer") OUTER("avatar_outer"),
-        @Json(name = "avatar_legs") LEGS("avatar_legs"),
-        @Json(name = "avatar_feet") FEET("avatar_feet"),
-        @Json(name = "avatar_back") BACK("avatar_back");
-    }
-    /**
-     * 
-     *
-     * Values: HEAD,BODY,OUTER,LEGS,FEET,BACK
-     */
-    enum class Bottom(val value: kotlin.String) {
         @Json(name = "avatar_head") HEAD("avatar_head"),
         @Json(name = "avatar_body") BODY("avatar_body"),
         @Json(name = "avatar_outer") OUTER("avatar_outer"),

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,50 +20,20 @@
 
 package net.crossly.models.team
 
+import net.crossly.models.team.CreateTeamInviteResponseData
 
 import com.squareup.moshi.Json
 
 /**
  * 
  *
- * @param id 
- * @param inviteeEmail 
- * @param role 
- * @param scopes 
- * @param expiresAt 
- * @param acceptUrl 
+ * @param `data` 
  */
 
 data class CreateTeamInviteResponse (
 
-    @Json(name = "id")
-    val id: kotlin.String,
+    @Json(name = "data")
+    val `data`: CreateTeamInviteResponseData
 
-    @Json(name = "inviteeEmail")
-    val inviteeEmail: kotlin.String,
-
-    @Json(name = "role")
-    val role: CreateTeamInviteResponse.Role,
-
-    @Json(name = "scopes")
-    val scopes: kotlin.collections.List<kotlin.String>,
-
-    @Json(name = "expiresAt")
-    val expiresAt: kotlin.String,
-
-    @Json(name = "acceptUrl")
-    val acceptUrl: kotlin.String? = null
-
-) {
-
-    /**
-     * 
-     *
-     * Values: VA,ADMIN
-     */
-    enum class Role(val value: kotlin.String) {
-        @Json(name = "va") VA("va"),
-        @Json(name = "admin") ADMIN("admin");
-    }
-}
+)
 

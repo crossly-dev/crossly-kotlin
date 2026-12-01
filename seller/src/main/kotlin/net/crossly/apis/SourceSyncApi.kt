@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -29,6 +29,7 @@ import net.crossly.models.source.ListSourceSyncEventsResponse
 import net.crossly.models.source.ListSourceSyncItem
 import net.crossly.models.source.ListSourceSyncResponse
 import net.crossly.models.source.UpdateSourceSyncLocationRequest
+import net.crossly.models.source.UpdateSourceSyncRequest
 
 import com.squareup.moshi.Json
 
@@ -314,7 +315,7 @@ class SourceSyncApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSourceSyncEvents(platform: Platform_listSourceSyncEvents?, limit: kotlin.Int?) : ListSourceSyncEventsResponse {
+    fun listSourceSyncEvents(platform: Platform_listSourceSyncEvents? = null, limit: kotlin.Int? = null) : ListSourceSyncEventsResponse {
         val localVarResponse = listSourceSyncEventsWithHttpInfo(platform = platform, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -343,7 +344,7 @@ class SourceSyncApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSourceSyncEventsWithHttpInfo(platform: Platform_listSourceSyncEvents?, limit: kotlin.Int?) : ApiResponse<ListSourceSyncEventsResponse?> {
+    fun listSourceSyncEventsWithHttpInfo(platform: Platform_listSourceSyncEvents? = null, limit: kotlin.Int? = null) : ApiResponse<ListSourceSyncEventsResponse?> {
         val localVariableConfig = listSourceSyncEventsRequestConfig(platform = platform, limit = limit)
 
         return request<Unit, ListSourceSyncEventsResponse>(
@@ -358,7 +359,7 @@ class SourceSyncApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listSourceSyncEventsRequestConfig(platform: Platform_listSourceSyncEvents?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listSourceSyncEventsRequestConfig(platform: Platform_listSourceSyncEvents? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -400,6 +401,7 @@ class SourceSyncApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
     * 
     * @param platform  
+    * @param updateSourceSyncRequest  (optional)
     * @return ListSourceSyncItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -409,8 +411,8 @@ class SourceSyncApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateSourceSync(platform: Platform_updateSourceSync) : ListSourceSyncItem {
-        val localVarResponse = updateSourceSyncWithHttpInfo(platform = platform)
+    fun updateSourceSync(platform: Platform_updateSourceSync, updateSourceSyncRequest: UpdateSourceSyncRequest? = null) : ListSourceSyncItem {
+        val localVarResponse = updateSourceSyncWithHttpInfo(platform = platform, updateSourceSyncRequest = updateSourceSyncRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListSourceSyncItem
@@ -431,16 +433,17 @@ class SourceSyncApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * Update a store&#39;s source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
     * 
     * @param platform  
+    * @param updateSourceSyncRequest  (optional)
     * @return ApiResponse<ListSourceSyncItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateSourceSyncWithHttpInfo(platform: Platform_updateSourceSync) : ApiResponse<ListSourceSyncItem?> {
-        val localVariableConfig = updateSourceSyncRequestConfig(platform = platform)
+    fun updateSourceSyncWithHttpInfo(platform: Platform_updateSourceSync, updateSourceSyncRequest: UpdateSourceSyncRequest? = null) : ApiResponse<ListSourceSyncItem?> {
+        val localVariableConfig = updateSourceSyncRequestConfig(platform = platform, updateSourceSyncRequest = updateSourceSyncRequest)
 
-        return request<Unit, ListSourceSyncItem>(
+        return request<UpdateSourceSyncRequest, ListSourceSyncItem>(
             localVariableConfig
         )
     }
@@ -449,12 +452,14 @@ class SourceSyncApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     * To obtain the request config of the operation updateSourceSync
     *
     * @param platform  
+    * @param updateSourceSyncRequest  (optional)
     * @return RequestConfig
     */
-    fun updateSourceSyncRequestConfig(platform: Platform_updateSourceSync) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateSourceSyncRequestConfig(platform: Platform_updateSourceSync, updateSourceSyncRequest: UpdateSourceSyncRequest? = null) : RequestConfig<UpdateSourceSyncRequest> {
+        val localVariableBody = updateSourceSyncRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -104,28 +104,28 @@ data class ListWorldGameMineItem (
     /**
      * 
      *
-     * Values: DRAFT,ARCHIVED,UNLISTED,PUBLIC,IN_REVIEW,CHANGES_REQUESTED,PRIVATE,FRIENDS,DELETED
+     * Values: DRAFT,ARCHIVED,PRIVATE,UNLISTED,PUBLIC,IN_REVIEW,CHANGES_REQUESTED,FRIENDS,DELETED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "draft") DRAFT("draft"),
         @Json(name = "archived") ARCHIVED("archived"),
+        @Json(name = "private") PRIVATE("private"),
         @Json(name = "unlisted") UNLISTED("unlisted"),
         @Json(name = "public") PUBLIC("public"),
         @Json(name = "in_review") IN_REVIEW("in_review"),
         @Json(name = "changes_requested") CHANGES_REQUESTED("changes_requested"),
-        @Json(name = "private") PRIVATE("private"),
         @Json(name = "friends") FRIENDS("friends"),
         @Json(name = "deleted") DELETED("deleted");
     }
     /**
      * 
      *
-     * Values: OWNER,ADMIN,EDITOR,SCRIPTER,BUILDER,TESTER,ANALYST
+     * Values: OWNER,EDITOR,ADMIN,SCRIPTER,BUILDER,TESTER,ANALYST
      */
     enum class Role(val value: kotlin.String) {
         @Json(name = "owner") OWNER("owner"),
-        @Json(name = "admin") ADMIN("admin"),
         @Json(name = "editor") EDITOR("editor"),
+        @Json(name = "admin") ADMIN("admin"),
         @Json(name = "scripter") SCRIPTER("scripter"),
         @Json(name = "builder") BUILDER("builder"),
         @Json(name = "tester") TESTER("tester"),

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,6 +22,9 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.imports.CreateImportCompetitorRequest
+import net.crossly.models.imports.CreateImportCompetitorResponse
+import net.crossly.models.imports.CreateImportRequest
 import net.crossly.models.imports.CreateImportResponse
 import net.crossly.models.common.Error
 import net.crossly.models.imports.GetImportSiteResponse
@@ -54,6 +57,7 @@ class ImportsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Start a bulk-import job for an existing platform connection.
     * 
+    * @param createImportRequest  
     * @return CreateImportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +67,8 @@ class ImportsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createImport() : CreateImportResponse {
-        val localVarResponse = createImportWithHttpInfo()
+    fun createImport(createImportRequest: CreateImportRequest) : CreateImportResponse {
+        val localVarResponse = createImportWithHttpInfo(createImportRequest = createImportRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateImportResponse
@@ -84,16 +88,17 @@ class ImportsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Start a bulk-import job for an existing platform connection.
     * 
+    * @param createImportRequest  
     * @return ApiResponse<CreateImportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createImportWithHttpInfo() : ApiResponse<CreateImportResponse?> {
-        val localVariableConfig = createImportRequestConfig()
+    fun createImportWithHttpInfo(createImportRequest: CreateImportRequest) : ApiResponse<CreateImportResponse?> {
+        val localVariableConfig = createImportRequestConfig(createImportRequest = createImportRequest)
 
-        return request<Unit, CreateImportResponse>(
+        return request<CreateImportRequest, CreateImportResponse>(
             localVariableConfig
         )
     }
@@ -101,17 +106,90 @@ class ImportsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createImport
     *
+    * @param createImportRequest  
     * @return RequestConfig
     */
-    fun createImportRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createImportRequestConfig(createImportRequest: CreateImportRequest) : RequestConfig<CreateImportRequest> {
+        val localVariableBody = createImportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/imports",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+    * 
+    * @param createImportCompetitorRequest  
+    * @return CreateImportCompetitorResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createImportCompetitor(createImportCompetitorRequest: CreateImportCompetitorRequest) : CreateImportCompetitorResponse {
+        val localVarResponse = createImportCompetitorWithHttpInfo(createImportCompetitorRequest = createImportCompetitorRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateImportCompetitorResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Import a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Each row is will_create / will_merge (SKU on file) / already_in (its marketplace link is already one of your listings) / over_limit / problem; marketplace links become already-listed records, never relists. Pass dryRun to preview.
+    * 
+    * @param createImportCompetitorRequest  
+    * @return ApiResponse<CreateImportCompetitorResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createImportCompetitorWithHttpInfo(createImportCompetitorRequest: CreateImportCompetitorRequest) : ApiResponse<CreateImportCompetitorResponse?> {
+        val localVariableConfig = createImportCompetitorRequestConfig(createImportCompetitorRequest = createImportCompetitorRequest)
+
+        return request<CreateImportCompetitorRequest, CreateImportCompetitorResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createImportCompetitor
+    *
+    * @param createImportCompetitorRequest  
+    * @return RequestConfig
+    */
+    fun createImportCompetitorRequestConfig(createImportCompetitorRequest: CreateImportCompetitorRequest) : RequestConfig<CreateImportCompetitorRequest> {
+        val localVariableBody = createImportCompetitorRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/imports/competitor",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -201,7 +279,7 @@ class ImportsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getImportSite(platform: kotlin.String?) : GetImportSiteResponse {
+    fun getImportSite(platform: kotlin.String? = null) : GetImportSiteResponse {
         val localVarResponse = getImportSiteWithHttpInfo(platform = platform)
 
         return when (localVarResponse.responseType) {
@@ -229,7 +307,7 @@ class ImportsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getImportSiteWithHttpInfo(platform: kotlin.String?) : ApiResponse<GetImportSiteResponse?> {
+    fun getImportSiteWithHttpInfo(platform: kotlin.String? = null) : ApiResponse<GetImportSiteResponse?> {
         val localVariableConfig = getImportSiteRequestConfig(platform = platform)
 
         return request<Unit, GetImportSiteResponse>(
@@ -243,7 +321,7 @@ class ImportsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * @param platform Default ebay. (optional)
     * @return RequestConfig
     */
-    fun getImportSiteRequestConfig(platform: kotlin.String?) : RequestConfig<Unit> {
+    fun getImportSiteRequestConfig(platform: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {

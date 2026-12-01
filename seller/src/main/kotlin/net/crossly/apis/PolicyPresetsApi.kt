@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,12 +22,23 @@ package net.crossly.apis
 
 import java.io.IOException
 
-import net.crossly.models.common.CreateGeoLocationCheckResponse
+import net.crossly.models.geo.CreateGeoLocationCheckRequest
+import net.crossly.models.geo.CreateGeoLocationCheckResponse
+import net.crossly.models.policy.CreatePolicyPresetRequest
 import net.crossly.models.policy.CreatePolicyPresetResponse
 import net.crossly.models.policy.DeletePolicyPresetResponse
 import net.crossly.models.common.Error
+import net.crossly.models.policy.GetPolicyGeneralResponse
+import net.crossly.models.policy.GetPolicyPresetResponse
 import net.crossly.models.policy.GetPolicyResponse
+import net.crossly.models.policy.ListPolicyPresetAccountsResponse
+import net.crossly.models.policy.ListPolicyPresetsItem
 import net.crossly.models.policy.ListPolicyPresetsResponse
+import net.crossly.models.policy.UpdatePolicyGeneralRequest
+import net.crossly.models.policy.UpdatePolicyGeneralResponse
+import net.crossly.models.policy.UpdatePolicyPresetApplicationRequest
+import net.crossly.models.policy.UpdatePolicyPresetApplicationResponse
+import net.crossly.models.policy.UpdatePolicyPresetRequest
 
 import com.squareup.moshi.Json
 
@@ -55,6 +66,7 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Check whether a shipping policy ships to an address.
     * Pass an unsaved &#x60;policy&#x60; draft or a &#x60;presetId&#x60; (neither &#x3D; your default shipping policy), an &#x60;address&#x60;, and optionally &#x60;consolidateVia&#x60; (a ship-together hub). Returns &#x60;ships&#x60;, and when it does not: &#x60;reason&#x60;, &#x60;stage&#x60; (buyer | hub), &#x60;message&#x60; and the deciding &#x60;rule&#x60;. &#x60;partial&#x60; means a fuller address (state, ZIP) could change the answer. A draft that is not a valid shipping policy is a 422; a presetId that is not yours is a 404.
+    * @param createGeoLocationCheckRequest  
     * @return CreateGeoLocationCheckResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -64,8 +76,8 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createGeoLocationCheck() : CreateGeoLocationCheckResponse {
-        val localVarResponse = createGeoLocationCheckWithHttpInfo()
+    fun createGeoLocationCheck(createGeoLocationCheckRequest: CreateGeoLocationCheckRequest) : CreateGeoLocationCheckResponse {
+        val localVarResponse = createGeoLocationCheckWithHttpInfo(createGeoLocationCheckRequest = createGeoLocationCheckRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateGeoLocationCheckResponse
@@ -85,16 +97,17 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * Check whether a shipping policy ships to an address.
     * Pass an unsaved &#x60;policy&#x60; draft or a &#x60;presetId&#x60; (neither &#x3D; your default shipping policy), an &#x60;address&#x60;, and optionally &#x60;consolidateVia&#x60; (a ship-together hub). Returns &#x60;ships&#x60;, and when it does not: &#x60;reason&#x60;, &#x60;stage&#x60; (buyer | hub), &#x60;message&#x60; and the deciding &#x60;rule&#x60;. &#x60;partial&#x60; means a fuller address (state, ZIP) could change the answer. A draft that is not a valid shipping policy is a 422; a presetId that is not yours is a 404.
+    * @param createGeoLocationCheckRequest  
     * @return ApiResponse<CreateGeoLocationCheckResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createGeoLocationCheckWithHttpInfo() : ApiResponse<CreateGeoLocationCheckResponse?> {
-        val localVariableConfig = createGeoLocationCheckRequestConfig()
+    fun createGeoLocationCheckWithHttpInfo(createGeoLocationCheckRequest: CreateGeoLocationCheckRequest) : ApiResponse<CreateGeoLocationCheckResponse?> {
+        val localVariableConfig = createGeoLocationCheckRequestConfig(createGeoLocationCheckRequest = createGeoLocationCheckRequest)
 
-        return request<Unit, CreateGeoLocationCheckResponse>(
+        return request<CreateGeoLocationCheckRequest, CreateGeoLocationCheckResponse>(
             localVariableConfig
         )
     }
@@ -102,12 +115,14 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * To obtain the request config of the operation createGeoLocationCheck
     *
+    * @param createGeoLocationCheckRequest  
     * @return RequestConfig
     */
-    fun createGeoLocationCheckRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createGeoLocationCheckRequestConfig(createGeoLocationCheckRequest: CreateGeoLocationCheckRequest) : RequestConfig<CreateGeoLocationCheckRequest> {
+        val localVariableBody = createGeoLocationCheckRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -120,8 +135,9 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     }
 
     /**
-    * Create a return / shipping / payment policy preset.
+    * Create a return / shipping / payment / pricing policy preset.
     * 
+    * @param createPolicyPresetRequest  
     * @return CreatePolicyPresetResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -131,8 +147,8 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createPolicyPreset() : CreatePolicyPresetResponse {
-        val localVarResponse = createPolicyPresetWithHttpInfo()
+    fun createPolicyPreset(createPolicyPresetRequest: CreatePolicyPresetRequest) : CreatePolicyPresetResponse {
+        val localVarResponse = createPolicyPresetWithHttpInfo(createPolicyPresetRequest = createPolicyPresetRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatePolicyPresetResponse
@@ -150,18 +166,19 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     }
 
     /**
-    * Create a return / shipping / payment policy preset.
+    * Create a return / shipping / payment / pricing policy preset.
     * 
+    * @param createPolicyPresetRequest  
     * @return ApiResponse<CreatePolicyPresetResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createPolicyPresetWithHttpInfo() : ApiResponse<CreatePolicyPresetResponse?> {
-        val localVariableConfig = createPolicyPresetRequestConfig()
+    fun createPolicyPresetWithHttpInfo(createPolicyPresetRequest: CreatePolicyPresetRequest) : ApiResponse<CreatePolicyPresetResponse?> {
+        val localVariableConfig = createPolicyPresetRequestConfig(createPolicyPresetRequest = createPolicyPresetRequest)
 
-        return request<Unit, CreatePolicyPresetResponse>(
+        return request<CreatePolicyPresetRequest, CreatePolicyPresetResponse>(
             localVariableConfig
         )
     }
@@ -169,9 +186,81 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     /**
     * To obtain the request config of the operation createPolicyPreset
     *
+    * @param createPolicyPresetRequest  
     * @return RequestConfig
     */
-    fun createPolicyPresetRequestConfig() : RequestConfig<Unit> {
+    fun createPolicyPresetRequestConfig(createPolicyPresetRequest: CreatePolicyPresetRequest) : RequestConfig<CreatePolicyPresetRequest> {
+        val localVariableBody = createPolicyPresetRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/policy-presets",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Copy a policy preset (\&quot;&lt;name&gt; (copy)\&quot;, never the default; a pricing copy applies nowhere yet).
+    * 
+    * @param id  
+    * @return ListPolicyPresetsItem
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createPolicyPresetDuplicate(id: java.util.UUID) : ListPolicyPresetsItem {
+        val localVarResponse = createPolicyPresetDuplicateWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListPolicyPresetsItem
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Copy a policy preset (\&quot;&lt;name&gt; (copy)\&quot;, never the default; a pricing copy applies nowhere yet).
+    * 
+    * @param id  
+    * @return ApiResponse<ListPolicyPresetsItem?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createPolicyPresetDuplicateWithHttpInfo(id: java.util.UUID) : ApiResponse<ListPolicyPresetsItem?> {
+        val localVariableConfig = createPolicyPresetDuplicateRequestConfig(id = id)
+
+        return request<Unit, ListPolicyPresetsItem>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createPolicyPresetDuplicate
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createPolicyPresetDuplicateRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -179,7 +268,7 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
 
         return RequestConfig(
             method = RequestMethod.POST,
-            path = "/v1/policy-presets",
+            path = "/v1/policy-presets/{id}/duplicate".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -257,7 +346,7 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     }
 
     /**
-    * The seller&#39;s shipping / return / payment policy presets by kind, with each kind&#39;s default.
+    * The store&#39;s shipping / return / payment policy presets by kind, with each kind&#39;s default (X-Storefront-Id, else the default store).
     * Pass a preset &#x60;id&#x60; as &#x60;policies.shippingPresetId&#x60; / &#x60;returnPresetId&#x60; / &#x60;paymentPresetId&#x60; on POST or PATCH /v1/listings (null &#x3D; the marketplace&#39;s own default). A kind you omit uses &#x60;defaultPresetId&#x60;.
     * @return GetPolicyResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -287,7 +376,7 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     }
 
     /**
-    * The seller&#39;s shipping / return / payment policy presets by kind, with each kind&#39;s default.
+    * The store&#39;s shipping / return / payment policy presets by kind, with each kind&#39;s default (X-Storefront-Id, else the default store).
     * Pass a preset &#x60;id&#x60; as &#x60;policies.shippingPresetId&#x60; / &#x60;returnPresetId&#x60; / &#x60;paymentPresetId&#x60; on POST or PATCH /v1/listings (null &#x3D; the marketplace&#39;s own default). A kind you omit uses &#x60;defaultPresetId&#x60;.
     * @return ApiResponse<GetPolicyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -324,17 +413,222 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     }
 
     /**
+    * Settings that fit no policy kind: vacation mode (schedule, scope, message, auto-actions).
+    * 
+    * @return GetPolicyGeneralResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getPolicyGeneral() : GetPolicyGeneralResponse {
+        val localVarResponse = getPolicyGeneralWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetPolicyGeneralResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Settings that fit no policy kind: vacation mode (schedule, scope, message, auto-actions).
+    * 
+    * @return ApiResponse<GetPolicyGeneralResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getPolicyGeneralWithHttpInfo() : ApiResponse<GetPolicyGeneralResponse?> {
+        val localVariableConfig = getPolicyGeneralRequestConfig()
+
+        return request<Unit, GetPolicyGeneralResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getPolicyGeneral
+    *
+    * @return RequestConfig
+    */
+    fun getPolicyGeneralRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/policies/general",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One policy: its fields, how many listings use it, where it applies per platform account (use this policy / the marketplace&#39;s own setting / default for that marketplace) with what each marketplace receives, and its history.
+    * 
+    * @param id  
+    * @return GetPolicyPresetResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getPolicyPreset(id: java.util.UUID) : GetPolicyPresetResponse {
+        val localVarResponse = getPolicyPresetWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetPolicyPresetResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One policy: its fields, how many listings use it, where it applies per platform account (use this policy / the marketplace&#39;s own setting / default for that marketplace) with what each marketplace receives, and its history.
+    * 
+    * @param id  
+    * @return ApiResponse<GetPolicyPresetResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getPolicyPresetWithHttpInfo(id: java.util.UUID) : ApiResponse<GetPolicyPresetResponse?> {
+        val localVariableConfig = getPolicyPresetRequestConfig(id = id)
+
+        return request<Unit, GetPolicyPresetResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getPolicyPreset
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getPolicyPresetRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/policy-presets/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The connected platform accounts a policy can apply to (\&quot;Where this applies\&quot;).
+    * 
+    * @return ListPolicyPresetAccountsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listPolicyPresetAccounts() : ListPolicyPresetAccountsResponse {
+        val localVarResponse = listPolicyPresetAccountsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListPolicyPresetAccountsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The connected platform accounts a policy can apply to (\&quot;Where this applies\&quot;).
+    * 
+    * @return ApiResponse<ListPolicyPresetAccountsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listPolicyPresetAccountsWithHttpInfo() : ApiResponse<ListPolicyPresetAccountsResponse?> {
+        val localVariableConfig = listPolicyPresetAccountsRequestConfig()
+
+        return request<Unit, ListPolicyPresetAccountsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listPolicyPresetAccounts
+    *
+    * @return RequestConfig
+    */
+    fun listPolicyPresetAccountsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/policy-presets/accounts",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * enum for parameter kind
      */
      enum class Kind_listPolicyPresets(val value: kotlin.String) {
          @Json(name = "return") RETURN("return"),
          @Json(name = "shipping") SHIPPING("shipping"),
          @Json(name = "payment") PAYMENT("payment"),
+         @Json(name = "pricing") PRICING("pricing"),
          ;
      }
 
     /**
-    * List the seller&#39;s return / shipping / payment policy presets. meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
+    * List the seller&#39;s return / shipping / payment / pricing policy presets (no kind &#x3D; the three listing kinds). meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
     * 
     * @param kind  (optional)
     * @return ListPolicyPresetsResponse
@@ -346,7 +640,7 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listPolicyPresets(kind: Kind_listPolicyPresets?) : ListPolicyPresetsResponse {
+    fun listPolicyPresets(kind: Kind_listPolicyPresets? = null) : ListPolicyPresetsResponse {
         val localVarResponse = listPolicyPresetsWithHttpInfo(kind = kind)
 
         return when (localVarResponse.responseType) {
@@ -365,7 +659,7 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     }
 
     /**
-    * List the seller&#39;s return / shipping / payment policy presets. meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
+    * List the seller&#39;s return / shipping / payment / pricing policy presets (no kind &#x3D; the three listing kinds). meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
     * 
     * @param kind  (optional)
     * @return ApiResponse<ListPolicyPresetsResponse?>
@@ -374,7 +668,7 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listPolicyPresetsWithHttpInfo(kind: Kind_listPolicyPresets?) : ApiResponse<ListPolicyPresetsResponse?> {
+    fun listPolicyPresetsWithHttpInfo(kind: Kind_listPolicyPresets? = null) : ApiResponse<ListPolicyPresetsResponse?> {
         val localVariableConfig = listPolicyPresetsRequestConfig(kind = kind)
 
         return request<Unit, ListPolicyPresetsResponse>(
@@ -388,7 +682,7 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * @param kind  (optional)
     * @return RequestConfig
     */
-    fun listPolicyPresetsRequestConfig(kind: Kind_listPolicyPresets?) : RequestConfig<Unit> {
+    fun listPolicyPresetsRequestConfig(kind: Kind_listPolicyPresets? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -409,9 +703,81 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     }
 
     /**
+    * Save vacation mode: on now or scheduled, everywhere or chosen accounts, message, auto-actions.
+    * 
+    * @param updatePolicyGeneralRequest  
+    * @return UpdatePolicyGeneralResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updatePolicyGeneral(updatePolicyGeneralRequest: UpdatePolicyGeneralRequest) : UpdatePolicyGeneralResponse {
+        val localVarResponse = updatePolicyGeneralWithHttpInfo(updatePolicyGeneralRequest = updatePolicyGeneralRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdatePolicyGeneralResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Save vacation mode: on now or scheduled, everywhere or chosen accounts, message, auto-actions.
+    * 
+    * @param updatePolicyGeneralRequest  
+    * @return ApiResponse<UpdatePolicyGeneralResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updatePolicyGeneralWithHttpInfo(updatePolicyGeneralRequest: UpdatePolicyGeneralRequest) : ApiResponse<UpdatePolicyGeneralResponse?> {
+        val localVariableConfig = updatePolicyGeneralRequestConfig(updatePolicyGeneralRequest = updatePolicyGeneralRequest)
+
+        return request<UpdatePolicyGeneralRequest, UpdatePolicyGeneralResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updatePolicyGeneral
+    *
+    * @param updatePolicyGeneralRequest  
+    * @return RequestConfig
+    */
+    fun updatePolicyGeneralRequestConfig(updatePolicyGeneralRequest: UpdatePolicyGeneralRequest) : RequestConfig<UpdatePolicyGeneralRequest> {
+        val localVariableBody = updatePolicyGeneralRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/policies/general",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Update a policy preset.
     * 
     * @param id  
+    * @param updatePolicyPresetRequest  
     * @return CreatePolicyPresetResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -421,8 +787,8 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updatePolicyPreset(id: java.util.UUID) : CreatePolicyPresetResponse {
-        val localVarResponse = updatePolicyPresetWithHttpInfo(id = id)
+    fun updatePolicyPreset(id: java.util.UUID, updatePolicyPresetRequest: UpdatePolicyPresetRequest) : CreatePolicyPresetResponse {
+        val localVarResponse = updatePolicyPresetWithHttpInfo(id = id, updatePolicyPresetRequest = updatePolicyPresetRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatePolicyPresetResponse
@@ -443,16 +809,17 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Update a policy preset.
     * 
     * @param id  
+    * @param updatePolicyPresetRequest  
     * @return ApiResponse<CreatePolicyPresetResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updatePolicyPresetWithHttpInfo(id: java.util.UUID) : ApiResponse<CreatePolicyPresetResponse?> {
-        val localVariableConfig = updatePolicyPresetRequestConfig(id = id)
+    fun updatePolicyPresetWithHttpInfo(id: java.util.UUID, updatePolicyPresetRequest: UpdatePolicyPresetRequest) : ApiResponse<CreatePolicyPresetResponse?> {
+        val localVariableConfig = updatePolicyPresetRequestConfig(id = id, updatePolicyPresetRequest = updatePolicyPresetRequest)
 
-        return request<Unit, CreatePolicyPresetResponse>(
+        return request<UpdatePolicyPresetRequest, CreatePolicyPresetResponse>(
             localVariableConfig
         )
     }
@@ -461,17 +828,93 @@ class PolicyPresetsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation updatePolicyPreset
     *
     * @param id  
+    * @param updatePolicyPresetRequest  
     * @return RequestConfig
     */
-    fun updatePolicyPresetRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updatePolicyPresetRequestConfig(id: java.util.UUID, updatePolicyPresetRequest: UpdatePolicyPresetRequest) : RequestConfig<UpdatePolicyPresetRequest> {
+        val localVariableBody = updatePolicyPresetRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.PATCH,
             path = "/v1/policy-presets/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Replace where a policy applies: per platform account, push (use this policy), marketplace (the marketplace&#39;s own setting, optionally an eBay business policy id) or off (pricing), and isDefault (default for that marketplace).
+    * 
+    * @param id  
+    * @param updatePolicyPresetApplicationRequest  
+    * @return UpdatePolicyPresetApplicationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updatePolicyPresetApplication(id: java.util.UUID, updatePolicyPresetApplicationRequest: UpdatePolicyPresetApplicationRequest) : UpdatePolicyPresetApplicationResponse {
+        val localVarResponse = updatePolicyPresetApplicationWithHttpInfo(id = id, updatePolicyPresetApplicationRequest = updatePolicyPresetApplicationRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdatePolicyPresetApplicationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Replace where a policy applies: per platform account, push (use this policy), marketplace (the marketplace&#39;s own setting, optionally an eBay business policy id) or off (pricing), and isDefault (default for that marketplace).
+    * 
+    * @param id  
+    * @param updatePolicyPresetApplicationRequest  
+    * @return ApiResponse<UpdatePolicyPresetApplicationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updatePolicyPresetApplicationWithHttpInfo(id: java.util.UUID, updatePolicyPresetApplicationRequest: UpdatePolicyPresetApplicationRequest) : ApiResponse<UpdatePolicyPresetApplicationResponse?> {
+        val localVariableConfig = updatePolicyPresetApplicationRequestConfig(id = id, updatePolicyPresetApplicationRequest = updatePolicyPresetApplicationRequest)
+
+        return request<UpdatePolicyPresetApplicationRequest, UpdatePolicyPresetApplicationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updatePolicyPresetApplication
+    *
+    * @param id  
+    * @param updatePolicyPresetApplicationRequest  
+    * @return RequestConfig
+    */
+    fun updatePolicyPresetApplicationRequestConfig(id: java.util.UUID, updatePolicyPresetApplicationRequest: UpdatePolicyPresetApplicationRequest) : RequestConfig<UpdatePolicyPresetApplicationRequest> {
+        val localVariableBody = updatePolicyPresetApplicationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/policy-presets/{id}/applications".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

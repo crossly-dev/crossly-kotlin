@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -20,7 +20,7 @@
 
 package net.crossly.models.world
 
-import net.crossly.models.common.OpenClose
+import net.crossly.models.common.OpenClose2
 
 import com.squareup.moshi.Json
 
@@ -39,25 +39,25 @@ import com.squareup.moshi.Json
 data class UpdateWorldAttendantResponseDataHoursDays (
 
     @Json(name = "0")
-    val _0: OpenClose? = null,
+    val _0: OpenClose2? = null,
 
     @Json(name = "1")
-    val _1: OpenClose? = null,
+    val _1: OpenClose2? = null,
 
     @Json(name = "2")
-    val _2: OpenClose? = null,
+    val _2: OpenClose2? = null,
 
     @Json(name = "3")
-    val _3: OpenClose? = null,
+    val _3: OpenClose2? = null,
 
     @Json(name = "4")
-    val _4: OpenClose? = null,
+    val _4: OpenClose2? = null,
 
     @Json(name = "5")
-    val _5: OpenClose? = null,
+    val _5: OpenClose2? = null,
 
     @Json(name = "6")
-    val _6: OpenClose? = null
+    val _6: OpenClose2? = null
 
 )
 

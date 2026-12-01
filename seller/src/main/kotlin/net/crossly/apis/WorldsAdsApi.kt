@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,6 +22,7 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.common.EnabledRequest
 import net.crossly.models.common.Error
 import net.crossly.models.world.GetWorldExperienceAdReportResponse
 import net.crossly.models.world.GetWorldExperienceAdResponse
@@ -54,6 +55,7 @@ class WorldsAdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), for the token&#39;s owner: Sponsored Listings labelled \&quot;Ad\&quot;, served only to signed-in adults where the game&#39;s creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
     * 
     * @param experienceId  
+    * @param slots  (optional)
     * @return GetWorldExperienceAdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +65,8 @@ class WorldsAdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWorldExperienceAd(experienceId: kotlin.String) : GetWorldExperienceAdResponse {
-        val localVarResponse = getWorldExperienceAdWithHttpInfo(experienceId = experienceId)
+    fun getWorldExperienceAd(experienceId: kotlin.String, slots: java.math.BigDecimal? = null) : GetWorldExperienceAdResponse {
+        val localVarResponse = getWorldExperienceAdWithHttpInfo(experienceId = experienceId, slots = slots)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldExperienceAdResponse
@@ -85,14 +87,15 @@ class WorldsAdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), for the token&#39;s owner: Sponsored Listings labelled \&quot;Ad\&quot;, served only to signed-in adults where the game&#39;s creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
     * 
     * @param experienceId  
+    * @param slots  (optional)
     * @return ApiResponse<GetWorldExperienceAdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWorldExperienceAdWithHttpInfo(experienceId: kotlin.String) : ApiResponse<GetWorldExperienceAdResponse?> {
-        val localVariableConfig = getWorldExperienceAdRequestConfig(experienceId = experienceId)
+    fun getWorldExperienceAdWithHttpInfo(experienceId: kotlin.String, slots: java.math.BigDecimal? = null) : ApiResponse<GetWorldExperienceAdResponse?> {
+        val localVariableConfig = getWorldExperienceAdRequestConfig(experienceId = experienceId, slots = slots)
 
         return request<Unit, GetWorldExperienceAdResponse>(
             localVariableConfig
@@ -103,11 +106,17 @@ class WorldsAdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation getWorldExperienceAd
     *
     * @param experienceId  
+    * @param slots  (optional)
     * @return RequestConfig
     */
-    fun getWorldExperienceAdRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
+    fun getWorldExperienceAdRequestConfig(experienceId: kotlin.String, slots: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (slots != null) {
+                    put("slots", listOf(slots.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -124,6 +133,7 @@ class WorldsAdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
     * 
     * @param experienceId  
+    * @param days  (optional)
     * @return GetWorldExperienceAdReportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -133,8 +143,8 @@ class WorldsAdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWorldExperienceAdReport(experienceId: kotlin.String) : GetWorldExperienceAdReportResponse {
-        val localVarResponse = getWorldExperienceAdReportWithHttpInfo(experienceId = experienceId)
+    fun getWorldExperienceAdReport(experienceId: kotlin.String, days: java.math.BigDecimal? = null) : GetWorldExperienceAdReportResponse {
+        val localVarResponse = getWorldExperienceAdReportWithHttpInfo(experienceId = experienceId, days = days)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldExperienceAdReportResponse
@@ -155,14 +165,15 @@ class WorldsAdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
     * 
     * @param experienceId  
+    * @param days  (optional)
     * @return ApiResponse<GetWorldExperienceAdReportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWorldExperienceAdReportWithHttpInfo(experienceId: kotlin.String) : ApiResponse<GetWorldExperienceAdReportResponse?> {
-        val localVariableConfig = getWorldExperienceAdReportRequestConfig(experienceId = experienceId)
+    fun getWorldExperienceAdReportWithHttpInfo(experienceId: kotlin.String, days: java.math.BigDecimal? = null) : ApiResponse<GetWorldExperienceAdReportResponse?> {
+        val localVariableConfig = getWorldExperienceAdReportRequestConfig(experienceId = experienceId, days = days)
 
         return request<Unit, GetWorldExperienceAdReportResponse>(
             localVariableConfig
@@ -173,11 +184,17 @@ class WorldsAdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation getWorldExperienceAdReport
     *
     * @param experienceId  
+    * @param days  (optional)
     * @return RequestConfig
     */
-    fun getWorldExperienceAdReportRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
+    fun getWorldExperienceAdReportRequestConfig(experienceId: kotlin.String, days: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (days != null) {
+                    put("days", listOf(days.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -264,6 +281,7 @@ class WorldsAdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
     * 
     * @param experienceId  
+    * @param enabledRequest  (optional)
     * @return GetWorldExperienceAdSettingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -273,8 +291,8 @@ class WorldsAdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateWorldExperienceAdSetting(experienceId: kotlin.String) : GetWorldExperienceAdSettingResponse {
-        val localVarResponse = updateWorldExperienceAdSettingWithHttpInfo(experienceId = experienceId)
+    fun updateWorldExperienceAdSetting(experienceId: kotlin.String, enabledRequest: EnabledRequest? = null) : GetWorldExperienceAdSettingResponse {
+        val localVarResponse = updateWorldExperienceAdSettingWithHttpInfo(experienceId = experienceId, enabledRequest = enabledRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetWorldExperienceAdSettingResponse
@@ -295,16 +313,17 @@ class WorldsAdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
     * 
     * @param experienceId  
+    * @param enabledRequest  (optional)
     * @return ApiResponse<GetWorldExperienceAdSettingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateWorldExperienceAdSettingWithHttpInfo(experienceId: kotlin.String) : ApiResponse<GetWorldExperienceAdSettingResponse?> {
-        val localVariableConfig = updateWorldExperienceAdSettingRequestConfig(experienceId = experienceId)
+    fun updateWorldExperienceAdSettingWithHttpInfo(experienceId: kotlin.String, enabledRequest: EnabledRequest? = null) : ApiResponse<GetWorldExperienceAdSettingResponse?> {
+        val localVariableConfig = updateWorldExperienceAdSettingRequestConfig(experienceId = experienceId, enabledRequest = enabledRequest)
 
-        return request<Unit, GetWorldExperienceAdSettingResponse>(
+        return request<EnabledRequest, GetWorldExperienceAdSettingResponse>(
             localVariableConfig
         )
     }
@@ -313,12 +332,14 @@ class WorldsAdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateWorldExperienceAdSetting
     *
     * @param experienceId  
+    * @param enabledRequest  (optional)
     * @return RequestConfig
     */
-    fun updateWorldExperienceAdSettingRequestConfig(experienceId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorldExperienceAdSettingRequestConfig(experienceId: kotlin.String, enabledRequest: EnabledRequest? = null) : RequestConfig<EnabledRequest> {
+        val localVariableBody = enabledRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

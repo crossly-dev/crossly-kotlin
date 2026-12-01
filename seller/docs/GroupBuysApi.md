@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 <a name="createGroupBuy"></a>
 # **createGroupBuy**
-> CreateBreakResponse createGroupBuy()
+> CreateBreakResponse createGroupBuy(createGroupBuyRequest)
 
 Run a group buy on a listing with stock: price tiers by committed quantity, a goal and minimum to proceed, a per-buyer max, a deadline, authorize-now or pay-now-refund-the-difference, a goal-miss policy (cancel, proceed, extend once), visibility, placement and share copy. The original body (tiers by buyer count, minBuyers, days) is still accepted.
 
@@ -28,8 +28,9 @@ Run a group buy on a listing with stock: price tiers by committed quantity, a go
 //import net.crossly.models.*
 
 val apiInstance = GroupBuysApi()
+val createGroupBuyRequest : CreateGroupBuyRequest =  // CreateGroupBuyRequest | 
 try {
-    val result : CreateBreakResponse = apiInstance.createGroupBuy()
+    val result : CreateBreakResponse = apiInstance.createGroupBuy(createGroupBuyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling GroupBuysApi#createGroupBuy")
@@ -41,7 +42,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createGroupBuyRequest** | **CreateGroupBuyRequest**|  |
 
 ### Return type
 
@@ -55,7 +59,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createGroupBuyCancel"></a>
@@ -154,7 +158,7 @@ Configure PersonalAccessToken:
 
 <a name="createGroupBuyExtend"></a>
 # **createGroupBuyExtend**
-> CreateGroupBuyExtendResponse createGroupBuyExtend(id)
+> CreateGroupBuyExtendResponse createGroupBuyExtend(id, createGroupBuyExtendRequest)
 
 Move the deadline later by N days (authorize-now pools run at most 6 days, pay-now pools 30).
 
@@ -166,8 +170,9 @@ Move the deadline later by N days (authorize-now pools run at most 6 days, pay-n
 
 val apiInstance = GroupBuysApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createGroupBuyExtendRequest : CreateGroupBuyExtendRequest =  // CreateGroupBuyExtendRequest | 
 try {
-    val result : CreateGroupBuyExtendResponse = apiInstance.createGroupBuyExtend(id)
+    val result : CreateGroupBuyExtendResponse = apiInstance.createGroupBuyExtend(id, createGroupBuyExtendRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling GroupBuysApi#createGroupBuyExtend")
@@ -183,6 +188,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createGroupBuyExtendRequest** | **CreateGroupBuyExtendRequest**|  | [optional]
 
 ### Return type
 
@@ -196,12 +202,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createGroupBuyMessage"></a>
 # **createGroupBuyMessage**
-> CreateGroupBuyMessageResponse createGroupBuyMessage(id)
+> CreateGroupBuyMessageResponse createGroupBuyMessage(id, createGroupBuyMessageRequest)
 
 Send a notification to every buyer committed to the group buy.
 
@@ -213,8 +219,9 @@ Send a notification to every buyer committed to the group buy.
 
 val apiInstance = GroupBuysApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createGroupBuyMessageRequest : CreateGroupBuyMessageRequest =  // CreateGroupBuyMessageRequest | 
 try {
-    val result : CreateGroupBuyMessageResponse = apiInstance.createGroupBuyMessage(id)
+    val result : CreateGroupBuyMessageResponse = apiInstance.createGroupBuyMessage(id, createGroupBuyMessageRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling GroupBuysApi#createGroupBuyMessage")
@@ -230,6 +237,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createGroupBuyMessageRequest** | **CreateGroupBuyMessageRequest**|  | [optional]
 
 ### Return type
 
@@ -243,7 +251,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getGroupBuy"></a>
@@ -385,7 +393,7 @@ Configure PersonalAccessToken:
 
 <a name="updateGroupBuy"></a>
 # **updateGroupBuy**
-> UpdateGroupBuyResponse updateGroupBuy(id)
+> DeleteLiveClipResponse updateGroupBuy(id, updateGroupBuyRequest)
 
 Edit a group buy. Copy, visibility, placement and the per-buyer max change any time; tiers, goal, minimum, payment mode and goal-miss policy only before anyone commits.
 
@@ -397,8 +405,9 @@ Edit a group buy. Copy, visibility, placement and the per-buyer max change any t
 
 val apiInstance = GroupBuysApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateGroupBuyRequest : UpdateGroupBuyRequest =  // UpdateGroupBuyRequest | 
 try {
-    val result : UpdateGroupBuyResponse = apiInstance.updateGroupBuy(id)
+    val result : DeleteLiveClipResponse = apiInstance.updateGroupBuy(id, updateGroupBuyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling GroupBuysApi#updateGroupBuy")
@@ -414,10 +423,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateGroupBuyRequest** | **UpdateGroupBuyRequest**|  | [optional]
 
 ### Return type
 
-**UpdateGroupBuyResponse**
+**DeleteLiveClipResponse**
 
 ### Authorization
 
@@ -427,6 +437,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

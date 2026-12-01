@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,11 +22,23 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.product.CreateProductFeedCopyRequest
+import net.crossly.models.product.CreateProductFeedCopyResponse
+import net.crossly.models.product.CreateProductFeedRequest
+import net.crossly.models.product.CreateProductFeedRotateRequest
 import net.crossly.models.common.Error
+import net.crossly.models.product.GetProductFeedFetchResponse
+import net.crossly.models.product.GetProductFeedIssueResponse
+import net.crossly.models.product.GetProductFeedItemResponse
+import net.crossly.models.product.GetProductFeedPreviewResponse
 import net.crossly.models.product.GetProductFeedReportResponse
+import net.crossly.models.product.GetProductFeedResponse
 import net.crossly.models.product.ListProductFeedsItem
 import net.crossly.models.product.ListProductFeedsResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.product.UpdateProductFeedItemRequest
+import net.crossly.models.product.UpdateProductFeedItemResponse
+import net.crossly.models.product.UpdateProductFeedRequest
 
 import com.squareup.moshi.Json
 
@@ -52,8 +64,9 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Create a hosted product feed for a channel. Returns its secret URL.
+    * Create a hosted product feed in the store for a channel. Returns its secret URL.
     * 
+    * @param createProductFeedRequest  
     * @return ListProductFeedsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -63,8 +76,8 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createProductFeed() : ListProductFeedsItem {
-        val localVarResponse = createProductFeedWithHttpInfo()
+    fun createProductFeed(createProductFeedRequest: CreateProductFeedRequest) : ListProductFeedsItem {
+        val localVarResponse = createProductFeedWithHttpInfo(createProductFeedRequest = createProductFeedRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListProductFeedsItem
@@ -82,18 +95,19 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Create a hosted product feed for a channel. Returns its secret URL.
+    * Create a hosted product feed in the store for a channel. Returns its secret URL.
     * 
+    * @param createProductFeedRequest  
     * @return ApiResponse<ListProductFeedsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createProductFeedWithHttpInfo() : ApiResponse<ListProductFeedsItem?> {
-        val localVariableConfig = createProductFeedRequestConfig()
+    fun createProductFeedWithHttpInfo(createProductFeedRequest: CreateProductFeedRequest) : ApiResponse<ListProductFeedsItem?> {
+        val localVariableConfig = createProductFeedRequestConfig(createProductFeedRequest = createProductFeedRequest)
 
-        return request<Unit, ListProductFeedsItem>(
+        return request<CreateProductFeedRequest, ListProductFeedsItem>(
             localVariableConfig
         )
     }
@@ -101,12 +115,14 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     /**
     * To obtain the request config of the operation createProductFeed
     *
+    * @param createProductFeedRequest  
     * @return RequestConfig
     */
-    fun createProductFeedRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createProductFeedRequestConfig(createProductFeedRequest: CreateProductFeedRequest) : RequestConfig<CreateProductFeedRequest> {
+        val localVariableBody = createProductFeedRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -119,7 +135,81 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Rotate the feed token. The old URL stops answering immediately; paste the new one into the channel.
+    * Copy the feed’s settings to other stores as new feeds, each with its own URL.
+    * 
+    * @param id  
+    * @param createProductFeedCopyRequest  
+    * @return CreateProductFeedCopyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createProductFeedCopy(id: java.util.UUID, createProductFeedCopyRequest: CreateProductFeedCopyRequest) : CreateProductFeedCopyResponse {
+        val localVarResponse = createProductFeedCopyWithHttpInfo(id = id, createProductFeedCopyRequest = createProductFeedCopyRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateProductFeedCopyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Copy the feed’s settings to other stores as new feeds, each with its own URL.
+    * 
+    * @param id  
+    * @param createProductFeedCopyRequest  
+    * @return ApiResponse<CreateProductFeedCopyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createProductFeedCopyWithHttpInfo(id: java.util.UUID, createProductFeedCopyRequest: CreateProductFeedCopyRequest) : ApiResponse<CreateProductFeedCopyResponse?> {
+        val localVariableConfig = createProductFeedCopyRequestConfig(id = id, createProductFeedCopyRequest = createProductFeedCopyRequest)
+
+        return request<CreateProductFeedCopyRequest, CreateProductFeedCopyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createProductFeedCopy
+    *
+    * @param id  
+    * @param createProductFeedCopyRequest  
+    * @return RequestConfig
+    */
+    fun createProductFeedCopyRequestConfig(id: java.util.UUID, createProductFeedCopyRequest: CreateProductFeedCopyRequest) : RequestConfig<CreateProductFeedCopyRequest> {
+        val localVariableBody = createProductFeedCopyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/product-feeds/{id}/copy".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Drop a scheduled feed’s stored copy so the next fetch builds it fresh.
     * 
     * @param id  
     * @return ListProductFeedsItem
@@ -131,8 +221,8 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createProductFeedRotate(id: java.util.UUID) : ListProductFeedsItem {
-        val localVarResponse = createProductFeedRotateWithHttpInfo(id = id)
+    fun createProductFeedRefresh(id: java.util.UUID) : ListProductFeedsItem {
+        val localVarResponse = createProductFeedRefreshWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListProductFeedsItem
@@ -150,7 +240,7 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Rotate the feed token. The old URL stops answering immediately; paste the new one into the channel.
+    * Drop a scheduled feed’s stored copy so the next fetch builds it fresh.
     * 
     * @param id  
     * @return ApiResponse<ListProductFeedsItem?>
@@ -159,10 +249,152 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createProductFeedRotateWithHttpInfo(id: java.util.UUID) : ApiResponse<ListProductFeedsItem?> {
-        val localVariableConfig = createProductFeedRotateRequestConfig(id = id)
+    fun createProductFeedRefreshWithHttpInfo(id: java.util.UUID) : ApiResponse<ListProductFeedsItem?> {
+        val localVariableConfig = createProductFeedRefreshRequestConfig(id = id)
 
         return request<Unit, ListProductFeedsItem>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createProductFeedRefresh
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createProductFeedRefreshRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/product-feeds/{id}/refresh".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * End a rotation’s grace window now: the previous URL stops answering.
+    * 
+    * @param id  
+    * @return ListProductFeedsItem
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createProductFeedRevokePrevious(id: java.util.UUID) : ListProductFeedsItem {
+        val localVarResponse = createProductFeedRevokePreviousWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListProductFeedsItem
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * End a rotation’s grace window now: the previous URL stops answering.
+    * 
+    * @param id  
+    * @return ApiResponse<ListProductFeedsItem?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createProductFeedRevokePreviousWithHttpInfo(id: java.util.UUID) : ApiResponse<ListProductFeedsItem?> {
+        val localVariableConfig = createProductFeedRevokePreviousRequestConfig(id = id)
+
+        return request<Unit, ListProductFeedsItem>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createProductFeedRevokePrevious
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createProductFeedRevokePreviousRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/product-feeds/{id}/revoke-previous".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Give the feed a new secret URL. The old URL keeps answering for graceHours (default: the feed’s setting; 0 &#x3D; stops at once).
+    * 
+    * @param id  
+    * @param createProductFeedRotateRequest  (optional)
+    * @return ListProductFeedsItem
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createProductFeedRotate(id: java.util.UUID, createProductFeedRotateRequest: CreateProductFeedRotateRequest? = null) : ListProductFeedsItem {
+        val localVarResponse = createProductFeedRotateWithHttpInfo(id = id, createProductFeedRotateRequest = createProductFeedRotateRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListProductFeedsItem
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Give the feed a new secret URL. The old URL keeps answering for graceHours (default: the feed’s setting; 0 &#x3D; stops at once).
+    * 
+    * @param id  
+    * @param createProductFeedRotateRequest  (optional)
+    * @return ApiResponse<ListProductFeedsItem?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createProductFeedRotateWithHttpInfo(id: java.util.UUID, createProductFeedRotateRequest: CreateProductFeedRotateRequest? = null) : ApiResponse<ListProductFeedsItem?> {
+        val localVariableConfig = createProductFeedRotateRequestConfig(id = id, createProductFeedRotateRequest = createProductFeedRotateRequest)
+
+        return request<CreateProductFeedRotateRequest, ListProductFeedsItem>(
             localVariableConfig
         )
     }
@@ -171,12 +403,14 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createProductFeedRotate
     *
     * @param id  
+    * @param createProductFeedRotateRequest  (optional)
     * @return RequestConfig
     */
-    fun createProductFeedRotateRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createProductFeedRotateRequestConfig(id: java.util.UUID, createProductFeedRotateRequest: CreateProductFeedRotateRequest? = null) : RequestConfig<CreateProductFeedRotateRequest> {
+        val localVariableBody = createProductFeedRotateRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -259,7 +493,511 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Validate a feed: per-item errors (held back) and warnings (sent, limited reach), plus sample rendered items.
+    * Remove one listing’s override from this feed.
+    * 
+    * @param id  
+    * @param listingId  
+    * @return OkResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun deleteProductFeedItem(id: java.util.UUID, listingId: java.util.UUID) : OkResponse {
+        val localVarResponse = deleteProductFeedItemWithHttpInfo(id = id, listingId = listingId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Remove one listing’s override from this feed.
+    * 
+    * @param id  
+    * @param listingId  
+    * @return ApiResponse<OkResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun deleteProductFeedItemWithHttpInfo(id: java.util.UUID, listingId: java.util.UUID) : ApiResponse<OkResponse?> {
+        val localVariableConfig = deleteProductFeedItemRequestConfig(id = id, listingId = listingId)
+
+        return request<Unit, OkResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation deleteProductFeedItem
+    *
+    * @param id  
+    * @param listingId  
+    * @return RequestConfig
+    */
+    fun deleteProductFeedItemRequestConfig(id: java.util.UUID, listingId: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/product-feeds/{id}/items/{listingId}".replace("{"+"id"+"}", "$id").replace("{"+"listingId"+"}", "$listingId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One feed: its settings, URLs, store and domain, and when it was last fetched and by whom.
+    * 
+    * @param id  
+    * @return GetProductFeedResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getProductFeed(id: java.util.UUID) : GetProductFeedResponse {
+        val localVarResponse = getProductFeedWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetProductFeedResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One feed: its settings, URLs, store and domain, and when it was last fetched and by whom.
+    * 
+    * @param id  
+    * @return ApiResponse<GetProductFeedResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getProductFeedWithHttpInfo(id: java.util.UUID) : ApiResponse<GetProductFeedResponse?> {
+        val localVariableConfig = getProductFeedRequestConfig(id = id)
+
+        return request<Unit, GetProductFeedResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getProductFeed
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getProductFeedRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/product-feeds/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Who fetched the feed and when (90 days): the channel, status, served from copy or live, item count, size.
+    * 
+    * @param id  
+    * @param before  (optional)
+    * @param limit  (optional)
+    * @return GetProductFeedFetchResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getProductFeedFetch(id: java.util.UUID, before: java.time.OffsetDateTime? = null, limit: kotlin.Int? = null) : GetProductFeedFetchResponse {
+        val localVarResponse = getProductFeedFetchWithHttpInfo(id = id, before = before, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetProductFeedFetchResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Who fetched the feed and when (90 days): the channel, status, served from copy or live, item count, size.
+    * 
+    * @param id  
+    * @param before  (optional)
+    * @param limit  (optional)
+    * @return ApiResponse<GetProductFeedFetchResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getProductFeedFetchWithHttpInfo(id: java.util.UUID, before: java.time.OffsetDateTime? = null, limit: kotlin.Int? = null) : ApiResponse<GetProductFeedFetchResponse?> {
+        val localVariableConfig = getProductFeedFetchRequestConfig(id = id, before = before, limit = limit)
+
+        return request<Unit, GetProductFeedFetchResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getProductFeedFetch
+    *
+    * @param id  
+    * @param before  (optional)
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun getProductFeedFetchRequestConfig(id: java.util.UUID, before: java.time.OffsetDateTime? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (before != null) {
+                    put("before", listOf(parseDateToQueryString(before)))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/product-feeds/{id}/fetches".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter severity
+     */
+     enum class Severity_getProductFeedIssue(val value: kotlin.String) {
+         @Json(name = "error") ERROR("error"),
+         @Json(name = "warning") WARNING("warning"),
+         ;
+     }
+
+    /**
+    * The feed’s flagged items one page at a time, by issue code and severity. Pass nextCursor back as after.
+    * 
+    * @param id  
+    * @param code  (optional)
+    * @param severity  (optional)
+    * @param after  (optional)
+    * @param limit  (optional)
+    * @return GetProductFeedIssueResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getProductFeedIssue(id: java.util.UUID, code: kotlin.String? = null, severity: Severity_getProductFeedIssue? = null, after: java.util.UUID? = null, limit: kotlin.Int? = null) : GetProductFeedIssueResponse {
+        val localVarResponse = getProductFeedIssueWithHttpInfo(id = id, code = code, severity = severity, after = after, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetProductFeedIssueResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The feed’s flagged items one page at a time, by issue code and severity. Pass nextCursor back as after.
+    * 
+    * @param id  
+    * @param code  (optional)
+    * @param severity  (optional)
+    * @param after  (optional)
+    * @param limit  (optional)
+    * @return ApiResponse<GetProductFeedIssueResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getProductFeedIssueWithHttpInfo(id: java.util.UUID, code: kotlin.String? = null, severity: Severity_getProductFeedIssue? = null, after: java.util.UUID? = null, limit: kotlin.Int? = null) : ApiResponse<GetProductFeedIssueResponse?> {
+        val localVariableConfig = getProductFeedIssueRequestConfig(id = id, code = code, severity = severity, after = after, limit = limit)
+
+        return request<Unit, GetProductFeedIssueResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getProductFeedIssue
+    *
+    * @param id  
+    * @param code  (optional)
+    * @param severity  (optional)
+    * @param after  (optional)
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun getProductFeedIssueRequestConfig(id: java.util.UUID, code: kotlin.String? = null, severity: Severity_getProductFeedIssue? = null, after: java.util.UUID? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (code != null) {
+                    put("code", listOf(code.toString()))
+                }
+                if (severity != null) {
+                    put("severity", listOf(severity.toString()))
+                }
+                if (after != null) {
+                    put("after", listOf(after.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/product-feeds/{id}/issues".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The feed’s per-item overrides (title, GTIN, category, custom labels… for this feed only).
+    * 
+    * @param id  
+    * @return GetProductFeedItemResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getProductFeedItem(id: java.util.UUID) : GetProductFeedItemResponse {
+        val localVarResponse = getProductFeedItemWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetProductFeedItemResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The feed’s per-item overrides (title, GTIN, category, custom labels… for this feed only).
+    * 
+    * @param id  
+    * @return ApiResponse<GetProductFeedItemResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getProductFeedItemWithHttpInfo(id: java.util.UUID) : ApiResponse<GetProductFeedItemResponse?> {
+        val localVariableConfig = getProductFeedItemRequestConfig(id = id)
+
+        return request<Unit, GetProductFeedItemResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getProductFeedItem
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getProductFeedItemRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/product-feeds/{id}/items".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter format
+     */
+     enum class Format_getProductFeedPreview(val value: kotlin.String) {
+         @Json(name = "xml") XML("xml"),
+         @Json(name = "tsv") TSV("tsv"),
+         @Json(name = "csv") CSV("csv"),
+         @Json(name = "atom") ATOM("atom"),
+         @Json(name = "json") JSON("json"),
+         ;
+     }
+
+    /**
+    * A page of the feed exactly as the channel reads it: every column per item, and the raw document text.
+    * 
+    * @param id  
+    * @param format  (optional)
+    * @param after  (optional)
+    * @param limit  (optional)
+    * @return GetProductFeedPreviewResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getProductFeedPreview(id: java.util.UUID, format: Format_getProductFeedPreview? = null, after: java.util.UUID? = null, limit: kotlin.Int? = null) : GetProductFeedPreviewResponse {
+        val localVarResponse = getProductFeedPreviewWithHttpInfo(id = id, format = format, after = after, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetProductFeedPreviewResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * A page of the feed exactly as the channel reads it: every column per item, and the raw document text.
+    * 
+    * @param id  
+    * @param format  (optional)
+    * @param after  (optional)
+    * @param limit  (optional)
+    * @return ApiResponse<GetProductFeedPreviewResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getProductFeedPreviewWithHttpInfo(id: java.util.UUID, format: Format_getProductFeedPreview? = null, after: java.util.UUID? = null, limit: kotlin.Int? = null) : ApiResponse<GetProductFeedPreviewResponse?> {
+        val localVariableConfig = getProductFeedPreviewRequestConfig(id = id, format = format, after = after, limit = limit)
+
+        return request<Unit, GetProductFeedPreviewResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getProductFeedPreview
+    *
+    * @param id  
+    * @param format  (optional)
+    * @param after  (optional)
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun getProductFeedPreviewRequestConfig(id: java.util.UUID, format: Format_getProductFeedPreview? = null, after: java.util.UUID? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (format != null) {
+                    put("format", listOf(format.toString()))
+                }
+                if (after != null) {
+                    put("after", listOf(after.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/product-feeds/{id}/preview".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Validate a feed: counts per issue, items with errors (held back) and warnings (sent, limited reach), sample items, store domain and currency.
     * 
     * @param id  
     * @return GetProductFeedReportResponse
@@ -290,7 +1028,7 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Validate a feed: per-item errors (held back) and warnings (sent, limited reach), plus sample rendered items.
+    * Validate a feed: counts per issue, items with errors (held back) and warnings (sent, limited reach), sample items, store domain and currency.
     * 
     * @param id  
     * @return ApiResponse<GetProductFeedReportResponse?>
@@ -329,7 +1067,7 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * List your hosted product feeds (Google Merchant Center, Meta catalogue, TikTok catalog) with their URLs and last-fetch stats.
+    * List the store’s hosted product feeds (Google, Meta, TikTok, Pinterest, Bing, Snapchat, RSS/Atom, JSON, CSV) with their URLs and last-fetch stats.
     * 
     * @return ListProductFeedsResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -359,7 +1097,7 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * List your hosted product feeds (Google Merchant Center, Meta catalogue, TikTok catalog) with their URLs and last-fetch stats.
+    * List the store’s hosted product feeds (Google, Meta, TikTok, Pinterest, Bing, Snapchat, RSS/Atom, JSON, CSV) with their URLs and last-fetch stats.
     * 
     * @return ApiResponse<ListProductFeedsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -396,9 +1134,10 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Edit a feed: name, default format, enabled, listing filters, output settings.
+    * Edit a feed: name, format, on/paused, which listings (filters), field mapping, currency and region, images, UTM, refresh schedule.
     * 
     * @param id  
+    * @param updateProductFeedRequest  
     * @return ListProductFeedsItem
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -408,8 +1147,8 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateProductFeed(id: java.util.UUID) : ListProductFeedsItem {
-        val localVarResponse = updateProductFeedWithHttpInfo(id = id)
+    fun updateProductFeed(id: java.util.UUID, updateProductFeedRequest: UpdateProductFeedRequest) : ListProductFeedsItem {
+        val localVarResponse = updateProductFeedWithHttpInfo(id = id, updateProductFeedRequest = updateProductFeedRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListProductFeedsItem
@@ -427,19 +1166,20 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     }
 
     /**
-    * Edit a feed: name, default format, enabled, listing filters, output settings.
+    * Edit a feed: name, format, on/paused, which listings (filters), field mapping, currency and region, images, UTM, refresh schedule.
     * 
     * @param id  
+    * @param updateProductFeedRequest  
     * @return ApiResponse<ListProductFeedsItem?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateProductFeedWithHttpInfo(id: java.util.UUID) : ApiResponse<ListProductFeedsItem?> {
-        val localVariableConfig = updateProductFeedRequestConfig(id = id)
+    fun updateProductFeedWithHttpInfo(id: java.util.UUID, updateProductFeedRequest: UpdateProductFeedRequest) : ApiResponse<ListProductFeedsItem?> {
+        val localVariableConfig = updateProductFeedRequestConfig(id = id, updateProductFeedRequest = updateProductFeedRequest)
 
-        return request<Unit, ListProductFeedsItem>(
+        return request<UpdateProductFeedRequest, ListProductFeedsItem>(
             localVariableConfig
         )
     }
@@ -448,17 +1188,96 @@ class ProductFeedsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation updateProductFeed
     *
     * @param id  
+    * @param updateProductFeedRequest  
     * @return RequestConfig
     */
-    fun updateProductFeedRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateProductFeedRequestConfig(id: java.util.UUID, updateProductFeedRequest: UpdateProductFeedRequest) : RequestConfig<UpdateProductFeedRequest> {
+        val localVariableBody = updateProductFeedRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.PATCH,
             path = "/v1/product-feeds/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Set one listing’s override in this feed (the listing itself is unchanged). All fields empty removes it.
+    * 
+    * @param id  
+    * @param listingId  
+    * @param updateProductFeedItemRequest  
+    * @return UpdateProductFeedItemResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateProductFeedItem(id: java.util.UUID, listingId: java.util.UUID, updateProductFeedItemRequest: UpdateProductFeedItemRequest) : UpdateProductFeedItemResponse {
+        val localVarResponse = updateProductFeedItemWithHttpInfo(id = id, listingId = listingId, updateProductFeedItemRequest = updateProductFeedItemRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateProductFeedItemResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Set one listing’s override in this feed (the listing itself is unchanged). All fields empty removes it.
+    * 
+    * @param id  
+    * @param listingId  
+    * @param updateProductFeedItemRequest  
+    * @return ApiResponse<UpdateProductFeedItemResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateProductFeedItemWithHttpInfo(id: java.util.UUID, listingId: java.util.UUID, updateProductFeedItemRequest: UpdateProductFeedItemRequest) : ApiResponse<UpdateProductFeedItemResponse?> {
+        val localVariableConfig = updateProductFeedItemRequestConfig(id = id, listingId = listingId, updateProductFeedItemRequest = updateProductFeedItemRequest)
+
+        return request<UpdateProductFeedItemRequest, UpdateProductFeedItemResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateProductFeedItem
+    *
+    * @param id  
+    * @param listingId  
+    * @param updateProductFeedItemRequest  
+    * @return RequestConfig
+    */
+    fun updateProductFeedItemRequestConfig(id: java.util.UUID, listingId: java.util.UUID, updateProductFeedItemRequest: UpdateProductFeedItemRequest) : RequestConfig<UpdateProductFeedItemRequest> {
+        val localVariableBody = updateProductFeedItemRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/product-feeds/{id}/items/{listingId}".replace("{"+"id"+"}", "$id").replace("{"+"listingId"+"}", "$listingId"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

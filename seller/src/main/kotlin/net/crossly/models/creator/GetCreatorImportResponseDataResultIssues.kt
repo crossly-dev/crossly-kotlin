@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -65,18 +65,18 @@ data class GetCreatorImportResponseDataResultIssues (
     /**
      * 
      *
-     * Values: FORMAT,ENUM,BUDGET,REQUIRED,DUPLICATE,TOO_LARGE,MISSING_FILE,MODERATION,PLAN
+     * Values: FORMAT,ENUM,PLAN,BUDGET,REQUIRED,DUPLICATE,TOO_LARGE,MISSING_FILE,MODERATION
      */
     enum class Code(val value: kotlin.String) {
         @Json(name = "format") FORMAT("format"),
         @Json(name = "enum") ENUM("enum"),
+        @Json(name = "plan") PLAN("plan"),
         @Json(name = "budget") BUDGET("budget"),
         @Json(name = "required") REQUIRED("required"),
         @Json(name = "duplicate") DUPLICATE("duplicate"),
         @Json(name = "too_large") TOO_LARGE("too_large"),
         @Json(name = "missing_file") MISSING_FILE("missing_file"),
-        @Json(name = "moderation") MODERATION("moderation"),
-        @Json(name = "plan") PLAN("plan");
+        @Json(name = "moderation") MODERATION("moderation");
     }
     /**
      * 

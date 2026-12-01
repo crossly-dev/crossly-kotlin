@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -35,6 +35,7 @@ import com.squareup.moshi.Json
  * @param userId 
  * @param status 
  * @param source 
+ * @param images 
  * @param quantity 
  * @param quantityAvailable 
  * @param quantityReserved 
@@ -42,13 +43,14 @@ import com.squareup.moshi.Json
  * @param quantitySold 
  * @param color 
  * @param defaultTitle 
- * @param images 
  * @param tags 
  * @param labels 
  * @param includeTaxInLanded 
  * @param floorIsNet 
+ * @param isKit 
  * @param brand 
  * @param notes 
+ * @param storefrontId 
  * @param sku 
  * @param originalPrice 
  * @param condition 
@@ -66,6 +68,7 @@ import com.squareup.moshi.Json
  * @param warehouseLocation 
  * @param storageBin 
  * @param storageNote 
+ * @param locationId 
  * @param marketSkuId 
  * @param marketVariantId 
  * @param gradeKey 
@@ -75,6 +78,10 @@ import com.squareup.moshi.Json
  * @param costBasisCents 
  * @param supplier 
  * @param priceFloorCents 
+ * @param reorderPoint 
+ * @param parLevel 
+ * @param preferredSupplier 
+ * @param reorderAlertedAt 
  * @param acquiredAt 
  * @param acquiredSource 
  * @param weightLb 
@@ -82,7 +89,10 @@ import com.squareup.moshi.Json
  * @param dimensionLIn 
  * @param dimensionWIn 
  * @param dimensionHIn 
+ * @param parcelSource 
  * @param allowanceAppId 
+ * @param assigneeMemberId 
+ * @param consignorId 
  * @param category 
  */
 
@@ -106,6 +116,9 @@ data class ListInventoryItem (
     @Json(name = "source")
     val source: kotlin.String,
 
+    @Json(name = "images")
+    val images: kotlin.collections.List<kotlin.String>,
+
     @Json(name = "quantity")
     val quantity: java.math.BigDecimal,
 
@@ -127,9 +140,6 @@ data class ListInventoryItem (
     @Json(name = "defaultTitle")
     val defaultTitle: kotlin.String,
 
-    @Json(name = "images")
-    val images: kotlin.collections.List<kotlin.String>,
-
     @Json(name = "tags")
     val tags: kotlin.collections.List<kotlin.String>,
 
@@ -142,11 +152,17 @@ data class ListInventoryItem (
     @Json(name = "floorIsNet")
     val floorIsNet: kotlin.Boolean,
 
+    @Json(name = "isKit")
+    val isKit: kotlin.Boolean,
+
     @Json(name = "brand")
     val brand: kotlin.String? = null,
 
     @Json(name = "notes")
     val notes: kotlin.String? = null,
+
+    @Json(name = "storefrontId")
+    val storefrontId: kotlin.String? = null,
 
     @Json(name = "sku")
     val sku: kotlin.String? = null,
@@ -199,6 +215,9 @@ data class ListInventoryItem (
     @Json(name = "storageNote")
     val storageNote: kotlin.String? = null,
 
+    @Json(name = "locationId")
+    val locationId: kotlin.String? = null,
+
     @Json(name = "marketSkuId")
     val marketSkuId: kotlin.String? = null,
 
@@ -226,6 +245,18 @@ data class ListInventoryItem (
     @Json(name = "priceFloorCents")
     val priceFloorCents: java.math.BigDecimal? = null,
 
+    @Json(name = "reorderPoint")
+    val reorderPoint: java.math.BigDecimal? = null,
+
+    @Json(name = "parLevel")
+    val parLevel: java.math.BigDecimal? = null,
+
+    @Json(name = "preferredSupplier")
+    val preferredSupplier: kotlin.String? = null,
+
+    @Json(name = "reorderAlertedAt")
+    val reorderAlertedAt: java.time.OffsetDateTime? = null,
+
     @Json(name = "acquiredAt")
     val acquiredAt: java.time.OffsetDateTime? = null,
 
@@ -247,8 +278,17 @@ data class ListInventoryItem (
     @Json(name = "dimensionHIn")
     val dimensionHIn: kotlin.String? = null,
 
+    @Json(name = "parcelSource")
+    val parcelSource: kotlin.String? = null,
+
     @Json(name = "allowanceAppId")
     val allowanceAppId: kotlin.String? = null,
+
+    @Json(name = "assigneeMemberId")
+    val assigneeMemberId: kotlin.String? = null,
+
+    @Json(name = "consignorId")
+    val consignorId: kotlin.String? = null,
 
     @Json(name = "category")
     val category: MainSub? = null

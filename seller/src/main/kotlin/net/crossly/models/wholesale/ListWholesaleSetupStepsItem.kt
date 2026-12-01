@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -58,27 +58,27 @@ data class ListWholesaleSetupStepsItem (
     /**
      * WHOLESALE_SETUP_STEP_IDS (@crosslister/shared/wholesale).
      *
-     * Values: LIVE,CATALOG,RETURNS,VISIBILITY,PAYMENT,SHIPS_FROM,PROFILE
+     * Values: LIVE,VISIBILITY,CATALOG,RETURNS,PROFILE,PAYMENT,SHIPS_FROM
      */
     enum class Id(val value: kotlin.String) {
         @Json(name = "live") LIVE("live"),
+        @Json(name = "visibility") VISIBILITY("visibility"),
         @Json(name = "catalog") CATALOG("catalog"),
         @Json(name = "returns") RETURNS("returns"),
-        @Json(name = "visibility") VISIBILITY("visibility"),
+        @Json(name = "profile") PROFILE("profile"),
         @Json(name = "payment") PAYMENT("payment"),
-        @Json(name = "ships_from") SHIPS_FROM("ships_from"),
-        @Json(name = "profile") PROFILE("profile");
+        @Json(name = "ships_from") SHIPS_FROM("ships_from");
     }
     /**
      * The Hub page that completes it (W2: the trade profile replaced Setup).
      *
-     * Values: INVOICES,BUYERS,CATALOGS,PROFILE
+     * Values: INVOICES,PROFILE,BUYERS,CATALOGS
      */
     enum class Tab(val value: kotlin.String) {
         @Json(name = "invoices") INVOICES("invoices"),
+        @Json(name = "profile") PROFILE("profile"),
         @Json(name = "buyers") BUYERS("buyers"),
-        @Json(name = "catalogs") CATALOGS("catalogs"),
-        @Json(name = "profile") PROFILE("profile");
+        @Json(name = "catalogs") CATALOGS("catalogs");
     }
 }
 

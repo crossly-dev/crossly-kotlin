@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -28,6 +28,7 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param stale 
  * @param aiMedia 
  * @param aiMediaDetected 
  * @param pricing 
@@ -53,9 +54,13 @@ import com.squareup.moshi.Json
  * @param automationBlockedChainIds 
  * @param workflowBlockedIds 
  * @param workflowAssignedIds 
+ * @param daysListed 
  * @param brand 
  * @param name 
  * @param description 
+ * @param currency 
+ * @param storefrontId 
+ * @param images 
  * @param sku 
  * @param condition 
  * @param propertySize 
@@ -66,20 +71,20 @@ import com.squareup.moshi.Json
  * @param gender 
  * @param itemType 
  * @param sizeSystem 
- * @param images 
  * @param videoUrl 
  * @param gradeKey 
  * @param grading 
+ * @param firstListedAt 
  * @param priceFloorCents 
  * @param weightLb 
  * @param weightOz 
  * @param dimensionLIn 
  * @param dimensionWIn 
  * @param dimensionHIn 
+ * @param assigneeMemberId 
  * @param title 
  * @param descriptionHtml 
  * @param price 
- * @param currency 
  * @param publishAt 
  * @param scheduledPlatforms 
  * @param parentListingId 
@@ -90,13 +95,19 @@ import com.squareup.moshi.Json
  * @param soldAt 
  * @param ebayAttributesEnrichedAt 
  * @param duplicateOfListingId 
+ * @param duplicatedFromId 
  * @param clientDraftId 
  * @param attributedOauthAppId 
  * @param attributedGrantId 
  * @param quotaBucket 
+ * @param lastPriceChangeAt 
+ * @param qualityScore 
  */
 
 data class ListListingsItem (
+
+    @Json(name = "stale")
+    val stale: kotlin.Boolean,
 
     @Json(name = "aiMedia")
     val aiMedia: kotlin.Boolean,
@@ -173,6 +184,9 @@ data class ListListingsItem (
     @Json(name = "workflowAssignedIds")
     val workflowAssignedIds: kotlin.collections.List<kotlin.String>,
 
+    @Json(name = "daysListed")
+    val daysListed: java.math.BigDecimal? = null,
+
     @Json(name = "brand")
     val brand: kotlin.String? = null,
 
@@ -181,6 +195,15 @@ data class ListListingsItem (
 
     @Json(name = "description")
     val description: kotlin.String? = null,
+
+    @Json(name = "currency")
+    val currency: kotlin.String? = null,
+
+    @Json(name = "storefrontId")
+    val storefrontId: kotlin.String? = null,
+
+    @Json(name = "images")
+    val images: kotlin.collections.List<kotlin.String>? = null,
 
     @Json(name = "sku")
     val sku: kotlin.String? = null,
@@ -212,9 +235,6 @@ data class ListListingsItem (
     @Json(name = "sizeSystem")
     val sizeSystem: kotlin.String? = null,
 
-    @Json(name = "images")
-    val images: kotlin.collections.List<kotlin.String>? = null,
-
     @Json(name = "videoUrl")
     val videoUrl: kotlin.String? = null,
 
@@ -223,6 +243,9 @@ data class ListListingsItem (
 
     @Json(name = "grading")
     val grading: CreateBulkBatchItemResponseGrading? = null,
+
+    @Json(name = "firstListedAt")
+    val firstListedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "priceFloorCents")
     val priceFloorCents: java.math.BigDecimal? = null,
@@ -242,6 +265,9 @@ data class ListListingsItem (
     @Json(name = "dimensionHIn")
     val dimensionHIn: kotlin.String? = null,
 
+    @Json(name = "assigneeMemberId")
+    val assigneeMemberId: kotlin.String? = null,
+
     @Json(name = "title")
     val title: kotlin.String? = null,
 
@@ -250,9 +276,6 @@ data class ListListingsItem (
 
     @Json(name = "price")
     val price: kotlin.String? = null,
-
-    @Json(name = "currency")
-    val currency: kotlin.String? = null,
 
     @Json(name = "publishAt")
     val publishAt: java.time.OffsetDateTime? = null,
@@ -284,6 +307,9 @@ data class ListListingsItem (
     @Json(name = "duplicateOfListingId")
     val duplicateOfListingId: kotlin.String? = null,
 
+    @Json(name = "duplicatedFromId")
+    val duplicatedFromId: kotlin.String? = null,
+
     @Json(name = "clientDraftId")
     val clientDraftId: kotlin.String? = null,
 
@@ -294,7 +320,13 @@ data class ListListingsItem (
     val attributedGrantId: kotlin.String? = null,
 
     @Json(name = "quotaBucket")
-    val quotaBucket: kotlin.String? = null
+    val quotaBucket: kotlin.String? = null,
+
+    @Json(name = "lastPriceChangeAt")
+    val lastPriceChangeAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "qualityScore")
+    val qualityScore: java.math.BigDecimal? = null
 
 ) {
 

@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,43 +22,73 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.cbx.CreateCbxAccrualPurchaseRequest
 import net.crossly.models.cbx.CreateCbxAccrualPurchaseResponse
+import net.crossly.models.cbx.CreateCbxAccrualRequest
 import net.crossly.models.cbx.CreateCbxAccrualResponse
+import net.crossly.models.cbx.CreateCbxAdCreditPurchaseRequest
 import net.crossly.models.cbx.CreateCbxAdCreditPurchaseResponse
 import net.crossly.models.cbx.CreateCbxAdCreditQuoteResponse
+import net.crossly.models.cbx.CreateCbxAdCreditSpendRequest
 import net.crossly.models.cbx.CreateCbxAdCreditSpendResponse
 import net.crossly.models.cbx.CreateCbxBoostPauseResponse
+import net.crossly.models.cbx.CreateCbxBoostRequest
 import net.crossly.models.cbx.CreateCbxBoostResponse
+import net.crossly.models.cbx.CreateCbxCampaignExecuteByCampaignIdRequest
 import net.crossly.models.cbx.CreateCbxCampaignExecuteByCampaignIdResponse
 import net.crossly.models.cbx.CreateCbxCampaignPreviewResponse
+import net.crossly.models.cbx.CreateCbxCampaignRequest
 import net.crossly.models.cbx.CreateCbxCampaignResponse
+import net.crossly.models.cbx.CreateCbxClaimQuoteRequest
 import net.crossly.models.cbx.CreateCbxClaimQuoteResponse
+import net.crossly.models.cbx.CreateCbxClaimRequest
 import net.crossly.models.cbx.CreateCbxClaimResponse
 import net.crossly.models.cbx.CreateCbxClaimSendResponse
+import net.crossly.models.cbx.CreateCbxCreditDrawRequest
 import net.crossly.models.cbx.CreateCbxCreditDrawResponse
+import net.crossly.models.cbx.CreateCbxCreditFreezeRequest
 import net.crossly.models.cbx.CreateCbxCreditFreezeResponse
 import net.crossly.models.cbx.CreateCbxCreditRefreshResponse
+import net.crossly.models.cbx.CreateCbxCreditRepayRequest
 import net.crossly.models.cbx.CreateCbxCreditRepayResponse
 import net.crossly.models.cbx.CreateCbxDisbursementRuleCheckResponse
+import net.crossly.models.cbx.CreateCbxDisbursementRuleRequest
 import net.crossly.models.cbx.CreateCbxDisbursementRuleResponse
+import net.crossly.models.cbx.CreateCbxEarnTierRequest
 import net.crossly.models.cbx.CreateCbxEarnTierResponse
+import net.crossly.models.cbx.CreateCbxRateQuoteRequest
 import net.crossly.models.cbx.CreateCbxRateQuoteResponse
+import net.crossly.models.cbx.CreateCbxRedemptionQuoteRequest
 import net.crossly.models.cbx.CreateCbxRedemptionQuoteResponse
+import net.crossly.models.cbx.CreateCbxRedemptionRequest
 import net.crossly.models.cbx.CreateCbxRedemptionResponse
+import net.crossly.models.cbx.CreateCbxReserveRequest
 import net.crossly.models.cbx.CreateCbxReserveResponse
+import net.crossly.models.cbx.CreateCbxRevenueSweepRequest
 import net.crossly.models.cbx.CreateCbxRevenueSweepResponse
+import net.crossly.models.cbx.CreateCbxSpendRequest
 import net.crossly.models.cbx.CreateCbxSpendResponse
 import net.crossly.models.cbx.CreateCbxSpendReverseResponse
+import net.crossly.models.cbx.CreateCbxStakeTierRequest
 import net.crossly.models.cbx.CreateCbxStakeTierResponse
+import net.crossly.models.cbx.CreateCbxSubjectGrantRequest
 import net.crossly.models.cbx.CreateCbxSubjectGrantResponse
+import net.crossly.models.cbx.CreateCbxSubjectRequest
 import net.crossly.models.cbx.CreateCbxSubjectResponse
+import net.crossly.models.cbx.CreateCbxSubjectSpendPlanRequest
 import net.crossly.models.cbx.CreateCbxSubjectSpendPlanResponse
+import net.crossly.models.cbx.CreateCbxSubjectStakeRequest
 import net.crossly.models.cbx.CreateCbxSubjectStakeResponse
 import net.crossly.models.cbx.CreateCbxSubjectStakeUnstakeResponse
+import net.crossly.models.cbx.CreateCbxWalletChallengeRequest
 import net.crossly.models.cbx.CreateCbxWalletChallengeResponse
+import net.crossly.models.cbx.CreateCbxWalletPaymentConfirmRequest
 import net.crossly.models.cbx.CreateCbxWalletPaymentConfirmResponse
+import net.crossly.models.cbx.CreateCbxWalletPaymentQuoteRequest
 import net.crossly.models.cbx.CreateCbxWalletPaymentQuoteResponse
+import net.crossly.models.cbx.CreateCbxWalletPaymentResolveRequest
 import net.crossly.models.cbx.CreateCbxWalletPaymentResolveResponse
+import net.crossly.models.cbx.CreateCbxWalletVerifyRequest
 import net.crossly.models.cbx.CreateCbxWalletVerifyResponse
 import net.crossly.models.world.CreateWorldSpaceJoinResponse
 import net.crossly.models.common.Error
@@ -86,6 +116,7 @@ import net.crossly.models.cbx.ListCbxStakeTiersResponse
 import net.crossly.models.cbx.ListCbxSubjectGrantsResponse
 import net.crossly.models.cbx.ListCbxSubjectLedgerResponse
 import net.crossly.models.cbx.ListCbxWalletPaymentReviewResponse
+import net.crossly.models.common.ReasonRequest
 
 import com.squareup.moshi.Json
 
@@ -113,6 +144,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Record cashback a user earned, in cents.
     * The accrual is PENDING until its maturation window closes, then converts to CBX at that moment&#39;s market price. It is denominated in cents the whole time it is pending, deliberately: quoting a token quantity up front and buying later would leave the reserve short for the length of the window. Send sourceExternalId and a retry is a no-op rather than a double credit.
+    * @param createCbxAccrualRequest  
     * @return CreateCbxAccrualResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -122,8 +154,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxAccrual() : CreateCbxAccrualResponse {
-        val localVarResponse = createCbxAccrualWithHttpInfo()
+    fun createCbxAccrual(createCbxAccrualRequest: CreateCbxAccrualRequest) : CreateCbxAccrualResponse {
+        val localVarResponse = createCbxAccrualWithHttpInfo(createCbxAccrualRequest = createCbxAccrualRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxAccrualResponse
@@ -143,16 +175,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Record cashback a user earned, in cents.
     * The accrual is PENDING until its maturation window closes, then converts to CBX at that moment&#39;s market price. It is denominated in cents the whole time it is pending, deliberately: quoting a token quantity up front and buying later would leave the reserve short for the length of the window. Send sourceExternalId and a retry is a no-op rather than a double credit.
+    * @param createCbxAccrualRequest  
     * @return ApiResponse<CreateCbxAccrualResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxAccrualWithHttpInfo() : ApiResponse<CreateCbxAccrualResponse?> {
-        val localVariableConfig = createCbxAccrualRequestConfig()
+    fun createCbxAccrualWithHttpInfo(createCbxAccrualRequest: CreateCbxAccrualRequest) : ApiResponse<CreateCbxAccrualResponse?> {
+        val localVariableConfig = createCbxAccrualRequestConfig(createCbxAccrualRequest = createCbxAccrualRequest)
 
-        return request<Unit, CreateCbxAccrualResponse>(
+        return request<CreateCbxAccrualRequest, CreateCbxAccrualResponse>(
             localVariableConfig
         )
     }
@@ -160,12 +193,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxAccrual
     *
+    * @param createCbxAccrualRequest  
     * @return RequestConfig
     */
-    fun createCbxAccrualRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxAccrualRequestConfig(createCbxAccrualRequest: CreateCbxAccrualRequest) : RequestConfig<CreateCbxAccrualRequest> {
+        val localVariableBody = createCbxAccrualRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -180,6 +215,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Accrue cashback for an order at the resolved rate.
     * Prefer this over POST /accruals when you want us to do the rate maths — it resolves the tier, the boost and the stake boost, charges your boost budget in the same transaction, and records what rate was actually granted. If a matching boost cannot fund the order, the accrual falls back to your un-boosted rate and &#x60;boostBudgetExhausted&#x60; is true. Idempotent on externalId: a retried webhook neither accrues twice nor charges your budget twice.
+    * @param createCbxAccrualPurchaseRequest  
     * @return CreateCbxAccrualPurchaseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -189,8 +225,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxAccrualPurchase() : CreateCbxAccrualPurchaseResponse {
-        val localVarResponse = createCbxAccrualPurchaseWithHttpInfo()
+    fun createCbxAccrualPurchase(createCbxAccrualPurchaseRequest: CreateCbxAccrualPurchaseRequest) : CreateCbxAccrualPurchaseResponse {
+        val localVarResponse = createCbxAccrualPurchaseWithHttpInfo(createCbxAccrualPurchaseRequest = createCbxAccrualPurchaseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxAccrualPurchaseResponse
@@ -210,16 +246,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Accrue cashback for an order at the resolved rate.
     * Prefer this over POST /accruals when you want us to do the rate maths — it resolves the tier, the boost and the stake boost, charges your boost budget in the same transaction, and records what rate was actually granted. If a matching boost cannot fund the order, the accrual falls back to your un-boosted rate and &#x60;boostBudgetExhausted&#x60; is true. Idempotent on externalId: a retried webhook neither accrues twice nor charges your budget twice.
+    * @param createCbxAccrualPurchaseRequest  
     * @return ApiResponse<CreateCbxAccrualPurchaseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxAccrualPurchaseWithHttpInfo() : ApiResponse<CreateCbxAccrualPurchaseResponse?> {
-        val localVariableConfig = createCbxAccrualPurchaseRequestConfig()
+    fun createCbxAccrualPurchaseWithHttpInfo(createCbxAccrualPurchaseRequest: CreateCbxAccrualPurchaseRequest) : ApiResponse<CreateCbxAccrualPurchaseResponse?> {
+        val localVariableConfig = createCbxAccrualPurchaseRequestConfig(createCbxAccrualPurchaseRequest = createCbxAccrualPurchaseRequest)
 
-        return request<Unit, CreateCbxAccrualPurchaseResponse>(
+        return request<CreateCbxAccrualPurchaseRequest, CreateCbxAccrualPurchaseResponse>(
             localVariableConfig
         )
     }
@@ -227,12 +264,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxAccrualPurchase
     *
+    * @param createCbxAccrualPurchaseRequest  
     * @return RequestConfig
     */
-    fun createCbxAccrualPurchaseRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxAccrualPurchaseRequestConfig(createCbxAccrualPurchaseRequest: CreateCbxAccrualPurchaseRequest) : RequestConfig<CreateCbxAccrualPurchaseRequest> {
+        val localVariableBody = createCbxAccrualPurchaseRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -248,6 +287,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Claw back a pending accrual — a refund, a cancellation, fraud.
     * Only works while the accrual is still pending. Once it has converted, the value is tokens in somebody&#39;s balance and this is the wrong operation: reversing then is a debit against that balance, which is a different act with different consequences and is not something an integration key can do. This is why the maturation window has to be at least as long as your refund window.
     * @param accrualId  
+    * @param reasonRequest  
     * @return CreateCbxSpendReverseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -257,8 +297,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxAccrualReverse(accrualId: kotlin.String) : CreateCbxSpendReverseResponse {
-        val localVarResponse = createCbxAccrualReverseWithHttpInfo(accrualId = accrualId)
+    fun createCbxAccrualReverse(accrualId: kotlin.String, reasonRequest: ReasonRequest) : CreateCbxSpendReverseResponse {
+        val localVarResponse = createCbxAccrualReverseWithHttpInfo(accrualId = accrualId, reasonRequest = reasonRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxSpendReverseResponse
@@ -279,16 +319,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Claw back a pending accrual — a refund, a cancellation, fraud.
     * Only works while the accrual is still pending. Once it has converted, the value is tokens in somebody&#39;s balance and this is the wrong operation: reversing then is a debit against that balance, which is a different act with different consequences and is not something an integration key can do. This is why the maturation window has to be at least as long as your refund window.
     * @param accrualId  
+    * @param reasonRequest  
     * @return ApiResponse<CreateCbxSpendReverseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxAccrualReverseWithHttpInfo(accrualId: kotlin.String) : ApiResponse<CreateCbxSpendReverseResponse?> {
-        val localVariableConfig = createCbxAccrualReverseRequestConfig(accrualId = accrualId)
+    fun createCbxAccrualReverseWithHttpInfo(accrualId: kotlin.String, reasonRequest: ReasonRequest) : ApiResponse<CreateCbxSpendReverseResponse?> {
+        val localVariableConfig = createCbxAccrualReverseRequestConfig(accrualId = accrualId, reasonRequest = reasonRequest)
 
-        return request<Unit, CreateCbxSpendReverseResponse>(
+        return request<ReasonRequest, CreateCbxSpendReverseResponse>(
             localVariableConfig
         )
     }
@@ -297,12 +338,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCbxAccrualReverse
     *
     * @param accrualId  
+    * @param reasonRequest  
     * @return RequestConfig
     */
-    fun createCbxAccrualReverseRequestConfig(accrualId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxAccrualReverseRequestConfig(accrualId: kotlin.String, reasonRequest: ReasonRequest) : RequestConfig<ReasonRequest> {
+        val localVariableBody = reasonRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -317,6 +360,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Claim ad credit against a CBX transfer you sent.
     * Send CBX to our revenue wallet yourself, then present the signature. We read the actual balance delta at FINALIZED commitment — a confirmed transaction can still be dropped by a fork, and this grants real credit. One signature can be claimed exactly once. Priced at the spot when the claim is processed, not when you signed: pricing at send time would let somebody hold signed transfers and claim only the ones that moved in their favour. A 409 means the transaction has not finalized yet and you should retry; a 400 means it will never be claimable (failed, wrong mint, wrong destination).
+    * @param createCbxAdCreditPurchaseRequest  
     * @return CreateCbxAdCreditPurchaseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -326,8 +370,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxAdCreditPurchase() : CreateCbxAdCreditPurchaseResponse {
-        val localVarResponse = createCbxAdCreditPurchaseWithHttpInfo()
+    fun createCbxAdCreditPurchase(createCbxAdCreditPurchaseRequest: CreateCbxAdCreditPurchaseRequest) : CreateCbxAdCreditPurchaseResponse {
+        val localVarResponse = createCbxAdCreditPurchaseWithHttpInfo(createCbxAdCreditPurchaseRequest = createCbxAdCreditPurchaseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxAdCreditPurchaseResponse
@@ -347,16 +391,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Claim ad credit against a CBX transfer you sent.
     * Send CBX to our revenue wallet yourself, then present the signature. We read the actual balance delta at FINALIZED commitment — a confirmed transaction can still be dropped by a fork, and this grants real credit. One signature can be claimed exactly once. Priced at the spot when the claim is processed, not when you signed: pricing at send time would let somebody hold signed transfers and claim only the ones that moved in their favour. A 409 means the transaction has not finalized yet and you should retry; a 400 means it will never be claimable (failed, wrong mint, wrong destination).
+    * @param createCbxAdCreditPurchaseRequest  
     * @return ApiResponse<CreateCbxAdCreditPurchaseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxAdCreditPurchaseWithHttpInfo() : ApiResponse<CreateCbxAdCreditPurchaseResponse?> {
-        val localVariableConfig = createCbxAdCreditPurchaseRequestConfig()
+    fun createCbxAdCreditPurchaseWithHttpInfo(createCbxAdCreditPurchaseRequest: CreateCbxAdCreditPurchaseRequest) : ApiResponse<CreateCbxAdCreditPurchaseResponse?> {
+        val localVariableConfig = createCbxAdCreditPurchaseRequestConfig(createCbxAdCreditPurchaseRequest = createCbxAdCreditPurchaseRequest)
 
-        return request<Unit, CreateCbxAdCreditPurchaseResponse>(
+        return request<CreateCbxAdCreditPurchaseRequest, CreateCbxAdCreditPurchaseResponse>(
             localVariableConfig
         )
     }
@@ -364,12 +409,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxAdCreditPurchase
     *
+    * @param createCbxAdCreditPurchaseRequest  
     * @return RequestConfig
     */
-    fun createCbxAdCreditPurchaseRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxAdCreditPurchaseRequestConfig(createCbxAdCreditPurchaseRequest: CreateCbxAdCreditPurchaseRequest) : RequestConfig<CreateCbxAdCreditPurchaseRequest> {
+        val localVariableBody = createCbxAdCreditPurchaseRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -384,6 +431,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What a given number of tokens buys in ad credit.
     * Credit is 1:1 with the market value of the tokens at confirmation. Refuses with 409 when there is no fresh price — pricing an entire prepaid budget off a guess is not something to do quietly.
+    * @param createCbxSubjectStakeRequest  
     * @return CreateCbxAdCreditQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -393,8 +441,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxAdCreditQuote() : CreateCbxAdCreditQuoteResponse {
-        val localVarResponse = createCbxAdCreditQuoteWithHttpInfo()
+    fun createCbxAdCreditQuote(createCbxSubjectStakeRequest: CreateCbxSubjectStakeRequest) : CreateCbxAdCreditQuoteResponse {
+        val localVarResponse = createCbxAdCreditQuoteWithHttpInfo(createCbxSubjectStakeRequest = createCbxSubjectStakeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxAdCreditQuoteResponse
@@ -414,16 +462,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What a given number of tokens buys in ad credit.
     * Credit is 1:1 with the market value of the tokens at confirmation. Refuses with 409 when there is no fresh price — pricing an entire prepaid budget off a guess is not something to do quietly.
+    * @param createCbxSubjectStakeRequest  
     * @return ApiResponse<CreateCbxAdCreditQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxAdCreditQuoteWithHttpInfo() : ApiResponse<CreateCbxAdCreditQuoteResponse?> {
-        val localVariableConfig = createCbxAdCreditQuoteRequestConfig()
+    fun createCbxAdCreditQuoteWithHttpInfo(createCbxSubjectStakeRequest: CreateCbxSubjectStakeRequest) : ApiResponse<CreateCbxAdCreditQuoteResponse?> {
+        val localVariableConfig = createCbxAdCreditQuoteRequestConfig(createCbxSubjectStakeRequest = createCbxSubjectStakeRequest)
 
-        return request<Unit, CreateCbxAdCreditQuoteResponse>(
+        return request<CreateCbxSubjectStakeRequest, CreateCbxAdCreditQuoteResponse>(
             localVariableConfig
         )
     }
@@ -431,12 +480,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxAdCreditQuote
     *
+    * @param createCbxSubjectStakeRequest  
     * @return RequestConfig
     */
-    fun createCbxAdCreditQuoteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxAdCreditQuoteRequestConfig(createCbxSubjectStakeRequest: CreateCbxSubjectStakeRequest) : RequestConfig<CreateCbxSubjectStakeRequest> {
+        val localVariableBody = createCbxSubjectStakeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -451,6 +502,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Consume credit for a billing period.
     * Spends what the balance covers and reports the rest as &#x60;shortfallCents&#x60; — the campaign should stop there rather than running on credit that does not exist. 20% of what is spent moves to the community events pool and 80% is operator revenue; the split happens on SPEND rather than at purchase, because the pool&#39;s share is earned when the advertising is actually delivered. Idempotent on externalId: pass your billing-period id so a retried run does not consume the same credit twice.
+    * @param createCbxAdCreditSpendRequest  
     * @return CreateCbxAdCreditSpendResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -460,8 +512,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxAdCreditSpend() : CreateCbxAdCreditSpendResponse {
-        val localVarResponse = createCbxAdCreditSpendWithHttpInfo()
+    fun createCbxAdCreditSpend(createCbxAdCreditSpendRequest: CreateCbxAdCreditSpendRequest) : CreateCbxAdCreditSpendResponse {
+        val localVarResponse = createCbxAdCreditSpendWithHttpInfo(createCbxAdCreditSpendRequest = createCbxAdCreditSpendRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxAdCreditSpendResponse
@@ -481,16 +533,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Consume credit for a billing period.
     * Spends what the balance covers and reports the rest as &#x60;shortfallCents&#x60; — the campaign should stop there rather than running on credit that does not exist. 20% of what is spent moves to the community events pool and 80% is operator revenue; the split happens on SPEND rather than at purchase, because the pool&#39;s share is earned when the advertising is actually delivered. Idempotent on externalId: pass your billing-period id so a retried run does not consume the same credit twice.
+    * @param createCbxAdCreditSpendRequest  
     * @return ApiResponse<CreateCbxAdCreditSpendResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxAdCreditSpendWithHttpInfo() : ApiResponse<CreateCbxAdCreditSpendResponse?> {
-        val localVariableConfig = createCbxAdCreditSpendRequestConfig()
+    fun createCbxAdCreditSpendWithHttpInfo(createCbxAdCreditSpendRequest: CreateCbxAdCreditSpendRequest) : ApiResponse<CreateCbxAdCreditSpendResponse?> {
+        val localVariableConfig = createCbxAdCreditSpendRequestConfig(createCbxAdCreditSpendRequest = createCbxAdCreditSpendRequest)
 
-        return request<Unit, CreateCbxAdCreditSpendResponse>(
+        return request<CreateCbxAdCreditSpendRequest, CreateCbxAdCreditSpendResponse>(
             localVariableConfig
         )
     }
@@ -498,12 +551,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxAdCreditSpend
     *
+    * @param createCbxAdCreditSpendRequest  
     * @return RequestConfig
     */
-    fun createCbxAdCreditSpendRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxAdCreditSpendRequestConfig(createCbxAdCreditSpendRequest: CreateCbxAdCreditSpendRequest) : RequestConfig<CreateCbxAdCreditSpendRequest> {
+        val localVariableBody = createCbxAdCreditSpendRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -518,6 +573,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Fund elevated cashback on matching items.
     * Performance marketing priced in CBX: the spend lands as a durable balance the buyer returns to use, rather than a one-time price cut they pocket. A boost REPLACES the base or tier rate rather than adding to it — you are stating the total you will pay, and it is priced against your margin. Targeting is matched by equality on one facet; most specific wins (sku &gt; collection &gt; category &gt; all). Kinds: all, category, sku, collection.
+    * @param createCbxBoostRequest  
     * @return CreateCbxBoostResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -527,8 +583,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxBoost() : CreateCbxBoostResponse {
-        val localVarResponse = createCbxBoostWithHttpInfo()
+    fun createCbxBoost(createCbxBoostRequest: CreateCbxBoostRequest) : CreateCbxBoostResponse {
+        val localVarResponse = createCbxBoostWithHttpInfo(createCbxBoostRequest = createCbxBoostRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxBoostResponse
@@ -548,16 +604,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Fund elevated cashback on matching items.
     * Performance marketing priced in CBX: the spend lands as a durable balance the buyer returns to use, rather than a one-time price cut they pocket. A boost REPLACES the base or tier rate rather than adding to it — you are stating the total you will pay, and it is priced against your margin. Targeting is matched by equality on one facet; most specific wins (sku &gt; collection &gt; category &gt; all). Kinds: all, category, sku, collection.
+    * @param createCbxBoostRequest  
     * @return ApiResponse<CreateCbxBoostResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxBoostWithHttpInfo() : ApiResponse<CreateCbxBoostResponse?> {
-        val localVariableConfig = createCbxBoostRequestConfig()
+    fun createCbxBoostWithHttpInfo(createCbxBoostRequest: CreateCbxBoostRequest) : ApiResponse<CreateCbxBoostResponse?> {
+        val localVariableConfig = createCbxBoostRequestConfig(createCbxBoostRequest = createCbxBoostRequest)
 
-        return request<Unit, CreateCbxBoostResponse>(
+        return request<CreateCbxBoostRequest, CreateCbxBoostResponse>(
             localVariableConfig
         )
     }
@@ -565,12 +622,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxBoost
     *
+    * @param createCbxBoostRequest  
     * @return RequestConfig
     */
-    fun createCbxBoostRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxBoostRequestConfig(createCbxBoostRequest: CreateCbxBoostRequest) : RequestConfig<CreateCbxBoostRequest> {
+        val localVariableBody = createCbxBoostRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -655,6 +714,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Create a campaign in draft.
     * Nothing is paid until it is previewed, approved and executed. Available metrics: accruals_count, accrued_cents, spend_count, spend_base_units — all of them measure activity inside the window. &#x60;capPerSubject&#x60; is worth setting on a proportional campaign: without it one large participant can take almost the whole pool, which makes the event pointless for everybody else.
+    * @param createCbxCampaignRequest  
     * @return CreateCbxCampaignResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -664,8 +724,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxCampaign() : CreateCbxCampaignResponse {
-        val localVarResponse = createCbxCampaignWithHttpInfo()
+    fun createCbxCampaign(createCbxCampaignRequest: CreateCbxCampaignRequest) : CreateCbxCampaignResponse {
+        val localVarResponse = createCbxCampaignWithHttpInfo(createCbxCampaignRequest = createCbxCampaignRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxCampaignResponse
@@ -685,16 +745,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Create a campaign in draft.
     * Nothing is paid until it is previewed, approved and executed. Available metrics: accruals_count, accrued_cents, spend_count, spend_base_units — all of them measure activity inside the window. &#x60;capPerSubject&#x60; is worth setting on a proportional campaign: without it one large participant can take almost the whole pool, which makes the event pointless for everybody else.
+    * @param createCbxCampaignRequest  
     * @return ApiResponse<CreateCbxCampaignResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxCampaignWithHttpInfo() : ApiResponse<CreateCbxCampaignResponse?> {
-        val localVariableConfig = createCbxCampaignRequestConfig()
+    fun createCbxCampaignWithHttpInfo(createCbxCampaignRequest: CreateCbxCampaignRequest) : ApiResponse<CreateCbxCampaignResponse?> {
+        val localVariableConfig = createCbxCampaignRequestConfig(createCbxCampaignRequest = createCbxCampaignRequest)
 
-        return request<Unit, CreateCbxCampaignResponse>(
+        return request<CreateCbxCampaignRequest, CreateCbxCampaignResponse>(
             localVariableConfig
         )
     }
@@ -702,12 +763,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxCampaign
     *
+    * @param createCbxCampaignRequest  
     * @return RequestConfig
     */
-    fun createCbxCampaignRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxCampaignRequestConfig(createCbxCampaignRequest: CreateCbxCampaignRequest) : RequestConfig<CreateCbxCampaignRequest> {
+        val localVariableBody = createCbxCampaignRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -793,6 +856,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Pay an approved campaign.
     * Recomputes the list and refuses if the hash no longer matches the approved one. Payouts credit balances directly rather than transferring on chain, so a distribution to ten thousand recipients costs one internal move and is reversible if it was computed wrong.
     * @param campaignId  
+    * @param createCbxCampaignExecuteByCampaignIdRequest  
     * @return CreateCbxCampaignExecuteByCampaignIdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -802,8 +866,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxCampaignExecuteByCampaignId(campaignId: kotlin.String) : CreateCbxCampaignExecuteByCampaignIdResponse {
-        val localVarResponse = createCbxCampaignExecuteByCampaignIdWithHttpInfo(campaignId = campaignId)
+    fun createCbxCampaignExecuteByCampaignId(campaignId: kotlin.String, createCbxCampaignExecuteByCampaignIdRequest: CreateCbxCampaignExecuteByCampaignIdRequest) : CreateCbxCampaignExecuteByCampaignIdResponse {
+        val localVarResponse = createCbxCampaignExecuteByCampaignIdWithHttpInfo(campaignId = campaignId, createCbxCampaignExecuteByCampaignIdRequest = createCbxCampaignExecuteByCampaignIdRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxCampaignExecuteByCampaignIdResponse
@@ -824,16 +888,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Pay an approved campaign.
     * Recomputes the list and refuses if the hash no longer matches the approved one. Payouts credit balances directly rather than transferring on chain, so a distribution to ten thousand recipients costs one internal move and is reversible if it was computed wrong.
     * @param campaignId  
+    * @param createCbxCampaignExecuteByCampaignIdRequest  
     * @return ApiResponse<CreateCbxCampaignExecuteByCampaignIdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxCampaignExecuteByCampaignIdWithHttpInfo(campaignId: kotlin.String) : ApiResponse<CreateCbxCampaignExecuteByCampaignIdResponse?> {
-        val localVariableConfig = createCbxCampaignExecuteByCampaignIdRequestConfig(campaignId = campaignId)
+    fun createCbxCampaignExecuteByCampaignIdWithHttpInfo(campaignId: kotlin.String, createCbxCampaignExecuteByCampaignIdRequest: CreateCbxCampaignExecuteByCampaignIdRequest) : ApiResponse<CreateCbxCampaignExecuteByCampaignIdResponse?> {
+        val localVariableConfig = createCbxCampaignExecuteByCampaignIdRequestConfig(campaignId = campaignId, createCbxCampaignExecuteByCampaignIdRequest = createCbxCampaignExecuteByCampaignIdRequest)
 
-        return request<Unit, CreateCbxCampaignExecuteByCampaignIdResponse>(
+        return request<CreateCbxCampaignExecuteByCampaignIdRequest, CreateCbxCampaignExecuteByCampaignIdResponse>(
             localVariableConfig
         )
     }
@@ -842,12 +907,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCbxCampaignExecuteByCampaignId
     *
     * @param campaignId  
+    * @param createCbxCampaignExecuteByCampaignIdRequest  
     * @return RequestConfig
     */
-    fun createCbxCampaignExecuteByCampaignIdRequestConfig(campaignId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxCampaignExecuteByCampaignIdRequestConfig(campaignId: kotlin.String, createCbxCampaignExecuteByCampaignIdRequest: CreateCbxCampaignExecuteByCampaignIdRequest) : RequestConfig<CreateCbxCampaignExecuteByCampaignIdRequest> {
+        val localVariableBody = createCbxCampaignExecuteByCampaignIdRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -932,6 +999,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Reserve a claim. Debits the balance and queues the transfer.
     * The balance is debited here, before anything is sent, which is the only safe order: sending first and debiting after means a crash between the two pays somebody and never charges them, and that is unrecoverable. A crash after this leaves a reserved balance and a pending claim, which is recoverable by looking at the chain. Send the same idempotencyKey to retry safely.
+    * @param createCbxClaimRequest  
     * @return CreateCbxClaimResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -941,8 +1009,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxClaim() : CreateCbxClaimResponse {
-        val localVarResponse = createCbxClaimWithHttpInfo()
+    fun createCbxClaim(createCbxClaimRequest: CreateCbxClaimRequest) : CreateCbxClaimResponse {
+        val localVarResponse = createCbxClaimWithHttpInfo(createCbxClaimRequest = createCbxClaimRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxClaimResponse
@@ -962,16 +1030,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Reserve a claim. Debits the balance and queues the transfer.
     * The balance is debited here, before anything is sent, which is the only safe order: sending first and debiting after means a crash between the two pays somebody and never charges them, and that is unrecoverable. A crash after this leaves a reserved balance and a pending claim, which is recoverable by looking at the chain. Send the same idempotencyKey to retry safely.
+    * @param createCbxClaimRequest  
     * @return ApiResponse<CreateCbxClaimResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxClaimWithHttpInfo() : ApiResponse<CreateCbxClaimResponse?> {
-        val localVariableConfig = createCbxClaimRequestConfig()
+    fun createCbxClaimWithHttpInfo(createCbxClaimRequest: CreateCbxClaimRequest) : ApiResponse<CreateCbxClaimResponse?> {
+        val localVariableConfig = createCbxClaimRequestConfig(createCbxClaimRequest = createCbxClaimRequest)
 
-        return request<Unit, CreateCbxClaimResponse>(
+        return request<CreateCbxClaimRequest, CreateCbxClaimResponse>(
             localVariableConfig
         )
     }
@@ -979,12 +1048,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxClaim
     *
+    * @param createCbxClaimRequest  
     * @return RequestConfig
     */
-    fun createCbxClaimRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxClaimRequestConfig(createCbxClaimRequest: CreateCbxClaimRequest) : RequestConfig<CreateCbxClaimRequest> {
+        val localVariableBody = createCbxClaimRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -999,6 +1070,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What a claim would cost, without committing to it.
     * Every fee at cost, so a confirm screen can show the breakdown before the user agrees. The network fee is passed through at actual cost and includes the one-time account rent when the recipient has no token account yet — that rent is a recoverable deposit on an account the USER owns, not a fee we keep.
+    * @param createCbxClaimQuoteRequest  
     * @return CreateCbxClaimQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1008,8 +1080,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxClaimQuote() : CreateCbxClaimQuoteResponse {
-        val localVarResponse = createCbxClaimQuoteWithHttpInfo()
+    fun createCbxClaimQuote(createCbxClaimQuoteRequest: CreateCbxClaimQuoteRequest) : CreateCbxClaimQuoteResponse {
+        val localVarResponse = createCbxClaimQuoteWithHttpInfo(createCbxClaimQuoteRequest = createCbxClaimQuoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxClaimQuoteResponse
@@ -1029,16 +1101,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What a claim would cost, without committing to it.
     * Every fee at cost, so a confirm screen can show the breakdown before the user agrees. The network fee is passed through at actual cost and includes the one-time account rent when the recipient has no token account yet — that rent is a recoverable deposit on an account the USER owns, not a fee we keep.
+    * @param createCbxClaimQuoteRequest  
     * @return ApiResponse<CreateCbxClaimQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxClaimQuoteWithHttpInfo() : ApiResponse<CreateCbxClaimQuoteResponse?> {
-        val localVariableConfig = createCbxClaimQuoteRequestConfig()
+    fun createCbxClaimQuoteWithHttpInfo(createCbxClaimQuoteRequest: CreateCbxClaimQuoteRequest) : ApiResponse<CreateCbxClaimQuoteResponse?> {
+        val localVariableConfig = createCbxClaimQuoteRequestConfig(createCbxClaimQuoteRequest = createCbxClaimQuoteRequest)
 
-        return request<Unit, CreateCbxClaimQuoteResponse>(
+        return request<CreateCbxClaimQuoteRequest, CreateCbxClaimQuoteResponse>(
             localVariableConfig
         )
     }
@@ -1046,12 +1119,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxClaimQuote
     *
+    * @param createCbxClaimQuoteRequest  
     * @return RequestConfig
     */
-    fun createCbxClaimQuoteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxClaimQuoteRequestConfig(createCbxClaimQuoteRequest: CreateCbxClaimQuoteRequest) : RequestConfig<CreateCbxClaimQuoteRequest> {
+        val localVariableBody = createCbxClaimQuoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1136,6 +1211,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Draw against a line, receiving grant credit.
     * The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn, cannot be turned into cash and absconded with, and adds nothing to the float that could hit an order book. Restricted to wholesale channels — the limit was sized on the theory that the advance buys goods that get sold and generate the payout stream repaying it, and credit spent on a subscription does not create that stream. Refuses if the reserve has no unallocated tokens: credit is real value and cannot be advanced against tokens that do not exist. Idempotent on externalId.
+    * @param createCbxCreditDrawRequest  
     * @return CreateCbxCreditDrawResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1145,8 +1221,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxCreditDraw() : CreateCbxCreditDrawResponse {
-        val localVarResponse = createCbxCreditDrawWithHttpInfo()
+    fun createCbxCreditDraw(createCbxCreditDrawRequest: CreateCbxCreditDrawRequest) : CreateCbxCreditDrawResponse {
+        val localVarResponse = createCbxCreditDrawWithHttpInfo(createCbxCreditDrawRequest = createCbxCreditDrawRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxCreditDrawResponse
@@ -1166,16 +1242,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Draw against a line, receiving grant credit.
     * The advance lands as GRANT balance: in-platform only, so it cannot be withdrawn, cannot be turned into cash and absconded with, and adds nothing to the float that could hit an order book. Restricted to wholesale channels — the limit was sized on the theory that the advance buys goods that get sold and generate the payout stream repaying it, and credit spent on a subscription does not create that stream. Refuses if the reserve has no unallocated tokens: credit is real value and cannot be advanced against tokens that do not exist. Idempotent on externalId.
+    * @param createCbxCreditDrawRequest  
     * @return ApiResponse<CreateCbxCreditDrawResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxCreditDrawWithHttpInfo() : ApiResponse<CreateCbxCreditDrawResponse?> {
-        val localVariableConfig = createCbxCreditDrawRequestConfig()
+    fun createCbxCreditDrawWithHttpInfo(createCbxCreditDrawRequest: CreateCbxCreditDrawRequest) : ApiResponse<CreateCbxCreditDrawResponse?> {
+        val localVariableConfig = createCbxCreditDrawRequestConfig(createCbxCreditDrawRequest = createCbxCreditDrawRequest)
 
-        return request<Unit, CreateCbxCreditDrawResponse>(
+        return request<CreateCbxCreditDrawRequest, CreateCbxCreditDrawResponse>(
             localVariableConfig
         )
     }
@@ -1183,12 +1260,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxCreditDraw
     *
+    * @param createCbxCreditDrawRequest  
     * @return RequestConfig
     */
-    fun createCbxCreditDrawRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxCreditDrawRequestConfig(createCbxCreditDrawRequest: CreateCbxCreditDrawRequest) : RequestConfig<CreateCbxCreditDrawRequest> {
+        val localVariableBody = createCbxCreditDrawRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1203,6 +1282,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Stop new draws. Leaves the drawn balance on its terms.
     * The only lever over a line, and deliberately the only one. A seller who took inventory on Tuesday keeps Tuesday&#39;s terms whatever the token does on Wednesday — the only way a credit product sits next to a volatile asset without transmitting its volatility.
+    * @param createCbxCreditFreezeRequest  
     * @return CreateCbxCreditFreezeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1212,8 +1292,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxCreditFreeze() : CreateCbxCreditFreezeResponse {
-        val localVarResponse = createCbxCreditFreezeWithHttpInfo()
+    fun createCbxCreditFreeze(createCbxCreditFreezeRequest: CreateCbxCreditFreezeRequest) : CreateCbxCreditFreezeResponse {
+        val localVarResponse = createCbxCreditFreezeWithHttpInfo(createCbxCreditFreezeRequest = createCbxCreditFreezeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxCreditFreezeResponse
@@ -1233,16 +1313,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Stop new draws. Leaves the drawn balance on its terms.
     * The only lever over a line, and deliberately the only one. A seller who took inventory on Tuesday keeps Tuesday&#39;s terms whatever the token does on Wednesday — the only way a credit product sits next to a volatile asset without transmitting its volatility.
+    * @param createCbxCreditFreezeRequest  
     * @return ApiResponse<CreateCbxCreditFreezeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxCreditFreezeWithHttpInfo() : ApiResponse<CreateCbxCreditFreezeResponse?> {
-        val localVariableConfig = createCbxCreditFreezeRequestConfig()
+    fun createCbxCreditFreezeWithHttpInfo(createCbxCreditFreezeRequest: CreateCbxCreditFreezeRequest) : ApiResponse<CreateCbxCreditFreezeResponse?> {
+        val localVariableConfig = createCbxCreditFreezeRequestConfig(createCbxCreditFreezeRequest = createCbxCreditFreezeRequest)
 
-        return request<Unit, CreateCbxCreditFreezeResponse>(
+        return request<CreateCbxCreditFreezeRequest, CreateCbxCreditFreezeResponse>(
             localVariableConfig
         )
     }
@@ -1250,12 +1331,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxCreditFreeze
     *
+    * @param createCbxCreditFreezeRequest  
     * @return RequestConfig
     */
-    fun createCbxCreditFreezeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxCreditFreezeRequestConfig(createCbxCreditFreezeRequest: CreateCbxCreditFreezeRequest) : RequestConfig<CreateCbxCreditFreezeRequest> {
+        val localVariableBody = createCbxCreditFreezeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1337,6 +1420,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Apply a repayment to a line.
     * &#x60;treasury&#x60; scope, which looks backwards next to a draw needing only &#x60;spend&#x60; and is deliberate: a forged repayment writes off real money owed to us, while a forged draw hands out credit spendable only in our own marketplace. The scope follows the loss. Clamped to what is outstanding — a payout larger than the debt would otherwise push the balance negative and read as credit nobody underwrote.
+    * @param createCbxCreditRepayRequest  
     * @return CreateCbxCreditRepayResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1346,8 +1430,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxCreditRepay() : CreateCbxCreditRepayResponse {
-        val localVarResponse = createCbxCreditRepayWithHttpInfo()
+    fun createCbxCreditRepay(createCbxCreditRepayRequest: CreateCbxCreditRepayRequest) : CreateCbxCreditRepayResponse {
+        val localVarResponse = createCbxCreditRepayWithHttpInfo(createCbxCreditRepayRequest = createCbxCreditRepayRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxCreditRepayResponse
@@ -1367,16 +1451,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Apply a repayment to a line.
     * &#x60;treasury&#x60; scope, which looks backwards next to a draw needing only &#x60;spend&#x60; and is deliberate: a forged repayment writes off real money owed to us, while a forged draw hands out credit spendable only in our own marketplace. The scope follows the loss. Clamped to what is outstanding — a payout larger than the debt would otherwise push the balance negative and read as credit nobody underwrote.
+    * @param createCbxCreditRepayRequest  
     * @return ApiResponse<CreateCbxCreditRepayResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxCreditRepayWithHttpInfo() : ApiResponse<CreateCbxCreditRepayResponse?> {
-        val localVariableConfig = createCbxCreditRepayRequestConfig()
+    fun createCbxCreditRepayWithHttpInfo(createCbxCreditRepayRequest: CreateCbxCreditRepayRequest) : ApiResponse<CreateCbxCreditRepayResponse?> {
+        val localVariableConfig = createCbxCreditRepayRequestConfig(createCbxCreditRepayRequest = createCbxCreditRepayRequest)
 
-        return request<Unit, CreateCbxCreditRepayResponse>(
+        return request<CreateCbxCreditRepayRequest, CreateCbxCreditRepayResponse>(
             localVariableConfig
         )
     }
@@ -1384,12 +1469,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxCreditRepay
     *
+    * @param createCbxCreditRepayRequest  
     * @return RequestConfig
     */
-    fun createCbxCreditRepayRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxCreditRepayRequestConfig(createCbxCreditRepayRequest: CreateCbxCreditRepayRequest) : RequestConfig<CreateCbxCreditRepayRequest> {
+        val localVariableBody = createCbxCreditRepayRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1404,6 +1491,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Fire a distribution when the events pool crosses a threshold.
     * Applies to the EVENTS POOL only — never free reserve surplus. Reserve surplus is the recirculation buffer that funds the next accrual without touching the market, so distributing it would force us to buy the same tokens back at spread plus MEV. &#x60;checkCadenceHours&#x60; bounds how often the rule may fire even when the pool is over the line: a pure threshold fires at an unpredictable moment, and the pool jumps most after a lapse sweep — precisely when engagement was worst. &#x60;distributeBps&#x60; is capped under 100% because draining the pool removes the standing balance that makes the next event credible. The rule decides WHEN only: firing opens a campaign that still needs preview, approval and execution. Metrics: accruals_count, accrued_cents, spend_count, spend_base_units.
+    * @param createCbxDisbursementRuleRequest  
     * @return CreateCbxDisbursementRuleResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1413,8 +1501,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxDisbursementRule() : CreateCbxDisbursementRuleResponse {
-        val localVarResponse = createCbxDisbursementRuleWithHttpInfo()
+    fun createCbxDisbursementRule(createCbxDisbursementRuleRequest: CreateCbxDisbursementRuleRequest) : CreateCbxDisbursementRuleResponse {
+        val localVarResponse = createCbxDisbursementRuleWithHttpInfo(createCbxDisbursementRuleRequest = createCbxDisbursementRuleRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxDisbursementRuleResponse
@@ -1434,16 +1522,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Fire a distribution when the events pool crosses a threshold.
     * Applies to the EVENTS POOL only — never free reserve surplus. Reserve surplus is the recirculation buffer that funds the next accrual without touching the market, so distributing it would force us to buy the same tokens back at spread plus MEV. &#x60;checkCadenceHours&#x60; bounds how often the rule may fire even when the pool is over the line: a pure threshold fires at an unpredictable moment, and the pool jumps most after a lapse sweep — precisely when engagement was worst. &#x60;distributeBps&#x60; is capped under 100% because draining the pool removes the standing balance that makes the next event credible. The rule decides WHEN only: firing opens a campaign that still needs preview, approval and execution. Metrics: accruals_count, accrued_cents, spend_count, spend_base_units.
+    * @param createCbxDisbursementRuleRequest  
     * @return ApiResponse<CreateCbxDisbursementRuleResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxDisbursementRuleWithHttpInfo() : ApiResponse<CreateCbxDisbursementRuleResponse?> {
-        val localVariableConfig = createCbxDisbursementRuleRequestConfig()
+    fun createCbxDisbursementRuleWithHttpInfo(createCbxDisbursementRuleRequest: CreateCbxDisbursementRuleRequest) : ApiResponse<CreateCbxDisbursementRuleResponse?> {
+        val localVariableConfig = createCbxDisbursementRuleRequestConfig(createCbxDisbursementRuleRequest = createCbxDisbursementRuleRequest)
 
-        return request<Unit, CreateCbxDisbursementRuleResponse>(
+        return request<CreateCbxDisbursementRuleRequest, CreateCbxDisbursementRuleResponse>(
             localVariableConfig
         )
     }
@@ -1451,12 +1540,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxDisbursementRule
     *
+    * @param createCbxDisbursementRuleRequest  
     * @return RequestConfig
     */
-    fun createCbxDisbursementRuleRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxDisbursementRuleRequestConfig(createCbxDisbursementRuleRequest: CreateCbxDisbursementRuleRequest) : RequestConfig<CreateCbxDisbursementRuleRequest> {
+        val localVariableBody = createCbxDisbursementRuleRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1611,6 +1702,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Define an earn term.
     * Setting &#x60;isDefault&#x60; moves the default off whatever held it — exactly one active default per merchant is enforced by a unique index, because two would make \&quot;what rate did this user get\&quot; depend on row order.
+    * @param createCbxEarnTierRequest  
     * @return CreateCbxEarnTierResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1620,8 +1712,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxEarnTier() : CreateCbxEarnTierResponse {
-        val localVarResponse = createCbxEarnTierWithHttpInfo()
+    fun createCbxEarnTier(createCbxEarnTierRequest: CreateCbxEarnTierRequest) : CreateCbxEarnTierResponse {
+        val localVarResponse = createCbxEarnTierWithHttpInfo(createCbxEarnTierRequest = createCbxEarnTierRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxEarnTierResponse
@@ -1641,16 +1733,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Define an earn term.
     * Setting &#x60;isDefault&#x60; moves the default off whatever held it — exactly one active default per merchant is enforced by a unique index, because two would make \&quot;what rate did this user get\&quot; depend on row order.
+    * @param createCbxEarnTierRequest  
     * @return ApiResponse<CreateCbxEarnTierResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxEarnTierWithHttpInfo() : ApiResponse<CreateCbxEarnTierResponse?> {
-        val localVariableConfig = createCbxEarnTierRequestConfig()
+    fun createCbxEarnTierWithHttpInfo(createCbxEarnTierRequest: CreateCbxEarnTierRequest) : ApiResponse<CreateCbxEarnTierResponse?> {
+        val localVariableConfig = createCbxEarnTierRequestConfig(createCbxEarnTierRequest = createCbxEarnTierRequest)
 
-        return request<Unit, CreateCbxEarnTierResponse>(
+        return request<CreateCbxEarnTierRequest, CreateCbxEarnTierResponse>(
             localVariableConfig
         )
     }
@@ -1658,12 +1751,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxEarnTier
     *
+    * @param createCbxEarnTierRequest  
     * @return RequestConfig
     */
-    fun createCbxEarnTierRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxEarnTierRequestConfig(createCbxEarnTierRequest: CreateCbxEarnTierRequest) : RequestConfig<CreateCbxEarnTierRequest> {
+        val localVariableBody = createCbxEarnTierRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1678,6 +1773,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What would this order earn, and why.
     * Resolve the rate without accruing anything, so a checkout can show the real number and its reason. &#x60;source&#x60; tells you whether it came from your base rate, a tier, or a boost; &#x60;stakeBoostBps&#x60; is the part the user&#39;s own stake contributed. Quoting does NOT reserve boost budget — a quote and the subsequent accrual can differ if the budget runs out in between, which is why the accrual response repeats the rate it actually granted.
+    * @param createCbxRateQuoteRequest  
     * @return CreateCbxRateQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1687,8 +1783,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxRateQuote() : CreateCbxRateQuoteResponse {
-        val localVarResponse = createCbxRateQuoteWithHttpInfo()
+    fun createCbxRateQuote(createCbxRateQuoteRequest: CreateCbxRateQuoteRequest) : CreateCbxRateQuoteResponse {
+        val localVarResponse = createCbxRateQuoteWithHttpInfo(createCbxRateQuoteRequest = createCbxRateQuoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxRateQuoteResponse
@@ -1708,16 +1804,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What would this order earn, and why.
     * Resolve the rate without accruing anything, so a checkout can show the real number and its reason. &#x60;source&#x60; tells you whether it came from your base rate, a tier, or a boost; &#x60;stakeBoostBps&#x60; is the part the user&#39;s own stake contributed. Quoting does NOT reserve boost budget — a quote and the subsequent accrual can differ if the budget runs out in between, which is why the accrual response repeats the rate it actually granted.
+    * @param createCbxRateQuoteRequest  
     * @return ApiResponse<CreateCbxRateQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxRateQuoteWithHttpInfo() : ApiResponse<CreateCbxRateQuoteResponse?> {
-        val localVariableConfig = createCbxRateQuoteRequestConfig()
+    fun createCbxRateQuoteWithHttpInfo(createCbxRateQuoteRequest: CreateCbxRateQuoteRequest) : ApiResponse<CreateCbxRateQuoteResponse?> {
+        val localVariableConfig = createCbxRateQuoteRequestConfig(createCbxRateQuoteRequest = createCbxRateQuoteRequest)
 
-        return request<Unit, CreateCbxRateQuoteResponse>(
+        return request<CreateCbxRateQuoteRequest, CreateCbxRateQuoteResponse>(
             localVariableConfig
         )
     }
@@ -1725,12 +1822,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxRateQuote
     *
+    * @param createCbxRateQuoteRequest  
     * @return RequestConfig
     */
-    fun createCbxRateQuoteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxRateQuoteRequestConfig(createCbxRateQuoteRequest: CreateCbxRateQuoteRequest) : RequestConfig<CreateCbxRateQuoteRequest> {
+        val localVariableBody = createCbxRateQuoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1745,6 +1844,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Pay for a service in CBX.
     * Idempotent on (serviceKind, externalId) rather than externalId alone: a grading submission and a listing boost can legitimately share an id because they refer to the same item, and without the service in the key, boosting a listing you had already graded would return the grading receipt and never charge for the boost. Staked tokens cannot pay — the debit checks spendable balance, not total.
+    * @param createCbxRedemptionRequest  
     * @return CreateCbxRedemptionResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1754,8 +1854,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxRedemption() : CreateCbxRedemptionResponse {
-        val localVarResponse = createCbxRedemptionWithHttpInfo()
+    fun createCbxRedemption(createCbxRedemptionRequest: CreateCbxRedemptionRequest) : CreateCbxRedemptionResponse {
+        val localVarResponse = createCbxRedemptionWithHttpInfo(createCbxRedemptionRequest = createCbxRedemptionRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxRedemptionResponse
@@ -1775,16 +1875,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Pay for a service in CBX.
     * Idempotent on (serviceKind, externalId) rather than externalId alone: a grading submission and a listing boost can legitimately share an id because they refer to the same item, and without the service in the key, boosting a listing you had already graded would return the grading receipt and never charge for the boost. Staked tokens cannot pay — the debit checks spendable balance, not total.
+    * @param createCbxRedemptionRequest  
     * @return ApiResponse<CreateCbxRedemptionResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxRedemptionWithHttpInfo() : ApiResponse<CreateCbxRedemptionResponse?> {
-        val localVariableConfig = createCbxRedemptionRequestConfig()
+    fun createCbxRedemptionWithHttpInfo(createCbxRedemptionRequest: CreateCbxRedemptionRequest) : ApiResponse<CreateCbxRedemptionResponse?> {
+        val localVariableConfig = createCbxRedemptionRequestConfig(createCbxRedemptionRequest = createCbxRedemptionRequest)
 
-        return request<Unit, CreateCbxRedemptionResponse>(
+        return request<CreateCbxRedemptionRequest, CreateCbxRedemptionResponse>(
             localVariableConfig
         )
     }
@@ -1792,12 +1893,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxRedemption
     *
+    * @param createCbxRedemptionRequest  
     * @return RequestConfig
     */
-    fun createCbxRedemptionRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxRedemptionRequestConfig(createCbxRedemptionRequest: CreateCbxRedemptionRequest) : RequestConfig<CreateCbxRedemptionRequest> {
+        val localVariableBody = createCbxRedemptionRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1812,6 +1915,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What a service costs in tokens right now.
     * Refuses with 409 when there is no fresh price. A dollar-priced service has no honest token quantity without a spot, and there is no safe direction to guess in — a guess either overcharges the user or undercharges us.
+    * @param createCbxRedemptionQuoteRequest  
     * @return CreateCbxRedemptionQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1821,8 +1925,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxRedemptionQuote() : CreateCbxRedemptionQuoteResponse {
-        val localVarResponse = createCbxRedemptionQuoteWithHttpInfo()
+    fun createCbxRedemptionQuote(createCbxRedemptionQuoteRequest: CreateCbxRedemptionQuoteRequest) : CreateCbxRedemptionQuoteResponse {
+        val localVarResponse = createCbxRedemptionQuoteWithHttpInfo(createCbxRedemptionQuoteRequest = createCbxRedemptionQuoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxRedemptionQuoteResponse
@@ -1842,16 +1946,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * What a service costs in tokens right now.
     * Refuses with 409 when there is no fresh price. A dollar-priced service has no honest token quantity without a spot, and there is no safe direction to guess in — a guess either overcharges the user or undercharges us.
+    * @param createCbxRedemptionQuoteRequest  
     * @return ApiResponse<CreateCbxRedemptionQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxRedemptionQuoteWithHttpInfo() : ApiResponse<CreateCbxRedemptionQuoteResponse?> {
-        val localVariableConfig = createCbxRedemptionQuoteRequestConfig()
+    fun createCbxRedemptionQuoteWithHttpInfo(createCbxRedemptionQuoteRequest: CreateCbxRedemptionQuoteRequest) : ApiResponse<CreateCbxRedemptionQuoteResponse?> {
+        val localVariableConfig = createCbxRedemptionQuoteRequestConfig(createCbxRedemptionQuoteRequest = createCbxRedemptionQuoteRequest)
 
-        return request<Unit, CreateCbxRedemptionQuoteResponse>(
+        return request<CreateCbxRedemptionQuoteRequest, CreateCbxRedemptionQuoteResponse>(
             localVariableConfig
         )
     }
@@ -1859,12 +1964,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxRedemptionQuote
     *
+    * @param createCbxRedemptionQuoteRequest  
     * @return RequestConfig
     */
-    fun createCbxRedemptionQuoteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxRedemptionQuoteRequestConfig(createCbxRedemptionQuoteRequest: CreateCbxRedemptionQuoteRequest) : RequestConfig<CreateCbxRedemptionQuoteRequest> {
+        val localVariableBody = createCbxRedemptionQuoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1879,6 +1986,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
     * 
+    * @param createCbxReserveRequest  
     * @return CreateCbxReserveResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1888,8 +1996,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxReserve() : CreateCbxReserveResponse {
-        val localVarResponse = createCbxReserveWithHttpInfo()
+    fun createCbxReserve(createCbxReserveRequest: CreateCbxReserveRequest) : CreateCbxReserveResponse {
+        val localVarResponse = createCbxReserveWithHttpInfo(createCbxReserveRequest = createCbxReserveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxReserveResponse
@@ -1909,16 +2017,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
     * 
+    * @param createCbxReserveRequest  
     * @return ApiResponse<CreateCbxReserveResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxReserveWithHttpInfo() : ApiResponse<CreateCbxReserveResponse?> {
-        val localVariableConfig = createCbxReserveRequestConfig()
+    fun createCbxReserveWithHttpInfo(createCbxReserveRequest: CreateCbxReserveRequest) : ApiResponse<CreateCbxReserveResponse?> {
+        val localVariableConfig = createCbxReserveRequestConfig(createCbxReserveRequest = createCbxReserveRequest)
 
-        return request<Unit, CreateCbxReserveResponse>(
+        return request<CreateCbxReserveRequest, CreateCbxReserveResponse>(
             localVariableConfig
         )
     }
@@ -1926,12 +2035,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxReserve
     *
+    * @param createCbxReserveRequest  
     * @return RequestConfig
     */
-    fun createCbxReserveRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxReserveRequestConfig(createCbxReserveRequest: CreateCbxReserveRequest) : RequestConfig<CreateCbxReserveRequest> {
+        val localVariableBody = createCbxReserveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1946,6 +2057,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Move accrued revenue from the reserve to your revenue wallet.
     * Computes what is genuinely free — reserve minus outstanding balances, minus claims in flight, minus the pool, minus unswept revenue — and moves at most that. If the reserve is short it moves NOTHING, whatever the ledger says: an under-covered reserve is not a reason to stop paying users, it is a reason to stop paying yourself. Send dryRun to see the arithmetic without moving tokens.
+    * @param createCbxRevenueSweepRequest  (optional)
     * @return CreateCbxRevenueSweepResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1955,8 +2067,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxRevenueSweep() : CreateCbxRevenueSweepResponse {
-        val localVarResponse = createCbxRevenueSweepWithHttpInfo()
+    fun createCbxRevenueSweep(createCbxRevenueSweepRequest: CreateCbxRevenueSweepRequest? = null) : CreateCbxRevenueSweepResponse {
+        val localVarResponse = createCbxRevenueSweepWithHttpInfo(createCbxRevenueSweepRequest = createCbxRevenueSweepRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxRevenueSweepResponse
@@ -1976,16 +2088,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Move accrued revenue from the reserve to your revenue wallet.
     * Computes what is genuinely free — reserve minus outstanding balances, minus claims in flight, minus the pool, minus unswept revenue — and moves at most that. If the reserve is short it moves NOTHING, whatever the ledger says: an under-covered reserve is not a reason to stop paying users, it is a reason to stop paying yourself. Send dryRun to see the arithmetic without moving tokens.
+    * @param createCbxRevenueSweepRequest  (optional)
     * @return ApiResponse<CreateCbxRevenueSweepResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxRevenueSweepWithHttpInfo() : ApiResponse<CreateCbxRevenueSweepResponse?> {
-        val localVariableConfig = createCbxRevenueSweepRequestConfig()
+    fun createCbxRevenueSweepWithHttpInfo(createCbxRevenueSweepRequest: CreateCbxRevenueSweepRequest? = null) : ApiResponse<CreateCbxRevenueSweepResponse?> {
+        val localVariableConfig = createCbxRevenueSweepRequestConfig(createCbxRevenueSweepRequest = createCbxRevenueSweepRequest)
 
-        return request<Unit, CreateCbxRevenueSweepResponse>(
+        return request<CreateCbxRevenueSweepRequest, CreateCbxRevenueSweepResponse>(
             localVariableConfig
         )
     }
@@ -1993,12 +2106,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxRevenueSweep
     *
+    * @param createCbxRevenueSweepRequest  (optional)
     * @return RequestConfig
     */
-    fun createCbxRevenueSweepRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxRevenueSweepRequestConfig(createCbxRevenueSweepRequest: CreateCbxRevenueSweepRequest? = null) : RequestConfig<CreateCbxRevenueSweepRequest> {
+        val localVariableBody = createCbxRevenueSweepRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2013,6 +2128,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Redeem a user&#39;s CBX against an order.
     * Debits the user exactly what they spent — the skim is never added on top, because making CBX worth less when used than when sold would invert the whole reason to spend rather than liquidate. The skim comes out of YOUR fee on the order and is capped against it, so an order paid entirely in saved-up CBX does not have its whole margin eaten. Idempotent on externalId: a retried checkout returns the original spend rather than debiting twice. Spending is always free and has no minimum — that asymmetry against the withdrawal fee is what steers toward spending without ever telling anyone they cannot have their money.
+    * @param createCbxSpendRequest  
     * @return CreateCbxSpendResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2022,8 +2138,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxSpend() : CreateCbxSpendResponse {
-        val localVarResponse = createCbxSpendWithHttpInfo()
+    fun createCbxSpend(createCbxSpendRequest: CreateCbxSpendRequest) : CreateCbxSpendResponse {
+        val localVarResponse = createCbxSpendWithHttpInfo(createCbxSpendRequest = createCbxSpendRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxSpendResponse
@@ -2043,16 +2159,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Redeem a user&#39;s CBX against an order.
     * Debits the user exactly what they spent — the skim is never added on top, because making CBX worth less when used than when sold would invert the whole reason to spend rather than liquidate. The skim comes out of YOUR fee on the order and is capped against it, so an order paid entirely in saved-up CBX does not have its whole margin eaten. Idempotent on externalId: a retried checkout returns the original spend rather than debiting twice. Spending is always free and has no minimum — that asymmetry against the withdrawal fee is what steers toward spending without ever telling anyone they cannot have their money.
+    * @param createCbxSpendRequest  
     * @return ApiResponse<CreateCbxSpendResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxSpendWithHttpInfo() : ApiResponse<CreateCbxSpendResponse?> {
-        val localVariableConfig = createCbxSpendRequestConfig()
+    fun createCbxSpendWithHttpInfo(createCbxSpendRequest: CreateCbxSpendRequest) : ApiResponse<CreateCbxSpendResponse?> {
+        val localVariableConfig = createCbxSpendRequestConfig(createCbxSpendRequest = createCbxSpendRequest)
 
-        return request<Unit, CreateCbxSpendResponse>(
+        return request<CreateCbxSpendRequest, CreateCbxSpendResponse>(
             localVariableConfig
         )
     }
@@ -2060,12 +2177,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxSpend
     *
+    * @param createCbxSpendRequest  
     * @return RequestConfig
     */
-    fun createCbxSpendRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxSpendRequestConfig(createCbxSpendRequest: CreateCbxSpendRequest) : RequestConfig<CreateCbxSpendRequest> {
+        val localVariableBody = createCbxSpendRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2081,6 +2200,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Refund a spend — give the tokens back and claw the skim back.
     * Returns the user&#39;s tokens AND reverses the skim out of both the community pool and operator revenue. All three move together: returning the tokens while the pool and operator kept their shares would count the same tokens twice against one reserve. The spend also stops counting as activity for campaign weighting, so buy-then-refund cannot farm distributions.
     * @param externalId  
+    * @param reasonRequest  
     * @return CreateCbxSpendReverseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2090,8 +2210,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxSpendReverse(externalId: kotlin.String) : CreateCbxSpendReverseResponse {
-        val localVarResponse = createCbxSpendReverseWithHttpInfo(externalId = externalId)
+    fun createCbxSpendReverse(externalId: kotlin.String, reasonRequest: ReasonRequest) : CreateCbxSpendReverseResponse {
+        val localVarResponse = createCbxSpendReverseWithHttpInfo(externalId = externalId, reasonRequest = reasonRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxSpendReverseResponse
@@ -2112,16 +2232,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Refund a spend — give the tokens back and claw the skim back.
     * Returns the user&#39;s tokens AND reverses the skim out of both the community pool and operator revenue. All three move together: returning the tokens while the pool and operator kept their shares would count the same tokens twice against one reserve. The spend also stops counting as activity for campaign weighting, so buy-then-refund cannot farm distributions.
     * @param externalId  
+    * @param reasonRequest  
     * @return ApiResponse<CreateCbxSpendReverseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxSpendReverseWithHttpInfo(externalId: kotlin.String) : ApiResponse<CreateCbxSpendReverseResponse?> {
-        val localVariableConfig = createCbxSpendReverseRequestConfig(externalId = externalId)
+    fun createCbxSpendReverseWithHttpInfo(externalId: kotlin.String, reasonRequest: ReasonRequest) : ApiResponse<CreateCbxSpendReverseResponse?> {
+        val localVariableConfig = createCbxSpendReverseRequestConfig(externalId = externalId, reasonRequest = reasonRequest)
 
-        return request<Unit, CreateCbxSpendReverseResponse>(
+        return request<ReasonRequest, CreateCbxSpendReverseResponse>(
             localVariableConfig
         )
     }
@@ -2130,12 +2251,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCbxSpendReverse
     *
     * @param externalId  
+    * @param reasonRequest  
     * @return RequestConfig
     */
-    fun createCbxSpendReverseRequestConfig(externalId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxSpendReverseRequestConfig(externalId: kotlin.String, reasonRequest: ReasonRequest) : RequestConfig<ReasonRequest> {
+        val localVariableBody = reasonRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2150,6 +2273,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Define a staking tier.
     * A user gets the highest tier their amount clears. &#x60;cooldownDays&#x60; is what makes the discount real: without a wait, a user stakes for the discount and unstakes the moment they want to withdraw, so the commitment it was priced against never existed.
+    * @param createCbxStakeTierRequest  
     * @return CreateCbxStakeTierResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2159,8 +2283,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxStakeTier() : CreateCbxStakeTierResponse {
-        val localVarResponse = createCbxStakeTierWithHttpInfo()
+    fun createCbxStakeTier(createCbxStakeTierRequest: CreateCbxStakeTierRequest) : CreateCbxStakeTierResponse {
+        val localVarResponse = createCbxStakeTierWithHttpInfo(createCbxStakeTierRequest = createCbxStakeTierRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxStakeTierResponse
@@ -2180,16 +2304,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Define a staking tier.
     * A user gets the highest tier their amount clears. &#x60;cooldownDays&#x60; is what makes the discount real: without a wait, a user stakes for the discount and unstakes the moment they want to withdraw, so the commitment it was priced against never existed.
+    * @param createCbxStakeTierRequest  
     * @return ApiResponse<CreateCbxStakeTierResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxStakeTierWithHttpInfo() : ApiResponse<CreateCbxStakeTierResponse?> {
-        val localVariableConfig = createCbxStakeTierRequestConfig()
+    fun createCbxStakeTierWithHttpInfo(createCbxStakeTierRequest: CreateCbxStakeTierRequest) : ApiResponse<CreateCbxStakeTierResponse?> {
+        val localVariableConfig = createCbxStakeTierRequestConfig(createCbxStakeTierRequest = createCbxStakeTierRequest)
 
-        return request<Unit, CreateCbxStakeTierResponse>(
+        return request<CreateCbxStakeTierRequest, CreateCbxStakeTierResponse>(
             localVariableConfig
         )
     }
@@ -2197,12 +2322,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxStakeTier
     *
+    * @param createCbxStakeTierRequest  
     * @return RequestConfig
     */
-    fun createCbxStakeTierRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxStakeTierRequestConfig(createCbxStakeTierRequest: CreateCbxStakeTierRequest) : RequestConfig<CreateCbxStakeTierRequest> {
+        val localVariableBody = createCbxStakeTierRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2217,6 +2344,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Map one of your user ids to a CBX subject.
     * Idempotent. Call it whenever you need a subject id; repeated calls with the same externalUserId return the same subject. Your user ids are opaque to us and unique only within your merchant, so two marketplaces can both have a user \&quot;1\&quot; without collision.
+    * @param createCbxSubjectRequest  
     * @return CreateCbxSubjectResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2226,8 +2354,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxSubject() : CreateCbxSubjectResponse {
-        val localVarResponse = createCbxSubjectWithHttpInfo()
+    fun createCbxSubject(createCbxSubjectRequest: CreateCbxSubjectRequest) : CreateCbxSubjectResponse {
+        val localVarResponse = createCbxSubjectWithHttpInfo(createCbxSubjectRequest = createCbxSubjectRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxSubjectResponse
@@ -2247,16 +2375,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Map one of your user ids to a CBX subject.
     * Idempotent. Call it whenever you need a subject id; repeated calls with the same externalUserId return the same subject. Your user ids are opaque to us and unique only within your merchant, so two marketplaces can both have a user \&quot;1\&quot; without collision.
+    * @param createCbxSubjectRequest  
     * @return ApiResponse<CreateCbxSubjectResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxSubjectWithHttpInfo() : ApiResponse<CreateCbxSubjectResponse?> {
-        val localVariableConfig = createCbxSubjectRequestConfig()
+    fun createCbxSubjectWithHttpInfo(createCbxSubjectRequest: CreateCbxSubjectRequest) : ApiResponse<CreateCbxSubjectResponse?> {
+        val localVariableConfig = createCbxSubjectRequestConfig(createCbxSubjectRequest = createCbxSubjectRequest)
 
-        return request<Unit, CreateCbxSubjectResponse>(
+        return request<CreateCbxSubjectRequest, CreateCbxSubjectResponse>(
             localVariableConfig
         )
     }
@@ -2264,12 +2393,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxSubject
     *
+    * @param createCbxSubjectRequest  
     * @return RequestConfig
     */
-    fun createCbxSubjectRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxSubjectRequestConfig(createCbxSubjectRequest: CreateCbxSubjectRequest) : RequestConfig<CreateCbxSubjectRequest> {
+        val localVariableBody = createCbxSubjectRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2285,6 +2416,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Issue grant credit — in-platform, non-withdrawable.
     * Requires a funding &#x60;batchId&#x60; for every kind except &#x60;grant_makegood&#x60;. Grant credit is spendable at merchants who receive real value, so the tokens have to exist — the same rule earned balance obeys. A makegood is exempt because compensating somebody for our failure must not be blocked on treasury state. There is no path that converts a grant to earned balance or pays it to an address, and the database enforces that rather than a comment.
     * @param subjectId  
+    * @param createCbxSubjectGrantRequest  
     * @return CreateCbxSubjectGrantResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2294,8 +2426,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxSubjectGrant(subjectId: kotlin.String) : CreateCbxSubjectGrantResponse {
-        val localVarResponse = createCbxSubjectGrantWithHttpInfo(subjectId = subjectId)
+    fun createCbxSubjectGrant(subjectId: kotlin.String, createCbxSubjectGrantRequest: CreateCbxSubjectGrantRequest) : CreateCbxSubjectGrantResponse {
+        val localVarResponse = createCbxSubjectGrantWithHttpInfo(subjectId = subjectId, createCbxSubjectGrantRequest = createCbxSubjectGrantRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxSubjectGrantResponse
@@ -2316,16 +2448,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Issue grant credit — in-platform, non-withdrawable.
     * Requires a funding &#x60;batchId&#x60; for every kind except &#x60;grant_makegood&#x60;. Grant credit is spendable at merchants who receive real value, so the tokens have to exist — the same rule earned balance obeys. A makegood is exempt because compensating somebody for our failure must not be blocked on treasury state. There is no path that converts a grant to earned balance or pays it to an address, and the database enforces that rather than a comment.
     * @param subjectId  
+    * @param createCbxSubjectGrantRequest  
     * @return ApiResponse<CreateCbxSubjectGrantResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxSubjectGrantWithHttpInfo(subjectId: kotlin.String) : ApiResponse<CreateCbxSubjectGrantResponse?> {
-        val localVariableConfig = createCbxSubjectGrantRequestConfig(subjectId = subjectId)
+    fun createCbxSubjectGrantWithHttpInfo(subjectId: kotlin.String, createCbxSubjectGrantRequest: CreateCbxSubjectGrantRequest) : ApiResponse<CreateCbxSubjectGrantResponse?> {
+        val localVariableConfig = createCbxSubjectGrantRequestConfig(subjectId = subjectId, createCbxSubjectGrantRequest = createCbxSubjectGrantRequest)
 
-        return request<Unit, CreateCbxSubjectGrantResponse>(
+        return request<CreateCbxSubjectGrantRequest, CreateCbxSubjectGrantResponse>(
             localVariableConfig
         )
     }
@@ -2334,12 +2467,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCbxSubjectGrant
     *
     * @param subjectId  
+    * @param createCbxSubjectGrantRequest  
     * @return RequestConfig
     */
-    fun createCbxSubjectGrantRequestConfig(subjectId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxSubjectGrantRequestConfig(subjectId: kotlin.String, createCbxSubjectGrantRequest: CreateCbxSubjectGrantRequest) : RequestConfig<CreateCbxSubjectGrantRequest> {
+        val localVariableBody = createCbxSubjectGrantRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2355,6 +2490,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Which balances would pay for a spend, and in what order.
     * The order is granted → earned → connected and you do not get to choose it. Granted first is a security property, not a preference: if earned spent first, a subject holding both would spend their withdrawable balance down while their non-withdrawable grant sat untouched — converting a grant into a withdrawable balance one purchase at a time. Returns a &#x60;shortfallBaseUnits&#x60; rather than failing, so a checkout can charge the remainder to a card. Send excludeConnected on a flow that cannot wait for an on-chain transfer.
     * @param subjectId  
+    * @param createCbxSubjectSpendPlanRequest  
     * @return CreateCbxSubjectSpendPlanResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2364,8 +2500,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxSubjectSpendPlan(subjectId: kotlin.String) : CreateCbxSubjectSpendPlanResponse {
-        val localVarResponse = createCbxSubjectSpendPlanWithHttpInfo(subjectId = subjectId)
+    fun createCbxSubjectSpendPlan(subjectId: kotlin.String, createCbxSubjectSpendPlanRequest: CreateCbxSubjectSpendPlanRequest) : CreateCbxSubjectSpendPlanResponse {
+        val localVarResponse = createCbxSubjectSpendPlanWithHttpInfo(subjectId = subjectId, createCbxSubjectSpendPlanRequest = createCbxSubjectSpendPlanRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxSubjectSpendPlanResponse
@@ -2386,16 +2522,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Which balances would pay for a spend, and in what order.
     * The order is granted → earned → connected and you do not get to choose it. Granted first is a security property, not a preference: if earned spent first, a subject holding both would spend their withdrawable balance down while their non-withdrawable grant sat untouched — converting a grant into a withdrawable balance one purchase at a time. Returns a &#x60;shortfallBaseUnits&#x60; rather than failing, so a checkout can charge the remainder to a card. Send excludeConnected on a flow that cannot wait for an on-chain transfer.
     * @param subjectId  
+    * @param createCbxSubjectSpendPlanRequest  
     * @return ApiResponse<CreateCbxSubjectSpendPlanResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxSubjectSpendPlanWithHttpInfo(subjectId: kotlin.String) : ApiResponse<CreateCbxSubjectSpendPlanResponse?> {
-        val localVariableConfig = createCbxSubjectSpendPlanRequestConfig(subjectId = subjectId)
+    fun createCbxSubjectSpendPlanWithHttpInfo(subjectId: kotlin.String, createCbxSubjectSpendPlanRequest: CreateCbxSubjectSpendPlanRequest) : ApiResponse<CreateCbxSubjectSpendPlanResponse?> {
+        val localVariableConfig = createCbxSubjectSpendPlanRequestConfig(subjectId = subjectId, createCbxSubjectSpendPlanRequest = createCbxSubjectSpendPlanRequest)
 
-        return request<Unit, CreateCbxSubjectSpendPlanResponse>(
+        return request<CreateCbxSubjectSpendPlanRequest, CreateCbxSubjectSpendPlanResponse>(
             localVariableConfig
         )
     }
@@ -2404,12 +2541,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCbxSubjectSpendPlan
     *
     * @param subjectId  
+    * @param createCbxSubjectSpendPlanRequest  
     * @return RequestConfig
     */
-    fun createCbxSubjectSpendPlanRequestConfig(subjectId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxSubjectSpendPlanRequestConfig(subjectId: kotlin.String, createCbxSubjectSpendPlanRequest: CreateCbxSubjectSpendPlanRequest) : RequestConfig<CreateCbxSubjectSpendPlanRequest> {
+        val localVariableBody = createCbxSubjectSpendPlanRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2425,6 +2564,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Lock a subject&#39;s tokens for a tier.
     * Refuses an amount that clears no tier — locking tokens for no benefit is never what somebody meant to do. One stake per subject: to change the amount, unstake and wait out the cooldown first.
     * @param subjectId  
+    * @param createCbxSubjectStakeRequest  
     * @return CreateCbxSubjectStakeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2434,8 +2574,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxSubjectStake(subjectId: kotlin.String) : CreateCbxSubjectStakeResponse {
-        val localVarResponse = createCbxSubjectStakeWithHttpInfo(subjectId = subjectId)
+    fun createCbxSubjectStake(subjectId: kotlin.String, createCbxSubjectStakeRequest: CreateCbxSubjectStakeRequest) : CreateCbxSubjectStakeResponse {
+        val localVarResponse = createCbxSubjectStakeWithHttpInfo(subjectId = subjectId, createCbxSubjectStakeRequest = createCbxSubjectStakeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxSubjectStakeResponse
@@ -2456,16 +2596,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Lock a subject&#39;s tokens for a tier.
     * Refuses an amount that clears no tier — locking tokens for no benefit is never what somebody meant to do. One stake per subject: to change the amount, unstake and wait out the cooldown first.
     * @param subjectId  
+    * @param createCbxSubjectStakeRequest  
     * @return ApiResponse<CreateCbxSubjectStakeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxSubjectStakeWithHttpInfo(subjectId: kotlin.String) : ApiResponse<CreateCbxSubjectStakeResponse?> {
-        val localVariableConfig = createCbxSubjectStakeRequestConfig(subjectId = subjectId)
+    fun createCbxSubjectStakeWithHttpInfo(subjectId: kotlin.String, createCbxSubjectStakeRequest: CreateCbxSubjectStakeRequest) : ApiResponse<CreateCbxSubjectStakeResponse?> {
+        val localVariableConfig = createCbxSubjectStakeRequestConfig(subjectId = subjectId, createCbxSubjectStakeRequest = createCbxSubjectStakeRequest)
 
-        return request<Unit, CreateCbxSubjectStakeResponse>(
+        return request<CreateCbxSubjectStakeRequest, CreateCbxSubjectStakeResponse>(
             localVariableConfig
         )
     }
@@ -2474,12 +2615,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCbxSubjectStake
     *
     * @param subjectId  
+    * @param createCbxSubjectStakeRequest  
     * @return RequestConfig
     */
-    fun createCbxSubjectStakeRequestConfig(subjectId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxSubjectStakeRequestConfig(subjectId: kotlin.String, createCbxSubjectStakeRequest: CreateCbxSubjectStakeRequest) : RequestConfig<CreateCbxSubjectStakeRequest> {
+        val localVariableBody = createCbxSubjectStakeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2564,6 +2707,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Start wallet verification. Returns a message for the user to sign.
     * Present the returned &#x60;message&#x60; verbatim to the user&#39;s wallet for signing. It binds your merchant, their subject, the address and a single-use nonce, so the resulting signature is not transferable to another address or account. A signature is required because there is no custody here: a send cannot be undone, so a typo or a swapped address is permanent.
+    * @param createCbxWalletChallengeRequest  
     * @return CreateCbxWalletChallengeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2573,8 +2717,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxWalletChallenge() : CreateCbxWalletChallengeResponse {
-        val localVarResponse = createCbxWalletChallengeWithHttpInfo()
+    fun createCbxWalletChallenge(createCbxWalletChallengeRequest: CreateCbxWalletChallengeRequest) : CreateCbxWalletChallengeResponse {
+        val localVarResponse = createCbxWalletChallengeWithHttpInfo(createCbxWalletChallengeRequest = createCbxWalletChallengeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxWalletChallengeResponse
@@ -2594,16 +2738,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Start wallet verification. Returns a message for the user to sign.
     * Present the returned &#x60;message&#x60; verbatim to the user&#39;s wallet for signing. It binds your merchant, their subject, the address and a single-use nonce, so the resulting signature is not transferable to another address or account. A signature is required because there is no custody here: a send cannot be undone, so a typo or a swapped address is permanent.
+    * @param createCbxWalletChallengeRequest  
     * @return ApiResponse<CreateCbxWalletChallengeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxWalletChallengeWithHttpInfo() : ApiResponse<CreateCbxWalletChallengeResponse?> {
-        val localVariableConfig = createCbxWalletChallengeRequestConfig()
+    fun createCbxWalletChallengeWithHttpInfo(createCbxWalletChallengeRequest: CreateCbxWalletChallengeRequest) : ApiResponse<CreateCbxWalletChallengeResponse?> {
+        val localVariableConfig = createCbxWalletChallengeRequestConfig(createCbxWalletChallengeRequest = createCbxWalletChallengeRequest)
 
-        return request<Unit, CreateCbxWalletChallengeResponse>(
+        return request<CreateCbxWalletChallengeRequest, CreateCbxWalletChallengeResponse>(
             localVariableConfig
         )
     }
@@ -2611,12 +2756,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxWalletChallenge
     *
+    * @param createCbxWalletChallengeRequest  
     * @return RequestConfig
     */
-    fun createCbxWalletChallengeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxWalletChallengeRequestConfig(createCbxWalletChallengeRequest: CreateCbxWalletChallengeRequest) : RequestConfig<CreateCbxWalletChallengeRequest> {
+        val localVariableBody = createCbxWalletChallengeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2631,6 +2778,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Present the signature. Returns a ship / do-not-ship decision.
     * Everything is read from the CHAIN at finalized commitment — the amount, the payer, the destination. Nothing you assert about the payment is trusted, because a client that can state its own payment amount can state a larger one. The response &#x60;releaseDecision&#x60; is about the ORDER, not the payment: by the time we see a signature the tokens have moved and cannot be un-moved, so the only decision left is whether to hand over goods. &#x60;release&#x60; means ship. &#x60;review&#x60; means hold — a person needs to look, and that includes the case where no screening provider is configured. &#x60;refuse&#x60; means do not ship; the payment is still recorded, because we received the tokens and that fact does not go away. Idempotent twice over: on txSig globally, so one payment cannot pay two orders, and on (merchant, externalId), so one order is not paid twice. A 409 means the transaction has not finalized yet and you should retry; a 400 means it never will be claimable.
+    * @param createCbxWalletPaymentConfirmRequest  
     * @return CreateCbxWalletPaymentConfirmResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2640,8 +2788,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxWalletPaymentConfirm() : CreateCbxWalletPaymentConfirmResponse {
-        val localVarResponse = createCbxWalletPaymentConfirmWithHttpInfo()
+    fun createCbxWalletPaymentConfirm(createCbxWalletPaymentConfirmRequest: CreateCbxWalletPaymentConfirmRequest) : CreateCbxWalletPaymentConfirmResponse {
+        val localVarResponse = createCbxWalletPaymentConfirmWithHttpInfo(createCbxWalletPaymentConfirmRequest = createCbxWalletPaymentConfirmRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxWalletPaymentConfirmResponse
@@ -2661,16 +2809,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Present the signature. Returns a ship / do-not-ship decision.
     * Everything is read from the CHAIN at finalized commitment — the amount, the payer, the destination. Nothing you assert about the payment is trusted, because a client that can state its own payment amount can state a larger one. The response &#x60;releaseDecision&#x60; is about the ORDER, not the payment: by the time we see a signature the tokens have moved and cannot be un-moved, so the only decision left is whether to hand over goods. &#x60;release&#x60; means ship. &#x60;review&#x60; means hold — a person needs to look, and that includes the case where no screening provider is configured. &#x60;refuse&#x60; means do not ship; the payment is still recorded, because we received the tokens and that fact does not go away. Idempotent twice over: on txSig globally, so one payment cannot pay two orders, and on (merchant, externalId), so one order is not paid twice. A 409 means the transaction has not finalized yet and you should retry; a 400 means it never will be claimable.
+    * @param createCbxWalletPaymentConfirmRequest  
     * @return ApiResponse<CreateCbxWalletPaymentConfirmResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxWalletPaymentConfirmWithHttpInfo() : ApiResponse<CreateCbxWalletPaymentConfirmResponse?> {
-        val localVariableConfig = createCbxWalletPaymentConfirmRequestConfig()
+    fun createCbxWalletPaymentConfirmWithHttpInfo(createCbxWalletPaymentConfirmRequest: CreateCbxWalletPaymentConfirmRequest) : ApiResponse<CreateCbxWalletPaymentConfirmResponse?> {
+        val localVariableConfig = createCbxWalletPaymentConfirmRequestConfig(createCbxWalletPaymentConfirmRequest = createCbxWalletPaymentConfirmRequest)
 
-        return request<Unit, CreateCbxWalletPaymentConfirmResponse>(
+        return request<CreateCbxWalletPaymentConfirmRequest, CreateCbxWalletPaymentConfirmResponse>(
             localVariableConfig
         )
     }
@@ -2678,12 +2827,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxWalletPaymentConfirm
     *
+    * @param createCbxWalletPaymentConfirmRequest  
     * @return RequestConfig
     */
-    fun createCbxWalletPaymentConfirmRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxWalletPaymentConfirmRequestConfig(createCbxWalletPaymentConfirmRequest: CreateCbxWalletPaymentConfirmRequest) : RequestConfig<CreateCbxWalletPaymentConfirmRequest> {
+        val localVariableBody = createCbxWalletPaymentConfirmRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2698,6 +2849,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Build a transfer for the buyer to sign themselves.
     * Returns an unsigned, base64 transaction. The buyer&#39;s wallet signs and submits it; we never hold a key or a delegation and never submit anything, so the platform has no authority over their tokens at any point. RESERVES NOTHING — no row, no hold, no balance change. The buyer may never sign it. The SIGNATURE is the event, so treat this as a convenience and not a commitment. &#x60;lastValidBlockHeight&#x60; is when it expires: a wallet prompt left open for a couple of minutes produces a transaction the chain will reject, and you should re-quote rather than retry. &#x60;payerCanCover&#x60; is a courtesy read of their balance so you can warn before a prompt rather than after a failure; null means we could not read it, which is not the same as \&quot;no\&quot;. The buyer needs no prior wallet registration: a payment proves control of the tokens, which is what a connect-and-verify step would have been proving.
+    * @param createCbxWalletPaymentQuoteRequest  
     * @return CreateCbxWalletPaymentQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2707,8 +2859,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxWalletPaymentQuote() : CreateCbxWalletPaymentQuoteResponse {
-        val localVarResponse = createCbxWalletPaymentQuoteWithHttpInfo()
+    fun createCbxWalletPaymentQuote(createCbxWalletPaymentQuoteRequest: CreateCbxWalletPaymentQuoteRequest) : CreateCbxWalletPaymentQuoteResponse {
+        val localVarResponse = createCbxWalletPaymentQuoteWithHttpInfo(createCbxWalletPaymentQuoteRequest = createCbxWalletPaymentQuoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxWalletPaymentQuoteResponse
@@ -2728,16 +2880,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Build a transfer for the buyer to sign themselves.
     * Returns an unsigned, base64 transaction. The buyer&#39;s wallet signs and submits it; we never hold a key or a delegation and never submit anything, so the platform has no authority over their tokens at any point. RESERVES NOTHING — no row, no hold, no balance change. The buyer may never sign it. The SIGNATURE is the event, so treat this as a convenience and not a commitment. &#x60;lastValidBlockHeight&#x60; is when it expires: a wallet prompt left open for a couple of minutes produces a transaction the chain will reject, and you should re-quote rather than retry. &#x60;payerCanCover&#x60; is a courtesy read of their balance so you can warn before a prompt rather than after a failure; null means we could not read it, which is not the same as \&quot;no\&quot;. The buyer needs no prior wallet registration: a payment proves control of the tokens, which is what a connect-and-verify step would have been proving.
+    * @param createCbxWalletPaymentQuoteRequest  
     * @return ApiResponse<CreateCbxWalletPaymentQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxWalletPaymentQuoteWithHttpInfo() : ApiResponse<CreateCbxWalletPaymentQuoteResponse?> {
-        val localVariableConfig = createCbxWalletPaymentQuoteRequestConfig()
+    fun createCbxWalletPaymentQuoteWithHttpInfo(createCbxWalletPaymentQuoteRequest: CreateCbxWalletPaymentQuoteRequest) : ApiResponse<CreateCbxWalletPaymentQuoteResponse?> {
+        val localVariableConfig = createCbxWalletPaymentQuoteRequestConfig(createCbxWalletPaymentQuoteRequest = createCbxWalletPaymentQuoteRequest)
 
-        return request<Unit, CreateCbxWalletPaymentQuoteResponse>(
+        return request<CreateCbxWalletPaymentQuoteRequest, CreateCbxWalletPaymentQuoteResponse>(
             localVariableConfig
         )
     }
@@ -2745,12 +2898,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxWalletPaymentQuote
     *
+    * @param createCbxWalletPaymentQuoteRequest  
     * @return RequestConfig
     */
-    fun createCbxWalletPaymentQuoteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxWalletPaymentQuoteRequestConfig(createCbxWalletPaymentQuoteRequest: CreateCbxWalletPaymentQuoteRequest) : RequestConfig<CreateCbxWalletPaymentQuoteRequest> {
+        val localVariableBody = createCbxWalletPaymentQuoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2766,6 +2921,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * A human decides on a held payment.
     * Only moves a payment OUT of &#x60;review&#x60;, never between the other two. A refusal that could later be flipped to a release is an approval control with no teeth, and a release re-decided as a refusal after the goods shipped is a record that no longer describes what happened. The reviewer and their note are stored on the row, because this is the decision somebody will be asked to justify.
     * @param paymentId  
+    * @param createCbxWalletPaymentResolveRequest  
     * @return CreateCbxWalletPaymentResolveResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2775,8 +2931,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxWalletPaymentResolve(paymentId: kotlin.String) : CreateCbxWalletPaymentResolveResponse {
-        val localVarResponse = createCbxWalletPaymentResolveWithHttpInfo(paymentId = paymentId)
+    fun createCbxWalletPaymentResolve(paymentId: kotlin.String, createCbxWalletPaymentResolveRequest: CreateCbxWalletPaymentResolveRequest) : CreateCbxWalletPaymentResolveResponse {
+        val localVarResponse = createCbxWalletPaymentResolveWithHttpInfo(paymentId = paymentId, createCbxWalletPaymentResolveRequest = createCbxWalletPaymentResolveRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxWalletPaymentResolveResponse
@@ -2797,16 +2953,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * A human decides on a held payment.
     * Only moves a payment OUT of &#x60;review&#x60;, never between the other two. A refusal that could later be flipped to a release is an approval control with no teeth, and a release re-decided as a refusal after the goods shipped is a record that no longer describes what happened. The reviewer and their note are stored on the row, because this is the decision somebody will be asked to justify.
     * @param paymentId  
+    * @param createCbxWalletPaymentResolveRequest  
     * @return ApiResponse<CreateCbxWalletPaymentResolveResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxWalletPaymentResolveWithHttpInfo(paymentId: kotlin.String) : ApiResponse<CreateCbxWalletPaymentResolveResponse?> {
-        val localVariableConfig = createCbxWalletPaymentResolveRequestConfig(paymentId = paymentId)
+    fun createCbxWalletPaymentResolveWithHttpInfo(paymentId: kotlin.String, createCbxWalletPaymentResolveRequest: CreateCbxWalletPaymentResolveRequest) : ApiResponse<CreateCbxWalletPaymentResolveResponse?> {
+        val localVariableConfig = createCbxWalletPaymentResolveRequestConfig(paymentId = paymentId, createCbxWalletPaymentResolveRequest = createCbxWalletPaymentResolveRequest)
 
-        return request<Unit, CreateCbxWalletPaymentResolveResponse>(
+        return request<CreateCbxWalletPaymentResolveRequest, CreateCbxWalletPaymentResolveResponse>(
             localVariableConfig
         )
     }
@@ -2815,12 +2972,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCbxWalletPaymentResolve
     *
     * @param paymentId  
+    * @param createCbxWalletPaymentResolveRequest  
     * @return RequestConfig
     */
-    fun createCbxWalletPaymentResolveRequestConfig(paymentId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxWalletPaymentResolveRequestConfig(paymentId: kotlin.String, createCbxWalletPaymentResolveRequest: CreateCbxWalletPaymentResolveRequest) : RequestConfig<CreateCbxWalletPaymentResolveRequest> {
+        val localVariableBody = createCbxWalletPaymentResolveRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2835,6 +2994,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Complete wallet verification with the user&#39;s signature.
     * The signature is checked against the message WE issued and stored, never one supplied here. The nonce is single-use, so the same signature cannot re-verify an address later.
+    * @param createCbxWalletVerifyRequest  
     * @return CreateCbxWalletVerifyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2844,8 +3004,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxWalletVerify() : CreateCbxWalletVerifyResponse {
-        val localVarResponse = createCbxWalletVerifyWithHttpInfo()
+    fun createCbxWalletVerify(createCbxWalletVerifyRequest: CreateCbxWalletVerifyRequest) : CreateCbxWalletVerifyResponse {
+        val localVarResponse = createCbxWalletVerifyWithHttpInfo(createCbxWalletVerifyRequest = createCbxWalletVerifyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxWalletVerifyResponse
@@ -2865,16 +3025,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Complete wallet verification with the user&#39;s signature.
     * The signature is checked against the message WE issued and stored, never one supplied here. The nonce is single-use, so the same signature cannot re-verify an address later.
+    * @param createCbxWalletVerifyRequest  
     * @return ApiResponse<CreateCbxWalletVerifyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxWalletVerifyWithHttpInfo() : ApiResponse<CreateCbxWalletVerifyResponse?> {
-        val localVariableConfig = createCbxWalletVerifyRequestConfig()
+    fun createCbxWalletVerifyWithHttpInfo(createCbxWalletVerifyRequest: CreateCbxWalletVerifyRequest) : ApiResponse<CreateCbxWalletVerifyResponse?> {
+        val localVariableConfig = createCbxWalletVerifyRequestConfig(createCbxWalletVerifyRequest = createCbxWalletVerifyRequest)
 
-        return request<Unit, CreateCbxWalletVerifyResponse>(
+        return request<CreateCbxWalletVerifyRequest, CreateCbxWalletVerifyResponse>(
             localVariableConfig
         )
     }
@@ -2882,12 +3043,14 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createCbxWalletVerify
     *
+    * @param createCbxWalletVerifyRequest  
     * @return RequestConfig
     */
-    fun createCbxWalletVerifyRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createCbxWalletVerifyRequestConfig(createCbxWalletVerifyRequest: CreateCbxWalletVerifyRequest) : RequestConfig<CreateCbxWalletVerifyRequest> {
+        val localVariableBody = createCbxWalletVerifyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -4411,7 +4574,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCbxSubjectLedger(subjectId: kotlin.String, limit: kotlin.Int?) : ListCbxSubjectLedgerResponse {
+    fun listCbxSubjectLedger(subjectId: kotlin.String, limit: kotlin.Int? = null) : ListCbxSubjectLedgerResponse {
         val localVarResponse = listCbxSubjectLedgerWithHttpInfo(subjectId = subjectId, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -4440,7 +4603,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCbxSubjectLedgerWithHttpInfo(subjectId: kotlin.String, limit: kotlin.Int?) : ApiResponse<ListCbxSubjectLedgerResponse?> {
+    fun listCbxSubjectLedgerWithHttpInfo(subjectId: kotlin.String, limit: kotlin.Int? = null) : ApiResponse<ListCbxSubjectLedgerResponse?> {
         val localVariableConfig = listCbxSubjectLedgerRequestConfig(subjectId = subjectId, limit = limit)
 
         return request<Unit, ListCbxSubjectLedgerResponse>(
@@ -4455,7 +4618,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * @param limit  (optional, default to 50)
     * @return RequestConfig
     */
-    fun listCbxSubjectLedgerRequestConfig(subjectId: kotlin.String, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listCbxSubjectLedgerRequestConfig(subjectId: kotlin.String, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {

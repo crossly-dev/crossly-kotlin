@@ -22,6 +22,7 @@ package net.crossly.buyer.models.catalog
 
 import net.crossly.buyer.models.catalog.GetBuyerCatalogListingRentalResponseDataBooked
 import net.crossly.buyer.models.catalog.GetBuyerCatalogListingRentalResponseDataOptions
+import net.crossly.buyer.models.catalog.GetBuyerCatalogListingRentalResponseDataPolicy
 
 import com.squareup.moshi.Json
 
@@ -41,6 +42,7 @@ import com.squareup.moshi.Json
  * @param weeklyCents 
  * @param depositCents 
  * @param returnPolicy 
+ * @param policy 
  */
 
 data class GetBuyerCatalogListingRentalResponseData (
@@ -82,7 +84,10 @@ data class GetBuyerCatalogListingRentalResponseData (
     val depositCents: java.math.BigDecimal? = null,
 
     @Json(name = "returnPolicy")
-    val returnPolicy: kotlin.String? = null
+    val returnPolicy: kotlin.String? = null,
+
+    @Json(name = "policy")
+    val policy: GetBuyerCatalogListingRentalResponseDataPolicy? = null
 
 )
 

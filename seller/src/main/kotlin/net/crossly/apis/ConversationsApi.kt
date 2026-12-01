@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -141,7 +141,7 @@ class ConversationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listConversationMessages(id: java.util.UUID, page: kotlin.Int?, limit: kotlin.Int?, since: java.time.OffsetDateTime?) : ListConversationMessagesResponse {
+    fun listConversationMessages(id: java.util.UUID, page: kotlin.Int? = null, limit: kotlin.Int? = null, since: java.time.OffsetDateTime? = null) : ListConversationMessagesResponse {
         val localVarResponse = listConversationMessagesWithHttpInfo(id = id, page = page, limit = limit, since = since)
 
         return when (localVarResponse.responseType) {
@@ -172,7 +172,7 @@ class ConversationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listConversationMessagesWithHttpInfo(id: java.util.UUID, page: kotlin.Int?, limit: kotlin.Int?, since: java.time.OffsetDateTime?) : ApiResponse<ListConversationMessagesResponse?> {
+    fun listConversationMessagesWithHttpInfo(id: java.util.UUID, page: kotlin.Int? = null, limit: kotlin.Int? = null, since: java.time.OffsetDateTime? = null) : ApiResponse<ListConversationMessagesResponse?> {
         val localVariableConfig = listConversationMessagesRequestConfig(id = id, page = page, limit = limit, since = since)
 
         return request<Unit, ListConversationMessagesResponse>(
@@ -189,7 +189,7 @@ class ConversationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * @param since  (optional)
     * @return RequestConfig
     */
-    fun listConversationMessagesRequestConfig(id: java.util.UUID, page: kotlin.Int?, limit: kotlin.Int?, since: java.time.OffsetDateTime?) : RequestConfig<Unit> {
+    fun listConversationMessagesRequestConfig(id: java.util.UUID, page: kotlin.Int? = null, limit: kotlin.Int? = null, since: java.time.OffsetDateTime? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -234,7 +234,7 @@ class ConversationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listConversations(page: kotlin.Int?, limit: kotlin.Int?, orderId: java.util.UUID?, listingId: java.util.UUID?, platform: kotlin.String?, updatedSince: java.time.OffsetDateTime?, search: kotlin.String?) : ListConversationsResponse {
+    fun listConversations(page: kotlin.Int? = null, limit: kotlin.Int? = null, orderId: java.util.UUID? = null, listingId: java.util.UUID? = null, platform: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, search: kotlin.String? = null) : ListConversationsResponse {
         val localVarResponse = listConversationsWithHttpInfo(page = page, limit = limit, orderId = orderId, listingId = listingId, platform = platform, updatedSince = updatedSince, search = search)
 
         return when (localVarResponse.responseType) {
@@ -268,7 +268,7 @@ class ConversationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listConversationsWithHttpInfo(page: kotlin.Int?, limit: kotlin.Int?, orderId: java.util.UUID?, listingId: java.util.UUID?, platform: kotlin.String?, updatedSince: java.time.OffsetDateTime?, search: kotlin.String?) : ApiResponse<ListConversationsResponse?> {
+    fun listConversationsWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null, orderId: java.util.UUID? = null, listingId: java.util.UUID? = null, platform: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, search: kotlin.String? = null) : ApiResponse<ListConversationsResponse?> {
         val localVariableConfig = listConversationsRequestConfig(page = page, limit = limit, orderId = orderId, listingId = listingId, platform = platform, updatedSince = updatedSince, search = search)
 
         return request<Unit, ListConversationsResponse>(
@@ -288,7 +288,7 @@ class ConversationsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * @param search Contains-match (case-insensitive) on the buyer username or the thread subject. (optional)
     * @return RequestConfig
     */
-    fun listConversationsRequestConfig(page: kotlin.Int?, limit: kotlin.Int?, orderId: java.util.UUID?, listingId: java.util.UUID?, platform: kotlin.String?, updatedSince: java.time.OffsetDateTime?, search: kotlin.String?) : RequestConfig<Unit> {
+    fun listConversationsRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null, orderId: java.util.UUID? = null, listingId: java.util.UUID? = null, platform: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, search: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {

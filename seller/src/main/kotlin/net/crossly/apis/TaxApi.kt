@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,17 +22,25 @@ package net.crossly.apis
 
 import java.io.IOException
 
-import net.crossly.models.common.CreateMileageResponse
+import net.crossly.models.mileage.CreateMileageFromSourcingRequest
+import net.crossly.models.mileage.CreateMileageFromSourcingResponse
+import net.crossly.models.mileage.CreateMileagePlaceRequest
+import net.crossly.models.mileage.CreateMileageRequest
+import net.crossly.models.mileage.CreateMileageResponse
 import net.crossly.models.common.Error
-import net.crossly.models.book.GetBookTaxProfileResponse
-import net.crossly.models.common.GetMileageSummaryResponse
-import net.crossly.models.order.GetOrderSalesTaxResponse
+import net.crossly.models.mileage.GetMileagePlaceRouteResponse
+import net.crossly.models.mileage.GetMileageSummaryResponse
 import net.crossly.models.tax.GetTaxSalesTaxResponse
 import net.crossly.models.tax.GetTaxScheduleCResponse
-import net.crossly.models.common.ListMileageResponse
+import net.crossly.models.mileage.ListMileagePlacesItem
+import net.crossly.models.mileage.ListMileagePlacesResponse
+import net.crossly.models.mileage.ListMileageResponse
 import net.crossly.models.tax.ListTaxCrosslyCollectsResponse
 import net.crossly.models.tax.ListTaxSalesTaxNotCollectedResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.mileage.UpdateMileagePlaceRequest
+import net.crossly.models.mileage.UpdateMileageRequest
+import net.crossly.models.mileage.UpdateMileageResponse
 
 import com.squareup.moshi.Json
 
@@ -58,8 +66,9 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Create a mileage entry.
+    * Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
     * 
+    * @param createMileageRequest  
     * @return CreateMileageResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -69,8 +78,8 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createMileage() : CreateMileageResponse {
-        val localVarResponse = createMileageWithHttpInfo()
+    fun createMileage(createMileageRequest: CreateMileageRequest) : CreateMileageResponse {
+        val localVarResponse = createMileageWithHttpInfo(createMileageRequest = createMileageRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMileageResponse
@@ -88,18 +97,19 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Create a mileage entry.
+    * Create a mileage entry. roundTrip doubles miles (miles is then one way); fromPlaceId/toPlaceId name saved places (miles may be left out when the pair was driven before); repeatWeeklyUntil writes one trip per week up to that date (not past today); sourcingLogRef ties the trip to a sourcing receipt (one trip per receipt, else 409).
     * 
+    * @param createMileageRequest  
     * @return ApiResponse<CreateMileageResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createMileageWithHttpInfo() : ApiResponse<CreateMileageResponse?> {
-        val localVariableConfig = createMileageRequestConfig()
+    fun createMileageWithHttpInfo(createMileageRequest: CreateMileageRequest) : ApiResponse<CreateMileageResponse?> {
+        val localVariableConfig = createMileageRequestConfig(createMileageRequest = createMileageRequest)
 
-        return request<Unit, CreateMileageResponse>(
+        return request<CreateMileageRequest, CreateMileageResponse>(
             localVariableConfig
         )
     }
@@ -107,17 +117,161 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation createMileage
     *
+    * @param createMileageRequest  
     * @return RequestConfig
     */
-    fun createMileageRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createMileageRequestConfig(createMileageRequest: CreateMileageRequest) : RequestConfig<CreateMileageRequest> {
+        val localVariableBody = createMileageRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/mileage",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+    * 
+    * @param createMileageFromSourcingRequest  (optional)
+    * @return CreateMileageFromSourcingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createMileageFromSourcing(createMileageFromSourcingRequest: CreateMileageFromSourcingRequest? = null) : CreateMileageFromSourcingResponse {
+        val localVarResponse = createMileageFromSourcingWithHttpInfo(createMileageFromSourcingRequest = createMileageFromSourcingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMileageFromSourcingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Suggested round trips for sourcing-log receipts that name a vendor: each with a ready POST /v1/mileage draft (from the home place to the saved place the vendor names) and the trip already logged for it, if any. Writes nothing.
+    * 
+    * @param createMileageFromSourcingRequest  (optional)
+    * @return ApiResponse<CreateMileageFromSourcingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createMileageFromSourcingWithHttpInfo(createMileageFromSourcingRequest: CreateMileageFromSourcingRequest? = null) : ApiResponse<CreateMileageFromSourcingResponse?> {
+        val localVariableConfig = createMileageFromSourcingRequestConfig(createMileageFromSourcingRequest = createMileageFromSourcingRequest)
+
+        return request<CreateMileageFromSourcingRequest, CreateMileageFromSourcingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createMileageFromSourcing
+    *
+    * @param createMileageFromSourcingRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createMileageFromSourcingRequestConfig(createMileageFromSourcingRequest: CreateMileageFromSourcingRequest? = null) : RequestConfig<CreateMileageFromSourcingRequest> {
+        val localVariableBody = createMileageFromSourcingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/mileage/from-sourcing",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+    * 
+    * @param createMileagePlaceRequest  
+    * @return ListMileagePlacesItem
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createMileagePlace(createMileagePlaceRequest: CreateMileagePlaceRequest) : ListMileagePlacesItem {
+        val localVarResponse = createMileagePlaceWithHttpInfo(createMileagePlaceRequest = createMileagePlaceRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListMileagePlacesItem
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Save a mileage place (name, address, optional lat/lng; isHome makes it the one home).
+    * 
+    * @param createMileagePlaceRequest  
+    * @return ApiResponse<ListMileagePlacesItem?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createMileagePlaceWithHttpInfo(createMileagePlaceRequest: CreateMileagePlaceRequest) : ApiResponse<ListMileagePlacesItem?> {
+        val localVariableConfig = createMileagePlaceRequestConfig(createMileagePlaceRequest = createMileagePlaceRequest)
+
+        return request<CreateMileagePlaceRequest, ListMileagePlacesItem>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createMileagePlace
+    *
+    * @param createMileagePlaceRequest  
+    * @return RequestConfig
+    */
+    fun createMileagePlaceRequestConfig(createMileagePlaceRequest: CreateMileagePlaceRequest) : RequestConfig<CreateMileagePlaceRequest> {
+        val localVariableBody = createMileagePlaceRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/mileage/places",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -195,9 +349,10 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
+    * Delete a saved mileage place.
     * 
-    * @return GetBookTaxProfileResponse
+    * @param id  
+    * @return OkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -206,11 +361,11 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getBookTaxProfile() : GetBookTaxProfileResponse {
-        val localVarResponse = getBookTaxProfileWithHttpInfo()
+    fun deleteMileagePlace(id: java.util.UUID) : OkResponse {
+        val localVarResponse = deleteMileagePlaceWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBookTaxProfileResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -225,28 +380,100 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Your tax profile: time zone for books boundaries, filing status, state, set-aside and rate assumptions, accounting method, and business name, EIN and address.
+    * Delete a saved mileage place.
     * 
-    * @return ApiResponse<GetBookTaxProfileResponse?>
+    * @param id  
+    * @return ApiResponse<OkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getBookTaxProfileWithHttpInfo() : ApiResponse<GetBookTaxProfileResponse?> {
-        val localVariableConfig = getBookTaxProfileRequestConfig()
+    fun deleteMileagePlaceWithHttpInfo(id: java.util.UUID) : ApiResponse<OkResponse?> {
+        val localVariableConfig = deleteMileagePlaceRequestConfig(id = id)
 
-        return request<Unit, GetBookTaxProfileResponse>(
+        return request<Unit, OkResponse>(
             localVariableConfig
         )
     }
 
     /**
-    * To obtain the request config of the operation getBookTaxProfile
+    * To obtain the request config of the operation deleteMileagePlace
     *
+    * @param id  
     * @return RequestConfig
     */
-    fun getBookTaxProfileRequestConfig() : RequestConfig<Unit> {
+    fun deleteMileagePlaceRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/mileage/places/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One saved mileage place.
+    * 
+    * @param id  
+    * @return ListMileagePlacesItem
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getMileagePlace(id: java.util.UUID) : ListMileagePlacesItem {
+        val localVarResponse = getMileagePlaceWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListMileagePlacesItem
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One saved mileage place.
+    * 
+    * @param id  
+    * @return ApiResponse<ListMileagePlacesItem?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getMileagePlaceWithHttpInfo(id: java.util.UUID) : ApiResponse<ListMileagePlacesItem?> {
+        val localVariableConfig = getMileagePlaceRequestConfig(id = id)
+
+        return request<Unit, ListMileagePlacesItem>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getMileagePlace
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun getMileagePlaceRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -254,7 +481,84 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
 
         return RequestConfig(
             method = RequestMethod.GET,
-            path = "/v1/books/tax-profile",
+            path = "/v1/mileage/places/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+    * 
+    * @param fromPlaceId  
+    * @param toPlaceId  
+    * @return GetMileagePlaceRouteResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getMileagePlaceRoute(fromPlaceId: java.util.UUID, toPlaceId: java.util.UUID) : GetMileagePlaceRouteResponse {
+        val localVarResponse = getMileagePlaceRouteWithHttpInfo(fromPlaceId = fromPlaceId, toPlaceId = toPlaceId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetMileagePlaceRouteResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The one-way miles of the newest trip logged between two saved places (either direction); legMiles null when never driven.
+    * 
+    * @param fromPlaceId  
+    * @param toPlaceId  
+    * @return ApiResponse<GetMileagePlaceRouteResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getMileagePlaceRouteWithHttpInfo(fromPlaceId: java.util.UUID, toPlaceId: java.util.UUID) : ApiResponse<GetMileagePlaceRouteResponse?> {
+        val localVariableConfig = getMileagePlaceRouteRequestConfig(fromPlaceId = fromPlaceId, toPlaceId = toPlaceId)
+
+        return request<Unit, GetMileagePlaceRouteResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getMileagePlaceRoute
+    *
+    * @param fromPlaceId  
+    * @param toPlaceId  
+    * @return RequestConfig
+    */
+    fun getMileagePlaceRouteRequestConfig(fromPlaceId: java.util.UUID, toPlaceId: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("fromPlaceId", listOf(fromPlaceId.toString()))
+                put("toPlaceId", listOf(toPlaceId.toString()))
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/mileage/places/route",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -274,7 +578,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getMileageSummary(year: kotlin.Int?) : GetMileageSummaryResponse {
+    fun getMileageSummary(year: kotlin.Int? = null) : GetMileageSummaryResponse {
         val localVarResponse = getMileageSummaryWithHttpInfo(year = year)
 
         return when (localVarResponse.responseType) {
@@ -302,7 +606,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getMileageSummaryWithHttpInfo(year: kotlin.Int?) : ApiResponse<GetMileageSummaryResponse?> {
+    fun getMileageSummaryWithHttpInfo(year: kotlin.Int? = null) : ApiResponse<GetMileageSummaryResponse?> {
         val localVariableConfig = getMileageSummaryRequestConfig(year = year)
 
         return request<Unit, GetMileageSummaryResponse>(
@@ -316,7 +620,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * @param year Calendar tax year. Default the current year. (optional)
     * @return RequestConfig
     */
-    fun getMileageSummaryRequestConfig(year: kotlin.Int?) : RequestConfig<Unit> {
+    fun getMileageSummaryRequestConfig(year: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -337,76 +641,6 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-    * 
-    * @param id  
-    * @return GetOrderSalesTaxResponse
-    * @throws IllegalStateException If the request is not correctly configured
-    * @throws IOException Rethrows the OkHttp execute method exception
-    * @throws UnsupportedOperationException If the API returns an informational or redirection response
-    * @throws ClientException If the API returns a client error response
-    * @throws ServerException If the API returns a server error response
-    */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getOrderSalesTax(id: java.util.UUID) : GetOrderSalesTaxResponse {
-        val localVarResponse = getOrderSalesTaxWithHttpInfo(id = id)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as GetOrderSalesTaxResponse
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-    * Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
-    * 
-    * @param id  
-    * @return ApiResponse<GetOrderSalesTaxResponse?>
-    * @throws IllegalStateException If the request is not correctly configured
-    * @throws IOException Rethrows the OkHttp execute method exception
-    */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class)
-    fun getOrderSalesTaxWithHttpInfo(id: java.util.UUID) : ApiResponse<GetOrderSalesTaxResponse?> {
-        val localVariableConfig = getOrderSalesTaxRequestConfig(id = id)
-
-        return request<Unit, GetOrderSalesTaxResponse>(
-            localVariableConfig
-        )
-    }
-
-    /**
-    * To obtain the request config of the operation getOrderSalesTax
-    *
-    * @param id  
-    * @return RequestConfig
-    */
-    fun getOrderSalesTaxRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/json"
-
-        return RequestConfig(
-            method = RequestMethod.GET,
-            path = "/v1/orders/{id}/sales-tax".replace("{"+"id"+"}", "$id"),
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            body = localVariableBody
-        )
-    }
-
-    /**
     * Crossly marketplace sales Crossly did not collect sales tax on, by jurisdiction.
     * 
     * @param from YYYY-MM-DD, inclusive. Default 1 January this year. (optional)
@@ -420,7 +654,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getTaxSalesTax(from: kotlin.String?, to: kotlin.String?) : GetTaxSalesTaxResponse {
+    fun getTaxSalesTax(from: kotlin.String? = null, to: kotlin.String? = null) : GetTaxSalesTaxResponse {
         val localVarResponse = getTaxSalesTaxWithHttpInfo(from = from, to = to)
 
         return when (localVarResponse.responseType) {
@@ -449,7 +683,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getTaxSalesTaxWithHttpInfo(from: kotlin.String?, to: kotlin.String?) : ApiResponse<GetTaxSalesTaxResponse?> {
+    fun getTaxSalesTaxWithHttpInfo(from: kotlin.String? = null, to: kotlin.String? = null) : ApiResponse<GetTaxSalesTaxResponse?> {
         val localVariableConfig = getTaxSalesTaxRequestConfig(from = from, to = to)
 
         return request<Unit, GetTaxSalesTaxResponse>(
@@ -464,7 +698,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * @param to YYYY-MM-DD, inclusive. Default now. (optional)
     * @return RequestConfig
     */
-    fun getTaxSalesTaxRequestConfig(from: kotlin.String?, to: kotlin.String?) : RequestConfig<Unit> {
+    fun getTaxSalesTaxRequestConfig(from: kotlin.String? = null, to: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -490,6 +724,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period.
     * 
+    * @param year  (optional)
     * @return GetTaxScheduleCResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -499,8 +734,8 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getTaxScheduleC() : GetTaxScheduleCResponse {
-        val localVarResponse = getTaxScheduleCWithHttpInfo()
+    fun getTaxScheduleC(year: java.math.BigDecimal? = null) : GetTaxScheduleCResponse {
+        val localVarResponse = getTaxScheduleCWithHttpInfo(year = year)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as GetTaxScheduleCResponse
@@ -520,14 +755,15 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * Schedule C JSON for a tax year (default the current year), from the same P&amp;L as GET /v1/books: line 1 gross receipts before refunds, line 2 refunds, COGS in Part III, completed sales only. GET /v1/books has the full P&amp;L by period.
     * 
+    * @param year  (optional)
     * @return ApiResponse<GetTaxScheduleCResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getTaxScheduleCWithHttpInfo() : ApiResponse<GetTaxScheduleCResponse?> {
-        val localVariableConfig = getTaxScheduleCRequestConfig()
+    fun getTaxScheduleCWithHttpInfo(year: java.math.BigDecimal? = null) : ApiResponse<GetTaxScheduleCResponse?> {
+        val localVariableConfig = getTaxScheduleCRequestConfig(year = year)
 
         return request<Unit, GetTaxScheduleCResponse>(
             localVariableConfig
@@ -537,11 +773,17 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     /**
     * To obtain the request config of the operation getTaxScheduleC
     *
+    * @param year  (optional)
     * @return RequestConfig
     */
-    fun getTaxScheduleCRequestConfig() : RequestConfig<Unit> {
+    fun getTaxScheduleCRequestConfig(year: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (year != null) {
+                    put("year", listOf(year.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -571,7 +813,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listMileage(year: kotlin.Int?, from: kotlin.String?, to: kotlin.String?, page: kotlin.Int?, limit: kotlin.Int?) : ListMileageResponse {
+    fun listMileage(year: kotlin.Int? = null, from: kotlin.String? = null, to: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListMileageResponse {
         val localVarResponse = listMileageWithHttpInfo(year = year, from = from, to = to, page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -603,7 +845,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listMileageWithHttpInfo(year: kotlin.Int?, from: kotlin.String?, to: kotlin.String?, page: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListMileageResponse?> {
+    fun listMileageWithHttpInfo(year: kotlin.Int? = null, from: kotlin.String? = null, to: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListMileageResponse?> {
         val localVariableConfig = listMileageRequestConfig(year = year, from = from, to = to, page = page, limit = limit)
 
         return request<Unit, ListMileageResponse>(
@@ -621,7 +863,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * @param limit Rows per page, default 100, clamped to 500. (optional)
     * @return RequestConfig
     */
-    fun listMileageRequestConfig(year: kotlin.Int?, from: kotlin.String?, to: kotlin.String?, page: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listMileageRequestConfig(year: kotlin.Int? = null, from: kotlin.String? = null, to: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -647,6 +889,73 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/mileage",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * List saved mileage places (home first).
+    * 
+    * @return ListMileagePlacesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listMileagePlaces() : ListMileagePlacesResponse {
+        val localVarResponse = listMileagePlacesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListMileagePlacesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * List saved mileage places (home first).
+    * 
+    * @return ApiResponse<ListMileagePlacesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listMileagePlacesWithHttpInfo() : ApiResponse<ListMileagePlacesResponse?> {
+        val localVariableConfig = listMileagePlacesRequestConfig()
+
+        return request<Unit, ListMileagePlacesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listMileagePlaces
+    *
+    * @return RequestConfig
+    */
+    fun listMileagePlacesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/mileage/places",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -736,7 +1045,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listTaxSalesTaxNotCollected(from: kotlin.String?, to: kotlin.String?, page: kotlin.Int?, limit: kotlin.Int?) : ListTaxSalesTaxNotCollectedResponse {
+    fun listTaxSalesTaxNotCollected(from: kotlin.String? = null, to: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListTaxSalesTaxNotCollectedResponse {
         val localVarResponse = listTaxSalesTaxNotCollectedWithHttpInfo(from = from, to = to, page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -767,7 +1076,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listTaxSalesTaxNotCollectedWithHttpInfo(from: kotlin.String?, to: kotlin.String?, page: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListTaxSalesTaxNotCollectedResponse?> {
+    fun listTaxSalesTaxNotCollectedWithHttpInfo(from: kotlin.String? = null, to: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListTaxSalesTaxNotCollectedResponse?> {
         val localVariableConfig = listTaxSalesTaxNotCollectedRequestConfig(from = from, to = to, page = page, limit = limit)
 
         return request<Unit, ListTaxSalesTaxNotCollectedResponse>(
@@ -784,7 +1093,7 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listTaxSalesTaxNotCollectedRequestConfig(from: kotlin.String?, to: kotlin.String?, page: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listTaxSalesTaxNotCollectedRequestConfig(from: kotlin.String? = null, to: kotlin.String? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -814,9 +1123,11 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
+    * Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
     * 
-    * @return GetBookTaxProfileResponse
+    * @param id  
+    * @param updateMileageRequest  
+    * @return UpdateMileageResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -825,11 +1136,11 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateBookTaxProfile() : GetBookTaxProfileResponse {
-        val localVarResponse = updateBookTaxProfileWithHttpInfo()
+    fun updateMileage(id: java.util.UUID, updateMileageRequest: UpdateMileageRequest) : UpdateMileageResponse {
+        val localVarResponse = updateMileageWithHttpInfo(id = id, updateMileageRequest = updateMileageRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBookTaxProfileResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateMileageResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -844,87 +1155,20 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     }
 
     /**
-    * Update your tax profile: time zone, filing status, state, set-aside and rate assumptions (basis points), accounting method, business name, EIN and address. Fields left out are unchanged.
+    * Update a mileage entry. Toggling roundTrip without miles keeps the one-way leg and recomputes the total.
     * 
-    * @return ApiResponse<GetBookTaxProfileResponse?>
+    * @param id  
+    * @param updateMileageRequest  
+    * @return ApiResponse<UpdateMileageResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateBookTaxProfileWithHttpInfo() : ApiResponse<GetBookTaxProfileResponse?> {
-        val localVariableConfig = updateBookTaxProfileRequestConfig()
+    fun updateMileageWithHttpInfo(id: java.util.UUID, updateMileageRequest: UpdateMileageRequest) : ApiResponse<UpdateMileageResponse?> {
+        val localVariableConfig = updateMileageRequestConfig(id = id, updateMileageRequest = updateMileageRequest)
 
-        return request<Unit, GetBookTaxProfileResponse>(
-            localVariableConfig
-        )
-    }
-
-    /**
-    * To obtain the request config of the operation updateBookTaxProfile
-    *
-    * @return RequestConfig
-    */
-    fun updateBookTaxProfileRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
-        localVariableHeaders["Accept"] = "application/json"
-
-        return RequestConfig(
-            method = RequestMethod.PUT,
-            path = "/v1/books/tax-profile",
-            query = localVariableQuery,
-            headers = localVariableHeaders,
-            body = localVariableBody
-        )
-    }
-
-    /**
-    * Update a mileage entry.
-    * 
-    * @param id  
-    * @return CreateMileageResponse
-    * @throws IllegalStateException If the request is not correctly configured
-    * @throws IOException Rethrows the OkHttp execute method exception
-    * @throws UnsupportedOperationException If the API returns an informational or redirection response
-    * @throws ClientException If the API returns a client error response
-    * @throws ServerException If the API returns a server error response
-    */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateMileage(id: java.util.UUID) : CreateMileageResponse {
-        val localVarResponse = updateMileageWithHttpInfo(id = id)
-
-        return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateMileageResponse
-            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
-            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
-            ResponseType.ClientError -> {
-                val localVarError = localVarResponse as ClientError<*>
-                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-            ResponseType.ServerError -> {
-                val localVarError = localVarResponse as ServerError<*>
-                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
-            }
-        }
-    }
-
-    /**
-    * Update a mileage entry.
-    * 
-    * @param id  
-    * @return ApiResponse<CreateMileageResponse?>
-    * @throws IllegalStateException If the request is not correctly configured
-    * @throws IOException Rethrows the OkHttp execute method exception
-    */
-    @Suppress("UNCHECKED_CAST")
-    @Throws(IllegalStateException::class, IOException::class)
-    fun updateMileageWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateMileageResponse?> {
-        val localVariableConfig = updateMileageRequestConfig(id = id)
-
-        return request<Unit, CreateMileageResponse>(
+        return request<UpdateMileageRequest, UpdateMileageResponse>(
             localVariableConfig
         )
     }
@@ -933,17 +1177,93 @@ class TaxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation updateMileage
     *
     * @param id  
+    * @param updateMileageRequest  
     * @return RequestConfig
     */
-    fun updateMileageRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateMileageRequestConfig(id: java.util.UUID, updateMileageRequest: UpdateMileageRequest) : RequestConfig<UpdateMileageRequest> {
+        val localVariableBody = updateMileageRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.PATCH,
             path = "/v1/mileage/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Update a saved mileage place.
+    * 
+    * @param id  
+    * @param updateMileagePlaceRequest  
+    * @return ListMileagePlacesItem
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateMileagePlace(id: java.util.UUID, updateMileagePlaceRequest: UpdateMileagePlaceRequest) : ListMileagePlacesItem {
+        val localVarResponse = updateMileagePlaceWithHttpInfo(id = id, updateMileagePlaceRequest = updateMileagePlaceRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListMileagePlacesItem
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Update a saved mileage place.
+    * 
+    * @param id  
+    * @param updateMileagePlaceRequest  
+    * @return ApiResponse<ListMileagePlacesItem?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateMileagePlaceWithHttpInfo(id: java.util.UUID, updateMileagePlaceRequest: UpdateMileagePlaceRequest) : ApiResponse<ListMileagePlacesItem?> {
+        val localVariableConfig = updateMileagePlaceRequestConfig(id = id, updateMileagePlaceRequest = updateMileagePlaceRequest)
+
+        return request<UpdateMileagePlaceRequest, ListMileagePlacesItem>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateMileagePlace
+    *
+    * @param id  
+    * @param updateMileagePlaceRequest  
+    * @return RequestConfig
+    */
+    fun updateMileagePlaceRequestConfig(id: java.util.UUID, updateMileagePlaceRequest: UpdateMileagePlaceRequest) : RequestConfig<UpdateMileagePlaceRequest> {
+        val localVariableBody = updateMileagePlaceRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/mileage/places/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

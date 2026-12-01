@@ -47,12 +47,12 @@ data class BuyerCompanyResponseDataYou (
     /**
      * 
      *
-     * Values: BUYER,VIEWER,OWNER,ACCOUNTS_PAYABLE
+     * Values: BUYER,OWNER,VIEWER,ACCOUNTS_PAYABLE
      */
     enum class Role(val value: kotlin.String) {
         @Json(name = "buyer") BUYER("buyer"),
-        @Json(name = "viewer") VIEWER("viewer"),
         @Json(name = "owner") OWNER("owner"),
+        @Json(name = "viewer") VIEWER("viewer"),
         @Json(name = "accounts_payable") ACCOUNTS_PAYABLE("accounts_payable");
     }
 }

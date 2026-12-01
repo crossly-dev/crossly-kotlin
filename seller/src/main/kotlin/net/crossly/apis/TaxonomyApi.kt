@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -140,7 +140,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getTaxonomyCategory(platform: kotlin.String, parent: kotlin.String?) : GetTaxonomyCategoryResponse {
+    fun getTaxonomyCategory(platform: kotlin.String, parent: kotlin.String? = null) : GetTaxonomyCategoryResponse {
         val localVarResponse = getTaxonomyCategoryWithHttpInfo(platform = platform, parent = parent)
 
         return when (localVarResponse.responseType) {
@@ -169,7 +169,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getTaxonomyCategoryWithHttpInfo(platform: kotlin.String, parent: kotlin.String?) : ApiResponse<GetTaxonomyCategoryResponse?> {
+    fun getTaxonomyCategoryWithHttpInfo(platform: kotlin.String, parent: kotlin.String? = null) : ApiResponse<GetTaxonomyCategoryResponse?> {
         val localVariableConfig = getTaxonomyCategoryRequestConfig(platform = platform, parent = parent)
 
         return request<Unit, GetTaxonomyCategoryResponse>(
@@ -184,7 +184,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param parent  (optional)
     * @return RequestConfig
     */
-    fun getTaxonomyCategoryRequestConfig(platform: kotlin.String, parent: kotlin.String?) : RequestConfig<Unit> {
+    fun getTaxonomyCategoryRequestConfig(platform: kotlin.String, parent: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -364,7 +364,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getTaxonomyRequiredField(platform: kotlin.String, categoryId: kotlin.String?) : GetTaxonomyRequiredFieldResponse {
+    fun getTaxonomyRequiredField(platform: kotlin.String, categoryId: kotlin.String? = null) : GetTaxonomyRequiredFieldResponse {
         val localVarResponse = getTaxonomyRequiredFieldWithHttpInfo(platform = platform, categoryId = categoryId)
 
         return when (localVarResponse.responseType) {
@@ -393,7 +393,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getTaxonomyRequiredFieldWithHttpInfo(platform: kotlin.String, categoryId: kotlin.String?) : ApiResponse<GetTaxonomyRequiredFieldResponse?> {
+    fun getTaxonomyRequiredFieldWithHttpInfo(platform: kotlin.String, categoryId: kotlin.String? = null) : ApiResponse<GetTaxonomyRequiredFieldResponse?> {
         val localVariableConfig = getTaxonomyRequiredFieldRequestConfig(platform = platform, categoryId = categoryId)
 
         return request<Unit, GetTaxonomyRequiredFieldResponse>(
@@ -408,7 +408,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param categoryId Optional — used to inline aspects when present. (optional)
     * @return RequestConfig
     */
-    fun getTaxonomyRequiredFieldRequestConfig(platform: kotlin.String, categoryId: kotlin.String?) : RequestConfig<Unit> {
+    fun getTaxonomyRequiredFieldRequestConfig(platform: kotlin.String, categoryId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -442,7 +442,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCategoryAspects(id: kotlin.String, valuesLimit: kotlin.Int?) : ListCategoryAspectsResponse {
+    fun listCategoryAspects(id: kotlin.String, valuesLimit: kotlin.Int? = null) : ListCategoryAspectsResponse {
         val localVarResponse = listCategoryAspectsWithHttpInfo(id = id, valuesLimit = valuesLimit)
 
         return when (localVarResponse.responseType) {
@@ -471,7 +471,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCategoryAspectsWithHttpInfo(id: kotlin.String, valuesLimit: kotlin.Int?) : ApiResponse<ListCategoryAspectsResponse?> {
+    fun listCategoryAspectsWithHttpInfo(id: kotlin.String, valuesLimit: kotlin.Int? = null) : ApiResponse<ListCategoryAspectsResponse?> {
         val localVariableConfig = listCategoryAspectsRequestConfig(id = id, valuesLimit = valuesLimit)
 
         return request<Unit, ListCategoryAspectsResponse>(
@@ -486,7 +486,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param valuesLimit  (optional, default to 50)
     * @return RequestConfig
     */
-    fun listCategoryAspectsRequestConfig(id: kotlin.String, valuesLimit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listCategoryAspectsRequestConfig(id: kotlin.String, valuesLimit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -510,7 +510,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Search or browse Crossly&#39;s canonical categories (the ids listings take as categoryId).
     * &#x60;q&#x60; matches the category name and path. &#x60;path&#x60; (e.g. \&quot;Clothing &amp; Shoes &gt; Men\&quot;) limits to one branch. Without &#x60;q&#x60;, &#x60;meta.branches&#x60; lists the next level under &#x60;path&#x60; (the root when omitted) so a client can walk the tree down to a leaf.
     * @param q  (optional)
-    * @param path  (optional)
+    * @param nodePath  (optional)
     * @param limit  (optional, default to 25)
     * @return ListCategorySearchResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -521,8 +521,8 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listCategorySearch(q: kotlin.String?, path: kotlin.String?, limit: kotlin.Int?) : ListCategorySearchResponse {
-        val localVarResponse = listCategorySearchWithHttpInfo(q = q, path = path, limit = limit)
+    fun listCategorySearch(q: kotlin.String? = null, nodePath: kotlin.String? = null, limit: kotlin.Int? = null) : ListCategorySearchResponse {
+        val localVarResponse = listCategorySearchWithHttpInfo(q = q, nodePath = nodePath, limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListCategorySearchResponse
@@ -543,7 +543,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Search or browse Crossly&#39;s canonical categories (the ids listings take as categoryId).
     * &#x60;q&#x60; matches the category name and path. &#x60;path&#x60; (e.g. \&quot;Clothing &amp; Shoes &gt; Men\&quot;) limits to one branch. Without &#x60;q&#x60;, &#x60;meta.branches&#x60; lists the next level under &#x60;path&#x60; (the root when omitted) so a client can walk the tree down to a leaf.
     * @param q  (optional)
-    * @param path  (optional)
+    * @param nodePath  (optional)
     * @param limit  (optional, default to 25)
     * @return ApiResponse<ListCategorySearchResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -551,8 +551,8 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listCategorySearchWithHttpInfo(q: kotlin.String?, path: kotlin.String?, limit: kotlin.Int?) : ApiResponse<ListCategorySearchResponse?> {
-        val localVariableConfig = listCategorySearchRequestConfig(q = q, path = path, limit = limit)
+    fun listCategorySearchWithHttpInfo(q: kotlin.String? = null, nodePath: kotlin.String? = null, limit: kotlin.Int? = null) : ApiResponse<ListCategorySearchResponse?> {
+        val localVariableConfig = listCategorySearchRequestConfig(q = q, nodePath = nodePath, limit = limit)
 
         return request<Unit, ListCategorySearchResponse>(
             localVariableConfig
@@ -563,19 +563,19 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation listCategorySearch
     *
     * @param q  (optional)
-    * @param path  (optional)
+    * @param nodePath  (optional)
     * @param limit  (optional, default to 25)
     * @return RequestConfig
     */
-    fun listCategorySearchRequestConfig(q: kotlin.String?, path: kotlin.String?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listCategorySearchRequestConfig(q: kotlin.String? = null, nodePath: kotlin.String? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
                 if (q != null) {
                     put("q", listOf(q.toString()))
                 }
-                if (path != null) {
-                    put("path", listOf(path.toString()))
+                if (nodePath != null) {
+                    put("nodePath", listOf(nodePath.toString()))
                 }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
@@ -617,7 +617,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listTaxonomyEbayCharities(q: kotlin.String?, limit: kotlin.Int?, marketplace: Marketplace_listTaxonomyEbayCharities?) : ListTaxonomyEbayCharitiesResponse {
+    fun listTaxonomyEbayCharities(q: kotlin.String? = null, limit: kotlin.Int? = null, marketplace: Marketplace_listTaxonomyEbayCharities? = null) : ListTaxonomyEbayCharitiesResponse {
         val localVarResponse = listTaxonomyEbayCharitiesWithHttpInfo(q = q, limit = limit, marketplace = marketplace)
 
         return when (localVarResponse.responseType) {
@@ -647,7 +647,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listTaxonomyEbayCharitiesWithHttpInfo(q: kotlin.String?, limit: kotlin.Int?, marketplace: Marketplace_listTaxonomyEbayCharities?) : ApiResponse<ListTaxonomyEbayCharitiesResponse?> {
+    fun listTaxonomyEbayCharitiesWithHttpInfo(q: kotlin.String? = null, limit: kotlin.Int? = null, marketplace: Marketplace_listTaxonomyEbayCharities? = null) : ApiResponse<ListTaxonomyEbayCharitiesResponse?> {
         val localVariableConfig = listTaxonomyEbayCharitiesRequestConfig(q = q, limit = limit, marketplace = marketplace)
 
         return request<Unit, ListTaxonomyEbayCharitiesResponse>(
@@ -663,7 +663,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param marketplace  (optional, default to EBAY_US)
     * @return RequestConfig
     */
-    fun listTaxonomyEbayCharitiesRequestConfig(q: kotlin.String?, limit: kotlin.Int?, marketplace: Marketplace_listTaxonomyEbayCharities?) : RequestConfig<Unit> {
+    fun listTaxonomyEbayCharitiesRequestConfig(q: kotlin.String? = null, limit: kotlin.Int? = null, marketplace: Marketplace_listTaxonomyEbayCharities? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -703,7 +703,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listTaxonomySuggest(platform: kotlin.String, q: kotlin.String?) : ListTaxonomySuggestResponse {
+    fun listTaxonomySuggest(platform: kotlin.String, q: kotlin.String? = null) : ListTaxonomySuggestResponse {
         val localVarResponse = listTaxonomySuggestWithHttpInfo(platform = platform, q = q)
 
         return when (localVarResponse.responseType) {
@@ -732,7 +732,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listTaxonomySuggestWithHttpInfo(platform: kotlin.String, q: kotlin.String?) : ApiResponse<ListTaxonomySuggestResponse?> {
+    fun listTaxonomySuggestWithHttpInfo(platform: kotlin.String, q: kotlin.String? = null) : ApiResponse<ListTaxonomySuggestResponse?> {
         val localVariableConfig = listTaxonomySuggestRequestConfig(platform = platform, q = q)
 
         return request<Unit, ListTaxonomySuggestResponse>(
@@ -747,7 +747,7 @@ class TaxonomyApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param q  (optional)
     * @return RequestConfig
     */
-    fun listTaxonomySuggestRequestConfig(platform: kotlin.String, q: kotlin.String?) : RequestConfig<Unit> {
+    fun listTaxonomySuggestRequestConfig(platform: kotlin.String, q: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {

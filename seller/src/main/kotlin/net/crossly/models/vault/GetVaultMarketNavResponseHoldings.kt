@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -21,10 +21,10 @@
 package net.crossly.models.vault
 
 import net.crossly.models.vault.GetVaultMarketNavResponseHoldingsAdministratorMark
-import net.crossly.models.vault.GetVaultMarketNavResponseHoldingsAsc820
 import net.crossly.models.vault.GetVaultMarketNavResponseHoldingsBid
 import net.crossly.models.vault.GetVaultMarketNavResponseHoldingsLiquidation
 import net.crossly.models.vault.GetVaultMarketNavResponseHoldingsMark
+import net.crossly.models.common.ReasonRequest
 
 import com.squareup.moshi.Json
 
@@ -72,7 +72,7 @@ data class GetVaultMarketNavResponseHoldings (
     val mark: GetVaultMarketNavResponseHoldingsMark,
 
     @Json(name = "asc820")
-    val asc820: GetVaultMarketNavResponseHoldingsAsc820,
+    val asc820: ReasonRequest,
 
     @Json(name = "markValueCents")
     val markValueCents: java.math.BigDecimal,

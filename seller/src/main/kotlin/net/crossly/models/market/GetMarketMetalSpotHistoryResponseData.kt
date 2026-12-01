@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -59,12 +59,12 @@ data class GetMarketMetalSpotHistoryResponseData (
     /**
      * 
      *
-     * Values: _1D,_7D,_30D,_1Y
+     * Values: _7D,_30D,_1D,_1Y
      */
     enum class Range(val value: kotlin.String) {
-        @Json(name = "1d") _1D("1d"),
         @Json(name = "7d") _7D("7d"),
         @Json(name = "30d") _30D("30d"),
+        @Json(name = "1d") _1D("1d"),
         @Json(name = "1y") _1Y("1y");
     }
 }

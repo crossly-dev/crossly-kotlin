@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 <a name="getWorldExperienceAd"></a>
 # **getWorldExperienceAd**
-> GetWorldExperienceAdResponse getWorldExperienceAd(experienceId)
+> GetWorldExperienceAdResponse getWorldExperienceAd(experienceId, slots)
 
 The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), for the token&#39;s owner: Sponsored Listings labelled \&quot;Ad\&quot;, served only to signed-in adults where the game&#39;s creator turned ads on, never to its team. A click is POST /api/public/shop/ads/click { token }.
 
@@ -24,8 +24,9 @@ The ads for a game&#39;s in-world ad surfaces (parts tagged CrosslyAdSurface), f
 
 val apiInstance = WorldsAdsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val slots : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetWorldExperienceAdResponse = apiInstance.getWorldExperienceAd(experienceId)
+    val result : GetWorldExperienceAdResponse = apiInstance.getWorldExperienceAd(experienceId, slots)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsAdsApi#getWorldExperienceAd")
@@ -41,6 +42,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **slots** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -59,7 +61,7 @@ Configure PersonalAccessToken:
 
 <a name="getWorldExperienceAdReport"></a>
 # **getWorldExperienceAdReport**
-> GetWorldExperienceAdReportResponse getWorldExperienceAdReport(experienceId)
+> GetWorldExperienceAdReportResponse getWorldExperienceAdReport(experienceId, days)
 
 In-game ads over the last N days (default 30, max 90): impressions, clicks, charged clicks, advertiser spend and your earned share, per day.
 
@@ -71,8 +73,9 @@ In-game ads over the last N days (default 30, max 90): impressions, clicks, char
 
 val apiInstance = WorldsAdsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val days : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetWorldExperienceAdReportResponse = apiInstance.getWorldExperienceAdReport(experienceId)
+    val result : GetWorldExperienceAdReportResponse = apiInstance.getWorldExperienceAdReport(experienceId, days)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsAdsApi#getWorldExperienceAdReport")
@@ -88,6 +91,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **days** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -153,7 +157,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldExperienceAdSetting"></a>
 # **updateWorldExperienceAdSetting**
-> GetWorldExperienceAdSettingResponse updateWorldExperienceAdSetting(experienceId)
+> GetWorldExperienceAdSettingResponse updateWorldExperienceAdSetting(experienceId, enabledRequest)
 
 Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (parts tagged CrosslyAdSurface); nothing shows until it has one.
 
@@ -165,8 +169,9 @@ Turn in-game ads on or off for this game. Ads fill the game&#39;s ad surfaces (p
 
 val apiInstance = WorldsAdsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val enabledRequest : EnabledRequest =  // EnabledRequest | 
 try {
-    val result : GetWorldExperienceAdSettingResponse = apiInstance.updateWorldExperienceAdSetting(experienceId)
+    val result : GetWorldExperienceAdSettingResponse = apiInstance.updateWorldExperienceAdSetting(experienceId, enabledRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsAdsApi#updateWorldExperienceAdSetting")
@@ -182,6 +187,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **enabledRequest** | **EnabledRequest**|  | [optional]
 
 ### Return type
 
@@ -195,6 +201,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

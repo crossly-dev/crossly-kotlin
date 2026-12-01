@@ -35,7 +35,7 @@ Method | HTTP request | Description
 
 <a name="createTcgChallenge"></a>
 # **createTcgChallenge**
-> TcgResponse createTcgChallenge(game)
+> TcgResponse createTcgChallenge(game, deckIdRequest)
 
 Open a 1v1 challenge with one of your decks; another player joins it.
 
@@ -47,8 +47,9 @@ Open a 1v1 challenge with one of your decks; another player joins it.
 
 val apiInstance = TCGApi()
 val game : kotlin.String = game_example // kotlin.String | 
+val deckIdRequest : DeckIdRequest =  // DeckIdRequest | 
 try {
-    val result : TcgResponse = apiInstance.createTcgChallenge(game)
+    val result : TcgResponse = apiInstance.createTcgChallenge(game, deckIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGApi#createTcgChallenge")
@@ -64,6 +65,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **kotlin.String**|  |
+ **deckIdRequest** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -77,12 +79,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgDeck"></a>
 # **createTcgDeck**
-> CreateTcgDeckResponse createTcgDeck(game)
+> CreateTcgDeckResponse createTcgDeck(game, createTcgDeckRequest)
 
 Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
 
@@ -94,8 +96,9 @@ Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 
 
 val apiInstance = TCGApi()
 val game : kotlin.String = game_example // kotlin.String | 
+val createTcgDeckRequest : CreateTcgDeckRequest =  // CreateTcgDeckRequest | 
 try {
-    val result : CreateTcgDeckResponse = apiInstance.createTcgDeck(game)
+    val result : CreateTcgDeckResponse = apiInstance.createTcgDeck(game, createTcgDeckRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGApi#createTcgDeck")
@@ -111,6 +114,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **kotlin.String**|  |
+ **createTcgDeckRequest** | **CreateTcgDeckRequest**|  | [optional]
 
 ### Return type
 
@@ -124,12 +128,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgMatchAct"></a>
 # **createTcgMatchAct**
-> TcgResponse createTcgMatchAct(id)
+> TcgResponse createTcgMatchAct(id, createTcgMatchActRequest)
 
 Make one move: { action } as listed in the match&#39;s legal moves. The engine checks it.
 
@@ -141,8 +145,9 @@ Make one move: { action } as listed in the match&#39;s legal moves. The engine c
 
 val apiInstance = TCGApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createTcgMatchActRequest : CreateTcgMatchActRequest =  // CreateTcgMatchActRequest | 
 try {
-    val result : TcgResponse = apiInstance.createTcgMatchAct(id)
+    val result : TcgResponse = apiInstance.createTcgMatchAct(id, createTcgMatchActRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGApi#createTcgMatchAct")
@@ -158,6 +163,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createTcgMatchActRequest** | **CreateTcgMatchActRequest**|  | [optional]
 
 ### Return type
 
@@ -171,12 +177,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgMatchJoin"></a>
 # **createTcgMatchJoin**
-> TcgResponse createTcgMatchJoin(id)
+> TcgResponse createTcgMatchJoin(id, deckIdRequest)
 
 Join an open 1v1 challenge with one of your decks.
 
@@ -188,8 +194,9 @@ Join an open 1v1 challenge with one of your decks.
 
 val apiInstance = TCGApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val deckIdRequest : DeckIdRequest =  // DeckIdRequest | 
 try {
-    val result : TcgResponse = apiInstance.createTcgMatchJoin(id)
+    val result : TcgResponse = apiInstance.createTcgMatchJoin(id, deckIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGApi#createTcgMatchJoin")
@@ -205,6 +212,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **deckIdRequest** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -218,7 +226,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgPackOpen"></a>
@@ -270,7 +278,7 @@ Configure PersonalAccessToken:
 
 <a name="createTcgPractice"></a>
 # **createTcgPractice**
-> TcgResponse createTcgPractice(game)
+> TcgResponse createTcgPractice(game, deckIdRequest)
 
 Start a practice match against the house bot with one of your decks.
 
@@ -282,8 +290,9 @@ Start a practice match against the house bot with one of your decks.
 
 val apiInstance = TCGApi()
 val game : kotlin.String = game_example // kotlin.String | 
+val deckIdRequest : DeckIdRequest =  // DeckIdRequest | 
 try {
-    val result : TcgResponse = apiInstance.createTcgPractice(game)
+    val result : TcgResponse = apiInstance.createTcgPractice(game, deckIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGApi#createTcgPractice")
@@ -299,6 +308,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **kotlin.String**|  |
+ **deckIdRequest** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -312,12 +322,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgQueue"></a>
 # **createTcgQueue**
-> CreateTcgQueueResponse createTcgQueue(game)
+> CreateTcgQueueResponse createTcgQueue(game, deckIdRequest)
 
 Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
 
@@ -329,8 +339,9 @@ Join the ranked queue with an owned, legal deck (free). Returns the match at onc
 
 val apiInstance = TCGApi()
 val game : kotlin.String = game_example // kotlin.String | 
+val deckIdRequest : DeckIdRequest =  // DeckIdRequest | 
 try {
-    val result : CreateTcgQueueResponse = apiInstance.createTcgQueue(game)
+    val result : CreateTcgQueueResponse = apiInstance.createTcgQueue(game, deckIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGApi#createTcgQueue")
@@ -346,6 +357,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **kotlin.String**|  |
+ **deckIdRequest** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -359,12 +371,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgStarter"></a>
 # **createTcgStarter**
-> CreateTcgStarterResponse createTcgStarter(game)
+> CreateTcgStarterResponse createTcgStarter(game, createTcgStarterRequest)
 
 Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
 
@@ -376,8 +388,9 @@ Claim the free starter deck for a game, choosing its faction (once per account; 
 
 val apiInstance = TCGApi()
 val game : kotlin.String = game_example // kotlin.String | 
+val createTcgStarterRequest : CreateTcgStarterRequest =  // CreateTcgStarterRequest | 
 try {
-    val result : CreateTcgStarterResponse = apiInstance.createTcgStarter(game)
+    val result : CreateTcgStarterResponse = apiInstance.createTcgStarter(game, createTcgStarterRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGApi#createTcgStarter")
@@ -393,6 +406,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **kotlin.String**|  |
+ **createTcgStarterRequest** | **CreateTcgStarterRequest**|  | [optional]
 
 ### Return type
 
@@ -406,12 +420,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgTable"></a>
 # **createTcgTable**
-> TcgResponse createTcgTable(game)
+> TcgResponse createTcgTable(game, createTcgTableRequest)
 
 Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
 
@@ -423,8 +437,9 @@ Sit at a table with your free starter deck (claimed now if you never did: starte
 
 val apiInstance = TCGApi()
 val game : kotlin.String = game_example // kotlin.String | 
+val createTcgTableRequest : CreateTcgTableRequest =  // CreateTcgTableRequest | 
 try {
-    val result : TcgResponse = apiInstance.createTcgTable(game)
+    val result : TcgResponse = apiInstance.createTcgTable(game, createTcgTableRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGApi#createTcgTable")
@@ -440,6 +455,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **kotlin.String**|  |
+ **createTcgTableRequest** | **CreateTcgTableRequest**|  | [optional]
 
 ### Return type
 
@@ -453,12 +469,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgTournament"></a>
 # **createTcgTournament**
-> CreateTcgTournamentResponse createTcgTournament(game)
+> CreateTcgTournamentResponse createTcgTournament(game, createTcgTournamentRequest)
 
 Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
 
@@ -470,8 +486,9 @@ Host a Swiss tournament: name, optional top cut (4 or 8), round length, player c
 
 val apiInstance = TCGApi()
 val game : kotlin.String = game_example // kotlin.String | 
+val createTcgTournamentRequest : CreateTcgTournamentRequest =  // CreateTcgTournamentRequest | 
 try {
-    val result : CreateTcgTournamentResponse = apiInstance.createTcgTournament(game)
+    val result : CreateTcgTournamentResponse = apiInstance.createTcgTournament(game, createTcgTournamentRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGApi#createTcgTournament")
@@ -487,6 +504,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **game** | **kotlin.String**|  |
+ **createTcgTournamentRequest** | **CreateTcgTournamentRequest**|  | [optional]
 
 ### Return type
 
@@ -500,7 +518,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgTournamentDrop"></a>
@@ -552,7 +570,7 @@ Configure PersonalAccessToken:
 
 <a name="createTcgTournamentRegister"></a>
 # **createTcgTournamentRegister**
-> TcgTournamentResponse createTcgTournamentRegister(id)
+> TcgTournamentResponse createTcgTournamentRegister(id, deckIdRequest)
 
 Enter a tournament with an owned, legal deck before it starts.
 
@@ -564,8 +582,9 @@ Enter a tournament with an owned, legal deck before it starts.
 
 val apiInstance = TCGApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val deckIdRequest : DeckIdRequest =  // DeckIdRequest | 
 try {
-    val result : TcgTournamentResponse = apiInstance.createTcgTournamentRegister(id)
+    val result : TcgTournamentResponse = apiInstance.createTcgTournamentRegister(id, deckIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TCGApi#createTcgTournamentRegister")
@@ -581,6 +600,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **deckIdRequest** | **DeckIdRequest**|  | [optional]
 
 ### Return type
 
@@ -594,7 +614,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createTcgTournamentStart"></a>

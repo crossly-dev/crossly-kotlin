@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -27,18 +27,19 @@ import com.squareup.moshi.Json
  * 
  *
  * @param id 
- * @param createdAt 
- * @param userId 
- * @param status 
- * @param attempts 
- * @param eventId 
  * @param webhookId 
+ * @param userId 
  * @param eventName 
- * @param lastError 
- * @param deliveredAt 
- * @param lastAttemptAt 
+ * @param eventId 
+ * @param status pending (retrying) | succeeded | failed (attempts exhausted, or a refused URL).
+ * @param attempts 
+ * @param createdAt 
  * @param lastStatusCode 
- * @param redeliveryOf 
+ * @param lastError 
+ * @param durationMs How long the last attempt took, request to answer or timeout (migration 1616).
+ * @param redeliveryOf The delivery this one re-sends, when it is a redelivery.
+ * @param lastAttemptAt 
+ * @param deliveredAt 
  */
 
 data class ListWebhookDeliveriesItem (
@@ -46,41 +47,47 @@ data class ListWebhookDeliveriesItem (
     @Json(name = "id")
     val id: kotlin.String,
 
-    @Json(name = "createdAt")
-    val createdAt: java.time.OffsetDateTime,
+    @Json(name = "webhookId")
+    val webhookId: kotlin.String,
 
     @Json(name = "userId")
     val userId: kotlin.String,
 
+    @Json(name = "eventName")
+    val eventName: kotlin.String,
+
+    @Json(name = "eventId")
+    val eventId: kotlin.String,
+
+    /* pending (retrying) | succeeded | failed (attempts exhausted, or a refused URL). */
     @Json(name = "status")
     val status: kotlin.String,
 
     @Json(name = "attempts")
     val attempts: java.math.BigDecimal,
 
-    @Json(name = "eventId")
-    val eventId: kotlin.String,
-
-    @Json(name = "webhookId")
-    val webhookId: kotlin.String,
-
-    @Json(name = "eventName")
-    val eventName: kotlin.String,
-
-    @Json(name = "lastError")
-    val lastError: kotlin.String? = null,
-
-    @Json(name = "deliveredAt")
-    val deliveredAt: java.time.OffsetDateTime? = null,
-
-    @Json(name = "lastAttemptAt")
-    val lastAttemptAt: java.time.OffsetDateTime? = null,
+    @Json(name = "createdAt")
+    val createdAt: java.time.OffsetDateTime,
 
     @Json(name = "lastStatusCode")
     val lastStatusCode: java.math.BigDecimal? = null,
 
+    @Json(name = "lastError")
+    val lastError: kotlin.String? = null,
+
+    /* How long the last attempt took, request to answer or timeout (migration 1616). */
+    @Json(name = "durationMs")
+    val durationMs: java.math.BigDecimal? = null,
+
+    /* The delivery this one re-sends, when it is a redelivery. */
     @Json(name = "redeliveryOf")
-    val redeliveryOf: kotlin.String? = null
+    val redeliveryOf: kotlin.String? = null,
+
+    @Json(name = "lastAttemptAt")
+    val lastAttemptAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "deliveredAt")
+    val deliveredAt: java.time.OffsetDateTime? = null
 
 )
 

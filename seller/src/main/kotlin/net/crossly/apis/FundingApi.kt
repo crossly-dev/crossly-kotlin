@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,23 +22,37 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.funding.CreateFundingApplyRequest
 import net.crossly.models.funding.CreateFundingApplyResponse
+import net.crossly.models.funding.CreateFundingDrawQuoteRequest
 import net.crossly.models.funding.CreateFundingDrawQuoteResponse
 import net.crossly.models.funding.CreateFundingDrawRejectResponse
+import net.crossly.models.funding.CreateFundingDrawRequest
 import net.crossly.models.funding.CreateFundingDrawResponse
+import net.crossly.models.funding.CreateFundingDrawUseRequest
 import net.crossly.models.funding.CreateFundingDrawUseResponse
+import net.crossly.models.funding.CreateFundingInvoiceFileRequest
 import net.crossly.models.funding.CreateFundingInvoiceFileResponse
+import net.crossly.models.funding.CreateFundingPayCrosslyFeeRequest
 import net.crossly.models.funding.CreateFundingPayCrosslyFeeResponse
+import net.crossly.models.funding.CreateFundingPayShippingLabelRequest
 import net.crossly.models.funding.CreateFundingPayShippingLabelResponse
+import net.crossly.models.funding.CreateFundingPayVaultFeeRequest
 import net.crossly.models.funding.CreateFundingPayVaultFeeResponse
+import net.crossly.models.funding.CreateFundingPoolStakeRequest
 import net.crossly.models.funding.CreateFundingPoolStakeResponse
+import net.crossly.models.funding.CreateFundingPoolUnstakeRequest
+import net.crossly.models.funding.CreateFundingRepayRequest
 import net.crossly.models.funding.CreateFundingRepayResponse
+import net.crossly.models.funding.CreateFundingWaitlistRequest
+import net.crossly.models.funding.CreateFundingWaitlistResponse
 import net.crossly.models.funding.DeleteFundingMemberResponse
 import net.crossly.models.common.Error
 import net.crossly.models.common.FundingPoolResponse
 import net.crossly.models.funding.GetFundingControlResponse
 import net.crossly.models.funding.GetFundingDrawInvoiceResponse
 import net.crossly.models.funding.GetFundingDrawResponse
+import net.crossly.models.funding.GetFundingInvoiceAdvanceEligibilityResponse
 import net.crossly.models.funding.GetFundingLineResponse
 import net.crossly.models.funding.GetFundingOfferResponse
 import net.crossly.models.funding.GetFundingPoolResponse
@@ -48,8 +62,12 @@ import net.crossly.models.funding.ListFundingApprovalsResponse
 import net.crossly.models.funding.ListFundingDrawsResponse
 import net.crossly.models.funding.ListFundingReceiptsResponse
 import net.crossly.models.funding.ListFundingRepaymentsResponse
+import net.crossly.models.common.NoteRequest
+import net.crossly.models.funding.UpdateFundingAutorepayRequest
 import net.crossly.models.funding.UpdateFundingAutorepayResponse
+import net.crossly.models.funding.UpdateFundingControlRequest
 import net.crossly.models.funding.UpdateFundingControlResponse
+import net.crossly.models.funding.UpdateFundingMemberRequest
 import net.crossly.models.funding.UpdateFundingMemberResponse
 
 import com.squareup.moshi.Json
@@ -78,6 +96,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit &#x3D; 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
     * 
+    * @param createFundingApplyRequest  
     * @return CreateFundingApplyResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -87,8 +106,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingApply() : CreateFundingApplyResponse {
-        val localVarResponse = createFundingApplyWithHttpInfo()
+    fun createFundingApply(createFundingApplyRequest: CreateFundingApplyRequest) : CreateFundingApplyResponse {
+        val localVarResponse = createFundingApplyWithHttpInfo(createFundingApplyRequest = createFundingApplyRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingApplyResponse
@@ -108,16 +127,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Apply for Crossly Funding. Decided at once on the checklist rules: approved opens your line (limit &#x3D; 25% of 90 days of settled Crossly payouts), declined lists why, needs_review goes to a person.
     * 
+    * @param createFundingApplyRequest  
     * @return ApiResponse<CreateFundingApplyResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingApplyWithHttpInfo() : ApiResponse<CreateFundingApplyResponse?> {
-        val localVariableConfig = createFundingApplyRequestConfig()
+    fun createFundingApplyWithHttpInfo(createFundingApplyRequest: CreateFundingApplyRequest) : ApiResponse<CreateFundingApplyResponse?> {
+        val localVariableConfig = createFundingApplyRequestConfig(createFundingApplyRequest = createFundingApplyRequest)
 
-        return request<Unit, CreateFundingApplyResponse>(
+        return request<CreateFundingApplyRequest, CreateFundingApplyResponse>(
             localVariableConfig
         )
     }
@@ -125,12 +145,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createFundingApply
     *
+    * @param createFundingApplyRequest  
     * @return RequestConfig
     */
-    fun createFundingApplyRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingApplyRequestConfig(createFundingApplyRequest: CreateFundingApplyRequest) : RequestConfig<CreateFundingApplyRequest> {
+        val localVariableBody = createFundingApplyRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -145,6 +167,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
     * 
+    * @param createFundingDrawRequest  
     * @return CreateFundingDrawResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -154,8 +177,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingDraw() : CreateFundingDrawResponse {
-        val localVarResponse = createFundingDrawWithHttpInfo()
+    fun createFundingDraw(createFundingDrawRequest: CreateFundingDrawRequest) : CreateFundingDrawResponse {
+        val localVarResponse = createFundingDrawWithHttpInfo(createFundingDrawRequest = createFundingDrawRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingDrawResponse
@@ -175,16 +198,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Draw on your line for a supplier order. Send the supplier, the invoice (an uploaded invoiceFileId from POST /v1/funding/invoice-files, a reference, or a URL) and the APR from the quote you accepted (acceptedAprBps); refused if your rate changed. The advance is held as in-platform Crossly balance, never cash. Idempotent on idempotencyKey.
     * 
+    * @param createFundingDrawRequest  
     * @return ApiResponse<CreateFundingDrawResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingDrawWithHttpInfo() : ApiResponse<CreateFundingDrawResponse?> {
-        val localVariableConfig = createFundingDrawRequestConfig()
+    fun createFundingDrawWithHttpInfo(createFundingDrawRequest: CreateFundingDrawRequest) : ApiResponse<CreateFundingDrawResponse?> {
+        val localVariableConfig = createFundingDrawRequestConfig(createFundingDrawRequest = createFundingDrawRequest)
 
-        return request<Unit, CreateFundingDrawResponse>(
+        return request<CreateFundingDrawRequest, CreateFundingDrawResponse>(
             localVariableConfig
         )
     }
@@ -192,12 +216,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createFundingDraw
     *
+    * @param createFundingDrawRequest  
     * @return RequestConfig
     */
-    fun createFundingDrawRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingDrawRequestConfig(createFundingDrawRequest: CreateFundingDrawRequest) : RequestConfig<CreateFundingDrawRequest> {
+        val localVariableBody = createFundingDrawRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -213,6 +239,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
     * 
     * @param id  
+    * @param noteRequest  (optional)
     * @return CreateFundingDrawRejectResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -222,8 +249,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingDrawApprove(id: kotlin.String) : CreateFundingDrawRejectResponse {
-        val localVarResponse = createFundingDrawApproveWithHttpInfo(id = id)
+    fun createFundingDrawApprove(id: kotlin.String, noteRequest: NoteRequest? = null) : CreateFundingDrawRejectResponse {
+        val localVarResponse = createFundingDrawApproveWithHttpInfo(id = id, noteRequest = noteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingDrawRejectResponse
@@ -244,16 +271,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Approve a held draw. The two-person rule needs two distinct approvers; the requester never approves their own.
     * 
     * @param id  
+    * @param noteRequest  (optional)
     * @return ApiResponse<CreateFundingDrawRejectResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingDrawApproveWithHttpInfo(id: kotlin.String) : ApiResponse<CreateFundingDrawRejectResponse?> {
-        val localVariableConfig = createFundingDrawApproveRequestConfig(id = id)
+    fun createFundingDrawApproveWithHttpInfo(id: kotlin.String, noteRequest: NoteRequest? = null) : ApiResponse<CreateFundingDrawRejectResponse?> {
+        val localVariableConfig = createFundingDrawApproveRequestConfig(id = id, noteRequest = noteRequest)
 
-        return request<Unit, CreateFundingDrawRejectResponse>(
+        return request<NoteRequest, CreateFundingDrawRejectResponse>(
             localVariableConfig
         )
     }
@@ -262,12 +290,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation createFundingDrawApprove
     *
     * @param id  
+    * @param noteRequest  (optional)
     * @return RequestConfig
     */
-    fun createFundingDrawApproveRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingDrawApproveRequestConfig(id: kotlin.String, noteRequest: NoteRequest? = null) : RequestConfig<NoteRequest> {
+        val localVariableBody = noteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -282,6 +312,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
     * 
+    * @param createFundingDrawQuoteRequest  
     * @return CreateFundingDrawQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -291,8 +322,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingDrawQuote() : CreateFundingDrawQuoteResponse {
-        val localVarResponse = createFundingDrawQuoteWithHttpInfo()
+    fun createFundingDrawQuote(createFundingDrawQuoteRequest: CreateFundingDrawQuoteRequest) : CreateFundingDrawQuoteResponse {
+        val localVarResponse = createFundingDrawQuoteWithHttpInfo(createFundingDrawQuoteRequest = createFundingDrawQuoteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingDrawQuoteResponse
@@ -312,16 +343,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * The disclosure for a draw of amountCents: APR, the simple-interest fee for the full term, the total and the due date, plus your available headroom. Nothing is drawn.
     * 
+    * @param createFundingDrawQuoteRequest  
     * @return ApiResponse<CreateFundingDrawQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingDrawQuoteWithHttpInfo() : ApiResponse<CreateFundingDrawQuoteResponse?> {
-        val localVariableConfig = createFundingDrawQuoteRequestConfig()
+    fun createFundingDrawQuoteWithHttpInfo(createFundingDrawQuoteRequest: CreateFundingDrawQuoteRequest) : ApiResponse<CreateFundingDrawQuoteResponse?> {
+        val localVariableConfig = createFundingDrawQuoteRequestConfig(createFundingDrawQuoteRequest = createFundingDrawQuoteRequest)
 
-        return request<Unit, CreateFundingDrawQuoteResponse>(
+        return request<CreateFundingDrawQuoteRequest, CreateFundingDrawQuoteResponse>(
             localVariableConfig
         )
     }
@@ -329,12 +361,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createFundingDrawQuote
     *
+    * @param createFundingDrawQuoteRequest  
     * @return RequestConfig
     */
-    fun createFundingDrawQuoteRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingDrawQuoteRequestConfig(createFundingDrawQuoteRequest: CreateFundingDrawQuoteRequest) : RequestConfig<CreateFundingDrawQuoteRequest> {
+        val localVariableBody = createFundingDrawQuoteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -350,6 +384,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Reject a held draw. Nothing was drawn, so nothing is owed.
     * 
     * @param id  
+    * @param noteRequest  (optional)
     * @return CreateFundingDrawRejectResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -359,8 +394,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingDrawReject(id: kotlin.String) : CreateFundingDrawRejectResponse {
-        val localVarResponse = createFundingDrawRejectWithHttpInfo(id = id)
+    fun createFundingDrawReject(id: kotlin.String, noteRequest: NoteRequest? = null) : CreateFundingDrawRejectResponse {
+        val localVarResponse = createFundingDrawRejectWithHttpInfo(id = id, noteRequest = noteRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingDrawRejectResponse
@@ -381,16 +416,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Reject a held draw. Nothing was drawn, so nothing is owed.
     * 
     * @param id  
+    * @param noteRequest  (optional)
     * @return ApiResponse<CreateFundingDrawRejectResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingDrawRejectWithHttpInfo(id: kotlin.String) : ApiResponse<CreateFundingDrawRejectResponse?> {
-        val localVariableConfig = createFundingDrawRejectRequestConfig(id = id)
+    fun createFundingDrawRejectWithHttpInfo(id: kotlin.String, noteRequest: NoteRequest? = null) : ApiResponse<CreateFundingDrawRejectResponse?> {
+        val localVariableConfig = createFundingDrawRejectRequestConfig(id = id, noteRequest = noteRequest)
 
-        return request<Unit, CreateFundingDrawRejectResponse>(
+        return request<NoteRequest, CreateFundingDrawRejectResponse>(
             localVariableConfig
         )
     }
@@ -399,12 +435,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation createFundingDrawReject
     *
     * @param id  
+    * @param noteRequest  (optional)
     * @return RequestConfig
     */
-    fun createFundingDrawRejectRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingDrawRejectRequestConfig(id: kotlin.String, noteRequest: NoteRequest? = null) : RequestConfig<NoteRequest> {
+        val localVariableBody = noteRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -419,6 +457,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
     * 
+    * @param createFundingDrawUseRequest  
     * @return CreateFundingDrawUseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -428,8 +467,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingDrawUse() : CreateFundingDrawUseResponse {
-        val localVarResponse = createFundingDrawUseWithHttpInfo()
+    fun createFundingDrawUse(createFundingDrawUseRequest: CreateFundingDrawUseRequest) : CreateFundingDrawUseResponse {
+        val localVarResponse = createFundingDrawUseWithHttpInfo(createFundingDrawUseRequest = createFundingDrawUseRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingDrawUseResponse
@@ -449,16 +488,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Request a draw for an approved use. Refused by the spend controls, held for approval (stage requested — no debt until disbursed), or disbursed at once as restricted funding CBX. A DEBT with interest: show the disclosure first.
     * 
+    * @param createFundingDrawUseRequest  
     * @return ApiResponse<CreateFundingDrawUseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingDrawUseWithHttpInfo() : ApiResponse<CreateFundingDrawUseResponse?> {
-        val localVariableConfig = createFundingDrawUseRequestConfig()
+    fun createFundingDrawUseWithHttpInfo(createFundingDrawUseRequest: CreateFundingDrawUseRequest) : ApiResponse<CreateFundingDrawUseResponse?> {
+        val localVariableConfig = createFundingDrawUseRequestConfig(createFundingDrawUseRequest = createFundingDrawUseRequest)
 
-        return request<Unit, CreateFundingDrawUseResponse>(
+        return request<CreateFundingDrawUseRequest, CreateFundingDrawUseResponse>(
             localVariableConfig
         )
     }
@@ -466,12 +506,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createFundingDrawUse
     *
+    * @param createFundingDrawUseRequest  
     * @return RequestConfig
     */
-    fun createFundingDrawUseRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingDrawUseRequestConfig(createFundingDrawUseRequest: CreateFundingDrawUseRequest) : RequestConfig<CreateFundingDrawUseRequest> {
+        val localVariableBody = createFundingDrawUseRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -486,6 +528,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId &#x3D; file.id. Stored privately; one draw per file.
     * 
+    * @param createFundingInvoiceFileRequest  
     * @return CreateFundingInvoiceFileResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -495,8 +538,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingInvoiceFile() : CreateFundingInvoiceFileResponse {
-        val localVarResponse = createFundingInvoiceFileWithHttpInfo()
+    fun createFundingInvoiceFile(createFundingInvoiceFileRequest: CreateFundingInvoiceFileRequest) : CreateFundingInvoiceFileResponse {
+        val localVarResponse = createFundingInvoiceFileWithHttpInfo(createFundingInvoiceFileRequest = createFundingInvoiceFileRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingInvoiceFileResponse
@@ -516,16 +559,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Sign an upload for a supplier invoice: a PDF or image (application/pdf, image/jpeg, image/png, image/webp, image/heic) of at most 15 MB. PUT the bytes to uploadUrl with the same Content-Type and exactly contentLength bytes, then draw with invoiceFileId &#x3D; file.id. Stored privately; one draw per file.
     * 
+    * @param createFundingInvoiceFileRequest  
     * @return ApiResponse<CreateFundingInvoiceFileResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingInvoiceFileWithHttpInfo() : ApiResponse<CreateFundingInvoiceFileResponse?> {
-        val localVariableConfig = createFundingInvoiceFileRequestConfig()
+    fun createFundingInvoiceFileWithHttpInfo(createFundingInvoiceFileRequest: CreateFundingInvoiceFileRequest) : ApiResponse<CreateFundingInvoiceFileResponse?> {
+        val localVariableConfig = createFundingInvoiceFileRequestConfig(createFundingInvoiceFileRequest = createFundingInvoiceFileRequest)
 
-        return request<Unit, CreateFundingInvoiceFileResponse>(
+        return request<CreateFundingInvoiceFileRequest, CreateFundingInvoiceFileResponse>(
             localVariableConfig
         )
     }
@@ -533,12 +577,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createFundingInvoiceFile
     *
+    * @param createFundingInvoiceFileRequest  
     * @return RequestConfig
     */
-    fun createFundingInvoiceFileRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingInvoiceFileRequestConfig(createFundingInvoiceFileRequest: CreateFundingInvoiceFileRequest) : RequestConfig<CreateFundingInvoiceFileRequest> {
+        val localVariableBody = createFundingInvoiceFileRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -553,6 +599,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
     * 
+    * @param createFundingPayCrosslyFeeRequest  
     * @return CreateFundingPayCrosslyFeeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -562,8 +609,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingPayCrosslyFee() : CreateFundingPayCrosslyFeeResponse {
-        val localVarResponse = createFundingPayCrosslyFeeWithHttpInfo()
+    fun createFundingPayCrosslyFee(createFundingPayCrosslyFeeRequest: CreateFundingPayCrosslyFeeRequest) : CreateFundingPayCrosslyFeeResponse {
+        val localVarResponse = createFundingPayCrosslyFeeWithHttpInfo(createFundingPayCrosslyFeeRequest = createFundingPayCrosslyFeeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingPayCrosslyFeeResponse
@@ -583,16 +630,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Pay an open invoice of your Crossly plan with restricted funding CBX (no card is charged; the invoice is marked paid). Idempotent per invoice.
     * 
+    * @param createFundingPayCrosslyFeeRequest  
     * @return ApiResponse<CreateFundingPayCrosslyFeeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingPayCrosslyFeeWithHttpInfo() : ApiResponse<CreateFundingPayCrosslyFeeResponse?> {
-        val localVariableConfig = createFundingPayCrosslyFeeRequestConfig()
+    fun createFundingPayCrosslyFeeWithHttpInfo(createFundingPayCrosslyFeeRequest: CreateFundingPayCrosslyFeeRequest) : ApiResponse<CreateFundingPayCrosslyFeeResponse?> {
+        val localVariableConfig = createFundingPayCrosslyFeeRequestConfig(createFundingPayCrosslyFeeRequest = createFundingPayCrosslyFeeRequest)
 
-        return request<Unit, CreateFundingPayCrosslyFeeResponse>(
+        return request<CreateFundingPayCrosslyFeeRequest, CreateFundingPayCrosslyFeeResponse>(
             localVariableConfig
         )
     }
@@ -600,12 +648,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createFundingPayCrosslyFee
     *
+    * @param createFundingPayCrosslyFeeRequest  
     * @return RequestConfig
     */
-    fun createFundingPayCrosslyFeeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingPayCrosslyFeeRequestConfig(createFundingPayCrosslyFeeRequest: CreateFundingPayCrosslyFeeRequest) : RequestConfig<CreateFundingPayCrosslyFeeRequest> {
+        val localVariableBody = createFundingPayCrosslyFeeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -620,6 +670,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
     * 
+    * @param createFundingPayShippingLabelRequest  
     * @return CreateFundingPayShippingLabelResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -629,8 +680,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingPayShippingLabel() : CreateFundingPayShippingLabelResponse {
-        val localVarResponse = createFundingPayShippingLabelWithHttpInfo()
+    fun createFundingPayShippingLabel(createFundingPayShippingLabelRequest: CreateFundingPayShippingLabelRequest) : CreateFundingPayShippingLabelResponse {
+        val localVarResponse = createFundingPayShippingLabelWithHttpInfo(createFundingPayShippingLabelRequest = createFundingPayShippingLabelRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingPayShippingLabelResponse
@@ -650,16 +701,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Top up your shipping wallet with restricted funding CBX; labels you buy are then debited from it. Idempotent on idempotencyKey. Refused when the spend controls forbid shipping labels or it is over your approval threshold with no approved draw.
     * 
+    * @param createFundingPayShippingLabelRequest  
     * @return ApiResponse<CreateFundingPayShippingLabelResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingPayShippingLabelWithHttpInfo() : ApiResponse<CreateFundingPayShippingLabelResponse?> {
-        val localVariableConfig = createFundingPayShippingLabelRequestConfig()
+    fun createFundingPayShippingLabelWithHttpInfo(createFundingPayShippingLabelRequest: CreateFundingPayShippingLabelRequest) : ApiResponse<CreateFundingPayShippingLabelResponse?> {
+        val localVariableConfig = createFundingPayShippingLabelRequestConfig(createFundingPayShippingLabelRequest = createFundingPayShippingLabelRequest)
 
-        return request<Unit, CreateFundingPayShippingLabelResponse>(
+        return request<CreateFundingPayShippingLabelRequest, CreateFundingPayShippingLabelResponse>(
             localVariableConfig
         )
     }
@@ -667,12 +719,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createFundingPayShippingLabel
     *
+    * @param createFundingPayShippingLabelRequest  
     * @return RequestConfig
     */
-    fun createFundingPayShippingLabelRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingPayShippingLabelRequestConfig(createFundingPayShippingLabelRequest: CreateFundingPayShippingLabelRequest) : RequestConfig<CreateFundingPayShippingLabelRequest> {
+        val localVariableBody = createFundingPayShippingLabelRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -687,6 +741,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
     * 
+    * @param createFundingPayVaultFeeRequest  
     * @return CreateFundingPayVaultFeeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -696,8 +751,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingPayVaultFee() : CreateFundingPayVaultFeeResponse {
-        val localVarResponse = createFundingPayVaultFeeWithHttpInfo()
+    fun createFundingPayVaultFee(createFundingPayVaultFeeRequest: CreateFundingPayVaultFeeRequest) : CreateFundingPayVaultFeeResponse {
+        val localVarResponse = createFundingPayVaultFeeWithHttpInfo(createFundingPayVaultFeeRequest = createFundingPayVaultFeeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingPayVaultFeeResponse
@@ -717,16 +772,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Ship a stored Vault unit home and pay its fee (shipping, storage owed, early withdrawal) with restricted funding CBX instead of your card.
     * 
+    * @param createFundingPayVaultFeeRequest  
     * @return ApiResponse<CreateFundingPayVaultFeeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingPayVaultFeeWithHttpInfo() : ApiResponse<CreateFundingPayVaultFeeResponse?> {
-        val localVariableConfig = createFundingPayVaultFeeRequestConfig()
+    fun createFundingPayVaultFeeWithHttpInfo(createFundingPayVaultFeeRequest: CreateFundingPayVaultFeeRequest) : ApiResponse<CreateFundingPayVaultFeeResponse?> {
+        val localVariableConfig = createFundingPayVaultFeeRequestConfig(createFundingPayVaultFeeRequest = createFundingPayVaultFeeRequest)
 
-        return request<Unit, CreateFundingPayVaultFeeResponse>(
+        return request<CreateFundingPayVaultFeeRequest, CreateFundingPayVaultFeeResponse>(
             localVariableConfig
         )
     }
@@ -734,12 +790,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createFundingPayVaultFee
     *
+    * @param createFundingPayVaultFeeRequest  
     * @return RequestConfig
     */
-    fun createFundingPayVaultFeeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingPayVaultFeeRequestConfig(createFundingPayVaultFeeRequest: CreateFundingPayVaultFeeRequest) : RequestConfig<CreateFundingPayVaultFeeRequest> {
+        val localVariableBody = createFundingPayVaultFeeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -754,6 +812,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
     * 
+    * @param createFundingPoolStakeRequest  
     * @return CreateFundingPoolStakeResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -763,8 +822,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingPoolStake() : CreateFundingPoolStakeResponse {
-        val localVarResponse = createFundingPoolStakeWithHttpInfo()
+    fun createFundingPoolStake(createFundingPoolStakeRequest: CreateFundingPoolStakeRequest) : CreateFundingPoolStakeResponse {
+        val localVarResponse = createFundingPoolStakeWithHttpInfo(createFundingPoolStakeRequest = createFundingPoolStakeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingPoolStakeResponse
@@ -784,16 +843,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Stake earned CBX into the funding pool. Refused, with the reason, until the pool is live and staking is open.
     * 
+    * @param createFundingPoolStakeRequest  
     * @return ApiResponse<CreateFundingPoolStakeResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingPoolStakeWithHttpInfo() : ApiResponse<CreateFundingPoolStakeResponse?> {
-        val localVariableConfig = createFundingPoolStakeRequestConfig()
+    fun createFundingPoolStakeWithHttpInfo(createFundingPoolStakeRequest: CreateFundingPoolStakeRequest) : ApiResponse<CreateFundingPoolStakeResponse?> {
+        val localVariableConfig = createFundingPoolStakeRequestConfig(createFundingPoolStakeRequest = createFundingPoolStakeRequest)
 
-        return request<Unit, CreateFundingPoolStakeResponse>(
+        return request<CreateFundingPoolStakeRequest, CreateFundingPoolStakeResponse>(
             localVariableConfig
         )
     }
@@ -801,12 +861,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createFundingPoolStake
     *
+    * @param createFundingPoolStakeRequest  
     * @return RequestConfig
     */
-    fun createFundingPoolStakeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingPoolStakeRequestConfig(createFundingPoolStakeRequest: CreateFundingPoolStakeRequest) : RequestConfig<CreateFundingPoolStakeRequest> {
+        val localVariableBody = createFundingPoolStakeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -821,6 +883,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Queue an unstake. Paid first-in first-out once your lockup has passed.
     * 
+    * @param createFundingPoolUnstakeRequest  
     * @return FundingPoolResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -830,8 +893,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingPoolUnstake() : FundingPoolResponse {
-        val localVarResponse = createFundingPoolUnstakeWithHttpInfo()
+    fun createFundingPoolUnstake(createFundingPoolUnstakeRequest: CreateFundingPoolUnstakeRequest) : FundingPoolResponse {
+        val localVarResponse = createFundingPoolUnstakeWithHttpInfo(createFundingPoolUnstakeRequest = createFundingPoolUnstakeRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as FundingPoolResponse
@@ -851,16 +914,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Queue an unstake. Paid first-in first-out once your lockup has passed.
     * 
+    * @param createFundingPoolUnstakeRequest  
     * @return ApiResponse<FundingPoolResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingPoolUnstakeWithHttpInfo() : ApiResponse<FundingPoolResponse?> {
-        val localVariableConfig = createFundingPoolUnstakeRequestConfig()
+    fun createFundingPoolUnstakeWithHttpInfo(createFundingPoolUnstakeRequest: CreateFundingPoolUnstakeRequest) : ApiResponse<FundingPoolResponse?> {
+        val localVariableConfig = createFundingPoolUnstakeRequestConfig(createFundingPoolUnstakeRequest = createFundingPoolUnstakeRequest)
 
-        return request<Unit, FundingPoolResponse>(
+        return request<CreateFundingPoolUnstakeRequest, FundingPoolResponse>(
             localVariableConfig
         )
     }
@@ -868,12 +932,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createFundingPoolUnstake
     *
+    * @param createFundingPoolUnstakeRequest  
     * @return RequestConfig
     */
-    fun createFundingPoolUnstakeRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingPoolUnstakeRequestConfig(createFundingPoolUnstakeRequest: CreateFundingPoolUnstakeRequest) : RequestConfig<CreateFundingPoolUnstakeRequest> {
+        val localVariableBody = createFundingPoolUnstakeRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1025,6 +1091,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
     * 
+    * @param createFundingRepayRequest  
     * @return CreateFundingRepayResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1034,8 +1101,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createFundingRepay() : CreateFundingRepayResponse {
-        val localVarResponse = createFundingRepayWithHttpInfo()
+    fun createFundingRepay(createFundingRepayRequest: CreateFundingRepayRequest) : CreateFundingRepayResponse {
+        val localVarResponse = createFundingRepayWithHttpInfo(createFundingRepayRequest = createFundingRepayRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingRepayResponse
@@ -1055,16 +1122,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Repay. source \&quot;balance\&quot; (default) takes it from your available Stripe payout balance and applies it at once. source \&quot;card\&quot; returns a PaymentIntent client secret to confirm with Stripe; source \&quot;checkout\&quot; returns checkoutUrl, a hosted Stripe Checkout page the seller pays on (no Stripe SDK needed). source \&quot;cbx\&quot; pays early from your EARNED CBX at the obligation rate (granted and funding CBX never repay a line) and applies at once. Card and checkout apply when the payment succeeds. Never more than you owe; idempotent on idempotencyKey.
     * 
+    * @param createFundingRepayRequest  
     * @return ApiResponse<CreateFundingRepayResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createFundingRepayWithHttpInfo() : ApiResponse<CreateFundingRepayResponse?> {
-        val localVariableConfig = createFundingRepayRequestConfig()
+    fun createFundingRepayWithHttpInfo(createFundingRepayRequest: CreateFundingRepayRequest) : ApiResponse<CreateFundingRepayResponse?> {
+        val localVariableConfig = createFundingRepayRequestConfig(createFundingRepayRequest = createFundingRepayRequest)
 
-        return request<Unit, CreateFundingRepayResponse>(
+        return request<CreateFundingRepayRequest, CreateFundingRepayResponse>(
             localVariableConfig
         )
     }
@@ -1072,17 +1140,90 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation createFundingRepay
     *
+    * @param createFundingRepayRequest  
     * @return RequestConfig
     */
-    fun createFundingRepayRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createFundingRepayRequestConfig(createFundingRepayRequest: CreateFundingRepayRequest) : RequestConfig<CreateFundingRepayRequest> {
+        val localVariableBody = createFundingRepayRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/funding/repay",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
+    * 
+    * @param createFundingWaitlistRequest  (optional)
+    * @return CreateFundingWaitlistResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createFundingWaitlist(createFundingWaitlistRequest: CreateFundingWaitlistRequest? = null) : CreateFundingWaitlistResponse {
+        val localVarResponse = createFundingWaitlistWithHttpInfo(createFundingWaitlistRequest = createFundingWaitlistRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateFundingWaitlistResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Ask to be told when Crossly Funding opens (while the funding pool holds no capital). Idempotent: one entry per seller, the first ask keeps its place; requestedAmountCents (optional) is the amount you have in mind, never a limit. You are notified once, the first time the pool can lend.
+    * 
+    * @param createFundingWaitlistRequest  (optional)
+    * @return ApiResponse<CreateFundingWaitlistResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createFundingWaitlistWithHttpInfo(createFundingWaitlistRequest: CreateFundingWaitlistRequest? = null) : ApiResponse<CreateFundingWaitlistResponse?> {
+        val localVariableConfig = createFundingWaitlistRequestConfig(createFundingWaitlistRequest = createFundingWaitlistRequest)
+
+        return request<CreateFundingWaitlistRequest, CreateFundingWaitlistResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createFundingWaitlist
+    *
+    * @param createFundingWaitlistRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createFundingWaitlistRequestConfig(createFundingWaitlistRequest: CreateFundingWaitlistRequest? = null) : RequestConfig<CreateFundingWaitlistRequest> {
+        val localVariableBody = createFundingWaitlistRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/funding/waitlist",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1360,6 +1501,73 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/funding/draws/{id}/invoice".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+    * 
+    * @return GetFundingInvoiceAdvanceEligibilityResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getFundingInvoiceAdvanceEligibility() : GetFundingInvoiceAdvanceEligibilityResponse {
+        val localVarResponse = getFundingInvoiceAdvanceEligibilityWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetFundingInvoiceAdvanceEligibilityResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * What your Crossly Funding line could advance against your open wholesale invoices: per invoice its balance due, the advance at the rate (80%), what the line can cover now within its headroom (earliest due first), and why not (overdue, no line, line unavailable, over headroom). Eligibility only: an advance cannot be drawn against an invoice yet. X-Storefront-Id narrows to one store.
+    * 
+    * @return ApiResponse<GetFundingInvoiceAdvanceEligibilityResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getFundingInvoiceAdvanceEligibilityWithHttpInfo() : ApiResponse<GetFundingInvoiceAdvanceEligibilityResponse?> {
+        val localVariableConfig = getFundingInvoiceAdvanceEligibilityRequestConfig()
+
+        return request<Unit, GetFundingInvoiceAdvanceEligibilityResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getFundingInvoiceAdvanceEligibility
+    *
+    * @return RequestConfig
+    */
+    fun getFundingInvoiceAdvanceEligibilityRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/funding/invoice-advance-eligibility",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1905,6 +2113,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
     * 
+    * @param limit  (optional)
     * @return ListFundingReceiptsResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1914,8 +2123,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listFundingReceipts() : ListFundingReceiptsResponse {
-        val localVarResponse = listFundingReceiptsWithHttpInfo()
+    fun listFundingReceipts(limit: java.math.BigDecimal? = null) : ListFundingReceiptsResponse {
+        val localVarResponse = listFundingReceiptsWithHttpInfo(limit = limit)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListFundingReceiptsResponse
@@ -1935,14 +2144,15 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Your funding payments to Crossly, newest first: the use, what it paid for, cents, status (pending, paid, failed) and the draw it was stamped against.
     * 
+    * @param limit  (optional)
     * @return ApiResponse<ListFundingReceiptsResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listFundingReceiptsWithHttpInfo() : ApiResponse<ListFundingReceiptsResponse?> {
-        val localVariableConfig = listFundingReceiptsRequestConfig()
+    fun listFundingReceiptsWithHttpInfo(limit: java.math.BigDecimal? = null) : ApiResponse<ListFundingReceiptsResponse?> {
+        val localVariableConfig = listFundingReceiptsRequestConfig(limit = limit)
 
         return request<Unit, ListFundingReceiptsResponse>(
             localVariableConfig
@@ -1952,11 +2162,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation listFundingReceipts
     *
+    * @param limit  (optional)
     * @return RequestConfig
     */
-    fun listFundingReceiptsRequestConfig() : RequestConfig<Unit> {
+    fun listFundingReceiptsRequestConfig(limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -2039,6 +2255,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
     * 
+    * @param updateFundingAutorepayRequest  
     * @return UpdateFundingAutorepayResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2048,8 +2265,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateFundingAutorepay() : UpdateFundingAutorepayResponse {
-        val localVarResponse = updateFundingAutorepayWithHttpInfo()
+    fun updateFundingAutorepay(updateFundingAutorepayRequest: UpdateFundingAutorepayRequest) : UpdateFundingAutorepayResponse {
+        val localVarResponse = updateFundingAutorepayWithHttpInfo(updateFundingAutorepayRequest = updateFundingAutorepayRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateFundingAutorepayResponse
@@ -2069,16 +2286,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Set the share of each Crossly payout applied to what you owe: a whole percent from 10 to 100 (default 20). Never more than you owe is taken.
     * 
+    * @param updateFundingAutorepayRequest  
     * @return ApiResponse<UpdateFundingAutorepayResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateFundingAutorepayWithHttpInfo() : ApiResponse<UpdateFundingAutorepayResponse?> {
-        val localVariableConfig = updateFundingAutorepayRequestConfig()
+    fun updateFundingAutorepayWithHttpInfo(updateFundingAutorepayRequest: UpdateFundingAutorepayRequest) : ApiResponse<UpdateFundingAutorepayResponse?> {
+        val localVariableConfig = updateFundingAutorepayRequestConfig(updateFundingAutorepayRequest = updateFundingAutorepayRequest)
 
-        return request<Unit, UpdateFundingAutorepayResponse>(
+        return request<UpdateFundingAutorepayRequest, UpdateFundingAutorepayResponse>(
             localVariableConfig
         )
     }
@@ -2086,12 +2304,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation updateFundingAutorepay
     *
+    * @param updateFundingAutorepayRequest  
     * @return RequestConfig
     */
-    fun updateFundingAutorepayRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateFundingAutorepayRequestConfig(updateFundingAutorepayRequest: UpdateFundingAutorepayRequest) : RequestConfig<UpdateFundingAutorepayRequest> {
+        val localVariableBody = updateFundingAutorepayRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2106,6 +2326,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
     * 
+    * @param updateFundingControlRequest  
     * @return UpdateFundingControlResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2115,8 +2336,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateFundingControl() : UpdateFundingControlResponse {
-        val localVarResponse = updateFundingControlWithHttpInfo()
+    fun updateFundingControl(updateFundingControlRequest: UpdateFundingControlRequest) : UpdateFundingControlResponse {
+        val localVarResponse = updateFundingControlWithHttpInfo(updateFundingControlRequest = updateFundingControlRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateFundingControlResponse
@@ -2136,16 +2357,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * Change your funding spend controls. Enforced at every spend: wholesale checkout, labels, ads, Crossly and Vault fees.
     * 
+    * @param updateFundingControlRequest  
     * @return ApiResponse<UpdateFundingControlResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateFundingControlWithHttpInfo() : ApiResponse<UpdateFundingControlResponse?> {
-        val localVariableConfig = updateFundingControlRequestConfig()
+    fun updateFundingControlWithHttpInfo(updateFundingControlRequest: UpdateFundingControlRequest) : ApiResponse<UpdateFundingControlResponse?> {
+        val localVariableConfig = updateFundingControlRequestConfig(updateFundingControlRequest = updateFundingControlRequest)
 
-        return request<Unit, UpdateFundingControlResponse>(
+        return request<UpdateFundingControlRequest, UpdateFundingControlResponse>(
             localVariableConfig
         )
     }
@@ -2153,12 +2375,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     /**
     * To obtain the request config of the operation updateFundingControl
     *
+    * @param updateFundingControlRequest  
     * @return RequestConfig
     */
-    fun updateFundingControlRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateFundingControlRequestConfig(updateFundingControlRequest: UpdateFundingControlRequest) : RequestConfig<UpdateFundingControlRequest> {
+        val localVariableBody = updateFundingControlRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -2174,6 +2398,7 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Set a team member’s funding limit (per draw or per month).
     * 
     * @param memberUserId  
+    * @param updateFundingMemberRequest  
     * @return UpdateFundingMemberResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2183,8 +2408,8 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateFundingMember(memberUserId: kotlin.String) : UpdateFundingMemberResponse {
-        val localVarResponse = updateFundingMemberWithHttpInfo(memberUserId = memberUserId)
+    fun updateFundingMember(memberUserId: kotlin.String, updateFundingMemberRequest: UpdateFundingMemberRequest) : UpdateFundingMemberResponse {
+        val localVarResponse = updateFundingMemberWithHttpInfo(memberUserId = memberUserId, updateFundingMemberRequest = updateFundingMemberRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateFundingMemberResponse
@@ -2205,16 +2430,17 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Set a team member’s funding limit (per draw or per month).
     * 
     * @param memberUserId  
+    * @param updateFundingMemberRequest  
     * @return ApiResponse<UpdateFundingMemberResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateFundingMemberWithHttpInfo(memberUserId: kotlin.String) : ApiResponse<UpdateFundingMemberResponse?> {
-        val localVariableConfig = updateFundingMemberRequestConfig(memberUserId = memberUserId)
+    fun updateFundingMemberWithHttpInfo(memberUserId: kotlin.String, updateFundingMemberRequest: UpdateFundingMemberRequest) : ApiResponse<UpdateFundingMemberResponse?> {
+        val localVariableConfig = updateFundingMemberRequestConfig(memberUserId = memberUserId, updateFundingMemberRequest = updateFundingMemberRequest)
 
-        return request<Unit, UpdateFundingMemberResponse>(
+        return request<UpdateFundingMemberRequest, UpdateFundingMemberResponse>(
             localVariableConfig
         )
     }
@@ -2223,12 +2449,14 @@ class FundingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation updateFundingMember
     *
     * @param memberUserId  
+    * @param updateFundingMemberRequest  
     * @return RequestConfig
     */
-    fun updateFundingMemberRequestConfig(memberUserId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateFundingMemberRequestConfig(memberUserId: kotlin.String, updateFundingMemberRequest: UpdateFundingMemberRequest) : RequestConfig<UpdateFundingMemberRequest> {
+        val localVariableBody = updateFundingMemberRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

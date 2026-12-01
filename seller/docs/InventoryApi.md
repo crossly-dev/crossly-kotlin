@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**createCatalogMatchConfirm**](InventoryApi.md#createCatalogMatchConfirm) | **POST** /v1/catalog-matches/{id}/confirm | Confirm a catalog-match suggestion: links the item to the catalog product (sets its market_sku_id), so sold comps and market pricing apply to it.
 [**createCatalogMatchDismiss**](InventoryApi.md#createCatalogMatchDismiss) | **POST** /v1/catalog-matches/{id}/dismiss | Dismiss a catalog-match suggestion. That product is never suggested for this item again.
 [**createInventory**](InventoryApi.md#createInventory) | **POST** /v1/inventory | Create a new inventory item.
+[**createInventoryAdjust**](InventoryApi.md#createInventoryAdjust) | **POST** /v1/inventory/{id}/adjust | Adjust stock with a reason.
 [**createInventoryBulkArchive**](InventoryApi.md#createInventoryBulkArchive) | **POST** /v1/inventory/bulk-archive | Bulk archive inventory items (soft).
 [**createInventoryBulkDelete**](InventoryApi.md#createInventoryBulkDelete) | **POST** /v1/inventory/bulk-delete | Bulk delete inventory items (delinks listings).
 [**createInventoryBulkLabel**](InventoryApi.md#createInventoryBulkLabel) | **POST** /v1/inventory/bulk-labels | Bulk add/remove labels on inventory items.
@@ -15,10 +16,18 @@ Method | HTTP request | Description
 [**createInventoryCatalogMatchRefresh**](InventoryApi.md#createInventoryCatalogMatchRefresh) | **POST** /v1/inventory/{id}/catalog-matches/refresh | Run catalog matching for one item now. An identifier (UPC, style code, catalogue number) that resolves to exactly one product links it; otherwise likely products are returned as suggestions to confirm.
 [**createInventoryCsvExport**](InventoryApi.md#createInventoryCsvExport) | **POST** /v1/inventory/csv/export | Export inventory as CSV. Round-trips back through csv/import.
 [**createInventoryCsvImport**](InventoryApi.md#createInventoryCsvImport) | **POST** /v1/inventory/csv/import | Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
+[**createInventoryHoldRelease**](InventoryApi.md#createInventoryHoldRelease) | **POST** /v1/inventory/holds/{holdId}/release | Release an inventory hold.
+[**createInventoryLabelPrint**](InventoryApi.md#createInventoryLabelPrint) | **POST** /v1/inventory/labels/print | Print inventory labels: SKU / QR labels for items, or bin labels for locations.
 [**createInventoryLabelRename**](InventoryApi.md#createInventoryLabelRename) | **POST** /v1/inventory/labels/rename | Rename a label across every inventory item.
 [**createInventoryMerge**](InventoryApi.md#createInventoryMerge) | **POST** /v1/inventory/merge | Merge inventory items that are the same physical item into one (stock is not summed).
+[**createInventoryMove**](InventoryApi.md#createInventoryMove) | **POST** /v1/inventory/move | Move inventory items to a location.
+[**createInventoryStockCountApply**](InventoryApi.md#createInventoryStockCountApply) | **POST** /v1/inventory/stock-counts/{id}/apply | Apply a stock count as a recount.
 [**createInventoryUnitIdentifier**](InventoryApi.md#createInventoryUnitIdentifier) | **POST** /v1/inventory/{id}/units/identifiers | Record a serial, IMEI, or licence key against an inventory item.
-[**createInventoryUnitLookup**](InventoryApi.md#createInventoryUnitLookup) | **POST** /v1/inventory/units/lookup | Find a unit by identifier.
+[**createInventoryUnitLookup**](InventoryApi.md#createInventoryUnitLookup) | **POST** /v1/inventory/units/lookup | Find a unit by identifier, or by any scanned code.
+[**createLocation**](InventoryApi.md#createLocation) | **POST** /v1/locations | Create an inventory location.
+[**createRestockOrder**](InventoryApi.md#createRestockOrder) | **POST** /v1/restock-orders | Create a restock purchase order.
+[**createRestockOrderPayWithFunding**](InventoryApi.md#createRestockOrderPayWithFunding) | **POST** /v1/restock-orders/{id}/pay-with-funding | Pay a restock purchase order with Crossly Funding.
+[**createRestockOrderReceive**](InventoryApi.md#createRestockOrderReceive) | **POST** /v1/restock-orders/{id}/receive | Receive units of a restock purchase order into stock.
 [**createSpatialPropertyDeedLease**](InventoryApi.md#createSpatialPropertyDeedLease) | **POST** /v1/spatial/property/deeds/{id}/lease | Offer your plot for lease.
 [**createSpatialPropertyDeedList**](InventoryApi.md#createSpatialPropertyDeedList) | **POST** /v1/spatial/property/deeds/{id}/list | List your plot for resale.
 [**createSpatialPropertyDeedMaintenance**](InventoryApi.md#createSpatialPropertyDeedMaintenance) | **POST** /v1/spatial/property/deeds/{id}/maintenance | Pay a plot&#39;s maintenance forward.
@@ -34,8 +43,9 @@ Method | HTTP request | Description
 [**createSpatialStreetRequest**](InventoryApi.md#createSpatialStreetRequest) | **POST** /v1/spatial/streets/requests | Ask to found a street.
 [**createSpatialStreetRequestFound**](InventoryApi.md#createSpatialStreetRequestFound) | **POST** /v1/spatial/streets/requests/{id}/found | Found an approved street, in CBX.
 [**deleteInventory**](InventoryApi.md#deleteInventory) | **DELETE** /v1/inventory/{id} | Soft-archive an inventory item.
+[**deleteLocation**](InventoryApi.md#deleteLocation) | **DELETE** /v1/locations/{id} | Archive an inventory location.
+[**deleteRestockOrder**](InventoryApi.md#deleteRestockOrder) | **DELETE** /v1/restock-orders/{id} | Delete a draft restock purchase order.
 [**deleteSpatialStreetPlot**](InventoryApi.md#deleteSpatialStreetPlot) | **DELETE** /v1/spatial/streets/{slug}/plot | Take your shop off a street.
-[**getAnalyticInventory**](InventoryApi.md#getAnalyticInventory) | **GET** /v1/analytics/inventory | Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
 [**getGameEventSummary**](InventoryApi.md#getGameEventSummary) | **GET** /v1/games/events/{eventId}/summary | The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
 [**getGameHuntBuild**](InventoryApi.md#getGameHuntBuild) | **GET** /v1/games/hunts/{id}/build | One of your scavenger hunts as the in-world builder sees it: place, rules (days, time limit, hints, winners, ordered), rewards, the build document (coins and clue signs with positions), what still blocks publishing, and buildLink -- the Worlds app link that opens the builder. Read-only: coins are placed in the World.
 [**getGameLeaderboard**](InventoryApi.md#getGameLeaderboard) | **GET** /v1/games/leaderboards | Game leaderboards: for each of Price Guess (wins, then points), scavenger hunts (finished) and speed trades (won), the top ten this week (Monday 00:00 UTC on) under week and of all time under all -- rank, name, named, value and, for Price Guess, score. A name appears only for somebody who chose to be seen by name in Crossly World; everyone else is \&quot;A player\&quot; in their place.
@@ -45,15 +55,22 @@ Method | HTTP request | Description
 [**getInventoryAging**](InventoryApi.md#getInventoryAging) | **GET** /v1/inventory/aging | Unsold stock by days since first listed (unlisted, 0-7, 7-30, 30-90, 90+), each bucket with items, units, known cost (items without a cost counted separately) and listed value.
 [**getInventoryCatalogMatch**](InventoryApi.md#getInventoryCatalogMatch) | **GET** /v1/inventory/{id}/catalog-matches | One inventory item&#39;s catalog binding (if confirmed) and its pending match suggestions.
 [**getInventoryFacet**](InventoryApi.md#getInventoryFacet) | **GET** /v1/inventory/facets | Distinct brands + categories across this user&#39;s inventory.
+[**getInventoryKit**](InventoryApi.md#getInventoryKit) | **GET** /v1/inventory/{id}/kit | Get an inventory kit&#39;s contents.
 [**getInventoryLabel**](InventoryApi.md#getInventoryLabel) | **GET** /v1/inventory/labels | List every distinct label across this user&#39;s inventory.
+[**getInventoryLabelPrintSetting**](InventoryApi.md#getInventoryLabelPrintSetting) | **GET** /v1/inventory/labels/print-settings | The store&#39;s default label template and fields, and every template.
 [**getInventoryLabelStat**](InventoryApi.md#getInventoryLabelStat) | **GET** /v1/inventory/labels/stats | List distinct labels with usage counts + colors.
 [**getInventorySellThrough**](InventoryApi.md#getInventorySellThrough) | **GET** /v1/inventory/sell-through | Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
 [**getInventorySkuExist**](InventoryApi.md#getInventorySkuExist) | **GET** /v1/inventory/sku-exists | Check whether a SKU is already in use on this user&#39;s inventory.
+[**getInventoryStale**](InventoryApi.md#getInventoryStale) | **GET** /v1/inventory/stale | Stale listings: active listings live at least &#x60;days&#x60; (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+[**getInventoryStockCount**](InventoryApi.md#getInventoryStockCount) | **GET** /v1/inventory/stock-counts/{id} | Get a stock count with its lines.
+[**getInventoryStockCountVariance**](InventoryApi.md#getInventoryStockCountVariance) | **GET** /v1/inventory/stock-counts/{id}/variance | Get what a stock count found against the books.
 [**getInventoryValueHistory**](InventoryApi.md#getInventoryValueHistory) | **GET** /v1/inventory/value-history | Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
+[**getLocationContent**](InventoryApi.md#getLocationContent) | **GET** /v1/locations/{id}/contents | Get what is stored in one inventory location.
 [**getMainStage**](InventoryApi.md#getMainStage) | **GET** /v1/main-stage | The Crossly World Main Stage right now: the live show (title, kind, host lineup), the stream on its big screen while a lineup host is on air, how many people are there (it holds 64 per copy and opens copies as it fills) and what is on next.
 [**getPetMine**](InventoryApi.md#getPetMine) | **GET** /v1/pets/mine | Your Crossly World pets: every kind (cat, dog, slab bot) with whether you own it, when it was earned and the ways to earn it (a quest or a reputation level -- pets are never sold), plus the pet walking beside you and the one greeting visitors at your shop door.
 [**getReputation**](InventoryApi.md#getReputation) | **GET** /v1/reputation/{profile} | Somebody&#39;s public reputation levels by their storefront handle: the level on each track and their nameplate badge. 404 for an unknown handle.
 [**getReputationMine**](InventoryApi.md#getReputationMine) | **GET** /v1/reputation/mine | Your Crossly World reputation: four tracks (trader, collector, seller, host) with points, level, what each level has unlocked and the next unlock, and how the points were earned (recency-weighted; a lost dispute or a failed authentication costs points). Earned from real activity only; nothing buys a level.
+[**getRestockOrder**](InventoryApi.md#getRestockOrder) | **GET** /v1/restock-orders/{id} | Get a restock purchase order with its lines and receipts.
 [**getSpatialAddress**](InventoryApi.md#getSpatialAddress) | **GET** /v1/spatial/address/{street}/{number} | The shop at an address.
 [**getSpatialAuctionPublic**](InventoryApi.md#getSpatialAuctionPublic) | **GET** /v1/spatial/auction/public/{slug} | A shared saleroom, opened by its public share handle.
 [**getSpatialAuctionRoom**](InventoryApi.md#getSpatialAuctionRoom) | **GET** /v1/spatial/auction/rooms/{sceneId} | What the rostrum says in this room, right now.
@@ -82,11 +99,18 @@ Method | HTTP request | Description
 [**listHomeOfTheWeek**](InventoryApi.md#listHomeOfTheWeek) | **GET** /v1/homes/of-the-week | Home of the week: open homes by how many different people signed their guestbook in the last 7 days, most first.
 [**listInventory**](InventoryApi.md#listInventory) | **GET** /v1/inventory | List inventory items.
 [**listInventoryActivity**](InventoryApi.md#listInventoryActivity) | **GET** /v1/inventory/{id}/activity | Activity log for an inventory item (created/sold/edited/etc.).
+[**listInventoryAdjustments**](InventoryApi.md#listInventoryAdjustments) | **GET** /v1/inventory/adjustments | List stock adjustments (the adjustments ledger).
+[**listInventoryHoldIssues**](InventoryApi.md#listInventoryHoldIssues) | **GET** /v1/inventory/holds/issues | List the stock problems the holds ledger finds.
+[**listInventoryHolds**](InventoryApi.md#listInventoryHolds) | **GET** /v1/inventory/{id}/holds | List the holds on an inventory item.
 [**listInventoryIds**](InventoryApi.md#listInventoryIds) | **GET** /v1/inventory/ids | Filter inventory → return matching id list.
+[**listInventoryReorder**](InventoryApi.md#listInventoryReorder) | **GET** /v1/inventory/reorder | List items due a restock (at or below their reorder point).
+[**listInventoryStockCounts**](InventoryApi.md#listInventoryStockCounts) | **GET** /v1/inventory/stock-counts | List stock counts.
 [**listInventoryUnits**](InventoryApi.md#listInventoryUnits) | **GET** /v1/inventory/{id}/units | List the individually identified units of an inventory item.
 [**listJobAppraisals**](InventoryApi.md#listJobAppraisals) | **GET** /v1/jobs/appraisals | Open price checks appraisers can answer (Collector level 3+ holding 3+ pieces in the category), newest first, optionally one market category. Each has its bounty; meta.payOn says whether bounties are paid yet.
 [**listJobShifts**](InventoryApi.md#listJobShifts) | **GET** /v1/jobs/shifts | Open shifts on the Crossly World Jobs board, soonest first: shop staff shifts in boutiques and grading-desk helper shifts, each with its window, place and pay. meta.payOn says whether Crossly is paying jobs yet.
+[**listLocations**](InventoryApi.md#listLocations) | **GET** /v1/locations | List the store&#39;s inventory locations (warehouses, zones, shelves, bins).
 [**listMainStageEvents**](InventoryApi.md#listMainStageEvents) | **GET** /v1/main-stage/events | Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
+[**listRestockOrders**](InventoryApi.md#listRestockOrders) | **GET** /v1/restock-orders | List restock purchase orders.
 [**listSpatialAuctionRoomLots**](InventoryApi.md#listSpatialAuctionRoomLots) | **GET** /v1/spatial/auction/rooms/{sceneId}/lots | The catalogue: every lot in the session this room is hosting.
 [**listSpatialAuctionRooms**](InventoryApi.md#listSpatialAuctionRooms) | **GET** /v1/spatial/auction/rooms | Rooms of yours that are hosting an auction.
 [**listSpatialDeedListings**](InventoryApi.md#listSpatialDeedListings) | **GET** /v1/spatial/deeds/listings | Plots for resale.
@@ -100,12 +124,19 @@ Method | HTTP request | Description
 [**listSpatialScenes**](InventoryApi.md#listSpatialScenes) | **GET** /v1/spatial/scenes | The rooms this account has.
 [**listSpatialShopAddresses**](InventoryApi.md#listSpatialShopAddresses) | **GET** /v1/spatial/shop/addresses | Your shop&#39;s addresses.
 [**listSpatialStaffing**](InventoryApi.md#listSpatialStaffing) | **GET** /v1/spatial/staffing | Shops you work in.
-[**listSpatialStreetMine**](InventoryApi.md#listSpatialStreetMine) | **GET** /v1/spatial/streets/mine | Your streets.
+[**listSpatialStreetMine**](InventoryApi.md#listSpatialStreetMine) | **GET** /v1/spatial/streets/mine | Streets your store holds.
 [**listSpatialStreets**](InventoryApi.md#listSpatialStreets) | **GET** /v1/spatial/streets | Every street in the world.
 [**listWorldBlocks**](InventoryApi.md#listWorldBlocks) | **GET** /v1/world/blocks | The people you blocked in Crossly World, as you saw them (label, never the account behind a pseudonym), oldest first. Blocks are made in a room, on the person.
 [**listWorldItemSearch**](InventoryApi.md#listWorldItemSearch) | **GET** /v1/world/items/search | Find an item on a shelf anywhere in Crossly World: what public rooms have for sale now, by title or catalogue name (q, 2+ characters). Each hit names the room (roomSlug) and the item (itemId); /c/&lt;roomSlug&gt;?item&#x3D;&lt;itemId&gt; opens it there.
 [**listWorldRoomWants**](InventoryApi.md#listWorldRoomWants) | **GET** /v1/world/rooms/{sceneId}/wants | Items your room shows but does not sell that visitors said they would buy (\&quot;I&#39;d buy this\&quot;), most wanted first: itemId and how many people.
+[**searchInventoryUnits**](InventoryApi.md#searchInventoryUnits) | **GET** /v1/inventory/units | Search the identified units of your store (serials, IMEIs) across every item.
 [**updateInventory**](InventoryApi.md#updateInventory) | **PATCH** /v1/inventory/{id} | Update an inventory item (partial).
+[**updateInventoryAssignee**](InventoryApi.md#updateInventoryAssignee) | **PATCH** /v1/inventory/assignee | Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+[**updateInventoryAssigneeById**](InventoryApi.md#updateInventoryAssigneeById) | **PATCH** /v1/inventory/{id}/assignee | Assign one inventory item to a teammate, or unassign it (null).
+[**updateInventoryKit**](InventoryApi.md#updateInventoryKit) | **PUT** /v1/inventory/{id}/kit | Set an inventory kit&#39;s contents.
+[**updateInventoryLabelPrintSetting**](InventoryApi.md#updateInventoryLabelPrintSetting) | **PUT** /v1/inventory/labels/print-settings | Set the store&#39;s default label template and fields.
+[**updateLocation**](InventoryApi.md#updateLocation) | **PATCH** /v1/locations/{id} | Change an inventory location.
+[**updateRestockOrder**](InventoryApi.md#updateRestockOrder) | **PATCH** /v1/restock-orders/{id} | Update a restock purchase order, send it or close it.
 [**updateSpatialEmployeeConfig**](InventoryApi.md#updateSpatialEmployeeConfig) | **PUT** /v1/spatial/employee/config | Create or replace the shop employee in one of your rooms.
 [**updateSpatialShopStaffWage**](InventoryApi.md#updateSpatialShopStaffWage) | **PUT** /v1/spatial/shop/staff/{grantId}/wage | Set a staff member&#39;s weekly wage.
 
@@ -206,7 +237,7 @@ Configure PersonalAccessToken:
 
 <a name="createInventory"></a>
 # **createInventory**
-> CreateInventoryResponse createInventory()
+> CreateInventoryResponse createInventory(createInventoryRequest)
 
 Create a new inventory item.
 
@@ -217,8 +248,9 @@ Create a new inventory item.
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val createInventoryRequest : CreateInventoryRequest =  // CreateInventoryRequest | 
 try {
-    val result : CreateInventoryResponse = apiInstance.createInventory()
+    val result : CreateInventoryResponse = apiInstance.createInventory(createInventoryRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#createInventory")
@@ -230,7 +262,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryRequest** | **CreateInventoryRequest**|  |
 
 ### Return type
 
@@ -244,12 +279,63 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createInventoryAdjust"></a>
+# **createInventoryAdjust**
+> CreateInventoryAdjustResponse createInventoryAdjust(id, createInventoryAdjustRequest)
+
+Adjust stock with a reason.
+
+Send &#x60;delta&#x60; (signed) or &#x60;setTo&#x60;, and a &#x60;reason&#x60;: received, recount, damaged, lost, found, written_off, returned, transfer or correction. &#x60;note&#x60; is kept on the ledger row. &#x60;unitIds&#x60; (damaged / lost / written_off only) marks those identified units written off; with no delta it removes one per unit. Returns the ledger row (&#x60;adjustment&#x60;), the new counters and, when the marketplaces were updated, &#x60;cascade&#x60;. 400 &#x60;stock_adjustment_direction&#x60; when the reason runs the other way, &#x60;stock_adjustment_insufficient&#x60; when removing more than is available, &#x60;stock_adjustment_noop&#x60; for no change, &#x60;stock_adjustment_units_invalid&#x60; for units that are not on the shelf for this item.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val createInventoryAdjustRequest : CreateInventoryAdjustRequest =  // CreateInventoryAdjustRequest | 
+try {
+    val result : CreateInventoryAdjustResponse = apiInstance.createInventoryAdjust(id, createInventoryAdjustRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#createInventoryAdjust")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#createInventoryAdjust")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **createInventoryAdjustRequest** | **CreateInventoryAdjustRequest**|  |
+
+### Return type
+
+**CreateInventoryAdjustResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInventoryBulkArchive"></a>
 # **createInventoryBulkArchive**
-> CreateInventoryBulkArchiveResponse createInventoryBulkArchive()
+> CreateInventoryBulkArchiveResponse createInventoryBulkArchive(createSaleBulkDeleteRequest)
 
 Bulk archive inventory items (soft).
 
@@ -260,8 +346,9 @@ Bulk archive inventory items (soft).
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val createSaleBulkDeleteRequest : CreateSaleBulkDeleteRequest =  // CreateSaleBulkDeleteRequest | 
 try {
-    val result : CreateInventoryBulkArchiveResponse = apiInstance.createInventoryBulkArchive()
+    val result : CreateInventoryBulkArchiveResponse = apiInstance.createInventoryBulkArchive(createSaleBulkDeleteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#createInventoryBulkArchive")
@@ -273,7 +360,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -287,12 +377,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInventoryBulkDelete"></a>
 # **createInventoryBulkDelete**
-> CreateInventoryBulkDeleteResponse createInventoryBulkDelete()
+> CreateInventoryBulkDeleteResponse createInventoryBulkDelete(createInventoryBulkDeleteRequest)
 
 Bulk delete inventory items (delinks listings).
 
@@ -303,8 +393,9 @@ Bulk delete inventory items (delinks listings).
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val createInventoryBulkDeleteRequest : CreateInventoryBulkDeleteRequest =  // CreateInventoryBulkDeleteRequest | 
 try {
-    val result : CreateInventoryBulkDeleteResponse = apiInstance.createInventoryBulkDelete()
+    val result : CreateInventoryBulkDeleteResponse = apiInstance.createInventoryBulkDelete(createInventoryBulkDeleteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#createInventoryBulkDelete")
@@ -316,7 +407,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryBulkDeleteRequest** | **CreateInventoryBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -330,12 +424,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInventoryBulkLabel"></a>
 # **createInventoryBulkLabel**
-> CreateListingBulkUpdateResponse createInventoryBulkLabel()
+> CreateInventoryBulkLabelResponse createInventoryBulkLabel(createInventoryBulkLabelRequest)
 
 Bulk add/remove labels on inventory items.
 
@@ -346,8 +440,9 @@ Bulk add/remove labels on inventory items.
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val createInventoryBulkLabelRequest : CreateInventoryBulkLabelRequest =  // CreateInventoryBulkLabelRequest | 
 try {
-    val result : CreateListingBulkUpdateResponse = apiInstance.createInventoryBulkLabel()
+    val result : CreateInventoryBulkLabelResponse = apiInstance.createInventoryBulkLabel(createInventoryBulkLabelRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#createInventoryBulkLabel")
@@ -359,11 +454,14 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryBulkLabelRequest** | **CreateInventoryBulkLabelRequest**|  |
 
 ### Return type
 
-**CreateListingBulkUpdateResponse**
+**CreateInventoryBulkLabelResponse**
 
 ### Authorization
 
@@ -373,7 +471,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInventoryBulkQuantity"></a>
@@ -423,7 +521,7 @@ Configure PersonalAccessToken:
 
 <a name="createInventoryBulkRestore"></a>
 # **createInventoryBulkRestore**
-> CreateInventoryBulkRestoreResponse createInventoryBulkRestore()
+> CreateInventoryBulkRestoreResponse createInventoryBulkRestore(createSaleBulkDeleteRequest)
 
 Restore archived inventory items (status returns to active, or sold_out when no stock).
 
@@ -434,8 +532,9 @@ Restore archived inventory items (status returns to active, or sold_out when no 
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val createSaleBulkDeleteRequest : CreateSaleBulkDeleteRequest =  // CreateSaleBulkDeleteRequest | 
 try {
-    val result : CreateInventoryBulkRestoreResponse = apiInstance.createInventoryBulkRestore()
+    val result : CreateInventoryBulkRestoreResponse = apiInstance.createInventoryBulkRestore(createSaleBulkDeleteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#createInventoryBulkRestore")
@@ -447,7 +546,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSaleBulkDeleteRequest** | **CreateSaleBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -461,7 +563,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInventoryCatalogMatchRefresh"></a>
@@ -513,7 +615,7 @@ Configure PersonalAccessToken:
 
 <a name="createInventoryCsvExport"></a>
 # **createInventoryCsvExport**
-> kotlin.String createInventoryCsvExport()
+> kotlin.String createInventoryCsvExport(createInventoryCsvExportRequest)
 
 Export inventory as CSV. Round-trips back through csv/import.
 
@@ -524,8 +626,9 @@ Export inventory as CSV. Round-trips back through csv/import.
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val createInventoryCsvExportRequest : CreateInventoryCsvExportRequest =  // CreateInventoryCsvExportRequest | 
 try {
-    val result : kotlin.String = apiInstance.createInventoryCsvExport()
+    val result : kotlin.String = apiInstance.createInventoryCsvExport(createInventoryCsvExportRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#createInventoryCsvExport")
@@ -537,7 +640,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryCsvExportRequest** | **CreateInventoryCsvExportRequest**|  | [optional]
 
 ### Return type
 
@@ -551,12 +657,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInventoryCsvImport"></a>
 # **createInventoryCsvImport**
-> CreateInventoryCsvImportResponse createInventoryCsvImport()
+> CreateInventoryCsvImportResponse createInventoryCsvImport(createInventoryCsvImportRequest)
 
 Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
 
@@ -567,8 +673,9 @@ Import a CSV. Rows whose sku matches an existing item update it; others are adde
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val createInventoryCsvImportRequest : CreateInventoryCsvImportRequest =  // CreateInventoryCsvImportRequest | 
 try {
-    val result : CreateInventoryCsvImportResponse = apiInstance.createInventoryCsvImport()
+    val result : CreateInventoryCsvImportResponse = apiInstance.createInventoryCsvImport(createInventoryCsvImportRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#createInventoryCsvImport")
@@ -580,7 +687,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryCsvImportRequest** | **CreateInventoryCsvImportRequest**|  |
 
 ### Return type
 
@@ -594,12 +704,112 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createInventoryHoldRelease"></a>
+# **createInventoryHoldRelease**
+> CreateInventoryHoldReleaseResponse createInventoryHoldRelease(holdId, createInventoryHoldReleaseRequest)
+
+Release an inventory hold.
+
+Ends a hold now and puts its units back on sale. 404 for a hold that is not yours; 409 &#x60;hold_already_released&#x60; for one that already ended (released, converted to an order or expired).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val holdId : kotlin.String = holdId_example // kotlin.String | 
+val createInventoryHoldReleaseRequest : CreateInventoryHoldReleaseRequest =  // CreateInventoryHoldReleaseRequest | 
+try {
+    val result : CreateInventoryHoldReleaseResponse = apiInstance.createInventoryHoldRelease(holdId, createInventoryHoldReleaseRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#createInventoryHoldRelease")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#createInventoryHoldRelease")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **holdId** | **kotlin.String**|  |
+ **createInventoryHoldReleaseRequest** | **CreateInventoryHoldReleaseRequest**|  | [optional]
+
+### Return type
+
+**CreateInventoryHoldReleaseResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createInventoryLabelPrint"></a>
+# **createInventoryLabelPrint**
+> CreateInventoryLabelPrintResponse createInventoryLabelPrint(createInventoryLabelPrintRequest)
+
+Print inventory labels: SKU / QR labels for items, or bin labels for locations.
+
+Send &#x60;itemIds&#x60; OR &#x60;locationIds&#x60; (up to 500), optionally &#x60;template&#x60;, &#x60;fields&#x60; and &#x60;copies&#x60; (1-10); a missing template or field list is the store&#39;s default. Every label carries a QR of the item&#39;s (or location&#39;s) Crossly page, and a Code 128 barcode of its SKU (location code) where the template has one. Sent to your print station (the Crossly desktop app includes one) when it is online and prints the size: &#x60;{ mode: \&quot;agent\&quot;, jobId, pdfUrl }&#x60;; otherwise, or with &#x60;pdfOnly&#x60;, &#x60;{ mode: \&quot;pdf\&quot;, url, reason }&#x60;, a signed PDF link valid 10 minutes. Templates: &#x60;sku_qr_2x1&#x60; (2 × 1 in roll, QR + text), &#x60;sku_barcode_2x1&#x60; (2 × 1 in roll, Code 128 of the SKU), &#x60;bin_4x6&#x60; (4 × 6 in: code large, QR, barcode), &#x60;avery_5160&#x60; (Letter sheet of 30). Fields: &#x60;title&#x60;, &#x60;sku&#x60;, &#x60;price&#x60;, &#x60;location&#x60;, &#x60;size&#x60;. 404 when an id is not yours.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val createInventoryLabelPrintRequest : CreateInventoryLabelPrintRequest =  // CreateInventoryLabelPrintRequest | 
+try {
+    val result : CreateInventoryLabelPrintResponse = apiInstance.createInventoryLabelPrint(createInventoryLabelPrintRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#createInventoryLabelPrint")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#createInventoryLabelPrint")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryLabelPrintRequest** | **CreateInventoryLabelPrintRequest**|  | [optional]
+
+### Return type
+
+**CreateInventoryLabelPrintResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInventoryLabelRename"></a>
 # **createInventoryLabelRename**
-> UpdatedResponse createInventoryLabelRename()
+> UpdatedResponse createInventoryLabelRename(createListingTagRenameRequest)
 
 Rename a label across every inventory item.
 
@@ -610,8 +820,9 @@ Rename a label across every inventory item.
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val createListingTagRenameRequest : CreateListingTagRenameRequest =  // CreateListingTagRenameRequest | 
 try {
-    val result : UpdatedResponse = apiInstance.createInventoryLabelRename()
+    val result : UpdatedResponse = apiInstance.createInventoryLabelRename(createListingTagRenameRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#createInventoryLabelRename")
@@ -623,7 +834,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingTagRenameRequest** | **CreateListingTagRenameRequest**|  |
 
 ### Return type
 
@@ -637,12 +851,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInventoryMerge"></a>
 # **createInventoryMerge**
-> CreateInventoryMergeResponse createInventoryMerge()
+> CreateInventoryMergeResponse createInventoryMerge(createInventoryMergeRequest)
 
 Merge inventory items that are the same physical item into one (stock is not summed).
 
@@ -653,8 +867,9 @@ Merge inventory items that are the same physical item into one (stock is not sum
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val createInventoryMergeRequest : CreateInventoryMergeRequest =  // CreateInventoryMergeRequest | 
 try {
-    val result : CreateInventoryMergeResponse = apiInstance.createInventoryMerge()
+    val result : CreateInventoryMergeResponse = apiInstance.createInventoryMerge(createInventoryMergeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#createInventoryMerge")
@@ -666,7 +881,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryMergeRequest** | **CreateInventoryMergeRequest**|  |
 
 ### Return type
 
@@ -680,12 +898,112 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createInventoryMove"></a>
+# **createInventoryMove**
+> CreateInventoryMoveResponse createInventoryMove(createInventoryMoveRequest)
+
+Move inventory items to a location.
+
+Sets each item&#39;s location and its storage bin to the location&#39;s code; identified units that sat with the item move too. &#x60;unitIds&#x60; places single units (copies kept in another bin). &#x60;locationId: null&#x60; clears the location. Ids that are not yours come back in &#x60;skipped&#x60;. At most 500 of each.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val createInventoryMoveRequest : CreateInventoryMoveRequest =  // CreateInventoryMoveRequest | 
+try {
+    val result : CreateInventoryMoveResponse = apiInstance.createInventoryMove(createInventoryMoveRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#createInventoryMove")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#createInventoryMove")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryMoveRequest** | **CreateInventoryMoveRequest**|  |
+
+### Return type
+
+**CreateInventoryMoveResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createInventoryStockCountApply"></a>
+# **createInventoryStockCountApply**
+> CreateInventoryStockCountApplyResponse createInventoryStockCountApply(id, createInventoryStockCountApplyRequest)
+
+Apply a stock count as a recount.
+
+Moves each counted item by counted minus expected and closes the count (&#x60;applied&#x60;). &#x60;summary&#x60; says how many items moved, units added and removed, and units marked lost. 404 for a count that is not yours; 409 &#x60;stock_count_closed&#x60; for one already applied or cancelled.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val createInventoryStockCountApplyRequest : CreateInventoryStockCountApplyRequest =  // CreateInventoryStockCountApplyRequest | 
+try {
+    val result : CreateInventoryStockCountApplyResponse = apiInstance.createInventoryStockCountApply(id, createInventoryStockCountApplyRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#createInventoryStockCountApply")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#createInventoryStockCountApply")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **createInventoryStockCountApplyRequest** | **CreateInventoryStockCountApplyRequest**|  | [optional]
+
+### Return type
+
+**CreateInventoryStockCountApplyResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInventoryUnitIdentifier"></a>
 # **createInventoryUnitIdentifier**
-> CreateInventoryUnitIdentifierResponse createInventoryUnitIdentifier(id)
+> CreateInventoryUnitIdentifierResponse createInventoryUnitIdentifier(id, createInventoryUnitIdentifierRequest)
 
 Record a serial, IMEI, or licence key against an inventory item.
 
@@ -699,8 +1017,9 @@ Creates the unit lazily if no &#x60;unitId&#x60; is given. Recording BEFORE the 
 
 val apiInstance = InventoryApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createInventoryUnitIdentifierRequest : CreateInventoryUnitIdentifierRequest =  // CreateInventoryUnitIdentifierRequest | 
 try {
-    val result : CreateInventoryUnitIdentifierResponse = apiInstance.createInventoryUnitIdentifier(id)
+    val result : CreateInventoryUnitIdentifierResponse = apiInstance.createInventoryUnitIdentifier(id, createInventoryUnitIdentifierRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#createInventoryUnitIdentifier")
@@ -716,6 +1035,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createInventoryUnitIdentifierRequest** | **CreateInventoryUnitIdentifierRequest**|  |
 
 ### Return type
 
@@ -729,16 +1049,16 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createInventoryUnitLookup"></a>
 # **createInventoryUnitLookup**
-> CreateInventoryUnitLookupResponse createInventoryUnitLookup()
+> CreateInventoryUnitLookupResponse createInventoryUnitLookup(createInventoryUnitLookupRequest)
 
-Find a unit by identifier.
+Find a unit by identifier, or by any scanned code.
 
-\&quot;Have I ever seen this serial?\&quot; — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller&#39;s stock.
+\&quot;Have I ever seen this serial?\&quot; — for when something arrives back and nobody knows which order it belongs to. Scoped to the caller, so it can never be used to probe another seller&#39;s stock. Send { namespace, value } for one namespace, or { code } with whatever a scanner read: a product passport code or passport URL, else an identifier in any namespace; the code form answers with the unit&#39;s status, order, serial and passport code.
 
 ### Example
 ```kotlin
@@ -747,8 +1067,9 @@ Find a unit by identifier.
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val createInventoryUnitLookupRequest : CreateInventoryUnitLookupRequest =  // CreateInventoryUnitLookupRequest | 
 try {
-    val result : CreateInventoryUnitLookupResponse = apiInstance.createInventoryUnitLookup()
+    val result : CreateInventoryUnitLookupResponse = apiInstance.createInventoryUnitLookup(createInventoryUnitLookupRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#createInventoryUnitLookup")
@@ -760,7 +1081,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createInventoryUnitLookupRequest** | **CreateInventoryUnitLookupRequest**|  |
 
 ### Return type
 
@@ -774,7 +1098,207 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createLocation"></a>
+# **createLocation**
+> LocationResponse createLocation(createLocationRequest)
+
+Create an inventory location.
+
+&#x60;code&#x60; is what is printed on the shelf (A-3), unique among its live siblings (409 &#x60;location_code_taken&#x60;). &#x60;parentId&#x60; nests it (null &#x3D; a root); &#x60;kind&#x60; defaults to one level below its parent (warehouse › zone › shelf › bin). &#x60;capacity&#x60; &#x3D; units it holds at most. Trees nest at most 6 deep.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val createLocationRequest : CreateLocationRequest =  // CreateLocationRequest | 
+try {
+    val result : LocationResponse = apiInstance.createLocation(createLocationRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#createLocation")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#createLocation")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createLocationRequest** | **CreateLocationRequest**|  |
+
+### Return type
+
+**LocationResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createRestockOrder"></a>
+# **createRestockOrder**
+> CreateRestockOrderResponse createRestockOrder(createRestockOrderRequest)
+
+Create a restock purchase order.
+
+A supplier, &#x60;lines&#x60; (each an existing &#x60;inventoryItemId&#x60; or a &#x60;newItem&#x60; { title, sku }, with &#x60;qty&#x60; and &#x60;unitCostCents&#x60;), optional &#x60;shippingCents&#x60; (split over the lines by value into the landed cost), &#x60;reference&#x60;, &#x60;expectedAt&#x60; and &#x60;note&#x60;. &#x60;status: ordered&#x60; creates it already sent; default &#x60;draft&#x60;.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val createRestockOrderRequest : CreateRestockOrderRequest =  // CreateRestockOrderRequest | 
+try {
+    val result : CreateRestockOrderResponse = apiInstance.createRestockOrder(createRestockOrderRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#createRestockOrder")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#createRestockOrder")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createRestockOrderRequest** | **CreateRestockOrderRequest**|  |
+
+### Return type
+
+**CreateRestockOrderResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createRestockOrderPayWithFunding"></a>
+# **createRestockOrderPayWithFunding**
+> CreateRestockOrderPayWithFundingResponse createRestockOrderPayWithFunding(id, createRestockOrderPayWithFundingRequest)
+
+Pay a restock purchase order with Crossly Funding.
+
+Draws the order total on the Crossly Funding line at &#x60;acceptedAprBps&#x60; (the APR from POST /v1/funding/draws/quote; a rate that moved is a 409). A supplier with a Crossly account is paid through the spend controls as an approved supplier (the draw may wait for approval: see &#x60;draw.stage&#x60;); any other supplier needs &#x60;invoiceRef&#x60; or &#x60;invoiceUrl&#x60;. One draw per order (409 &#x60;restock_order_already_paid&#x60;).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val createRestockOrderPayWithFundingRequest : CreateRestockOrderPayWithFundingRequest =  // CreateRestockOrderPayWithFundingRequest | 
+try {
+    val result : CreateRestockOrderPayWithFundingResponse = apiInstance.createRestockOrderPayWithFunding(id, createRestockOrderPayWithFundingRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#createRestockOrderPayWithFunding")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#createRestockOrderPayWithFunding")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **createRestockOrderPayWithFundingRequest** | **CreateRestockOrderPayWithFundingRequest**|  |
+
+### Return type
+
+**CreateRestockOrderPayWithFundingResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createRestockOrderReceive"></a>
+# **createRestockOrderReceive**
+> CreateRestockOrderReceiveResponse createRestockOrderReceive(id, createRestockOrderReceiveRequest)
+
+Receive units of a restock purchase order into stock.
+
+&#x60;lines: [{ lineId, qty }]&#x60;, never more than a line still has due (400 &#x60;restock_order_receive_invalid&#x60;). Units come into Available, a new-item line creates its item, each item&#39;s cost moves to the weighted average with the landed unit cost, and the receipt posts to Books as an Inventory purchases expense (&#x60;booksPosted&#x60;). The order is &#x60;received&#x60; once nothing is due.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val createRestockOrderReceiveRequest : CreateRestockOrderReceiveRequest =  // CreateRestockOrderReceiveRequest | 
+try {
+    val result : CreateRestockOrderReceiveResponse = apiInstance.createRestockOrderReceive(id, createRestockOrderReceiveRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#createRestockOrderReceive")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#createRestockOrderReceive")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **createRestockOrderReceiveRequest** | **CreateRestockOrderReceiveRequest**|  |
+
+### Return type
+
+**CreateRestockOrderReceiveResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSpatialPropertyDeedLease"></a>
@@ -1508,6 +2032,104 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="deleteLocation"></a>
+# **deleteLocation**
+> LocationResponse deleteLocation(id)
+
+Archive an inventory location.
+
+Hides it from pickers; its history stays. 409 &#x60;location_not_empty&#x60; while items, units or live child locations are in it: move them first.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+try {
+    val result : LocationResponse = apiInstance.deleteLocation(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#deleteLocation")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#deleteLocation")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+
+### Return type
+
+**LocationResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="deleteRestockOrder"></a>
+# **deleteRestockOrder**
+> DeleteWorldOutfitResponse deleteRestockOrder(id)
+
+Delete a draft restock purchase order.
+
+A sent order is closed instead (409 &#x60;restock_order_locked&#x60;).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : DeleteWorldOutfitResponse = apiInstance.deleteRestockOrder(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#deleteRestockOrder")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#deleteRestockOrder")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**DeleteWorldOutfitResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="deleteSpatialStreetPlot"></a>
 # **deleteSpatialStreetPlot**
 > CreateWorldCrewLeaveResponse deleteSpatialStreetPlot(slug)
@@ -1545,75 +2167,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateWorldCrewLeaveResponse**
-
-### Authorization
-
-
-Configure PersonalAccessToken:
-    ApiClient.accessToken = ""
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-<a name="getAnalyticInventory"></a>
-# **getAnalyticInventory**
-> GetAnalyticInventoryResponse getAnalyticInventory(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, maturity)
-
-Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
-
-### Example
-```kotlin
-// Import classes:
-//import net.crossly.infrastructure.*
-//import net.crossly.models.*
-
-val apiInstance = InventoryApi()
-val range : kotlin.String = range_example // kotlin.String | Reporting window. Default 30d. custom needs from and to.
-val from : kotlin.String = from_example // kotlin.String | YYYY-MM-DD, inclusive, in tz. Only with range=custom.
-val to : kotlin.String = to_example // kotlin.String | YYYY-MM-DD, inclusive, in tz. Only with range=custom.
-val compare : kotlin.String = compare_example // kotlin.String | Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo).
-val cmpFrom : kotlin.String = cmpFrom_example // kotlin.String | YYYY-MM-DD. Only with compare=custom.
-val cmpTo : kotlin.String = cmpTo_example // kotlin.String | YYYY-MM-DD. Only with compare=custom.
-val labels : kotlin.String = labels_example // kotlin.String | Comma-separated inventory labels (any of them).
-val platforms : kotlin.String = platforms_example // kotlin.String | Comma-separated platform ids.
-val category : kotlin.String = category_example // kotlin.String | Canonical main-category key.
-val brand : kotlin.String = brand_example // kotlin.String | Brand name.
-val tz : kotlin.String = tz_example // kotlin.String | IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-val maturity : kotlin.Int = 56 // kotlin.Int | Days an item has to sell within to count as sold in the cohort. Default 30.
-try {
-    val result : GetAnalyticInventoryResponse = apiInstance.getAnalyticInventory(range, from, to, compare, cmpFrom, cmpTo, labels, platforms, category, brand, tz, maturity)
-    println(result)
-} catch (e: ClientException) {
-    println("4xx response calling InventoryApi#getAnalyticInventory")
-    e.printStackTrace()
-} catch (e: ServerException) {
-    println("5xx response calling InventoryApi#getAnalyticInventory")
-    e.printStackTrace()
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **range** | **kotlin.String**| Reporting window. Default 30d. custom needs from and to. | [optional] [enum: 7d, 30d, 90d, 1y, ytd, all, custom]
- **from** | **kotlin.String**| YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional]
- **to** | **kotlin.String**| YYYY-MM-DD, inclusive, in tz. Only with range&#x3D;custom. | [optional]
- **compare** | **kotlin.String**| Comparison window for deltas: prev (same length just before), yoy, none, custom (cmpFrom/cmpTo). | [optional] [enum: prev, yoy, none, custom]
- **cmpFrom** | **kotlin.String**| YYYY-MM-DD. Only with compare&#x3D;custom. | [optional]
- **cmpTo** | **kotlin.String**| YYYY-MM-DD. Only with compare&#x3D;custom. | [optional]
- **labels** | **kotlin.String**| Comma-separated inventory labels (any of them). | [optional]
- **platforms** | **kotlin.String**| Comma-separated platform ids. | [optional]
- **category** | **kotlin.String**| Canonical main-category key. | [optional]
- **brand** | **kotlin.String**| Brand name. | [optional]
- **tz** | **kotlin.String**| IANA time zone for day boundaries. Default UTC. An invalid name is a 400. | [optional]
- **maturity** | **kotlin.Int**| Days an item has to sell within to count as sold in the cohort. Default 30. | [optional] [enum: 30, 60, 90]
-
-### Return type
-
-**GetAnalyticInventoryResponse**
 
 ### Authorization
 
@@ -2033,6 +2586,55 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getInventoryKit"></a>
+# **getInventoryKit**
+> GetInventoryKitResponse getInventoryKit(id)
+
+Get an inventory kit&#39;s contents.
+
+A kit is an inventory item made of other items (a card lot, a gift set, a multi-pack). &#x60;isKit&#x60; says whether this item is one; &#x60;components&#x60; lists each item with its &#x60;qty&#x60; per kit, its &#x60;available&#x60; stock, the &#x60;kitsPossible&#x60; it alone allows and whether it is the &#x60;limiting&#x60; one. &#x60;available&#x60; is the number of complete kits the components make: what every marketplace the kit is listed on advertises. A plain item returns &#x60;isKit: false&#x60; and no components. 404 when the item is not yours.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : GetInventoryKitResponse = apiInstance.getInventoryKit(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#getInventoryKit")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#getInventoryKit")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**GetInventoryKitResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getInventoryLabel"></a>
 # **getInventoryLabel**
 > GetInventoryLabelResponse getInventoryLabel()
@@ -2064,6 +2666,51 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetInventoryLabelResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getInventoryLabelPrintSetting"></a>
+# **getInventoryLabelPrintSetting**
+> GetInventoryLabelPrintSettingResponse getInventoryLabelPrintSetting()
+
+The store&#39;s default label template and fields, and every template.
+
+What Print labels starts with when a print names no template or fields. Templates: &#x60;sku_qr_2x1&#x60; (2 × 1 in roll, QR + text), &#x60;sku_barcode_2x1&#x60; (2 × 1 in roll, Code 128 of the SKU), &#x60;bin_4x6&#x60; (4 × 6 in: code large, QR, barcode), &#x60;avery_5160&#x60; (Letter sheet of 30). Fields: &#x60;title&#x60;, &#x60;sku&#x60;, &#x60;price&#x60;, &#x60;location&#x60;, &#x60;size&#x60;.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+try {
+    val result : GetInventoryLabelPrintSettingResponse = apiInstance.getInventoryLabelPrintSetting()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#getInventoryLabelPrintSetting")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#getInventoryLabelPrintSetting")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetInventoryLabelPrintSettingResponse**
 
 ### Authorization
 
@@ -2121,7 +2768,7 @@ Configure PersonalAccessToken:
 
 <a name="getInventorySellThrough"></a>
 # **getInventorySellThrough**
-> GetInventorySellThroughResponse getInventorySellThrough()
+> GetInventorySellThroughResponse getInventorySellThrough(start, end)
 
 Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
 
@@ -2132,8 +2779,10 @@ Cohort sell-through: of the items first listed in the window (default 30-60 days
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val start : kotlin.String = start_example // kotlin.String | 
+val end : kotlin.String = end_example // kotlin.String | 
 try {
-    val result : GetInventorySellThroughResponse = apiInstance.getInventorySellThrough()
+    val result : GetInventorySellThroughResponse = apiInstance.getInventorySellThrough(start, end)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#getInventorySellThrough")
@@ -2145,7 +2794,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **start** | **kotlin.String**|  | [optional]
+ **end** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -2209,9 +2862,158 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getInventoryStale"></a>
+# **getInventoryStale**
+> GetInventoryStaleResponse getInventoryStale(days, page, pageSize)
+
+Stale listings: active listings live at least &#x60;days&#x60; (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val days : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val page : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val pageSize : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+try {
+    val result : GetInventoryStaleResponse = apiInstance.getInventoryStale(days, page, pageSize)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#getInventoryStale")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#getInventoryStale")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **days** | **java.math.BigDecimal**|  | [optional]
+ **page** | **java.math.BigDecimal**|  | [optional]
+ **pageSize** | **java.math.BigDecimal**|  | [optional]
+
+### Return type
+
+**GetInventoryStaleResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getInventoryStockCount"></a>
+# **getInventoryStockCount**
+> GetInventoryStockCountResponse getInventoryStockCount(id)
+
+Get a stock count with its lines.
+
+One line per item (&#x60;unitId&#x60; null) with &#x60;expectedQty&#x60; (units the books expected in the scope when the count opened) and &#x60;countedQty&#x60;, plus one line per identified unit (&#x60;unitId&#x60; set, expected 1). &#x60;unexpected&#x60; lines were scanned here but are outside the scope: reported, never applied.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : GetInventoryStockCountResponse = apiInstance.getInventoryStockCount(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#getInventoryStockCount")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#getInventoryStockCount")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**GetInventoryStockCountResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getInventoryStockCountVariance"></a>
+# **getInventoryStockCountVariance**
+> GetInventoryStockCountVarianceResponse getInventoryStockCountVariance(id)
+
+Get what a stock count found against the books.
+
+Item lines worst first with &#x60;variance&#x60; (counted minus expected) and &#x60;kind&#x60;: missing, short, over, unexpected, uncounted or match; &#x60;missingUnits&#x60; lists identified units expected and not scanned; &#x60;totals&#x60; sums them. Applying the count moves each item by its variance.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : GetInventoryStockCountVarianceResponse = apiInstance.getInventoryStockCountVariance(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#getInventoryStockCountVariance")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#getInventoryStockCountVariance")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**GetInventoryStockCountVarianceResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getInventoryValueHistory"></a>
 # **getInventoryValueHistory**
-> GetInventoryValueHistoryResponse getInventoryValueHistory()
+> GetInventoryValueHistoryResponse getInventoryValueHistory(days)
 
 Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
 
@@ -2222,8 +3024,9 @@ Cost and listed value of unsold stock over time, oldest first (one point per nig
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val days : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : GetInventoryValueHistoryResponse = apiInstance.getInventoryValueHistory()
+    val result : GetInventoryValueHistoryResponse = apiInstance.getInventoryValueHistory(days)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#getInventoryValueHistory")
@@ -2235,11 +3038,63 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **days** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
 **GetInventoryValueHistoryResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getLocationContent"></a>
+# **getLocationContent**
+> GetLocationContentResponse getLocationContent(id)
+
+Get what is stored in one inventory location.
+
+The location, its &#x60;path&#x60; of codes from the root, its live &#x60;children&#x60;, the &#x60;items&#x60; whose location it is (with &#x60;quantity&#x60; and how many of their identified units sit elsewhere), the identified &#x60;units&#x60; placed there whose item lives elsewhere, and &#x60;fill&#x60; (used of capacity, null without a capacity). 404 for a location that is not yours.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+try {
+    val result : GetLocationContentResponse = apiInstance.getLocationContent(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#getLocationContent")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#getLocationContent")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+
+### Return type
+
+**GetLocationContentResponse**
 
 ### Authorization
 
@@ -2416,6 +3271,55 @@ This endpoint does not need any parameter.
 ### Return type
 
 **GetReputationMineResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getRestockOrder"></a>
+# **getRestockOrder**
+> GetRestockOrderResponse getRestockOrder(id)
+
+Get a restock purchase order with its lines and receipts.
+
+Each line is an existing item (&#x60;inventoryItemId&#x60;) or a new one (&#x60;newItem&#x60;, created on its first receipt), with &#x60;qty&#x60;, &#x60;unitCostCents&#x60;, &#x60;receivedQty&#x60;, its share of the shipping and &#x60;landedUnitCostCents&#x60;, the cost each unit is received at. &#x60;receipts&#x60; lists what came in, newest first.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : GetRestockOrderResponse = apiInstance.getRestockOrder(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#getRestockOrder")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#getRestockOrder")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**GetRestockOrderResponse**
 
 ### Authorization
 
@@ -3636,7 +4540,7 @@ Configure PersonalAccessToken:
 
 <a name="listInventory"></a>
 # **listInventory**
-> ListInventoryResponse listInventory(page, limit, search, status, kind, platforms, platformMode, sku, updatedSince)
+> ListInventoryResponse listInventory(page, limit, search, status, kind, platforms, platformMode, kits, assignee, sku, updatedSince)
 
 List inventory items.
 
@@ -3654,10 +4558,12 @@ val status : kotlin.String = status_example // kotlin.String |
 val kind : kotlin.String = kind_example // kotlin.String | Physical goods or Web3 assets (NFTs). Omit for both.
 val platforms : kotlin.String = platforms_example // kotlin.String | Comma-separated marketplaces, e.g. \"ebay,vinted\". Items live (an active listing) on any of them.
 val platformMode : kotlin.String = platformMode_example // kotlin.String | \"not_listed\" inverts `platforms`: items live on none of them. Default \"listed\".
+val kits : kotlin.String = kits_example // kotlin.String | \"true\" = only kits (items made of other items), \"false\" = only plain items. Omit for both.
+val assignee : kotlin.String = assignee_example // kotlin.String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
 val sku : kotlin.String = sku_example // kotlin.String | Exact SKU match: look up the row a supplier product maps to.
 val updatedSince : java.time.OffsetDateTime = 2013-10-20T19:20:30+01:00 // java.time.OffsetDateTime | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
 try {
-    val result : ListInventoryResponse = apiInstance.listInventory(page, limit, search, status, kind, platforms, platformMode, sku, updatedSince)
+    val result : ListInventoryResponse = apiInstance.listInventory(page, limit, search, status, kind, platforms, platformMode, kits, assignee, sku, updatedSince)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#listInventory")
@@ -3679,6 +4585,8 @@ Name | Type | Description  | Notes
  **kind** | **kotlin.String**| Physical goods or Web3 assets (NFTs). Omit for both. | [optional] [enum: physical, web3]
  **platforms** | **kotlin.String**| Comma-separated marketplaces, e.g. \&quot;ebay,vinted\&quot;. Items live (an active listing) on any of them. | [optional]
  **platformMode** | **kotlin.String**| \&quot;not_listed\&quot; inverts &#x60;platforms&#x60;: items live on none of them. Default \&quot;listed\&quot;. | [optional] [enum: listed, not_listed]
+ **kits** | **kotlin.String**| \&quot;true\&quot; &#x3D; only kits (items made of other items), \&quot;false\&quot; &#x3D; only plain items. Omit for both. | [optional] [enum: true, false]
+ **assignee** | **kotlin.String**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
  **sku** | **kotlin.String**| Exact SKU match: look up the row a supplier product maps to. | [optional]
  **updatedSince** | **java.time.OffsetDateTime**| Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. | [optional]
 
@@ -3746,9 +4654,164 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="listInventoryAdjustments"></a>
+# **listInventoryAdjustments**
+> ListInventoryAdjustmentsResponse listInventoryAdjustments(reason, from, to, itemId, limit, before)
+
+List stock adjustments (the adjustments ledger).
+
+Every stock move newest first: &#x60;delta&#x60; with &#x60;quantityBefore&#x60; / &#x60;quantityAfter&#x60;, &#x60;reason&#x60; (received, recount, damaged, lost, found, written_off, returned, sold, reserved, released, transfer, correction; null when the move predates reasons and none can be derived), &#x60;note&#x60;, &#x60;actorUserId&#x60; and &#x60;writeOffCents&#x60; (lost / written off at cost, the amount Books posts). Filter with &#x60;reason&#x60;, &#x60;from&#x60; / &#x60;to&#x60; (UTC days, YYYY-MM-DD, inclusive) and &#x60;itemId&#x60;. Pages by keyset: pass &#x60;meta.nextBefore&#x60; as &#x60;before&#x60;; absent on the last page.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val reason : kotlin.String = reason_example // kotlin.String | 
+val from : kotlin.String = from_example // kotlin.String | 
+val to : kotlin.String = to_example // kotlin.String | 
+val itemId : kotlin.String = itemId_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val before : kotlin.String = before_example // kotlin.String | 
+try {
+    val result : ListInventoryAdjustmentsResponse = apiInstance.listInventoryAdjustments(reason, from, to, itemId, limit, before)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#listInventoryAdjustments")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#listInventoryAdjustments")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **reason** | **kotlin.String**|  | [optional] [enum: sold, lost, received, released, found, reserved, returned, recount, damaged, written_off, transfer, correction]
+ **from** | **kotlin.String**|  | [optional]
+ **to** | **kotlin.String**|  | [optional]
+ **itemId** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **before** | **kotlin.String**|  | [optional]
+
+### Return type
+
+**ListInventoryAdjustmentsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listInventoryHoldIssues"></a>
+# **listInventoryHoldIssues**
+> ListInventoryHoldIssuesResponse listInventoryHoldIssues()
+
+List the stock problems the holds ledger finds.
+
+&#x60;held_but_listed&#x60;: every unit of an item is held for a program while a marketplace listing is still live. &#x60;expired_hold_unreleased&#x60;: a hold ran past its expiry and still keeps its units off sale.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+try {
+    val result : ListInventoryHoldIssuesResponse = apiInstance.listInventoryHoldIssues()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#listInventoryHoldIssues")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#listInventoryHoldIssues")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListInventoryHoldIssuesResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listInventoryHolds"></a>
+# **listInventoryHolds**
+> ListInventoryHoldsResponse listInventoryHolds(id, history)
+
+List the holds on an inventory item.
+
+Each hold names the program that set units aside (&#x60;sourceKind&#x60;: wholesale_quote, rental_booking, live_lineup, cart, vault_submission, consignment, manual), its record (&#x60;sourceId&#x60;), how many units and until when. &#x60;state&#x60; is &#x60;active&#x60;, &#x60;lapsed&#x60; (past its expiry, not released yet) or &#x60;released&#x60;. Holds in force by default; &#x60;history&#x3D;true&#x60; adds released ones.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val history : kotlin.Boolean = true // kotlin.Boolean | 
+try {
+    val result : ListInventoryHoldsResponse = apiInstance.listInventoryHolds(id, history)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#listInventoryHolds")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#listInventoryHolds")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **history** | **kotlin.Boolean**|  | [optional]
+
+### Return type
+
+**ListInventoryHoldsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="listInventoryIds"></a>
 # **listInventoryIds**
-> ListListingIdsResponse listInventoryIds()
+> ListListingIdsResponse listInventoryIds(status, search, category, platform, labels, kind, assignee)
 
 Filter inventory → return matching id list.
 
@@ -3759,8 +4822,15 @@ Filter inventory → return matching id list.
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val status : kotlin.String = status_example // kotlin.String | Exact inventory status (e.g. active, archived).
+val search : kotlin.String = search_example // kotlin.String | Matches the title or brand (case-insensitive substring).
+val category : kotlin.String = category_example // kotlin.String | Top-level category of a listing the item is on (category.main).
+val platform : kotlin.String = platform_example // kotlin.String | Only items with a platform listing on this platform.
+val labels : kotlin.String = labels_example // kotlin.String | Comma-separated labels; an item needs at least one of them.
+val kind : kotlin.String = kind_example // kotlin.String | 'physical' or 'web3' (NFTs). Omit, or any other value, for both.
+val assignee : kotlin.String = assignee_example // kotlin.String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
 try {
-    val result : ListListingIdsResponse = apiInstance.listInventoryIds()
+    val result : ListListingIdsResponse = apiInstance.listInventoryIds(status, search, category, platform, labels, kind, assignee)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#listInventoryIds")
@@ -3772,11 +4842,120 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **kotlin.String**| Exact inventory status (e.g. active, archived). | [optional]
+ **search** | **kotlin.String**| Matches the title or brand (case-insensitive substring). | [optional]
+ **category** | **kotlin.String**| Top-level category of a listing the item is on (category.main). | [optional]
+ **platform** | **kotlin.String**| Only items with a platform listing on this platform. | [optional]
+ **labels** | **kotlin.String**| Comma-separated labels; an item needs at least one of them. | [optional]
+ **kind** | **kotlin.String**| &#39;physical&#39; or &#39;web3&#39; (NFTs). Omit, or any other value, for both. | [optional]
+ **assignee** | **kotlin.String**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
 
 ### Return type
 
 **ListListingIdsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listInventoryReorder"></a>
+# **listInventoryReorder**
+> ListInventoryReorderResponse listInventoryReorder(limit)
+
+List items due a restock (at or below their reorder point).
+
+Items whose &#x60;available&#x60; stock is at or below their &#x60;reorderPoint&#x60;, most urgent first (fewest &#x60;daysOfCover&#x60;, then furthest below the point). &#x60;suggestedQty&#x60; is &#x60;parLevel&#x60; minus available (null without a par level), &#x60;sold30d&#x60; / &#x60;dailyVelocity&#x60; count live sales of the last 30 days, &#x60;lastCostCents&#x60; is the unit cost of goods and &#x60;preferredSupplier&#x60; who the seller reorders from. &#x60;meta.total&#x60; is every due item; &#x60;limit&#x60; (1-500, default 100) caps the page.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+try {
+    val result : ListInventoryReorderResponse = apiInstance.listInventoryReorder(limit)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#listInventoryReorder")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#listInventoryReorder")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **java.math.BigDecimal**|  | [optional]
+
+### Return type
+
+**ListInventoryReorderResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listInventoryStockCounts"></a>
+# **listInventoryStockCounts**
+> ListInventoryStockCountsResponse listInventoryStockCounts(status, limit)
+
+List stock counts.
+
+Cycle counts of one location, one label or the whole store, newest first. &#x60;status&#x60; is &#x60;open&#x60; (scanning), &#x60;reviewing&#x60;, &#x60;applied&#x60; or &#x60;cancelled&#x60;. &#x60;itemLines&#x60; is how many items the count covers and &#x60;countedLines&#x60; how many of them were scanned or typed so far.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val status : kotlin.String = status_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+try {
+    val result : ListInventoryStockCountsResponse = apiInstance.listInventoryStockCounts(status, limit)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#listInventoryStockCounts")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#listInventoryStockCounts")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **kotlin.String**|  | [optional] [enum: cancelled, open, applied, reviewing]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+
+### Return type
+
+**ListInventoryStockCountsResponse**
 
 ### Authorization
 
@@ -3934,6 +5113,55 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="listLocations"></a>
+# **listLocations**
+> ListLocationsResponse listLocations(archived)
+
+List the store&#39;s inventory locations (warehouses, zones, shelves, bins).
+
+Flat, each with &#x60;parentId&#x60; (null &#x3D; a root), &#x60;kind&#x60; (warehouse, zone, shelf, bin), &#x60;code&#x60; (what is printed on the shelf), &#x60;capacity&#x60; (units it holds at most, or null) and what is there now: &#x60;itemCount&#x60;, &#x60;unitCount&#x60; (identified units placed there) and &#x60;used&#x60; (units). Siblings come in pick-path order (&#x60;sortOrder&#x60;, then code). &#x60;archived&#x3D;true&#x60; adds archived locations.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val archived : kotlin.Boolean = true // kotlin.Boolean | true = archived locations too.
+try {
+    val result : ListLocationsResponse = apiInstance.listLocations(archived)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#listLocations")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#listLocations")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **archived** | **kotlin.Boolean**| true &#x3D; archived locations too. | [optional]
+
+### Return type
+
+**ListLocationsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="listMainStageEvents"></a>
 # **listMainStageEvents**
 > ListMainStageEventsResponse listMainStageEvents()
@@ -3965,6 +5193,57 @@ This endpoint does not need any parameter.
 ### Return type
 
 **ListMainStageEventsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listRestockOrders"></a>
+# **listRestockOrders**
+> ListRestockOrdersResponse listRestockOrders(status, limit)
+
+List restock purchase orders.
+
+Purchase orders to restock from a supplier, newest first. &#x60;status&#x60; is &#x60;draft&#x60;, &#x60;ordered&#x60;, &#x60;received&#x60; or &#x60;closed&#x60;. &#x60;totalCents&#x60; is the lines plus &#x60;shippingCents&#x60;; &#x60;unitsReceived&#x60; of &#x60;unitsOrdered&#x60; have come in; &#x60;fundingDrawId&#x60; is set once it was paid with Crossly Funding.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val status : kotlin.String = status_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+try {
+    val result : ListRestockOrdersResponse = apiInstance.listRestockOrders(status, limit)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#listRestockOrders")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#listRestockOrders")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **status** | **kotlin.String**|  | [optional] [enum: draft, closed, received, ordered]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+
+### Return type
+
+**ListRestockOrdersResponse**
 
 ### Authorization
 
@@ -4602,9 +5881,9 @@ Configure PersonalAccessToken:
 # **listSpatialStreetMine**
 > ListSpatialStreetMineResponse listSpatialStreetMine()
 
-Your streets.
+Streets your store holds.
 
-Streets you hold or asked to found, newest first: &#x60;status&#x60; (pending review, approved, founding, active, dormant, rejected, released), &#x60;upkeep&#x60; (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), &#x60;paidThrough&#x60;, &#x60;admission&#x60;, &#x60;occupied&#x60; of &#x60;plotCount&#x60;, &#x60;pendingApplications&#x60;, and Crossly&#39;s &#x60;reviewNote&#x60;.
+Streets the store (&#x60;X-Storefront-Id&#x60;, else your default store) holds or asked to found, newest first: &#x60;status&#x60; (pending review, approved, founding, active, dormant, rejected, released), &#x60;upkeep&#x60; (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), &#x60;paidThrough&#x60;, &#x60;admission&#x60;, &#x60;occupied&#x60; of &#x60;plotCount&#x60;, &#x60;pendingApplications&#x60;, and Crossly&#39;s &#x60;reviewNote&#x60;.
 
 ### Example
 ```kotlin
@@ -4825,9 +6104,68 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="searchInventoryUnits"></a>
+# **searchInventoryUnits**
+> SearchInventoryUnitsResponse searchInventoryUnits(q, status, locationId, itemId, limit, offset)
+
+Search the identified units of your store (serials, IMEIs) across every item.
+
+&#x60;q&#x60; matches a serial / IMEI anywhere in an identifier after normalisation (uppercase, spaces and dashes ignored), or the item title / SKU. Filter with &#x60;status&#x60; (available, reserved, sold, returned, written_off), &#x60;locationId&#x60; (units placed there) and &#x60;itemId&#x60;. Newest change first; &#x60;limit&#x60; 1-100 (default 50) and &#x60;offset&#x60;. &#x60;meta.total&#x60; is the match count, &#x60;meta.nextOffset&#x60; the next page (absent on the last). Each identifier carries its &#x60;strength&#x60; (strong / good / weak), graded from when it was recorded relative to the sale. The store is the one the &#x60;X-Storefront-Id&#x60; header names (the default store without one).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val q : kotlin.String = q_example // kotlin.String | 
+val status : kotlin.String = status_example // kotlin.String | 
+val locationId : kotlin.String = locationId_example // kotlin.String | 
+val itemId : kotlin.String = itemId_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val offset : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+try {
+    val result : SearchInventoryUnitsResponse = apiInstance.searchInventoryUnits(q, status, locationId, itemId, limit, offset)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#searchInventoryUnits")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#searchInventoryUnits")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **kotlin.String**|  | [optional]
+ **status** | **kotlin.String**|  | [optional] [enum: available, sold, reserved, returned, written_off]
+ **locationId** | **kotlin.String**|  | [optional]
+ **itemId** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **offset** | **java.math.BigDecimal**|  | [optional]
+
+### Return type
+
+**SearchInventoryUnitsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="updateInventory"></a>
 # **updateInventory**
-> CreateInventoryResponse updateInventory(id)
+> CreateInventoryResponse updateInventory(id, updateInventoryRequest)
 
 Update an inventory item (partial).
 
@@ -4839,8 +6177,9 @@ Update an inventory item (partial).
 
 val apiInstance = InventoryApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateInventoryRequest : UpdateInventoryRequest =  // UpdateInventoryRequest | 
 try {
-    val result : CreateInventoryResponse = apiInstance.updateInventory(id)
+    val result : CreateInventoryResponse = apiInstance.updateInventory(id, updateInventoryRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#updateInventory")
@@ -4856,6 +6195,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updateInventoryRequest** | **UpdateInventoryRequest**|  |
 
 ### Return type
 
@@ -4869,12 +6209,300 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="updateInventoryAssignee"></a>
+# **updateInventoryAssignee**
+> UpdateOrderAssigneeResponse updateInventoryAssignee()
+
+Assign many inventory items to a teammate, round robin across several, or unassign them (null).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+try {
+    val result : UpdateOrderAssigneeResponse = apiInstance.updateInventoryAssignee()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#updateInventoryAssignee")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#updateInventoryAssignee")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**UpdateOrderAssigneeResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="updateInventoryAssigneeById"></a>
+# **updateInventoryAssigneeById**
+> UpdateOrderAssigneeByIdResponse updateInventoryAssigneeById(id)
+
+Assign one inventory item to a teammate, or unassign it (null).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : UpdateOrderAssigneeByIdResponse = apiInstance.updateInventoryAssigneeById(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#updateInventoryAssigneeById")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#updateInventoryAssigneeById")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**UpdateOrderAssigneeByIdResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="updateInventoryKit"></a>
+# **updateInventoryKit**
+> UpdateInventoryKitResponse updateInventoryKit(id, updateInventoryKitRequest)
+
+Set an inventory kit&#39;s contents.
+
+Send &#x60;components&#x60;: &#x60;[{ componentItemId, qty }]&#x60;, the full contents (qty &#x3D; units of that item one kit uses). The item becomes a kit; an empty list makes it a plain item again. Returns the kit (&#x60;kit&#x60;, as GET /v1/inventory/:id/kit) and, when its count changed and was pushed to its marketplaces, &#x60;cascade&#x60;. 400 &#x60;inventory_kit_self&#x60; (a kit cannot contain itself), &#x60;inventory_kit_duplicate&#x60;, &#x60;inventory_kit_qty&#x60;, &#x60;inventory_kit_too_many&#x60;, &#x60;inventory_kit_nested&#x60; (a kit inside a kit, or this item is already in a kit), &#x60;inventory_kit_component_not_found&#x60;. A kit&#39;s stock cannot be adjusted directly: &#x60;inventory_kit_stock_derived&#x60;.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val updateInventoryKitRequest : UpdateInventoryKitRequest =  // UpdateInventoryKitRequest | 
+try {
+    val result : UpdateInventoryKitResponse = apiInstance.updateInventoryKit(id, updateInventoryKitRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#updateInventoryKit")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#updateInventoryKit")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **updateInventoryKitRequest** | **UpdateInventoryKitRequest**|  |
+
+### Return type
+
+**UpdateInventoryKitResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="updateInventoryLabelPrintSetting"></a>
+# **updateInventoryLabelPrintSetting**
+> GetInventoryLabelPrintSettingResponse updateInventoryLabelPrintSetting()
+
+Set the store&#39;s default label template and fields.
+
+Send &#x60;template&#x60; and/or &#x60;fields&#x60; (the full list); unknown keys are a 400. Templates: &#x60;sku_qr_2x1&#x60; (2 × 1 in roll, QR + text), &#x60;sku_barcode_2x1&#x60; (2 × 1 in roll, Code 128 of the SKU), &#x60;bin_4x6&#x60; (4 × 6 in: code large, QR, barcode), &#x60;avery_5160&#x60; (Letter sheet of 30). Fields: &#x60;title&#x60;, &#x60;sku&#x60;, &#x60;price&#x60;, &#x60;location&#x60;, &#x60;size&#x60;.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+try {
+    val result : GetInventoryLabelPrintSettingResponse = apiInstance.updateInventoryLabelPrintSetting()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#updateInventoryLabelPrintSetting")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#updateInventoryLabelPrintSetting")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetInventoryLabelPrintSettingResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="updateLocation"></a>
+# **updateLocation**
+> LocationResponse updateLocation(id, updateLocationRequest)
+
+Change an inventory location.
+
+Any of &#x60;code&#x60;, &#x60;name&#x60;, &#x60;kind&#x60;, &#x60;capacity&#x60; (null &#x3D; no limit), &#x60;parentId&#x60; (null &#x3D; top level; never inside itself or another store) and &#x60;sortOrder&#x60;. A new code is written onto every item there (their storage bin) at once.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateLocationRequest : UpdateLocationRequest =  // UpdateLocationRequest | 
+try {
+    val result : LocationResponse = apiInstance.updateLocation(id, updateLocationRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#updateLocation")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#updateLocation")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+ **updateLocationRequest** | **UpdateLocationRequest**|  |
+
+### Return type
+
+**LocationResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="updateRestockOrder"></a>
+# **updateRestockOrder**
+> CreateRestockOrderResponse updateRestockOrder(id, updateRestockOrderRequest)
+
+Update a restock purchase order, send it or close it.
+
+Lines and the supplier change only on a &#x60;draft&#x60; (409 &#x60;restock_order_locked&#x60; after); shipping until the first receipt. &#x60;status: ordered&#x60; sends a draft; &#x60;status: closed&#x60; finishes any open order, received in part or not at all. 409 &#x60;restock_order_closed&#x60; once closed.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InventoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val updateRestockOrderRequest : UpdateRestockOrderRequest =  // UpdateRestockOrderRequest | 
+try {
+    val result : CreateRestockOrderResponse = apiInstance.updateRestockOrder(id, updateRestockOrderRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InventoryApi#updateRestockOrder")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InventoryApi#updateRestockOrder")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **updateRestockOrderRequest** | **UpdateRestockOrderRequest**|  | [optional]
+
+### Return type
+
+**CreateRestockOrderResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateSpatialEmployeeConfig"></a>
 # **updateSpatialEmployeeConfig**
-> UpdateSpatialEmployeeConfigResponse updateSpatialEmployeeConfig()
+> UpdateSpatialEmployeeConfigResponse updateSpatialEmployeeConfig(updateSpatialEmployeeConfigRequest)
 
 Create or replace the shop employee in one of your rooms.
 
@@ -4887,8 +6515,9 @@ A full replace, not a patch: every field is written from this body, so read GET 
 //import net.crossly.models.*
 
 val apiInstance = InventoryApi()
+val updateSpatialEmployeeConfigRequest : UpdateSpatialEmployeeConfigRequest =  // UpdateSpatialEmployeeConfigRequest | 
 try {
-    val result : UpdateSpatialEmployeeConfigResponse = apiInstance.updateSpatialEmployeeConfig()
+    val result : UpdateSpatialEmployeeConfigResponse = apiInstance.updateSpatialEmployeeConfig(updateSpatialEmployeeConfigRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling InventoryApi#updateSpatialEmployeeConfig")
@@ -4900,7 +6529,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateSpatialEmployeeConfigRequest** | **UpdateSpatialEmployeeConfigRequest**|  | [optional]
 
 ### Return type
 
@@ -4914,7 +6546,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateSpatialShopStaffWage"></a>

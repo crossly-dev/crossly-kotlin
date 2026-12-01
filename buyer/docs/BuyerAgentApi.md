@@ -58,7 +58,7 @@ Configure BuyerOAuth:
 
 <a name="createBuyerAgentSessionAct"></a>
 # **createBuyerAgentSessionAct**
-> CreateBuyerAgentSessionActResponse createBuyerAgentSessionAct(id)
+> CreateBuyerAgentSessionActResponse createBuyerAgentSessionAct(id, createBuyerAgentSessionActRequest)
 
 Act on an option: save, cart, alert, registry, price (real-sales check), offer (prepare / confirm), or buy (quote — complete with POST /api/v1/buyer/checkout). Needs the action’s own scope too.
 
@@ -70,8 +70,9 @@ Act on an option: save, cart, alert, registry, price (real-sales check), offer (
 
 val apiInstance = BuyerAgentApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerAgentSessionActRequest : CreateBuyerAgentSessionActRequest =  // CreateBuyerAgentSessionActRequest | 
 try {
-    val result : CreateBuyerAgentSessionActResponse = apiInstance.createBuyerAgentSessionAct(id)
+    val result : CreateBuyerAgentSessionActResponse = apiInstance.createBuyerAgentSessionAct(id, createBuyerAgentSessionActRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerAgentApi#createBuyerAgentSessionAct")
@@ -87,6 +88,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerAgentSessionActRequest** | **CreateBuyerAgentSessionActRequest**|  |
 
 ### Return type
 
@@ -100,12 +102,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerAgentSessionReact"></a>
 # **createBuyerAgentSessionReact**
-> DeleteBuyerAgentSessionResponse createBuyerAgentSessionReact(id)
+> DeleteBuyerAgentSessionResponse createBuyerAgentSessionReact(id, createBuyerAgentSessionReactRequest)
 
 Like or dislike an option; the next search leans toward likes and drops dislikes.
 
@@ -117,8 +119,9 @@ Like or dislike an option; the next search leans toward likes and drops dislikes
 
 val apiInstance = BuyerAgentApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerAgentSessionReactRequest : CreateBuyerAgentSessionReactRequest =  // CreateBuyerAgentSessionReactRequest | 
 try {
-    val result : DeleteBuyerAgentSessionResponse = apiInstance.createBuyerAgentSessionReact(id)
+    val result : DeleteBuyerAgentSessionResponse = apiInstance.createBuyerAgentSessionReact(id, createBuyerAgentSessionReactRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerAgentApi#createBuyerAgentSessionReact")
@@ -134,6 +137,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerAgentSessionReactRequest** | **CreateBuyerAgentSessionReactRequest**|  |
 
 ### Return type
 
@@ -147,12 +151,12 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createBuyerAgentSessionTurn"></a>
 # **createBuyerAgentSessionTurn**
-> CreateBuyerAgentSessionTurnResponse createBuyerAgentSessionTurn(id)
+> CreateBuyerAgentSessionTurnResponse createBuyerAgentSessionTurn(id, createBuyerAgentSessionTurnRequest)
 
 Say something to the agent: what you want, a critique of the options (\&quot;cheaper\&quot;, \&quot;more like #2\&quot;), or send a photo (imageBase64) to find things like it. Returns its reply and the new numbered options.
 
@@ -164,8 +168,9 @@ Say something to the agent: what you want, a critique of the options (\&quot;che
 
 val apiInstance = BuyerAgentApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerAgentSessionTurnRequest : CreateBuyerAgentSessionTurnRequest =  // CreateBuyerAgentSessionTurnRequest | 
 try {
-    val result : CreateBuyerAgentSessionTurnResponse = apiInstance.createBuyerAgentSessionTurn(id)
+    val result : CreateBuyerAgentSessionTurnResponse = apiInstance.createBuyerAgentSessionTurn(id, createBuyerAgentSessionTurnRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerAgentApi#createBuyerAgentSessionTurn")
@@ -181,6 +186,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createBuyerAgentSessionTurnRequest** | **CreateBuyerAgentSessionTurnRequest**|  |
 
 ### Return type
 
@@ -194,7 +200,7 @@ Configure BuyerOAuth:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="deleteBuyerAgentSession"></a>

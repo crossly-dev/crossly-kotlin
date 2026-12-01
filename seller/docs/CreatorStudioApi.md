@@ -4,6 +4,9 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createCreatorCardGame**](CreatorStudioApi.md#createCreatorCardGame) | **POST** /v1/creator/cards/games | Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+[**createCreatorCardGameCheck**](CreatorStudioApi.md#createCreatorCardGameCheck) | **POST** /v1/creator/cards/games/{id}/check | The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+[**createCreatorCardGamePublish**](CreatorStudioApi.md#createCreatorCardGamePublish) | **POST** /v1/creator/cards/games/{id}/publish | Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
 [**createCreatorCardSet**](CreatorStudioApi.md#createCreatorCardSet) | **POST** /v1/creator/cards/sets | Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
 [**createCreatorCardSetArt**](CreatorStudioApi.md#createCreatorCardSetArt) | **POST** /v1/creator/cards/sets/{id}/art/{slug} | One card&#39;s art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
 [**createCreatorCardSetCheck**](CreatorStudioApi.md#createCreatorCardSetCheck) | **POST** /v1/creator/cards/sets/{id}/check | The full check publish runs: draft issues, tcgStaticConformance and bot-vs-bot games of the set.
@@ -21,9 +24,11 @@ Method | HTTP request | Description
 [**createCreatorReviewReply**](CreatorStudioApi.md#createCreatorReviewReply) | **POST** /v1/creator/reviews/{reviewId}/reply | Reply to a buyer review of your creation (or change your reply).
 [**createCreatorReviewReport**](CreatorStudioApi.md#createCreatorReviewReport) | **POST** /v1/creator/reviews/{reviewId}/report | Report a buyer review to Crossly (abuse, spam, not a real buyer).
 [**createCreatorReviewUnhide**](CreatorStudioApi.md#createCreatorReviewUnhide) | **POST** /v1/creator/reviews/{reviewId}/unhide | Show a hidden buyer review on your page again.
+[**deleteCreatorCardGame**](CreatorStudioApi.md#deleteCreatorCardGame) | **DELETE** /v1/creator/cards/games/{id} | Delete a composed card game that was never published.
 [**deleteCreatorCardSet**](CreatorStudioApi.md#deleteCreatorCardSet) | **DELETE** /v1/creator/cards/sets/{id} | Delete a set draft that was never published.
 [**deleteCreatorItemModel**](CreatorStudioApi.md#deleteCreatorItemModel) | **DELETE** /v1/creator/items/models/{id} | Delete a draft or rejected model.
 [**deleteCreatorItemWearable**](CreatorStudioApi.md#deleteCreatorItemWearable) | **DELETE** /v1/creator/items/wearables/{id} | Delete a draft wearable.
+[**getCreatorCardGame**](CreatorStudioApi.md#getCreatorCardGame) | **GET** /v1/creator/cards/games/{id} | One composed card game with its check: issues by field and conformance problems.
 [**getCreatorCardSet**](CreatorStudioApi.md#getCreatorCardSet) | **GET** /v1/creator/cards/sets/{id} | One set draft with its check: draft issues by field and tcgStaticConformance problems.
 [**getCreatorCardSetProgress**](CreatorStudioApi.md#getCreatorCardSetProgress) | **GET** /v1/creator/cards/sets/{id}/progress | A set&#39;s three steps: live on COSM, the mint threshold toward NFTs, and the print-run cost (trading_cards estimate) against production funding banked.
 [**getCreatorCollection**](CreatorStudioApi.md#getCreatorCollection) | **GET** /v1/creator/collections/{collectionId} | One collection (a card set, a launch or a claimed contract): its six-stage road to the chain, the launch (phase timeline, proceeds, recent mints), sales by marketplace, royalty estimate, holders, its cards or creations with their earnings, holder perks set at mint, and which actions apply.
@@ -40,6 +45,7 @@ Method | HTTP request | Description
 [**getCreatorOverview**](CreatorStudioApi.md#getCreatorOverview) | **GET** /v1/creator/overview | Creator Studio overview: earnings this month and last by rail, live creations, review queue, publish lock and next steps.
 [**getCreatorTemplate**](CreatorStudioApi.md#getCreatorTemplate) | **GET** /v1/creator/templates/{format} | The template files for a format (wearable, model, decor, interactive, card_set): crossly-creation.json, creations.csv where it applies, and a README.
 [**getCreatorTemplateZip**](CreatorStudioApi.md#getCreatorTemplateZip) | **GET** /v1/creator/templates/{format}/zip | A format&#39;s template as a .zip download (the same files as GET /templates/:format, plus its empty folders).
+[**listCreatorCardGames**](CreatorStudioApi.md#listCreatorCardGames) | **GET** /v1/creator/cards/games | Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
 [**listCreatorCardSets**](CreatorStudioApi.md#listCreatorCardSets) | **GET** /v1/creator/cards/sets | Your card set drafts, each with its road from COSM to print: live on COSM, the mint threshold (collectors, packs opened, resales) and the print-run cost against what NFT sales have banked.
 [**listCreatorCreationReviews**](CreatorStudioApi.md#listCreatorCreationReviews) | **GET** /v1/creator/creations/{format}/{id}/reviews | Buyer reviews of one creation, newest first (hidden ones included).
 [**listCreatorCreations**](CreatorStudioApi.md#listCreatorCreations) | **GET** /v1/creator/creations | Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
@@ -49,14 +55,152 @@ Method | HTTP request | Description
 [**listCreatorItemWearables**](CreatorStudioApi.md#listCreatorItemWearables) | **GET** /v1/creator/items/wearables | Your wearables: drafts, in review, live or with changes requested, each with its automated checks and per-colourway designs.
 [**listCreatorItems**](CreatorStudioApi.md#listCreatorItems) | **GET** /v1/creator/items | Every creation of your shop — wearables, decor, uploaded 3D models, interactive objects, Classic games, card games (incl. unpublished designer sets), physical runs — with status, price and earnings.
 [**listCreatorReviews**](CreatorStudioApi.md#listCreatorReviews) | **GET** /v1/creator/reviews | Every creator submission (items, interactive objects, Classic games, card games) and its review decision with the reviewer note.
+[**updateCreatorCardGame**](CreatorStudioApi.md#updateCreatorCardGame) | **PUT** /v1/creator/cards/games/{id} | Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
 [**updateCreatorCardSet**](CreatorStudioApi.md#updateCreatorCardSet) | **PUT** /v1/creator/cards/sets/{id} | Save the whole draft: cards (name, type, rarity, rules text, flavour, power/draw/guard), COSM prices and supply, frame colours, print plan. Every word goes through the text filter. Art is merged: a card without &#x60;art&#x60; (or with art as read) keeps its stored art, &#x60;art: null&#x60; clears it; only the art upload sets art. Answers the check.
 [**updateCreatorCollectionPerk**](CreatorStudioApi.md#updateCreatorCollectionPerk) | **PUT** /v1/creator/collections/{collectionId}/perks | Replace a collection&#39;s holder perks: &#x60;{ perks: [...] }&#x60;, at most one of each type: percent_off { percent 1-50 }, early_access { hours 1-720 }, world_item { creationRef, name }, loyalty_tier { tierId, tierName } (one of your loyalty tiers), each with an optional note. 409 when the collection has no launch yet.
 [**updateCreatorItemWearable**](CreatorStudioApi.md#updateCreatorItemWearable) | **PATCH** /v1/creator/items/wearables/{id} | Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
 
 
+<a name="createCreatorCardGame"></a>
+# **createCreatorCardGame**
+> CreatorCardGameResponse createCreatorCardGame()
+
+Compose a card game from your card sets: a game id, its own set code, a name and the set ids; optionally the deck size (8-40), copies per card (1-4), the win condition (most points, or first to N) and the cover (a card with art, or a colour). Paid seller plans only.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = CreatorStudioApi()
+try {
+    val result : CreatorCardGameResponse = apiInstance.createCreatorCardGame()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling CreatorStudioApi#createCreatorCardGame")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling CreatorStudioApi#createCreatorCardGame")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**CreatorCardGameResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="createCreatorCardGameCheck"></a>
+# **createCreatorCardGameCheck**
+> CreatorCardGameResponse createCreatorCardGameCheck(id)
+
+The full check publish runs: issues, tcgStaticConformance and bot-vs-bot games of the composed rules.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = CreatorStudioApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : CreatorCardGameResponse = apiInstance.createCreatorCardGameCheck(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling CreatorStudioApi#createCreatorCardGameCheck")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling CreatorStudioApi#createCreatorCardGameCheck")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**CreatorCardGameResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="createCreatorCardGamePublish"></a>
+# **createCreatorCardGamePublish**
+> CreateCreatorCardGamePublishResponse createCreatorCardGamePublish(id)
+
+Publish: the composition must pass its check; its cards, the composed rules, art and cover are packaged and submitted as a new immutable version for review, through the same intake as every card game.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = CreatorStudioApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : CreateCreatorCardGamePublishResponse = apiInstance.createCreatorCardGamePublish(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling CreatorStudioApi#createCreatorCardGamePublish")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling CreatorStudioApi#createCreatorCardGamePublish")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**CreateCreatorCardGamePublishResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="createCreatorCardSet"></a>
 # **createCreatorCardSet**
-> CreatorCardSetResponse createCreatorCardSet()
+> CreatorCardSetResponse createCreatorCardSet(createCreatorCardSetRequest)
 
 Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. Answers a starter draft that already passes conformance. Paid seller plans only.
 
@@ -67,8 +211,9 @@ Start a card set: a game id (3-24 of a-z, 0-9, -), a set code (MG1) and a name. 
 //import net.crossly.models.*
 
 val apiInstance = CreatorStudioApi()
+val createCreatorCardSetRequest : CreateCreatorCardSetRequest =  // CreateCreatorCardSetRequest | 
 try {
-    val result : CreatorCardSetResponse = apiInstance.createCreatorCardSet()
+    val result : CreatorCardSetResponse = apiInstance.createCreatorCardSet(createCreatorCardSetRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorCardSet")
@@ -80,7 +225,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorCardSetRequest** | **CreateCreatorCardSetRequest**|  | [optional]
 
 ### Return type
 
@@ -94,12 +242,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCreatorCardSetArt"></a>
 # **createCreatorCardSetArt**
-> CreatorCardSetResponse createCreatorCardSetArt(id, slug)
+> CreatorCardSetResponse createCreatorCardSetArt(id, slug, createCreatorCardSetArtRequest)
 
 One card&#39;s art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored until the version is approved.
 
@@ -112,8 +260,9 @@ One card&#39;s art: a PNG (base64, at most 1 MB and 2048 px), scanned and stored
 val apiInstance = CreatorStudioApi()
 val id : kotlin.String = id_example // kotlin.String | 
 val slug : kotlin.String = slug_example // kotlin.String | 
+val createCreatorCardSetArtRequest : CreateCreatorCardSetArtRequest =  // CreateCreatorCardSetArtRequest | 
 try {
-    val result : CreatorCardSetResponse = apiInstance.createCreatorCardSetArt(id, slug)
+    val result : CreatorCardSetResponse = apiInstance.createCreatorCardSetArt(id, slug, createCreatorCardSetArtRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorCardSetArt")
@@ -130,6 +279,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
  **slug** | **kotlin.String**|  |
+ **createCreatorCardSetArtRequest** | **CreateCreatorCardSetArtRequest**|  | [optional]
 
 ### Return type
 
@@ -143,7 +293,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCreatorCardSetCheck"></a>
@@ -242,7 +392,7 @@ Configure PersonalAccessToken:
 
 <a name="createCreatorCreationSubmit"></a>
 # **createCreatorCreationSubmit**
-> CreateCreatorCreationSubmitResponse createCreatorCreationSubmit(format, id)
+> CreateCreatorCreationSubmitResponse createCreatorCreationSubmit(format, id, createCreatorCreationSubmitRequest)
 
 Send one creation to review through its format&#39;s own submit (wearable, model, decor, interactive, card: its whole set). Games are published from world-kit.
 
@@ -255,8 +405,9 @@ Send one creation to review through its format&#39;s own submit (wearable, model
 val apiInstance = CreatorStudioApi()
 val format : kotlin.String = format_example // kotlin.String | 
 val id : kotlin.String = id_example // kotlin.String | 
+val createCreatorCreationSubmitRequest : CreateCreatorCreationSubmitRequest =  // CreateCreatorCreationSubmitRequest | 
 try {
-    val result : CreateCreatorCreationSubmitResponse = apiInstance.createCreatorCreationSubmit(format, id)
+    val result : CreateCreatorCreationSubmitResponse = apiInstance.createCreatorCreationSubmit(format, id, createCreatorCreationSubmitRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorCreationSubmit")
@@ -273,6 +424,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **format** | **kotlin.String**|  |
  **id** | **kotlin.String**|  |
+ **createCreatorCreationSubmitRequest** | **CreateCreatorCreationSubmitRequest**|  | [optional]
 
 ### Return type
 
@@ -286,12 +438,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCreatorImport"></a>
 # **createCreatorImport**
-> GetCreatorImportResponse createCreatorImport()
+> GetCreatorImportResponse createCreatorImport(createCreatorImportRequest)
 
 Validate a filled-in template (manifest text, CSV text, every path in the upload): issues with file, line and column, and a preview. Creates nothing.
 
@@ -302,8 +454,9 @@ Validate a filled-in template (manifest text, CSV text, every path in the upload
 //import net.crossly.models.*
 
 val apiInstance = CreatorStudioApi()
+val createCreatorImportRequest : CreateCreatorImportRequest =  // CreateCreatorImportRequest | 
 try {
-    val result : GetCreatorImportResponse = apiInstance.createCreatorImport()
+    val result : GetCreatorImportResponse = apiInstance.createCreatorImport(createCreatorImportRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorImport")
@@ -315,7 +468,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorImportRequest** | **CreateCreatorImportRequest**|  | [optional]
 
 ### Return type
 
@@ -329,7 +485,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCreatorImportCommit"></a>
@@ -381,7 +537,7 @@ Configure PersonalAccessToken:
 
 <a name="createCreatorItemModel"></a>
 # **createCreatorItemModel**
-> CreatorItemModelResponse createCreatorItemModel()
+> CreatorItemModelResponse createCreatorItemModel(createCreatorItemModelRequest)
 
 Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until approved). An over-budget model is refused with every failing number.
 
@@ -392,8 +548,9 @@ Upload a .glb (base64, 4 MB): validated, measured and stored (quarantined until 
 //import net.crossly.models.*
 
 val apiInstance = CreatorStudioApi()
+val createCreatorItemModelRequest : CreateCreatorItemModelRequest =  // CreateCreatorItemModelRequest | 
 try {
-    val result : CreatorItemModelResponse = apiInstance.createCreatorItemModel()
+    val result : CreatorItemModelResponse = apiInstance.createCreatorItemModel(createCreatorItemModelRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorItemModel")
@@ -405,7 +562,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemModelRequest** | **CreateCreatorItemModelRequest**|  | [optional]
 
 ### Return type
 
@@ -419,12 +579,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCreatorItemModelCheck"></a>
 # **createCreatorItemModelCheck**
-> CreateCreatorItemModelCheckResponse createCreatorItemModelCheck()
+> CreateCreatorItemModelCheckResponse createCreatorItemModelCheck(createCreatorItemModelCheckRequest)
 
 The budget report for a .glb (base64), storing nothing: every limit (triangles, draw calls, texture edge per phone/desktop; size, nodes, meshes, images, animations; bones for wearables) with pass/fail, problems and LOD suggestions.
 
@@ -435,8 +595,9 @@ The budget report for a .glb (base64), storing nothing: every limit (triangles, 
 //import net.crossly.models.*
 
 val apiInstance = CreatorStudioApi()
+val createCreatorItemModelCheckRequest : CreateCreatorItemModelCheckRequest =  // CreateCreatorItemModelCheckRequest | 
 try {
-    val result : CreateCreatorItemModelCheckResponse = apiInstance.createCreatorItemModelCheck()
+    val result : CreateCreatorItemModelCheckResponse = apiInstance.createCreatorItemModelCheck(createCreatorItemModelCheckRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorItemModelCheck")
@@ -448,7 +609,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemModelCheckRequest** | **CreateCreatorItemModelCheckRequest**|  | [optional]
 
 ### Return type
 
@@ -462,7 +626,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCreatorItemModelSubmit"></a>
@@ -514,7 +678,7 @@ Configure PersonalAccessToken:
 
 <a name="createCreatorItemPreview"></a>
 # **createCreatorItemPreview**
-> CreateCreatorItemPreviewResponse createCreatorItemPreview()
+> CreateCreatorItemPreviewResponse createCreatorItemPreview(createCreatorCardSetArtRequest)
 
 Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and stored on the Crossly CDN; answers its https URL.
 
@@ -525,8 +689,9 @@ Upload a preview PNG (base64, at most 1 MB and 2048 px): parsed, scanned and sto
 //import net.crossly.models.*
 
 val apiInstance = CreatorStudioApi()
+val createCreatorCardSetArtRequest : CreateCreatorCardSetArtRequest =  // CreateCreatorCardSetArtRequest | 
 try {
-    val result : CreateCreatorItemPreviewResponse = apiInstance.createCreatorItemPreview()
+    val result : CreateCreatorItemPreviewResponse = apiInstance.createCreatorItemPreview(createCreatorCardSetArtRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorItemPreview")
@@ -538,7 +703,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorCardSetArtRequest** | **CreateCreatorCardSetArtRequest**|  | [optional]
 
 ### Return type
 
@@ -552,12 +720,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCreatorItemWearable"></a>
 # **createCreatorItemWearable**
-> CreatorItemWearableResponse createCreatorItemWearable()
+> CreatorItemWearableResponse createCreatorItemWearable(createCreatorItemWearableRequest)
 
 Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), a COSM price and optional edition size. Text is filtered; answers the automated checks. Paid seller plans only.
 
@@ -568,8 +736,9 @@ Start a wearable from a template: slug, name, colourways (panel -&gt; #rrggbb), 
 //import net.crossly.models.*
 
 val apiInstance = CreatorStudioApi()
+val createCreatorItemWearableRequest : CreateCreatorItemWearableRequest =  // CreateCreatorItemWearableRequest | 
 try {
-    val result : CreatorItemWearableResponse = apiInstance.createCreatorItemWearable()
+    val result : CreatorItemWearableResponse = apiInstance.createCreatorItemWearable(createCreatorItemWearableRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorItemWearable")
@@ -581,7 +750,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createCreatorItemWearableRequest** | **CreateCreatorItemWearableRequest**|  | [optional]
 
 ### Return type
 
@@ -595,12 +767,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCreatorItemWearableSubmit"></a>
 # **createCreatorItemWearableSubmit**
-> CreatorItemWearableResponse createCreatorItemWearableSubmit(id)
+> CreatorItemWearableResponse createCreatorItemWearableSubmit(id, createCreatorItemWearableSubmitRequest)
 
 Submit a wearable whose checks pass: each colourway becomes a COSM design (inactive) filed for review. Needs an https preview image (POST /v1/creator/items/previews).
 
@@ -612,8 +784,9 @@ Submit a wearable whose checks pass: each colourway becomes a COSM design (inact
 
 val apiInstance = CreatorStudioApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createCreatorItemWearableSubmitRequest : CreateCreatorItemWearableSubmitRequest =  // CreateCreatorItemWearableSubmitRequest | 
 try {
-    val result : CreatorItemWearableResponse = apiInstance.createCreatorItemWearableSubmit(id)
+    val result : CreatorItemWearableResponse = apiInstance.createCreatorItemWearableSubmit(id, createCreatorItemWearableSubmitRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorItemWearableSubmit")
@@ -629,6 +802,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createCreatorItemWearableSubmitRequest** | **CreateCreatorItemWearableSubmitRequest**|  | [optional]
 
 ### Return type
 
@@ -642,12 +816,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCreatorReviewHide"></a>
 # **createCreatorReviewHide**
-> CreatorReviewResponse createCreatorReviewHide(reviewId)
+> CreatorReviewResponse createCreatorReviewHide(reviewId, reasonRequest2)
 
 Hide a buyer review from your public page (it is kept, and its rating still counts).
 
@@ -659,8 +833,9 @@ Hide a buyer review from your public page (it is kept, and its rating still coun
 
 val apiInstance = CreatorStudioApi()
 val reviewId : kotlin.String = reviewId_example // kotlin.String | 
+val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
 try {
-    val result : CreatorReviewResponse = apiInstance.createCreatorReviewHide(reviewId)
+    val result : CreatorReviewResponse = apiInstance.createCreatorReviewHide(reviewId, reasonRequest2)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorReviewHide")
@@ -676,6 +851,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **kotlin.String**|  |
+ **reasonRequest2** | **ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -689,12 +865,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCreatorReviewReply"></a>
 # **createCreatorReviewReply**
-> CreatorReviewResponse createCreatorReviewReply(reviewId)
+> CreatorReviewResponse createCreatorReviewReply(reviewId, createCreatorReviewReplyRequest)
 
 Reply to a buyer review of your creation (or change your reply).
 
@@ -706,8 +882,9 @@ Reply to a buyer review of your creation (or change your reply).
 
 val apiInstance = CreatorStudioApi()
 val reviewId : kotlin.String = reviewId_example // kotlin.String | 
+val createCreatorReviewReplyRequest : CreateCreatorReviewReplyRequest =  // CreateCreatorReviewReplyRequest | 
 try {
-    val result : CreatorReviewResponse = apiInstance.createCreatorReviewReply(reviewId)
+    val result : CreatorReviewResponse = apiInstance.createCreatorReviewReply(reviewId, createCreatorReviewReplyRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorReviewReply")
@@ -723,6 +900,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **kotlin.String**|  |
+ **createCreatorReviewReplyRequest** | **CreateCreatorReviewReplyRequest**|  | [optional]
 
 ### Return type
 
@@ -736,12 +914,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCreatorReviewReport"></a>
 # **createCreatorReviewReport**
-> CreatorReviewResponse createCreatorReviewReport(reviewId)
+> CreatorReviewResponse createCreatorReviewReport(reviewId, reasonRequest)
 
 Report a buyer review to Crossly (abuse, spam, not a real buyer).
 
@@ -753,8 +931,9 @@ Report a buyer review to Crossly (abuse, spam, not a real buyer).
 
 val apiInstance = CreatorStudioApi()
 val reviewId : kotlin.String = reviewId_example // kotlin.String | 
+val reasonRequest : ReasonRequest =  // ReasonRequest | 
 try {
-    val result : CreatorReviewResponse = apiInstance.createCreatorReviewReport(reviewId)
+    val result : CreatorReviewResponse = apiInstance.createCreatorReviewReport(reviewId, reasonRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorReviewReport")
@@ -770,6 +949,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **kotlin.String**|  |
+ **reasonRequest** | **ReasonRequest**|  | [optional]
 
 ### Return type
 
@@ -783,7 +963,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createCreatorReviewUnhide"></a>
@@ -821,6 +1001,52 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreatorReviewResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="deleteCreatorCardGame"></a>
+# **deleteCreatorCardGame**
+> deleteCreatorCardGame(id)
+
+Delete a composed card game that was never published.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = CreatorStudioApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    apiInstance.deleteCreatorCardGame(id)
+} catch (e: ClientException) {
+    println("4xx response calling CreatorStudioApi#deleteCreatorCardGame")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling CreatorStudioApi#deleteCreatorCardGame")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+null (empty response body)
 
 ### Authorization
 
@@ -959,6 +1185,53 @@ Name | Type | Description  | Notes
 ### Return type
 
 null (empty response body)
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getCreatorCardGame"></a>
+# **getCreatorCardGame**
+> CreatorCardGameResponse getCreatorCardGame(id)
+
+One composed card game with its check: issues by field and conformance problems.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = CreatorStudioApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : CreatorCardGameResponse = apiInstance.getCreatorCardGame(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling CreatorStudioApi#getCreatorCardGame")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling CreatorStudioApi#getCreatorCardGame")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**CreatorCardGameResponse**
 
 ### Authorization
 
@@ -1725,6 +1998,49 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="listCreatorCardGames"></a>
+# **listCreatorCardGames**
+> ListCreatorCardGamesResponse listCreatorCardGames()
+
+Your card games composed from several card sets: the sets, deck size, copies per card, win condition and cover, each with its check.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = CreatorStudioApi()
+try {
+    val result : ListCreatorCardGamesResponse = apiInstance.listCreatorCardGames()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling CreatorStudioApi#listCreatorCardGames")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling CreatorStudioApi#listCreatorCardGames")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListCreatorCardGamesResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="listCreatorCardSets"></a>
 # **listCreatorCardSets**
 > ListCreatorCardSetsResponse listCreatorCardSets()
@@ -1770,7 +2086,7 @@ Configure PersonalAccessToken:
 
 <a name="listCreatorCreationReviews"></a>
 # **listCreatorCreationReviews**
-> ListCreatorCreationReviewsResponse listCreatorCreationReviews(format, id)
+> ListCreatorCreationReviewsResponse listCreatorCreationReviews(format, id, cursor, limit)
 
 Buyer reviews of one creation, newest first (hidden ones included).
 
@@ -1783,8 +2099,10 @@ Buyer reviews of one creation, newest first (hidden ones included).
 val apiInstance = CreatorStudioApi()
 val format : kotlin.String = format_example // kotlin.String | 
 val id : kotlin.String = id_example // kotlin.String | 
+val cursor : kotlin.String = cursor_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListCreatorCreationReviewsResponse = apiInstance.listCreatorCreationReviews(format, id)
+    val result : ListCreatorCreationReviewsResponse = apiInstance.listCreatorCreationReviews(format, id, cursor, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#listCreatorCreationReviews")
@@ -1801,6 +2119,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **format** | **kotlin.String**|  |
  **id** | **kotlin.String**|  |
+ **cursor** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -1819,7 +2139,7 @@ Configure PersonalAccessToken:
 
 <a name="listCreatorCreations"></a>
 # **listCreatorCreations**
-> ListCreatorCreationsResponse listCreatorCreations()
+> ListCreatorCreationsResponse listCreatorCreations(kind, format, status, collection, q)
 
 Every creation of your shop in one list: wearables, 3D objects, decor, interactive objects, each card of your card sets, Classic games and card games, with status, collection, rating, earnings and mint status.
 
@@ -1830,8 +2150,13 @@ Every creation of your shop in one list: wearables, 3D objects, decor, interacti
 //import net.crossly.models.*
 
 val apiInstance = CreatorStudioApi()
+val kind : kotlin.String = kind_example // kotlin.String | 
+val format : kotlin.String = format_example // kotlin.String | 
+val status : kotlin.String = status_example // kotlin.String | 
+val collection : kotlin.String = collection_example // kotlin.String | 
+val q : kotlin.String = q_example // kotlin.String | 
 try {
-    val result : ListCreatorCreationsResponse = apiInstance.listCreatorCreations()
+    val result : ListCreatorCreationsResponse = apiInstance.listCreatorCreations(kind, format, status, collection, q)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#listCreatorCreations")
@@ -1843,7 +2168,14 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **kotlin.String**|  | [optional] [enum: item, decor, interactive, card, game]
+ **format** | **kotlin.String**|  | [optional] [enum: wearable, model, decor, interactive, card, classic_game, card_game]
+ **status** | **kotlin.String**|  | [optional] [enum: draft, live, paused, in_review, changes_requested, rejected, retired]
+ **collection** | **kotlin.String**|  | [optional]
+ **q** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -2149,13 +2481,60 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **kind** | **kotlin.String**|  | [optional] [enum: item, interactive, classic_game, card_game, model, toolbox]
+ **kind** | **kotlin.String**|  | [optional] [enum: item, interactive, classic_game, card_game, model, toolbox, notification, game_media]
  **state** | **kotlin.String**|  | [optional] [enum: in_review, approved, rejected, withdrawn, superseded]
  **limit** | **kotlin.Int**|  | [optional]
 
 ### Return type
 
 **ListCreatorReviewsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="updateCreatorCardGame"></a>
+# **updateCreatorCardGame**
+> CreatorCardGameResponse updateCreatorCardGame(id)
+
+Save the whole composition: name, description, setTitle, the set ids, deck size, copies per card, win condition and cover. Every word goes through the text filter. Answers the check.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = CreatorStudioApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : CreatorCardGameResponse = apiInstance.updateCreatorCardGame(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling CreatorStudioApi#updateCreatorCardGame")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling CreatorStudioApi#updateCreatorCardGame")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**CreatorCardGameResponse**
 
 ### Authorization
 
@@ -2264,7 +2643,7 @@ Configure PersonalAccessToken:
 
 <a name="updateCreatorItemWearable"></a>
 # **updateCreatorItemWearable**
-> CreatorItemWearableResponse updateCreatorItemWearable(id)
+> CreatorItemWearableResponse updateCreatorItemWearable(id, updateCreatorItemWearableRequest)
 
 Edit a draft wearable (name, description, colourways, price, edition). Submitted wearables are frozen.
 
@@ -2276,8 +2655,9 @@ Edit a draft wearable (name, description, colourways, price, edition). Submitted
 
 val apiInstance = CreatorStudioApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateCreatorItemWearableRequest : UpdateCreatorItemWearableRequest =  // UpdateCreatorItemWearableRequest | 
 try {
-    val result : CreatorItemWearableResponse = apiInstance.updateCreatorItemWearable(id)
+    val result : CreatorItemWearableResponse = apiInstance.updateCreatorItemWearable(id, updateCreatorItemWearableRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#updateCreatorItemWearable")
@@ -2293,6 +2673,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateCreatorItemWearableRequest** | **UpdateCreatorItemWearableRequest**|  | [optional]
 
 ### Return type
 
@@ -2306,6 +2687,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

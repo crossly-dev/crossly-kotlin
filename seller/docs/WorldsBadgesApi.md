@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 <a name="createWorldExperienceBadge"></a>
 # **createWorldExperienceBadge**
-> CreateWorldExperienceBadgeResponse createWorldExperienceBadge(experienceId)
+> CreateWorldExperienceBadgeResponse createWorldExperienceBadge(experienceId, createWorldExperienceBadgeRequest)
 
 Add a badge (at most 100 per game). name 1-50 characters, description up to 1000, iconSha256 &#x3D; the sha256 a png upload answered (POST /v1/world/interactive/assets, kind png); a new icon is shown once a person approved it.
 
@@ -27,8 +27,9 @@ Add a badge (at most 100 per game). name 1-50 characters, description up to 1000
 
 val apiInstance = WorldsBadgesApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
+val createWorldExperienceBadgeRequest : CreateWorldExperienceBadgeRequest =  // CreateWorldExperienceBadgeRequest | 
 try {
-    val result : CreateWorldExperienceBadgeResponse = apiInstance.createWorldExperienceBadge(experienceId)
+    val result : CreateWorldExperienceBadgeResponse = apiInstance.createWorldExperienceBadge(experienceId, createWorldExperienceBadgeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsBadgesApi#createWorldExperienceBadge")
@@ -44,6 +45,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
+ **createWorldExperienceBadgeRequest** | **CreateWorldExperienceBadgeRequest**|  | [optional]
 
 ### Return type
 
@@ -57,7 +59,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="getWorldBadgeMine"></a>
@@ -246,7 +248,7 @@ Configure PersonalAccessToken:
 
 <a name="updateWorldBadgeProfile"></a>
 # **updateWorldBadgeProfile**
-> UpdateWorldBadgeProfileResponse updateWorldBadgeProfile()
+> UpdateWorldBadgeProfileResponse updateWorldBadgeProfile(updateWorldBadgeProfileRequest)
 
 Show (or hide) the game badges you hold on your person page. Off by default.
 
@@ -257,8 +259,9 @@ Show (or hide) the game badges you hold on your person page. Off by default.
 //import net.crossly.models.*
 
 val apiInstance = WorldsBadgesApi()
+val updateWorldBadgeProfileRequest : UpdateWorldBadgeProfileRequest =  // UpdateWorldBadgeProfileRequest | 
 try {
-    val result : UpdateWorldBadgeProfileResponse = apiInstance.updateWorldBadgeProfile()
+    val result : UpdateWorldBadgeProfileResponse = apiInstance.updateWorldBadgeProfile(updateWorldBadgeProfileRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsBadgesApi#updateWorldBadgeProfile")
@@ -270,7 +273,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateWorldBadgeProfileRequest** | **UpdateWorldBadgeProfileRequest**|  | [optional]
 
 ### Return type
 
@@ -284,12 +290,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateWorldExperienceBadge"></a>
 # **updateWorldExperienceBadge**
-> CreateWorldExperienceBadgeResponse updateWorldExperienceBadge(experienceId, badgeId)
+> CreateWorldExperienceBadgeResponse updateWorldExperienceBadge(experienceId, badgeId, updateWorldExperienceBadgeRequest)
 
 Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
 
@@ -302,8 +308,9 @@ Edit a badge: name, description, icon (null removes it), enabled. Badges are nev
 val apiInstance = WorldsBadgesApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val badgeId : kotlin.String = badgeId_example // kotlin.String | 
+val updateWorldExperienceBadgeRequest : UpdateWorldExperienceBadgeRequest =  // UpdateWorldExperienceBadgeRequest | 
 try {
-    val result : CreateWorldExperienceBadgeResponse = apiInstance.updateWorldExperienceBadge(experienceId, badgeId)
+    val result : CreateWorldExperienceBadgeResponse = apiInstance.updateWorldExperienceBadge(experienceId, badgeId, updateWorldExperienceBadgeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsBadgesApi#updateWorldExperienceBadge")
@@ -320,6 +327,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **badgeId** | **kotlin.String**|  |
+ **updateWorldExperienceBadgeRequest** | **UpdateWorldExperienceBadgeRequest**|  | [optional]
 
 ### Return type
 
@@ -333,6 +341,6 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

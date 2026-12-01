@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -52,6 +52,7 @@ import com.squareup.moshi.Json
  * @param marginRate 
  * @param daysToSell 
  * @param lastActivityAt 
+ * @param sellProbability P(sells in the next 30 days), 0..1 (api-engage analytics/predictive/sell-probability.ts): null when the row has nothing left to sell (sold, ended) or is not live anywhere.
  */
 
 data class GetAnalyticPerformanceResponseDataRows (
@@ -132,7 +133,11 @@ data class GetAnalyticPerformanceResponseDataRows (
     val daysToSell: java.math.BigDecimal? = null,
 
     @Json(name = "lastActivityAt")
-    val lastActivityAt: kotlin.String? = null
+    val lastActivityAt: kotlin.String? = null,
+
+    /* P(sells in the next 30 days), 0..1 (api-engage analytics/predictive/sell-probability.ts): null when the row has nothing left to sell (sold, ended) or is not live anywhere. */
+    @Json(name = "sellProbability")
+    val sellProbability: java.math.BigDecimal? = null
 
 )
 

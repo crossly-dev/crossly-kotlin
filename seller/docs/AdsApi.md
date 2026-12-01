@@ -10,15 +10,21 @@ Method | HTTP request | Description
 [**createListingAdCampaign**](AdsApi.md#createListingAdCampaign) | **POST** /v1/listing-ads/{platform}/campaigns | Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
 [**createListingAdCampaignListing**](AdsApi.md#createListingAdCampaignListing) | **POST** /v1/listing-ads/{platform}/campaigns/{campaignId}/listings | Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
 [**createListingAdCampaignListingRemove**](AdsApi.md#createListingAdCampaignListingRemove) | **POST** /v1/listing-ads/{platform}/campaigns/{campaignId}/listings/remove | Stop promoting listings in a marketplace campaign. One result per listing.
+[**createMarketplaceAdCampaignEnrol**](AdsApi.md#createMarketplaceAdCampaignEnrol) | **POST** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/enrol | Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+[**createMarketplaceAdRule**](AdsApi.md#createMarketplaceAdRule) | **POST** /v1/marketplace-ads/rules | Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+[**createMarketplaceAdRuleRun**](AdsApi.md#createMarketplaceAdRuleRun) | **POST** /v1/marketplace-ads/rules/{id}/run | Run an auto-enrol rule now. dryRun&#x3D;true returns the plan (create / remove / skip with the reason) and changes nothing.
 [**createSponsoredAdBillingTopupLink**](AdsApi.md#createSponsoredAdBillingTopupLink) | **POST** /v1/sponsored-ads/billing/topup-link | A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
 [**createSponsoredAdBoostRemove**](AdsApi.md#createSponsoredAdBoostRemove) | **POST** /v1/sponsored-ads/boosts/remove | Stop boosting listings in bulk.
 [**createSponsoredAdCampaign**](AdsApi.md#createSponsoredAdCampaign) | **POST** /v1/sponsored-ads/campaigns | Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \&quot;auto\&quot;), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \&quot;wholesale_catalog\&quot; + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
 [**createSponsoredAdCampaignDuplicate**](AdsApi.md#createSponsoredAdCampaignDuplicate) | **POST** /v1/sponsored-ads/campaigns/{id}/duplicate | Copy a campaign (settings, listings, keywords) as a new draft.
 [**createSponsoredAdCampaignStatus**](AdsApi.md#createSponsoredAdCampaignStatus) | **POST** /v1/sponsored-ads/campaigns/{id}/status | Set a campaign active (launch/resume), paused, or ended (final). Resuming with no ad funds to pay for clicks leaves it out_of_budget until you top up.
+[**deleteMarketplaceAdRule**](AdsApi.md#deleteMarketplaceAdRule) | **DELETE** /v1/marketplace-ads/rules/{id} | Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
 [**getAdOffsite**](AdsApi.md#getAdOffsite) | **GET** /v1/ads/offsite | Your offsite-ads opt-in and its terms.
 [**getAdOffsiteEligibility**](AdsApi.md#getAdOffsiteEligibility) | **GET** /v1/ads/offsite/eligibility | Whether an item can run offsite, and why not.
 [**getAdOffsiteReport**](AdsApi.md#getAdOffsiteReport) | **GET** /v1/ads/offsite/report | What your offsite budget bought — including the misses.
 [**getListingAdListing**](AdsApi.md#getListingAdListing) | **GET** /v1/listing-ads/listings/{listingId} | Every promotion of one listing: its Crossly campaigns and Boost, and each marketplace ad with status, campaign, rate and last sync.
+[**getMarketplaceAdCampaign**](AdsApi.md#getMarketplaceAdCampaign) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId} | One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+[**getMarketplaceAdRule**](AdsApi.md#getMarketplaceAdRule) | **GET** /v1/marketplace-ads/rules/{id} | One auto-enrol rule.
 [**getSponsoredAdBilling**](AdsApi.md#getSponsoredAdBilling) | **GET** /v1/sponsored-ads/billing | What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
 [**getSponsoredAdBillingStatement**](AdsApi.md#getSponsoredAdBillingStatement) | **GET** /v1/sponsored-ads/billing/statements/{month} | One month&#39;s ads statement: opening and closing ad balance, top-ups, click spend by campaign, how clicks were paid, credits, refunds and Boost fees.
 [**getSponsoredAdBillingStatementPdf**](AdsApi.md#getSponsoredAdBillingStatementPdf) | **GET** /v1/sponsored-ads/billing/statements/{month}/pdf | One month&#39;s ads statement as a PDF.
@@ -29,6 +35,10 @@ Method | HTTP request | Description
 [**getSponsoredAdSetting**](AdsApi.md#getSponsoredAdSetting) | **GET** /v1/sponsored-ads/settings | Ads quick settings: adsPaused, accountDailyCapCents and spentTodayCents, defaultBidStrategy, autoTopup.
 [**listListingAdCampaigns**](AdsApi.md#listListingAdCampaigns) | **GET** /v1/listing-ads/{platform}/campaigns | Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
 [**listListingAdPlatforms**](AdsApi.md#listListingAdPlatforms) | **GET** /v1/listing-ads/platforms | The ads registry: each marketplace that sells promotion, its programs (kind, scope, campaign and listing fields), which verbs are wired / need a capture / are unsupported, and whether you are connected there.
+[**listMarketplaceAdCampaignCandidates**](AdsApi.md#listMarketplaceAdCampaignCandidates) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/candidates | Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+[**listMarketplaceAdCampaignListings**](AdsApi.md#listMarketplaceAdCampaignListings) | **GET** /v1/marketplace-ads/{platform}/campaigns/{campaignId}/listings | A marketplace campaign&#39;s enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+[**listMarketplaceAdRules**](AdsApi.md#listMarketplaceAdRules) | **GET** /v1/marketplace-ads/rules | The store&#39;s auto-enrol rules for marketplace campaigns, with each one&#39;s last run.
+[**listMarketplaceAds**](AdsApi.md#listMarketplaceAds) | **GET** /v1/marketplace-ads | Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over &#x60;days&#x60;. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
 [**listSponsoredAdBillingHistory**](AdsApi.md#listSponsoredAdBillingHistory) | **GET** /v1/sponsored-ads/billing/history | Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
 [**listSponsoredAdBillingStatements**](AdsApi.md#listSponsoredAdBillingStatements) | **GET** /v1/sponsored-ads/billing/statements | Months (YYYY-MM) with any ad billing activity, newest first.
 [**listSponsoredAdBoosts**](AdsApi.md#listSponsoredAdBoosts) | **GET** /v1/sponsored-ads/boosts | Boosted (pay-on-sale) listings: the rate, sales and fees taken so far. A boost lifts organic ranking by up to 10% and costs its rate only when the listing sells on Crossly.
@@ -37,6 +47,7 @@ Method | HTTP request | Description
 [**updateAdOffsite**](AdsApi.md#updateAdOffsite) | **PUT** /v1/ads/offsite | Turn offsite ads on or off. Yours alone to set.
 [**updateListingAdCampaign**](AdsApi.md#updateListingAdCampaign) | **PATCH** /v1/listing-ads/{platform}/campaigns/{campaignId} | Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
 [**updateListingAdListingRate**](AdsApi.md#updateListingAdListingRate) | **PUT** /v1/listing-ads/{platform}/listings/{platformListingId}/rate | Change one promoted listing&#39;s ad rate (percent of the sale) in the campaign it is in.
+[**updateMarketplaceAdRule**](AdsApi.md#updateMarketplaceAdRule) | **PATCH** /v1/marketplace-ads/rules/{id} | Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
 [**updateSponsoredAdBillingAutoTopup**](AdsApi.md#updateSponsoredAdBillingAutoTopup) | **PUT** /v1/sponsored-ads/billing/auto-topup | Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
 [**updateSponsoredAdBoost**](AdsApi.md#updateSponsoredAdBoost) | **PUT** /v1/sponsored-ads/boosts | Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
 [**updateSponsoredAdCampaign**](AdsApi.md#updateSponsoredAdCampaign) | **PATCH** /v1/sponsored-ads/campaigns/{id} | Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
@@ -45,7 +56,7 @@ Method | HTTP request | Description
 
 <a name="createAdOffsiteCampaign"></a>
 # **createAdOffsiteCampaign**
-> CreateAdOffsiteCampaignResponse createAdOffsiteCampaign()
+> CreateAdOffsiteCampaignResponse createAdOffsiteCampaign(createAdOffsiteCampaignRequest)
 
 Launch an offsite campaign for an item.
 
@@ -58,8 +69,9 @@ Creative is built from the structured fields you pass — title, condition as yo
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val createAdOffsiteCampaignRequest : CreateAdOffsiteCampaignRequest =  // CreateAdOffsiteCampaignRequest | 
 try {
-    val result : CreateAdOffsiteCampaignResponse = apiInstance.createAdOffsiteCampaign()
+    val result : CreateAdOffsiteCampaignResponse = apiInstance.createAdOffsiteCampaign(createAdOffsiteCampaignRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#createAdOffsiteCampaign")
@@ -71,7 +83,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAdOffsiteCampaignRequest** | **CreateAdOffsiteCampaignRequest**|  |
 
 ### Return type
 
@@ -85,7 +100,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createAdOffsiteResume"></a>
@@ -135,7 +150,7 @@ Configure PersonalAccessToken:
 
 <a name="createListingAdBulkAdd"></a>
 # **createListingAdBulkAdd**
-> CreateListingAdBulkAddResponse createListingAdBulkAdd()
+> CreateListingAdBulkAddResponse createListingAdBulkAdd(createListingAdBulkAddRequest)
 
 Add listings to a campaign by master listing id: each listing&#39;s live row on &#x60;platform&#x60; joins campaignId (a Crossly campaign uuid, or the marketplace&#39;s campaign id). A listing not live there is its own failed result.
 
@@ -146,8 +161,9 @@ Add listings to a campaign by master listing id: each listing&#39;s live row on 
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val createListingAdBulkAddRequest : CreateListingAdBulkAddRequest =  // CreateListingAdBulkAddRequest | 
 try {
-    val result : CreateListingAdBulkAddResponse = apiInstance.createListingAdBulkAdd()
+    val result : CreateListingAdBulkAddResponse = apiInstance.createListingAdBulkAdd(createListingAdBulkAddRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#createListingAdBulkAdd")
@@ -159,7 +175,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createListingAdBulkAddRequest** | **CreateListingAdBulkAddRequest**|  |
 
 ### Return type
 
@@ -173,12 +192,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createListingAdCampaign"></a>
 # **createListingAdCampaign**
-> CreateListingAdCampaignResponse createListingAdCampaign(platform)
+> CreateListingAdCampaignResponse createListingAdCampaign(platform, createListingAdCampaignRequest)
 
 Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay General, a % of the sale; cpc_campaign &#x3D; eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
 
@@ -190,8 +209,9 @@ Create a campaign on the marketplace: program (promoted_listing_rate &#x3D; eBay
 
 val apiInstance = AdsApi()
 val platform : kotlin.String = platform_example // kotlin.String | 
+val createListingAdCampaignRequest : CreateListingAdCampaignRequest =  // CreateListingAdCampaignRequest | 
 try {
-    val result : CreateListingAdCampaignResponse = apiInstance.createListingAdCampaign(platform)
+    val result : CreateListingAdCampaignResponse = apiInstance.createListingAdCampaign(platform, createListingAdCampaignRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#createListingAdCampaign")
@@ -207,6 +227,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **kotlin.String**|  |
+ **createListingAdCampaignRequest** | **CreateListingAdCampaignRequest**|  |
 
 ### Return type
 
@@ -220,12 +241,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createListingAdCampaignListing"></a>
 # **createListingAdCampaignListing**
-> CreateListingAdCampaignListingResponse createListingAdCampaignListing(platform, campaignId)
+> CreateListingAdCampaignListingResponse createListingAdCampaignListing(platform, campaignId, createListingAdCampaignListingRequest)
 
 Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
 
@@ -238,8 +259,9 @@ Promote listings in a marketplace campaign. platformListingIds are Crossly platf
 val apiInstance = AdsApi()
 val platform : kotlin.String = platform_example // kotlin.String | 
 val campaignId : kotlin.String = campaignId_example // kotlin.String | 
+val createListingAdCampaignListingRequest : CreateListingAdCampaignListingRequest =  // CreateListingAdCampaignListingRequest | 
 try {
-    val result : CreateListingAdCampaignListingResponse = apiInstance.createListingAdCampaignListing(platform, campaignId)
+    val result : CreateListingAdCampaignListingResponse = apiInstance.createListingAdCampaignListing(platform, campaignId, createListingAdCampaignListingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#createListingAdCampaignListing")
@@ -256,6 +278,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **kotlin.String**|  |
  **campaignId** | **kotlin.String**|  |
+ **createListingAdCampaignListingRequest** | **CreateListingAdCampaignListingRequest**|  |
 
 ### Return type
 
@@ -269,12 +292,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createListingAdCampaignListingRemove"></a>
 # **createListingAdCampaignListingRemove**
-> CreateListingAdCampaignListingResponse createListingAdCampaignListingRemove(platform, campaignId)
+> CreateListingAdCampaignListingResponse createListingAdCampaignListingRemove(platform, campaignId, createSponsoredAdBoostRemoveRequest)
 
 Stop promoting listings in a marketplace campaign. One result per listing.
 
@@ -287,8 +310,9 @@ Stop promoting listings in a marketplace campaign. One result per listing.
 val apiInstance = AdsApi()
 val platform : kotlin.String = platform_example // kotlin.String | 
 val campaignId : kotlin.String = campaignId_example // kotlin.String | 
+val createSponsoredAdBoostRemoveRequest : CreateSponsoredAdBoostRemoveRequest =  // CreateSponsoredAdBoostRemoveRequest | 
 try {
-    val result : CreateListingAdCampaignListingResponse = apiInstance.createListingAdCampaignListingRemove(platform, campaignId)
+    val result : CreateListingAdCampaignListingResponse = apiInstance.createListingAdCampaignListingRemove(platform, campaignId, createSponsoredAdBoostRemoveRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#createListingAdCampaignListingRemove")
@@ -305,6 +329,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **kotlin.String**|  |
  **campaignId** | **kotlin.String**|  |
+ **createSponsoredAdBoostRemoveRequest** | **CreateSponsoredAdBoostRemoveRequest**|  |
 
 ### Return type
 
@@ -318,12 +343,159 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createMarketplaceAdCampaignEnrol"></a>
+# **createMarketplaceAdCampaignEnrol**
+> CreateMarketplaceAdCampaignEnrolResponse createMarketplaceAdCampaignEnrol(platform, campaignId, createMarketplaceAdCampaignEnrolRequest)
+
+Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AdsApi()
+val platform : kotlin.String = platform_example // kotlin.String | 
+val campaignId : kotlin.String = campaignId_example // kotlin.String | 
+val createMarketplaceAdCampaignEnrolRequest : CreateMarketplaceAdCampaignEnrolRequest =  // CreateMarketplaceAdCampaignEnrolRequest | 
+try {
+    val result : CreateMarketplaceAdCampaignEnrolResponse = apiInstance.createMarketplaceAdCampaignEnrol(platform, campaignId, createMarketplaceAdCampaignEnrolRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AdsApi#createMarketplaceAdCampaignEnrol")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AdsApi#createMarketplaceAdCampaignEnrol")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **kotlin.String**|  |
+ **campaignId** | **kotlin.String**|  |
+ **createMarketplaceAdCampaignEnrolRequest** | **CreateMarketplaceAdCampaignEnrolRequest**|  |
+
+### Return type
+
+**CreateMarketplaceAdCampaignEnrolResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createMarketplaceAdRule"></a>
+# **createMarketplaceAdRule**
+> MarketplaceAdRuleResponse createMarketplaceAdRule(createMarketplaceAdRuleRequest)
+
+Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AdsApi()
+val createMarketplaceAdRuleRequest : CreateMarketplaceAdRuleRequest =  // CreateMarketplaceAdRuleRequest | 
+try {
+    val result : MarketplaceAdRuleResponse = apiInstance.createMarketplaceAdRule(createMarketplaceAdRuleRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AdsApi#createMarketplaceAdRule")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AdsApi#createMarketplaceAdRule")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createMarketplaceAdRuleRequest** | **CreateMarketplaceAdRuleRequest**|  |
+
+### Return type
+
+**MarketplaceAdRuleResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createMarketplaceAdRuleRun"></a>
+# **createMarketplaceAdRuleRun**
+> CreateMarketplaceAdRuleRunResponse createMarketplaceAdRuleRun(id, createMarketplaceAdRuleRunRequest)
+
+Run an auto-enrol rule now. dryRun&#x3D;true returns the plan (create / remove / skip with the reason) and changes nothing.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AdsApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val createMarketplaceAdRuleRunRequest : CreateMarketplaceAdRuleRunRequest =  // CreateMarketplaceAdRuleRunRequest | 
+try {
+    val result : CreateMarketplaceAdRuleRunResponse = apiInstance.createMarketplaceAdRuleRun(id, createMarketplaceAdRuleRunRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AdsApi#createMarketplaceAdRuleRun")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AdsApi#createMarketplaceAdRuleRun")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **createMarketplaceAdRuleRunRequest** | **CreateMarketplaceAdRuleRunRequest**|  | [optional]
+
+### Return type
+
+**CreateMarketplaceAdRuleRunResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSponsoredAdBillingTopupLink"></a>
 # **createSponsoredAdBillingTopupLink**
-> CreateSponsoredAdBillingTopupLinkResponse createSponsoredAdBillingTopupLink()
+> CreateSponsoredAdBillingTopupLinkResponse createSponsoredAdBillingTopupLink(createSponsoredAdBillingTopupLinkRequest)
 
 A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
 
@@ -334,8 +506,9 @@ A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance wh
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val createSponsoredAdBillingTopupLinkRequest : CreateSponsoredAdBillingTopupLinkRequest =  // CreateSponsoredAdBillingTopupLinkRequest | 
 try {
-    val result : CreateSponsoredAdBillingTopupLinkResponse = apiInstance.createSponsoredAdBillingTopupLink()
+    val result : CreateSponsoredAdBillingTopupLinkResponse = apiInstance.createSponsoredAdBillingTopupLink(createSponsoredAdBillingTopupLinkRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#createSponsoredAdBillingTopupLink")
@@ -347,7 +520,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSponsoredAdBillingTopupLinkRequest** | **CreateSponsoredAdBillingTopupLinkRequest**|  |
 
 ### Return type
 
@@ -361,12 +537,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSponsoredAdBoostRemove"></a>
 # **createSponsoredAdBoostRemove**
-> CreateSponsoredAdBoostRemoveResponse createSponsoredAdBoostRemove()
+> CreateSponsoredAdBoostRemoveResponse createSponsoredAdBoostRemove(createSponsoredAdBoostRemoveRequest)
 
 Stop boosting listings in bulk.
 
@@ -377,8 +553,9 @@ Stop boosting listings in bulk.
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val createSponsoredAdBoostRemoveRequest : CreateSponsoredAdBoostRemoveRequest =  // CreateSponsoredAdBoostRemoveRequest | 
 try {
-    val result : CreateSponsoredAdBoostRemoveResponse = apiInstance.createSponsoredAdBoostRemove()
+    val result : CreateSponsoredAdBoostRemoveResponse = apiInstance.createSponsoredAdBoostRemove(createSponsoredAdBoostRemoveRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#createSponsoredAdBoostRemove")
@@ -390,7 +567,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSponsoredAdBoostRemoveRequest** | **CreateSponsoredAdBoostRemoveRequest**|  |
 
 ### Return type
 
@@ -404,12 +584,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSponsoredAdCampaign"></a>
 # **createSponsoredAdCampaign**
-> SponsoredAdCampaignResponse createSponsoredAdCampaign()
+> SponsoredAdCampaignResponse createSponsoredAdCampaign(createSponsoredAdCampaignRequest)
 
 Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \&quot;auto\&quot;), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \&quot;wholesale_catalog\&quot; + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
 
@@ -420,8 +600,9 @@ Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional 
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val createSponsoredAdCampaignRequest : CreateSponsoredAdCampaignRequest =  // CreateSponsoredAdCampaignRequest | 
 try {
-    val result : SponsoredAdCampaignResponse = apiInstance.createSponsoredAdCampaign()
+    val result : SponsoredAdCampaignResponse = apiInstance.createSponsoredAdCampaign(createSponsoredAdCampaignRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#createSponsoredAdCampaign")
@@ -433,7 +614,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSponsoredAdCampaignRequest** | **CreateSponsoredAdCampaignRequest**|  |
 
 ### Return type
 
@@ -447,7 +631,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createSponsoredAdCampaignDuplicate"></a>
@@ -544,6 +728,53 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="deleteMarketplaceAdRule"></a>
+# **deleteMarketplaceAdRule**
+> DeleteStoryResponse deleteMarketplaceAdRule(id)
+
+Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AdsApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : DeleteStoryResponse = apiInstance.deleteMarketplaceAdRule(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AdsApi#deleteMarketplaceAdRule")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AdsApi#deleteMarketplaceAdRule")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**DeleteStoryResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getAdOffsite"></a>
 # **getAdOffsite**
 > GetAdOffsiteResponse getAdOffsite()
@@ -591,7 +822,7 @@ Configure PersonalAccessToken:
 
 <a name="getAdOffsiteEligibility"></a>
 # **getAdOffsiteEligibility**
-> GetAdOffsiteEligibilityResponse getAdOffsiteEligibility()
+> GetAdOffsiteEligibilityResponse getAdOffsiteEligibility(network, category)
 
 Whether an item can run offsite, and why not.
 
@@ -604,8 +835,10 @@ Reasons: &#x60;not_opted_in&#x60;, &#x60;auto_paused&#x60;, &#x60;network_not_al
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val network : kotlin.String = network_example // kotlin.String | 
+val category : kotlin.String = category_example // kotlin.String | 
 try {
-    val result : GetAdOffsiteEligibilityResponse = apiInstance.getAdOffsiteEligibility()
+    val result : GetAdOffsiteEligibilityResponse = apiInstance.getAdOffsiteEligibility(network, category)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#getAdOffsiteEligibility")
@@ -617,7 +850,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **network** | **kotlin.String**|  | [enum: google, tiktok, reddit, meta, pinterest]
+ **category** | **kotlin.String**|  |
 
 ### Return type
 
@@ -726,9 +963,105 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getMarketplaceAdCampaign"></a>
+# **getMarketplaceAdCampaign**
+> GetMarketplaceAdCampaignResponse getMarketplaceAdCampaign(platform, campaignId)
+
+One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AdsApi()
+val platform : kotlin.String = platform_example // kotlin.String | 
+val campaignId : kotlin.String = campaignId_example // kotlin.String | 
+try {
+    val result : GetMarketplaceAdCampaignResponse = apiInstance.getMarketplaceAdCampaign(platform, campaignId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AdsApi#getMarketplaceAdCampaign")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AdsApi#getMarketplaceAdCampaign")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **kotlin.String**|  |
+ **campaignId** | **kotlin.String**|  |
+
+### Return type
+
+**GetMarketplaceAdCampaignResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getMarketplaceAdRule"></a>
+# **getMarketplaceAdRule**
+> MarketplaceAdRuleResponse getMarketplaceAdRule(id)
+
+One auto-enrol rule.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AdsApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : MarketplaceAdRuleResponse = apiInstance.getMarketplaceAdRule(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AdsApi#getMarketplaceAdRule")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AdsApi#getMarketplaceAdRule")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**MarketplaceAdRuleResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getSponsoredAdBilling"></a>
 # **getSponsoredAdBilling**
-> GetSponsoredAdBillingResponse getSponsoredAdBilling()
+> GetSponsoredAdBillingResponse getSponsoredAdBilling(refresh)
 
 What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh&#x3D;true re-reads the balance.
 
@@ -739,8 +1072,9 @@ What pays for your ads: headroom across the billing rails (ad balance and/or CBX
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val refresh : kotlin.Boolean = true // kotlin.Boolean | 
 try {
-    val result : GetSponsoredAdBillingResponse = apiInstance.getSponsoredAdBilling()
+    val result : GetSponsoredAdBillingResponse = apiInstance.getSponsoredAdBilling(refresh)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#getSponsoredAdBilling")
@@ -752,7 +1086,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **refresh** | **kotlin.Boolean**|  | [optional]
 
 ### Return type
 
@@ -912,7 +1249,7 @@ Configure PersonalAccessToken:
 
 <a name="getSponsoredAdCampaign"></a>
 # **getSponsoredAdCampaign**
-> SponsoredAdCampaignResponse getSponsoredAdCampaign(id)
+> SponsoredAdCampaignResponse getSponsoredAdCampaign(id, from, to)
 
 One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has &#x60;catalogs&#x60;: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
 
@@ -924,8 +1261,10 @@ One campaign: settings, its listings (bid, suggested bid, live, per-listing stat
 
 val apiInstance = AdsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val from : kotlin.String = from_example // kotlin.String | 
+val to : kotlin.String = to_example // kotlin.String | 
 try {
-    val result : SponsoredAdCampaignResponse = apiInstance.getSponsoredAdCampaign(id)
+    val result : SponsoredAdCampaignResponse = apiInstance.getSponsoredAdCampaign(id, from, to)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#getSponsoredAdCampaign")
@@ -941,6 +1280,8 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **from** | **kotlin.String**|  | [optional]
+ **to** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -959,7 +1300,7 @@ Configure PersonalAccessToken:
 
 <a name="getSponsoredAdFund"></a>
 # **getSponsoredAdFund**
-> GetSponsoredAdFundResponse getSponsoredAdFund()
+> GetSponsoredAdFundResponse getSponsoredAdFund(refresh)
 
 What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh&#x3D;true re-reads CBX.
 
@@ -970,8 +1311,9 @@ What can pay for clicks now: the billing rails in effect (ad balance and/or CBX)
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val refresh : kotlin.Boolean = true // kotlin.Boolean | 
 try {
-    val result : GetSponsoredAdFundResponse = apiInstance.getSponsoredAdFund()
+    val result : GetSponsoredAdFundResponse = apiInstance.getSponsoredAdFund(refresh)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#getSponsoredAdFund")
@@ -983,7 +1325,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **refresh** | **kotlin.Boolean**|  | [optional]
 
 ### Return type
 
@@ -1002,7 +1347,7 @@ Configure PersonalAccessToken:
 
 <a name="getSponsoredAdReport"></a>
 # **getSponsoredAdReport**
-> GetSponsoredAdReportResponse getSponsoredAdReport()
+> GetSponsoredAdReportResponse getSponsoredAdReport(from, to)
 
 Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and &#x60;catalogs&#x60;, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
 
@@ -1013,8 +1358,10 @@ Sponsored report for a range: totals (spend, impressions, clicks, CTR, average C
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val from : kotlin.String = from_example // kotlin.String | 
+val to : kotlin.String = to_example // kotlin.String | 
 try {
-    val result : GetSponsoredAdReportResponse = apiInstance.getSponsoredAdReport()
+    val result : GetSponsoredAdReportResponse = apiInstance.getSponsoredAdReport(from, to)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#getSponsoredAdReport")
@@ -1026,7 +1373,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **kotlin.String**|  | [optional]
+ **to** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -1088,7 +1439,7 @@ Configure PersonalAccessToken:
 
 <a name="listListingAdCampaigns"></a>
 # **listListingAdCampaigns**
-> ListListingAdCampaignsResponse listListingAdCampaigns(platform)
+> ListListingAdCampaignsResponse listListingAdCampaigns(platform, refresh)
 
 Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true asks the marketplace now).
 
@@ -1100,8 +1451,9 @@ Your ad campaigns on one marketplace (cached up to 15 minutes; refresh&#x3D;true
 
 val apiInstance = AdsApi()
 val platform : kotlin.String = platform_example // kotlin.String | 
+val refresh : kotlin.String = refresh_example // kotlin.String | 
 try {
-    val result : ListListingAdCampaignsResponse = apiInstance.listListingAdCampaigns(platform)
+    val result : ListListingAdCampaignsResponse = apiInstance.listListingAdCampaigns(platform, refresh)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#listListingAdCampaigns")
@@ -1117,6 +1469,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **kotlin.String**|  |
+ **refresh** | **kotlin.String**|  | [optional] [enum: 0, 1, true, false]
 
 ### Return type
 
@@ -1176,9 +1529,225 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="listMarketplaceAdCampaignCandidates"></a>
+# **listMarketplaceAdCampaignCandidates**
+> ListMarketplaceAdCampaignCandidatesResponse listMarketplaceAdCampaignCandidates(platform, campaignId, q, page, pageSize)
+
+Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AdsApi()
+val platform : kotlin.String = platform_example // kotlin.String | 
+val campaignId : kotlin.String = campaignId_example // kotlin.String | 
+val q : kotlin.String = q_example // kotlin.String | 
+val page : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val pageSize : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+try {
+    val result : ListMarketplaceAdCampaignCandidatesResponse = apiInstance.listMarketplaceAdCampaignCandidates(platform, campaignId, q, page, pageSize)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AdsApi#listMarketplaceAdCampaignCandidates")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AdsApi#listMarketplaceAdCampaignCandidates")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **kotlin.String**|  |
+ **campaignId** | **kotlin.String**|  |
+ **q** | **kotlin.String**|  | [optional]
+ **page** | **java.math.BigDecimal**|  | [optional]
+ **pageSize** | **java.math.BigDecimal**|  | [optional]
+
+### Return type
+
+**ListMarketplaceAdCampaignCandidatesResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listMarketplaceAdCampaignListings"></a>
+# **listMarketplaceAdCampaignListings**
+> ListMarketplaceAdCampaignListingsResponse listMarketplaceAdCampaignListings(platform, campaignId, q, status, page, pageSize)
+
+A marketplace campaign&#39;s enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AdsApi()
+val platform : kotlin.String = platform_example // kotlin.String | 
+val campaignId : kotlin.String = campaignId_example // kotlin.String | 
+val q : kotlin.String = q_example // kotlin.String | 
+val status : kotlin.String = status_example // kotlin.String | 
+val page : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val pageSize : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+try {
+    val result : ListMarketplaceAdCampaignListingsResponse = apiInstance.listMarketplaceAdCampaignListings(platform, campaignId, q, status, page, pageSize)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AdsApi#listMarketplaceAdCampaignListings")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AdsApi#listMarketplaceAdCampaignListings")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **platform** | **kotlin.String**|  |
+ **campaignId** | **kotlin.String**|  |
+ **q** | **kotlin.String**|  | [optional]
+ **status** | **kotlin.String**|  | [optional] [enum: live, paused, pending, failed, rejected]
+ **page** | **java.math.BigDecimal**|  | [optional]
+ **pageSize** | **java.math.BigDecimal**|  | [optional]
+
+### Return type
+
+**ListMarketplaceAdCampaignListingsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listMarketplaceAdRules"></a>
+# **listMarketplaceAdRules**
+> ListMarketplaceAdRulesResponse listMarketplaceAdRules()
+
+The store&#39;s auto-enrol rules for marketplace campaigns, with each one&#39;s last run.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AdsApi()
+try {
+    val result : ListMarketplaceAdRulesResponse = apiInstance.listMarketplaceAdRules()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AdsApi#listMarketplaceAdRules")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AdsApi#listMarketplaceAdRules")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListMarketplaceAdRulesResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listMarketplaceAds"></a>
+# **listMarketplaceAds**
+> ListMarketplaceAdsResponse listMarketplaceAds(q, platform, status, sort, days, refresh, page, pageSize)
+
+Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over &#x60;days&#x60;. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AdsApi()
+val q : kotlin.String = q_example // kotlin.String | 
+val platform : kotlin.String = platform_example // kotlin.String | 
+val status : kotlin.String = status_example // kotlin.String | 
+val sort : kotlin.String = sort_example // kotlin.String | 
+val days : java.math.BigDecimal = 8.14 // java.math.BigDecimal | Attribution window for sales while promoted, in days.
+val refresh : kotlin.String = refresh_example // kotlin.String | 
+val page : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val pageSize : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+try {
+    val result : ListMarketplaceAdsResponse = apiInstance.listMarketplaceAds(q, platform, status, sort, days, refresh, page, pageSize)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AdsApi#listMarketplaceAds")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AdsApi#listMarketplaceAds")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **kotlin.String**|  | [optional]
+ **platform** | **kotlin.String**|  | [optional]
+ **status** | **kotlin.String**|  | [optional] [enum: paused, running, other, ended]
+ **sort** | **kotlin.String**|  | [optional] [enum: name, sales, listings, platform]
+ **days** | **java.math.BigDecimal**| Attribution window for sales while promoted, in days. | [optional]
+ **refresh** | **kotlin.String**|  | [optional] [enum: 0, 1, true, false]
+ **page** | **java.math.BigDecimal**|  | [optional]
+ **pageSize** | **java.math.BigDecimal**|  | [optional]
+
+### Return type
+
+**ListMarketplaceAdsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="listSponsoredAdBillingHistory"></a>
 # **listSponsoredAdBillingHistory**
-> ListSponsoredAdBillingHistoryResponse listSponsoredAdBillingHistory()
+> ListSponsoredAdBillingHistoryResponse listSponsoredAdBillingHistory(kind, before, limit)
 
 Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
 
@@ -1189,8 +1758,11 @@ Billing history newest first: top-ups (status, receipt number), click charges (h
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val kind : kotlin.String = kind_example // kotlin.String | 
+val before : kotlin.String = before_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListSponsoredAdBillingHistoryResponse = apiInstance.listSponsoredAdBillingHistory()
+    val result : ListSponsoredAdBillingHistoryResponse = apiInstance.listSponsoredAdBillingHistory(kind, before, limit)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#listSponsoredAdBillingHistory")
@@ -1202,7 +1774,12 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **kotlin.String**|  | [optional] [enum: refund, topup, credit, charge, boost_fee]
+ **before** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -1307,7 +1884,7 @@ Configure PersonalAccessToken:
 
 <a name="listSponsoredAdCampaigns"></a>
 # **listSponsoredAdCampaigns**
-> ListSponsoredAdCampaignsResponse listSponsoredAdCampaigns()
+> ListSponsoredAdCampaignsResponse listSponsoredAdCampaigns(from, to)
 
 Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
 
@@ -1318,8 +1895,10 @@ Your Sponsored Listings campaigns with status, pacing (spent today, daily cap re
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val from : kotlin.String = from_example // kotlin.String | 
+val to : kotlin.String = to_example // kotlin.String | 
 try {
-    val result : ListSponsoredAdCampaignsResponse = apiInstance.listSponsoredAdCampaigns()
+    val result : ListSponsoredAdCampaignsResponse = apiInstance.listSponsoredAdCampaigns(from, to)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#listSponsoredAdCampaigns")
@@ -1331,7 +1910,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **kotlin.String**|  | [optional]
+ **to** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -1350,7 +1933,7 @@ Configure PersonalAccessToken:
 
 <a name="listSponsoredAdListings"></a>
 # **listSponsoredAdListings**
-> ListSponsoredAdListingsResponse listSponsoredAdListings()
+> ListSponsoredAdListingsResponse listSponsoredAdListings(from, to)
 
 Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
 
@@ -1361,8 +1944,10 @@ Per-listing ad performance across campaigns for a range, plus suggestions: live 
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val from : kotlin.String = from_example // kotlin.String | 
+val to : kotlin.String = to_example // kotlin.String | 
 try {
-    val result : ListSponsoredAdListingsResponse = apiInstance.listSponsoredAdListings()
+    val result : ListSponsoredAdListingsResponse = apiInstance.listSponsoredAdListings(from, to)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#listSponsoredAdListings")
@@ -1374,7 +1959,11 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **kotlin.String**|  | [optional]
+ **to** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -1393,7 +1982,7 @@ Configure PersonalAccessToken:
 
 <a name="updateAdOffsite"></a>
 # **updateAdOffsite**
-> UpdateAdOffsiteResponse updateAdOffsite()
+> UpdateAdOffsiteResponse updateAdOffsite(updateAdOffsiteRequest)
 
 Turn offsite ads on or off. Yours alone to set.
 
@@ -1406,8 +1995,9 @@ The toggle. Nothing else in the system sets &#x60;enabled&#x60; — no onboardin
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val updateAdOffsiteRequest : UpdateAdOffsiteRequest =  // UpdateAdOffsiteRequest | 
 try {
-    val result : UpdateAdOffsiteResponse = apiInstance.updateAdOffsite()
+    val result : UpdateAdOffsiteResponse = apiInstance.updateAdOffsite(updateAdOffsiteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#updateAdOffsite")
@@ -1419,7 +2009,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAdOffsiteRequest** | **UpdateAdOffsiteRequest**|  |
 
 ### Return type
 
@@ -1433,12 +2026,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateListingAdCampaign"></a>
 # **updateListingAdCampaign**
-> CreateListingAdCampaignResponse updateListingAdCampaign(platform, campaignId)
+> CreateListingAdCampaignResponse updateListingAdCampaign(platform, campaignId, updateListingAdCampaignRequest)
 
 Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
 
@@ -1451,8 +2044,9 @@ Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), sta
 val apiInstance = AdsApi()
 val platform : kotlin.String = platform_example // kotlin.String | 
 val campaignId : kotlin.String = campaignId_example // kotlin.String | 
+val updateListingAdCampaignRequest : UpdateListingAdCampaignRequest =  // UpdateListingAdCampaignRequest | 
 try {
-    val result : CreateListingAdCampaignResponse = apiInstance.updateListingAdCampaign(platform, campaignId)
+    val result : CreateListingAdCampaignResponse = apiInstance.updateListingAdCampaign(platform, campaignId, updateListingAdCampaignRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#updateListingAdCampaign")
@@ -1469,6 +2063,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **kotlin.String**|  |
  **campaignId** | **kotlin.String**|  |
+ **updateListingAdCampaignRequest** | **UpdateListingAdCampaignRequest**|  |
 
 ### Return type
 
@@ -1482,12 +2077,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateListingAdListingRate"></a>
 # **updateListingAdListingRate**
-> UpdateListingAdListingRateResponse updateListingAdListingRate(platform, platformListingId)
+> UpdateListingAdListingRateResponse updateListingAdListingRate(platform, platformListingId, updateListingAdListingRateRequest)
 
 Change one promoted listing&#39;s ad rate (percent of the sale) in the campaign it is in.
 
@@ -1500,8 +2095,9 @@ Change one promoted listing&#39;s ad rate (percent of the sale) in the campaign 
 val apiInstance = AdsApi()
 val platform : kotlin.String = platform_example // kotlin.String | 
 val platformListingId : kotlin.String = platformListingId_example // kotlin.String | 
+val updateListingAdListingRateRequest : UpdateListingAdListingRateRequest =  // UpdateListingAdListingRateRequest | 
 try {
-    val result : UpdateListingAdListingRateResponse = apiInstance.updateListingAdListingRate(platform, platformListingId)
+    val result : UpdateListingAdListingRateResponse = apiInstance.updateListingAdListingRate(platform, platformListingId, updateListingAdListingRateRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#updateListingAdListingRate")
@@ -1518,6 +2114,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **platform** | **kotlin.String**|  |
  **platformListingId** | **kotlin.String**|  |
+ **updateListingAdListingRateRequest** | **UpdateListingAdListingRateRequest**|  |
 
 ### Return type
 
@@ -1531,12 +2128,61 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="updateMarketplaceAdRule"></a>
+# **updateMarketplaceAdRule**
+> MarketplaceAdRuleResponse updateMarketplaceAdRule(id, updateMarketplaceAdRuleRequest)
+
+Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AdsApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val updateMarketplaceAdRuleRequest : UpdateMarketplaceAdRuleRequest =  // UpdateMarketplaceAdRuleRequest | 
+try {
+    val result : MarketplaceAdRuleResponse = apiInstance.updateMarketplaceAdRule(id, updateMarketplaceAdRuleRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AdsApi#updateMarketplaceAdRule")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AdsApi#updateMarketplaceAdRule")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **updateMarketplaceAdRuleRequest** | **UpdateMarketplaceAdRuleRequest**|  |
+
+### Return type
+
+**MarketplaceAdRuleResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateSponsoredAdBillingAutoTopup"></a>
 # **updateSponsoredAdBillingAutoTopup**
-> SponsoredAdResponse updateSponsoredAdBillingAutoTopup()
+> SponsoredAdResponse updateSponsoredAdBillingAutoTopup(updateSponsoredAdBillingAutoTopupRequest)
 
 Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
 
@@ -1547,8 +2193,9 @@ Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it)
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val updateSponsoredAdBillingAutoTopupRequest : UpdateSponsoredAdBillingAutoTopupRequest =  // UpdateSponsoredAdBillingAutoTopupRequest | 
 try {
-    val result : SponsoredAdResponse = apiInstance.updateSponsoredAdBillingAutoTopup()
+    val result : SponsoredAdResponse = apiInstance.updateSponsoredAdBillingAutoTopup(updateSponsoredAdBillingAutoTopupRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#updateSponsoredAdBillingAutoTopup")
@@ -1560,7 +2207,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateSponsoredAdBillingAutoTopupRequest** | **UpdateSponsoredAdBillingAutoTopupRequest**|  |
 
 ### Return type
 
@@ -1574,12 +2224,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateSponsoredAdBoost"></a>
 # **updateSponsoredAdBoost**
-> UpdateSponsoredAdBoostResponse updateSponsoredAdBoost()
+> UpdateSponsoredAdBoostResponse updateSponsoredAdBoost(updateSponsoredAdBoostRequest)
 
 Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%), or change their rate. Your own live Crossly listings only.
 
@@ -1590,8 +2240,9 @@ Boost listings in bulk (platformListingIds, upliftBps 100–2000 &#x3D; 1–20%)
 //import net.crossly.models.*
 
 val apiInstance = AdsApi()
+val updateSponsoredAdBoostRequest : UpdateSponsoredAdBoostRequest =  // UpdateSponsoredAdBoostRequest | 
 try {
-    val result : UpdateSponsoredAdBoostResponse = apiInstance.updateSponsoredAdBoost()
+    val result : UpdateSponsoredAdBoostResponse = apiInstance.updateSponsoredAdBoost(updateSponsoredAdBoostRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#updateSponsoredAdBoost")
@@ -1603,7 +2254,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateSponsoredAdBoostRequest** | **UpdateSponsoredAdBoostRequest**|  |
 
 ### Return type
 
@@ -1617,12 +2271,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateSponsoredAdCampaign"></a>
 # **updateSponsoredAdCampaign**
-> SponsoredAdCampaignResponse updateSponsoredAdCampaign(id)
+> SponsoredAdCampaignResponse updateSponsoredAdCampaign(id, updateSponsoredAdCampaignRequest)
 
 Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
 
@@ -1634,8 +2288,9 @@ Edit a campaign. Any of the create fields; listings and keywords, when given, re
 
 val apiInstance = AdsApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val updateSponsoredAdCampaignRequest : UpdateSponsoredAdCampaignRequest =  // UpdateSponsoredAdCampaignRequest | 
 try {
-    val result : SponsoredAdCampaignResponse = apiInstance.updateSponsoredAdCampaign(id)
+    val result : SponsoredAdCampaignResponse = apiInstance.updateSponsoredAdCampaign(id, updateSponsoredAdCampaignRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling AdsApi#updateSponsoredAdCampaign")
@@ -1651,6 +2306,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **updateSponsoredAdCampaignRequest** | **UpdateSponsoredAdCampaignRequest**|  |
 
 ### Return type
 
@@ -1664,7 +2320,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateSponsoredAdSetting"></a>

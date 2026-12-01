@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -22,14 +22,21 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.approval.CreateApprovalDecideRequest
+import net.crossly.models.approval.CreateApprovalDecideResponse
+import net.crossly.models.discount.CreateDiscountSaleEndResponse
 import net.crossly.models.workflow.CreateWorkflowApprovalDecideRequest
 import net.crossly.models.workflow.CreateWorkflowApprovalDecideResponse
+import net.crossly.models.workflow.CreateWorkflowChainRequest
 import net.crossly.models.workflow.CreateWorkflowChainRunNowResponse
 import net.crossly.models.workflow.CreateWorkflowChainToggleResponse
+import net.crossly.models.workflow.CreateWorkflowDraftFromPromptRequest
+import net.crossly.models.workflow.CreateWorkflowDraftFromPromptResponse
 import net.crossly.models.workflow.CreateWorkflowDuplicateRequest
 import net.crossly.models.workflow.CreateWorkflowDuplicateResponse
 import net.crossly.models.workflow.CreateWorkflowExpressionPreviewRequest
 import net.crossly.models.workflow.CreateWorkflowExpressionPreviewResponse
+import net.crossly.models.workflow.CreateWorkflowImportRequest
 import net.crossly.models.workflow.CreateWorkflowImportResponse
 import net.crossly.models.workflow.CreateWorkflowRequest
 import net.crossly.models.workflow.CreateWorkflowResponse
@@ -39,12 +46,12 @@ import net.crossly.models.workflow.CreateWorkflowRunOnResponse
 import net.crossly.models.workflow.CreateWorkflowRunRequest
 import net.crossly.models.workflow.CreateWorkflowRunResponse
 import net.crossly.models.workflow.CreateWorkflowRunRetryResponse
-import net.crossly.models.workflow.CreateWorkflowSaleEndResponse
 import net.crossly.models.workflow.CreateWorkflowTemplateUseRequest
 import net.crossly.models.workflow.CreateWorkflowTestRequest
 import net.crossly.models.workflow.CreateWorkflowTestResponse
 import net.crossly.models.workflow.CreateWorkflowValidateRequest
 import net.crossly.models.workflow.CreateWorkflowValidateResponse
+import net.crossly.models.workflow.CreateWorkflowVersionRestoreRequest
 import net.crossly.models.workflow.CreateWorkflowWebhookRotateRequest
 import net.crossly.models.workflow.CreateWorkflowWebhookRotateResponse
 import net.crossly.models.workflow.DeleteWorkflowResponse
@@ -56,6 +63,7 @@ import net.crossly.models.workflow.GetWorkflowResponse
 import net.crossly.models.workflow.GetWorkflowRunNodeResponse
 import net.crossly.models.workflow.GetWorkflowRunResponse
 import net.crossly.models.common.IdResponse
+import net.crossly.models.approval.ListApprovalsResponse
 import net.crossly.models.workflow.ListWorkflowApprovalsResponse
 import net.crossly.models.workflow.ListWorkflowChainsResponse
 import net.crossly.models.workflow.ListWorkflowRunsResponse
@@ -88,6 +96,93 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
         val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.baseUrlKey, "https://crossly.net/api")
         }
+    }
+
+    /**
+     * enum for parameter kind
+     */
+     enum class Kind_createApprovalDecide(val value: kotlin.String) {
+         @Json(name = "workflow") WORKFLOW("workflow"),
+         @Json(name = "reprice") REPRICE("reprice"),
+         @Json(name = "detected_event") DETECTED_EVENT("detected_event"),
+         ;
+     }
+
+    /**
+    * Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+    * 
+    * @param kind The item kind from GET /v1/approvals. 
+    * @param id The item id from GET /v1/approvals. 
+    * @param createApprovalDecideRequest  
+    * @return CreateApprovalDecideResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createApprovalDecide(kind: Kind_createApprovalDecide, id: java.util.UUID, createApprovalDecideRequest: CreateApprovalDecideRequest) : CreateApprovalDecideResponse {
+        val localVarResponse = createApprovalDecideWithHttpInfo(kind = kind, id = id, createApprovalDecideRequest = createApprovalDecideRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateApprovalDecideResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Approve or reject one item of the Waiting-for-you queue (GET /v1/approvals): a workflow approval resumes its run, a reprice proposal applies or is skipped, a detected-event ask is confirmed or dismissed. 409 when it was already decided.
+    * 
+    * @param kind The item kind from GET /v1/approvals. 
+    * @param id The item id from GET /v1/approvals. 
+    * @param createApprovalDecideRequest  
+    * @return ApiResponse<CreateApprovalDecideResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createApprovalDecideWithHttpInfo(kind: Kind_createApprovalDecide, id: java.util.UUID, createApprovalDecideRequest: CreateApprovalDecideRequest) : ApiResponse<CreateApprovalDecideResponse?> {
+        val localVariableConfig = createApprovalDecideRequestConfig(kind = kind, id = id, createApprovalDecideRequest = createApprovalDecideRequest)
+
+        return request<CreateApprovalDecideRequest, CreateApprovalDecideResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createApprovalDecide
+    *
+    * @param kind The item kind from GET /v1/approvals. 
+    * @param id The item id from GET /v1/approvals. 
+    * @param createApprovalDecideRequest  
+    * @return RequestConfig
+    */
+    fun createApprovalDecideRequestConfig(kind: Kind_createApprovalDecide, id: java.util.UUID, createApprovalDecideRequest: CreateApprovalDecideRequest) : RequestConfig<CreateApprovalDecideRequest> {
+        val localVariableBody = createApprovalDecideRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/approvals/{kind}/{id}/decide".replace("{"+"kind"+"}", "$kind").replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
     }
 
     /**
@@ -308,6 +403,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a multi-step workflow chain.
     * Deprecated: workflow chains are workflows now. Use /v1/workflows.
+    * @param createWorkflowChainRequest  
     * @return IdResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -318,9 +414,9 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun createWorkflowChain() : IdResponse {
+    fun createWorkflowChain(createWorkflowChainRequest: CreateWorkflowChainRequest) : IdResponse {
         @Suppress("DEPRECATION")
-        val localVarResponse = createWorkflowChainWithHttpInfo()
+        val localVarResponse = createWorkflowChainWithHttpInfo(createWorkflowChainRequest = createWorkflowChainRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as IdResponse
@@ -340,6 +436,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Create a multi-step workflow chain.
     * Deprecated: workflow chains are workflows now. Use /v1/workflows.
+    * @param createWorkflowChainRequest  
     * @return ApiResponse<IdResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -347,11 +444,11 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun createWorkflowChainWithHttpInfo() : ApiResponse<IdResponse?> {
+    fun createWorkflowChainWithHttpInfo(createWorkflowChainRequest: CreateWorkflowChainRequest) : ApiResponse<IdResponse?> {
         @Suppress("DEPRECATION")
-        val localVariableConfig = createWorkflowChainRequestConfig()
+        val localVariableConfig = createWorkflowChainRequestConfig(createWorkflowChainRequest = createWorkflowChainRequest)
 
-        return request<Unit, IdResponse>(
+        return request<CreateWorkflowChainRequest, IdResponse>(
             localVariableConfig
         )
     }
@@ -359,13 +456,15 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createWorkflowChain
     *
+    * @param createWorkflowChainRequest  
     * @return RequestConfig
     */
     @Deprecated(message = "This operation is deprecated.")
-    fun createWorkflowChainRequestConfig() : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorkflowChainRequestConfig(createWorkflowChainRequest: CreateWorkflowChainRequest) : RequestConfig<CreateWorkflowChainRequest> {
+        val localVariableBody = createWorkflowChainRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -598,6 +697,77 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+    * Draft a workflow from a plain-language description (\&quot;every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\&quot;), on the store&#39;s AI provider (Settings › Integrations, \&quot;Describe an automation\&quot;). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+    * 
+    * @param createWorkflowDraftFromPromptRequest  
+    * @return CreateWorkflowDraftFromPromptResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createWorkflowDraftFromPrompt(createWorkflowDraftFromPromptRequest: CreateWorkflowDraftFromPromptRequest) : CreateWorkflowDraftFromPromptResponse {
+        val localVarResponse = createWorkflowDraftFromPromptWithHttpInfo(createWorkflowDraftFromPromptRequest = createWorkflowDraftFromPromptRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorkflowDraftFromPromptResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Draft a workflow from a plain-language description (\&quot;every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\&quot;), on the store&#39;s AI provider (Settings › Integrations, \&quot;Describe an automation\&quot;). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
+    * 
+    * @param createWorkflowDraftFromPromptRequest  
+    * @return ApiResponse<CreateWorkflowDraftFromPromptResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createWorkflowDraftFromPromptWithHttpInfo(createWorkflowDraftFromPromptRequest: CreateWorkflowDraftFromPromptRequest) : ApiResponse<CreateWorkflowDraftFromPromptResponse?> {
+        val localVariableConfig = createWorkflowDraftFromPromptRequestConfig(createWorkflowDraftFromPromptRequest = createWorkflowDraftFromPromptRequest)
+
+        return request<CreateWorkflowDraftFromPromptRequest, CreateWorkflowDraftFromPromptResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createWorkflowDraftFromPrompt
+    *
+    * @param createWorkflowDraftFromPromptRequest  
+    * @return RequestConfig
+    */
+    fun createWorkflowDraftFromPromptRequestConfig(createWorkflowDraftFromPromptRequest: CreateWorkflowDraftFromPromptRequest) : RequestConfig<CreateWorkflowDraftFromPromptRequest> {
+        val localVariableBody = createWorkflowDraftFromPromptRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/workflows/draft-from-prompt",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Copy a workflow (graph, description, tags) into a new paused workflow.
     * 
     * @param id Workflow id. 
@@ -745,7 +915,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
     * 
-    * @param requestBody  
+    * @param createWorkflowImportRequest  (optional)
     * @return CreateWorkflowImportResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -755,8 +925,8 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorkflowImport(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : CreateWorkflowImportResponse {
-        val localVarResponse = createWorkflowImportWithHttpInfo(requestBody = requestBody)
+    fun createWorkflowImport(createWorkflowImportRequest: CreateWorkflowImportRequest? = null) : CreateWorkflowImportResponse {
+        val localVarResponse = createWorkflowImportWithHttpInfo(createWorkflowImportRequest = createWorkflowImportRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorkflowImportResponse
@@ -776,17 +946,17 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
     * 
-    * @param requestBody  
+    * @param createWorkflowImportRequest  (optional)
     * @return ApiResponse<CreateWorkflowImportResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorkflowImportWithHttpInfo(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : ApiResponse<CreateWorkflowImportResponse?> {
-        val localVariableConfig = createWorkflowImportRequestConfig(requestBody = requestBody)
+    fun createWorkflowImportWithHttpInfo(createWorkflowImportRequest: CreateWorkflowImportRequest? = null) : ApiResponse<CreateWorkflowImportResponse?> {
+        val localVariableConfig = createWorkflowImportRequestConfig(createWorkflowImportRequest = createWorkflowImportRequest)
 
-        return request<kotlin.collections.Map<kotlin.String, kotlin.Any>, CreateWorkflowImportResponse>(
+        return request<CreateWorkflowImportRequest, CreateWorkflowImportResponse>(
             localVariableConfig
         )
     }
@@ -794,11 +964,11 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     /**
     * To obtain the request config of the operation createWorkflowImport
     *
-    * @param requestBody  
+    * @param createWorkflowImportRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorkflowImportRequestConfig(requestBody: kotlin.collections.Map<kotlin.String, kotlin.Any>) : RequestConfig<kotlin.collections.Map<kotlin.String, kotlin.Any>> {
-        val localVariableBody = requestBody
+    fun createWorkflowImportRequestConfig(createWorkflowImportRequest: CreateWorkflowImportRequest? = null) : RequestConfig<CreateWorkflowImportRequest> {
+        val localVariableBody = createWorkflowImportRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
@@ -1102,7 +1272,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * End a sale now. A sale that has not started is cancelled; a live one closes and every discounted price is put back now (reverted &#x3D; how many listings were restored). 404 for a sale that is not yours.
     * 
     * @param saleEventId Sale id from GET /v1/workflows/sales/active. 
-    * @return CreateWorkflowSaleEndResponse
+    * @return CreateDiscountSaleEndResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -1111,11 +1281,11 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorkflowSaleEnd(saleEventId: java.util.UUID) : CreateWorkflowSaleEndResponse {
+    fun createWorkflowSaleEnd(saleEventId: java.util.UUID) : CreateDiscountSaleEndResponse {
         val localVarResponse = createWorkflowSaleEndWithHttpInfo(saleEventId = saleEventId)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorkflowSaleEndResponse
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDiscountSaleEndResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -1133,16 +1303,16 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * End a sale now. A sale that has not started is cancelled; a live one closes and every discounted price is put back now (reverted &#x3D; how many listings were restored). 404 for a sale that is not yours.
     * 
     * @param saleEventId Sale id from GET /v1/workflows/sales/active. 
-    * @return ApiResponse<CreateWorkflowSaleEndResponse?>
+    * @return ApiResponse<CreateDiscountSaleEndResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorkflowSaleEndWithHttpInfo(saleEventId: java.util.UUID) : ApiResponse<CreateWorkflowSaleEndResponse?> {
+    fun createWorkflowSaleEndWithHttpInfo(saleEventId: java.util.UUID) : ApiResponse<CreateDiscountSaleEndResponse?> {
         val localVariableConfig = createWorkflowSaleEndRequestConfig(saleEventId = saleEventId)
 
-        return request<Unit, CreateWorkflowSaleEndResponse>(
+        return request<Unit, CreateDiscountSaleEndResponse>(
             localVariableConfig
         )
     }
@@ -1392,6 +1562,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * 
     * @param id Workflow id. 
     * @param v The version number to restore. 
+    * @param createWorkflowVersionRestoreRequest  (optional)
     * @return WorkflowResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1401,8 +1572,8 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWorkflowVersionRestore(id: java.util.UUID, v: kotlin.Int) : WorkflowResponse {
-        val localVarResponse = createWorkflowVersionRestoreWithHttpInfo(id = id, v = v)
+    fun createWorkflowVersionRestore(id: java.util.UUID, v: kotlin.Int, createWorkflowVersionRestoreRequest: CreateWorkflowVersionRestoreRequest? = null) : WorkflowResponse {
+        val localVarResponse = createWorkflowVersionRestoreWithHttpInfo(id = id, v = v, createWorkflowVersionRestoreRequest = createWorkflowVersionRestoreRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WorkflowResponse
@@ -1424,16 +1595,17 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * 
     * @param id Workflow id. 
     * @param v The version number to restore. 
+    * @param createWorkflowVersionRestoreRequest  (optional)
     * @return ApiResponse<WorkflowResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWorkflowVersionRestoreWithHttpInfo(id: java.util.UUID, v: kotlin.Int) : ApiResponse<WorkflowResponse?> {
-        val localVariableConfig = createWorkflowVersionRestoreRequestConfig(id = id, v = v)
+    fun createWorkflowVersionRestoreWithHttpInfo(id: java.util.UUID, v: kotlin.Int, createWorkflowVersionRestoreRequest: CreateWorkflowVersionRestoreRequest? = null) : ApiResponse<WorkflowResponse?> {
+        val localVariableConfig = createWorkflowVersionRestoreRequestConfig(id = id, v = v, createWorkflowVersionRestoreRequest = createWorkflowVersionRestoreRequest)
 
-        return request<Unit, WorkflowResponse>(
+        return request<CreateWorkflowVersionRestoreRequest, WorkflowResponse>(
             localVariableConfig
         )
     }
@@ -1443,12 +1615,14 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     *
     * @param id Workflow id. 
     * @param v The version number to restore. 
+    * @param createWorkflowVersionRestoreRequest  (optional)
     * @return RequestConfig
     */
-    fun createWorkflowVersionRestoreRequestConfig(id: java.util.UUID, v: kotlin.Int) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun createWorkflowVersionRestoreRequestConfig(id: java.util.UUID, v: kotlin.Int, createWorkflowVersionRestoreRequest: CreateWorkflowVersionRestoreRequest? = null) : RequestConfig<CreateWorkflowVersionRestoreRequest> {
+        val localVariableBody = createWorkflowVersionRestoreRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1904,7 +2078,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
      }
 
     /**
-    * Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true.
+    * Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true. The document carries \&quot;$schema\&quot;: \&quot;https://crossly.net/schemas/workflow-v1.json\&quot; and downloads as &lt;name&gt;.crossly-workflow.json, so editors validate the saved file.
     * 
     * @param id Workflow id. 
     * @param pinnedData Keep the nodes&#39; pinned test data. (optional)
@@ -1917,7 +2091,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun getWorkflowExport(id: java.util.UUID, pinnedData: PinnedData_getWorkflowExport?) : GetWorkflowExportResponse {
+    fun getWorkflowExport(id: java.util.UUID, pinnedData: PinnedData_getWorkflowExport? = null) : GetWorkflowExportResponse {
         val localVarResponse = getWorkflowExportWithHttpInfo(id = id, pinnedData = pinnedData)
 
         return when (localVarResponse.responseType) {
@@ -1936,7 +2110,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
-    * Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true.
+    * Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData&#x3D;true. The document carries \&quot;$schema\&quot;: \&quot;https://crossly.net/schemas/workflow-v1.json\&quot; and downloads as &lt;name&gt;.crossly-workflow.json, so editors validate the saved file.
     * 
     * @param id Workflow id. 
     * @param pinnedData Keep the nodes&#39; pinned test data. (optional)
@@ -1946,7 +2120,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun getWorkflowExportWithHttpInfo(id: java.util.UUID, pinnedData: PinnedData_getWorkflowExport?) : ApiResponse<GetWorkflowExportResponse?> {
+    fun getWorkflowExportWithHttpInfo(id: java.util.UUID, pinnedData: PinnedData_getWorkflowExport? = null) : ApiResponse<GetWorkflowExportResponse?> {
         val localVariableConfig = getWorkflowExportRequestConfig(id = id, pinnedData = pinnedData)
 
         return request<Unit, GetWorkflowExportResponse>(
@@ -1961,7 +2135,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param pinnedData Keep the nodes&#39; pinned test data. (optional)
     * @return RequestConfig
     */
-    fun getWorkflowExportRequestConfig(id: java.util.UUID, pinnedData: PinnedData_getWorkflowExport?) : RequestConfig<Unit> {
+    fun getWorkflowExportRequestConfig(id: java.util.UUID, pinnedData: PinnedData_getWorkflowExport? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2125,6 +2299,108 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     }
 
     /**
+     * enum for parameter state
+     */
+     enum class State_listApprovals(val value: kotlin.String) {
+         @Json(name = "pending") PENDING("pending"),
+         @Json(name = "decided") DECIDED("decided"),
+         ;
+     }
+
+    /**
+    * Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a &#x60;kind&#x60;. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+    * 
+    * @param kinds Comma-separated: workflow, reprice, detected_event. Default all. (optional)
+    * @param state Waiting or decided. (optional, default to pending)
+    * @param page 1-indexed page. (optional, default to 1)
+    * @param limit Rows per page (1-100). (optional, default to 25)
+    * @return ListApprovalsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listApprovals(kinds: kotlin.String? = null, state: State_listApprovals? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListApprovalsResponse {
+        val localVarResponse = listApprovalsWithHttpInfo(kinds = kinds, state = state, page = page, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListApprovalsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a &#x60;kind&#x60;. Decide one with POST /v1/approvals/{kind}/{id}/decide.
+    * 
+    * @param kinds Comma-separated: workflow, reprice, detected_event. Default all. (optional)
+    * @param state Waiting or decided. (optional, default to pending)
+    * @param page 1-indexed page. (optional, default to 1)
+    * @param limit Rows per page (1-100). (optional, default to 25)
+    * @return ApiResponse<ListApprovalsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listApprovalsWithHttpInfo(kinds: kotlin.String? = null, state: State_listApprovals? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListApprovalsResponse?> {
+        val localVariableConfig = listApprovalsRequestConfig(kinds = kinds, state = state, page = page, limit = limit)
+
+        return request<Unit, ListApprovalsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listApprovals
+    *
+    * @param kinds Comma-separated: workflow, reprice, detected_event. Default all. (optional)
+    * @param state Waiting or decided. (optional, default to pending)
+    * @param page 1-indexed page. (optional, default to 1)
+    * @param limit Rows per page (1-100). (optional, default to 25)
+    * @return RequestConfig
+    */
+    fun listApprovalsRequestConfig(kinds: kotlin.String? = null, state: State_listApprovals? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (kinds != null) {
+                    put("kinds", listOf(kinds.toString()))
+                }
+                if (state != null) {
+                    put("state", listOf(state.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/approvals",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Approval requests from flow.approval nodes, newest first (pending only unless status says otherwise). Decide one with POST /v1/workflow-approvals/{id}/decide.
     * 
     * @param status Comma-separated: pending, approved, rejected, expired. Default pending. (optional)
@@ -2140,7 +2416,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorkflowApprovals(status: kotlin.String?, workflowId: java.util.UUID?, page: kotlin.Int?, limit: kotlin.Int?) : ListWorkflowApprovalsResponse {
+    fun listWorkflowApprovals(status: kotlin.String? = null, workflowId: java.util.UUID? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListWorkflowApprovalsResponse {
         val localVarResponse = listWorkflowApprovalsWithHttpInfo(status = status, workflowId = workflowId, page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -2171,7 +2447,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorkflowApprovalsWithHttpInfo(status: kotlin.String?, workflowId: java.util.UUID?, page: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListWorkflowApprovalsResponse?> {
+    fun listWorkflowApprovalsWithHttpInfo(status: kotlin.String? = null, workflowId: java.util.UUID? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListWorkflowApprovalsResponse?> {
         val localVariableConfig = listWorkflowApprovalsRequestConfig(status = status, workflowId = workflowId, page = page, limit = limit)
 
         return request<Unit, ListWorkflowApprovalsResponse>(
@@ -2188,7 +2464,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param limit Rows per page (1-100). (optional, default to 25)
     * @return RequestConfig
     */
-    fun listWorkflowApprovalsRequestConfig(status: kotlin.String?, workflowId: java.util.UUID?, page: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listWorkflowApprovalsRequestConfig(status: kotlin.String? = null, workflowId: java.util.UUID? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2318,7 +2594,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorkflowRuns(id: java.util.UUID, status: kotlin.String?, mode: Mode_listWorkflowRuns?, since: java.time.OffsetDateTime?, until: java.time.OffsetDateTime?, page: kotlin.Int?, limit: kotlin.Int?) : ListWorkflowRunsResponse {
+    fun listWorkflowRuns(id: java.util.UUID, status: kotlin.String? = null, mode: Mode_listWorkflowRuns? = null, since: java.time.OffsetDateTime? = null, until: java.time.OffsetDateTime? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListWorkflowRunsResponse {
         val localVarResponse = listWorkflowRunsWithHttpInfo(id = id, status = status, mode = mode, since = since, until = until, page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -2352,7 +2628,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorkflowRunsWithHttpInfo(id: java.util.UUID, status: kotlin.String?, mode: Mode_listWorkflowRuns?, since: java.time.OffsetDateTime?, until: java.time.OffsetDateTime?, page: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListWorkflowRunsResponse?> {
+    fun listWorkflowRunsWithHttpInfo(id: java.util.UUID, status: kotlin.String? = null, mode: Mode_listWorkflowRuns? = null, since: java.time.OffsetDateTime? = null, until: java.time.OffsetDateTime? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListWorkflowRunsResponse?> {
         val localVariableConfig = listWorkflowRunsRequestConfig(id = id, status = status, mode = mode, since = since, until = until, page = page, limit = limit)
 
         return request<Unit, ListWorkflowRunsResponse>(
@@ -2372,7 +2648,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param limit Rows per page (1-100). (optional, default to 25)
     * @return RequestConfig
     */
-    fun listWorkflowRunsRequestConfig(id: java.util.UUID, status: kotlin.String?, mode: Mode_listWorkflowRuns?, since: java.time.OffsetDateTime?, until: java.time.OffsetDateTime?, page: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listWorkflowRunsRequestConfig(id: java.util.UUID, status: kotlin.String? = null, mode: Mode_listWorkflowRuns? = null, since: java.time.OffsetDateTime? = null, until: java.time.OffsetDateTime? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2436,7 +2712,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorkflowRuns2(workflowId: java.util.UUID?, status: kotlin.String?, mode: Mode_listWorkflowRuns2?, since: java.time.OffsetDateTime?, until: java.time.OffsetDateTime?, page: kotlin.Int?, limit: kotlin.Int?) : ListWorkflowRunsResponse {
+    fun listWorkflowRuns2(workflowId: java.util.UUID? = null, status: kotlin.String? = null, mode: Mode_listWorkflowRuns2? = null, since: java.time.OffsetDateTime? = null, until: java.time.OffsetDateTime? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListWorkflowRunsResponse {
         val localVarResponse = listWorkflowRuns2WithHttpInfo(workflowId = workflowId, status = status, mode = mode, since = since, until = until, page = page, limit = limit)
 
         return when (localVarResponse.responseType) {
@@ -2470,7 +2746,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorkflowRuns2WithHttpInfo(workflowId: java.util.UUID?, status: kotlin.String?, mode: Mode_listWorkflowRuns2?, since: java.time.OffsetDateTime?, until: java.time.OffsetDateTime?, page: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<ListWorkflowRunsResponse?> {
+    fun listWorkflowRuns2WithHttpInfo(workflowId: java.util.UUID? = null, status: kotlin.String? = null, mode: Mode_listWorkflowRuns2? = null, since: java.time.OffsetDateTime? = null, until: java.time.OffsetDateTime? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListWorkflowRunsResponse?> {
         val localVariableConfig = listWorkflowRuns2RequestConfig(workflowId = workflowId, status = status, mode = mode, since = since, until = until, page = page, limit = limit)
 
         return request<Unit, ListWorkflowRunsResponse>(
@@ -2490,7 +2766,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param limit Rows per page (1-100). (optional, default to 25)
     * @return RequestConfig
     */
-    fun listWorkflowRuns2RequestConfig(workflowId: java.util.UUID?, status: kotlin.String?, mode: Mode_listWorkflowRuns2?, since: java.time.OffsetDateTime?, until: java.time.OffsetDateTime?, page: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+    fun listWorkflowRuns2RequestConfig(workflowId: java.util.UUID? = null, status: kotlin.String? = null, mode: Mode_listWorkflowRuns2? = null, since: java.time.OffsetDateTime? = null, until: java.time.OffsetDateTime? = null, page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2609,7 +2885,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorkflowTemplates(category: kotlin.String?, q: kotlin.String?) : ListWorkflowTemplatesResponse {
+    fun listWorkflowTemplates(category: kotlin.String? = null, q: kotlin.String? = null) : ListWorkflowTemplatesResponse {
         val localVarResponse = listWorkflowTemplatesWithHttpInfo(category = category, q = q)
 
         return when (localVarResponse.responseType) {
@@ -2638,7 +2914,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorkflowTemplatesWithHttpInfo(category: kotlin.String?, q: kotlin.String?) : ApiResponse<ListWorkflowTemplatesResponse?> {
+    fun listWorkflowTemplatesWithHttpInfo(category: kotlin.String? = null, q: kotlin.String? = null) : ApiResponse<ListWorkflowTemplatesResponse?> {
         val localVariableConfig = listWorkflowTemplatesRequestConfig(category = category, q = q)
 
         return request<Unit, ListWorkflowTemplatesResponse>(
@@ -2653,7 +2929,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param q Matches name, description, category or tags. (optional)
     * @return RequestConfig
     */
-    fun listWorkflowTemplatesRequestConfig(category: kotlin.String?, q: kotlin.String?) : RequestConfig<Unit> {
+    fun listWorkflowTemplatesRequestConfig(category: kotlin.String? = null, q: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2756,11 +3032,20 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
      }
 
     /**
+     * enum for parameter triggerFamily
+     */
+     enum class TriggerFamily_listWorkflows(val value: kotlin.String) {
+         @Json(name = "inbox") INBOX("inbox"),
+         ;
+     }
+
+    /**
     * List workflows, newest change first. A workflow is a graph of nodes: one or more triggers, then actions, lookups and flow nodes (if, switch, wait, approval…). Each row carries its trigger and node types and a 7-day run sparkline, not the graph (GET /v1/workflows/{id} has it).
     * 
     * @param active Only active (true) or paused (false) workflows. (optional)
     * @param tag Only workflows carrying this tag. (optional)
     * @param trigger Only workflows started by this trigger node type, e.g. on.listing.sold. (optional)
+    * @param triggerFamily Only workflows started by any trigger of this group: inbox &#x3D; a buyer message or offer. (optional)
     * @param q Name contains (case-insensitive). (optional)
     * @param legacyRef The workflow an old automation became: rule:&lt;id&gt;, chain:&lt;id&gt; or sale_event:&lt;id&gt;. (optional)
     * @return ListWorkflowsResponse
@@ -2772,8 +3057,8 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listWorkflows(active: Active_listWorkflows?, tag: kotlin.String?, trigger: kotlin.String?, q: kotlin.String?, legacyRef: kotlin.String?) : ListWorkflowsResponse {
-        val localVarResponse = listWorkflowsWithHttpInfo(active = active, tag = tag, trigger = trigger, q = q, legacyRef = legacyRef)
+    fun listWorkflows(active: Active_listWorkflows? = null, tag: kotlin.String? = null, trigger: kotlin.String? = null, triggerFamily: TriggerFamily_listWorkflows? = null, q: kotlin.String? = null, legacyRef: kotlin.String? = null) : ListWorkflowsResponse {
+        val localVarResponse = listWorkflowsWithHttpInfo(active = active, tag = tag, trigger = trigger, triggerFamily = triggerFamily, q = q, legacyRef = legacyRef)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListWorkflowsResponse
@@ -2796,6 +3081,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param active Only active (true) or paused (false) workflows. (optional)
     * @param tag Only workflows carrying this tag. (optional)
     * @param trigger Only workflows started by this trigger node type, e.g. on.listing.sold. (optional)
+    * @param triggerFamily Only workflows started by any trigger of this group: inbox &#x3D; a buyer message or offer. (optional)
     * @param q Name contains (case-insensitive). (optional)
     * @param legacyRef The workflow an old automation became: rule:&lt;id&gt;, chain:&lt;id&gt; or sale_event:&lt;id&gt;. (optional)
     * @return ApiResponse<ListWorkflowsResponse?>
@@ -2804,8 +3090,8 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listWorkflowsWithHttpInfo(active: Active_listWorkflows?, tag: kotlin.String?, trigger: kotlin.String?, q: kotlin.String?, legacyRef: kotlin.String?) : ApiResponse<ListWorkflowsResponse?> {
-        val localVariableConfig = listWorkflowsRequestConfig(active = active, tag = tag, trigger = trigger, q = q, legacyRef = legacyRef)
+    fun listWorkflowsWithHttpInfo(active: Active_listWorkflows? = null, tag: kotlin.String? = null, trigger: kotlin.String? = null, triggerFamily: TriggerFamily_listWorkflows? = null, q: kotlin.String? = null, legacyRef: kotlin.String? = null) : ApiResponse<ListWorkflowsResponse?> {
+        val localVariableConfig = listWorkflowsRequestConfig(active = active, tag = tag, trigger = trigger, triggerFamily = triggerFamily, q = q, legacyRef = legacyRef)
 
         return request<Unit, ListWorkflowsResponse>(
             localVariableConfig
@@ -2818,11 +3104,12 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * @param active Only active (true) or paused (false) workflows. (optional)
     * @param tag Only workflows carrying this tag. (optional)
     * @param trigger Only workflows started by this trigger node type, e.g. on.listing.sold. (optional)
+    * @param triggerFamily Only workflows started by any trigger of this group: inbox &#x3D; a buyer message or offer. (optional)
     * @param q Name contains (case-insensitive). (optional)
     * @param legacyRef The workflow an old automation became: rule:&lt;id&gt;, chain:&lt;id&gt; or sale_event:&lt;id&gt;. (optional)
     * @return RequestConfig
     */
-    fun listWorkflowsRequestConfig(active: Active_listWorkflows?, tag: kotlin.String?, trigger: kotlin.String?, q: kotlin.String?, legacyRef: kotlin.String?) : RequestConfig<Unit> {
+    fun listWorkflowsRequestConfig(active: Active_listWorkflows? = null, tag: kotlin.String? = null, trigger: kotlin.String? = null, triggerFamily: TriggerFamily_listWorkflows? = null, q: kotlin.String? = null, legacyRef: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -2834,6 +3121,9 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
                 }
                 if (trigger != null) {
                     put("trigger", listOf(trigger.toString()))
+                }
+                if (triggerFamily != null) {
+                    put("triggerFamily", listOf(triggerFamily.toString()))
                 }
                 if (q != null) {
                     put("q", listOf(q.toString()))
@@ -2932,6 +3222,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Replace a workflow chain wholesale.
     * Deprecated: workflow chains are workflows now. Use /v1/workflows.
     * @param id  
+    * @param createWorkflowChainRequest  
     * @return OkResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2942,9 +3233,9 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun updateWorkflowChain(id: java.util.UUID) : OkResponse {
+    fun updateWorkflowChain(id: java.util.UUID, createWorkflowChainRequest: CreateWorkflowChainRequest) : OkResponse {
         @Suppress("DEPRECATION")
-        val localVarResponse = updateWorkflowChainWithHttpInfo(id = id)
+        val localVarResponse = updateWorkflowChainWithHttpInfo(id = id, createWorkflowChainRequest = createWorkflowChainRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as OkResponse
@@ -2965,6 +3256,7 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Replace a workflow chain wholesale.
     * Deprecated: workflow chains are workflows now. Use /v1/workflows.
     * @param id  
+    * @param createWorkflowChainRequest  
     * @return ApiResponse<OkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2972,11 +3264,11 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
     @Deprecated(message = "This operation is deprecated.")
-    fun updateWorkflowChainWithHttpInfo(id: java.util.UUID) : ApiResponse<OkResponse?> {
+    fun updateWorkflowChainWithHttpInfo(id: java.util.UUID, createWorkflowChainRequest: CreateWorkflowChainRequest) : ApiResponse<OkResponse?> {
         @Suppress("DEPRECATION")
-        val localVariableConfig = updateWorkflowChainRequestConfig(id = id)
+        val localVariableConfig = updateWorkflowChainRequestConfig(id = id, createWorkflowChainRequest = createWorkflowChainRequest)
 
-        return request<Unit, OkResponse>(
+        return request<CreateWorkflowChainRequest, OkResponse>(
             localVariableConfig
         )
     }
@@ -2985,13 +3277,15 @@ class WorkflowsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation updateWorkflowChain
     *
     * @param id  
+    * @param createWorkflowChainRequest  
     * @return RequestConfig
     */
     @Deprecated(message = "This operation is deprecated.")
-    fun updateWorkflowChainRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateWorkflowChainRequestConfig(id: java.util.UUID, createWorkflowChainRequest: CreateWorkflowChainRequest) : RequestConfig<CreateWorkflowChainRequest> {
+        val localVariableBody = createWorkflowChainRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(

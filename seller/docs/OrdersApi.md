@@ -6,20 +6,28 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createLiveShipmentLabel**](OrdersApi.md#createLiveShipmentLabel) | **POST** /v1/live-shipments/{id}/label | Buy ONE label for a show box, rated for all its orders packed together; every order takes its tracking and the buyer’s extra postage is refunded.
 [**createLiveShipmentShip**](OrdersApi.md#createLiveShipmentShip) | **POST** /v1/live-shipments/{id}/ship | Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
+[**createOrderBulkCancel**](OrdersApi.md#createOrderBulkCancel) | **POST** /v1/orders/bulk-cancel | Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
 [**createOrderBulkDelete**](OrdersApi.md#createOrderBulkDelete) | **POST** /v1/orders/bulk-delete | Bulk soft- or hard-delete orders by id.
 [**createOrderBulkExport**](OrdersApi.md#createOrderBulkExport) | **POST** /v1/orders/bulk-export | Bulk export selected orders as CSV.
+[**createOrderBulkMarkCompleted**](OrdersApi.md#createOrderBulkMarkCompleted) | **POST** /v1/orders/bulk-mark-completed | Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+[**createOrderBulkMarkDelivered**](OrdersApi.md#createOrderBulkMarkDelivered) | **POST** /v1/orders/bulk-mark-delivered | Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
 [**createOrderBulkMarkDisputed**](OrdersApi.md#createOrderBulkMarkDisputed) | **POST** /v1/orders/bulk-mark-disputed | Bulk mark orders as disputed with a shared reason.
 [**createOrderBulkMarkShipped**](OrdersApi.md#createOrderBulkMarkShipped) | **POST** /v1/orders/bulk-mark-shipped | Bulk flip status&#x3D;shipped, clear the reserved-stock marker, and notify each platform.
+[**createOrderBulkMessage**](OrdersApi.md#createOrderBulkMessage) | **POST** /v1/orders/bulk-message | Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order&#39;s channel or its existing conversation. Per-order results.
 [**createOrderBulkPackingSlip**](OrdersApi.md#createOrderBulkPackingSlip) | **POST** /v1/orders/bulk-packing-slips | Bulk packing slips PDF.
+[**createOrderBulkReprintLabel**](OrdersApi.md#createOrderBulkReprintLabel) | **POST** /v1/orders/bulk-reprint-labels | One PDF of the selected orders&#39; existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
 [**createOrderCancel**](OrdersApi.md#createOrderCancel) | **POST** /v1/orders/{id}/cancel | Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
+[**createOrderCancelRequestRespond**](OrdersApi.md#createOrderCancelRequestRespond) | **POST** /v1/orders/{id}/cancel-request/respond | Approve or decline the buyer&#39;s cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
 [**createOrderCorrectTracking**](OrdersApi.md#createOrderCorrectTracking) | **POST** /v1/orders/{id}/correct-tracking | Correct a wrong tracking number the marketplace already holds.
 [**createOrderDispute**](OrdersApi.md#createOrderDispute) | **POST** /v1/orders/{id}/dispute | Flag an order as disputed.
 [**createOrderImport**](OrdersApi.md#createOrderImport) | **POST** /v1/orders/import | Manually (re-)pull one or more connected platforms&#39; order history for a day-window.
 [**createOrderLabel**](OrdersApi.md#createOrderLabel) | **POST** /v1/orders/{id}/label | Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
+[**createOrderLabelPrint**](OrdersApi.md#createOrderLabelPrint) | **POST** /v1/orders/{id}/label/print | Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
 [**createOrderLabelVoid**](OrdersApi.md#createOrderLabelVoid) | **POST** /v1/orders/{id}/label/void | Void a Crossly Shipping label and refund it to the shipping wallet.
 [**createOrderLinkListing**](OrdersApi.md#createOrderLinkListing) | **POST** /v1/orders/{id}/link-listing | Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 [**createOrderMessage**](OrdersApi.md#createOrderMessage) | **POST** /v1/orders/{id}/message | Message the order&#39;s buyer on the marketplace.
 [**createOrderOrderChat**](OrdersApi.md#createOrderOrderChat) | **POST** /v1/orders/{id}/order-chat | Send a message to the order&#39;s buyer chat on the marketplace. Mirrored into the Crossly inbox.
+[**createOrderPackScan**](OrdersApi.md#createOrderPackScan) | **POST** /v1/orders/{id}/pack-scan | Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
 [**createOrderPickup**](OrdersApi.md#createOrderPickup) | **POST** /v1/orders/pickups | Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 [**createOrderPickupLabel**](OrdersApi.md#createOrderPickupLabel) | **POST** /v1/orders/{id}/pickup-label | Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 [**createOrderPlatformLabelPackage**](OrdersApi.md#createOrderPlatformLabelPackage) | **POST** /v1/orders/{id}/platform-label/package | Save the package (weight oz, box inches) the marketplace prices the label from.
@@ -33,6 +41,7 @@ Method | HTTP request | Description
 [**createOrderRefundById**](OrdersApi.md#createOrderRefundById) | **POST** /v1/orders/{id}/refunds | Refund an order, in full or in part. &#x60;amount&#x60; is dollars; omit it for everything left (or the line items&#39; value). Crossly-marketplace orders refund the buyer&#39;s card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order&#39;s status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
 [**createOrderRefundResolve**](OrdersApi.md#createOrderRefundResolve) | **POST** /v1/orders/{id}/refunds/{refundId}/resolve | Settle an &#x60;unverified&#x60; refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
 [**createOrderScanForm**](OrdersApi.md#createOrderScanForm) | **POST** /v1/orders/scan-forms | Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
+[**createOrderShipGroupLabel**](OrdersApi.md#createOrderShipGroupLabel) | **POST** /v1/orders/ship-groups/{key}/label | Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member&#39;s marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
 [**createOrderTracking**](OrdersApi.md#createOrderTracking) | **POST** /v1/orders/{id}/tracking | Submit tracking number + carrier and notify the platform.
 [**createOrderWhatnotLabel**](OrdersApi.md#createOrderWhatnotLabel) | **POST** /v1/orders/{id}/whatnot/label | Generate the Whatnot shipping label and record it on the order.
 [**createOrderWhatnotPackage**](OrdersApi.md#createOrderWhatnotPackage) | **POST** /v1/orders/{id}/whatnot/package | Save a Whatnot shipment package (weight oz, box inches).
@@ -49,14 +58,17 @@ Method | HTTP request | Description
 [**createRentalReleaseDeposit**](OrdersApi.md#createRentalReleaseDeposit) | **POST** /v1/rentals/{id}/release-deposit | Release the deposit now, without a claim.
 [**createRentalReturned**](OrdersApi.md#createRentalReturned) | **POST** /v1/rentals/{id}/returned | Mark a rental back with you. You then have 3 days to claim damage before the deposit goes back.
 [**createRentalShipped**](OrdersApi.md#createRentalShipped) | **POST** /v1/rentals/{id}/shipped | Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
+[**getDeviceScale**](OrdersApi.md#getDeviceScale) | **GET** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
 [**getOrder**](OrdersApi.md#getOrder) | **GET** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items.
 [**getOrderCancelEligibility**](OrdersApi.md#getOrderCancelEligibility) | **GET** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts.
+[**getOrderCancelRequest**](OrdersApi.md#getOrderCancelRequest) | **GET** /v1/orders/{id}/cancel-request | The buyer&#39;s cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
 [**getOrderCount**](OrdersApi.md#getOrderCount) | **GET** /v1/orders/counts | Tab badge counts by status.
 [**getOrderDeliveryPhoto**](OrdersApi.md#getOrderDeliveryPhoto) | **GET** /v1/orders/{id}/delivery-photo | The courier&#39;s delivery photo for this order, pulled automatically, with where it came from.
 [**getOrderEvidence**](OrdersApi.md#getOrderEvidence) | **GET** /v1/orders/{id}/evidence | Everything recorded about how this order was packed and how it arrived.
 [**getOrderLabelPrint**](OrdersApi.md#getOrderLabelPrint) | **GET** /v1/orders/{id}/label/print | The order&#39;s shipping label as a PDF sized for printing (cropped, upright, fitted).
 [**getOrderOrderChat**](OrdersApi.md#getOrderOrderChat) | **GET** /v1/orders/{id}/order-chat | The order&#39;s buyer chat thread on the marketplace (separate from listing comments): { orderId, platform, messages: [{ id, sender (buyer|seller|platform), body, sentAt, attachments? }], canSend }, oldest message first.
 [**getOrderPackingSlip**](OrdersApi.md#getOrderPackingSlip) | **GET** /v1/orders/{id}/packing-slip | Single-order packing slip PDF.
+[**getOrderPickList**](OrdersApi.md#getOrderPickList) | **GET** /v1/orders/pick-list | The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format&#x3D;pdf for the printable list.
 [**getOrderPlatformLabelOption**](OrdersApi.md#getOrderPlatformLabelOption) | **GET** /v1/orders/{id}/platform-label/options | What buying a marketplace label offers for this order (weight tiers, mailbox state).
 [**getOrderPlatformLabelPackingSlip**](OrdersApi.md#getOrderPlatformLabelPackingSlip) | **GET** /v1/orders/{id}/platform-label/packing-slip | A fresh link to the marketplace&#39;s own packing slip PDF.
 [**getOrderPlatformLabelState**](OrdersApi.md#getOrderPlatformLabelState) | **GET** /v1/orders/{id}/platform-label/state | The marketplace&#39;s shipment for an order (package, label, tracking). Records a label found on it.
@@ -65,22 +77,31 @@ Method | HTTP request | Description
 [**getOrderRefundOption**](OrdersApi.md#getOrderRefundOption) | **GET** /v1/orders/{id}/refund-options | What a refund on this order may be, from the platform&#39;s declared capability: whether Crossly can refund it at all, full and/or partial, what a partial is measured against (total &#x3D; what the buyer paid, item &#x3D; the item price only), whether it may precede shipment, the platform&#39;s own reason keys (when listed, a refund&#39;s reason must be one of them), whether a comment is sent, whether the refund IS cancelling the sale (cancelsSale: Mercari, full only), whether the window closes when the order completes (untilCompleted; windowClosed &#x3D; it has) and a one-line note on what the platform does not allow.
 [**getOrderSalesTax**](OrdersApi.md#getOrderSalesTax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
 [**getOrderScanForm**](OrdersApi.md#getOrderScanForm) | **GET** /v1/orders/scan-forms/{id} | One SCAN form; a queued form is re-read from the carrier and its PDF appears once built.
+[**getOrderShipGroup**](OrdersApi.md#getOrderShipGroup) | **GET** /v1/orders/ship-groups/{key} | One ship-together group. 404 once a member shipped or was cancelled.
 [**getOrderShipment**](OrdersApi.md#getOrderShipment) | **GET** /v1/orders/{id}/shipments | List the parcels an order shipped in.
+[**getOrderShippingProtection**](OrdersApi.md#getOrderShippingProtection) | **GET** /v1/orders/{id}/shipping-protection | Insurance, signature and customs starting values for a Crossly Shipping label.
+[**getOrderSuggestedParcel**](OrdersApi.md#getOrderSuggestedParcel) | **GET** /v1/orders/{id}/suggested-parcel | The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
 [**getOrderWhatnotPackingSlip**](OrdersApi.md#getOrderWhatnotPackingSlip) | **GET** /v1/orders/{id}/whatnot/packing-slip | A fresh link to Whatnot&#39;s packing slip PDF.
 [**getOrderWhatnotShipment**](OrdersApi.md#getOrderWhatnotShipment) | **GET** /v1/orders/{id}/whatnot/shipment | Whatnot shipment for an order (package, label, tracking). Records a label found on it.
 [**getRental**](OrdersApi.md#getRental) | **GET** /v1/rentals/{id} | One rental: its timeline, both sides’ condition photos, payments, extensions and what can be done next.
 [**getRentalCalendar**](OrdersApi.md#getRentalCalendar) | **GET** /v1/rentals/calendar | Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
+[**getRentalInventory**](OrdersApi.md#getRentalInventory) | **GET** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
 [**listLayaways**](OrdersApi.md#listLayaways) | **GET** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 [**listLiveShipments**](OrdersApi.md#listLiveShipments) | **GET** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together.
+[**listLiveStreamVaultFulfilment**](OrdersApi.md#listLiveStreamVaultFulfilment) | **GET** /v1/live-streams/{id}/vault-fulfilment | A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+[**listOrderCancelRequests**](OrdersApi.md#listOrderCancelRequests) | **GET** /v1/orders/cancel-requests | Buyer cancel requests still waiting on you, newest first.
 [**listOrderPickupReady**](OrdersApi.md#listOrderPickupReady) | **GET** /v1/orders/pickup-ready | Orders with a purchased Crossly Shipping label a courier can collect or a SCAN form can cover, grouped by carrier.
 [**listOrderPickups**](OrdersApi.md#listOrderPickups) | **GET** /v1/orders/pickups | Booked carrier pickups, newest first.
 [**listOrderRefunds**](OrdersApi.md#listOrderRefunds) | **GET** /v1/orders/{id}/refunds | Every refund requested on this order through the API or a cancel, newest first (amounts in dollars).
 [**listOrderScanForms**](OrdersApi.md#listOrderScanForms) | **GET** /v1/orders/scan-forms | SCAN forms, newest first.
+[**listOrderShipGroups**](OrdersApi.md#listOrderShipGroups) | **GET** /v1/orders/ship-groups | Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
 [**listOrderUnits**](OrdersApi.md#listOrderUnits) | **GET** /v1/orders/{id}/units | List the identified units that shipped on an order.
 [**listOrders**](OrdersApi.md#listOrders) | **GET** /v1/orders | List orders, each with its sale price, fees, SKU and line items.
 [**listRentalHistory**](OrdersApi.md#listRentalHistory) | **GET** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search.
 [**listRentals**](OrdersApi.md#listRentals) | **GET** /v1/rentals | Rentals of your items, with the ship-to and the outbound label.
 [**updateOrder**](OrdersApi.md#updateOrder) | **PATCH** /v1/orders/{id} | Update order (status, notes, tracking).
+[**updateOrderAssignee**](OrdersApi.md#updateOrderAssignee) | **PATCH** /v1/orders/assignee | Assign many orders to a teammate, round robin across several, or unassign them (null).
+[**updateOrderAssigneeById**](OrdersApi.md#updateOrderAssigneeById) | **PATCH** /v1/orders/{id}/assignee | Assign one order to a teammate, or unassign it (null).
 
 
 <a name="createLiveShipmentLabel"></a>
@@ -132,7 +153,7 @@ Configure PersonalAccessToken:
 
 <a name="createLiveShipmentShip"></a>
 # **createLiveShipmentShip**
-> CreateLiveShipmentShipResponse createLiveShipmentShip(id)
+> CreateLiveShipmentShipResponse createLiveShipmentShip(id, createLiveShipmentShipRequest)
 
 Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
 
@@ -144,8 +165,9 @@ Ship a show box with your own label: every order is marked shipped with this tra
 
 val apiInstance = OrdersApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createLiveShipmentShipRequest : CreateLiveShipmentShipRequest =  // CreateLiveShipmentShipRequest | 
 try {
-    val result : CreateLiveShipmentShipResponse = apiInstance.createLiveShipmentShip(id)
+    val result : CreateLiveShipmentShipResponse = apiInstance.createLiveShipmentShip(id, createLiveShipmentShipRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createLiveShipmentShip")
@@ -161,6 +183,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createLiveShipmentShipRequest** | **CreateLiveShipmentShipRequest**|  |
 
 ### Return type
 
@@ -174,12 +197,59 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createOrderBulkCancel"></a>
+# **createOrderBulkCancel**
+> CreateOrderBulkCancelResponse createOrderBulkCancel(createOrderBulkCancelRequest)
+
+Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val createOrderBulkCancelRequest : CreateOrderBulkCancelRequest =  // CreateOrderBulkCancelRequest | 
+try {
+    val result : CreateOrderBulkCancelResponse = apiInstance.createOrderBulkCancel(createOrderBulkCancelRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createOrderBulkCancel")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createOrderBulkCancel")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkCancelRequest** | **CreateOrderBulkCancelRequest**|  |
+
+### Return type
+
+**CreateOrderBulkCancelResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderBulkDelete"></a>
 # **createOrderBulkDelete**
-> CreateOrderBulkDeleteResponse createOrderBulkDelete()
+> CreateOrderBulkDeleteResponse createOrderBulkDelete(createOrderBulkDeleteRequest)
 
 Bulk soft- or hard-delete orders by id.
 
@@ -190,8 +260,9 @@ Bulk soft- or hard-delete orders by id.
 //import net.crossly.models.*
 
 val apiInstance = OrdersApi()
+val createOrderBulkDeleteRequest : CreateOrderBulkDeleteRequest =  // CreateOrderBulkDeleteRequest | 
 try {
-    val result : CreateOrderBulkDeleteResponse = apiInstance.createOrderBulkDelete()
+    val result : CreateOrderBulkDeleteResponse = apiInstance.createOrderBulkDelete(createOrderBulkDeleteRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderBulkDelete")
@@ -203,7 +274,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkDeleteRequest** | **CreateOrderBulkDeleteRequest**|  |
 
 ### Return type
 
@@ -217,12 +291,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderBulkExport"></a>
 # **createOrderBulkExport**
-> kotlin.String createOrderBulkExport()
+> kotlin.String createOrderBulkExport(createOrderBulkExportRequest)
 
 Bulk export selected orders as CSV.
 
@@ -233,8 +307,9 @@ Bulk export selected orders as CSV.
 //import net.crossly.models.*
 
 val apiInstance = OrdersApi()
+val createOrderBulkExportRequest : CreateOrderBulkExportRequest =  // CreateOrderBulkExportRequest | 
 try {
-    val result : kotlin.String = apiInstance.createOrderBulkExport()
+    val result : kotlin.String = apiInstance.createOrderBulkExport(createOrderBulkExportRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderBulkExport")
@@ -246,7 +321,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest**|  |
 
 ### Return type
 
@@ -260,12 +338,106 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createOrderBulkMarkCompleted"></a>
+# **createOrderBulkMarkCompleted**
+> CreateOrderBulkMarkCompletedResponse createOrderBulkMarkCompleted(createOrderBulkExportRequest)
+
+Mark orders completed. Per-order results; closed or unshipped orders (other than local pickup) are skipped with the reason.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val createOrderBulkExportRequest : CreateOrderBulkExportRequest =  // CreateOrderBulkExportRequest | 
+try {
+    val result : CreateOrderBulkMarkCompletedResponse = apiInstance.createOrderBulkMarkCompleted(createOrderBulkExportRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createOrderBulkMarkCompleted")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createOrderBulkMarkCompleted")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest**|  |
+
+### Return type
+
+**CreateOrderBulkMarkCompletedResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createOrderBulkMarkDelivered"></a>
+# **createOrderBulkMarkDelivered**
+> CreateOrderBulkMarkCompletedResponse createOrderBulkMarkDelivered(createOrderBulkExportRequest)
+
+Mark shipped orders delivered (fires order.delivered once each). Per-order results; closed or unshipped orders are skipped with the reason.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val createOrderBulkExportRequest : CreateOrderBulkExportRequest =  // CreateOrderBulkExportRequest | 
+try {
+    val result : CreateOrderBulkMarkCompletedResponse = apiInstance.createOrderBulkMarkDelivered(createOrderBulkExportRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createOrderBulkMarkDelivered")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createOrderBulkMarkDelivered")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest**|  |
+
+### Return type
+
+**CreateOrderBulkMarkCompletedResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderBulkMarkDisputed"></a>
 # **createOrderBulkMarkDisputed**
-> UpdatedResponse createOrderBulkMarkDisputed()
+> UpdatedResponse createOrderBulkMarkDisputed(createOrderBulkMarkDisputedRequest)
 
 Bulk mark orders as disputed with a shared reason.
 
@@ -276,8 +448,9 @@ Bulk mark orders as disputed with a shared reason.
 //import net.crossly.models.*
 
 val apiInstance = OrdersApi()
+val createOrderBulkMarkDisputedRequest : CreateOrderBulkMarkDisputedRequest =  // CreateOrderBulkMarkDisputedRequest | 
 try {
-    val result : UpdatedResponse = apiInstance.createOrderBulkMarkDisputed()
+    val result : UpdatedResponse = apiInstance.createOrderBulkMarkDisputed(createOrderBulkMarkDisputedRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderBulkMarkDisputed")
@@ -289,7 +462,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMarkDisputedRequest** | **CreateOrderBulkMarkDisputedRequest**|  |
 
 ### Return type
 
@@ -303,12 +479,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderBulkMarkShipped"></a>
 # **createOrderBulkMarkShipped**
-> CreateOrderBulkMarkShippedResponse createOrderBulkMarkShipped()
+> CreateOrderBulkMarkShippedResponse createOrderBulkMarkShipped(createOrderBulkMarkShippedRequest)
 
 Bulk flip status&#x3D;shipped, clear the reserved-stock marker, and notify each platform.
 
@@ -319,8 +495,9 @@ Bulk flip status&#x3D;shipped, clear the reserved-stock marker, and notify each 
 //import net.crossly.models.*
 
 val apiInstance = OrdersApi()
+val createOrderBulkMarkShippedRequest : CreateOrderBulkMarkShippedRequest =  // CreateOrderBulkMarkShippedRequest | 
 try {
-    val result : CreateOrderBulkMarkShippedResponse = apiInstance.createOrderBulkMarkShipped()
+    val result : CreateOrderBulkMarkShippedResponse = apiInstance.createOrderBulkMarkShipped(createOrderBulkMarkShippedRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderBulkMarkShipped")
@@ -332,7 +509,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMarkShippedRequest** | **CreateOrderBulkMarkShippedRequest**|  |
 
 ### Return type
 
@@ -346,12 +526,59 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createOrderBulkMessage"></a>
+# **createOrderBulkMessage**
+> CreateOrderBulkMessageResponse createOrderBulkMessage(createOrderBulkMessageRequest)
+
+Message the buyers of up to 100 orders: one body or saved reply (templateId), {buyer} {item} {price} {tracking} filled per order, sent on each order&#39;s channel or its existing conversation. Per-order results.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val createOrderBulkMessageRequest : CreateOrderBulkMessageRequest =  // CreateOrderBulkMessageRequest | 
+try {
+    val result : CreateOrderBulkMessageResponse = apiInstance.createOrderBulkMessage(createOrderBulkMessageRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createOrderBulkMessage")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createOrderBulkMessage")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkMessageRequest** | **CreateOrderBulkMessageRequest**|  |
+
+### Return type
+
+**CreateOrderBulkMessageResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderBulkPackingSlip"></a>
 # **createOrderBulkPackingSlip**
-> java.io.File createOrderBulkPackingSlip()
+> java.io.File createOrderBulkPackingSlip(createOrderBulkExportRequest)
 
 Bulk packing slips PDF.
 
@@ -362,8 +589,9 @@ Bulk packing slips PDF.
 //import net.crossly.models.*
 
 val apiInstance = OrdersApi()
+val createOrderBulkExportRequest : CreateOrderBulkExportRequest =  // CreateOrderBulkExportRequest | 
 try {
-    val result : java.io.File = apiInstance.createOrderBulkPackingSlip()
+    val result : java.io.File = apiInstance.createOrderBulkPackingSlip(createOrderBulkExportRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderBulkPackingSlip")
@@ -375,7 +603,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkExportRequest** | **CreateOrderBulkExportRequest**|  |
 
 ### Return type
 
@@ -389,12 +620,59 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createOrderBulkReprintLabel"></a>
+# **createOrderBulkReprintLabel**
+> java.io.File createOrderBulkReprintLabel(createOrderBulkReprintLabelRequest)
+
+One PDF of the selected orders&#39; existing shipping labels in one paper size (4x6, letter, a4, native). Buys nothing.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val createOrderBulkReprintLabelRequest : CreateOrderBulkReprintLabelRequest =  // CreateOrderBulkReprintLabelRequest | 
+try {
+    val result : java.io.File = apiInstance.createOrderBulkReprintLabel(createOrderBulkReprintLabelRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createOrderBulkReprintLabel")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createOrderBulkReprintLabel")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderBulkReprintLabelRequest** | **CreateOrderBulkReprintLabelRequest**|  |
+
+### Return type
+
+**java.io.File**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderCancel"></a>
 # **createOrderCancel**
-> CreateOrderCancelResponse createOrderCancel(id)
+> CreateOrderCancelResponse createOrderCancel(id, createOrderCancelRequest)
 
 Cancel an order before it ships. Crossly-marketplace orders refund the buyer (also needs orders:refund) and restock; crossposted orders go to the marketplace, or fail not_supported_on_platform (recordOnly: true records a cancel made on the marketplace). Fires order.cancelled.
 
@@ -406,8 +684,9 @@ Cancel an order before it ships. Crossly-marketplace orders refund the buyer (al
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderCancelRequest : CreateOrderCancelRequest =  // CreateOrderCancelRequest | 
 try {
-    val result : CreateOrderCancelResponse = apiInstance.createOrderCancel(id)
+    val result : CreateOrderCancelResponse = apiInstance.createOrderCancel(id, createOrderCancelRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderCancel")
@@ -423,6 +702,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderCancelRequest** | **CreateOrderCancelRequest**|  | [optional]
 
 ### Return type
 
@@ -436,12 +716,61 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createOrderCancelRequestRespond"></a>
+# **createOrderCancelRequestRespond**
+> CreateOrderCancelRequestRespondResponse createOrderCancelRequestRespond(id, createOrderCancelRequestRespondRequest)
+
+Approve or decline the buyer&#39;s cancel request. Approve cancels the order on the marketplace (Crossly-marketplace orders refund the buyer: also needs orders:refund) and restocks; decline is recorded and nextStep says to decline it on the marketplace, which Crossly cannot do there yet.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderCancelRequestRespondRequest : CreateOrderCancelRequestRespondRequest =  // CreateOrderCancelRequestRespondRequest | 
+try {
+    val result : CreateOrderCancelRequestRespondResponse = apiInstance.createOrderCancelRequestRespond(id, createOrderCancelRequestRespondRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createOrderCancelRequestRespond")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createOrderCancelRequestRespond")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+ **createOrderCancelRequestRespondRequest** | **CreateOrderCancelRequestRespondRequest**|  | [optional]
+
+### Return type
+
+**CreateOrderCancelRequestRespondResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderCorrectTracking"></a>
 # **createOrderCorrectTracking**
-> CreateOrderCorrectTrackingResponse createOrderCorrectTracking(id)
+> CreateOrderCorrectTrackingResponse createOrderCorrectTracking(id, createOrderCorrectTrackingRequest)
 
 Correct a wrong tracking number the marketplace already holds.
 
@@ -455,8 +784,9 @@ Replaces the order&#39;s tracking number with &#x60;trackingNumber&#x60;, on Cro
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderCorrectTrackingRequest : CreateOrderCorrectTrackingRequest =  // CreateOrderCorrectTrackingRequest | 
 try {
-    val result : CreateOrderCorrectTrackingResponse = apiInstance.createOrderCorrectTracking(id)
+    val result : CreateOrderCorrectTrackingResponse = apiInstance.createOrderCorrectTracking(id, createOrderCorrectTrackingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderCorrectTracking")
@@ -472,6 +802,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderCorrectTrackingRequest** | **CreateOrderCorrectTrackingRequest**|  | [optional]
 
 ### Return type
 
@@ -485,12 +816,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderDispute"></a>
 # **createOrderDispute**
-> CreateOrderDisputeResponse createOrderDispute(id)
+> CreateOrderDisputeResponse createOrderDispute(id, createOrderDisputeRequest)
 
 Flag an order as disputed.
 
@@ -502,8 +833,9 @@ Flag an order as disputed.
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderDisputeRequest : CreateOrderDisputeRequest =  // CreateOrderDisputeRequest | 
 try {
-    val result : CreateOrderDisputeResponse = apiInstance.createOrderDispute(id)
+    val result : CreateOrderDisputeResponse = apiInstance.createOrderDispute(id, createOrderDisputeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderDispute")
@@ -519,6 +851,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderDisputeRequest** | **CreateOrderDisputeRequest**|  |
 
 ### Return type
 
@@ -532,12 +865,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderImport"></a>
 # **createOrderImport**
-> CreateOrderImportResponse createOrderImport()
+> CreateOrderImportResponse createOrderImport(createOrderImportRequest)
 
 Manually (re-)pull one or more connected platforms&#39; order history for a day-window.
 
@@ -548,8 +881,9 @@ Manually (re-)pull one or more connected platforms&#39; order history for a day-
 //import net.crossly.models.*
 
 val apiInstance = OrdersApi()
+val createOrderImportRequest : CreateOrderImportRequest =  // CreateOrderImportRequest | 
 try {
-    val result : CreateOrderImportResponse = apiInstance.createOrderImport()
+    val result : CreateOrderImportResponse = apiInstance.createOrderImport(createOrderImportRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderImport")
@@ -561,7 +895,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderImportRequest** | **CreateOrderImportRequest**|  |
 
 ### Return type
 
@@ -575,12 +912,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderLabel"></a>
 # **createOrderLabel**
-> CreateOrderLabelResponse createOrderLabel(id)
+> CreateOrderLabelResponse createOrderLabel(id, createOrderLabelRequest)
 
 Purchase a Crossly Shipping label. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 
@@ -592,8 +929,9 @@ Purchase a Crossly Shipping label. An order that already has a label answers 409
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderLabelRequest : CreateOrderLabelRequest =  // CreateOrderLabelRequest | 
 try {
-    val result : CreateOrderLabelResponse = apiInstance.createOrderLabel(id)
+    val result : CreateOrderLabelResponse = apiInstance.createOrderLabel(id, createOrderLabelRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderLabel")
@@ -609,6 +947,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderLabelRequest** | **CreateOrderLabelRequest**|  |
 
 ### Return type
 
@@ -622,7 +961,56 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createOrderLabelPrint"></a>
+# **createOrderLabelPrint**
+> CreateOrderLabelPrintResponse createOrderLabelPrint(id, createOrderLabelPrintRequest)
+
+Send the label to your print agent: mode agent (jobId), pdf (url, reason no_agent | offline | not_capable) or skipped (already_printed; pass reprint true to print again).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderLabelPrintRequest : CreateOrderLabelPrintRequest =  // CreateOrderLabelPrintRequest | 
+try {
+    val result : CreateOrderLabelPrintResponse = apiInstance.createOrderLabelPrint(id, createOrderLabelPrintRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createOrderLabelPrint")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createOrderLabelPrint")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+ **createOrderLabelPrintRequest** | **CreateOrderLabelPrintRequest**|  | [optional]
+
+### Return type
+
+**CreateOrderLabelPrintResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderLabelVoid"></a>
@@ -676,7 +1064,7 @@ Configure PersonalAccessToken:
 
 <a name="createOrderLinkListing"></a>
 # **createOrderLinkListing**
-> CreateOrderLinkListingResponse createOrderLinkListing(id)
+> CreateOrderLinkListingResponse createOrderLinkListing(id, createOrderLinkListingRequest)
 
 Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere).
 
@@ -690,8 +1078,9 @@ For an order whose listing is an auto-created external-sale stub. Body: { listin
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderLinkListingRequest : CreateOrderLinkListingRequest =  // CreateOrderLinkListingRequest | 
 try {
-    val result : CreateOrderLinkListingResponse = apiInstance.createOrderLinkListing(id)
+    val result : CreateOrderLinkListingResponse = apiInstance.createOrderLinkListing(id, createOrderLinkListingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderLinkListing")
@@ -707,6 +1096,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderLinkListingRequest** | **CreateOrderLinkListingRequest**|  |
 
 ### Return type
 
@@ -720,12 +1110,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderMessage"></a>
 # **createOrderMessage**
-> CreateOrderMessageResponse createOrderMessage(id)
+> CreateOrderMessageResponse createOrderMessage(id, createOrderMessageRequest)
 
 Message the order&#39;s buyer on the marketplace.
 
@@ -737,8 +1127,9 @@ Message the order&#39;s buyer on the marketplace.
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderMessageRequest : CreateOrderMessageRequest =  // CreateOrderMessageRequest | 
 try {
-    val result : CreateOrderMessageResponse = apiInstance.createOrderMessage(id)
+    val result : CreateOrderMessageResponse = apiInstance.createOrderMessage(id, createOrderMessageRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderMessage")
@@ -754,6 +1145,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderMessageRequest** | **CreateOrderMessageRequest**|  |
 
 ### Return type
 
@@ -767,7 +1159,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderOrderChat"></a>
@@ -819,9 +1211,58 @@ Configure PersonalAccessToken:
  - **Content-Type**: application/json
  - **Accept**: application/json
 
+<a name="createOrderPackScan"></a>
+# **createOrderPackScan**
+> CreateOrderPackScanResponse createOrderPackScan(id, createOrderPackScanRequest)
+
+Check a scanned item against the order being packed (a SKU, custom label, item id, unit serial or passport code; a matching unit is attached to the order): ok true with matchedBy (sku | custom_label | item_id | serial | passport), expectedQuantity and, for a unit, unit { unitId, serial, passportCode, unitsPacked }; or ok false, a blocking refusal, with reason (wrong_item | no_item | unit_unavailable | order_complete) and the expected item.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderPackScanRequest : CreateOrderPackScanRequest =  // CreateOrderPackScanRequest | 
+try {
+    val result : CreateOrderPackScanResponse = apiInstance.createOrderPackScan(id, createOrderPackScanRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createOrderPackScan")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createOrderPackScan")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+ **createOrderPackScanRequest** | **CreateOrderPackScanRequest**|  | [optional]
+
+### Return type
+
+**CreateOrderPackScanResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
 <a name="createOrderPickup"></a>
 # **createOrderPickup**
-> CreateOrderPickupResponse createOrderPickup()
+> CreateOrderPickupResponse createOrderPickup(createOrderPickupRequest)
 
 Book a carrier pickup for labelled orders (one carrier per pickup; window at least an hour, up to 14 days ahead).
 
@@ -832,8 +1273,9 @@ Book a carrier pickup for labelled orders (one carrier per pickup; window at lea
 //import net.crossly.models.*
 
 val apiInstance = OrdersApi()
+val createOrderPickupRequest : CreateOrderPickupRequest =  // CreateOrderPickupRequest | 
 try {
-    val result : CreateOrderPickupResponse = apiInstance.createOrderPickup()
+    val result : CreateOrderPickupResponse = apiInstance.createOrderPickup(createOrderPickupRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderPickup")
@@ -845,7 +1287,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderPickupRequest** | **CreateOrderPickupRequest**|  |
 
 ### Return type
 
@@ -859,12 +1304,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderPickupLabel"></a>
 # **createOrderPickupLabel**
-> CreateOrderPickupLabelResponse createOrderPickupLabel(id)
+> CreateOrderPickupLabelResponse createOrderPickupLabel(id, createOrderPickupLabelRequest)
 
 Buy the carrier label for a Crossly order the buyer collects from a pickup point (debits your shipping wallet). 402 when the wallet is short. An order that already has a label answers 409 label_exists unless allowSecondLabel is true.
 
@@ -876,8 +1321,9 @@ Buy the carrier label for a Crossly order the buyer collects from a pickup point
 
 val apiInstance = OrdersApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createOrderPickupLabelRequest : CreateOrderPickupLabelRequest =  // CreateOrderPickupLabelRequest | 
 try {
-    val result : CreateOrderPickupLabelResponse = apiInstance.createOrderPickupLabel(id)
+    val result : CreateOrderPickupLabelResponse = apiInstance.createOrderPickupLabel(id, createOrderPickupLabelRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderPickupLabel")
@@ -893,6 +1339,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createOrderPickupLabelRequest** | **CreateOrderPickupLabelRequest**|  | [optional]
 
 ### Return type
 
@@ -906,7 +1353,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderPlatformLabelPackage"></a>
@@ -1193,9 +1640,11 @@ Configure PersonalAccessToken:
 
 <a name="createOrderRate"></a>
 # **createOrderRate**
-> CreateOrderRateResponse createOrderRate(id)
+> CreateOrderRateResponse createOrderRate(id, createOrderRateRequest)
 
 Crossly Shipping rate quote for an order.
+
+Optional add-ons, priced into every quoted rate and carried by the label bought from one: &#x60;insurance&#x60; ({ amountCents }, null &#x3D; none), &#x60;signature&#x60; (none | standard | adult) and, for a label that crosses a border, &#x60;customs&#x60; ({ contentsType, items[{ description, quantity, valueCents, hsCode?, originCountry, weightOz? }], eelPfc? }). Omitted fields follow the store’s rules; GET /v1/orders/{id}/shipping-protection returns the starting values.
 
 ### Example
 ```kotlin
@@ -1205,8 +1654,9 @@ Crossly Shipping rate quote for an order.
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderRateRequest : CreateOrderRateRequest =  // CreateOrderRateRequest | 
 try {
-    val result : CreateOrderRateResponse = apiInstance.createOrderRate(id)
+    val result : CreateOrderRateResponse = apiInstance.createOrderRate(id, createOrderRateRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderRate")
@@ -1222,6 +1672,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderRateRequest** | **CreateOrderRateRequest**|  |
 
 ### Return type
 
@@ -1235,12 +1686,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderRefund"></a>
 # **createOrderRefund**
-> CreateOrderRefundResponse createOrderRefund(id)
+> CreateOrderRefundResponse createOrderRefund(id, createOrderRefundRequest)
 
 DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
 
@@ -1252,8 +1703,9 @@ DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in 
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderRefundRequest : CreateOrderRefundRequest =  // CreateOrderRefundRequest | 
 try {
-    val result : CreateOrderRefundResponse = apiInstance.createOrderRefund(id)
+    val result : CreateOrderRefundResponse = apiInstance.createOrderRefund(id, createOrderRefundRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderRefund")
@@ -1269,6 +1721,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderRefundRequest** | **CreateOrderRefundRequest**|  | [optional]
 
 ### Return type
 
@@ -1282,12 +1735,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderRefundById"></a>
 # **createOrderRefundById**
-> CreateOrderRefundByIdResponse createOrderRefundById(id)
+> CreateOrderRefundByIdResponse createOrderRefundById(id, createOrderRefundByIdRequest)
 
 Refund an order, in full or in part. &#x60;amount&#x60; is dollars; omit it for everything left (or the line items&#39; value). Crossly-marketplace orders refund the buyer&#39;s card; crossposted orders refund through the marketplace, or fail not_supported_on_platform. Never refunds past the order (refund_exceeds_remaining). The same request twice refunds once: send an Idempotency-Key (without one, the body is the key). A partial refund keeps the order&#39;s status. What the platform takes (full/partial, its own reason keys, a comment) is GET /v1/orders/{id}/refund-options; a request outside it fails partial_refund_unsupported, invalid_refund_reason or refund_exceeds_item_amount. Fires order.refunded.
 
@@ -1299,8 +1752,9 @@ Refund an order, in full or in part. &#x60;amount&#x60; is dollars; omit it for 
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderRefundByIdRequest : CreateOrderRefundByIdRequest =  // CreateOrderRefundByIdRequest | 
 try {
-    val result : CreateOrderRefundByIdResponse = apiInstance.createOrderRefundById(id)
+    val result : CreateOrderRefundByIdResponse = apiInstance.createOrderRefundById(id, createOrderRefundByIdRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderRefundById")
@@ -1316,6 +1770,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderRefundByIdRequest** | **CreateOrderRefundByIdRequest**|  | [optional]
 
 ### Return type
 
@@ -1329,12 +1784,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderRefundResolve"></a>
 # **createOrderRefundResolve**
-> ListOrderRefundsItem createOrderRefundResolve(id, refundId)
+> ListOrderRefundsItem createOrderRefundResolve(id, refundId, createOrderRefundResolveRequest)
 
 Settle an &#x60;unverified&#x60; refund (one Crossly could not confirm with the marketplace after its request was interrupted) once you have checked the marketplace: succeeded (with the amount actually refunded, dollars) or failed (nothing moved; the same Idempotency-Key can then try again). Crossly-marketplace refunds are confirmed by support instead.
 
@@ -1347,8 +1802,9 @@ Settle an &#x60;unverified&#x60; refund (one Crossly could not confirm with the 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
 val refundId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderRefundResolveRequest : CreateOrderRefundResolveRequest =  // CreateOrderRefundResolveRequest | 
 try {
-    val result : ListOrderRefundsItem = apiInstance.createOrderRefundResolve(id, refundId)
+    val result : ListOrderRefundsItem = apiInstance.createOrderRefundResolve(id, refundId, createOrderRefundResolveRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderRefundResolve")
@@ -1365,6 +1821,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
  **refundId** | **java.util.UUID**|  |
+ **createOrderRefundResolveRequest** | **CreateOrderRefundResolveRequest**|  | [optional]
 
 ### Return type
 
@@ -1378,12 +1835,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderScanForm"></a>
 # **createOrderScanForm**
-> CreateOrderScanFormResponse createOrderScanForm()
+> CreateOrderScanFormResponse createOrderScanForm(createOrderScanFormRequest)
 
 Create SCAN forms (one per carrier account and ship-from address) for labels the carrier has not scanned yet.
 
@@ -1394,8 +1851,9 @@ Create SCAN forms (one per carrier account and ship-from address) for labels the
 //import net.crossly.models.*
 
 val apiInstance = OrdersApi()
+val createOrderScanFormRequest : CreateOrderScanFormRequest =  // CreateOrderScanFormRequest | 
 try {
-    val result : CreateOrderScanFormResponse = apiInstance.createOrderScanForm()
+    val result : CreateOrderScanFormResponse = apiInstance.createOrderScanForm(createOrderScanFormRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderScanForm")
@@ -1407,7 +1865,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderScanFormRequest** | **CreateOrderScanFormRequest**|  | [optional]
 
 ### Return type
 
@@ -1421,12 +1882,61 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createOrderShipGroupLabel"></a>
+# **createOrderShipGroupLabel**
+> CreateOrderShipGroupLabelResponse createOrderShipGroupLabel(key, createOrderShipGroupLabelRequest)
+
+Buy ONE label for a ship-together group (rateId from POST /v1/orders/{leadOrderId}/rates) and put its tracking on every member, telling each member&#39;s marketplace. refundShipping refunds Crossly buyers the shipping the combined label did not use (needs orders:refund).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val key : kotlin.String = key_example // kotlin.String | The group key from GET /v1/orders/ship-groups (a-… or b-…).
+val createOrderShipGroupLabelRequest : CreateOrderShipGroupLabelRequest =  // CreateOrderShipGroupLabelRequest | 
+try {
+    val result : CreateOrderShipGroupLabelResponse = apiInstance.createOrderShipGroupLabel(key, createOrderShipGroupLabelRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createOrderShipGroupLabel")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createOrderShipGroupLabel")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key** | **kotlin.String**| The group key from GET /v1/orders/ship-groups (a-… or b-…). |
+ **createOrderShipGroupLabelRequest** | **CreateOrderShipGroupLabelRequest**|  | [optional]
+
+### Return type
+
+**CreateOrderShipGroupLabelResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderTracking"></a>
 # **createOrderTracking**
-> CreateOrderTrackingResponse createOrderTracking(id)
+> CreateOrderTrackingResponse createOrderTracking(id, createOrderTrackingRequest)
 
 Submit tracking number + carrier and notify the platform.
 
@@ -1438,8 +1948,9 @@ Submit tracking number + carrier and notify the platform.
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderTrackingRequest : CreateOrderTrackingRequest =  // CreateOrderTrackingRequest | 
 try {
-    val result : CreateOrderTrackingResponse = apiInstance.createOrderTracking(id)
+    val result : CreateOrderTrackingResponse = apiInstance.createOrderTracking(id, createOrderTrackingRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderTracking")
@@ -1455,6 +1966,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderTrackingRequest** | **CreateOrderTrackingRequest**|  |
 
 ### Return type
 
@@ -1468,12 +1980,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderWhatnotLabel"></a>
 # **createOrderWhatnotLabel**
-> CreateOrderWhatnotLabelResponse createOrderWhatnotLabel(id)
+> CreateOrderWhatnotLabelResponse createOrderWhatnotLabel(id, createOrderWhatnotLabelRequest)
 
 Generate the Whatnot shipping label and record it on the order.
 
@@ -1485,8 +1997,9 @@ Generate the Whatnot shipping label and record it on the order.
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderWhatnotLabelRequest : CreateOrderWhatnotLabelRequest =  // CreateOrderWhatnotLabelRequest | 
 try {
-    val result : CreateOrderWhatnotLabelResponse = apiInstance.createOrderWhatnotLabel(id)
+    val result : CreateOrderWhatnotLabelResponse = apiInstance.createOrderWhatnotLabel(id, createOrderWhatnotLabelRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderWhatnotLabel")
@@ -1502,6 +2015,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderWhatnotLabelRequest** | **CreateOrderWhatnotLabelRequest**|  | [optional]
 
 ### Return type
 
@@ -1515,12 +2029,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderWhatnotPackage"></a>
 # **createOrderWhatnotPackage**
-> GetOrderWhatnotShipmentResponse createOrderWhatnotPackage(id)
+> GetOrderWhatnotShipmentResponse createOrderWhatnotPackage(id, createOrderWhatnotPackageRequest)
 
 Save a Whatnot shipment package (weight oz, box inches).
 
@@ -1532,8 +2046,9 @@ Save a Whatnot shipment package (weight oz, box inches).
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderWhatnotPackageRequest : CreateOrderWhatnotPackageRequest =  // CreateOrderWhatnotPackageRequest | 
 try {
-    val result : GetOrderWhatnotShipmentResponse = apiInstance.createOrderWhatnotPackage(id)
+    val result : GetOrderWhatnotShipmentResponse = apiInstance.createOrderWhatnotPackage(id, createOrderWhatnotPackageRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderWhatnotPackage")
@@ -1549,6 +2064,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderWhatnotPackageRequest** | **CreateOrderWhatnotPackageRequest**|  |
 
 ### Return type
 
@@ -1562,12 +2078,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createOrderWhatnotPackageQuote"></a>
 # **createOrderWhatnotPackageQuote**
-> CreateOrderWhatnotPackageQuoteResponse createOrderWhatnotPackageQuote(id)
+> CreateOrderWhatnotPackageQuoteResponse createOrderWhatnotPackageQuote(id, createOrderWhatnotPackageRequest)
 
 Quote what a Whatnot package change costs (cents).
 
@@ -1579,8 +2095,9 @@ Quote what a Whatnot package change costs (cents).
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createOrderWhatnotPackageRequest : CreateOrderWhatnotPackageRequest =  // CreateOrderWhatnotPackageRequest | 
 try {
-    val result : CreateOrderWhatnotPackageQuoteResponse = apiInstance.createOrderWhatnotPackageQuote(id)
+    val result : CreateOrderWhatnotPackageQuoteResponse = apiInstance.createOrderWhatnotPackageQuote(id, createOrderWhatnotPackageRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createOrderWhatnotPackageQuote")
@@ -1596,6 +2113,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **createOrderWhatnotPackageRequest** | **CreateOrderWhatnotPackageRequest**|  |
 
 ### Return type
 
@@ -1609,7 +2127,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createRentalApprove"></a>
@@ -1708,7 +2226,7 @@ Configure PersonalAccessToken:
 
 <a name="createRentalClaim"></a>
 # **createRentalClaim**
-> RentalResponse createRentalClaim(id)
+> RentalResponse createRentalClaim(id, createRentalClaimRequest)
 
 Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of the return, or 14 days after the end if it never came back.
 
@@ -1720,8 +2238,9 @@ Claim part or all of the deposit (cents, a note, photo URLs): within 3 days of t
 
 val apiInstance = OrdersApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createRentalClaimRequest : CreateRentalClaimRequest =  // CreateRentalClaimRequest | 
 try {
-    val result : RentalResponse = apiInstance.createRentalClaim(id)
+    val result : RentalResponse = apiInstance.createRentalClaim(id, createRentalClaimRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createRentalClaim")
@@ -1737,6 +2256,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createRentalClaimRequest** | **CreateRentalClaimRequest**|  |
 
 ### Return type
 
@@ -1750,7 +2270,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createRentalDecline"></a>
@@ -1849,7 +2369,7 @@ Configure PersonalAccessToken:
 
 <a name="createRentalExtensionDecide"></a>
 # **createRentalExtensionDecide**
-> CreateRentalExtensionDecideResponse createRentalExtensionDecide(id, extensionId)
+> CreateRentalExtensionDecideResponse createRentalExtensionDecide(id, extensionId, createRentalExtensionDecideRequest)
 
 Approve or decline a renter’s request for more days.
 
@@ -1862,8 +2382,9 @@ Approve or decline a renter’s request for more days.
 val apiInstance = OrdersApi()
 val id : kotlin.String = id_example // kotlin.String | 
 val extensionId : kotlin.String = extensionId_example // kotlin.String | 
+val createRentalExtensionDecideRequest : CreateRentalExtensionDecideRequest =  // CreateRentalExtensionDecideRequest | 
 try {
-    val result : CreateRentalExtensionDecideResponse = apiInstance.createRentalExtensionDecide(id, extensionId)
+    val result : CreateRentalExtensionDecideResponse = apiInstance.createRentalExtensionDecide(id, extensionId, createRentalExtensionDecideRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createRentalExtensionDecide")
@@ -1880,6 +2401,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
  **extensionId** | **kotlin.String**|  |
+ **createRentalExtensionDecideRequest** | **CreateRentalExtensionDecideRequest**|  |
 
 ### Return type
 
@@ -1893,12 +2415,12 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createRentalInspect"></a>
 # **createRentalInspect**
-> RentalResponse createRentalInspect(id)
+> RentalResponse createRentalInspect(id, createRentalInspectRequest)
 
 Record the return inspection: the checklist, photos, and optionally release the deposit.
 
@@ -1910,8 +2432,9 @@ Record the return inspection: the checklist, photos, and optionally release the 
 
 val apiInstance = OrdersApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createRentalInspectRequest : CreateRentalInspectRequest =  // CreateRentalInspectRequest | 
 try {
-    val result : RentalResponse = apiInstance.createRentalInspect(id)
+    val result : RentalResponse = apiInstance.createRentalInspect(id, createRentalInspectRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createRentalInspect")
@@ -1927,6 +2450,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createRentalInspectRequest** | **CreateRentalInspectRequest**|  | [optional]
 
 ### Return type
 
@@ -1940,7 +2464,7 @@ Configure PersonalAccessToken:
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="createRentalLabel"></a>
@@ -2133,7 +2657,7 @@ Configure PersonalAccessToken:
 
 <a name="createRentalShipped"></a>
 # **createRentalShipped**
-> RentalResponse createRentalShipped(id)
+> RentalResponse createRentalShipped(id, createRentalShippedRequest)
 
 Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
 
@@ -2145,8 +2669,9 @@ Mark a booked rental shipped, with at least 2 photos of its condition as it leav
 
 val apiInstance = OrdersApi()
 val id : kotlin.String = id_example // kotlin.String | 
+val createRentalShippedRequest : CreateRentalShippedRequest =  // CreateRentalShippedRequest | 
 try {
-    val result : RentalResponse = apiInstance.createRentalShipped(id)
+    val result : RentalResponse = apiInstance.createRentalShipped(id, createRentalShippedRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#createRentalShipped")
@@ -2162,10 +2687,60 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
+ **createRentalShippedRequest** | **CreateRentalShippedRequest**|  | [optional]
 
 ### Return type
 
 **RentalResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="getDeviceScale"></a>
+# **getDeviceScale**
+> GetDeviceScaleResponse getDeviceScale(agentId, timeoutMs)
+
+Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val agentId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val timeoutMs : kotlin.Int = 56 // kotlin.Int | 
+try {
+    val result : GetDeviceScaleResponse = apiInstance.getDeviceScale(agentId, timeoutMs)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#getDeviceScale")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#getDeviceScale")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **agentId** | **java.util.UUID**|  | [optional]
+ **timeoutMs** | **kotlin.Int**|  | [optional]
+
+### Return type
+
+**GetDeviceScaleResponse**
 
 ### Authorization
 
@@ -2184,7 +2759,7 @@ Configure PersonalAccessToken:
 
 Get one order, with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
 ### Example
 ```kotlin
@@ -2262,6 +2837,53 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetOrderCancelEligibilityResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getOrderCancelRequest"></a>
+# **getOrderCancelRequest**
+> GetOrderCancelRequestResponse getOrderCancelRequest(id)
+
+The buyer&#39;s cancel request on this order (state, deadline to answer, what the buyer gets back), or null.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+try {
+    val result : GetOrderCancelRequestResponse = apiInstance.getOrderCancelRequest(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#getOrderCancelRequest")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#getOrderCancelRequest")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+
+### Return type
+
+**GetOrderCancelRequestResponse**
 
 ### Authorization
 
@@ -2550,6 +3172,57 @@ Name | Type | Description  | Notes
 ### Return type
 
 **java.io.File**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getOrderPickList"></a>
+# **getOrderPickList**
+> GetOrderPickListResponse getOrderPickList(orderIds, format, storefrontId)
+
+The items to pull for a batch of orders, grouped by storage bin: groups[{bin, lines[{orderId, orderNumber, platform, title, sku, quantity, buyer}]}], orderCount, itemCount. orderIds (comma list, at most 500) or every order still to ship; storefrontId for one store; format&#x3D;pdf for the printable list.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val orderIds : kotlin.String = orderIds_example // kotlin.String | 
+val format : kotlin.String = format_example // kotlin.String | 
+val storefrontId : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+try {
+    val result : GetOrderPickListResponse = apiInstance.getOrderPickList(orderIds, format, storefrontId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#getOrderPickList")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#getOrderPickList")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **orderIds** | **kotlin.String**|  | [optional]
+ **format** | **kotlin.String**|  | [optional] [enum: json, pdf]
+ **storefrontId** | **java.util.UUID**|  | [optional]
+
+### Return type
+
+**GetOrderPickListResponse**
 
 ### Authorization
 
@@ -2938,6 +3611,53 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getOrderShipGroup"></a>
+# **getOrderShipGroup**
+> GetOrderShipGroupResponse getOrderShipGroup(key)
+
+One ship-together group. 404 once a member shipped or was cancelled.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val key : kotlin.String = key_example // kotlin.String | The group key from GET /v1/orders/ship-groups (a-… or b-…).
+try {
+    val result : GetOrderShipGroupResponse = apiInstance.getOrderShipGroup(key)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#getOrderShipGroup")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#getOrderShipGroup")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key** | **kotlin.String**| The group key from GET /v1/orders/ship-groups (a-… or b-…). |
+
+### Return type
+
+**GetOrderShipGroupResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getOrderShipment"></a>
 # **getOrderShipment**
 > GetOrderShipmentResponse getOrderShipment(id)
@@ -2975,6 +3695,102 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetOrderShipmentResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getOrderShippingProtection"></a>
+# **getOrderShippingProtection**
+> GetOrderShippingProtectionResponse getOrderShippingProtection(id)
+
+Insurance, signature and customs starting values for a Crossly Shipping label.
+
+The store’s protection rules (insure orders over an amount, require a signature over an amount) applied to this order’s total, whether the label crosses a border and, when it does, the order’s lines as customs items. Send any of insurance / signature / customs on POST /v1/orders/{id}/rates to change them; the quoted rates include the add-on cost and the label bought from one carries them.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+try {
+    val result : GetOrderShippingProtectionResponse = apiInstance.getOrderShippingProtection(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#getOrderShippingProtection")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#getOrderShippingProtection")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+
+### Return type
+
+**GetOrderShippingProtectionResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getOrderSuggestedParcel"></a>
+# **getOrderSuggestedParcel**
+> GetOrderSuggestedParcelResponse getOrderSuggestedParcel(id)
+
+The suggested parcel for this order: source (learned | box | item | none), presetId, presetName, lengthIn, widthIn, heightIn, weightOz, sampleSize.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+try {
+    val result : GetOrderSuggestedParcelResponse = apiInstance.getOrderSuggestedParcel(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#getOrderSuggestedParcel")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#getOrderSuggestedParcel")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+
+### Return type
+
+**GetOrderSuggestedParcelResponse**
 
 ### Authorization
 
@@ -3130,7 +3946,7 @@ Configure PersonalAccessToken:
 
 <a name="getRentalCalendar"></a>
 # **getRentalCalendar**
-> GetRentalCalendarResponse getRentalCalendar()
+> GetRentalCalendarResponse getRentalCalendar(from, to, platformListingId)
 
 Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
 
@@ -3141,8 +3957,11 @@ Every rentable item’s bookings (per unit), turnaround buffers and blackouts be
 //import net.crossly.models.*
 
 val apiInstance = OrdersApi()
+val from : kotlin.String = from_example // kotlin.String | 
+val to : kotlin.String = to_example // kotlin.String | 
+val platformListingId : kotlin.String = platformListingId_example // kotlin.String | 
 try {
-    val result : GetRentalCalendarResponse = apiInstance.getRentalCalendar()
+    val result : GetRentalCalendarResponse = apiInstance.getRentalCalendar(from, to, platformListingId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#getRentalCalendar")
@@ -3154,11 +3973,63 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **kotlin.String**|  |
+ **to** | **kotlin.String**|  |
+ **platformListingId** | **kotlin.String**|  | [optional]
 
 ### Return type
 
 **GetRentalCalendarResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getRentalInventory"></a>
+# **getRentalInventory**
+> GetRentalInventoryResponse getRentalInventory(inventoryItemId)
+
+An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val inventoryItemId : kotlin.String = inventoryItemId_example // kotlin.String | 
+try {
+    val result : GetRentalInventoryResponse = apiInstance.getRentalInventory(inventoryItemId)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#getRentalInventory")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#getRentalInventory")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **inventoryItemId** | **kotlin.String**|  |
+
+### Return type
+
+**GetRentalInventoryResponse**
 
 ### Authorization
 
@@ -3216,7 +4087,7 @@ Configure PersonalAccessToken:
 
 <a name="listLiveShipments"></a>
 # **listLiveShipments**
-> ListLiveShipmentsResponse listLiveShipments()
+> ListLiveShipmentsResponse listLiveShipments(streamId, status)
 
 Your show boxes: every buyer’s orders from one live show, to ship together.
 
@@ -3227,8 +4098,10 @@ Your show boxes: every buyer’s orders from one live show, to ship together.
 //import net.crossly.models.*
 
 val apiInstance = OrdersApi()
+val streamId : kotlin.String = streamId_example // kotlin.String | 
+val status : kotlin.String = status_example // kotlin.String | 
 try {
-    val result : ListLiveShipmentsResponse = apiInstance.listLiveShipments()
+    val result : ListLiveShipmentsResponse = apiInstance.listLiveShipments(streamId, status)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#listLiveShipments")
@@ -3240,11 +4113,105 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **streamId** | **kotlin.String**|  | [optional]
+ **status** | **kotlin.String**|  | [optional] [enum: open, shipped]
 
 ### Return type
 
 **ListLiveShipmentsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listLiveStreamVaultFulfilment"></a>
+# **listLiveStreamVaultFulfilment**
+> ListLiveStreamVaultFulfilmentResponse listLiveStreamVaultFulfilment(id)
+
+A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : ListLiveStreamVaultFulfilmentResponse = apiInstance.listLiveStreamVaultFulfilment(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#listLiveStreamVaultFulfilment")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#listLiveStreamVaultFulfilment")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**ListLiveStreamVaultFulfilmentResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listOrderCancelRequests"></a>
+# **listOrderCancelRequests**
+> ListOrderCancelRequestsResponse listOrderCancelRequests()
+
+Buyer cancel requests still waiting on you, newest first.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+try {
+    val result : ListOrderCancelRequestsResponse = apiInstance.listOrderCancelRequests()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#listOrderCancelRequests")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#listOrderCancelRequests")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListOrderCancelRequestsResponse**
 
 ### Authorization
 
@@ -3433,6 +4400,49 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="listOrderShipGroups"></a>
+# **listOrderShipGroups**
+> ListOrderShipGroupsResponse listOrderShipGroups()
+
+Unshipped orders that go to the same buyer at the same address (any marketplace), grouped so they can ship as one parcel with one label. Biggest group first.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+try {
+    val result : ListOrderShipGroupsResponse = apiInstance.listOrderShipGroups()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#listOrderShipGroups")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#listOrderShipGroups")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListOrderShipGroupsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="listOrderUnits"></a>
 # **listOrderUnits**
 > ListOrderUnitsResponse listOrderUnits(id)
@@ -3484,11 +4494,11 @@ Configure PersonalAccessToken:
 
 <a name="listOrders"></a>
 # **listOrders**
-> ListOrdersResponse listOrders(page, limit, status, platform, channel, details, unlinked, updatedSince)
+> ListOrdersResponse listOrders(page, limit, status, platform, channel, details, unlinked, orderNumber, updatedSince, assignee)
 
 List orders, each with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
 
 ### Example
 ```kotlin
@@ -3504,9 +4514,11 @@ val platform : kotlin.String = platform_example // kotlin.String |
 val channel : kotlin.String = channel_example // kotlin.String | Only orders sold through this business channel (e.g. wholesale).
 val details : kotlin.String = details_example // kotlin.String | pending = only orders whose sale details (price, buyer) have not loaded yet.
 val unlinked : kotlin.String = unlinked_example // kotlin.String | 1 or true = only orders whose sale is not linked to any listing (an orphan sale).
+val orderNumber : kotlin.String = orderNumber_example // kotlin.String | Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId).
 val updatedSince : java.time.OffsetDateTime = 2013-10-20T19:20:30+01:00 // java.time.OffsetDateTime | Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes.
+val assignee : kotlin.String = assignee_example // kotlin.String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
 try {
-    val result : ListOrdersResponse = apiInstance.listOrders(page, limit, status, platform, channel, details, unlinked, updatedSince)
+    val result : ListOrdersResponse = apiInstance.listOrders(page, limit, status, platform, channel, details, unlinked, orderNumber, updatedSince, assignee)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#listOrders")
@@ -3528,7 +4540,9 @@ Name | Type | Description  | Notes
  **channel** | **kotlin.String**| Only orders sold through this business channel (e.g. wholesale). | [optional] [enum: retail, wholesale, auction, live, world, pos, rental]
  **details** | **kotlin.String**| pending &#x3D; only orders whose sale details (price, buyer) have not loaded yet. | [optional] [enum: pending]
  **unlinked** | **kotlin.String**| 1 or true &#x3D; only orders whose sale is not linked to any listing (an orphan sale). | [optional] [enum: 1, true, 0, false]
+ **orderNumber** | **kotlin.String**| Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). | [optional]
  **updatedSince** | **java.time.OffsetDateTime**| Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. | [optional]
+ **assignee** | **kotlin.String**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
 
 ### Return type
 
@@ -3547,7 +4561,7 @@ Configure PersonalAccessToken:
 
 <a name="listRentalHistory"></a>
 # **listRentalHistory**
-> ListRentalHistoryResponse listRentalHistory()
+> ListRentalHistoryResponse listRentalHistory(view, status, q, from, to, platformListingId, limit, offset)
 
 Active rentals and history, filtered by view, status, dates, item or a search.
 
@@ -3558,8 +4572,16 @@ Active rentals and history, filtered by view, status, dates, item or a search.
 //import net.crossly.models.*
 
 val apiInstance = OrdersApi()
+val view : kotlin.String = view_example // kotlin.String | 
+val status : kotlin.collections.List<kotlin.String> =  // kotlin.collections.List<kotlin.String> | 
+val q : kotlin.String = q_example // kotlin.String | 
+val from : kotlin.String = from_example // kotlin.String | 
+val to : kotlin.String = to_example // kotlin.String | 
+val platformListingId : kotlin.String = platformListingId_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+val offset : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
 try {
-    val result : ListRentalHistoryResponse = apiInstance.listRentalHistory()
+    val result : ListRentalHistoryResponse = apiInstance.listRentalHistory(view, status, q, from, to, platformListingId, limit, offset)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#listRentalHistory")
@@ -3571,7 +4593,17 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **kotlin.String**|  | [optional] [enum: active, all, history]
+ **status** | **kotlin.collections.List&lt;kotlin.String&gt;**|  | [optional]
+ **q** | **kotlin.String**|  | [optional]
+ **from** | **kotlin.String**|  | [optional]
+ **to** | **kotlin.String**|  | [optional]
+ **platformListingId** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+ **offset** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type
 
@@ -3633,7 +4665,7 @@ Configure PersonalAccessToken:
 
 <a name="updateOrder"></a>
 # **updateOrder**
-> UpdateOrderResponse updateOrder(id)
+> UpdateOrderResponse updateOrder(id, updateOrderRequest)
 
 Update order (status, notes, tracking).
 
@@ -3645,8 +4677,9 @@ Update order (status, notes, tracking).
 
 val apiInstance = OrdersApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val updateOrderRequest : UpdateOrderRequest =  // UpdateOrderRequest | 
 try {
-    val result : UpdateOrderResponse = apiInstance.updateOrder(id)
+    val result : UpdateOrderResponse = apiInstance.updateOrder(id, updateOrderRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#updateOrder")
@@ -3662,10 +4695,101 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
+ **updateOrderRequest** | **UpdateOrderRequest**|  |
 
 ### Return type
 
 **UpdateOrderResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="updateOrderAssignee"></a>
+# **updateOrderAssignee**
+> UpdateOrderAssigneeResponse updateOrderAssignee()
+
+Assign many orders to a teammate, round robin across several, or unassign them (null).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+try {
+    val result : UpdateOrderAssigneeResponse = apiInstance.updateOrderAssignee()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#updateOrderAssignee")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#updateOrderAssignee")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**UpdateOrderAssigneeResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="updateOrderAssigneeById"></a>
+# **updateOrderAssigneeById**
+> UpdateOrderAssigneeByIdResponse updateOrderAssigneeById(id)
+
+Assign one order to a teammate, or unassign it (null).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : UpdateOrderAssigneeByIdResponse = apiInstance.updateOrderAssigneeById(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#updateOrderAssigneeById")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#updateOrderAssigneeById")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**UpdateOrderAssigneeByIdResponse**
 
 ### Authorization
 

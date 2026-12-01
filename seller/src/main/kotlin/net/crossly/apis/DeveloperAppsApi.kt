@@ -1,7 +1,7 @@
 /**
  * Crossly Seller API
  *
- * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a Personal Access Token (`Authorization: Bearer crossly_pat_…`) or a seller OAuth token (`crossly_oat_…`), scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
+ * The seller-facing Crossly API — listings, crossposting, orders, analytics. Authenticate with a personal access token (it starts with `crossly_pat_`; send it as a bearer token) or a seller OAuth access token from Crossly sign-in, scoped `<domain>:<read|write>`. Buyer endpoints are a SEPARATE API with a separate principal — see the Crossly Buyer API.
  *
  * The version of the OpenAPI document: 1.0.0
  * 
@@ -24,6 +24,8 @@ import java.io.IOException
 
 import net.crossly.models.developer.CreateDeveloperAppClientVersionResponse
 import net.crossly.models.developer.CreateDeveloperAppConformanceRunAbortResponse
+import net.crossly.models.developer.CreateDeveloperAppRequest
+import net.crossly.models.developer.CreateDeveloperAppResponse
 import net.crossly.models.common.DeveloperAppCertificationResponse
 import net.crossly.models.common.DeveloperAppVerificationResponse
 import net.crossly.models.common.Error
@@ -32,12 +34,19 @@ import net.crossly.models.developer.GetDeveloperAppClientVersionResponse
 import net.crossly.models.developer.GetDeveloperAppConformanceRunResponse
 import net.crossly.models.developer.GetDeveloperAppHealthResponse
 import net.crossly.models.developer.GetDeveloperAppProfileResponse
+import net.crossly.models.developer.GetDeveloperAppResponse
 import net.crossly.models.developer.GetDeveloperAppReviewResponse
 import net.crossly.models.developer.GetDeveloperAppVerificationResponse
 import net.crossly.models.developer.ListDeveloperAppClientVersionsResponse
 import net.crossly.models.developer.ListDeveloperAppConformanceRunsResponse
+import net.crossly.models.developer.ListDeveloperAppsResponse
+import net.crossly.models.developer.UpdateDeveloperAppListingRequest
 import net.crossly.models.developer.UpdateDeveloperAppListingResponse
 import net.crossly.models.developer.UpdateDeveloperAppProfileResponse
+import net.crossly.models.developer.UpdateDeveloperAppRequest
+import net.crossly.models.developer.UpdateDeveloperAppResponse
+import net.crossly.models.developer.UpdateDeveloperAppStoreRequest
+import net.crossly.models.developer.UpdateDeveloperAppStoreResponse
 
 import com.squareup.moshi.Json
 
@@ -60,6 +69,77 @@ class DeveloperAppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
         val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.baseUrlKey, "https://crossly.net/api")
         }
+    }
+
+    /**
+    * Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
+    * 
+    * @param createDeveloperAppRequest  
+    * @return CreateDeveloperAppResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createDeveloperApp(createDeveloperAppRequest: CreateDeveloperAppRequest) : CreateDeveloperAppResponse {
+        val localVarResponse = createDeveloperAppWithHttpInfo(createDeveloperAppRequest = createDeveloperAppRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateDeveloperAppResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Register an OAuth app for one of your stores (storefrontId; default: the store in X-Storefront-Id, else your default store). The store is paid what the app earns. clientSecret is returned ONCE.
+    * 
+    * @param createDeveloperAppRequest  
+    * @return ApiResponse<CreateDeveloperAppResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createDeveloperAppWithHttpInfo(createDeveloperAppRequest: CreateDeveloperAppRequest) : ApiResponse<CreateDeveloperAppResponse?> {
+        val localVariableConfig = createDeveloperAppRequestConfig(createDeveloperAppRequest = createDeveloperAppRequest)
+
+        return request<CreateDeveloperAppRequest, CreateDeveloperAppResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createDeveloperApp
+    *
+    * @param createDeveloperAppRequest  
+    * @return RequestConfig
+    */
+    fun createDeveloperAppRequestConfig(createDeveloperAppRequest: CreateDeveloperAppRequest) : RequestConfig<CreateDeveloperAppRequest> {
+        val localVariableBody = createDeveloperAppRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/developer/apps",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
     }
 
     /**
@@ -692,6 +772,76 @@ class DeveloperAppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/developer/apps/{appId}/verification/withdraw".replace("{"+"appId"+"}", "$appId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * One of your OAuth apps, with the store that owns it.
+    * 
+    * @param appId  
+    * @return GetDeveloperAppResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getDeveloperApp(appId: java.util.UUID) : GetDeveloperAppResponse {
+        val localVarResponse = getDeveloperAppWithHttpInfo(appId = appId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetDeveloperAppResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * One of your OAuth apps, with the store that owns it.
+    * 
+    * @param appId  
+    * @return ApiResponse<GetDeveloperAppResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getDeveloperAppWithHttpInfo(appId: java.util.UUID) : ApiResponse<GetDeveloperAppResponse?> {
+        val localVariableConfig = getDeveloperAppRequestConfig(appId = appId)
+
+        return request<Unit, GetDeveloperAppResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getDeveloperApp
+    *
+    * @param appId  
+    * @return RequestConfig
+    */
+    fun getDeveloperAppRequestConfig(appId: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/developer/apps/{appId}".replace("{"+"appId"+"}", "$appId"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1335,6 +1485,192 @@ class DeveloperAppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     }
 
     /**
+     * enum for parameter status
+     */
+     enum class Status_listDeveloperApps(val value: kotlin.String) {
+         @Json(name = "live") LIVE("live"),
+         @Json(name = "in_review") IN_REVIEW("in_review"),
+         @Json(name = "listed") LISTED("listed"),
+         @Json(name = "needs_store") NEEDS_STORE("needs_store"),
+         @Json(name = "revoked") REVOKED("revoked"),
+         @Json(name = "all") ALL("all"),
+         ;
+     }
+
+    /**
+    * Your stores&#39; OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+    * 
+    * @param storefrontId  (optional)
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ListDeveloperAppsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listDeveloperApps(storefrontId: java.util.UUID? = null, q: kotlin.String? = null, status: Status_listDeveloperApps? = null, page: kotlin.Int? = null, pageSize: kotlin.Int? = null) : ListDeveloperAppsResponse {
+        val localVarResponse = listDeveloperAppsWithHttpInfo(storefrontId = storefrontId, q = q, status = status, page = page, pageSize = pageSize)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListDeveloperAppsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your stores&#39; OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
+    * 
+    * @param storefrontId  (optional)
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return ApiResponse<ListDeveloperAppsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listDeveloperAppsWithHttpInfo(storefrontId: java.util.UUID? = null, q: kotlin.String? = null, status: Status_listDeveloperApps? = null, page: kotlin.Int? = null, pageSize: kotlin.Int? = null) : ApiResponse<ListDeveloperAppsResponse?> {
+        val localVariableConfig = listDeveloperAppsRequestConfig(storefrontId = storefrontId, q = q, status = status, page = page, pageSize = pageSize)
+
+        return request<Unit, ListDeveloperAppsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listDeveloperApps
+    *
+    * @param storefrontId  (optional)
+    * @param q  (optional)
+    * @param status  (optional)
+    * @param page  (optional)
+    * @param pageSize  (optional)
+    * @return RequestConfig
+    */
+    fun listDeveloperAppsRequestConfig(storefrontId: java.util.UUID? = null, q: kotlin.String? = null, status: Status_listDeveloperApps? = null, page: kotlin.Int? = null, pageSize: kotlin.Int? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (storefrontId != null) {
+                    put("storefrontId", listOf(storefrontId.toString()))
+                }
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (status != null) {
+                    put("status", listOf(status.toString()))
+                }
+                if (page != null) {
+                    put("page", listOf(page.toString()))
+                }
+                if (pageSize != null) {
+                    put("pageSize", listOf(pageSize.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/developer/apps",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Edit an app&#39;s name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
+    * 
+    * @param appId  
+    * @param updateDeveloperAppRequest  
+    * @return UpdateDeveloperAppResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateDeveloperApp(appId: java.util.UUID, updateDeveloperAppRequest: UpdateDeveloperAppRequest) : UpdateDeveloperAppResponse {
+        val localVarResponse = updateDeveloperAppWithHttpInfo(appId = appId, updateDeveloperAppRequest = updateDeveloperAppRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateDeveloperAppResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Edit an app&#39;s name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
+    * 
+    * @param appId  
+    * @param updateDeveloperAppRequest  
+    * @return ApiResponse<UpdateDeveloperAppResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateDeveloperAppWithHttpInfo(appId: java.util.UUID, updateDeveloperAppRequest: UpdateDeveloperAppRequest) : ApiResponse<UpdateDeveloperAppResponse?> {
+        val localVariableConfig = updateDeveloperAppRequestConfig(appId = appId, updateDeveloperAppRequest = updateDeveloperAppRequest)
+
+        return request<UpdateDeveloperAppRequest, UpdateDeveloperAppResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateDeveloperApp
+    *
+    * @param appId  
+    * @param updateDeveloperAppRequest  
+    * @return RequestConfig
+    */
+    fun updateDeveloperAppRequestConfig(appId: java.util.UUID, updateDeveloperAppRequest: UpdateDeveloperAppRequest) : RequestConfig<UpdateDeveloperAppRequest> {
+        val localVariableBody = updateDeveloperAppRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/developer/apps/{appId}".replace("{"+"appId"+"}", "$appId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run.
     * 
     * @param appId  
@@ -1408,6 +1744,7 @@ class DeveloperAppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Turn \&quot;Listed publicly\&quot; on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
     * 
     * @param appId  
+    * @param updateDeveloperAppListingRequest  (optional)
     * @return UpdateDeveloperAppListingResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1417,8 +1754,8 @@ class DeveloperAppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun updateDeveloperAppListing(appId: kotlin.String) : UpdateDeveloperAppListingResponse {
-        val localVarResponse = updateDeveloperAppListingWithHttpInfo(appId = appId)
+    fun updateDeveloperAppListing(appId: kotlin.String, updateDeveloperAppListingRequest: UpdateDeveloperAppListingRequest? = null) : UpdateDeveloperAppListingResponse {
+        val localVarResponse = updateDeveloperAppListingWithHttpInfo(appId = appId, updateDeveloperAppListingRequest = updateDeveloperAppListingRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateDeveloperAppListingResponse
@@ -1439,16 +1776,17 @@ class DeveloperAppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Turn \&quot;Listed publicly\&quot; on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
     * 
     * @param appId  
+    * @param updateDeveloperAppListingRequest  (optional)
     * @return ApiResponse<UpdateDeveloperAppListingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun updateDeveloperAppListingWithHttpInfo(appId: kotlin.String) : ApiResponse<UpdateDeveloperAppListingResponse?> {
-        val localVariableConfig = updateDeveloperAppListingRequestConfig(appId = appId)
+    fun updateDeveloperAppListingWithHttpInfo(appId: kotlin.String, updateDeveloperAppListingRequest: UpdateDeveloperAppListingRequest? = null) : ApiResponse<UpdateDeveloperAppListingResponse?> {
+        val localVariableConfig = updateDeveloperAppListingRequestConfig(appId = appId, updateDeveloperAppListingRequest = updateDeveloperAppListingRequest)
 
-        return request<Unit, UpdateDeveloperAppListingResponse>(
+        return request<UpdateDeveloperAppListingRequest, UpdateDeveloperAppListingResponse>(
             localVariableConfig
         )
     }
@@ -1457,12 +1795,14 @@ class DeveloperAppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation updateDeveloperAppListing
     *
     * @param appId  
+    * @param updateDeveloperAppListingRequest  (optional)
     * @return RequestConfig
     */
-    fun updateDeveloperAppListingRequestConfig(appId: kotlin.String) : RequestConfig<Unit> {
-        val localVariableBody = null
+    fun updateDeveloperAppListingRequestConfig(appId: kotlin.String, updateDeveloperAppListingRequest: UpdateDeveloperAppListingRequest? = null) : RequestConfig<UpdateDeveloperAppListingRequest> {
+        val localVariableBody = updateDeveloperAppListingRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
 
         return RequestConfig(
@@ -1538,6 +1878,80 @@ class DeveloperAppsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
         return RequestConfig(
             method = RequestMethod.PATCH,
             path = "/v1/developer/apps/{appId}/profile".replace("{"+"appId"+"}", "$appId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don&#39;t change.
+    * 
+    * @param appId  
+    * @param updateDeveloperAppStoreRequest  
+    * @return UpdateDeveloperAppStoreResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateDeveloperAppStore(appId: java.util.UUID, updateDeveloperAppStoreRequest: UpdateDeveloperAppStoreRequest) : UpdateDeveloperAppStoreResponse {
+        val localVarResponse = updateDeveloperAppStoreWithHttpInfo(appId = appId, updateDeveloperAppStoreRequest = updateDeveloperAppStoreRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateDeveloperAppStoreResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don&#39;t change.
+    * 
+    * @param appId  
+    * @param updateDeveloperAppStoreRequest  
+    * @return ApiResponse<UpdateDeveloperAppStoreResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateDeveloperAppStoreWithHttpInfo(appId: java.util.UUID, updateDeveloperAppStoreRequest: UpdateDeveloperAppStoreRequest) : ApiResponse<UpdateDeveloperAppStoreResponse?> {
+        val localVariableConfig = updateDeveloperAppStoreRequestConfig(appId = appId, updateDeveloperAppStoreRequest = updateDeveloperAppStoreRequest)
+
+        return request<UpdateDeveloperAppStoreRequest, UpdateDeveloperAppStoreResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateDeveloperAppStore
+    *
+    * @param appId  
+    * @param updateDeveloperAppStoreRequest  
+    * @return RequestConfig
+    */
+    fun updateDeveloperAppStoreRequestConfig(appId: java.util.UUID, updateDeveloperAppStoreRequest: UpdateDeveloperAppStoreRequest) : RequestConfig<UpdateDeveloperAppStoreRequest> {
+        val localVariableBody = updateDeveloperAppStoreRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/developer/apps/{appId}/store".replace("{"+"appId"+"}", "$appId"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
