@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.flowOn
  * generated calls block). Needs kotlinx-coroutines on your classpath; the SDK does not bring it.
  *
  * ```kotlin
- * paginateFlow({ page, limit -> Crossly.call { api.listListings(page, limit, ...) } }) { it.data }
+ * paginateFlow({ page, limit -> Crossly.call { api.listListings(page = page, limit = limit) } }) { it.data }
  * ```
  *
  * Its own file (and class) so the rest of the SDK loads without coroutines. Shared by the seller and buyer packages.

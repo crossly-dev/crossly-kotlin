@@ -43,7 +43,7 @@ const MARK = '// Finished by codegen/integrations/extras/kotlin/finish.mjs';
 const CODEGEN = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const ROOT = resolve(CODEGEN, '..');
 const repoJson = join(CODEGEN, 'repo.json');
-for (const v of existsSync(repoJson) ? JSON.parse(readFileSync(repoJson, 'utf8')).vendor ?? [] : []) {
+for (const v of existsSync(repoJson) ? (JSON.parse(readFileSync(repoJson, 'utf8')).vendor ?? []) : []) {
   if (resolve(ROOT, v.to).startsWith(dir + sep)) cpSync(join(CODEGEN, 'integrations', v.from), resolve(ROOT, v.to));
 }
 const ktRoot = join(dir, 'src', 'main', 'kotlin');
@@ -67,10 +67,15 @@ if (!generated.startsWith(MARK)) {
   const version = generated.match(/^version\s+'([^']+)'/m)?.[1];
   const deps = [...generated.matchAll(/^\s*implementation\s+"([^"]+)"\s*$/gm)].map((m) => m[1]);
   if (!version || !deps.length) {
-    console.error('finish: build.gradle has no `version` or no `implementation` lines: the template changed, update finish.mjs');
+    console.error(
+      'finish: build.gradle has no `version` or no `implementation` lines: the template changed, update finish.mjs',
+    );
     process.exit(1);
   }
-  const what = side === 'buyer' ? 'buyer API (shopping: cart, orders, wishlists, offers)' : 'seller API (listings, crossposting, orders, analytics)';
+  const what =
+    side === 'buyer'
+      ? 'buyer API (shopping: cart, orders, wishlists, offers)'
+      : 'seller API (listings, crossposting, orders, analytics)';
   writeFileSync(
     gradlePath,
     `${MARK} from the generator's build.gradle
@@ -203,7 +208,8 @@ const walk = (d) => {
 walk(ktRoot);
 const definedAnyOf = new Set();
 for (const f of sources) {
-  for (const m of readFileSync(f, 'utf8').matchAll(/\b(?:class|enum|interface|object)\s+(AnyOf\w+)/g)) definedAnyOf.add(m[1]);
+  for (const m of readFileSync(f, 'utf8').matchAll(/\b(?:class|enum|interface|object)\s+(AnyOf\w+)/g))
+    definedAnyOf.add(m[1]);
 }
 let anyOf = 0;
 for (const f of sources) {
@@ -213,4 +219,41 @@ for (const f of sources) {
     .replace(/\bAnyOf\w+\b/g, (name) => (definedAnyOf.has(name) ? name : (anyOf++, 'kotlin.String')));
   if (next !== text) writeFileSync(f, next);
 }
-console.log(`finish ${side}: ${artifactId}, build.gradle ${state}, ${moved} vendored file(s) moved, ${anyOf} AnyOf type(s) -> kotlin.String`);
+
+// Every optional (nullable) parameter of a generated API function defaults to null, so a call names only what it
+// sets: `listListings(page = 1, limit = 25)`. The 5.4.0 template writes no defaults, which made every call pass each
+// optional parameter positionally and broke every caller (and our examples) whenever the API added a query
+// parameter. Positional calls keep compiling; named calls survive new parameters.
+const splitParams = (s) => {
+  const out = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '<') depth++;
+    else if (c === '>') depth--;
+    else if (c === ',' && depth === 0) {
+      out.push(s.slice(start, i));
+      start = i + 1;
+    }
+  }
+  out.push(s.slice(start));
+  return out;
+};
+let defaulted = 0;
+for (const f of sources.filter((p) => p.includes(`${sep}apis${sep}`))) {
+  const text = readFileSync(f, 'utf8');
+  const next = text.replace(/^([ \t]*(?:suspend\s+)?fun\s+\w+\()([^()\r\n]*)(\)\s*:)/gm, (all, head, params, tail) => {
+    if (!params.trim()) return all;
+    const parts = splitParams(params).map((p) => {
+      if (p.includes('=') || !/^\s*\w+\s*:\s*\S.*\?\s*$/.test(p)) return p;
+      defaulted++;
+      return `${p.trimEnd()} = null`;
+    });
+    return `${head}${parts.join(',')}${tail}`;
+  });
+  if (next !== text) writeFileSync(f, next);
+}
+console.log(
+  `finish ${side}: ${artifactId}, build.gradle ${state}, ${moved} vendored file(s) moved, ${anyOf} AnyOf type(s) -> kotlin.String, ${defaulted} optional parameter(s) defaulted to null`,
+);

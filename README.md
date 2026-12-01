@@ -39,8 +39,8 @@ Crossly.configure(token = System.getenv("CROSSLY_TOKEN"))  // crossly_pat_…
 val listings = ListingsApi()
 
 // Every listing, page by page as the sequence is consumed.
-// listListings(page, limit, platform, status, sku, updatedSince, kind, tag, stillLive)
-Crossly.paginate({ page, limit -> listings.listListings(page, limit, null, null, null, null, null, null, null) }) { it.data }
+// Optional parameters default to null: name the ones you set.
+Crossly.paginate({ page, limit -> listings.listListings(page = page, limit = limit) }) { it.data }
     .forEach { println("${it.id} ${it.title} ${it.status}") }
 ```
 

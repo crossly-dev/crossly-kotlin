@@ -14,12 +14,13 @@ fun main() {
     val listings = ListingsApi()
 
     try {
-        // One page, the plain generated call: (page, limit, platform, status, sku, updatedSince, kind, tag, stillLive).
-        val first = Crossly.call { listings.listListings(1, 25, null, null, null, null, null, null, null) }
+        // One page, the plain generated call. Name the parameters you set: every optional one defaults to null, and
+        // named arguments keep compiling when the API adds a filter.
+        val first = Crossly.call { listings.listListings(page = 1, limit = 25) }
         println("first page: ${first.data.size} listings")
 
         // Every page, lazily.
-        Crossly.paginate({ page, limit -> listings.listListings(page, limit, null, null, null, null, null, null, null) }) { it.data }
+        Crossly.paginate({ page, limit -> listings.listListings(page = page, limit = limit) }) { it.data }
             .forEach { println("${it.id}  ${it.status}  ${it.title}") }
     } catch (e: CrosslyException) {
         // e.code is the API's machine code; quote e.correlationId to support.
