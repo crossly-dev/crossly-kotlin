@@ -1,0 +1,57 @@
+# Managed by tools/sdk-repo/seed.mjs in the Crossly monorepo: edits here are overwritten on the next seed.
+name: github packages
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [release]
+    types: [completed]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: github-packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      REG: https://maven.pkg.github.com/${{ github.repository }}
+      GH_USER: ${{ github.actor }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: git checkout "$(git describe --tags --abbrev=0)"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: publish
+        run: |
+          cat > "$RUNNER_TEMP/gh.init.gradle" <<'G'
+          allprojects {
+            plugins.withId('maven-publish') {
+              publishing {
+                repositories {
+                  maven {
+                    name = 'GitHubPackages'
+                    url = uri(System.getenv('REG'))
+                    credentials { username = System.getenv('GH_USER'); password = System.getenv('GH_TOKEN') }
+                  }
+                }
+              }
+            }
+          }
+          G
+          rc=0
+          for d in seller buyer; do
+            ( cd "$d" && chmod +x gradlew && ./gradlew --no-daemon -q -I "$RUNNER_TEMP/gh.init.gradle" publishAllPublicationsToGitHubPackagesRepository -x test ) > "$d.log" 2>&1               && echo "published $d" || { grep -q "409" "$d.log" && echo "already there: $d" || { echo "FAILED $d"; tail -25 "$d.log"; rc=1; }; }
+          done
+          exit $rc
