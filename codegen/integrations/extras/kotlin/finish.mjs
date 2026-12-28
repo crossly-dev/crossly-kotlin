@@ -141,7 +141,7 @@ publishing {
             pom {
                 name = 'Crossly Kotlin SDK (${side})'
                 description = 'Official Kotlin client for the Crossly ${what}, generated from the public OpenAPI spec, with retries, auto-pagination and the webhook verifier.'
-                url = '${REPO}'
+                url = 'https://crossly.net/docs'
                 licenses {
                     license {
                         name = 'MIT License'

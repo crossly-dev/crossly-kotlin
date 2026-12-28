@@ -27,7 +27,7 @@ Generated from the public OpenAPI specs and released automatically when they cha
 | seller | your store: listings, crossposting, orders, analytics | `net.crossly:crossly-kotlin` |
 | buyer | shopping: cart, orders, wishlists, offers, cashback | `net.crossly:crossly-kotlin-buyer` |
 
-Make a first call with the seller client (a Personal Access Token is in Crossly under Settings → Developer; see
+Make a first call with the seller client (a Personal Access Token is in Crossly under Settings → API & developers → Personal access tokens; see
 [Two clients, two credentials](#two-clients-two-credentials)):
 
 ```kotlin
@@ -63,7 +63,7 @@ integer cents. Generated methods throw `ClientException` / `ServerException`; wr
 
 | client | credential |
 |---|---|
-| seller | a Personal Access Token (`crossly_pat_…`, Settings → Developer) or a seller OAuth token |
+| seller | a Personal Access Token (`crossly_pat_…`, Settings → API & developers → Personal access tokens) or a seller OAuth token |
 | buyer | a buyer OAuth token (an Atlas access token) with `buyer:*` scopes; a seller token is refused |
 
 They are not interchangeable: a seller token is refused by the buyer API and the reverse, even for the same
@@ -89,6 +89,12 @@ val event: String = try {
 
 Verify the raw bytes, not a re-serialised body. `webhooks/` holds the same verifier on its own, with the shared
 test vectors every language's port is checked against on each build.
+
+## Reference documentation
+
+Every API class, method and parameter of both packages, with an example per call, is at
+[crossly-kotlin.readthedocs.io](https://crossly-kotlin.readthedocs.io/). It is rebuilt from this repository on every release.
+Guides and the HTTP API itself are in the [Crossly docs](https://crossly.net/docs).
 
 ## Webhooks in Ktor
 

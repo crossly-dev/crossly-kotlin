@@ -1,0 +1,26 @@
+{
+  "repo": "https://github.com/crossly-dev/crossly-kotlin",
+  "pages": "docs",
+  "readme": "README.md",
+  "registry": "Maven Central",
+  "models": {
+    "files": "src/main/kotlin/**/models/*/*.kt"
+  },
+  "examples": true,
+  "sides": {
+    "seller": {
+      "package": "crossly-kotlin",
+      "url": "https://central.sonatype.com/artifact/net.crossly/crossly-kotlin",
+      "install": "net.crossly:crossly-kotlin",
+      "import": null,
+      "modelsIn": null
+    },
+    "buyer": {
+      "package": "crossly-kotlin-buyer",
+      "url": "https://central.sonatype.com/artifact/net.crossly/crossly-kotlin-buyer",
+      "install": "net.crossly:crossly-kotlin-buyer",
+      "import": null,
+      "modelsIn": null
+    }
+  }
+}
