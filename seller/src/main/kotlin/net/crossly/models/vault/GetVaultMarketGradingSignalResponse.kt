@@ -90,13 +90,13 @@ data class GetVaultMarketGradingSignalResponse (
     /**
      * 
      *
-     * Values: CLOSED,STANDARD,DEEP,THIN
+     * Values: THIN,CLOSED,STANDARD,DEEP
      */
     enum class RawTier(val value: kotlin.String) {
+        @Json(name = "thin") THIN("thin"),
         @Json(name = "closed") CLOSED("closed"),
         @Json(name = "standard") STANDARD("standard"),
-        @Json(name = "deep") DEEP("deep"),
-        @Json(name = "thin") THIN("thin");
+        @Json(name = "deep") DEEP("deep");
     }
 }
 

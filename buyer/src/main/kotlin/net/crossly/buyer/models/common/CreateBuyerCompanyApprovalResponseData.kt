@@ -26,15 +26,15 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
- * @param status 
- * @param sellerUserId 
  * @param amountCents 
+ * @param sellerUserId 
  * @param requesterUserId 
  * @param companyId 
- * @param expiresAt 
  * @param note 
+ * @param expiresAt 
  * @param poReference 
  * @param decidedAt 
  * @param decisionNote 
@@ -44,20 +44,20 @@ import com.squareup.moshi.Json
 
 data class CreateBuyerCompanyApprovalResponseData (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
-    @Json(name = "status")
-    val status: kotlin.String,
+    @Json(name = "amountCents")
+    val amountCents: java.math.BigDecimal,
 
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String,
-
-    @Json(name = "amountCents")
-    val amountCents: java.math.BigDecimal,
 
     @Json(name = "requesterUserId")
     val requesterUserId: kotlin.String,
@@ -65,11 +65,11 @@ data class CreateBuyerCompanyApprovalResponseData (
     @Json(name = "companyId")
     val companyId: kotlin.String,
 
-    @Json(name = "expiresAt")
-    val expiresAt: java.time.OffsetDateTime? = null,
-
     @Json(name = "note")
     val note: kotlin.String? = null,
+
+    @Json(name = "expiresAt")
+    val expiresAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "poReference")
     val poReference: kotlin.String? = null,

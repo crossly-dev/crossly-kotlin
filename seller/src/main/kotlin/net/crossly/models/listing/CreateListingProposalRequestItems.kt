@@ -47,16 +47,16 @@ data class CreateListingProposalRequestItems (
     /**
      * 
      *
-     * Values: BRAND,DESCRIPTION,CONDITION,SIZE,TAGS,TITLE,PRICE,COLORS
+     * Values: CONDITION,TAGS,DESCRIPTION,BRAND,TITLE,PRICE,SIZE,COLORS
      */
     enum class `Field`(val value: kotlin.String) {
-        @Json(name = "brand") BRAND("brand"),
-        @Json(name = "description") DESCRIPTION("description"),
         @Json(name = "condition") CONDITION("condition"),
-        @Json(name = "size") SIZE("size"),
         @Json(name = "tags") TAGS("tags"),
+        @Json(name = "description") DESCRIPTION("description"),
+        @Json(name = "brand") BRAND("brand"),
         @Json(name = "title") TITLE("title"),
         @Json(name = "price") PRICE("price"),
+        @Json(name = "size") SIZE("size"),
         @Json(name = "colors") COLORS("colors");
     }
 }

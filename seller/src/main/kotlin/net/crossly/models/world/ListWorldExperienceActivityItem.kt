@@ -88,15 +88,15 @@ data class ListWorldExperienceActivityItem (
     /**
      * 
      *
-     * Values: API,SYSTEM,PACKAGE,MCP,STUDIO,ASSISTANT,CLI
+     * Values: API,SYSTEM,MCP,STUDIO,ASSISTANT,PACKAGE,CLI
      */
     enum class Via(val value: kotlin.String) {
         @Json(name = "api") API("api"),
         @Json(name = "system") SYSTEM("system"),
-        @Json(name = "package") PACKAGE("package"),
         @Json(name = "mcp") MCP("mcp"),
         @Json(name = "studio") STUDIO("studio"),
         @Json(name = "assistant") ASSISTANT("assistant"),
+        @Json(name = "package") PACKAGE("package"),
         @Json(name = "cli") CLI("cli");
     }
 }

@@ -27,16 +27,16 @@ import com.squareup.moshi.Json
  * 
  *
  * @param id 
- * @param createdAt 
  * @param kind 
+ * @param createdAt 
  * @param invoiceId 
- * @param sellerUserId 
- * @param amountCents 
  * @param buyerUserId 
+ * @param amountCents 
+ * @param sellerUserId 
  * @param number 
  * @param note 
- * @param createdByUserId 
  * @param reason 
+ * @param createdByUserId 
  */
 
 data class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote (
@@ -44,23 +44,23 @@ data class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote (
     @Json(name = "id")
     val id: kotlin.String,
 
-    @Json(name = "createdAt")
-    val createdAt: java.time.OffsetDateTime,
-
     @Json(name = "kind")
     val kind: kotlin.String,
+
+    @Json(name = "createdAt")
+    val createdAt: java.time.OffsetDateTime,
 
     @Json(name = "invoiceId")
     val invoiceId: kotlin.String,
 
-    @Json(name = "sellerUserId")
-    val sellerUserId: kotlin.String,
+    @Json(name = "buyerUserId")
+    val buyerUserId: kotlin.String,
 
     @Json(name = "amountCents")
     val amountCents: java.math.BigDecimal,
 
-    @Json(name = "buyerUserId")
-    val buyerUserId: kotlin.String,
+    @Json(name = "sellerUserId")
+    val sellerUserId: kotlin.String,
 
     @Json(name = "number")
     val number: kotlin.String? = null,
@@ -68,11 +68,11 @@ data class CreateWholesaleInvoiceCreditNoteResponseDataCreditNote (
     @Json(name = "note")
     val note: kotlin.String? = null,
 
-    @Json(name = "createdByUserId")
-    val createdByUserId: kotlin.String? = null,
-
     @Json(name = "reason")
-    val reason: kotlin.String? = null
+    val reason: kotlin.String? = null,
+
+    @Json(name = "createdByUserId")
+    val createdByUserId: kotlin.String? = null
 
 )
 

@@ -26,16 +26,16 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: DESCRIPTION,TAGS,TITLE,SPECIFICS
+ * Values: TAGS,DESCRIPTION,TITLE,SPECIFICS
  */
 
 enum class CreateListingProposalRequestGenerateFieldsItem(val value: kotlin.String) {
 
-    @Json(name = "description")
-    DESCRIPTION("description"),
-
     @Json(name = "tags")
     TAGS("tags"),
+
+    @Json(name = "description")
+    DESCRIPTION("description"),
 
     @Json(name = "title")
     TITLE("title"),

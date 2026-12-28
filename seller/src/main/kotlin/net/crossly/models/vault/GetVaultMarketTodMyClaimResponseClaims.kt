@@ -96,12 +96,12 @@ data class GetVaultMarketTodMyClaimResponseClaims (
     /**
      * 
      *
-     * Values: DRAFT,SUBMITTED,REJECTED,WITHDRAWN,RELEASED,WAITING,NEEDS_INFO,PARTLY_RELEASED,OBJECTED
+     * Values: DRAFT,REJECTED,SUBMITTED,WITHDRAWN,RELEASED,WAITING,NEEDS_INFO,PARTLY_RELEASED,OBJECTED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "draft") DRAFT("draft"),
-        @Json(name = "submitted") SUBMITTED("submitted"),
         @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "submitted") SUBMITTED("submitted"),
         @Json(name = "withdrawn") WITHDRAWN("withdrawn"),
         @Json(name = "released") RELEASED("released"),
         @Json(name = "waiting") WAITING("waiting"),

@@ -30,12 +30,12 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param options 
+ * @param status 
  * @param id 
  * @param createdAt 
- * @param status 
  * @param category 
  * @param title 
- * @param options 
  * @param target 
  * @param total 
  * @param href 
@@ -57,23 +57,23 @@ import com.squareup.moshi.Json
 
 data class GetVaultMarketSetGoalResponse (
 
+    @Json(name = "options")
+    val options: GetVaultMarketSetGoalResponseOptions,
+
+    @Json(name = "status")
+    val status: GetVaultMarketSetGoalResponse.Status,
+
     @Json(name = "id")
     val id: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: kotlin.String,
 
-    @Json(name = "status")
-    val status: GetVaultMarketSetGoalResponse.Status,
-
     @Json(name = "category")
     val category: kotlin.String,
 
     @Json(name = "title")
     val title: kotlin.String,
-
-    @Json(name = "options")
-    val options: GetVaultMarketSetGoalResponseOptions,
 
     @Json(name = "target")
     val target: GetVaultMarketSetGoalResponseTarget,

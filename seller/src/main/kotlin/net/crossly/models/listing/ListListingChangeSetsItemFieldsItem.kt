@@ -26,16 +26,22 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: BRAND,DESCRIPTION,CATEGORY,IMAGES,SKU,QUANTITY,CONDITION,SIZE,COLOR,TAGS,TITLE,PRICE
+ * Values: CONDITION,TAGS,DESCRIPTION,BRAND,CATEGORY,IMAGES,TITLE,PRICE,SIZE,SKU,QUANTITY,COLOR
  */
 
 enum class ListListingChangeSetsItemFieldsItem(val value: kotlin.String) {
 
-    @Json(name = "brand")
-    BRAND("brand"),
+    @Json(name = "condition")
+    CONDITION("condition"),
+
+    @Json(name = "tags")
+    TAGS("tags"),
 
     @Json(name = "description")
     DESCRIPTION("description"),
+
+    @Json(name = "brand")
+    BRAND("brand"),
 
     @Json(name = "category")
     CATEGORY("category"),
@@ -43,29 +49,23 @@ enum class ListListingChangeSetsItemFieldsItem(val value: kotlin.String) {
     @Json(name = "images")
     IMAGES("images"),
 
+    @Json(name = "title")
+    TITLE("title"),
+
+    @Json(name = "price")
+    PRICE("price"),
+
+    @Json(name = "size")
+    SIZE("size"),
+
     @Json(name = "sku")
     SKU("sku"),
 
     @Json(name = "quantity")
     QUANTITY("quantity"),
 
-    @Json(name = "condition")
-    CONDITION("condition"),
-
-    @Json(name = "size")
-    SIZE("size"),
-
     @Json(name = "color")
-    COLOR("color"),
-
-    @Json(name = "tags")
-    TAGS("tags"),
-
-    @Json(name = "title")
-    TITLE("title"),
-
-    @Json(name = "price")
-    PRICE("price");
+    COLOR("color");
 
     /**
      * Override toString() to avoid using the enum variable name as the value, and instead use

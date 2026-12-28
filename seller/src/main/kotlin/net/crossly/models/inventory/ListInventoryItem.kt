@@ -29,13 +29,15 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param tags 
+ * @param status 
  * @param id 
  * @param createdAt 
  * @param updatedAt 
  * @param userId 
- * @param status 
  * @param source 
  * @param images 
+ * @param labels 
  * @param quantity 
  * @param quantityAvailable 
  * @param quantityReserved 
@@ -43,22 +45,20 @@ import com.squareup.moshi.Json
  * @param quantitySold 
  * @param color 
  * @param defaultTitle 
- * @param tags 
- * @param labels 
  * @param includeTaxInLanded 
  * @param floorIsNet 
  * @param isKit 
+ * @param condition 
+ * @param pattern 
  * @param brand 
  * @param notes 
  * @param storefrontId 
+ * @param propertySize 
+ * @param department 
  * @param sku 
  * @param originalPrice 
- * @param condition 
- * @param propertySize 
  * @param material 
  * @param style 
- * @param pattern 
- * @param department 
  * @param gender 
  * @param itemType 
  * @param sizeSystem 
@@ -98,6 +98,12 @@ import com.squareup.moshi.Json
 
 data class ListInventoryItem (
 
+    @Json(name = "tags")
+    val tags: kotlin.collections.List<kotlin.String>,
+
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -110,14 +116,14 @@ data class ListInventoryItem (
     @Json(name = "userId")
     val userId: kotlin.String,
 
-    @Json(name = "status")
-    val status: kotlin.String,
-
     @Json(name = "source")
     val source: kotlin.String,
 
     @Json(name = "images")
     val images: kotlin.collections.List<kotlin.String>,
+
+    @Json(name = "labels")
+    val labels: kotlin.collections.List<kotlin.String>,
 
     @Json(name = "quantity")
     val quantity: java.math.BigDecimal,
@@ -140,12 +146,6 @@ data class ListInventoryItem (
     @Json(name = "defaultTitle")
     val defaultTitle: kotlin.String,
 
-    @Json(name = "tags")
-    val tags: kotlin.collections.List<kotlin.String>,
-
-    @Json(name = "labels")
-    val labels: kotlin.collections.List<kotlin.String>,
-
     @Json(name = "includeTaxInLanded")
     val includeTaxInLanded: kotlin.Boolean,
 
@@ -154,6 +154,12 @@ data class ListInventoryItem (
 
     @Json(name = "isKit")
     val isKit: kotlin.Boolean,
+
+    @Json(name = "condition")
+    val condition: kotlin.String? = null,
+
+    @Json(name = "pattern")
+    val pattern: kotlin.String? = null,
 
     @Json(name = "brand")
     val brand: kotlin.String? = null,
@@ -164,29 +170,23 @@ data class ListInventoryItem (
     @Json(name = "storefrontId")
     val storefrontId: kotlin.String? = null,
 
+    @Json(name = "size")
+    val propertySize: kotlin.String? = null,
+
+    @Json(name = "department")
+    val department: kotlin.String? = null,
+
     @Json(name = "sku")
     val sku: kotlin.String? = null,
 
     @Json(name = "originalPrice")
     val originalPrice: kotlin.String? = null,
 
-    @Json(name = "condition")
-    val condition: kotlin.String? = null,
-
-    @Json(name = "size")
-    val propertySize: kotlin.String? = null,
-
     @Json(name = "material")
     val material: kotlin.String? = null,
 
     @Json(name = "style")
     val style: kotlin.String? = null,
-
-    @Json(name = "pattern")
-    val pattern: kotlin.String? = null,
-
-    @Json(name = "department")
-    val department: kotlin.String? = null,
 
     @Json(name = "gender")
     val gender: kotlin.String? = null,

@@ -90,11 +90,11 @@ data class ListSavedViewsItem (
     /**
      * 
      *
-     * Values: PRIVATE,STORE
+     * Values: STORE,PRIVATE
      */
     enum class Visibility(val value: kotlin.String) {
-        @Json(name = "private") PRIVATE("private"),
-        @Json(name = "store") STORE("store");
+        @Json(name = "store") STORE("store"),
+        @Json(name = "private") PRIVATE("private");
     }
 }
 

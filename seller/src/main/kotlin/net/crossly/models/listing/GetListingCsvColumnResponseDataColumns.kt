@@ -68,13 +68,13 @@ data class GetListingCsvColumnResponseDataColumns (
     /**
      * 
      *
-     * Values: STATUS,PRICE,LISTED_AT,URL
+     * Values: URL,STATUS,PRICE,LISTED_AT
      */
     enum class `Field`(val value: kotlin.String) {
+        @Json(name = "url") URL("url"),
         @Json(name = "status") STATUS("status"),
         @Json(name = "price") PRICE("price"),
-        @Json(name = "listed_at") LISTED_AT("listed_at"),
-        @Json(name = "url") URL("url");
+        @Json(name = "listed_at") LISTED_AT("listed_at");
     }
 }
 

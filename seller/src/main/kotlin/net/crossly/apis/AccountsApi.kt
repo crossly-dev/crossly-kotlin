@@ -48,6 +48,7 @@ import net.crossly.models.connection.DeleteConnectionEmailResponse
 import net.crossly.models.connection.DeleteConnectionOwnAppResponse
 import net.crossly.models.common.Error
 import net.crossly.models.channel.GetChannelAccountHistoryImportResponse
+import net.crossly.models.connection.GetConnectionEbayBusinessPolicyResponse
 import net.crossly.models.connection.GetConnectionEmailResponse
 import net.crossly.models.connection.GetConnectionExtensionOnlineResponse
 import net.crossly.models.connection.GetConnectionPolicyManagementOptionResponse
@@ -236,6 +237,76 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/connections/cardnexus/api-key",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Turn on eBay Business Policies for an eBay account: opts it in (eBay can take up to 24 h), then Crossly sets up shipping, return and payment policies and publishes the listings that were waiting. Already on: no change.
+    * 
+    * @param accountId The eBay OAuth connection id (GET /v1/connections). 
+    * @return GetConnectionEbayBusinessPolicyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createConnectionEbayBusinessPolicyTurnOn(accountId: java.util.UUID) : GetConnectionEbayBusinessPolicyResponse {
+        val localVarResponse = createConnectionEbayBusinessPolicyTurnOnWithHttpInfo(accountId = accountId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetConnectionEbayBusinessPolicyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Turn on eBay Business Policies for an eBay account: opts it in (eBay can take up to 24 h), then Crossly sets up shipping, return and payment policies and publishes the listings that were waiting. Already on: no change.
+    * 
+    * @param accountId The eBay OAuth connection id (GET /v1/connections). 
+    * @return ApiResponse<GetConnectionEbayBusinessPolicyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createConnectionEbayBusinessPolicyTurnOnWithHttpInfo(accountId: java.util.UUID) : ApiResponse<GetConnectionEbayBusinessPolicyResponse?> {
+        val localVariableConfig = createConnectionEbayBusinessPolicyTurnOnRequestConfig(accountId = accountId)
+
+        return request<Unit, GetConnectionEbayBusinessPolicyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createConnectionEbayBusinessPolicyTurnOn
+    *
+    * @param accountId The eBay OAuth connection id (GET /v1/connections). 
+    * @return RequestConfig
+    */
+    fun createConnectionEbayBusinessPolicyTurnOnRequestConfig(accountId: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/connections/{accountId}/ebay-business-policies/turn-on".replace("{"+"accountId"+"}", "$accountId"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -1534,6 +1605,76 @@ class AccountsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/channel-accounts/{accountId}/history-import".replace("{"+"accountId"+"}", "$accountId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Whether an eBay account uses Business Policies (off, turning_on, on), and the publishes waiting for them.
+    * 
+    * @param accountId The eBay OAuth connection id (GET /v1/connections). 
+    * @return GetConnectionEbayBusinessPolicyResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getConnectionEbayBusinessPolicy(accountId: java.util.UUID) : GetConnectionEbayBusinessPolicyResponse {
+        val localVarResponse = getConnectionEbayBusinessPolicyWithHttpInfo(accountId = accountId)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetConnectionEbayBusinessPolicyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Whether an eBay account uses Business Policies (off, turning_on, on), and the publishes waiting for them.
+    * 
+    * @param accountId The eBay OAuth connection id (GET /v1/connections). 
+    * @return ApiResponse<GetConnectionEbayBusinessPolicyResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getConnectionEbayBusinessPolicyWithHttpInfo(accountId: java.util.UUID) : ApiResponse<GetConnectionEbayBusinessPolicyResponse?> {
+        val localVariableConfig = getConnectionEbayBusinessPolicyRequestConfig(accountId = accountId)
+
+        return request<Unit, GetConnectionEbayBusinessPolicyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getConnectionEbayBusinessPolicy
+    *
+    * @param accountId The eBay OAuth connection id (GET /v1/connections). 
+    * @return RequestConfig
+    */
+    fun getConnectionEbayBusinessPolicyRequestConfig(accountId: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/connections/{accountId}/ebay-business-policies".replace("{"+"accountId"+"}", "$accountId"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

@@ -28,8 +28,8 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param name 
  * @param description 
+ * @param name 
  * @param gameId 
  * @param win 
  * @param setCode 
@@ -42,11 +42,11 @@ import com.squareup.moshi.Json
 
 data class ListCreatorCardGamesItemSpec (
 
-    @Json(name = "name")
-    val name: kotlin.String,
-
     @Json(name = "description")
     val description: kotlin.String,
+
+    @Json(name = "name")
+    val name: kotlin.String,
 
     @Json(name = "gameId")
     val gameId: kotlin.String,

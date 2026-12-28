@@ -30,10 +30,10 @@ import com.squareup.moshi.Json
  *
  * @param request 
  * @param response 
+ * @param status 
  * @param id 
  * @param createdAt 
  * @param userId 
- * @param status 
  * @param attempts 
  * @param eventId 
  * @param webhookId 
@@ -55,6 +55,9 @@ data class GetWebhookDeliveryResponse (
     @Json(name = "response")
     val response: GetWebhookDeliveryResponseResponse,
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -63,9 +66,6 @@ data class GetWebhookDeliveryResponse (
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "attempts")
     val attempts: java.math.BigDecimal,

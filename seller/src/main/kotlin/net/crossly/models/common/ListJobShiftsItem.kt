@@ -115,11 +115,11 @@ data class ListJobShiftsItem (
     /**
      * 
      *
-     * Values: CANCELLED,OPEN,PAID,CLAIMED,WORKED,MISSED
+     * Values: OPEN,CANCELLED,PAID,CLAIMED,WORKED,MISSED
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
+        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "paid") PAID("paid"),
         @Json(name = "claimed") CLAIMED("claimed"),
         @Json(name = "worked") WORKED("worked"),

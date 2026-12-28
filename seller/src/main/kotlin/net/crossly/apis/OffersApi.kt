@@ -28,6 +28,8 @@ import net.crossly.models.offer.CreateOfferRuleCopyRequest
 import net.crossly.models.offer.CreateOfferRuleCopyResponse
 import net.crossly.models.offer.CreateOfferRuleRequest
 import net.crossly.models.offer.CreateOfferRuleResponse
+import net.crossly.models.offer.CreateOfferRuleRunNowRequest
+import net.crossly.models.offer.CreateOfferRuleRunNowResponse
 import net.crossly.models.story.DeleteStoryResponse
 import net.crossly.models.common.Error
 import net.crossly.models.listing.GetListingOfferFloorResponse
@@ -273,6 +275,77 @@ class OffersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/offer-rules/{id}/copy".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Run the offer rules now on the open incoming offers: a preview, or with &#x60;confirm: true&#x60; the answers.
+    * Each open offer (a thread with a pending offer; &#x60;conversationIds&#x60; narrows it, at most 50 per call) is answered by the seller’s active \&quot;Answer offers automatically\&quot; workflow steps, with the seller’s offer floor and break-even guard. Without &#x60;confirm&#x60; nothing is sent: &#x60;results&#x60; says per offer what would happen (&#x60;action&#x60; accept, counter at &#x60;counterCents&#x60;, decline, or none with the &#x60;reason&#x60;). With &#x60;confirm: true&#x60; the answers go to the marketplaces and &#x60;sent&#x60; says which went out.
+    * @param createOfferRuleRunNowRequest  (optional)
+    * @return CreateOfferRuleRunNowResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOfferRuleRunNow(createOfferRuleRunNowRequest: CreateOfferRuleRunNowRequest? = null) : CreateOfferRuleRunNowResponse {
+        val localVarResponse = createOfferRuleRunNowWithHttpInfo(createOfferRuleRunNowRequest = createOfferRuleRunNowRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOfferRuleRunNowResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Run the offer rules now on the open incoming offers: a preview, or with &#x60;confirm: true&#x60; the answers.
+    * Each open offer (a thread with a pending offer; &#x60;conversationIds&#x60; narrows it, at most 50 per call) is answered by the seller’s active \&quot;Answer offers automatically\&quot; workflow steps, with the seller’s offer floor and break-even guard. Without &#x60;confirm&#x60; nothing is sent: &#x60;results&#x60; says per offer what would happen (&#x60;action&#x60; accept, counter at &#x60;counterCents&#x60;, decline, or none with the &#x60;reason&#x60;). With &#x60;confirm: true&#x60; the answers go to the marketplaces and &#x60;sent&#x60; says which went out.
+    * @param createOfferRuleRunNowRequest  (optional)
+    * @return ApiResponse<CreateOfferRuleRunNowResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOfferRuleRunNowWithHttpInfo(createOfferRuleRunNowRequest: CreateOfferRuleRunNowRequest? = null) : ApiResponse<CreateOfferRuleRunNowResponse?> {
+        val localVariableConfig = createOfferRuleRunNowRequestConfig(createOfferRuleRunNowRequest = createOfferRuleRunNowRequest)
+
+        return request<CreateOfferRuleRunNowRequest, CreateOfferRuleRunNowResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOfferRuleRunNow
+    *
+    * @param createOfferRuleRunNowRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createOfferRuleRunNowRequestConfig(createOfferRuleRunNowRequest: CreateOfferRuleRunNowRequest? = null) : RequestConfig<CreateOfferRuleRunNowRequest> {
+        val localVariableBody = createOfferRuleRunNowRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/offer-rules/run-now",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

@@ -26,7 +26,7 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: STOREFRONT,LIVE,WHOLESALE,WORLD,SHOP,SITE,EMBED
+ * Values: STOREFRONT,LIVE,WHOLESALE,SHOP,WORLD,SITE,EMBED
  */
 
 enum class ListBrandingDropsItemConfigWherePlacementsItem(val value: kotlin.String) {
@@ -40,11 +40,11 @@ enum class ListBrandingDropsItemConfigWherePlacementsItem(val value: kotlin.Stri
     @Json(name = "wholesale")
     WHOLESALE("wholesale"),
 
-    @Json(name = "world")
-    WORLD("world"),
-
     @Json(name = "shop")
     SHOP("shop"),
+
+    @Json(name = "world")
+    WORLD("world"),
 
     @Json(name = "site")
     SITE("site"),

@@ -28,8 +28,8 @@ import com.squareup.moshi.Json
  *
  * @param pending 
  * @param failed 
- * @param applied 
  * @param rejected 
+ * @param applied 
  * @param blocked 
  * @param total 
  */
@@ -42,11 +42,11 @@ data class ListingProposalResponseDataCounts (
     @Json(name = "failed")
     val failed: java.math.BigDecimal,
 
-    @Json(name = "applied")
-    val applied: java.math.BigDecimal,
-
     @Json(name = "rejected")
     val rejected: java.math.BigDecimal,
+
+    @Json(name = "applied")
+    val applied: java.math.BigDecimal,
 
     @Json(name = "blocked")
     val blocked: java.math.BigDecimal,

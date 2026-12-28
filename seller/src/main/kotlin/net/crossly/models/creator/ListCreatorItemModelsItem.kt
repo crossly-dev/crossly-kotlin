@@ -97,13 +97,13 @@ data class ListCreatorItemModelsItem (
     /**
      * 
      *
-     * Values: DRAFT,IN_REVIEW,REJECTED,APPROVED
+     * Values: DRAFT,APPROVED,REJECTED,IN_REVIEW
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "draft") DRAFT("draft"),
-        @Json(name = "in_review") IN_REVIEW("in_review"),
+        @Json(name = "approved") APPROVED("approved"),
         @Json(name = "rejected") REJECTED("rejected"),
-        @Json(name = "approved") APPROVED("approved");
+        @Json(name = "in_review") IN_REVIEW("in_review");
     }
 }
 

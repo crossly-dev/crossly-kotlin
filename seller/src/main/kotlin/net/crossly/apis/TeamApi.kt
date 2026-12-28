@@ -1295,8 +1295,8 @@ class TeamApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
      * enum for parameter sort
      */
      enum class Sort_listTeamInvites(val value: kotlin.String) {
-         @Json(name = "email") EMAIL("email"),
          @Json(name = "expires") EXPIRES("expires"),
+         @Json(name = "email") EMAIL("email"),
          @Json(name = "newest") NEWEST("newest"),
          @Json(name = "oldest") OLDEST("oldest"),
          ;

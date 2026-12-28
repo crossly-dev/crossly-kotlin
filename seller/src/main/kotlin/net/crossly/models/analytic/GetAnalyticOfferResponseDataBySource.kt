@@ -114,16 +114,16 @@ data class GetAnalyticOfferResponseDataBySource (
     /**
      * 
      *
-     * Values: EXPIRED,RULE,MANUAL,OPEN,MARKETPLACE,WORKFLOW,DETECTED_EVENT
+     * Values: MARKETPLACE,EXPIRED,RULE,MANUAL,WORKFLOW,DETECTED_EVENT,OPEN
      */
     enum class Source(val value: kotlin.String) {
+        @Json(name = "marketplace") MARKETPLACE("marketplace"),
         @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "rule") RULE("rule"),
         @Json(name = "manual") MANUAL("manual"),
-        @Json(name = "open") OPEN("open"),
-        @Json(name = "marketplace") MARKETPLACE("marketplace"),
         @Json(name = "workflow") WORKFLOW("workflow"),
-        @Json(name = "detected_event") DETECTED_EVENT("detected_event");
+        @Json(name = "detected_event") DETECTED_EVENT("detected_event"),
+        @Json(name = "open") OPEN("open");
     }
 }
 

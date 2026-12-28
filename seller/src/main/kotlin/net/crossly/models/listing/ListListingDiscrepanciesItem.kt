@@ -27,15 +27,15 @@ import com.squareup.moshi.Json
  * 
  *
  * @param id 
+ * @param platform 
  * @param createdAt 
  * @param updatedAt 
  * @param userId 
- * @param platform 
  * @param accountSlot 
  * @param marketplaceId 
  * @param source 
- * @param listingId 
  * @param `field` 
+ * @param listingId 
  * @param firstDetectedAt 
  * @param lastDetectedAt 
  * @param lastError 
@@ -50,6 +50,9 @@ data class ListListingDiscrepanciesItem (
     @Json(name = "id")
     val id: kotlin.String,
 
+    @Json(name = "platform")
+    val platform: kotlin.String,
+
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
@@ -58,9 +61,6 @@ data class ListListingDiscrepanciesItem (
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "platform")
-    val platform: kotlin.String,
 
     @Json(name = "accountSlot")
     val accountSlot: java.math.BigDecimal,
@@ -71,11 +71,11 @@ data class ListListingDiscrepanciesItem (
     @Json(name = "source")
     val source: kotlin.String,
 
-    @Json(name = "listingId")
-    val listingId: kotlin.String,
-
     @Json(name = "field")
     val `field`: kotlin.String,
+
+    @Json(name = "listingId")
+    val listingId: kotlin.String,
 
     @Json(name = "firstDetectedAt")
     val firstDetectedAt: java.time.OffsetDateTime,

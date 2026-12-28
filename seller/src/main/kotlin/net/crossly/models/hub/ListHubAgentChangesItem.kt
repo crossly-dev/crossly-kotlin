@@ -131,16 +131,16 @@ data class ListHubAgentChangesItem (
     /**
      * 
      *
-     * Values: EXPIRED,PENDING,CANCELLED,FAILED,APPLIED,REJECTED,APPROVED
+     * Values: EXPIRED,PENDING,CANCELLED,FAILED,APPROVED,REJECTED,APPLIED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "pending") PENDING("pending"),
         @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "failed") FAILED("failed"),
-        @Json(name = "applied") APPLIED("applied"),
+        @Json(name = "approved") APPROVED("approved"),
         @Json(name = "rejected") REJECTED("rejected"),
-        @Json(name = "approved") APPROVED("approved");
+        @Json(name = "applied") APPLIED("applied");
     }
 }
 

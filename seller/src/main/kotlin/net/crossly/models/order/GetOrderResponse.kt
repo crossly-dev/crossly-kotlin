@@ -33,15 +33,15 @@ import com.squareup.moshi.Json
  * 
  *
  * @param carrierTracking 
- * @param detailsPending 
  * @param quantity Units on the order (order.created `quantity`).
+ * @param detailsPending 
  * @param lineItems 
+ * @param status 
  * @param id 
+ * @param platform 
  * @param createdAt 
  * @param updatedAt 
  * @param userId 
- * @param platform 
- * @param status 
  * @param dutiesCents 
  * @param salesChannel 
  * @param channel 
@@ -49,16 +49,17 @@ import com.squareup.moshi.Json
  * @param isDisputed 
  * @param arrivalConditionPhotos 
  * @param fulfillmentMethod 
+ * @param clientReferenceId 
  * @param appShare 
  * @param trade 
  * @param buyerCompany 
  * @param buyerAddress 
+ * @param shippingCharged 
+ * @param sku The listing's SKU (order.created `sku`).
  * @param salePrice DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).
  * @param platformFee 
  * @param taxCollected 
- * @param shippingCharged 
  * @param feeSource 'exact' (the marketplace's charged fee) | 'estimated'.
- * @param sku The listing's SKU (order.created `sku`).
  * @param notes 
  * @param storefrontId 
  * @param source 
@@ -130,18 +131,24 @@ data class GetOrderResponse (
     @Json(name = "carrierTracking")
     val carrierTracking: GetOrderResponse.CarrierTracking,
 
-    @Json(name = "detailsPending")
-    val detailsPending: kotlin.Boolean,
-
     /* Units on the order (order.created `quantity`). */
     @Json(name = "quantity")
     val quantity: java.math.BigDecimal,
 
+    @Json(name = "detailsPending")
+    val detailsPending: kotlin.Boolean,
+
     @Json(name = "lineItems")
     val lineItems: kotlin.collections.List<GetOrderResponseLineItems>,
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
+
+    @Json(name = "platform")
+    val platform: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
@@ -151,12 +158,6 @@ data class GetOrderResponse (
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "platform")
-    val platform: kotlin.String,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "dutiesCents")
     val dutiesCents: java.math.BigDecimal,
@@ -179,6 +180,9 @@ data class GetOrderResponse (
     @Json(name = "fulfillmentMethod")
     val fulfillmentMethod: kotlin.String,
 
+    @Json(name = "clientReferenceId")
+    val clientReferenceId: kotlin.String? = null,
+
     @Json(name = "appShare")
     val appShare: GetOrderResponseAppShare? = null,
 
@@ -191,6 +195,13 @@ data class GetOrderResponse (
     @Json(name = "buyerAddress")
     val buyerAddress: GetOrderResponseBuyerAddress? = null,
 
+    @Json(name = "shippingCharged")
+    val shippingCharged: java.math.BigDecimal? = null,
+
+    /* The listing's SKU (order.created `sku`). */
+    @Json(name = "sku")
+    val sku: kotlin.String? = null,
+
     /* DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending). */
     @Json(name = "salePrice")
     val salePrice: java.math.BigDecimal? = null,
@@ -201,16 +212,9 @@ data class GetOrderResponse (
     @Json(name = "taxCollected")
     val taxCollected: java.math.BigDecimal? = null,
 
-    @Json(name = "shippingCharged")
-    val shippingCharged: java.math.BigDecimal? = null,
-
     /* 'exact' (the marketplace's charged fee) | 'estimated'. */
     @Json(name = "feeSource")
     val feeSource: kotlin.String? = null,
-
-    /* The listing's SKU (order.created `sku`). */
-    @Json(name = "sku")
-    val sku: kotlin.String? = null,
 
     @Json(name = "notes")
     val notes: kotlin.String? = null,
@@ -409,13 +413,13 @@ data class GetOrderResponse (
     /**
      * 
      *
-     * Values: OFF,PLATFORM,CROSSLY,NONE,CROSSLY_LABEL
+     * Values: PLATFORM,OFF,NONE,CROSSLY,CROSSLY_LABEL
      */
     enum class CarrierTracking(val value: kotlin.String) {
-        @Json(name = "off") OFF("off"),
         @Json(name = "platform") PLATFORM("platform"),
-        @Json(name = "crossly") CROSSLY("crossly"),
+        @Json(name = "off") OFF("off"),
         @Json(name = "none") NONE("none"),
+        @Json(name = "crossly") CROSSLY("crossly"),
         @Json(name = "crossly_label") CROSSLY_LABEL("crossly_label");
     }
 }

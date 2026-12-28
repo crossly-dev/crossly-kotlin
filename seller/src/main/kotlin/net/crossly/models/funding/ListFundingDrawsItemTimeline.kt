@@ -51,26 +51,26 @@ data class ListFundingDrawsItemTimeline (
     /**
      * 
      *
-     * Values: DISBURSED,REQUESTED,REJECTED,REVERSED,APPROVED,SPENT,REPAID
+     * Values: REQUESTED,APPROVED,REJECTED,REVERSED,DISBURSED,SPENT,REPAID
      */
     enum class Stage(val value: kotlin.String) {
-        @Json(name = "disbursed") DISBURSED("disbursed"),
         @Json(name = "requested") REQUESTED("requested"),
+        @Json(name = "approved") APPROVED("approved"),
         @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "reversed") REVERSED("reversed"),
-        @Json(name = "approved") APPROVED("approved"),
+        @Json(name = "disbursed") DISBURSED("disbursed"),
         @Json(name = "spent") SPENT("spent"),
         @Json(name = "repaid") REPAID("repaid");
     }
     /**
      * 
      *
-     * Values: SKIPPED,CURRENT,UPCOMING,DONE
+     * Values: SKIPPED,UPCOMING,CURRENT,DONE
      */
     enum class State(val value: kotlin.String) {
         @Json(name = "skipped") SKIPPED("skipped"),
-        @Json(name = "current") CURRENT("current"),
         @Json(name = "upcoming") UPCOMING("upcoming"),
+        @Json(name = "current") CURRENT("current"),
         @Json(name = "done") DONE("done");
     }
 }

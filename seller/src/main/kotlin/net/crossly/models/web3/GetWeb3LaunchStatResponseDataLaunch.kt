@@ -21,7 +21,7 @@
 package net.crossly.models.web3
 
 import net.crossly.models.common.ContractName
-import net.crossly.models.common.NameObject2
+import net.crossly.models.common.NameObject
 
 import com.squareup.moshi.Json
 
@@ -98,7 +98,7 @@ data class GetWeb3LaunchStatResponseDataLaunch (
     val phase: GetWeb3LaunchStatResponseDataLaunch.Phase,
 
     @Json(name = "creator")
-    val creator: NameObject2,
+    val creator: NameObject,
 
     /* Card checkout (Crossmint) is set up and the collection is verified there. */
     @Json(name = "card")

@@ -79,11 +79,11 @@ data class GetWorldExperienceModerationAppealResponseDataTargetsAppeal (
     /**
      * 
      *
-     * Values: ACTION,VERSION,GAME,ASSET
+     * Values: VERSION,ACTION,GAME,ASSET
      */
     enum class Kind(val value: kotlin.String) {
-        @Json(name = "action") ACTION("action"),
         @Json(name = "version") VERSION("version"),
+        @Json(name = "action") ACTION("action"),
         @Json(name = "game") GAME("game"),
         @Json(name = "asset") ASSET("asset");
     }

@@ -26,27 +26,27 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param id 
- * @param createdAt 
  * @param version 
+ * @param id 
  * @param partnerId 
+ * @param createdAt 
  * @param terms 
  * @param changedBy 
  */
 
 data class GetBrandingBrandTermResponseDataHistory (
 
-    @Json(name = "id")
-    val id: kotlin.String,
-
-    @Json(name = "createdAt")
-    val createdAt: java.time.OffsetDateTime,
-
     @Json(name = "version")
     val version: java.math.BigDecimal,
 
+    @Json(name = "id")
+    val id: kotlin.String,
+
     @Json(name = "partnerId")
     val partnerId: kotlin.String,
+
+    @Json(name = "createdAt")
+    val createdAt: java.time.OffsetDateTime,
 
     @Json(name = "terms")
     val terms: kotlin.collections.Map<kotlin.String, kotlin.Any>,

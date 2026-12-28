@@ -48,7 +48,7 @@ import com.squareup.moshi.Json
  * @param logoUrl 
  * @param bannerUrl 
  * @param demoVideoUrl 
- * @param developerName 
+ * @param developerName \"Built by\" (api-kit lib/oauth-provider/developer-name.ts): the app's developer name, its store, its owner.
  * @param revShareBps 
  * @param revShareCapCents 
  * @param revShareMinOrderCents 
@@ -130,6 +130,7 @@ data class ListAppsItem (
     @Json(name = "demoVideoUrl")
     val demoVideoUrl: kotlin.String? = null,
 
+    /* \"Built by\" (api-kit lib/oauth-provider/developer-name.ts): the app's developer name, its store, its owner. */
     @Json(name = "developerName")
     val developerName: kotlin.String? = null,
 
@@ -176,11 +177,11 @@ data class ListAppsItem (
     /**
      * 
      *
-     * Values: SELLER,BOTH,BUYER
+     * Values: BOTH,SELLER,BUYER
      */
     enum class Audience(val value: kotlin.String) {
-        @Json(name = "seller") SELLER("seller"),
         @Json(name = "both") BOTH("both"),
+        @Json(name = "seller") SELLER("seller"),
         @Json(name = "buyer") BUYER("buyer");
     }
 }

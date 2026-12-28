@@ -407,12 +407,12 @@ class HubApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
          @Json(name = "all") ALL("all"),
          @Json(name = "expired") EXPIRED("expired"),
          @Json(name = "pending") PENDING("pending"),
-         @Json(name = "cancelled") CANCELLED("cancelled"),
          @Json(name = "open") OPEN("open"),
+         @Json(name = "cancelled") CANCELLED("cancelled"),
          @Json(name = "failed") FAILED("failed"),
-         @Json(name = "applied") APPLIED("applied"),
-         @Json(name = "rejected") REJECTED("rejected"),
          @Json(name = "approved") APPROVED("approved"),
+         @Json(name = "rejected") REJECTED("rejected"),
+         @Json(name = "applied") APPLIED("applied"),
          ;
      }
 

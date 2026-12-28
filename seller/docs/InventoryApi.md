@@ -4950,7 +4950,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **status** | **kotlin.String**|  | [optional] [enum: cancelled, open, applied, reviewing]
+ **status** | **kotlin.String**|  | [optional] [enum: open, cancelled, applied, reviewing]
  **limit** | **java.math.BigDecimal**|  | [optional]
 
 ### Return type

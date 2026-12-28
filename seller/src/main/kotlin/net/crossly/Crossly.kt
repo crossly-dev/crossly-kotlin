@@ -34,7 +34,7 @@ object Crossly {
     val USER_AGENT: String = "crossly-kotlin/$VERSION"
 
     /**
-     * Configure the generated client. [token] is a Personal Access Token (`crossly_pat_…`, Settings → Developer)
+     * Configure the generated client. [token] is a Personal Access Token (`crossly_pat_…`, Settings → API & developers → Personal access tokens)
      * or a seller OAuth token. [maxRetries] retries follow a 429, a 5xx or a dropped connection; a `Retry-After`
      * longer than [maxRetryAfter] is returned as the error instead of waited out.
      */
@@ -50,7 +50,7 @@ object Crossly {
         userAgent: String? = null,
     ) {
         require(!token.isNullOrBlank()) {
-            "A Crossly token is required: a Personal Access Token (crossly_pat_..., Settings -> Developer) " +
+            "A Crossly token is required: a Personal Access Token (crossly_pat_..., Settings -> API & developers -> Personal access tokens) " +
                 "or a seller OAuth token."
         }
         ApiClient.accessToken = token.trim()

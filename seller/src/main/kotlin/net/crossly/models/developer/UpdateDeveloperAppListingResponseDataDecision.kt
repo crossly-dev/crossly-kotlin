@@ -50,12 +50,12 @@ data class UpdateDeveloperAppListingResponseDataDecision (
     /**
      * 
      *
-     * Values: UNLISTED,LISTED,REJECTED,PENDING_REVIEW
+     * Values: UNLISTED,REJECTED,LISTED,PENDING_REVIEW
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "unlisted") UNLISTED("unlisted"),
-        @Json(name = "listed") LISTED("listed"),
         @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "listed") LISTED("listed"),
         @Json(name = "pending_review") PENDING_REVIEW("pending_review");
     }
 }

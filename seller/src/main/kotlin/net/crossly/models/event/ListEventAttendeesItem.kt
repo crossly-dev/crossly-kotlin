@@ -28,6 +28,7 @@ import com.squareup.moshi.Json
  *
  * @param userId 
  * @param status 
+ * @param occurrenceAt 
  * @param createdAt 
  * @param name 
  * @param username 
@@ -41,6 +42,9 @@ data class ListEventAttendeesItem (
 
     @Json(name = "status")
     val status: kotlin.String,
+
+    @Json(name = "occurrenceAt")
+    val occurrenceAt: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: kotlin.String,

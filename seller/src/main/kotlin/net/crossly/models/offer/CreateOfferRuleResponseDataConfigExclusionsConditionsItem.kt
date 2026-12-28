@@ -26,7 +26,7 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: NEW,GOOD,LIKE_NEW,FAIR,POOR,REFURBISHED
+ * Values: NEW,FAIR,GOOD,REFURBISHED,LIKE_NEW,POOR
  */
 
 enum class CreateOfferRuleResponseDataConfigExclusionsConditionsItem(val value: kotlin.String) {
@@ -34,20 +34,20 @@ enum class CreateOfferRuleResponseDataConfigExclusionsConditionsItem(val value: 
     @Json(name = "new")
     NEW("new"),
 
+    @Json(name = "fair")
+    FAIR("fair"),
+
     @Json(name = "good")
     GOOD("good"),
+
+    @Json(name = "refurbished")
+    REFURBISHED("refurbished"),
 
     @Json(name = "like_new")
     LIKE_NEW("like_new"),
 
-    @Json(name = "fair")
-    FAIR("fair"),
-
     @Json(name = "poor")
-    POOR("poor"),
-
-    @Json(name = "refurbished")
-    REFURBISHED("refurbished");
+    POOR("poor");
 
     /**
      * Override toString() to avoid using the enum variable name as the value, and instead use

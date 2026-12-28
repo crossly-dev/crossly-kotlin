@@ -36,6 +36,8 @@ import com.squareup.moshi.Json
  * @param preview 
  * @param decision 
  * @param audienceOverride 
+ * @param developerName The app's own developer or business name as set (null = not set). preview.developerName is the resolved one.
+ * @param developerNameFallback What \"Built by\" shows when developerName is not set: the store's name, else the owner's display name.
  */
 
 data class UpdateDeveloperAppListingResponseData (
@@ -64,38 +66,46 @@ data class UpdateDeveloperAppListingResponseData (
     val decision: UpdateDeveloperAppListingResponseDataDecision,
 
     @Json(name = "audienceOverride")
-    val audienceOverride: UpdateDeveloperAppListingResponseData.AudienceOverride? = null
+    val audienceOverride: UpdateDeveloperAppListingResponseData.AudienceOverride? = null,
+
+    /* The app's own developer or business name as set (null = not set). preview.developerName is the resolved one. */
+    @Json(name = "developerName")
+    val developerName: kotlin.String? = null,
+
+    /* What \"Built by\" shows when developerName is not set: the store's name, else the owner's display name. */
+    @Json(name = "developerNameFallback")
+    val developerNameFallback: kotlin.String? = null
 
 ) {
 
     /**
      * 
      *
-     * Values: SELLER,BOTH,BUYER
+     * Values: BOTH,SELLER,BUYER
      */
     enum class Audience(val value: kotlin.String) {
-        @Json(name = "seller") SELLER("seller"),
         @Json(name = "both") BOTH("both"),
+        @Json(name = "seller") SELLER("seller"),
         @Json(name = "buyer") BUYER("buyer");
     }
     /**
      * What the scopes alone imply (shown as \"Automatic (…)\").
      *
-     * Values: SELLER,BOTH,BUYER
+     * Values: BOTH,SELLER,BUYER
      */
     enum class InferredAudience(val value: kotlin.String) {
-        @Json(name = "seller") SELLER("seller"),
         @Json(name = "both") BOTH("both"),
+        @Json(name = "seller") SELLER("seller"),
         @Json(name = "buyer") BUYER("buyer");
     }
     /**
      * 
      *
-     * Values: SELLER,BOTH,BUYER
+     * Values: BOTH,SELLER,BUYER
      */
     enum class AudienceOverride(val value: kotlin.String) {
-        @Json(name = "seller") SELLER("seller"),
         @Json(name = "both") BOTH("both"),
+        @Json(name = "seller") SELLER("seller"),
         @Json(name = "buyer") BUYER("buyer");
     }
 }

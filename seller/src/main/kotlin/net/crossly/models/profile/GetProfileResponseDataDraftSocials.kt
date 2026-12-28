@@ -54,14 +54,13 @@ data class GetProfileResponseDataDraftSocials (
     /**
      * 
      *
-     * Values: FACEBOOK,WHATNOT,WEBSITE,X,TELEGRAM,INSTAGRAM,TIKTOK,YOUTUBE,DISCORD_USER,DISCORD_SERVER,TWITCH,EBAY_STORE,THREADS,BLUESKY,REDDIT,LINKTREE
+     * Values: WEBSITE,X,FACEBOOK,WHATNOT,INSTAGRAM,TIKTOK,YOUTUBE,DISCORD_USER,DISCORD_SERVER,TWITCH,EBAY_STORE,THREADS,BLUESKY,REDDIT,TELEGRAM,LINKTREE
      */
     enum class Kind(val value: kotlin.String) {
-        @Json(name = "facebook") FACEBOOK("facebook"),
-        @Json(name = "whatnot") WHATNOT("whatnot"),
         @Json(name = "website") WEBSITE("website"),
         @Json(name = "x") X("x"),
-        @Json(name = "telegram") TELEGRAM("telegram"),
+        @Json(name = "facebook") FACEBOOK("facebook"),
+        @Json(name = "whatnot") WHATNOT("whatnot"),
         @Json(name = "instagram") INSTAGRAM("instagram"),
         @Json(name = "tiktok") TIKTOK("tiktok"),
         @Json(name = "youtube") YOUTUBE("youtube"),
@@ -72,6 +71,7 @@ data class GetProfileResponseDataDraftSocials (
         @Json(name = "threads") THREADS("threads"),
         @Json(name = "bluesky") BLUESKY("bluesky"),
         @Json(name = "reddit") REDDIT("reddit"),
+        @Json(name = "telegram") TELEGRAM("telegram"),
         @Json(name = "linktree") LINKTREE("linktree");
     }
 }

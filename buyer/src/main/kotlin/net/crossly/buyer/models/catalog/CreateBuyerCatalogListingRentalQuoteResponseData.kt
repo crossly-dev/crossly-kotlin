@@ -114,11 +114,11 @@ data class CreateBuyerCatalogListingRentalQuoteResponseData (
     /**
      * 
      *
-     * Values: SHIP,PICKUP
+     * Values: PICKUP,SHIP
      */
     enum class Fulfilment(val value: kotlin.String) {
-        @Json(name = "ship") SHIP("ship"),
-        @Json(name = "pickup") PICKUP("pickup");
+        @Json(name = "pickup") PICKUP("pickup"),
+        @Json(name = "ship") SHIP("ship");
     }
 }
 

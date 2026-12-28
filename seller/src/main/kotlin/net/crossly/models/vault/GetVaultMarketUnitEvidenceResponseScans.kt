@@ -91,11 +91,11 @@ data class GetVaultMarketUnitEvidenceResponseScans (
     /**
      * 
      *
-     * Values: OWNER,DEPOSIT,OPS,GRADE_TO_VAULT,VAULT_GRADING,GRADING_RETURN
+     * Values: DEPOSIT,OWNER,OPS,GRADE_TO_VAULT,VAULT_GRADING,GRADING_RETURN
      */
     enum class Source(val value: kotlin.String) {
-        @Json(name = "owner") OWNER("owner"),
         @Json(name = "deposit") DEPOSIT("deposit"),
+        @Json(name = "owner") OWNER("owner"),
         @Json(name = "ops") OPS("ops"),
         @Json(name = "grade_to_vault") GRADE_TO_VAULT("grade_to_vault"),
         @Json(name = "vault_grading") VAULT_GRADING("vault_grading"),

@@ -51,23 +51,23 @@ data class CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice (
     /**
      * 
      *
-     * Values: AMOUNT,SET,PERCENT,FROM_RULE
+     * Values: SET,AMOUNT,PERCENT,FROM_RULE
      */
     enum class Op(val value: kotlin.String) {
-        @Json(name = "amount") AMOUNT("amount"),
         @Json(name = "set") SET("set"),
+        @Json(name = "amount") AMOUNT("amount"),
         @Json(name = "percent") PERCENT("percent"),
         @Json(name = "from_rule") FROM_RULE("from_rule");
     }
     /**
      * 
      *
-     * Values: NONE,UP,DOWN
+     * Values: UP,DOWN,NONE
      */
     enum class Rounding(val value: kotlin.String) {
-        @Json(name = "none") NONE("none"),
         @Json(name = "up") UP("up"),
-        @Json(name = "down") DOWN("down");
+        @Json(name = "down") DOWN("down"),
+        @Json(name = "none") NONE("none");
     }
 }
 

@@ -26,10 +26,13 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: RENTALS,STOREFRONT,LIVE,MARKETPLACE,WORLD,POS,WEBSITE
+ * Values: MARKETPLACE,RENTALS,STOREFRONT,LIVE,POS,WEBSITE,WORLD
  */
 
 enum class ListDiscountCodesItemRulesChannelsItem(val value: kotlin.String) {
+
+    @Json(name = "marketplace")
+    MARKETPLACE("marketplace"),
 
     @Json(name = "rentals")
     RENTALS("rentals"),
@@ -40,17 +43,14 @@ enum class ListDiscountCodesItemRulesChannelsItem(val value: kotlin.String) {
     @Json(name = "live")
     LIVE("live"),
 
-    @Json(name = "marketplace")
-    MARKETPLACE("marketplace"),
-
-    @Json(name = "world")
-    WORLD("world"),
-
     @Json(name = "pos")
     POS("pos"),
 
     @Json(name = "website")
-    WEBSITE("website");
+    WEBSITE("website"),
+
+    @Json(name = "world")
+    WORLD("world");
 
     /**
      * Override toString() to avoid using the enum variable name as the value, and instead use

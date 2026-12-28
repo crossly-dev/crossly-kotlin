@@ -55,14 +55,14 @@ data class GetWorkflowExportResponseGraphNotes (
     /**
      * 
      *
-     * Values: YELLOW,BLUE,GREEN,PINK,PURPLE,GRAY
+     * Values: YELLOW,GREEN,BLUE,PURPLE,PINK,GRAY
      */
     enum class Color(val value: kotlin.String) {
         @Json(name = "yellow") YELLOW("yellow"),
-        @Json(name = "blue") BLUE("blue"),
         @Json(name = "green") GREEN("green"),
-        @Json(name = "pink") PINK("pink"),
+        @Json(name = "blue") BLUE("blue"),
         @Json(name = "purple") PURPLE("purple"),
+        @Json(name = "pink") PINK("pink"),
         @Json(name = "gray") GRAY("gray");
     }
 }

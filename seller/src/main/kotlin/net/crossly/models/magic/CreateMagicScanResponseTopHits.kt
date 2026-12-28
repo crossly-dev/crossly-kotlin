@@ -29,7 +29,7 @@ import com.squareup.moshi.Json
  * @param platform 
  * @param title 
  * @param priceCents 
- * @param origin Origin marker for the UI badge. Every eBay hit is an image-search hit ('ebay-image'); 'ebay-text' is kept in the union only for rows cached before that was fixed.
+ * @param origin Where the hit came from. An image-search look-alike is '<platform>-image' ('ebay-image', 'mercari-image'); a text-search comp carries its platform. 'ebay-text' is kept only for rows cached before eBay's were fixed.
  * @param state 'active' = currently for sale; 'sold' = historical comp. UI renders distinct badges so the seller can see both at a glance.
  * @param imageUrl 
  * @param listingUrl 
@@ -38,7 +38,11 @@ import com.squareup.moshi.Json
  * @param carriesIdentifier True when the comp states the photo's own identifier (GTIN / style code).
  * @param priceOutlier Price outlier within its condition / grade bucket: shown, but not used for pricing.
  * @param condition Condition text the platform reported, for the pricing buckets.
+ * @param conditionClass That text classed (scan/condition.ts); 'unknown' when the platform stated none. Absent on older runs.
+ * @param conditionLabel That text as the seller should read it (\"Pre-owned\", \"New with tags\", \"Used, good\"); absent when none was stated.
+ * @param conditionMatch True when the comp's class equals the item's. Absent when the item's condition is not known, and on a comp that stated none ('unknown' neither matches nor mismatches).
  * @param brand Brand the platform reported, for the brand gate at verdict time.
+ * @param match 'confirmed' = it states the photo's identifier, or it looks as much like the photo as the verified look-alikes AND its title agrees with the reference; 'similar' = shown as a look-alike only. Absent on older runs and when nothing could be measured.
  * @param shippingCents Shipping in cents (0 = free), where the platform reports it (ExternalSoldComp.shippingCents).
  * @param format Auction vs fixed price, where the platform says; an active auction's price is a bid (compPriceIsBid).
  */
@@ -54,7 +58,7 @@ data class CreateMagicScanResponseTopHits (
     @Json(name = "priceCents")
     val priceCents: java.math.BigDecimal,
 
-    /* Origin marker for the UI badge. Every eBay hit is an image-search hit ('ebay-image'); 'ebay-text' is kept in the union only for rows cached before that was fixed. */
+    /* Where the hit came from. An image-search look-alike is '<platform>-image' ('ebay-image', 'mercari-image'); a text-search comp carries its platform. 'ebay-text' is kept only for rows cached before eBay's were fixed. */
     @Json(name = "origin")
     val origin: kotlin.String,
 
@@ -88,9 +92,25 @@ data class CreateMagicScanResponseTopHits (
     @Json(name = "condition")
     val condition: kotlin.String? = null,
 
+    /* That text classed (scan/condition.ts); 'unknown' when the platform stated none. Absent on older runs. */
+    @Json(name = "conditionClass")
+    val conditionClass: CreateMagicScanResponseTopHits.ConditionClass? = null,
+
+    /* That text as the seller should read it (\"Pre-owned\", \"New with tags\", \"Used, good\"); absent when none was stated. */
+    @Json(name = "conditionLabel")
+    val conditionLabel: kotlin.String? = null,
+
+    /* True when the comp's class equals the item's. Absent when the item's condition is not known, and on a comp that stated none ('unknown' neither matches nor mismatches). */
+    @Json(name = "conditionMatch")
+    val conditionMatch: kotlin.Boolean? = null,
+
     /* Brand the platform reported, for the brand gate at verdict time. */
     @Json(name = "brand")
     val brand: kotlin.String? = null,
+
+    /* 'confirmed' = it states the photo's identifier, or it looks as much like the photo as the verified look-alikes AND its title agrees with the reference; 'similar' = shown as a look-alike only. Absent on older runs and when nothing could be measured. */
+    @Json(name = "match")
+    val match: CreateMagicScanResponseTopHits.Match? = null,
 
     /* Shipping in cents (0 = free), where the platform reports it (ExternalSoldComp.shippingCents). */
     @Json(name = "shippingCents")
@@ -110,6 +130,25 @@ data class CreateMagicScanResponseTopHits (
     enum class State(val value: kotlin.String) {
         @Json(name = "active") ACTIVE("active"),
         @Json(name = "sold") SOLD("sold");
+    }
+    /**
+     * That text classed (scan/condition.ts); 'unknown' when the platform stated none. Absent on older runs.
+     *
+     * Values: NEW,USED,UNKNOWN
+     */
+    enum class ConditionClass(val value: kotlin.String) {
+        @Json(name = "new") NEW("new"),
+        @Json(name = "used") USED("used"),
+        @Json(name = "unknown") UNKNOWN("unknown");
+    }
+    /**
+     * 'confirmed' = it states the photo's identifier, or it looks as much like the photo as the verified look-alikes AND its title agrees with the reference; 'similar' = shown as a look-alike only. Absent on older runs and when nothing could be measured.
+     *
+     * Values: CONFIRMED,SIMILAR
+     */
+    enum class Match(val value: kotlin.String) {
+        @Json(name = "confirmed") CONFIRMED("confirmed"),
+        @Json(name = "similar") SIMILAR("similar");
     }
     /**
      * Auction vs fixed price, where the platform says; an active auction's price is a bid (compPriceIsBid).

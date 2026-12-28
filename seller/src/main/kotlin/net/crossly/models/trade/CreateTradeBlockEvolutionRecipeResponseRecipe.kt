@@ -26,13 +26,13 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param version 
  * @param id 
- * @param name 
  * @param active 
+ * @param name 
  * @param createdAt 
  * @param updatedAt 
  * @param merchantId 
- * @param version 
  * @param creatorSubjectId 
  * @param outputCosmeticId 
  * @param inputAVariantId 
@@ -48,14 +48,17 @@ import com.squareup.moshi.Json
 
 data class CreateTradeBlockEvolutionRecipeResponseRecipe (
 
+    @Json(name = "version")
+    val version: java.math.BigDecimal,
+
     @Json(name = "id")
     val id: kotlin.String,
 
-    @Json(name = "name")
-    val name: kotlin.String,
-
     @Json(name = "active")
     val active: kotlin.Boolean,
+
+    @Json(name = "name")
+    val name: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
@@ -65,9 +68,6 @@ data class CreateTradeBlockEvolutionRecipeResponseRecipe (
 
     @Json(name = "merchantId")
     val merchantId: kotlin.String,
-
-    @Json(name = "version")
-    val version: java.math.BigDecimal,
 
     @Json(name = "creatorSubjectId")
     val creatorSubjectId: kotlin.String,

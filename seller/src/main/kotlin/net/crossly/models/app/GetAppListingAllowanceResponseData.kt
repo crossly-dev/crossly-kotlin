@@ -79,11 +79,11 @@ data class GetAppListingAllowanceResponseData (
     /**
      * Separate mode: 'total' live managed listings, or 'monthly' admitted this month.
      *
-     * Values: MONTHLY,TOTAL
+     * Values: TOTAL,MONTHLY
      */
     enum class LimitPeriod(val value: kotlin.String) {
-        @Json(name = "monthly") MONTHLY("monthly"),
-        @Json(name = "total") TOTAL("total");
+        @Json(name = "total") TOTAL("total"),
+        @Json(name = "monthly") MONTHLY("monthly");
     }
 }
 

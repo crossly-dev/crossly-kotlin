@@ -51,12 +51,12 @@ data class CreateNotificationIntegrationRequest (
     /**
      * 
      *
-     * Values: DISCORD,SLACK,WEBHOOK
+     * Values: WEBHOOK,DISCORD,SLACK
      */
     enum class Provider(val value: kotlin.String) {
+        @Json(name = "webhook") WEBHOOK("webhook"),
         @Json(name = "discord") DISCORD("discord"),
-        @Json(name = "slack") SLACK("slack"),
-        @Json(name = "webhook") WEBHOOK("webhook");
+        @Json(name = "slack") SLACK("slack");
     }
 }
 

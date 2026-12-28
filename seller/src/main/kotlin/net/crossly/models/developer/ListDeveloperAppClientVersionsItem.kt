@@ -95,14 +95,14 @@ data class ListDeveloperAppClientVersionsItem (
     /**
      * 
      *
-     * Values: SUPERSEDED,FAILED,RUNNING,REJECTED,APPROVED,AWAITING_RUN,CARRIED,OPS_REVIEW
+     * Values: RUNNING,FAILED,APPROVED,REJECTED,SUPERSEDED,AWAITING_RUN,CARRIED,OPS_REVIEW
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "superseded") SUPERSEDED("superseded"),
-        @Json(name = "failed") FAILED("failed"),
         @Json(name = "running") RUNNING("running"),
-        @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "failed") FAILED("failed"),
         @Json(name = "approved") APPROVED("approved"),
+        @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "superseded") SUPERSEDED("superseded"),
         @Json(name = "awaiting_run") AWAITING_RUN("awaiting_run"),
         @Json(name = "carried") CARRIED("carried"),
         @Json(name = "ops_review") OPS_REVIEW("ops_review");

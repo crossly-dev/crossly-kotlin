@@ -47,12 +47,12 @@ data class GetVaultMarketPredictionAccountResponseEligibility (
     /**
      * 
      *
-     * Values: REGION,AGE,OK,EXCLUDED,AGE_UNKNOWN
+     * Values: OK,AGE,REGION,EXCLUDED,AGE_UNKNOWN
      */
     enum class Code(val value: kotlin.String) {
-        @Json(name = "region") REGION("region"),
-        @Json(name = "age") AGE("age"),
         @Json(name = "ok") OK("ok"),
+        @Json(name = "age") AGE("age"),
+        @Json(name = "region") REGION("region"),
         @Json(name = "excluded") EXCLUDED("excluded"),
         @Json(name = "age_unknown") AGE_UNKNOWN("age_unknown");
     }

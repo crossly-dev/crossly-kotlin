@@ -10173,7 +10173,7 @@ Configure PersonalAccessToken:
 
 <a name="createVaultMarketShareRoomHide"></a>
 # **createVaultMarketShareRoomHide**
-> CreateVaultMarketShareRoomHideResponse createVaultMarketShareRoomHide(id, reasonRequest)
+> CreateVaultMarketShareRoomHideResponse createVaultMarketShareRoomHide(id, reasonRequest2)
 
 Take down one of your own holder-room posts (&#x60;reason&#x60;).
 
@@ -10185,9 +10185,9 @@ Take down one of your own holder-room posts (&#x60;reason&#x60;).
 
 val apiInstance = VaultMarketsApi()
 val id : kotlin.String = id_example // kotlin.String | 
-val reasonRequest : ReasonRequest =  // ReasonRequest | 
+val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
 try {
-    val result : CreateVaultMarketShareRoomHideResponse = apiInstance.createVaultMarketShareRoomHide(id, reasonRequest)
+    val result : CreateVaultMarketShareRoomHideResponse = apiInstance.createVaultMarketShareRoomHide(id, reasonRequest2)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling VaultMarketsApi#createVaultMarketShareRoomHide")
@@ -10203,7 +10203,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
- **reasonRequest** | **ReasonRequest**|  |
+ **reasonRequest2** | **ReasonRequest2**|  |
 
 ### Return type
 

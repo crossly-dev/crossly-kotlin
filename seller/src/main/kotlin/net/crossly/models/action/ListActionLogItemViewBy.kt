@@ -43,11 +43,11 @@ data class ListActionLogItemViewBy (
     /**
      * 
      *
-     * Values: APP,UNKNOWN,PERSON,RULE,SALE,BULK,SCHEDULE,SYSTEM
+     * Values: UNKNOWN,APP,PERSON,RULE,SALE,BULK,SCHEDULE,SYSTEM
      */
     enum class Kind(val value: kotlin.String) {
-        @Json(name = "app") APP("app"),
         @Json(name = "unknown") UNKNOWN("unknown"),
+        @Json(name = "app") APP("app"),
         @Json(name = "person") PERSON("person"),
         @Json(name = "rule") RULE("rule"),
         @Json(name = "sale") SALE("sale"),

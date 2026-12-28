@@ -56,11 +56,11 @@ data class CreateListingBulkAttachShowResponseData (
     /**
      * 
      *
-     * Values: WHATNOT,CROSSLY
+     * Values: CROSSLY,WHATNOT
      */
     enum class Source(val value: kotlin.String) {
-        @Json(name = "whatnot") WHATNOT("whatnot"),
-        @Json(name = "crossly") CROSSLY("crossly");
+        @Json(name = "crossly") CROSSLY("crossly"),
+        @Json(name = "whatnot") WHATNOT("whatnot");
     }
     /**
      * 

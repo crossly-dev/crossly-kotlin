@@ -47,16 +47,16 @@ data class GetDiscountOfferRuleResponseDataWorkflows (
     /**
      * 
      *
-     * Values: EBAY,POSHMARK,MERCARI,DEPOP,GRAILED,VESTIAIRE,CROSSLY
+     * Values: EBAY,CROSSLY,POSHMARK,MERCARI,DEPOP,GRAILED,VESTIAIRE
      */
     enum class Platform(val value: kotlin.String) {
         @Json(name = "ebay") EBAY("ebay"),
+        @Json(name = "crossly") CROSSLY("crossly"),
         @Json(name = "poshmark") POSHMARK("poshmark"),
         @Json(name = "mercari") MERCARI("mercari"),
         @Json(name = "depop") DEPOP("depop"),
         @Json(name = "grailed") GRAILED("grailed"),
-        @Json(name = "vestiaire") VESTIAIRE("vestiaire"),
-        @Json(name = "crossly") CROSSLY("crossly");
+        @Json(name = "vestiaire") VESTIAIRE("vestiaire");
     }
 }
 

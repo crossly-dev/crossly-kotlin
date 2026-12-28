@@ -23,7 +23,7 @@ package net.crossly.models.creator
 import net.crossly.models.creator.ListCreatorCreationsItemEarnings
 import net.crossly.models.creator.ListCreatorCreationsItemMint
 import net.crossly.models.creator.ListCreatorCreationsItemRating
-import net.crossly.models.common.NameObject3
+import net.crossly.models.common.NameObject2
 
 import com.squareup.moshi.Json
 
@@ -88,7 +88,7 @@ data class ListCreatorCreationsItem (
     val canPause: kotlin.Boolean,
 
     @Json(name = "collection")
-    val collection: NameObject3? = null,
+    val collection: NameObject2? = null,
 
     @Json(name = "rail")
     val rail: ListCreatorCreationsItem.Rail? = null,
@@ -143,15 +143,15 @@ data class ListCreatorCreationsItem (
     /**
      * 
      *
-     * Values: DRAFT,LIVE,PAUSED,IN_REVIEW,CHANGES_REQUESTED,REJECTED,RETIRED
+     * Values: DRAFT,LIVE,PAUSED,REJECTED,IN_REVIEW,CHANGES_REQUESTED,RETIRED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "draft") DRAFT("draft"),
         @Json(name = "live") LIVE("live"),
         @Json(name = "paused") PAUSED("paused"),
+        @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "in_review") IN_REVIEW("in_review"),
         @Json(name = "changes_requested") CHANGES_REQUESTED("changes_requested"),
-        @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "retired") RETIRED("retired");
     }
     /**

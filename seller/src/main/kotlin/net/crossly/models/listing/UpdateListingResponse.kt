@@ -20,8 +20,6 @@
 
 package net.crossly.models.listing
 
-import net.crossly.models.listing.CreateListingResponseWarnings
-import net.crossly.models.listing.UpdateListingResponseJobs
 
 import com.squareup.moshi.Json
 
@@ -29,16 +27,16 @@ import com.squareup.moshi.Json
  * 
  *
  * @param jobs 
- * @param warnings 
+ * @param clientReferenceId 
  */
 
 data class UpdateListingResponse (
 
     @Json(name = "jobs")
-    val jobs: kotlin.collections.List<UpdateListingResponseJobs>,
+    val jobs: kotlin.collections.List<kotlin.Any>,
 
-    @Json(name = "warnings")
-    val warnings: kotlin.collections.List<CreateListingResponseWarnings>? = null
+    @Json(name = "clientReferenceId")
+    val clientReferenceId: kotlin.String? = null
 
 )
 

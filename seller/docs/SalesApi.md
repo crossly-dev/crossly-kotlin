@@ -57,9 +57,11 @@ Configure PersonalAccessToken:
 
 <a name="listSales"></a>
 # **listSales**
-> ListSalesResponse listSales(page, limit)
+> ListSalesResponse listSales(page, limit, clientReferenceId)
 
 List sales (each unique sale event).
+
+Each sale carries &#x60;clientReferenceId&#x60;: YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings (null when you gave none; another app’s id is never shown). Filter with ?clientReferenceId&#x3D;.
 
 ### Example
 ```kotlin
@@ -70,8 +72,9 @@ List sales (each unique sale event).
 val apiInstance = SalesApi()
 val page : kotlin.Int = 56 // kotlin.Int | 
 val limit : kotlin.Int = 56 // kotlin.Int | 
+val clientReferenceId : kotlin.String = clientReferenceId_example // kotlin.String | Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings).
 try {
-    val result : ListSalesResponse = apiInstance.listSales(page, limit)
+    val result : ListSalesResponse = apiInstance.listSales(page, limit, clientReferenceId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling SalesApi#listSales")
@@ -88,6 +91,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **kotlin.Int**|  | [optional] [default to 1]
  **limit** | **kotlin.Int**|  | [optional] [default to 25]
+ **clientReferenceId** | **kotlin.String**| Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). | [optional]
 
 ### Return type
 

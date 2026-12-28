@@ -72,11 +72,11 @@ data class ListPlatformsItem (
     /**
      * 
      *
-     * Values: API,COOKIE
+     * Values: COOKIE,API
      */
     enum class Track(val value: kotlin.String) {
-        @Json(name = "api") API("api"),
-        @Json(name = "cookie") COOKIE("cookie");
+        @Json(name = "cookie") COOKIE("cookie"),
+        @Json(name = "api") API("api");
     }
     /**
      * 

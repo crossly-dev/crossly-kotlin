@@ -88,13 +88,13 @@ data class GetWorkflowRunResponseDataNodeRuns (
     /**
      * 
      *
-     * Values: SKIPPED,FAILED,PINNED,RUNNING,WAITING,SUCCEEDED,DRY
+     * Values: SKIPPED,RUNNING,FAILED,PINNED,WAITING,SUCCEEDED,DRY
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "skipped") SKIPPED("skipped"),
+        @Json(name = "running") RUNNING("running"),
         @Json(name = "failed") FAILED("failed"),
         @Json(name = "pinned") PINNED("pinned"),
-        @Json(name = "running") RUNNING("running"),
         @Json(name = "waiting") WAITING("waiting"),
         @Json(name = "succeeded") SUCCEEDED("succeeded"),
         @Json(name = "dry") DRY("dry");

@@ -83,11 +83,11 @@ data class StorefrontResponse3DataDraftThemeProductCard (
     /**
      * 
      *
-     * Values: MINIMAL,STANDARD,OVERLAY,BORDERED,POLAROID
+     * Values: STANDARD,MINIMAL,OVERLAY,BORDERED,POLAROID
      */
     enum class Style(val value: kotlin.String) {
-        @Json(name = "minimal") MINIMAL("minimal"),
         @Json(name = "standard") STANDARD("standard"),
+        @Json(name = "minimal") MINIMAL("minimal"),
         @Json(name = "overlay") OVERLAY("overlay"),
         @Json(name = "bordered") BORDERED("bordered"),
         @Json(name = "polaroid") POLAROID("polaroid");

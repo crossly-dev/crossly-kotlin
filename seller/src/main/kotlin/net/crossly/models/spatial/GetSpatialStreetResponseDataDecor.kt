@@ -55,14 +55,14 @@ data class GetSpatialStreetResponseDataDecor (
     /**
      * 
      *
-     * Values: BLUE,GREEN,PURPLE,RED,TEAL,CREAM,INK,AMBER
+     * Values: RED,GREEN,TEAL,BLUE,PURPLE,CREAM,INK,AMBER
      */
     enum class BannerColour(val value: kotlin.String) {
-        @Json(name = "blue") BLUE("blue"),
-        @Json(name = "green") GREEN("green"),
-        @Json(name = "purple") PURPLE("purple"),
         @Json(name = "red") RED("red"),
+        @Json(name = "green") GREEN("green"),
         @Json(name = "teal") TEAL("teal"),
+        @Json(name = "blue") BLUE("blue"),
+        @Json(name = "purple") PURPLE("purple"),
         @Json(name = "cream") CREAM("cream"),
         @Json(name = "ink") INK("ink"),
         @Json(name = "amber") AMBER("amber");

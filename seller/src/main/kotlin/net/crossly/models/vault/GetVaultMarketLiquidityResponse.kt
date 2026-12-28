@@ -102,12 +102,12 @@ data class GetVaultMarketLiquidityResponse (
     /**
      * 
      *
-     * Values: MID,LOW,HIGH
+     * Values: HIGH,MID,LOW
      */
     enum class Bucket(val value: kotlin.String) {
+        @Json(name = "high") HIGH("high"),
         @Json(name = "mid") MID("mid"),
-        @Json(name = "low") LOW("low"),
-        @Json(name = "high") HIGH("high");
+        @Json(name = "low") LOW("low");
     }
 }
 

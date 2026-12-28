@@ -67,11 +67,11 @@ data class GetVaultMarketP2pLoanResponseAuction (
     /**
      * 
      *
-     * Values: NONE,RUNNING,ENDED
+     * Values: RUNNING,NONE,ENDED
      */
     enum class Phase(val value: kotlin.String) {
-        @Json(name = "none") NONE("none"),
         @Json(name = "running") RUNNING("running"),
+        @Json(name = "none") NONE("none"),
         @Json(name = "ended") ENDED("ended");
     }
 }

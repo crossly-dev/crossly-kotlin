@@ -26,20 +26,20 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param mode 
  * @param createdAt 
  * @param userId 
- * @param status 
- * @param stage 
  * @param totalItems 
  * @param failedItems 
  * @param vertical 
  * @param identifyRoute 
+ * @param stage 
  * @param destinations 
  * @param resolvedItems 
- * @param lastError 
  * @param startedAt 
+ * @param lastError 
  * @param finishedAt 
  * @param backSourceImageUrl 
  * @param backFlipAxis 
@@ -47,6 +47,9 @@ import com.squareup.moshi.Json
  */
 
 data class ListBulkBatchesItem (
+
+    @Json(name = "status")
+    val status: kotlin.String,
 
     @Json(name = "id")
     val id: kotlin.String,
@@ -60,12 +63,6 @@ data class ListBulkBatchesItem (
     @Json(name = "userId")
     val userId: kotlin.String,
 
-    @Json(name = "status")
-    val status: kotlin.String,
-
-    @Json(name = "stage")
-    val stage: kotlin.String,
-
     @Json(name = "totalItems")
     val totalItems: java.math.BigDecimal,
 
@@ -78,17 +75,20 @@ data class ListBulkBatchesItem (
     @Json(name = "identifyRoute")
     val identifyRoute: kotlin.String,
 
+    @Json(name = "stage")
+    val stage: kotlin.String,
+
     @Json(name = "destinations")
     val destinations: kotlin.collections.List<kotlin.String>,
 
     @Json(name = "resolvedItems")
     val resolvedItems: java.math.BigDecimal,
 
-    @Json(name = "lastError")
-    val lastError: kotlin.String? = null,
-
     @Json(name = "startedAt")
     val startedAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "lastError")
+    val lastError: kotlin.String? = null,
 
     @Json(name = "finishedAt")
     val finishedAt: java.time.OffsetDateTime? = null,

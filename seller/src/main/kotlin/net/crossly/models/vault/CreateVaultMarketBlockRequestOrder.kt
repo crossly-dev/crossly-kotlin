@@ -29,8 +29,8 @@ import com.squareup.moshi.Json
  * @param quantity 
  * @param side 
  * @param bookKey 
- * @param expiresAt 
  * @param type 
+ * @param expiresAt 
  * @param tif 
  * @param clientOrderId 
  * @param limitCents 
@@ -52,11 +52,11 @@ data class CreateVaultMarketBlockRequestOrder (
     @Json(name = "bookKey")
     val bookKey: kotlin.String,
 
-    @Json(name = "expiresAt")
-    val expiresAt: kotlin.String? = null,
-
     @Json(name = "type")
     val type: CreateVaultMarketBlockRequestOrder.Type? = null,
+
+    @Json(name = "expiresAt")
+    val expiresAt: kotlin.String? = null,
 
     @Json(name = "tif")
     val tif: CreateVaultMarketBlockRequestOrder.Tif? = null,

@@ -32,8 +32,8 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param detailsPending 
  * @param quantity Units purchased in this order (default 1). Drives how many units the Available→Reserved→Sold state machine moves. See migration 0139. Units on the order (order.created `quantity`).
+ * @param detailsPending 
  * @param id 
  * @param userId 
  * @param platform 
@@ -47,16 +47,17 @@ import com.squareup.moshi.Json
  * @param fulfillmentMethod `'ship'` | `'pickup'` | `'mixed'` — a DERIVED summary of this order's lines, for reads that only need the headline.  The authority is `crossly_order_items.fulfillment_method`: a buyer can collect part of one seller's order and have the rest posted, so the order-level value is 'mixed' whenever its lines disagree. Anything that acts on the difference — buying a label, packing a parcel — must read the lines, not this (migrations 0219, 0220).
  * @param createdAt 
  * @param updatedAt 
+ * @param clientReferenceId 
  * @param appShare 
  * @param trade 
  * @param buyerCompany 
  * @param buyerAddress 
+ * @param shippingCharged 
+ * @param sku The listing's SKU (order.created `sku`).
  * @param salePrice DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending).
  * @param platformFee 
  * @param taxCollected 
- * @param shippingCharged 
  * @param feeSource 'exact' (the marketplace's charged fee) | 'estimated'.
- * @param sku The listing's SKU (order.created `sku`).
  * @param lineItems 
  * @param inventoryItemId 
  * @param listingId 
@@ -126,12 +127,12 @@ import com.squareup.moshi.Json
 
 data class ListOrdersItem (
 
-    @Json(name = "detailsPending")
-    val detailsPending: kotlin.Boolean,
-
     /* Units purchased in this order (default 1). Drives how many units the Available→Reserved→Sold state machine moves. See migration 0139. Units on the order (order.created `quantity`). */
     @Json(name = "quantity")
     val quantity: java.math.BigDecimal,
+
+    @Json(name = "detailsPending")
+    val detailsPending: kotlin.Boolean,
 
     @Json(name = "id")
     val id: kotlin.String,
@@ -178,6 +179,9 @@ data class ListOrdersItem (
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
 
+    @Json(name = "clientReferenceId")
+    val clientReferenceId: kotlin.String? = null,
+
     @Json(name = "appShare")
     val appShare: GetOrderResponseAppShare? = null,
 
@@ -190,6 +194,13 @@ data class ListOrdersItem (
     @Json(name = "buyerAddress")
     val buyerAddress: GetOrderResponseBuyerAddress? = null,
 
+    @Json(name = "shippingCharged")
+    val shippingCharged: java.math.BigDecimal? = null,
+
+    /* The listing's SKU (order.created `sku`). */
+    @Json(name = "sku")
+    val sku: kotlin.String? = null,
+
     /* DOLLARS (numbers, as order.created sends them). null = not known (no sale row, or details pending). */
     @Json(name = "salePrice")
     val salePrice: java.math.BigDecimal? = null,
@@ -200,16 +211,9 @@ data class ListOrdersItem (
     @Json(name = "taxCollected")
     val taxCollected: java.math.BigDecimal? = null,
 
-    @Json(name = "shippingCharged")
-    val shippingCharged: java.math.BigDecimal? = null,
-
     /* 'exact' (the marketplace's charged fee) | 'estimated'. */
     @Json(name = "feeSource")
     val feeSource: kotlin.String? = null,
-
-    /* The listing's SKU (order.created `sku`). */
-    @Json(name = "sku")
-    val sku: kotlin.String? = null,
 
     @Json(name = "lineItems")
     val lineItems: kotlin.collections.List<GetOrderResponseLineItems>? = null,

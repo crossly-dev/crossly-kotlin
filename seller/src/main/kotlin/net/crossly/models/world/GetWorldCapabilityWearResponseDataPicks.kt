@@ -29,8 +29,8 @@ import com.squareup.moshi.Json
  * @param body 
  * @param head 
  * @param legs 
- * @param feet 
  * @param back 
+ * @param feet 
  */
 
 data class GetWorldCapabilityWearResponseDataPicks (
@@ -44,11 +44,11 @@ data class GetWorldCapabilityWearResponseDataPicks (
     @Json(name = "legs")
     val legs: kotlin.String? = null,
 
-    @Json(name = "feet")
-    val feet: kotlin.String? = null,
-
     @Json(name = "back")
-    val back: kotlin.String? = null
+    val back: kotlin.String? = null,
+
+    @Json(name = "feet")
+    val feet: kotlin.String? = null
 
 )
 

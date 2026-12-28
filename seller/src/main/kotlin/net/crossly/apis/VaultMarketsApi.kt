@@ -585,7 +585,7 @@ import net.crossly.models.vault.ListVaultReceiptTokensResponse
 import net.crossly.models.vault.ListVaultReceiptsResponse
 import net.crossly.models.vault.ListVaultUnitListResponse
 import net.crossly.models.common.OkResponse
-import net.crossly.models.common.ReasonRequest
+import net.crossly.models.common.ReasonRequest2
 import net.crossly.models.common.StatusResponse
 import net.crossly.models.common.TermsVersionResponse
 import net.crossly.models.vault.UpdateVaultMarketAutoBuyRequest
@@ -15048,7 +15048,7 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Take down one of your own holder-room posts (&#x60;reason&#x60;).
     * 
     * @param id  
-    * @param reasonRequest  
+    * @param reasonRequest2  
     * @return CreateVaultMarketShareRoomHideResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -15058,8 +15058,8 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createVaultMarketShareRoomHide(id: kotlin.String, reasonRequest: ReasonRequest) : CreateVaultMarketShareRoomHideResponse {
-        val localVarResponse = createVaultMarketShareRoomHideWithHttpInfo(id = id, reasonRequest = reasonRequest)
+    fun createVaultMarketShareRoomHide(id: kotlin.String, reasonRequest2: ReasonRequest2) : CreateVaultMarketShareRoomHideResponse {
+        val localVarResponse = createVaultMarketShareRoomHideWithHttpInfo(id = id, reasonRequest2 = reasonRequest2)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateVaultMarketShareRoomHideResponse
@@ -15080,17 +15080,17 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * Take down one of your own holder-room posts (&#x60;reason&#x60;).
     * 
     * @param id  
-    * @param reasonRequest  
+    * @param reasonRequest2  
     * @return ApiResponse<CreateVaultMarketShareRoomHideResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createVaultMarketShareRoomHideWithHttpInfo(id: kotlin.String, reasonRequest: ReasonRequest) : ApiResponse<CreateVaultMarketShareRoomHideResponse?> {
-        val localVariableConfig = createVaultMarketShareRoomHideRequestConfig(id = id, reasonRequest = reasonRequest)
+    fun createVaultMarketShareRoomHideWithHttpInfo(id: kotlin.String, reasonRequest2: ReasonRequest2) : ApiResponse<CreateVaultMarketShareRoomHideResponse?> {
+        val localVariableConfig = createVaultMarketShareRoomHideRequestConfig(id = id, reasonRequest2 = reasonRequest2)
 
-        return request<ReasonRequest, CreateVaultMarketShareRoomHideResponse>(
+        return request<ReasonRequest2, CreateVaultMarketShareRoomHideResponse>(
             localVariableConfig
         )
     }
@@ -15099,11 +15099,11 @@ class VaultMarketsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
     * To obtain the request config of the operation createVaultMarketShareRoomHide
     *
     * @param id  
-    * @param reasonRequest  
+    * @param reasonRequest2  
     * @return RequestConfig
     */
-    fun createVaultMarketShareRoomHideRequestConfig(id: kotlin.String, reasonRequest: ReasonRequest) : RequestConfig<ReasonRequest> {
-        val localVariableBody = reasonRequest
+    fun createVaultMarketShareRoomHideRequestConfig(id: kotlin.String, reasonRequest2: ReasonRequest2) : RequestConfig<ReasonRequest2> {
+        val localVariableBody = reasonRequest2
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"

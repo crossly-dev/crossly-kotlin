@@ -26,9 +26,9 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param key 
  * @param dataType 
  * @param label 
- * @param key 
  * @param required 
  * @param master 
  * @param selectionOnly 
@@ -38,14 +38,14 @@ import com.squareup.moshi.Json
 
 data class GetTaxonomyRequiredFieldResponseRequiredFields (
 
+    @Json(name = "key")
+    val key: kotlin.String,
+
     @Json(name = "dataType")
     val dataType: GetTaxonomyRequiredFieldResponseRequiredFields.DataType,
 
     @Json(name = "label")
     val label: kotlin.String,
-
-    @Json(name = "key")
-    val key: kotlin.String,
 
     @Json(name = "required")
     val required: kotlin.Boolean,

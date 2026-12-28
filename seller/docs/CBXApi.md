@@ -171,7 +171,7 @@ Configure PersonalAccessToken:
 
 <a name="createCbxAccrualReverse"></a>
 # **createCbxAccrualReverse**
-> CreateCbxSpendReverseResponse createCbxAccrualReverse(accrualId, reasonRequest)
+> CreateCbxSpendReverseResponse createCbxAccrualReverse(accrualId, reasonRequest2)
 
 Claw back a pending accrual — a refund, a cancellation, fraud.
 
@@ -185,9 +185,9 @@ Only works while the accrual is still pending. Once it has converted, the value 
 
 val apiInstance = CBXApi()
 val accrualId : kotlin.String = accrualId_example // kotlin.String | 
-val reasonRequest : ReasonRequest =  // ReasonRequest | 
+val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
 try {
-    val result : CreateCbxSpendReverseResponse = apiInstance.createCbxAccrualReverse(accrualId, reasonRequest)
+    val result : CreateCbxSpendReverseResponse = apiInstance.createCbxAccrualReverse(accrualId, reasonRequest2)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxAccrualReverse")
@@ -203,7 +203,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **accrualId** | **kotlin.String**|  |
- **reasonRequest** | **ReasonRequest**|  |
+ **reasonRequest2** | **ReasonRequest2**|  |
 
 ### Return type
 
@@ -1488,7 +1488,7 @@ Configure PersonalAccessToken:
 
 <a name="createCbxSpendReverse"></a>
 # **createCbxSpendReverse**
-> CreateCbxSpendReverseResponse createCbxSpendReverse(externalId, reasonRequest)
+> CreateCbxSpendReverseResponse createCbxSpendReverse(externalId, reasonRequest2)
 
 Refund a spend — give the tokens back and claw the skim back.
 
@@ -1502,9 +1502,9 @@ Returns the user&#39;s tokens AND reverses the skim out of both the community po
 
 val apiInstance = CBXApi()
 val externalId : kotlin.String = externalId_example // kotlin.String | 
-val reasonRequest : ReasonRequest =  // ReasonRequest | 
+val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
 try {
-    val result : CreateCbxSpendReverseResponse = apiInstance.createCbxSpendReverse(externalId, reasonRequest)
+    val result : CreateCbxSpendReverseResponse = apiInstance.createCbxSpendReverse(externalId, reasonRequest2)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CBXApi#createCbxSpendReverse")
@@ -1520,7 +1520,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **externalId** | **kotlin.String**|  |
- **reasonRequest** | **ReasonRequest**|  |
+ **reasonRequest2** | **ReasonRequest2**|  |
 
 ### Return type
 

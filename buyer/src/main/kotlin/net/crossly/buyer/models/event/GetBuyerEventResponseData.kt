@@ -24,6 +24,7 @@ import net.crossly.buyer.models.event.GetBuyerEventResponseDataDropRef
 import net.crossly.buyer.models.event.GetBuyerEventResponseDataHost
 import net.crossly.buyer.models.event.GetBuyerEventResponseDataListings
 import net.crossly.buyer.models.event.GetBuyerEventResponseDataLiveShow
+import net.crossly.buyer.models.event.GetBuyerEventResponseDataOccurrences
 import net.crossly.buyer.models.event.GetBuyerEventResponseDataPromo
 
 import com.squareup.moshi.Json
@@ -42,6 +43,7 @@ import com.squareup.moshi.Json
  * @param rsvpEnabled 
  * @param goingCount 
  * @param interestedCount 
+ * @param occurrences 
  * @param listings 
  * @param description 
  * @param coverImageUrl 
@@ -51,6 +53,7 @@ import com.squareup.moshi.Json
  * @param capacity 
  * @param spotsLeft 
  * @param myRsvp 
+ * @param nextOccurrenceAt 
  * @param host 
  * @param liveShow 
  * @param dropRef 
@@ -92,6 +95,9 @@ data class GetBuyerEventResponseData (
     @Json(name = "interestedCount")
     val interestedCount: java.math.BigDecimal,
 
+    @Json(name = "occurrences")
+    val occurrences: kotlin.collections.List<GetBuyerEventResponseDataOccurrences>,
+
     @Json(name = "listings")
     val listings: kotlin.collections.List<GetBuyerEventResponseDataListings>,
 
@@ -118,6 +124,9 @@ data class GetBuyerEventResponseData (
 
     @Json(name = "myRsvp")
     val myRsvp: kotlin.String? = null,
+
+    @Json(name = "nextOccurrenceAt")
+    val nextOccurrenceAt: kotlin.String? = null,
 
     @Json(name = "host")
     val host: GetBuyerEventResponseDataHost? = null,

@@ -141,15 +141,15 @@ data class GetVaultMarketGradingOrderResponseOrder (
     /**
      * 
      *
-     * Values: DRAFT,GRADING,CANCELLED,PAID,RECEIVED,GRADED,RETURNED,SHIPPED_TO_GRADER
+     * Values: GRADED,DRAFT,GRADING,CANCELLED,PAID,RECEIVED,RETURNED,SHIPPED_TO_GRADER
      */
     enum class Status(val value: kotlin.String) {
+        @Json(name = "graded") GRADED("graded"),
         @Json(name = "draft") DRAFT("draft"),
         @Json(name = "grading") GRADING("grading"),
         @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "paid") PAID("paid"),
         @Json(name = "received") RECEIVED("received"),
-        @Json(name = "graded") GRADED("graded"),
         @Json(name = "returned") RETURNED("returned"),
         @Json(name = "shipped_to_grader") SHIPPED_TO_GRADER("shipped_to_grader");
     }

@@ -36,9 +36,11 @@ import net.crossly.models.common.CreateRepriceEventSkipResponse
 import net.crossly.models.repricing.CreateRepricingAssignmentRequest
 import net.crossly.models.repricing.CreateRepricingAssignmentResponse
 import net.crossly.models.story.DeleteStoryResponse
+import net.crossly.models.common.EnabledRequest
 import net.crossly.models.common.Error
 import net.crossly.models.automation.GetAutomationActivityOutcomeResponse
 import net.crossly.models.automation.GetAutomationActivityResponse
+import net.crossly.models.automation.GetAutomationAutoPrintResponse
 import net.crossly.models.automation.GetAutomationCatalogResponse
 import net.crossly.models.automation.GetAutomationGuardrailUsageResponse
 import net.crossly.models.automation.GetAutomationRuleExportByIdResponse
@@ -1339,6 +1341,73 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
     }
 
     /**
+    * Whether labels print automatically: enabled, workflowId, lastPrintedAt, printedToday.
+    * 
+    * @return GetAutomationAutoPrintResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAutomationAutoPrint() : GetAutomationAutoPrintResponse {
+        val localVarResponse = getAutomationAutoPrintWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAutomationAutoPrintResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Whether labels print automatically: enabled, workflowId, lastPrintedAt, printedToday.
+    * 
+    * @return ApiResponse<GetAutomationAutoPrintResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAutomationAutoPrintWithHttpInfo() : ApiResponse<GetAutomationAutoPrintResponse?> {
+        val localVariableConfig = getAutomationAutoPrintRequestConfig()
+
+        return request<Unit, GetAutomationAutoPrintResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAutomationAutoPrint
+    *
+    * @return RequestConfig
+    */
+    fun getAutomationAutoPrintRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/automation/auto-print",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Supported triggerType / actionType / conditionType values for automation rules.
     * 
     * @return GetAutomationCatalogResponse
@@ -1474,7 +1543,7 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
 
     /**
     * Get today&#39;s automation usage against the daily limits.
-    * One row per marketplace and action (&#x60;shares&#x60;, &#x60;follows&#x60;, &#x60;relists&#x60;, &#x60;offers&#x60;, &#x60;price_changes&#x60;) with &#x60;used&#x60; today, the &#x60;cap&#x60; in force and the &#x60;recommended&#x60; value. &#x60;day&#x60; is the local day in &#x60;timezone&#x60;; counters reset at local midnight.
+    * One row per marketplace and action (&#x60;shares&#x60;, &#x60;follows&#x60;, &#x60;relists&#x60;, &#x60;offers&#x60;, &#x60;price_changes&#x60;, &#x60;likes&#x60;) with &#x60;used&#x60; today, the &#x60;cap&#x60; in force and the &#x60;recommended&#x60; value. &#x60;day&#x60; is the local day in &#x60;timezone&#x60;; counters reset at local midnight.
     * @return GetAutomationGuardrailUsageResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1504,7 +1573,7 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
 
     /**
     * Get today&#39;s automation usage against the daily limits.
-    * One row per marketplace and action (&#x60;shares&#x60;, &#x60;follows&#x60;, &#x60;relists&#x60;, &#x60;offers&#x60;, &#x60;price_changes&#x60;) with &#x60;used&#x60; today, the &#x60;cap&#x60; in force and the &#x60;recommended&#x60; value. &#x60;day&#x60; is the local day in &#x60;timezone&#x60;; counters reset at local midnight.
+    * One row per marketplace and action (&#x60;shares&#x60;, &#x60;follows&#x60;, &#x60;relists&#x60;, &#x60;offers&#x60;, &#x60;price_changes&#x60;, &#x60;likes&#x60;) with &#x60;used&#x60; today, the &#x60;cap&#x60; in force and the &#x60;recommended&#x60; value. &#x60;day&#x60; is the local day in &#x60;timezone&#x60;; counters reset at local midnight.
     * @return ApiResponse<GetAutomationGuardrailUsageResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2516,6 +2585,77 @@ class AutomationApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/repricing/assignments",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Turn auto-print labels on or off. On creates the one \&quot;Auto-print labels\&quot; workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
+    * 
+    * @param enabledRequest  (optional)
+    * @return GetAutomationAutoPrintResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateAutomationAutoPrint(enabledRequest: EnabledRequest? = null) : GetAutomationAutoPrintResponse {
+        val localVarResponse = updateAutomationAutoPrintWithHttpInfo(enabledRequest = enabledRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAutomationAutoPrintResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Turn auto-print labels on or off. On creates the one \&quot;Auto-print labels\&quot; workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
+    * 
+    * @param enabledRequest  (optional)
+    * @return ApiResponse<GetAutomationAutoPrintResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateAutomationAutoPrintWithHttpInfo(enabledRequest: EnabledRequest? = null) : ApiResponse<GetAutomationAutoPrintResponse?> {
+        val localVariableConfig = updateAutomationAutoPrintRequestConfig(enabledRequest = enabledRequest)
+
+        return request<EnabledRequest, GetAutomationAutoPrintResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateAutomationAutoPrint
+    *
+    * @param enabledRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateAutomationAutoPrintRequestConfig(enabledRequest: EnabledRequest? = null) : RequestConfig<EnabledRequest> {
+        val localVariableBody = enabledRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/automation/auto-print",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

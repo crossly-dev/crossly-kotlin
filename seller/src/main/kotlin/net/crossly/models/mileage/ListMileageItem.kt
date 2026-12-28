@@ -30,8 +30,8 @@ import com.squareup.moshi.Json
  * @param id 
  * @param createdAt 
  * @param userId 
- * @param purpose 
  * @param miles 
+ * @param purpose 
  * @param roundTrip 
  * @param notes 
  * @param startLocation 
@@ -57,11 +57,11 @@ data class ListMileageItem (
     @Json(name = "userId")
     val userId: kotlin.String,
 
-    @Json(name = "purpose")
-    val purpose: kotlin.String,
-
     @Json(name = "miles")
     val miles: kotlin.String,
+
+    @Json(name = "purpose")
+    val purpose: kotlin.String,
 
     @Json(name = "roundTrip")
     val roundTrip: kotlin.Boolean,

@@ -62,6 +62,7 @@ import com.squareup.moshi.Json
  * @param pattern 
  * @param itemType 
  * @param upc Universal product code, when eBay's enriched detail surfaced it. Hydrates the master form's UPC/GTIN field.
+ * @param retailPrice MSRP in dollars (\"129.99\"), for the form's retail price: the store's regular price when the scan came from a retail link (synthesize/retail-seed.ts). Never the listing price.
  * @param shippingPaidBy Seller-policy defaults. Reasonable picks based on category + averages. Leave seller free to override.
  * @param handlingTimeDays 
  * @param returnsAccepted 
@@ -185,6 +186,10 @@ data class CreateMagicScanSynthesizeResponsePayload (
     @Json(name = "upc")
     val upc: kotlin.String? = null,
 
+    /* MSRP in dollars (\"129.99\"), for the form's retail price: the store's regular price when the scan came from a retail link (synthesize/retail-seed.ts). Never the listing price. */
+    @Json(name = "retailPrice")
+    val retailPrice: kotlin.String? = null,
+
     /* Seller-policy defaults. Reasonable picks based on category + averages. Leave seller free to override. */
     @Json(name = "shippingPaidBy")
     val shippingPaidBy: CreateMagicScanSynthesizeResponsePayload.ShippingPaidBy? = null,
@@ -217,15 +222,15 @@ data class CreateMagicScanSynthesizeResponsePayload (
     /**
      * Master form enum value — one of new/like_new/good/fair/poor. The heuristic synth maps eBay/Mercari/Poshmark condition strings into this canonical form so the UI's <Select> finds a match.
      *
-     * Values: NEW,GOOD,LIKE_NEW,FAIR,POOR,REFURBISHED
+     * Values: NEW,FAIR,GOOD,REFURBISHED,LIKE_NEW,POOR
      */
     enum class Condition(val value: kotlin.String) {
         @Json(name = "new") NEW("new"),
-        @Json(name = "good") GOOD("good"),
-        @Json(name = "like_new") LIKE_NEW("like_new"),
         @Json(name = "fair") FAIR("fair"),
-        @Json(name = "poor") POOR("poor"),
-        @Json(name = "refurbished") REFURBISHED("refurbished");
+        @Json(name = "good") GOOD("good"),
+        @Json(name = "refurbished") REFURBISHED("refurbished"),
+        @Json(name = "like_new") LIKE_NEW("like_new"),
+        @Json(name = "poor") POOR("poor");
     }
     /**
      * Seller-policy defaults. Reasonable picks based on category + averages. Leave seller free to override.

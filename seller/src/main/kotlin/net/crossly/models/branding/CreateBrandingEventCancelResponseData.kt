@@ -27,15 +27,15 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param config 
+ * @param status 
  * @param id 
+ * @param kind 
  * @param createdAt 
  * @param updatedAt 
- * @param status 
  * @param slug 
- * @param kind 
  * @param title 
  * @param sellerUserId 
- * @param config 
  * @param viewCount 
  * @param startsAt 
  * @param listingIds 
@@ -47,6 +47,7 @@ import com.squareup.moshi.Json
  * @param ticketingEnabled 
  * @param checkInEnabled 
  * @param remindersSent 
+ * @param cancelledOccurrences 
  * @param description 
  * @param storefrontId 
  * @param capacity 
@@ -64,12 +65,23 @@ import com.squareup.moshi.Json
  * @param recurrence 
  * @param worldConfig 
  * @param worldRef 
+ * @param calendoroEventTypeId 
+ * @param calendoroStorefrontId 
  */
 
 data class CreateBrandingEventCancelResponseData (
 
+    @Json(name = "config")
+    val config: kotlin.collections.Map<kotlin.String, kotlin.Any>,
+
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
+
+    @Json(name = "kind")
+    val kind: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
@@ -77,23 +89,14 @@ data class CreateBrandingEventCancelResponseData (
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
 
-    @Json(name = "status")
-    val status: kotlin.String,
-
     @Json(name = "slug")
     val slug: kotlin.String,
-
-    @Json(name = "kind")
-    val kind: kotlin.String,
 
     @Json(name = "title")
     val title: kotlin.String,
 
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String,
-
-    @Json(name = "config")
-    val config: kotlin.collections.Map<kotlin.String, kotlin.Any>,
 
     @Json(name = "viewCount")
     val viewCount: java.math.BigDecimal,
@@ -127,6 +130,9 @@ data class CreateBrandingEventCancelResponseData (
 
     @Json(name = "remindersSent")
     val remindersSent: kotlin.collections.List<java.math.BigDecimal>,
+
+    @Json(name = "cancelledOccurrences")
+    val cancelledOccurrences: kotlin.collections.List<kotlin.String>,
 
     @Json(name = "description")
     val description: kotlin.String? = null,
@@ -177,7 +183,13 @@ data class CreateBrandingEventCancelResponseData (
     val worldConfig: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
     @Json(name = "worldRef")
-    val worldRef: CreateBrandingEventCancelResponseDataWorldRef? = null
+    val worldRef: CreateBrandingEventCancelResponseDataWorldRef? = null,
+
+    @Json(name = "calendoroEventTypeId")
+    val calendoroEventTypeId: kotlin.String? = null,
+
+    @Json(name = "calendoroStorefrontId")
+    val calendoroStorefrontId: kotlin.String? = null
 
 )
 

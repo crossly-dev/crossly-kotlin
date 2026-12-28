@@ -44,6 +44,8 @@ import net.crossly.models.detected.CreateDetectedEventSimulateResponse
 import net.crossly.models.detected.CreateDetectedEventStartingPointPreviewResponse
 import net.crossly.models.email.CreateEmailEventConfirmRequest
 import net.crossly.models.email.CreateEmailEventConfirmResponse
+import net.crossly.models.email.CreateEmailEventPushRequest
+import net.crossly.models.email.CreateEmailEventPushResponse
 import net.crossly.models.event.CreateEventPolicyDecisionConfirmResponse
 import net.crossly.models.story.DeleteStoryResponse
 import net.crossly.models.common.DetectedEventEventResponse
@@ -55,6 +57,7 @@ import net.crossly.models.detected.GetDetectedEventEventResponse
 import net.crossly.models.detected.GetDetectedEventOverviewResponse
 import net.crossly.models.detected.GetDetectedEventRuleResponse
 import net.crossly.models.detected.GetDetectedEventStartingPointResponse
+import net.crossly.models.email.GetEmailEventLookupResponse
 import net.crossly.models.email.GetEmailEventPreviewResponse
 import net.crossly.models.email.GetEmailEventResponse
 import net.crossly.models.event.GetEventPolicyResponse
@@ -1245,6 +1248,77 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * Send one marketplace email to Crossly: its raw RFC822 source (base64 or base64url, up to 12 MB) runs through the same pipeline as a forwarded email. Idempotent on its Message-ID (a second send is a duplicate). Answers what Crossly did and the order, listing and offer thread it matched.
+    * 
+    * @param createEmailEventPushRequest  
+    * @return CreateEmailEventPushResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createEmailEventPush(createEmailEventPushRequest: CreateEmailEventPushRequest) : CreateEmailEventPushResponse {
+        val localVarResponse = createEmailEventPushWithHttpInfo(createEmailEventPushRequest = createEmailEventPushRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateEmailEventPushResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Send one marketplace email to Crossly: its raw RFC822 source (base64 or base64url, up to 12 MB) runs through the same pipeline as a forwarded email. Idempotent on its Message-ID (a second send is a duplicate). Answers what Crossly did and the order, listing and offer thread it matched.
+    * 
+    * @param createEmailEventPushRequest  
+    * @return ApiResponse<CreateEmailEventPushResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createEmailEventPushWithHttpInfo(createEmailEventPushRequest: CreateEmailEventPushRequest) : ApiResponse<CreateEmailEventPushResponse?> {
+        val localVariableConfig = createEmailEventPushRequestConfig(createEmailEventPushRequest = createEmailEventPushRequest)
+
+        return request<CreateEmailEventPushRequest, CreateEmailEventPushResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createEmailEventPush
+    *
+    * @param createEmailEventPushRequest  
+    * @return RequestConfig
+    */
+    fun createEmailEventPushRequestConfig(createEmailEventPushRequest: CreateEmailEventPushRequest) : RequestConfig<CreateEmailEventPushRequest> {
+        val localVariableBody = createEmailEventPushRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/email-events/push",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Re-process a marketplace email with the current templates (one Crossly did not recognise, could not finish, or ignored). Refused (409) for an email that already changed something, or once its 30-day copy is gone.
     * 
     * @param id  
@@ -2149,6 +2223,85 @@ class ActivityApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/email-events/{id}".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Which Crossly order, listing and offer thread one marketplace email is about, by its Message-ID header (and From, to name the marketplace when Crossly has not read the email). Identifier-first: never a title match.
+    * 
+    * @param messageId The Message-ID header, with or without &lt;&gt;. 
+    * @param from The From header (names the marketplace by its domain). (optional)
+    * @return GetEmailEventLookupResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getEmailEventLookup(messageId: kotlin.String, from: kotlin.String? = null) : GetEmailEventLookupResponse {
+        val localVarResponse = getEmailEventLookupWithHttpInfo(messageId = messageId, from = from)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetEmailEventLookupResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Which Crossly order, listing and offer thread one marketplace email is about, by its Message-ID header (and From, to name the marketplace when Crossly has not read the email). Identifier-first: never a title match.
+    * 
+    * @param messageId The Message-ID header, with or without &lt;&gt;. 
+    * @param from The From header (names the marketplace by its domain). (optional)
+    * @return ApiResponse<GetEmailEventLookupResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getEmailEventLookupWithHttpInfo(messageId: kotlin.String, from: kotlin.String? = null) : ApiResponse<GetEmailEventLookupResponse?> {
+        val localVariableConfig = getEmailEventLookupRequestConfig(messageId = messageId, from = from)
+
+        return request<Unit, GetEmailEventLookupResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getEmailEventLookup
+    *
+    * @param messageId The Message-ID header, with or without &lt;&gt;. 
+    * @param from The From header (names the marketplace by its domain). (optional)
+    * @return RequestConfig
+    */
+    fun getEmailEventLookupRequestConfig(messageId: kotlin.String, from: kotlin.String? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("messageId", listOf(messageId.toString()))
+                if (from != null) {
+                    put("from", listOf(from.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/email-events/lookup",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

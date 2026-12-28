@@ -55,13 +55,13 @@ data class GetVaultMarketAlertPrefResponseChannels (
     /**
      * 
      *
-     * Values: EMAIL,PUSH,TELEGRAM,WEBHOOK,TERMINAL
+     * Values: EMAIL,PUSH,WEBHOOK,TELEGRAM,TERMINAL
      */
     enum class Key(val value: kotlin.String) {
         @Json(name = "email") EMAIL("email"),
         @Json(name = "push") PUSH("push"),
-        @Json(name = "telegram") TELEGRAM("telegram"),
         @Json(name = "webhook") WEBHOOK("webhook"),
+        @Json(name = "telegram") TELEGRAM("telegram"),
         @Json(name = "terminal") TERMINAL("terminal");
     }
 }

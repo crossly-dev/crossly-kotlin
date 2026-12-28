@@ -51,11 +51,11 @@ data class CreateWorldExperienceLocalizationImportResponseDataIssues (
     /**
      * 
      *
-     * Values: WARNING,ERROR
+     * Values: ERROR,WARNING
      */
     enum class Severity(val value: kotlin.String) {
-        @Json(name = "warning") WARNING("warning"),
-        @Json(name = "error") ERROR("error");
+        @Json(name = "error") ERROR("error"),
+        @Json(name = "warning") WARNING("warning");
     }
 }
 

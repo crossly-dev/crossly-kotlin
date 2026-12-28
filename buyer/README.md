@@ -36,6 +36,7 @@ All URIs are relative to *https://crossly.net/api*
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *BuyerApi* | [**createBuyerActivity**](docs/BuyerApi.md#createbuyeractivity) | **POST** /v1/buyer/activity | Report an item your user is looking at, and get our answer.
+*BuyerApi* | [**createBuyerAppointmentCancel**](docs/BuyerApi.md#createbuyerappointmentcancel) | **POST** /v1/buyer/appointments/{id}/cancel | Cancel one of your upcoming appointments.
 *BuyerApi* | [**createBuyerAuctionBid**](docs/BuyerApi.md#createbuyerauctionbid) | **POST** /v1/buyer/auctions/{slug}/bids | Place a bid, optionally with a proxy maximum. A WINNING BID IS CHARGED AUTOMATICALLY.
 *BuyerApi* | [**createBuyerAuctionPay**](docs/BuyerApi.md#createbuyerauctionpay) | **POST** /v1/buyer/auctions/{slug}/pay | Pay for an auction you won whose automatic charge did not go through.
 *BuyerApi* | [**createBuyerAuctionRetract**](docs/BuyerApi.md#createbuyerauctionretract) | **POST** /v1/buyer/auctions/{slug}/retract | Retract your bids under eBay’s rules — a typo, a changed listing, or an unreachable seller.
@@ -62,7 +63,7 @@ Class | Method | HTTP request | Description
 *BuyerApi* | [**createBuyerCompanyMember**](docs/BuyerApi.md#createbuyercompanymember) | **POST** /v1/buyer/company/members | Invite a teammate by email (owner): role owner | buyer | accounts_payable | viewer, approvalLimitCents for a buyer (orders above it need an approval).
 *BuyerApi* | [**createBuyerConversationInvite**](docs/BuyerApi.md#createbuyerconversationinvite) | **POST** /v1/buyer/conversations/{id}/invite | Invite a friend into a chat with a seller: a single-use link (7 days) that makes whoever opens it a guest who can read and post. Only the thread’s buyer can invite; at most 5 guests.
 *BuyerApi* | [**createBuyerConversationJoin**](docs/BuyerApi.md#createbuyerconversationjoin) | **POST** /v1/buyer/conversations/join/{token} | Join a chat you were invited into, as a guest.
-*BuyerApi* | [**createBuyerEventRsvp**](docs/BuyerApi.md#createbuyereventrsvp) | **POST** /v1/buyer/events/{slug}/rsvp | RSVP to an event: going (counts against its capacity) or interested.
+*BuyerApi* | [**createBuyerEventRsvp**](docs/BuyerApi.md#createbuyereventrsvp) | **POST** /v1/buyer/events/{slug}/rsvp | RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
 *BuyerApi* | [**createBuyerFeedback**](docs/BuyerApi.md#createbuyerfeedback) | **POST** /v1/buyer/feedback | Leave feedback on up to 25 orders at once, with optional detailed seller ratings.
 *BuyerApi* | [**createBuyerFitRef**](docs/BuyerApi.md#createbuyerfitref) | **POST** /v1/buyer/fit/refs | Save a reference garment (flat measurements, inches) to compare listings against.
 *BuyerApi* | [**createBuyerFollowingSellerSeen**](docs/BuyerApi.md#createbuyerfollowingsellerseen) | **POST** /v1/buyer/following/sellers/seen | Clear the \"new listings\" count on a followed seller, or on all of them.
@@ -143,7 +144,7 @@ Class | Method | HTTP request | Description
 *BuyerApi* | [**deleteBuyerCompanyMember**](docs/BuyerApi.md#deletebuyercompanymember) | **DELETE** /v1/buyer/company/members/{id} | Remove a member or cancel an invite (owner), or leave the company (your own member id).
 *BuyerApi* | [**deleteBuyerConversationGuest**](docs/BuyerApi.md#deletebuyerconversationguest) | **DELETE** /v1/buyer/conversations/{id}/guests/{userId} | Remove a guest (the thread’s buyer), or leave (a guest, with your own user id).
 *BuyerApi* | [**deleteBuyerCreationReview**](docs/BuyerApi.md#deletebuyercreationreview) | **DELETE** /v1/buyer/creations/{format}/{id}/review | Remove your review of a creation (its vote leaves the rating with it).
-*BuyerApi* | [**deleteBuyerEventRsvp**](docs/BuyerApi.md#deletebuyereventrsvp) | **DELETE** /v1/buyer/events/{slug}/rsvp | Take back your RSVP.
+*BuyerApi* | [**deleteBuyerEventRsvp**](docs/BuyerApi.md#deletebuyereventrsvp) | **DELETE** /v1/buyer/events/{slug}/rsvp | Take back your RSVP: for one date (?occurrence=), or every date still ahead.
 *BuyerApi* | [**deleteBuyerFitRef**](docs/BuyerApi.md#deletebuyerfitref) | **DELETE** /v1/buyer/fit/refs/{id} | Delete a reference garment.
 *BuyerApi* | [**deleteBuyerHomeGuestbook**](docs/BuyerApi.md#deletebuyerhomeguestbook) | **DELETE** /v1/buyer/home/guestbook/{id} | Hide a line from your home’s guestbook.
 *BuyerApi* | [**deleteBuyerMarketBid**](docs/BuyerApi.md#deletebuyermarketbid) | **DELETE** /v1/buyer/market/bids/{id} | Cancel a resting market bid.
@@ -161,6 +162,7 @@ Class | Method | HTTP request | Description
 *BuyerApi* | [**deleteBuyerWishlist**](docs/BuyerApi.md#deletebuyerwishlist) | **DELETE** /v1/buyer/wishlists/{id} | Delete a wishlist and everything on it.
 *BuyerApi* | [**deleteBuyerWishlistItem**](docs/BuyerApi.md#deletebuyerwishlistitem) | **DELETE** /v1/buyer/wishlists/{id}/items/{slug} | Take a listing off a wishlist.
 *BuyerApi* | [**deleteBuyerWishlistMember**](docs/BuyerApi.md#deletebuyerwishlistmember) | **DELETE** /v1/buyer/wishlists/{id}/members/{userId} | Remove a co-editor (the owner), or leave a list shared with you (your own user id).
+*BuyerApi* | [**getBuyerAppointment**](docs/BuyerApi.md#getbuyerappointment) | **GET** /v1/buyer/appointments | Your appointments with stores: upcoming (soonest first) and past (latest first).
 *BuyerApi* | [**getBuyerAuctionMe**](docs/BuyerApi.md#getbuyerauctionme) | **GET** /v1/buyer/auctions/{slug}/me | Where you stand in one auction — your max, leading, won, must you pay.
 *BuyerApi* | [**getBuyerBadge**](docs/BuyerApi.md#getbuyerbadge) | **GET** /v1/buyer/badges | The counts behind the account badge — unread messages, offers waiting, orders to review.
 *BuyerApi* | [**getBuyerBoard**](docs/BuyerApi.md#getbuyerboard) | **GET** /v1/buyer/boards/{id} | One of your boards with its layout: each item’s x, y and width as fractions of the board, and stacking order.

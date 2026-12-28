@@ -27,13 +27,13 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param id 
- * @param name 
- * @param active 
- * @param createdAt 
- * @param updatedAt 
  * @param tags 
  * @param version Bumps on every save; a save names the version it edited (optimistic concurrency).
+ * @param id 
+ * @param active 
+ * @param name 
+ * @param createdAt 
+ * @param updatedAt 
  * @param triggerTypes Derived for list views: the trigger types and the node types in order.
  * @param nodeTypes 
  * @param runCount 
@@ -48,27 +48,27 @@ import com.squareup.moshi.Json
 
 data class ListWorkflowsItem (
 
-    @Json(name = "id")
-    val id: kotlin.String,
-
-    @Json(name = "name")
-    val name: kotlin.String,
-
-    @Json(name = "active")
-    val active: kotlin.Boolean,
-
-    @Json(name = "createdAt")
-    val createdAt: kotlin.String,
-
-    @Json(name = "updatedAt")
-    val updatedAt: kotlin.String,
-
     @Json(name = "tags")
     val tags: kotlin.collections.List<kotlin.String>,
 
     /* Bumps on every save; a save names the version it edited (optimistic concurrency). */
     @Json(name = "version")
     val version: java.math.BigDecimal,
+
+    @Json(name = "id")
+    val id: kotlin.String,
+
+    @Json(name = "active")
+    val active: kotlin.Boolean,
+
+    @Json(name = "name")
+    val name: kotlin.String,
+
+    @Json(name = "createdAt")
+    val createdAt: kotlin.String,
+
+    @Json(name = "updatedAt")
+    val updatedAt: kotlin.String,
 
     /* Derived for list views: the trigger types and the node types in order. */
     @Json(name = "triggerTypes")
@@ -108,13 +108,13 @@ data class ListWorkflowsItem (
     /**
      * 
      *
-     * Values: CANCELLED,FAILED,QUEUED,RUNNING,WAITING,SUCCEEDED
+     * Values: RUNNING,CANCELLED,FAILED,QUEUED,WAITING,SUCCEEDED
      */
     enum class LastRunStatus(val value: kotlin.String) {
+        @Json(name = "running") RUNNING("running"),
         @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "failed") FAILED("failed"),
         @Json(name = "queued") QUEUED("queued"),
-        @Json(name = "running") RUNNING("running"),
         @Json(name = "waiting") WAITING("waiting"),
         @Json(name = "succeeded") SUCCEEDED("succeeded");
     }

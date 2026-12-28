@@ -34,6 +34,7 @@ import com.squareup.moshi.Json
  * @param propertyValues 
  * @param valuesTruncated More known values exist than were returned.
  * @param marketplaces Marketplace -> the attribute name that marketplace's publish wire sends.
+ * @param requiredOn The marketplaces that require it (display names), when `required`. Absent on older callers = eBay.
  */
 
 data class ListCategoryAspectsItem (
@@ -66,7 +67,11 @@ data class ListCategoryAspectsItem (
 
     /* Marketplace -> the attribute name that marketplace's publish wire sends. */
     @Json(name = "marketplaces")
-    val marketplaces: kotlin.collections.Map<kotlin.String, kotlin.Any>
+    val marketplaces: kotlin.collections.Map<kotlin.String, kotlin.Any>,
+
+    /* The marketplaces that require it (display names), when `required`. Absent on older callers = eBay. */
+    @Json(name = "requiredOn")
+    val requiredOn: kotlin.collections.List<kotlin.String>? = null
 
 ) {
 

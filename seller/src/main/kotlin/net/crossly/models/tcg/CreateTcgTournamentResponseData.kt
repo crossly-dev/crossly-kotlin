@@ -26,11 +26,11 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param name 
  * @param createdAt 
  * @param updatedAt 
- * @param status 
  * @param game 
  * @param round 
  * @param maxPlayers 
@@ -44,6 +44,9 @@ import com.squareup.moshi.Json
 
 data class CreateTcgTournamentResponseData (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -55,9 +58,6 @@ data class CreateTcgTournamentResponseData (
 
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "game")
     val game: kotlin.String,

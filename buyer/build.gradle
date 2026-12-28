@@ -16,7 +16,7 @@ apply plugin: 'java-library'
 apply plugin: 'maven-publish'
 
 group = 'net.crossly'
-version = '0.3.0'
+version = '0.4.0'
 
 repositories {
     mavenCentral()
@@ -65,7 +65,7 @@ publishing {
             pom {
                 name = 'Crossly Kotlin SDK (buyer)'
                 description = 'Official Kotlin client for the Crossly buyer API (shopping: cart, orders, wishlists, offers), generated from the public OpenAPI spec, with retries, auto-pagination and the webhook verifier.'
-                url = 'https://github.com/crossly-dev/crossly-kotlin'
+                url = 'https://crossly.net/docs'
                 licenses {
                     license {
                         name = 'MIT License'

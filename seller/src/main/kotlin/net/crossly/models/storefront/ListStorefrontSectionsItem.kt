@@ -27,10 +27,10 @@ import com.squareup.moshi.Json
  * 
  *
  * @param id 
+ * @param kind 
  * @param createdAt 
  * @param updatedAt 
  * @param userId 
- * @param kind 
  * @param title 
  * @param visible 
  * @param position 
@@ -43,6 +43,9 @@ data class ListStorefrontSectionsItem (
     @Json(name = "id")
     val id: kotlin.String,
 
+    @Json(name = "kind")
+    val kind: kotlin.String,
+
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
@@ -51,9 +54,6 @@ data class ListStorefrontSectionsItem (
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "kind")
-    val kind: kotlin.String,
 
     @Json(name = "title")
     val title: kotlin.String,

@@ -91,13 +91,13 @@ data class ListToolboxAssetsItem (
     /**
      * 
      *
-     * Values: PACKAGE,IMAGE,MODEL,SCRIPT,SOUND,ANIMATION
+     * Values: IMAGE,MODEL,SCRIPT,PACKAGE,SOUND,ANIMATION
      */
     enum class Kind(val value: kotlin.String) {
-        @Json(name = "package") PACKAGE("package"),
         @Json(name = "image") IMAGE("image"),
         @Json(name = "model") MODEL("model"),
         @Json(name = "script") SCRIPT("script"),
+        @Json(name = "package") PACKAGE("package"),
         @Json(name = "sound") SOUND("sound"),
         @Json(name = "animation") ANIMATION("animation");
     }

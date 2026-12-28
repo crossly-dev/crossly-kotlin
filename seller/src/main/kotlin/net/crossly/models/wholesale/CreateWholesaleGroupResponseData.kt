@@ -27,8 +27,8 @@ import com.squareup.moshi.Json
  * 
  *
  * @param id 
- * @param name 
  * @param active 
+ * @param name 
  * @param createdAt 
  * @param sellerUserId 
  * @param discountPercentBps 
@@ -40,11 +40,11 @@ data class CreateWholesaleGroupResponseData (
     @Json(name = "id")
     val id: kotlin.String,
 
-    @Json(name = "name")
-    val name: kotlin.String,
-
     @Json(name = "active")
     val active: kotlin.Boolean,
+
+    @Json(name = "name")
+    val name: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,

@@ -122,12 +122,12 @@ data class GetEmailEventResponseData (
     /**
      * 
      *
-     * Values: LABEL,SALE,MESSAGE,DELIST,OFFER,SHIPPED,NOTICE,PAYOUT,CANCEL
+     * Values: MESSAGE,LABEL,SALE,DELIST,OFFER,SHIPPED,NOTICE,PAYOUT,CANCEL
      */
     enum class Type(val value: kotlin.String) {
+        @Json(name = "message") MESSAGE("message"),
         @Json(name = "label") LABEL("label"),
         @Json(name = "sale") SALE("sale"),
-        @Json(name = "message") MESSAGE("message"),
         @Json(name = "delist") DELIST("delist"),
         @Json(name = "offer") OFFER("offer"),
         @Json(name = "shipped") SHIPPED("shipped"),

@@ -157,27 +157,27 @@ data class ListWorldExperiencePlacePublishesItem (
     /**
      * 
      *
-     * Values: DRAFT,LIVE,CANCELLED,SUPERSEDED,IN_REVIEW,REJECTED,APPROVED,HALTED,ROLLING_OUT
+     * Values: DRAFT,LIVE,CANCELLED,APPROVED,REJECTED,IN_REVIEW,SUPERSEDED,HALTED,ROLLING_OUT
      */
     enum class State(val value: kotlin.String) {
         @Json(name = "draft") DRAFT("draft"),
         @Json(name = "live") LIVE("live"),
         @Json(name = "cancelled") CANCELLED("cancelled"),
-        @Json(name = "superseded") SUPERSEDED("superseded"),
-        @Json(name = "in_review") IN_REVIEW("in_review"),
-        @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "approved") APPROVED("approved"),
+        @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "in_review") IN_REVIEW("in_review"),
+        @Json(name = "superseded") SUPERSEDED("superseded"),
         @Json(name = "halted") HALTED("halted"),
         @Json(name = "rolling_out") ROLLING_OUT("rolling_out");
     }
     /**
      * 
      *
-     * Values: PRIVATE,UNLISTED,PUBLIC,FRIENDS
+     * Values: UNLISTED,PRIVATE,PUBLIC,FRIENDS
      */
     enum class Access(val value: kotlin.String) {
-        @Json(name = "private") PRIVATE("private"),
         @Json(name = "unlisted") UNLISTED("unlisted"),
+        @Json(name = "private") PRIVATE("private"),
         @Json(name = "public") PUBLIC("public"),
         @Json(name = "friends") FRIENDS("friends");
     }

@@ -59,11 +59,11 @@ data class WorkflowResponseDataIssues (
     /**
      * 
      *
-     * Values: WARNING,ERROR
+     * Values: ERROR,WARNING
      */
     enum class Level(val value: kotlin.String) {
-        @Json(name = "warning") WARNING("warning"),
-        @Json(name = "error") ERROR("error");
+        @Json(name = "error") ERROR("error"),
+        @Json(name = "warning") WARNING("warning");
     }
 }
 

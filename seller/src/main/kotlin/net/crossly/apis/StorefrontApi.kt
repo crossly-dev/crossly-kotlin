@@ -3435,12 +3435,12 @@ class StorefrontApi(basePath: kotlin.String = defaultBasePath) : ApiClient(baseP
      * enum for parameter rating
      */
      enum class Rating_listStorefrontReviews(val value: kotlin.String) {
-         @Json(name = "all") ALL("all"),
-         @Json(name = "1") _1("1"),
-         @Json(name = "2") _2("2"),
-         @Json(name = "3") _3("3"),
-         @Json(name = "4") _4("4"),
          @Json(name = "5") _5("5"),
+         @Json(name = "1") _1("1"),
+         @Json(name = "3") _3("3"),
+         @Json(name = "2") _2("2"),
+         @Json(name = "4") _4("4"),
+         @Json(name = "all") ALL("all"),
          ;
      }
 

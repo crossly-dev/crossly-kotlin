@@ -172,21 +172,21 @@ data class GetProductFeedReportResponseSample (
     /**
      * 
      *
-     * Values: IN_STOCK,OUT_OF_STOCK
+     * Values: OUT_OF_STOCK,IN_STOCK
      */
     enum class Availability(val value: kotlin.String) {
-        @Json(name = "in_stock") IN_STOCK("in_stock"),
-        @Json(name = "out_of_stock") OUT_OF_STOCK("out_of_stock");
+        @Json(name = "out_of_stock") OUT_OF_STOCK("out_of_stock"),
+        @Json(name = "in_stock") IN_STOCK("in_stock");
     }
     /**
      * 
      *
-     * Values: NEW,REFURBISHED,USED
+     * Values: NEW,USED,REFURBISHED
      */
     enum class Condition(val value: kotlin.String) {
         @Json(name = "new") NEW("new"),
-        @Json(name = "refurbished") REFURBISHED("refurbished"),
-        @Json(name = "used") USED("used");
+        @Json(name = "used") USED("used"),
+        @Json(name = "refurbished") REFURBISHED("refurbished");
     }
     /**
      * 

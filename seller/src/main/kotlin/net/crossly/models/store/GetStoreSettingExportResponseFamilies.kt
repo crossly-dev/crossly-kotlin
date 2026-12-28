@@ -30,8 +30,8 @@ import com.squareup.moshi.Json
  * @param currency 
  * @param shipping 
  * @param automation 
- * @param vacation 
  * @param restock 
+ * @param vacation 
  * @param listingDefaults 
  * @param packingSlip 
  * @param shippingProtection 
@@ -58,11 +58,11 @@ data class GetStoreSettingExportResponseFamilies (
     @Json(name = "automation")
     val automation: GetStoreSettingExportResponseFamiliesCurrency? = null,
 
-    @Json(name = "vacation")
-    val vacation: GetStoreSettingExportResponseFamiliesCurrency? = null,
-
     @Json(name = "restock")
     val restock: GetStoreSettingExportResponseFamiliesCurrency? = null,
+
+    @Json(name = "vacation")
+    val vacation: GetStoreSettingExportResponseFamiliesCurrency? = null,
 
     @Json(name = "listing-defaults")
     val listingDefaults: GetStoreSettingExportResponseFamiliesCurrency? = null,

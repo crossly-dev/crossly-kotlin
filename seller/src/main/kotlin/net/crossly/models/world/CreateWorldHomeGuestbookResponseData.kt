@@ -20,7 +20,7 @@
 
 package net.crossly.models.world
 
-import net.crossly.models.common.NameObject
+import net.crossly.models.price.CreatePriceListRequest
 
 import com.squareup.moshi.Json
 
@@ -40,7 +40,7 @@ data class CreateWorldHomeGuestbookResponseData (
     val id: kotlin.String,
 
     @Json(name = "author")
-    val author: NameObject,
+    val author: CreatePriceListRequest,
 
     @Json(name = "body")
     val body: kotlin.String,

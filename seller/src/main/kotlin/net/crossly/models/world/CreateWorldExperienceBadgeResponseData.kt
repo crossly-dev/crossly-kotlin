@@ -86,13 +86,13 @@ data class CreateWorldExperienceBadgeResponseData (
     /**
      * 
      *
-     * Values: PENDING,NONE,REJECTED,APPROVED
+     * Values: PENDING,NONE,APPROVED,REJECTED
      */
     enum class IconState(val value: kotlin.String) {
         @Json(name = "pending") PENDING("pending"),
         @Json(name = "none") NONE("none"),
-        @Json(name = "rejected") REJECTED("rejected"),
-        @Json(name = "approved") APPROVED("approved");
+        @Json(name = "approved") APPROVED("approved"),
+        @Json(name = "rejected") REJECTED("rejected");
     }
 }
 

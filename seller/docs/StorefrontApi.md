@@ -2245,7 +2245,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **kotlin.String**|  | [optional]
  **source** | **kotlin.String**| REVIEW_SOURCES, or all. | [optional] [enum: all, ebay, etsy, crossly]
- **rating** | **kotlin.String**|  | [optional] [enum: all, 1, 2, 3, 4, 5]
+ **rating** | **kotlin.String**|  | [optional] [enum: 5, 1, 3, 2, 4, all]
  **reply** | **kotlin.String**| needs &#x3D; no reply yet; replied &#x3D; has one. | [optional] [enum: all, replied, needs]
  **visibility** | **kotlin.String**| shown &#x3D; on the showcase; hidden &#x3D; taken off it; featured &#x3D; pinned. | [optional] [enum: all, featured, hidden, shown]
  **sort** | **kotlin.String**|  | [optional] [enum: newest, oldest, lowest, highest]

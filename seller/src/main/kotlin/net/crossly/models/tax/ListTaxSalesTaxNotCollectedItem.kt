@@ -102,11 +102,11 @@ data class ListTaxSalesTaxNotCollectedItem (
     /**
      * 
      *
-     * Values: SHIP_TO,PICKUP
+     * Values: PICKUP,SHIP_TO
      */
     enum class Source(val value: kotlin.String) {
-        @Json(name = "ship_to") SHIP_TO("ship_to"),
-        @Json(name = "pickup") PICKUP("pickup");
+        @Json(name = "pickup") PICKUP("pickup"),
+        @Json(name = "ship_to") SHIP_TO("ship_to");
     }
     /**
      * 

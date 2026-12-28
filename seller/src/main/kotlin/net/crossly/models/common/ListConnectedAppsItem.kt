@@ -37,9 +37,9 @@ import com.squareup.moshi.Json
  * @param lastUsedAt 
  * @param appDescription 
  * @param homepageUrl 
- * @param developerName 
+ * @param developerName \"Built by\": the one resolver's answer (developer-name.ts): the app's developer name, its store, its owner.
  * @param revShareBps The share of take-home THIS install agreed to (frozen at consent), not the app's current terms. Null = free.
- * @param publisherName Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store.
+ * @param publisherName Who publishes it (spec DV2 \"by publisher\"). The same resolved name as developerName (developer-name.ts): the app's developer or business name, else the store that owns it (drizzle/1320), else its owner's display name.
  * @param tagline \"About this app\" (spec DV2): the directory profile when it is listed, else these facts in a dialog.
  * @param slug 
  * @param supportUrl 
@@ -82,6 +82,7 @@ data class ListConnectedAppsItem (
     @Json(name = "homepageUrl")
     val homepageUrl: kotlin.String? = null,
 
+    /* \"Built by\": the one resolver's answer (developer-name.ts): the app's developer name, its store, its owner. */
     @Json(name = "developerName")
     val developerName: kotlin.String? = null,
 
@@ -89,7 +90,7 @@ data class ListConnectedAppsItem (
     @Json(name = "revShareBps")
     val revShareBps: java.math.BigDecimal? = null,
 
-    /* Who publishes it (spec DV2 \"by publisher\"): the store that owns the app (drizzle/1320), else its developer's display name for an app still waiting for a store. */
+    /* Who publishes it (spec DV2 \"by publisher\"). The same resolved name as developerName (developer-name.ts): the app's developer or business name, else the store that owns it (drizzle/1320), else its owner's display name. */
     @Json(name = "publisherName")
     val publisherName: kotlin.String? = null,
 

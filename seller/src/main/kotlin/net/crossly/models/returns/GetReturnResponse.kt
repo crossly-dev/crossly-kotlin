@@ -26,10 +26,10 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
  * @param userId 
- * @param status 
  * @param orderId 
  * @param requestedAt 
  * @param identityCheck 
@@ -37,8 +37,8 @@ import com.squareup.moshi.Json
  * @param notes 
  * @param assigneeMemberId 
  * @param refundAmount 
- * @param receivedAt 
  * @param reason 
+ * @param receivedAt 
  * @param restockedToInventoryItemId 
  * @param inspectedAt 
  * @param inspectedUnitId 
@@ -58,6 +58,9 @@ import com.squareup.moshi.Json
 
 data class GetReturnResponse (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -66,9 +69,6 @@ data class GetReturnResponse (
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "orderId")
     val orderId: kotlin.String,
@@ -91,11 +91,11 @@ data class GetReturnResponse (
     @Json(name = "refundAmount")
     val refundAmount: kotlin.String? = null,
 
-    @Json(name = "receivedAt")
-    val receivedAt: java.time.OffsetDateTime? = null,
-
     @Json(name = "reason")
     val reason: kotlin.String? = null,
+
+    @Json(name = "receivedAt")
+    val receivedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "restockedToInventoryItemId")
     val restockedToInventoryItemId: kotlin.String? = null,

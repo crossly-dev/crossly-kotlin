@@ -26,12 +26,12 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param id 
  * @param status 
+ * @param id 
  * @param kind 
+ * @param startedAt 
  * @param endsAt 
  * @param reason 
- * @param startedAt 
  * @param priceCents 
  * @param positionId 
  * @param markCents 
@@ -45,23 +45,23 @@ import com.squareup.moshi.Json
 
 data class GetVaultMarketPositionResponseAuctionsItem (
 
-    @Json(name = "id")
-    val id: kotlin.String,
-
     @Json(name = "status")
     val status: kotlin.String,
 
+    @Json(name = "id")
+    val id: kotlin.String,
+
     @Json(name = "kind")
     val kind: GetVaultMarketPositionResponseAuctionsItem.Kind,
+
+    @Json(name = "startedAt")
+    val startedAt: java.time.OffsetDateTime,
 
     @Json(name = "endsAt")
     val endsAt: java.time.OffsetDateTime,
 
     @Json(name = "reason")
     val reason: kotlin.String,
-
-    @Json(name = "startedAt")
-    val startedAt: java.time.OffsetDateTime,
 
     @Json(name = "priceCents")
     val priceCents: kotlin.Any?,

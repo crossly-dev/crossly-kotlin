@@ -159,13 +159,13 @@ data class CreateMeTemplateRequest (
     /**
      * 
      *
-     * Values: NEW,GOOD,LIKE_NEW,FAIR,POOR
+     * Values: NEW,FAIR,GOOD,LIKE_NEW,POOR
      */
     enum class Condition(val value: kotlin.String) {
         @Json(name = "new") NEW("new"),
+        @Json(name = "fair") FAIR("fair"),
         @Json(name = "good") GOOD("good"),
         @Json(name = "like_new") LIKE_NEW("like_new"),
-        @Json(name = "fair") FAIR("fair"),
         @Json(name = "poor") POOR("poor");
     }
 }

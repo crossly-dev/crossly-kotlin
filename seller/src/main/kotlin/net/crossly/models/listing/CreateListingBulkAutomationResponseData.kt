@@ -63,13 +63,17 @@ data class CreateListingBulkAutomationResponseData (
     /**
      * 
      *
-     * Values: SHARE,RELIST,PRICE_DROP,OFFER_LIKERS
+     * Values: SHARE,RELIST,BUMP,PRICE_DROP,OFFER_LIKERS,SHARE_PARTY,FOLLOW_BACK,LIKE_BACK
      */
     enum class Verb(val value: kotlin.String) {
         @Json(name = "share") SHARE("share"),
         @Json(name = "relist") RELIST("relist"),
+        @Json(name = "bump") BUMP("bump"),
         @Json(name = "price_drop") PRICE_DROP("price_drop"),
-        @Json(name = "offer_likers") OFFER_LIKERS("offer_likers");
+        @Json(name = "offer_likers") OFFER_LIKERS("offer_likers"),
+        @Json(name = "share_party") SHARE_PARTY("share_party"),
+        @Json(name = "follow_back") FOLLOW_BACK("follow_back"),
+        @Json(name = "like_back") LIKE_BACK("like_back");
     }
 }
 

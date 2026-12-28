@@ -37,14 +37,14 @@ import com.squareup.moshi.Json
  *
  * @param employer 
  * @param openSeats 
+ * @param status 
  * @param id 
  * @param createdAt 
- * @param status 
- * @param role 
  * @param title 
+ * @param target 
+ * @param role 
  * @param endsAt 
  * @param visibility 
- * @param target 
  * @param startsAt 
  * @param timezone 
  * @param recurrence 
@@ -69,29 +69,29 @@ data class ListWorldJobBoardItem (
     @Json(name = "openSeats")
     val openSeats: java.math.BigDecimal,
 
+    @Json(name = "status")
+    val status: ListWorldJobBoardItem.Status,
+
     @Json(name = "id")
     val id: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: kotlin.String,
 
-    @Json(name = "status")
-    val status: ListWorldJobBoardItem.Status,
+    @Json(name = "title")
+    val title: kotlin.String,
+
+    @Json(name = "target")
+    val target: WorldStaffPostingResponseDataTarget,
 
     @Json(name = "role")
     val role: kotlin.String,
-
-    @Json(name = "title")
-    val title: kotlin.String,
 
     @Json(name = "endsAt")
     val endsAt: kotlin.String,
 
     @Json(name = "visibility")
     val visibility: ListWorldJobBoardItem.Visibility,
-
-    @Json(name = "target")
-    val target: WorldStaffPostingResponseDataTarget,
 
     @Json(name = "startsAt")
     val startsAt: kotlin.String,

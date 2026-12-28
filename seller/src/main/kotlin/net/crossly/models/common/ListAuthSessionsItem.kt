@@ -124,14 +124,14 @@ data class ListAuthSessionsItem (
     /**
      * 
      *
-     * Values: DESKTOP,MOBILE,TABLET,APP,UNKNOWN
+     * Values: UNKNOWN,DESKTOP,MOBILE,TABLET,APP
      */
     enum class DeviceType(val value: kotlin.String) {
+        @Json(name = "unknown") UNKNOWN("unknown"),
         @Json(name = "desktop") DESKTOP("desktop"),
         @Json(name = "mobile") MOBILE("mobile"),
         @Json(name = "tablet") TABLET("tablet"),
-        @Json(name = "app") APP("app"),
-        @Json(name = "unknown") UNKNOWN("unknown");
+        @Json(name = "app") APP("app");
     }
 }
 

@@ -24,7 +24,7 @@ import net.crossly.models.vault.GetVaultMarketNavResponseHoldingsAdministratorMa
 import net.crossly.models.vault.GetVaultMarketNavResponseHoldingsBid
 import net.crossly.models.vault.GetVaultMarketNavResponseHoldingsLiquidation
 import net.crossly.models.vault.GetVaultMarketNavResponseHoldingsMark
-import net.crossly.models.common.ReasonRequest
+import net.crossly.models.common.ReasonRequest2
 
 import com.squareup.moshi.Json
 
@@ -72,7 +72,7 @@ data class GetVaultMarketNavResponseHoldings (
     val mark: GetVaultMarketNavResponseHoldingsMark,
 
     @Json(name = "asc820")
-    val asc820: ReasonRequest,
+    val asc820: ReasonRequest2,
 
     @Json(name = "markValueCents")
     val markValueCents: java.math.BigDecimal,

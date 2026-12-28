@@ -26,8 +26,8 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param impressions 
  * @param clicks 
+ * @param impressions 
  * @param earnedCents 
  * @param spendCents 
  * @param chargedClicks 
@@ -35,11 +35,11 @@ import com.squareup.moshi.Json
 
 data class GetWorldExperienceAdReportResponseReportTotals (
 
-    @Json(name = "impressions")
-    val impressions: java.math.BigDecimal,
-
     @Json(name = "clicks")
     val clicks: java.math.BigDecimal,
+
+    @Json(name = "impressions")
+    val impressions: java.math.BigDecimal,
 
     @Json(name = "earnedCents")
     val earnedCents: java.math.BigDecimal,

@@ -99,11 +99,11 @@ data class CreateProductionCandidateAcceptRequestSpec (
     /**
      * 
      *
-     * Values: BOX,POLY,PREMIUM_BOX
+     * Values: POLY,BOX,PREMIUM_BOX
      */
     enum class Packaging(val value: kotlin.String) {
-        @Json(name = "box") BOX("box"),
         @Json(name = "poly") POLY("poly"),
+        @Json(name = "box") BOX("box"),
         @Json(name = "premium_box") PREMIUM_BOX("premium_box");
     }
 }

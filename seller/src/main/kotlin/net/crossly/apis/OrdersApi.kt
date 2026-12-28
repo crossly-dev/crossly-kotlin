@@ -22,6 +22,11 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.common.AppointmentBookingResponse
+import net.crossly.models.appointment.CreateAppointmentBookingRequest
+import net.crossly.models.appointment.CreateAppointmentBookingRescheduleRequest
+import net.crossly.models.appointment.CreateAppointmentTypeRequest
+import net.crossly.models.appointment.CreateAppointmentTypeResponse
 import net.crossly.models.live.CreateLiveShipmentShipRequest
 import net.crossly.models.live.CreateLiveShipmentShipResponse
 import net.crossly.models.order.CreateOrderBulkCancelRequest
@@ -65,6 +70,8 @@ import net.crossly.models.order.CreateOrderPickupResponse
 import net.crossly.models.order.CreateOrderPlatformLabelPullResponse
 import net.crossly.models.order.CreateOrderPlatformLabelPurchaseResponse
 import net.crossly.models.order.CreateOrderPlatformLabelQuoteResponse
+import net.crossly.models.order.CreateOrderPrintQueuePrintRequest
+import net.crossly.models.order.CreateOrderPrintQueuePrintResponse
 import net.crossly.models.order.CreateOrderPullPlatformLabelResponse
 import net.crossly.models.order.CreateOrderRateRequest
 import net.crossly.models.order.CreateOrderRateResponse
@@ -89,6 +96,8 @@ import net.crossly.models.rental.CreateRentalExtensionDecideResponse
 import net.crossly.models.rental.CreateRentalInspectRequest
 import net.crossly.models.rental.CreateRentalShippedRequest
 import net.crossly.models.common.Error
+import net.crossly.models.appointment.GetAppointmentAvailabilityResponse
+import net.crossly.models.appointment.GetAppointmentTypeSlotResponse
 import net.crossly.models.device.GetDeviceScaleResponse
 import net.crossly.models.order.GetOrderCancelEligibilityResponse
 import net.crossly.models.order.GetOrderCancelRequestResponse
@@ -97,6 +106,7 @@ import net.crossly.models.order.GetOrderEvidenceResponse
 import net.crossly.models.order.GetOrderOrderChatResponse
 import net.crossly.models.order.GetOrderPickListResponse
 import net.crossly.models.order.GetOrderPlatformLabelOptionResponse
+import net.crossly.models.order.GetOrderPrintQueueResponse
 import net.crossly.models.order.GetOrderProofOfDeliveryResponse
 import net.crossly.models.order.GetOrderRefundOptionResponse
 import net.crossly.models.order.GetOrderResponse
@@ -110,6 +120,8 @@ import net.crossly.models.order.GetOrderWhatnotShipmentResponse
 import net.crossly.models.rental.GetRentalCalendarResponse
 import net.crossly.models.rental.GetRentalInventoryResponse
 import net.crossly.models.rental.GetRentalResponse
+import net.crossly.models.appointment.ListAppointmentBookingsResponse
+import net.crossly.models.appointment.ListAppointmentTypesResponse
 import net.crossly.models.common.ListLayawaysResponse
 import net.crossly.models.live.ListLiveShipmentsResponse
 import net.crossly.models.live.ListLiveStreamVaultFulfilmentResponse
@@ -125,7 +137,11 @@ import net.crossly.models.order.ListOrdersResponse
 import net.crossly.models.rental.ListRentalHistoryResponse
 import net.crossly.models.rental.ListRentalsResponse
 import net.crossly.models.common.OkResponse
+import net.crossly.models.common.ReasonRequest
 import net.crossly.models.common.RentalResponse
+import net.crossly.models.appointment.UpdateAppointmentAvailabilityRequest
+import net.crossly.models.appointment.UpdateAppointmentAvailabilityResponse
+import net.crossly.models.appointment.UpdateAppointmentTypeRequest
 import net.crossly.models.order.UpdateOrderAssigneeByIdResponse
 import net.crossly.models.order.UpdateOrderAssigneeResponse
 import net.crossly.models.order.UpdateOrderRequest
@@ -154,6 +170,366 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
         val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.baseUrlKey, "https://crossly.net/api")
         }
+    }
+
+    /**
+    * Book an open time for someone: typeId, startAt (one of the slots), timeZone, name, email, note. 409 when the time was taken.
+    * 
+    * @param createAppointmentBookingRequest  (optional)
+    * @return AppointmentBookingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAppointmentBooking(createAppointmentBookingRequest: CreateAppointmentBookingRequest? = null) : AppointmentBookingResponse {
+        val localVarResponse = createAppointmentBookingWithHttpInfo(createAppointmentBookingRequest = createAppointmentBookingRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AppointmentBookingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Book an open time for someone: typeId, startAt (one of the slots), timeZone, name, email, note. 409 when the time was taken.
+    * 
+    * @param createAppointmentBookingRequest  (optional)
+    * @return ApiResponse<AppointmentBookingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAppointmentBookingWithHttpInfo(createAppointmentBookingRequest: CreateAppointmentBookingRequest? = null) : ApiResponse<AppointmentBookingResponse?> {
+        val localVariableConfig = createAppointmentBookingRequestConfig(createAppointmentBookingRequest = createAppointmentBookingRequest)
+
+        return request<CreateAppointmentBookingRequest, AppointmentBookingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAppointmentBooking
+    *
+    * @param createAppointmentBookingRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createAppointmentBookingRequestConfig(createAppointmentBookingRequest: CreateAppointmentBookingRequest? = null) : RequestConfig<CreateAppointmentBookingRequest> {
+        val localVariableBody = createAppointmentBookingRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/appointments/bookings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Cancel a booked appointment (&#x60;reason&#x60; is sent to the buyer).
+    * 
+    * @param id  
+    * @param reasonRequest  (optional)
+    * @return AppointmentBookingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAppointmentBookingCancel(id: kotlin.String, reasonRequest: ReasonRequest? = null) : AppointmentBookingResponse {
+        val localVarResponse = createAppointmentBookingCancelWithHttpInfo(id = id, reasonRequest = reasonRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AppointmentBookingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Cancel a booked appointment (&#x60;reason&#x60; is sent to the buyer).
+    * 
+    * @param id  
+    * @param reasonRequest  (optional)
+    * @return ApiResponse<AppointmentBookingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAppointmentBookingCancelWithHttpInfo(id: kotlin.String, reasonRequest: ReasonRequest? = null) : ApiResponse<AppointmentBookingResponse?> {
+        val localVariableConfig = createAppointmentBookingCancelRequestConfig(id = id, reasonRequest = reasonRequest)
+
+        return request<ReasonRequest, AppointmentBookingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAppointmentBookingCancel
+    *
+    * @param id  
+    * @param reasonRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createAppointmentBookingCancelRequestConfig(id: kotlin.String, reasonRequest: ReasonRequest? = null) : RequestConfig<ReasonRequest> {
+        val localVariableBody = reasonRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/appointments/bookings/{id}/cancel".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Mark that the buyer did not come to a booked appointment.
+    * 
+    * @param id  
+    * @return AppointmentBookingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAppointmentBookingNoShow(id: kotlin.String) : AppointmentBookingResponse {
+        val localVarResponse = createAppointmentBookingNoShowWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AppointmentBookingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Mark that the buyer did not come to a booked appointment.
+    * 
+    * @param id  
+    * @return ApiResponse<AppointmentBookingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAppointmentBookingNoShowWithHttpInfo(id: kotlin.String) : ApiResponse<AppointmentBookingResponse?> {
+        val localVariableConfig = createAppointmentBookingNoShowRequestConfig(id = id)
+
+        return request<Unit, AppointmentBookingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAppointmentBookingNoShow
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createAppointmentBookingNoShowRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/appointments/bookings/{id}/no-show".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Move a booked appointment to another open time (&#x60;startAt&#x60;).
+    * 
+    * @param id  
+    * @param createAppointmentBookingRescheduleRequest  (optional)
+    * @return AppointmentBookingResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAppointmentBookingReschedule(id: kotlin.String, createAppointmentBookingRescheduleRequest: CreateAppointmentBookingRescheduleRequest? = null) : AppointmentBookingResponse {
+        val localVarResponse = createAppointmentBookingRescheduleWithHttpInfo(id = id, createAppointmentBookingRescheduleRequest = createAppointmentBookingRescheduleRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as AppointmentBookingResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Move a booked appointment to another open time (&#x60;startAt&#x60;).
+    * 
+    * @param id  
+    * @param createAppointmentBookingRescheduleRequest  (optional)
+    * @return ApiResponse<AppointmentBookingResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAppointmentBookingRescheduleWithHttpInfo(id: kotlin.String, createAppointmentBookingRescheduleRequest: CreateAppointmentBookingRescheduleRequest? = null) : ApiResponse<AppointmentBookingResponse?> {
+        val localVariableConfig = createAppointmentBookingRescheduleRequestConfig(id = id, createAppointmentBookingRescheduleRequest = createAppointmentBookingRescheduleRequest)
+
+        return request<CreateAppointmentBookingRescheduleRequest, AppointmentBookingResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAppointmentBookingReschedule
+    *
+    * @param id  
+    * @param createAppointmentBookingRescheduleRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createAppointmentBookingRescheduleRequestConfig(id: kotlin.String, createAppointmentBookingRescheduleRequest: CreateAppointmentBookingRescheduleRequest? = null) : RequestConfig<CreateAppointmentBookingRescheduleRequest> {
+        val localVariableBody = createAppointmentBookingRescheduleRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/appointments/bookings/{id}/reschedule".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Create an appointment type buyers can book on your store page: title, purpose, durationMinutes, location and limits.
+    * 
+    * @param createAppointmentTypeRequest  (optional)
+    * @return CreateAppointmentTypeResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createAppointmentType(createAppointmentTypeRequest: CreateAppointmentTypeRequest? = null) : CreateAppointmentTypeResponse {
+        val localVarResponse = createAppointmentTypeWithHttpInfo(createAppointmentTypeRequest = createAppointmentTypeRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAppointmentTypeResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Create an appointment type buyers can book on your store page: title, purpose, durationMinutes, location and limits.
+    * 
+    * @param createAppointmentTypeRequest  (optional)
+    * @return ApiResponse<CreateAppointmentTypeResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createAppointmentTypeWithHttpInfo(createAppointmentTypeRequest: CreateAppointmentTypeRequest? = null) : ApiResponse<CreateAppointmentTypeResponse?> {
+        val localVariableConfig = createAppointmentTypeRequestConfig(createAppointmentTypeRequest = createAppointmentTypeRequest)
+
+        return request<CreateAppointmentTypeRequest, CreateAppointmentTypeResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createAppointmentType
+    *
+    * @param createAppointmentTypeRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createAppointmentTypeRequestConfig(createAppointmentTypeRequest: CreateAppointmentTypeRequest? = null) : RequestConfig<CreateAppointmentTypeRequest> {
+        val localVariableBody = createAppointmentTypeRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/appointments/types",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
     }
 
     /**
@@ -2387,6 +2763,77 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * Print the queue on your print agent: results per order (printed | already_printed | no_label | pull_failed | no_agent | failed, reason). Each parcel prints once; with no agent online it stops and queues nothing.
+    * 
+    * @param createOrderPrintQueuePrintRequest  (optional)
+    * @return CreateOrderPrintQueuePrintResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createOrderPrintQueuePrint(createOrderPrintQueuePrintRequest: CreateOrderPrintQueuePrintRequest? = null) : CreateOrderPrintQueuePrintResponse {
+        val localVarResponse = createOrderPrintQueuePrintWithHttpInfo(createOrderPrintQueuePrintRequest = createOrderPrintQueuePrintRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateOrderPrintQueuePrintResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Print the queue on your print agent: results per order (printed | already_printed | no_label | pull_failed | no_agent | failed, reason). Each parcel prints once; with no agent online it stops and queues nothing.
+    * 
+    * @param createOrderPrintQueuePrintRequest  (optional)
+    * @return ApiResponse<CreateOrderPrintQueuePrintResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createOrderPrintQueuePrintWithHttpInfo(createOrderPrintQueuePrintRequest: CreateOrderPrintQueuePrintRequest? = null) : ApiResponse<CreateOrderPrintQueuePrintResponse?> {
+        val localVariableConfig = createOrderPrintQueuePrintRequestConfig(createOrderPrintQueuePrintRequest = createOrderPrintQueuePrintRequest)
+
+        return request<CreateOrderPrintQueuePrintRequest, CreateOrderPrintQueuePrintResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createOrderPrintQueuePrint
+    *
+    * @param createOrderPrintQueuePrintRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createOrderPrintQueuePrintRequestConfig(createOrderPrintQueuePrintRequest: CreateOrderPrintQueuePrintRequest? = null) : RequestConfig<CreateOrderPrintQueuePrintRequest> {
+        val localVariableBody = createOrderPrintQueuePrintRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/orders/print-queue/print",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Pull a pre-paid label from cookie platforms (Poshmark/Mercari).
     * 
     * @param id  
@@ -4061,6 +4508,157 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * Your weekly appointment hours: timeZone, weekly ranges per ISO weekday (1 &#x3D; Monday) and date overrides.
+    * 
+    * @return GetAppointmentAvailabilityResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAppointmentAvailability() : GetAppointmentAvailabilityResponse {
+        val localVarResponse = getAppointmentAvailabilityWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAppointmentAvailabilityResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your weekly appointment hours: timeZone, weekly ranges per ISO weekday (1 &#x3D; Monday) and date overrides.
+    * 
+    * @return ApiResponse<GetAppointmentAvailabilityResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAppointmentAvailabilityWithHttpInfo() : ApiResponse<GetAppointmentAvailabilityResponse?> {
+        val localVariableConfig = getAppointmentAvailabilityRequestConfig()
+
+        return request<Unit, GetAppointmentAvailabilityResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAppointmentAvailability
+    *
+    * @return RequestConfig
+    */
+    fun getAppointmentAvailabilityRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/appointments/availability",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Open times of an appointment type between two dates (&#x60;start&#x60;, &#x60;end&#x60;: YYYY-MM-DD; &#x60;timeZone&#x60;: IANA).
+    * 
+    * @param id  
+    * @param start  
+    * @param end  
+    * @param timeZone  
+    * @return GetAppointmentTypeSlotResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getAppointmentTypeSlot(id: kotlin.String, start: kotlin.String, end: kotlin.String, timeZone: kotlin.String) : GetAppointmentTypeSlotResponse {
+        val localVarResponse = getAppointmentTypeSlotWithHttpInfo(id = id, start = start, end = end, timeZone = timeZone)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetAppointmentTypeSlotResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Open times of an appointment type between two dates (&#x60;start&#x60;, &#x60;end&#x60;: YYYY-MM-DD; &#x60;timeZone&#x60;: IANA).
+    * 
+    * @param id  
+    * @param start  
+    * @param end  
+    * @param timeZone  
+    * @return ApiResponse<GetAppointmentTypeSlotResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getAppointmentTypeSlotWithHttpInfo(id: kotlin.String, start: kotlin.String, end: kotlin.String, timeZone: kotlin.String) : ApiResponse<GetAppointmentTypeSlotResponse?> {
+        val localVariableConfig = getAppointmentTypeSlotRequestConfig(id = id, start = start, end = end, timeZone = timeZone)
+
+        return request<Unit, GetAppointmentTypeSlotResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getAppointmentTypeSlot
+    *
+    * @param id  
+    * @param start  
+    * @param end  
+    * @param timeZone  
+    * @return RequestConfig
+    */
+    fun getAppointmentTypeSlotRequestConfig(id: kotlin.String, start: kotlin.String, end: kotlin.String, timeZone: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("start", listOf(start.toString()))
+                put("end", listOf(end.toString()))
+                put("timeZone", listOf(timeZone.toString()))
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/appointments/types/{id}/slots".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
     * 
     * @param agentId  (optional)
@@ -4143,7 +4741,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
 
     /**
     * Get one order, with its sale price, fees, SKU and line items.
-    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
+    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale. clientReferenceId (on the order and on each line item) is YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings; null when you gave none. Match sales by it rather than by SKU. Each line item also carries dashboardUrl, the sold listing&#39;s page in the seller dashboard (https://crossly.net/listings/&lt;id&gt;/edit).
     * @param id  
     * @return GetOrderResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -4174,7 +4772,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
 
     /**
     * Get one order, with its sale price, fees, SKU and line items.
-    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
+    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale. clientReferenceId (on the order and on each line item) is YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings; null when you gave none. Match sales by it rather than by SKU. Each line item also carries dashboardUrl, the sold listing&#39;s page in the seller dashboard (https://crossly.net/listings/&lt;id&gt;/edit).
     * @param id  
     * @return ApiResponse<GetOrderResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -5187,6 +5785,73 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+    * The labels waiting to print: items (orderId, parcelId, platform, buyerName, itemTitle, labelReady, canPull, weightOz, ageMinutes) and agent (online, agentId, printerName, media; null when none is paired).
+    * 
+    * @return GetOrderPrintQueueResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getOrderPrintQueue() : GetOrderPrintQueueResponse {
+        val localVarResponse = getOrderPrintQueueWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetOrderPrintQueueResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * The labels waiting to print: items (orderId, parcelId, platform, buyerName, itemTitle, labelReady, canPull, weightOz, ageMinutes) and agent (online, agentId, printerName, media; null when none is paired).
+    * 
+    * @return ApiResponse<GetOrderPrintQueueResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getOrderPrintQueueWithHttpInfo() : ApiResponse<GetOrderPrintQueueResponse?> {
+        val localVariableConfig = getOrderPrintQueueRequestConfig()
+
+        return request<Unit, GetOrderPrintQueueResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getOrderPrintQueue
+    *
+    * @return RequestConfig
+    */
+    fun getOrderPrintQueueRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/orders/print-queue",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Proof-of-delivery evidence from the carrier&#39;s scan record (PDF, or JSON).
     * 
     * @param id  
@@ -6110,6 +6775,169 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     }
 
     /**
+     * enum for parameter &#x60;when&#x60;
+     */
+     enum class When_listAppointmentBookings(val value: kotlin.String) {
+         @Json(name = "upcoming") UPCOMING("upcoming"),
+         @Json(name = "past") PAST("past"),
+         ;
+     }
+
+    /**
+    * Booked appointments: &#x60;when&#x3D;upcoming&#x60; (default, soonest first) or &#x60;past&#x60; (latest first); page with &#x60;cursor&#x60;.
+    * Each: id, typeId, typeTitle, startsAt, endsAt, timeZone, status (confirmed | pending | cancelled | no_show | completed), invitee { name, email }, buyerUserId, location. Appointments are booked on Calendoro, one account per store; &#x60;meta.enabled&#x60; is false when Calendoro is not switched on for Crossly.
+    * @param `when` upcoming (default): from now on, soonest first; past: before now, latest first. (optional)
+    * @param cursor  (optional)
+    * @param limit  (optional)
+    * @return ListAppointmentBookingsResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listAppointmentBookings(`when`: When_listAppointmentBookings? = null, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ListAppointmentBookingsResponse {
+        val localVarResponse = listAppointmentBookingsWithHttpInfo(`when` = `when`, cursor = cursor, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListAppointmentBookingsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Booked appointments: &#x60;when&#x3D;upcoming&#x60; (default, soonest first) or &#x60;past&#x60; (latest first); page with &#x60;cursor&#x60;.
+    * Each: id, typeId, typeTitle, startsAt, endsAt, timeZone, status (confirmed | pending | cancelled | no_show | completed), invitee { name, email }, buyerUserId, location. Appointments are booked on Calendoro, one account per store; &#x60;meta.enabled&#x60; is false when Calendoro is not switched on for Crossly.
+    * @param `when` upcoming (default): from now on, soonest first; past: before now, latest first. (optional)
+    * @param cursor  (optional)
+    * @param limit  (optional)
+    * @return ApiResponse<ListAppointmentBookingsResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listAppointmentBookingsWithHttpInfo(`when`: When_listAppointmentBookings? = null, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : ApiResponse<ListAppointmentBookingsResponse?> {
+        val localVariableConfig = listAppointmentBookingsRequestConfig(`when` = `when`, cursor = cursor, limit = limit)
+
+        return request<Unit, ListAppointmentBookingsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listAppointmentBookings
+    *
+    * @param `when` upcoming (default): from now on, soonest first; past: before now, latest first. (optional)
+    * @param cursor  (optional)
+    * @param limit  (optional)
+    * @return RequestConfig
+    */
+    fun listAppointmentBookingsRequestConfig(`when`: When_listAppointmentBookings? = null, cursor: kotlin.String? = null, limit: java.math.BigDecimal? = null) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (`when` != null) {
+                    put("when", listOf(`when`.toString()))
+                }
+                if (cursor != null) {
+                    put("cursor", listOf(cursor.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/appointments/bookings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your appointment types (viewings, consignment intake, authentication checks, calls), disabled ones too.
+    * Each: id, title, purpose, durationMinutes, location { kind: in_person | phone | video, value }, buffers, minimumNoticeMinutes, maxHorizonDays, active. Appointments are booked on Calendoro, one account per store; &#x60;meta.enabled&#x60; is false when Calendoro is not switched on for Crossly.
+    * @return ListAppointmentTypesResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun listAppointmentTypes() : ListAppointmentTypesResponse {
+        val localVarResponse = listAppointmentTypesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ListAppointmentTypesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your appointment types (viewings, consignment intake, authentication checks, calls), disabled ones too.
+    * Each: id, title, purpose, durationMinutes, location { kind: in_person | phone | video, value }, buffers, minimumNoticeMinutes, maxHorizonDays, active. Appointments are booked on Calendoro, one account per store; &#x60;meta.enabled&#x60; is false when Calendoro is not switched on for Crossly.
+    * @return ApiResponse<ListAppointmentTypesResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun listAppointmentTypesWithHttpInfo() : ApiResponse<ListAppointmentTypesResponse?> {
+        val localVariableConfig = listAppointmentTypesRequestConfig()
+
+        return request<Unit, ListAppointmentTypesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation listAppointmentTypes
+    *
+    * @return RequestConfig
+    */
+    fun listAppointmentTypesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/appointments/types",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
     * 
     * @return ListLayawaysResponse
@@ -6846,7 +7674,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
 
     /**
     * List orders, each with its sale price, fees, SKU and line items.
-    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
+    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale. clientReferenceId (on the order and on each line item) is YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings; null when you gave none. Match sales by it rather than by SKU. Each line item also carries dashboardUrl, the sold listing&#39;s page in the seller dashboard (https://crossly.net/listings/&lt;id&gt;/edit).
     * @param page  (optional, default to 1)
     * @param limit  (optional, default to 25)
     * @param status  (optional)
@@ -6857,6 +7685,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param orderNumber Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). (optional)
     * @param updatedSince Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. (optional)
     * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
+    * @param clientReferenceId Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). (optional)
     * @return ListOrdersResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -6866,8 +7695,8 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listOrders(page: kotlin.Int? = null, limit: kotlin.Int? = null, status: kotlin.String? = null, platform: kotlin.String? = null, channel: Channel_listOrders? = null, details: Details_listOrders? = null, unlinked: Unlinked_listOrders? = null, orderNumber: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, assignee: kotlin.String? = null) : ListOrdersResponse {
-        val localVarResponse = listOrdersWithHttpInfo(page = page, limit = limit, status = status, platform = platform, channel = channel, details = details, unlinked = unlinked, orderNumber = orderNumber, updatedSince = updatedSince, assignee = assignee)
+    fun listOrders(page: kotlin.Int? = null, limit: kotlin.Int? = null, status: kotlin.String? = null, platform: kotlin.String? = null, channel: Channel_listOrders? = null, details: Details_listOrders? = null, unlinked: Unlinked_listOrders? = null, orderNumber: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, assignee: kotlin.String? = null, clientReferenceId: kotlin.String? = null) : ListOrdersResponse {
+        val localVarResponse = listOrdersWithHttpInfo(page = page, limit = limit, status = status, platform = platform, channel = channel, details = details, unlinked = unlinked, orderNumber = orderNumber, updatedSince = updatedSince, assignee = assignee, clientReferenceId = clientReferenceId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListOrdersResponse
@@ -6886,7 +7715,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
 
     /**
     * List orders, each with its sale price, fees, SKU and line items.
-    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
+    * Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale. clientReferenceId (on the order and on each line item) is YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings; null when you gave none. Match sales by it rather than by SKU. Each line item also carries dashboardUrl, the sold listing&#39;s page in the seller dashboard (https://crossly.net/listings/&lt;id&gt;/edit).
     * @param page  (optional, default to 1)
     * @param limit  (optional, default to 25)
     * @param status  (optional)
@@ -6897,14 +7726,15 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param orderNumber Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). (optional)
     * @param updatedSince Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. (optional)
     * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
+    * @param clientReferenceId Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). (optional)
     * @return ApiResponse<ListOrdersResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listOrdersWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null, status: kotlin.String? = null, platform: kotlin.String? = null, channel: Channel_listOrders? = null, details: Details_listOrders? = null, unlinked: Unlinked_listOrders? = null, orderNumber: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, assignee: kotlin.String? = null) : ApiResponse<ListOrdersResponse?> {
-        val localVariableConfig = listOrdersRequestConfig(page = page, limit = limit, status = status, platform = platform, channel = channel, details = details, unlinked = unlinked, orderNumber = orderNumber, updatedSince = updatedSince, assignee = assignee)
+    fun listOrdersWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null, status: kotlin.String? = null, platform: kotlin.String? = null, channel: Channel_listOrders? = null, details: Details_listOrders? = null, unlinked: Unlinked_listOrders? = null, orderNumber: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, assignee: kotlin.String? = null, clientReferenceId: kotlin.String? = null) : ApiResponse<ListOrdersResponse?> {
+        val localVariableConfig = listOrdersRequestConfig(page = page, limit = limit, status = status, platform = platform, channel = channel, details = details, unlinked = unlinked, orderNumber = orderNumber, updatedSince = updatedSince, assignee = assignee, clientReferenceId = clientReferenceId)
 
         return request<Unit, ListOrdersResponse>(
             localVariableConfig
@@ -6924,9 +7754,10 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
     * @param orderNumber Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). (optional)
     * @param updatedSince Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. (optional)
     * @param assignee Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. (optional)
+    * @param clientReferenceId Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). (optional)
     * @return RequestConfig
     */
-    fun listOrdersRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null, status: kotlin.String? = null, platform: kotlin.String? = null, channel: Channel_listOrders? = null, details: Details_listOrders? = null, unlinked: Unlinked_listOrders? = null, orderNumber: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, assignee: kotlin.String? = null) : RequestConfig<Unit> {
+    fun listOrdersRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null, status: kotlin.String? = null, platform: kotlin.String? = null, channel: Channel_listOrders? = null, details: Details_listOrders? = null, unlinked: Unlinked_listOrders? = null, orderNumber: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, assignee: kotlin.String? = null, clientReferenceId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -6959,6 +7790,9 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
                 }
                 if (assignee != null) {
                     put("assignee", listOf(assignee.toString()))
+                }
+                if (clientReferenceId != null) {
+                    put("clientReferenceId", listOf(clientReferenceId.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -7161,6 +7995,151 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath)
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/rentals",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Replace your weekly appointment hours (a missing or empty day is closed).
+    * 
+    * @param updateAppointmentAvailabilityRequest  (optional)
+    * @return UpdateAppointmentAvailabilityResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateAppointmentAvailability(updateAppointmentAvailabilityRequest: UpdateAppointmentAvailabilityRequest? = null) : UpdateAppointmentAvailabilityResponse {
+        val localVarResponse = updateAppointmentAvailabilityWithHttpInfo(updateAppointmentAvailabilityRequest = updateAppointmentAvailabilityRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as UpdateAppointmentAvailabilityResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Replace your weekly appointment hours (a missing or empty day is closed).
+    * 
+    * @param updateAppointmentAvailabilityRequest  (optional)
+    * @return ApiResponse<UpdateAppointmentAvailabilityResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateAppointmentAvailabilityWithHttpInfo(updateAppointmentAvailabilityRequest: UpdateAppointmentAvailabilityRequest? = null) : ApiResponse<UpdateAppointmentAvailabilityResponse?> {
+        val localVariableConfig = updateAppointmentAvailabilityRequestConfig(updateAppointmentAvailabilityRequest = updateAppointmentAvailabilityRequest)
+
+        return request<UpdateAppointmentAvailabilityRequest, UpdateAppointmentAvailabilityResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateAppointmentAvailability
+    *
+    * @param updateAppointmentAvailabilityRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateAppointmentAvailabilityRequestConfig(updateAppointmentAvailabilityRequest: UpdateAppointmentAvailabilityRequest? = null) : RequestConfig<UpdateAppointmentAvailabilityRequest> {
+        val localVariableBody = updateAppointmentAvailabilityRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PUT,
+            path = "/v1/appointments/availability",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Change an appointment type; &#x60;active: false&#x60; disables it (booked appointments stand).
+    * 
+    * @param id  
+    * @param updateAppointmentTypeRequest  (optional)
+    * @return CreateAppointmentTypeResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun updateAppointmentType(id: kotlin.String, updateAppointmentTypeRequest: UpdateAppointmentTypeRequest? = null) : CreateAppointmentTypeResponse {
+        val localVarResponse = updateAppointmentTypeWithHttpInfo(id = id, updateAppointmentTypeRequest = updateAppointmentTypeRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateAppointmentTypeResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Change an appointment type; &#x60;active: false&#x60; disables it (booked appointments stand).
+    * 
+    * @param id  
+    * @param updateAppointmentTypeRequest  (optional)
+    * @return ApiResponse<CreateAppointmentTypeResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun updateAppointmentTypeWithHttpInfo(id: kotlin.String, updateAppointmentTypeRequest: UpdateAppointmentTypeRequest? = null) : ApiResponse<CreateAppointmentTypeResponse?> {
+        val localVariableConfig = updateAppointmentTypeRequestConfig(id = id, updateAppointmentTypeRequest = updateAppointmentTypeRequest)
+
+        return request<UpdateAppointmentTypeRequest, CreateAppointmentTypeResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation updateAppointmentType
+    *
+    * @param id  
+    * @param updateAppointmentTypeRequest  (optional)
+    * @return RequestConfig
+    */
+    fun updateAppointmentTypeRequestConfig(id: kotlin.String, updateAppointmentTypeRequest: UpdateAppointmentTypeRequest? = null) : RequestConfig<UpdateAppointmentTypeRequest> {
+        val localVariableBody = updateAppointmentTypeRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.PATCH,
+            path = "/v1/appointments/types/{id}".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

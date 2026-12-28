@@ -30,9 +30,9 @@ import com.squareup.moshi.Json
  * @param name 
  * @param createdAt 
  * @param userId 
- * @param brand 
- * @param platform 
  * @param condition 
+ * @param platform 
+ * @param brand 
  * @param categoryMain 
  * @param minPrice 
  * @param maxPrice 
@@ -54,14 +54,14 @@ data class ListCompWatchlistsItem (
     @Json(name = "userId")
     val userId: kotlin.String,
 
-    @Json(name = "brand")
-    val brand: kotlin.String? = null,
+    @Json(name = "condition")
+    val condition: kotlin.String? = null,
 
     @Json(name = "platform")
     val platform: kotlin.String? = null,
 
-    @Json(name = "condition")
-    val condition: kotlin.String? = null,
+    @Json(name = "brand")
+    val brand: kotlin.String? = null,
 
     @Json(name = "categoryMain")
     val categoryMain: kotlin.String? = null,

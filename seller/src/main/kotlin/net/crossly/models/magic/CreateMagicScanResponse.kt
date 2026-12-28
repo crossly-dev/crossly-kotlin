@@ -20,11 +20,16 @@
 
 package net.crossly.models.magic
 
+import net.crossly.models.magic.CreateMagicScanResponseCondition
 import net.crossly.models.magic.CreateMagicScanResponseEbayHits
 import net.crossly.models.magic.CreateMagicScanResponseEbayMatch
 import net.crossly.models.magic.CreateMagicScanResponseMatchReference
 import net.crossly.models.magic.CreateMagicScanResponsePhotoIdentifier
+import net.crossly.models.magic.CreateMagicScanResponsePhotoSlots
 import net.crossly.models.magic.CreateMagicScanResponsePossibleDuplicates
+import net.crossly.models.magic.CreateMagicScanResponsePriceSuggestions
+import net.crossly.models.magic.CreateMagicScanResponseReadText
+import net.crossly.models.magic.CreateMagicScanResponseRetailProduct
 import net.crossly.models.magic.CreateMagicScanResponseTopHits
 
 import com.squareup.moshi.Json
@@ -33,23 +38,34 @@ import com.squareup.moshi.Json
  * 
  *
  * @param runId 
+ * @param confidence How sure the scan is of what the item is (scan/consensus.ts scanConfidenceOf): 'identified' (an identifier resolved to one catalogue product), 'matched' (several confirmed look-alikes agree), 'similar' (look-alikes only: the UI says so and asks for a hint or a tag photo), 'none' (nothing found).
  * @param topHits Unified top-10-globally list, ranked by CLIP visual similarity to the seller's source photo. Each hit carries its origin platform.
  * @param ebayHits Legacy compat — UI's existing render. ebayHits now == visually- validated eBay subset; otherMatches is re-grouped from topHits.
  * @param otherMatches 
  * @param imageUrls Every photo the seller uploaded for this scan, primary first.
  * @param visionAspects Vision-LLM aspects extracted across all photos. Populated only when the seller has magic-list-vision-aspects enabled + a vision provider configured. Empty otherwise.
  * @param possibleDuplicates The seller's OWN listings/inventory that this scan probably duplicates (image + fuzzy-title self-dedup). Empty when nothing matched. Drives the \"you may already have this\" prompt.
+ * @param kind What kind of thing it is (scan/item-kind.ts), from the reference title and the standing look-alike's category.
+ * @param photoSlots The photos worth taking for this kind, in shooting order, each marked when the seller already sent one.
+ * @param condition 
+ * @param readText 
  * @param cached 
  * @param photoIdentifier 
  * @param matchReference 
  * @param ebayMatch 
+ * @param priceSuggestions What the item should be priced at, one entry per pricing path, each marked with its source (price-buckets.ts):   `live_comps`     — the median of this scan's live comp fanout (always present when the fanout priced anything)   `pooled_history` — the pooled price-history (bank) resale median for the catalogue product the scan's identifier                      resolved to, surfaced BESIDE the live median, never instead of it (scan/run.ts resolveBankPrice) Additive: absent on runs cached before this field existed and empty when nothing could be priced. The live path is never dropped, so a consumer that wants one number can keep reading the `live_comps` entry exactly as before.
  * @param visionCallsUsed Monthly vision calls (vision-quota.ts) this scan spent: the seller's Activity Log shows them as credits used. 0 for a single-photo scan and for a re-scan of the same photos.
+ * @param retailProduct 
  */
 
 data class CreateMagicScanResponse (
 
     @Json(name = "runId")
     val runId: kotlin.String,
+
+    /* How sure the scan is of what the item is (scan/consensus.ts scanConfidenceOf): 'identified' (an identifier resolved to one catalogue product), 'matched' (several confirmed look-alikes agree), 'similar' (look-alikes only: the UI says so and asks for a hint or a tag photo), 'none' (nothing found). */
+    @Json(name = "confidence")
+    val confidence: CreateMagicScanResponse.Confidence,
 
     /* Unified top-10-globally list, ranked by CLIP visual similarity to the seller's source photo. Each hit carries its origin platform. */
     @Json(name = "topHits")
@@ -74,6 +90,20 @@ data class CreateMagicScanResponse (
     @Json(name = "possibleDuplicates")
     val possibleDuplicates: kotlin.collections.List<CreateMagicScanResponsePossibleDuplicates>,
 
+    /* What kind of thing it is (scan/item-kind.ts), from the reference title and the standing look-alike's category. */
+    @Json(name = "kind")
+    val kind: CreateMagicScanResponse.Kind,
+
+    /* The photos worth taking for this kind, in shooting order, each marked when the seller already sent one. */
+    @Json(name = "photoSlots")
+    val photoSlots: kotlin.collections.List<CreateMagicScanResponsePhotoSlots>,
+
+    @Json(name = "condition")
+    val condition: CreateMagicScanResponseCondition,
+
+    @Json(name = "readText")
+    val readText: CreateMagicScanResponseReadText,
+
     @Json(name = "cached")
     val cached: kotlin.Boolean,
 
@@ -86,9 +116,46 @@ data class CreateMagicScanResponse (
     @Json(name = "ebayMatch")
     val ebayMatch: CreateMagicScanResponseEbayMatch? = null,
 
+    /* What the item should be priced at, one entry per pricing path, each marked with its source (price-buckets.ts):   `live_comps`     — the median of this scan's live comp fanout (always present when the fanout priced anything)   `pooled_history` — the pooled price-history (bank) resale median for the catalogue product the scan's identifier                      resolved to, surfaced BESIDE the live median, never instead of it (scan/run.ts resolveBankPrice) Additive: absent on runs cached before this field existed and empty when nothing could be priced. The live path is never dropped, so a consumer that wants one number can keep reading the `live_comps` entry exactly as before. */
+    @Json(name = "priceSuggestions")
+    val priceSuggestions: kotlin.collections.List<CreateMagicScanResponsePriceSuggestions>? = null,
+
     /* Monthly vision calls (vision-quota.ts) this scan spent: the seller's Activity Log shows them as credits used. 0 for a single-photo scan and for a re-scan of the same photos. */
     @Json(name = "visionCallsUsed")
-    val visionCallsUsed: java.math.BigDecimal? = null
+    val visionCallsUsed: java.math.BigDecimal? = null,
 
-)
+    @Json(name = "retailProduct")
+    val retailProduct: CreateMagicScanResponseRetailProduct? = null
+
+) {
+
+    /**
+     * How sure the scan is of what the item is (scan/consensus.ts scanConfidenceOf): 'identified' (an identifier resolved to one catalogue product), 'matched' (several confirmed look-alikes agree), 'similar' (look-alikes only: the UI says so and asks for a hint or a tag photo), 'none' (nothing found).
+     *
+     * Values: NONE,MATCHED,SIMILAR,IDENTIFIED
+     */
+    enum class Confidence(val value: kotlin.String) {
+        @Json(name = "none") NONE("none"),
+        @Json(name = "matched") MATCHED("matched"),
+        @Json(name = "similar") SIMILAR("similar"),
+        @Json(name = "identified") IDENTIFIED("identified");
+    }
+    /**
+     * What kind of thing it is (scan/item-kind.ts), from the reference title and the standing look-alike's category.
+     *
+     * Values: OTHER,MEDIA,HOME,COLLECTIBLE,BAG,ELECTRONICS,TRADING_CARD,CLOTHING,SHOES,BOOK
+     */
+    enum class Kind(val value: kotlin.String) {
+        @Json(name = "other") OTHER("other"),
+        @Json(name = "media") MEDIA("media"),
+        @Json(name = "home") HOME("home"),
+        @Json(name = "collectible") COLLECTIBLE("collectible"),
+        @Json(name = "bag") BAG("bag"),
+        @Json(name = "electronics") ELECTRONICS("electronics"),
+        @Json(name = "trading_card") TRADING_CARD("trading_card"),
+        @Json(name = "clothing") CLOTHING("clothing"),
+        @Json(name = "shoes") SHOES("shoes"),
+        @Json(name = "book") BOOK("book");
+    }
+}
 

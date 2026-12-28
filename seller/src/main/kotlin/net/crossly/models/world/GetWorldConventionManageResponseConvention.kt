@@ -91,13 +91,13 @@ data class GetWorldConventionManageResponseConvention (
     /**
      * 
      *
-     * Values: DRAFT,LIVE,CANCELLED,OPEN,ENDED
+     * Values: DRAFT,LIVE,OPEN,CANCELLED,ENDED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "draft") DRAFT("draft"),
         @Json(name = "live") LIVE("live"),
-        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
+        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "ended") ENDED("ended");
     }
 }

@@ -28,7 +28,6 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param platforms Platforms to crosspost to. Each entry gets a dispatched job.
  * @param `data` Listing data — merged with any inventory-item defaults.
  * @param clientReferenceId The caller's own id for this listing (its SKU / product id). A repeat with the same reference returns the listing already made (200, `existing: true`) instead of creating a second one. Scoped to the calling app.
  * @param packageWeightAndSize 
@@ -50,6 +49,7 @@ import com.squareup.moshi.Json
  * @param createInventoryItem Create the inventory item behind this listing from its own fields.  Without an item there is no quantity to decrement on a sale, no cost basis, no aging, and the listing is invisible to every inventory analytic — an agent bulk-creating a catalogue would produce a shelf that reports as empty. Ignored when `inventoryItemId` is supplied.
  * @param inventoryItemQuantity Physical units on the shelf. Defaults to the listing's `quantity`, then 1. Distinct from the advertised quantity when a listing consumes several units per sale.
  * @param compositionQuantity Units of the item consumed per sale of this listing.
+ * @param platforms Platforms to crosspost to. Each entry gets a dispatched job. Empty or absent = save a draft and dispatch nothing (the only create a `listings:draft` token may make).
  * @param storefrontId Crossly only: the store to publish into (default store when omitted); 422 storefront_requirements_missing if it is not set up.
  * @param automationAssignedRuleIds Per-listing automation overrides (see migration 0098). Force-include or exempt this listing from specific rules / workflow chains.
  * @param automationBlockedRuleIds 
@@ -60,10 +60,6 @@ import com.squareup.moshi.Json
  */
 
 data class CreateListingRequest (
-
-    /* Platforms to crosspost to. Each entry gets a dispatched job. */
-    @Json(name = "platforms")
-    val platforms: kotlin.collections.List<kotlin.String>,
 
     /* Listing data — merged with any inventory-item defaults. */
     @Json(name = "data")
@@ -138,6 +134,10 @@ data class CreateListingRequest (
     @Json(name = "compositionQuantity")
     val compositionQuantity: java.math.BigDecimal? = null,
 
+    /* Platforms to crosspost to. Each entry gets a dispatched job. Empty or absent = save a draft and dispatch nothing (the only create a `listings:draft` token may make). */
+    @Json(name = "platforms")
+    val platforms: kotlin.collections.List<kotlin.String>? = null,
+
     /* Crossly only: the store to publish into (default store when omitted); 422 storefront_requirements_missing if it is not set up. */
     @Json(name = "storefrontId")
     val storefrontId: kotlin.String? = null,
@@ -167,15 +167,15 @@ data class CreateListingRequest (
     /**
      * 
      *
-     * Values: NEW,GOOD,LIKE_NEW,FAIR,POOR,REFURBISHED
+     * Values: NEW,FAIR,GOOD,REFURBISHED,LIKE_NEW,POOR
      */
     enum class Condition(val value: kotlin.String) {
         @Json(name = "new") NEW("new"),
-        @Json(name = "good") GOOD("good"),
-        @Json(name = "like_new") LIKE_NEW("like_new"),
         @Json(name = "fair") FAIR("fair"),
-        @Json(name = "poor") POOR("poor"),
-        @Json(name = "refurbished") REFURBISHED("refurbished");
+        @Json(name = "good") GOOD("good"),
+        @Json(name = "refurbished") REFURBISHED("refurbished"),
+        @Json(name = "like_new") LIKE_NEW("like_new"),
+        @Json(name = "poor") POOR("poor");
     }
 }
 

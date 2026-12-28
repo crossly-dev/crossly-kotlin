@@ -101,12 +101,12 @@ data class ListDeveloperAppConformanceRunsItem (
     /**
      * 
      *
-     * Values: EXPIRED,FAILED,REPORT,WAITING,POLICY,CHAT,MOVEMENT,REJOIN,PASSED,ABORTED
+     * Values: REPORT,EXPIRED,FAILED,WAITING,POLICY,CHAT,MOVEMENT,REJOIN,PASSED,ABORTED
      */
     enum class Phase(val value: kotlin.String) {
+        @Json(name = "report") REPORT("report"),
         @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "failed") FAILED("failed"),
-        @Json(name = "report") REPORT("report"),
         @Json(name = "waiting") WAITING("waiting"),
         @Json(name = "policy") POLICY("policy"),
         @Json(name = "chat") CHAT("chat"),

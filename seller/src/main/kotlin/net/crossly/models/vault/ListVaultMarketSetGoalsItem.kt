@@ -28,9 +28,9 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
- * @param status 
  * @param category 
  * @param title 
  * @param target 
@@ -49,14 +49,14 @@ import com.squareup.moshi.Json
 
 data class ListVaultMarketSetGoalsItem (
 
+    @Json(name = "status")
+    val status: ListVaultMarketSetGoalsItem.Status,
+
     @Json(name = "id")
     val id: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: kotlin.String,
-
-    @Json(name = "status")
-    val status: ListVaultMarketSetGoalsItem.Status,
 
     @Json(name = "category")
     val category: kotlin.String,

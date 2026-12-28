@@ -47,12 +47,12 @@ import com.squareup.moshi.Json
  * @param monetization 
  * @param payoutState 
  * @param clientSecret 
- * @param revokedAt 
  * @param description 
+ * @param revokedAt 
+ * @param verifiedAt 
  * @param slug 
  * @param category 
  * @param listedAt 
- * @param verifiedAt 
  * @param termsUrl 
  * @param tagline 
  * @param logoUrl 
@@ -135,11 +135,14 @@ data class CreateDeveloperAppResponseData (
     @Json(name = "clientSecret")
     val clientSecret: kotlin.String? = null,
 
+    @Json(name = "description")
+    val description: kotlin.String? = null,
+
     @Json(name = "revokedAt")
     val revokedAt: java.time.OffsetDateTime? = null,
 
-    @Json(name = "description")
-    val description: kotlin.String? = null,
+    @Json(name = "verifiedAt")
+    val verifiedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "slug")
     val slug: kotlin.String? = null,
@@ -149,9 +152,6 @@ data class CreateDeveloperAppResponseData (
 
     @Json(name = "listedAt")
     val listedAt: java.time.OffsetDateTime? = null,
-
-    @Json(name = "verifiedAt")
-    val verifiedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "termsUrl")
     val termsUrl: kotlin.String? = null,

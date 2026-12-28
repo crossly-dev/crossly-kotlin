@@ -70,13 +70,13 @@ data class GetOrderSuggestedParcelResponse (
     /**
      * How we arrived at the suggestion — drives the modal's default view. 'learned' = what this item shipped in its last shipments (audit4 D7: median weight, most-used box, at least 3 shipments).
      *
-     * Values: NONE,ITEM,LEARNED,BOX
+     * Values: NONE,ITEM,BOX,LEARNED
      */
     enum class Source(val value: kotlin.String) {
         @Json(name = "none") NONE("none"),
         @Json(name = "item") ITEM("item"),
-        @Json(name = "learned") LEARNED("learned"),
-        @Json(name = "box") BOX("box");
+        @Json(name = "box") BOX("box"),
+        @Json(name = "learned") LEARNED("learned");
     }
 }
 

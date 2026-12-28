@@ -20,7 +20,7 @@
 
 package net.crossly.models.analytic
 
-import net.crossly.models.analytic.GetAnalyticOfferResponseDataKpisOffers
+import net.crossly.models.analytic.GetAnalyticOfferResponseDataKpisOfferAcceptRate
 
 import com.squareup.moshi.Json
 
@@ -41,31 +41,31 @@ import com.squareup.moshi.Json
 data class GetAnalyticOverviewResponseDataKpis (
 
     @Json(name = "netSales")
-    val netSales: GetAnalyticOfferResponseDataKpisOffers,
+    val netSales: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "netProfit")
-    val netProfit: GetAnalyticOfferResponseDataKpisOffers,
+    val netProfit: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "unitsSold")
-    val unitsSold: GetAnalyticOfferResponseDataKpisOffers,
+    val unitsSold: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "asp")
-    val asp: GetAnalyticOfferResponseDataKpisOffers,
+    val asp: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "marginRate")
-    val marginRate: GetAnalyticOfferResponseDataKpisOffers,
+    val marginRate: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "sellThroughRate")
-    val sellThroughRate: GetAnalyticOfferResponseDataKpisOffers,
+    val sellThroughRate: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "medianDaysToSell")
-    val medianDaysToSell: GetAnalyticOfferResponseDataKpisOffers,
+    val medianDaysToSell: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "activeListings")
-    val activeListings: GetAnalyticOfferResponseDataKpisOffers,
+    val activeListings: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "takeRate")
-    val takeRate: GetAnalyticOfferResponseDataKpisOffers
+    val takeRate: GetAnalyticOfferResponseDataKpisOfferAcceptRate
 
 )
 

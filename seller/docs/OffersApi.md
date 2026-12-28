@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**createOfferRespond**](OffersApi.md#createOfferRespond) | **POST** /v1/offers/{id}/respond | Accept, decline, or counter a buyer offer on a Crossly marketplace listing. The response carries floorCents and floorSource (listing | item | break_even | null): your floor for that listing, null for a bundle.
 [**createOfferRule**](OffersApi.md#createOfferRule) | **POST** /v1/offer-rules | Make offer rules for a marketplace.
 [**createOfferRuleCopy**](OffersApi.md#createOfferRuleCopy) | **POST** /v1/offer-rules/{id}/copy | Copy offer rules to other marketplaces.
+[**createOfferRuleRunNow**](OffersApi.md#createOfferRuleRunNow) | **POST** /v1/offer-rules/run-now | Run the offer rules now on the open incoming offers: a preview, or with &#x60;confirm: true&#x60; the answers.
 [**deleteOfferRule**](OffersApi.md#deleteOfferRule) | **DELETE** /v1/offer-rules/{id} | Remove offer rules. Their past runs stay in the workflow history.
 [**getListingOfferFloor**](OffersApi.md#getListingOfferFloor) | **GET** /v1/listings/{id}/offer-floor | The lowest price an offer may be accepted or countered at for this listing on a platform: grossCents, origin (listing | item | break_even | null), text, and the same as floorCents + floorSource.
 [**getOffer**](OffersApi.md#getOffer) | **GET** /v1/offers | List buyer offers on your Crossly marketplace listings, including bundles.
@@ -153,6 +154,55 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateOfferRuleCopyResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createOfferRuleRunNow"></a>
+# **createOfferRuleRunNow**
+> CreateOfferRuleRunNowResponse createOfferRuleRunNow(createOfferRuleRunNowRequest)
+
+Run the offer rules now on the open incoming offers: a preview, or with &#x60;confirm: true&#x60; the answers.
+
+Each open offer (a thread with a pending offer; &#x60;conversationIds&#x60; narrows it, at most 50 per call) is answered by the seller’s active \&quot;Answer offers automatically\&quot; workflow steps, with the seller’s offer floor and break-even guard. Without &#x60;confirm&#x60; nothing is sent: &#x60;results&#x60; says per offer what would happen (&#x60;action&#x60; accept, counter at &#x60;counterCents&#x60;, decline, or none with the &#x60;reason&#x60;). With &#x60;confirm: true&#x60; the answers go to the marketplaces and &#x60;sent&#x60; says which went out.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OffersApi()
+val createOfferRuleRunNowRequest : CreateOfferRuleRunNowRequest =  // CreateOfferRuleRunNowRequest | 
+try {
+    val result : CreateOfferRuleRunNowResponse = apiInstance.createOfferRuleRunNow(createOfferRuleRunNowRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OffersApi#createOfferRuleRunNow")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OffersApi#createOfferRuleRunNow")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOfferRuleRunNowRequest** | **CreateOfferRuleRunNowRequest**|  | [optional]
+
+### Return type
+
+**CreateOfferRuleRunNowResponse**
 
 ### Authorization
 

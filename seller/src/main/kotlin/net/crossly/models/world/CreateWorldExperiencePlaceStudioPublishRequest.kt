@@ -52,11 +52,11 @@ data class CreateWorldExperiencePlaceStudioPublishRequest (
     /**
      * 
      *
-     * Values: PRIVATE,UNLISTED,PUBLIC,FRIENDS
+     * Values: UNLISTED,PRIVATE,PUBLIC,FRIENDS
      */
     enum class Access(val value: kotlin.String) {
-        @Json(name = "private") PRIVATE("private"),
         @Json(name = "unlisted") UNLISTED("unlisted"),
+        @Json(name = "private") PRIVATE("private"),
         @Json(name = "public") PUBLIC("public"),
         @Json(name = "friends") FRIENDS("friends");
     }

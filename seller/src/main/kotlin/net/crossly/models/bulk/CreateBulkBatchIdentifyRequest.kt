@@ -49,12 +49,12 @@ data class CreateBulkBatchIdentifyRequest (
     /**
      * Omit = the batch's route. Given = also stored as the batch's route when itemIds is omitted.
      *
-     * Values: MAGIC,MARKET,AUTO
+     * Values: MAGIC,AUTO,MARKET
      */
     enum class Route(val value: kotlin.String) {
         @Json(name = "magic") MAGIC("magic"),
-        @Json(name = "market") MARKET("market"),
-        @Json(name = "auto") AUTO("auto");
+        @Json(name = "auto") AUTO("auto"),
+        @Json(name = "market") MARKET("market");
     }
     /**
      * 

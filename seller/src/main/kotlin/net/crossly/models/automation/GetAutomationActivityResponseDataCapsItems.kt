@@ -59,14 +59,15 @@ data class GetAutomationActivityResponseDataCapsItems (
     /**
      * 
      *
-     * Values: OFFERS,SHARES,FOLLOWS,RELISTS,PRICE_CHANGES
+     * Values: OFFERS,SHARES,FOLLOWS,RELISTS,PRICE_CHANGES,LIKES
      */
     enum class Action(val value: kotlin.String) {
         @Json(name = "offers") OFFERS("offers"),
         @Json(name = "shares") SHARES("shares"),
         @Json(name = "follows") FOLLOWS("follows"),
         @Json(name = "relists") RELISTS("relists"),
-        @Json(name = "price_changes") PRICE_CHANGES("price_changes");
+        @Json(name = "price_changes") PRICE_CHANGES("price_changes"),
+        @Json(name = "likes") LIKES("likes");
     }
 }
 

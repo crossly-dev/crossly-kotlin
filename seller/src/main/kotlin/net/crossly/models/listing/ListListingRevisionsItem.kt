@@ -74,15 +74,15 @@ data class ListListingRevisionsItem (
     /**
      * 
      *
-     * Values: API,WORKFLOW,MCP,GRID,EDITOR,BULK_EDIT,AI_IMPROVE,REPRICER,RESTORE,REVERT
+     * Values: API,WORKFLOW,MCP,EDITOR,BULK_EDIT,GRID,AI_IMPROVE,REPRICER,RESTORE,REVERT
      */
     enum class Source(val value: kotlin.String) {
         @Json(name = "api") API("api"),
         @Json(name = "workflow") WORKFLOW("workflow"),
         @Json(name = "mcp") MCP("mcp"),
-        @Json(name = "grid") GRID("grid"),
         @Json(name = "editor") EDITOR("editor"),
         @Json(name = "bulk_edit") BULK_EDIT("bulk_edit"),
+        @Json(name = "grid") GRID("grid"),
         @Json(name = "ai_improve") AI_IMPROVE("ai_improve"),
         @Json(name = "repricer") REPRICER("repricer"),
         @Json(name = "restore") RESTORE("restore"),

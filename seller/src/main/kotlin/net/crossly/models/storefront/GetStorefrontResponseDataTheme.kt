@@ -63,12 +63,12 @@ data class GetStorefrontResponseDataTheme (
     /**
      * 
      *
-     * Values: SYSTEM,ROUNDED,DISPLAY,MONO,SERIF
+     * Values: SYSTEM,DISPLAY,ROUNDED,MONO,SERIF
      */
     enum class Font(val value: kotlin.String) {
         @Json(name = "system") SYSTEM("system"),
-        @Json(name = "rounded") ROUNDED("rounded"),
         @Json(name = "display") DISPLAY("display"),
+        @Json(name = "rounded") ROUNDED("rounded"),
         @Json(name = "mono") MONO("mono"),
         @Json(name = "serif") SERIF("serif");
     }

@@ -79,7 +79,7 @@ data class GetAnalyticProgramResponseData (
     /**
      * 
      *
-     * Values: VAULT,RENTALS,LIVE,WORLDS,MARKETING,WHOLESALE,ADS,FUNDING,DISCOUNTS,BRANDING,DROPS,EVENTS,MARKET,TEAM,REFERRALS,DEVELOPER_MINUS_APPS
+     * Values: VAULT,RENTALS,LIVE,WORLDS,MARKETING,ADS,WHOLESALE,EVENTS,FUNDING,BRANDING,TEAM,DISCOUNTS,DROPS,MARKET,REFERRALS,DEVELOPER_MINUS_APPS
      */
     enum class Program(val value: kotlin.String) {
         @Json(name = "vault") VAULT("vault"),
@@ -87,15 +87,15 @@ data class GetAnalyticProgramResponseData (
         @Json(name = "live") LIVE("live"),
         @Json(name = "worlds") WORLDS("worlds"),
         @Json(name = "marketing") MARKETING("marketing"),
-        @Json(name = "wholesale") WHOLESALE("wholesale"),
         @Json(name = "ads") ADS("ads"),
-        @Json(name = "funding") FUNDING("funding"),
-        @Json(name = "discounts") DISCOUNTS("discounts"),
-        @Json(name = "branding") BRANDING("branding"),
-        @Json(name = "drops") DROPS("drops"),
+        @Json(name = "wholesale") WHOLESALE("wholesale"),
         @Json(name = "events") EVENTS("events"),
-        @Json(name = "market") MARKET("market"),
+        @Json(name = "funding") FUNDING("funding"),
+        @Json(name = "branding") BRANDING("branding"),
         @Json(name = "team") TEAM("team"),
+        @Json(name = "discounts") DISCOUNTS("discounts"),
+        @Json(name = "drops") DROPS("drops"),
+        @Json(name = "market") MARKET("market"),
         @Json(name = "referrals") REFERRALS("referrals"),
         @Json(name = "developer-apps") DEVELOPER_MINUS_APPS("developer-apps");
     }

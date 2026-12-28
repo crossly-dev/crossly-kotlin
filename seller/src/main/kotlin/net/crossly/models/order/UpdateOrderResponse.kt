@@ -27,12 +27,12 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
+ * @param platform 
  * @param createdAt 
  * @param updatedAt 
  * @param userId 
- * @param platform 
- * @param status 
  * @param quantity 
  * @param dutiesCents 
  * @param salesChannel 
@@ -109,8 +109,14 @@ import com.squareup.moshi.Json
 
 data class UpdateOrderResponse (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
+
+    @Json(name = "platform")
+    val platform: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
@@ -120,12 +126,6 @@ data class UpdateOrderResponse (
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "platform")
-    val platform: kotlin.String,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "quantity")
     val quantity: java.math.BigDecimal,

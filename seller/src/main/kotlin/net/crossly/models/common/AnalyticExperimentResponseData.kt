@@ -35,12 +35,12 @@ import com.squareup.moshi.Json
  * @param guardrails 
  * @param daily 
  * @param recommendation 
- * @param id 
- * @param name 
  * @param status 
+ * @param id 
  * @param kind 
- * @param `field` 
+ * @param name 
  * @param verdict 
+ * @param `field` 
  * @param primaryMetric 
  * @param daysRunning 
  * @param hypothesis 
@@ -71,23 +71,23 @@ data class AnalyticExperimentResponseData (
     @Json(name = "recommendation")
     val recommendation: AnalyticExperimentResponseDataRecommendation,
 
-    @Json(name = "id")
-    val id: kotlin.String,
-
-    @Json(name = "name")
-    val name: kotlin.String,
-
     @Json(name = "status")
     val status: AnalyticExperimentResponseData.Status,
+
+    @Json(name = "id")
+    val id: kotlin.String,
 
     @Json(name = "kind")
     val kind: AnalyticExperimentResponseData.Kind,
 
-    @Json(name = "field")
-    val `field`: AnalyticExperimentResponseData.`Field`,
+    @Json(name = "name")
+    val name: kotlin.String,
 
     @Json(name = "verdict")
     val verdict: AnalyticExperimentResponseData.Verdict,
+
+    @Json(name = "field")
+    val `field`: AnalyticExperimentResponseData.`Field`,
 
     @Json(name = "primaryMetric")
     val primaryMetric: AnalyticExperimentResponseData.PrimaryMetric,
@@ -147,21 +147,6 @@ data class AnalyticExperimentResponseData (
     /**
      * 
      *
-     * Values: DESCRIPTION,CATEGORY,SHIPPING,TITLE,PRICE,PHOTOS,MARKETPLACE,OTHER
-     */
-    enum class `Field`(val value: kotlin.String) {
-        @Json(name = "description") DESCRIPTION("description"),
-        @Json(name = "category") CATEGORY("category"),
-        @Json(name = "shipping") SHIPPING("shipping"),
-        @Json(name = "title") TITLE("title"),
-        @Json(name = "price") PRICE("price"),
-        @Json(name = "photos") PHOTOS("photos"),
-        @Json(name = "marketplace") MARKETPLACE("marketplace"),
-        @Json(name = "other") OTHER("other");
-    }
-    /**
-     * 
-     *
      * Values: INSUFFICIENT,B_BETTER,A_BETTER,NO_DIFFERENCE,LEADING_B,LEADING_A
      */
     enum class Verdict(val value: kotlin.String) {
@@ -171,6 +156,21 @@ data class AnalyticExperimentResponseData (
         @Json(name = "no_difference") NO_DIFFERENCE("no_difference"),
         @Json(name = "leading_b") LEADING_B("leading_b"),
         @Json(name = "leading_a") LEADING_A("leading_a");
+    }
+    /**
+     * 
+     *
+     * Values: MARKETPLACE,DESCRIPTION,CATEGORY,SHIPPING,TITLE,PRICE,PHOTOS,OTHER
+     */
+    enum class `Field`(val value: kotlin.String) {
+        @Json(name = "marketplace") MARKETPLACE("marketplace"),
+        @Json(name = "description") DESCRIPTION("description"),
+        @Json(name = "category") CATEGORY("category"),
+        @Json(name = "shipping") SHIPPING("shipping"),
+        @Json(name = "title") TITLE("title"),
+        @Json(name = "price") PRICE("price"),
+        @Json(name = "photos") PHOTOS("photos"),
+        @Json(name = "other") OTHER("other");
     }
     /**
      * 

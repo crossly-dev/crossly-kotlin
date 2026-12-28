@@ -54,12 +54,12 @@ data class GetStorefrontBrandKitResponseDataKitVoice (
     /**
      * 
      *
-     * Values: MINIMAL,FRIENDLY,PROFESSIONAL,PLAYFUL
+     * Values: FRIENDLY,PROFESSIONAL,MINIMAL,PLAYFUL
      */
     enum class Tone(val value: kotlin.String) {
-        @Json(name = "minimal") MINIMAL("minimal"),
         @Json(name = "friendly") FRIENDLY("friendly"),
         @Json(name = "professional") PROFESSIONAL("professional"),
+        @Json(name = "minimal") MINIMAL("minimal"),
         @Json(name = "playful") PLAYFUL("playful");
     }
 }

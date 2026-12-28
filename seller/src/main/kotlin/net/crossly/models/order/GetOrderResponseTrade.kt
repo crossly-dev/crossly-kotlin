@@ -68,12 +68,12 @@ data class GetOrderResponseTrade (
     /**
      * 
      *
-     * Values: PARTIAL,OPEN,VOID,PAID,OVERDUE
+     * Values: PARTIAL,VOID,OPEN,PAID,OVERDUE
      */
     enum class InvoiceStatus(val value: kotlin.String) {
         @Json(name = "partial") PARTIAL("partial"),
-        @Json(name = "open") OPEN("open"),
         @Json(name = "void") VOID("void"),
+        @Json(name = "open") OPEN("open"),
         @Json(name = "paid") PAID("paid"),
         @Json(name = "overdue") OVERDUE("overdue");
     }

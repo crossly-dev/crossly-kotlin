@@ -27,8 +27,8 @@ import com.squareup.moshi.Json
  * 
  *
  * @param symbol 
- * @param costCents 
  * @param position 
+ * @param costCents 
  * @param qtyMilli 
  * @param contractId 
  * @param proceedsCents 
@@ -45,11 +45,11 @@ data class GetVaultMarketTaxOptionResponseDisposals (
     @Json(name = "symbol")
     val symbol: kotlin.String,
 
-    @Json(name = "costCents")
-    val costCents: java.math.BigDecimal,
-
     @Json(name = "position")
     val position: GetVaultMarketTaxOptionResponseDisposals.Position,
+
+    @Json(name = "costCents")
+    val costCents: java.math.BigDecimal,
 
     @Json(name = "qtyMilli")
     val qtyMilli: java.math.BigDecimal,

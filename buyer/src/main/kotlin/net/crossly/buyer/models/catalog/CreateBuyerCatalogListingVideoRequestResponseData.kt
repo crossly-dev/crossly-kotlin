@@ -26,19 +26,22 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
- * @param status 
  * @param platformListingId 
- * @param sellerUserId 
  * @param buyerUserId 
- * @param videoUrl 
+ * @param sellerUserId 
  * @param note 
+ * @param videoUrl 
  * @param answeredAt 
  * @param sellerNote 
  */
 
 data class CreateBuyerCatalogListingVideoRequestResponseData (
+
+    @Json(name = "status")
+    val status: kotlin.String,
 
     @Json(name = "id")
     val id: kotlin.String,
@@ -46,23 +49,20 @@ data class CreateBuyerCatalogListingVideoRequestResponseData (
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
-    @Json(name = "status")
-    val status: kotlin.String,
-
     @Json(name = "platformListingId")
     val platformListingId: kotlin.String,
-
-    @Json(name = "sellerUserId")
-    val sellerUserId: kotlin.String,
 
     @Json(name = "buyerUserId")
     val buyerUserId: kotlin.String,
 
-    @Json(name = "videoUrl")
-    val videoUrl: kotlin.String? = null,
+    @Json(name = "sellerUserId")
+    val sellerUserId: kotlin.String,
 
     @Json(name = "note")
     val note: kotlin.String? = null,
+
+    @Json(name = "videoUrl")
+    val videoUrl: kotlin.String? = null,
 
     @Json(name = "answeredAt")
     val answeredAt: java.time.OffsetDateTime? = null,

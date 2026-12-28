@@ -26,10 +26,10 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
  * @param updatedAt 
- * @param status 
  * @param title 
  * @param endsAt 
  * @param startsAt 
@@ -55,6 +55,9 @@ import com.squareup.moshi.Json
 
 data class CreateWorldConventionResponseData (
 
+    @Json(name = "status")
+    val status: CreateWorldConventionResponseData.Status,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -63,9 +66,6 @@ data class CreateWorldConventionResponseData (
 
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
-
-    @Json(name = "status")
-    val status: CreateWorldConventionResponseData.Status,
 
     @Json(name = "title")
     val title: kotlin.String,
@@ -135,13 +135,13 @@ data class CreateWorldConventionResponseData (
     /**
      * 
      *
-     * Values: DRAFT,LIVE,CANCELLED,OPEN,ENDED
+     * Values: DRAFT,LIVE,OPEN,CANCELLED,ENDED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "draft") DRAFT("draft"),
         @Json(name = "live") LIVE("live"),
-        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
+        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "ended") ENDED("ended");
     }
     /**

@@ -91,12 +91,12 @@ data class ListDiscountGiftCardsItem (
     /**
      * 
      *
-     * Values: MANUAL,PURCHASE,GIVEAWAY
+     * Values: MANUAL,GIVEAWAY,PURCHASE
      */
     enum class Source(val value: kotlin.String) {
         @Json(name = "manual") MANUAL("manual"),
-        @Json(name = "purchase") PURCHASE("purchase"),
-        @Json(name = "giveaway") GIVEAWAY("giveaway");
+        @Json(name = "giveaway") GIVEAWAY("giveaway"),
+        @Json(name = "purchase") PURCHASE("purchase");
     }
     /**
      * 

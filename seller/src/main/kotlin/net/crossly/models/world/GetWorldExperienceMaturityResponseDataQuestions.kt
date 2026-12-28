@@ -72,11 +72,11 @@ data class GetWorldExperienceMaturityResponseDataQuestions (
     /**
      * IARC descriptor group the question belongs to.
      *
-     * Values: NEVER,CONTENT,INTERACTIVE
+     * Values: CONTENT,NEVER,INTERACTIVE
      */
     enum class Group(val value: kotlin.String) {
-        @Json(name = "never") NEVER("never"),
         @Json(name = "content") CONTENT("content"),
+        @Json(name = "never") NEVER("never"),
         @Json(name = "interactive") INTERACTIVE("interactive");
     }
 }

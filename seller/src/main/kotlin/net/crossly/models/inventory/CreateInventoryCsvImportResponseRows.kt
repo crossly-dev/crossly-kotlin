@@ -53,11 +53,11 @@ data class CreateInventoryCsvImportResponseRows (
     /**
      * 
      *
-     * Values: OVER,UPDATE,CREATE
+     * Values: UPDATE,OVER,CREATE
      */
     enum class Action(val value: kotlin.String) {
-        @Json(name = "over") OVER("over"),
         @Json(name = "update") UPDATE("update"),
+        @Json(name = "over") OVER("over"),
         @Json(name = "create") CREATE("create");
     }
 }

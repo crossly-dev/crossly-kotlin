@@ -52,13 +52,13 @@ data class CreatePolicyPresetRequest (
     /**
      * 
      *
-     * Values: SHIPPING,PRICING,RETURN,PAYMENT
+     * Values: SHIPPING,RETURN,PAYMENT,PRICING
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "shipping") SHIPPING("shipping"),
-        @Json(name = "pricing") PRICING("pricing"),
         @Json(name = "return") RETURN("return"),
-        @Json(name = "payment") PAYMENT("payment");
+        @Json(name = "payment") PAYMENT("payment"),
+        @Json(name = "pricing") PRICING("pricing");
     }
 }
 

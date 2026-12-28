@@ -95,11 +95,11 @@ data class ListVaultMarketLargeTraderReportsItem (
     /**
      * 
      *
-     * Values: NONE,FILE,AMEND,REFILE
+     * Values: FILE,NONE,AMEND,REFILE
      */
     enum class Action(val value: kotlin.String) {
-        @Json(name = "none") NONE("none"),
         @Json(name = "file") FILE("file"),
+        @Json(name = "none") NONE("none"),
         @Json(name = "amend") AMEND("amend"),
         @Json(name = "refile") REFILE("refile");
     }

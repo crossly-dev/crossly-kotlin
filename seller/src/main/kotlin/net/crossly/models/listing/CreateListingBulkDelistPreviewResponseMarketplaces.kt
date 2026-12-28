@@ -47,11 +47,11 @@ data class CreateListingBulkDelistPreviewResponseMarketplaces (
     /**
      * 
      *
-     * Values: ACTIVE,UNKNOWN,NEEDS_REAUTH
+     * Values: UNKNOWN,ACTIVE,NEEDS_REAUTH
      */
     enum class AccountStatus(val value: kotlin.String) {
-        @Json(name = "active") ACTIVE("active"),
         @Json(name = "unknown") UNKNOWN("unknown"),
+        @Json(name = "active") ACTIVE("active"),
         @Json(name = "needs_reauth") NEEDS_REAUTH("needs_reauth");
     }
 }

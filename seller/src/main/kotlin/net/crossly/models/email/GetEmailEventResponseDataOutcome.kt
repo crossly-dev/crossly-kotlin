@@ -52,14 +52,14 @@ data class GetEmailEventResponseDataOutcome (
     /**
      * 
      *
-     * Values: DISMISSED,FAILED,MATCHED,ACTED,IGNORED,WAITING,TOLD_YOU,LOGGED,NOT_RECOGNISED,PROCESSING
+     * Values: FAILED,MATCHED,ACTED,IGNORED,DISMISSED,WAITING,TOLD_YOU,LOGGED,NOT_RECOGNISED,PROCESSING
      */
     enum class Kind(val value: kotlin.String) {
-        @Json(name = "dismissed") DISMISSED("dismissed"),
         @Json(name = "failed") FAILED("failed"),
         @Json(name = "matched") MATCHED("matched"),
         @Json(name = "acted") ACTED("acted"),
         @Json(name = "ignored") IGNORED("ignored"),
+        @Json(name = "dismissed") DISMISSED("dismissed"),
         @Json(name = "waiting") WAITING("waiting"),
         @Json(name = "told_you") TOLD_YOU("told_you"),
         @Json(name = "logged") LOGGED("logged"),

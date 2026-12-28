@@ -77,14 +77,14 @@ data class UpdateReturnRequest (
     /**
      * 
      *
-     * Values: CANCELLED,REQUESTED,RECEIVED,DAMAGED,INSPECTED,IN_TRANSIT,RESTOCKED,RESOLD
+     * Values: CANCELLED,REQUESTED,RECEIVED,INSPECTED,DAMAGED,IN_TRANSIT,RESTOCKED,RESOLD
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "requested") REQUESTED("requested"),
         @Json(name = "received") RECEIVED("received"),
-        @Json(name = "damaged") DAMAGED("damaged"),
         @Json(name = "inspected") INSPECTED("inspected"),
+        @Json(name = "damaged") DAMAGED("damaged"),
         @Json(name = "in_transit") IN_TRANSIT("in_transit"),
         @Json(name = "restocked") RESTOCKED("restocked"),
         @Json(name = "resold") RESOLD("resold");

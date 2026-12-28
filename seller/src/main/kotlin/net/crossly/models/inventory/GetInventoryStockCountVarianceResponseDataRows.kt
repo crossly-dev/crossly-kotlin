@@ -103,15 +103,15 @@ data class GetInventoryStockCountVarianceResponseDataRows (
     /**
      * 
      *
-     * Values: MATCH,UNEXPECTED,OVER,MISSING,SHORT,UNCOUNTED
+     * Values: MATCH,OVER,MISSING,SHORT,UNCOUNTED,UNEXPECTED
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "match") MATCH("match"),
-        @Json(name = "unexpected") UNEXPECTED("unexpected"),
         @Json(name = "over") OVER("over"),
         @Json(name = "missing") MISSING("missing"),
         @Json(name = "short") SHORT("short"),
-        @Json(name = "uncounted") UNCOUNTED("uncounted");
+        @Json(name = "uncounted") UNCOUNTED("uncounted"),
+        @Json(name = "unexpected") UNEXPECTED("unexpected");
     }
 }
 

@@ -20,6 +20,7 @@ Method | HTTP request | Description
 [**createDetectedEventStartingPointPreview**](ActivityApi.md#createDetectedEventStartingPointPreview) | **POST** /v1/detected-events/starting-point/preview | What applying a starting point would change, nothing saved: per situation its title, the outcome now and after, and whether it would overwrite a default you edited by hand (those are kept: a starting point only rewrites untouched defaults, never your own rules).
 [**createEmailEventConfirm**](ActivityApi.md#createEmailEventConfirm) | **POST** /v1/email-events/{id}/confirm | Confirm an email-detected event: re-run it as certain (a possible sale records the sale and delists the item elsewhere). When several listings could be meant, pass platformListingDbId to choose one.
 [**createEmailEventDismiss**](ActivityApi.md#createEmailEventDismiss) | **POST** /v1/email-events/{id}/dismiss | Dismiss an email-detected event (\&quot;not a sale\&quot;): closes the card without acting.
+[**createEmailEventPush**](ActivityApi.md#createEmailEventPush) | **POST** /v1/email-events/push | Send one marketplace email to Crossly: its raw RFC822 source (base64 or base64url, up to 12 MB) runs through the same pipeline as a forwarded email. Idempotent on its Message-ID (a second send is a duplicate). Answers what Crossly did and the order, listing and offer thread it matched.
 [**createEmailEventReprocess**](ActivityApi.md#createEmailEventReprocess) | **POST** /v1/email-events/{id}/reprocess | Re-process a marketplace email with the current templates (one Crossly did not recognise, could not finish, or ignored). Refused (409) for an email that already changed something, or once its 30-day copy is gone.
 [**createEventPolicyDecisionConfirm**](ActivityApi.md#createEventPolicyDecisionConfirm) | **POST** /v1/event-policies/decisions/{id}/confirm | Confirm a review decision from a webhook, order poller or app relay (canConfirm true): the event runs again with the seller confirmed, so a review rule runs the strongest allowed non-review action for that cell, once. Returns the decision itself (detail.confirmedAction says what ran; no new decision is written). Prefer POST /api/v1/detected-events/events/{id}/confirm, which takes the same id. 409 when the decision was already confirmed or is not confirmable (email review decisions are confirmed on their review card).
 [**deleteDetectedEventRule**](ActivityApi.md#deleteDetectedEventRule) | **DELETE** /v1/detected-events/rules/{id} | Delete a detection rule. Deleting your edit of a default (its id, or default:&lt;key&gt;) brings the shipped default back; deleting a translated event-policy rule deletes that policy rule too.
@@ -33,6 +34,7 @@ Method | HTTP request | Description
 [**getDetectedEventRule**](ActivityApi.md#getDetectedEventRule) | **GET** /v1/detected-events/rules/{ref} | One detection rule by its ref: a stored rule&#39;s id, or default.&lt;key&gt; for a situation (the store&#39;s effective rule for it: your edit when there is one, else the shipped default). Returns the rule, the situation it decides (topic, title, why it is the default), the choice cards offered for that situation (each a complete rule body, the recommended one first) and which card the rule is (custom when none). A retired key (order.notify, account) opens the key it was split into. 404 when the ref names nothing.
 [**getDetectedEventStartingPoint**](ActivityApi.md#getDetectedEventStartingPoint) | **GET** /v1/detected-events/starting-point | The store&#39;s starting point: hands_on, balanced (recommended), hands_off, or custom once a default was edited by hand. Preview a change with POST starting-point/preview, apply it with PUT starting-point.
 [**getEmailEvent**](ActivityApi.md#getEmailEvent) | **GET** /v1/email-events/{id} | One marketplace email Crossly read: what it did with it (outcome), the fields the template extracted, and the mailbox it came from.
+[**getEmailEventLookup**](ActivityApi.md#getEmailEventLookup) | **GET** /v1/email-events/lookup | Which Crossly order, listing and offer thread one marketplace email is about, by its Message-ID header (and From, to name the marketplace when Crossly has not read the email). Identifier-first: never a title match.
 [**getEmailEventPreview**](ActivityApi.md#getEmailEventPreview) | **GET** /v1/email-events/{id}/preview | A marketplace email&#39;s sanitized preview: text only, buyer address lines hidden, links without their query. Crossly keeps each email 30 days; after that this is a 409.
 [**getEventPolicy**](ActivityApi.md#getEventPolicy) | **GET** /v1/event-policies | What Crossly does with each detected marketplace event (sale, listing ended, offer, cancellation, label, shipped, delivered, refund, return, payout, message), per who owns the item (crossly, imported, app_managed, other_tool, untracked). Each matrix cell lists the allowed actions and the effective one, with the scope it comes from (app &gt; platform &gt; global &gt; default). Pass platform (or appId) to see the matrix as that platform&#39;s (or app&#39;s) items see it. Also returns the rules, platforms and connected apps.
 [**listActionLog**](ActivityApi.md#listActionLog) | **GET** /v1/action-log | List Activity Log events, newest first. Each event carries &#x60;view&#x60; (title, sentence, fields, failure advice, who did it) and typed &#x60;detail&#x60;. Page with &#x60;cursor&#x60;; &#x60;pagination.total&#x60; counts matches.
@@ -810,6 +812,53 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="createEmailEventPush"></a>
+# **createEmailEventPush**
+> CreateEmailEventPushResponse createEmailEventPush(createEmailEventPushRequest)
+
+Send one marketplace email to Crossly: its raw RFC822 source (base64 or base64url, up to 12 MB) runs through the same pipeline as a forwarded email. Idempotent on its Message-ID (a second send is a duplicate). Answers what Crossly did and the order, listing and offer thread it matched.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = ActivityApi()
+val createEmailEventPushRequest : CreateEmailEventPushRequest =  // CreateEmailEventPushRequest | 
+try {
+    val result : CreateEmailEventPushResponse = apiInstance.createEmailEventPush(createEmailEventPushRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling ActivityApi#createEmailEventPush")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling ActivityApi#createEmailEventPush")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createEmailEventPushRequest** | **CreateEmailEventPushRequest**|  |
+
+### Return type
+
+**CreateEmailEventPushResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
 <a name="createEmailEventReprocess"></a>
 # **createEmailEventReprocess**
 > GetEmailEventResponse createEmailEventReprocess(id)
@@ -1397,6 +1446,55 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetEmailEventResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getEmailEventLookup"></a>
+# **getEmailEventLookup**
+> GetEmailEventLookupResponse getEmailEventLookup(messageId, from)
+
+Which Crossly order, listing and offer thread one marketplace email is about, by its Message-ID header (and From, to name the marketplace when Crossly has not read the email). Identifier-first: never a title match.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = ActivityApi()
+val messageId : kotlin.String = messageId_example // kotlin.String | The Message-ID header, with or without <>.
+val from : kotlin.String = from_example // kotlin.String | The From header (names the marketplace by its domain).
+try {
+    val result : GetEmailEventLookupResponse = apiInstance.getEmailEventLookup(messageId, from)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling ActivityApi#getEmailEventLookup")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling ActivityApi#getEmailEventLookup")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **messageId** | **kotlin.String**| The Message-ID header, with or without &lt;&gt;. |
+ **from** | **kotlin.String**| The From header (names the marketplace by its domain). | [optional]
+
+### Return type
+
+**GetEmailEventLookupResponse**
 
 ### Authorization
 

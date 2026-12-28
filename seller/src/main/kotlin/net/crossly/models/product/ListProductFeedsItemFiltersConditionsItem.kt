@@ -26,7 +26,7 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: NEW,REFURBISHED,USED
+ * Values: NEW,USED,REFURBISHED
  */
 
 enum class ListProductFeedsItemFiltersConditionsItem(val value: kotlin.String) {
@@ -34,11 +34,11 @@ enum class ListProductFeedsItemFiltersConditionsItem(val value: kotlin.String) {
     @Json(name = "new")
     NEW("new"),
 
-    @Json(name = "refurbished")
-    REFURBISHED("refurbished"),
-
     @Json(name = "used")
-    USED("used");
+    USED("used"),
+
+    @Json(name = "refurbished")
+    REFURBISHED("refurbished");
 
     /**
      * Override toString() to avoid using the enum variable name as the value, and instead use

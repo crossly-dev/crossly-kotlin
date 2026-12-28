@@ -73,12 +73,12 @@ data class GetRepricingStrategyResponseDataItems (
     /**
      * Which way it may move a price.
      *
-     * Values: UP,DOWN,BOTH
+     * Values: BOTH,UP,DOWN
      */
     enum class Direction(val value: kotlin.String) {
+        @Json(name = "both") BOTH("both"),
         @Json(name = "up") UP("up"),
-        @Json(name = "down") DOWN("down"),
-        @Json(name = "both") BOTH("both");
+        @Json(name = "down") DOWN("down");
     }
 }
 

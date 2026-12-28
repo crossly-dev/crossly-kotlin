@@ -141,13 +141,13 @@ data class ListVaultMarketPredictionProposalsItem (
     /**
      * 
      *
-     * Values: PENDING,LISTED,REJECTED,APPROVED,WITHDRAWN
+     * Values: PENDING,APPROVED,REJECTED,LISTED,WITHDRAWN
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "pending") PENDING("pending"),
-        @Json(name = "listed") LISTED("listed"),
-        @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "approved") APPROVED("approved"),
+        @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "listed") LISTED("listed"),
         @Json(name = "withdrawn") WITHDRAWN("withdrawn");
     }
 }

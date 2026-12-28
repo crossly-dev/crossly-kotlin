@@ -43,13 +43,13 @@ data class GetAnalyticCompareResponseDataDifferences (
     /**
      * 
      *
-     * Values: DESCRIPTION,CATEGORY,SHIPPING,CONDITION,TITLE,PRICE,PHOTOS,CHANNELS
+     * Values: CONDITION,DESCRIPTION,CATEGORY,SHIPPING,TITLE,PRICE,PHOTOS,CHANNELS
      */
     enum class `Field`(val value: kotlin.String) {
+        @Json(name = "condition") CONDITION("condition"),
         @Json(name = "description") DESCRIPTION("description"),
         @Json(name = "category") CATEGORY("category"),
         @Json(name = "shipping") SHIPPING("shipping"),
-        @Json(name = "condition") CONDITION("condition"),
         @Json(name = "title") TITLE("title"),
         @Json(name = "price") PRICE("price"),
         @Json(name = "photos") PHOTOS("photos"),

@@ -26,34 +26,34 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param id 
- * @param createdAt 
  * @param status 
- * @param sellerUserId 
+ * @param id 
  * @param partnerId 
+ * @param createdAt 
+ * @param sellerUserId 
  * @param storeName 
  * @param storeSlug 
- * @param storefrontId 
  * @param note 
+ * @param storefrontId 
  * @param decidedAt 
  */
 
 data class ListBrandingBrandSellersItem (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
+
+    @Json(name = "partnerId")
+    val partnerId: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
-    @Json(name = "status")
-    val status: kotlin.String,
-
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String,
-
-    @Json(name = "partnerId")
-    val partnerId: kotlin.String,
 
     @Json(name = "storeName")
     val storeName: kotlin.String? = null,
@@ -61,11 +61,11 @@ data class ListBrandingBrandSellersItem (
     @Json(name = "storeSlug")
     val storeSlug: kotlin.String? = null,
 
-    @Json(name = "storefrontId")
-    val storefrontId: kotlin.String? = null,
-
     @Json(name = "note")
     val note: kotlin.String? = null,
+
+    @Json(name = "storefrontId")
+    val storefrontId: kotlin.String? = null,
 
     @Json(name = "decidedAt")
     val decidedAt: java.time.OffsetDateTime? = null

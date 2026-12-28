@@ -103,23 +103,23 @@ data class GetAiKeyResolutionResponseFeatures (
     /**
      * 
      *
-     * Values: TEXT,VISION,IMAGE
+     * Values: IMAGE,TEXT,VISION
      */
     enum class Capability(val value: kotlin.String) {
+        @Json(name = "image") IMAGE("image"),
         @Json(name = "text") TEXT("text"),
-        @Json(name = "vision") VISION("vision"),
-        @Json(name = "image") IMAGE("image");
+        @Json(name = "vision") VISION("vision");
     }
     /**
      * 
      *
-     * Values: OFF,CROSSLY,NONE,STORE,PERSONAL
+     * Values: STORE,OFF,NONE,CROSSLY,PERSONAL
      */
     enum class Source(val value: kotlin.String) {
-        @Json(name = "off") OFF("off"),
-        @Json(name = "crossly") CROSSLY("crossly"),
-        @Json(name = "none") NONE("none"),
         @Json(name = "store") STORE("store"),
+        @Json(name = "off") OFF("off"),
+        @Json(name = "none") NONE("none"),
+        @Json(name = "crossly") CROSSLY("crossly"),
         @Json(name = "personal") PERSONAL("personal");
     }
 }

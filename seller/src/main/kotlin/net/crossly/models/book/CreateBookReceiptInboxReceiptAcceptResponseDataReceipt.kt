@@ -107,12 +107,12 @@ data class CreateBookReceiptInboxReceiptAcceptResponseDataReceipt (
     /**
      * 
      *
-     * Values: PENDING,DISMISSED,ACCEPTED
+     * Values: PENDING,ACCEPTED,DISMISSED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "pending") PENDING("pending"),
-        @Json(name = "dismissed") DISMISSED("dismissed"),
-        @Json(name = "accepted") ACCEPTED("accepted");
+        @Json(name = "accepted") ACCEPTED("accepted"),
+        @Json(name = "dismissed") DISMISSED("dismissed");
     }
     /**
      * 

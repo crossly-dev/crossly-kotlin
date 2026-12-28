@@ -47,7 +47,7 @@ import net.crossly.models.branding.ListBrandingBrandSellersResponse
 import net.crossly.models.branding.ListBrandingDropBuyersResponse
 import net.crossly.models.branding.ListBrandingDropsResponse
 import net.crossly.models.live.ListLiveStreamVaultFulfilmentResponse
-import net.crossly.models.common.ReasonRequest
+import net.crossly.models.common.ReasonRequest2
 import net.crossly.models.branding.UpdateBrandingBrandSellerRequest
 import net.crossly.models.branding.UpdateBrandingBrandSellerResponse
 import net.crossly.models.branding.UpdateBrandingDropRequest
@@ -447,7 +447,7 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Cancel a published event with the reason attendees see.
     * 
     * @param id  
-    * @param reasonRequest  
+    * @param reasonRequest2  
     * @return CreateBrandingEventCancelResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -457,8 +457,8 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createBrandingEventCancel(id: java.util.UUID, reasonRequest: ReasonRequest) : CreateBrandingEventCancelResponse {
-        val localVarResponse = createBrandingEventCancelWithHttpInfo(id = id, reasonRequest = reasonRequest)
+    fun createBrandingEventCancel(id: java.util.UUID, reasonRequest2: ReasonRequest2) : CreateBrandingEventCancelResponse {
+        val localVarResponse = createBrandingEventCancelWithHttpInfo(id = id, reasonRequest2 = reasonRequest2)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateBrandingEventCancelResponse
@@ -479,17 +479,17 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Cancel a published event with the reason attendees see.
     * 
     * @param id  
-    * @param reasonRequest  
+    * @param reasonRequest2  
     * @return ApiResponse<CreateBrandingEventCancelResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createBrandingEventCancelWithHttpInfo(id: java.util.UUID, reasonRequest: ReasonRequest) : ApiResponse<CreateBrandingEventCancelResponse?> {
-        val localVariableConfig = createBrandingEventCancelRequestConfig(id = id, reasonRequest = reasonRequest)
+    fun createBrandingEventCancelWithHttpInfo(id: java.util.UUID, reasonRequest2: ReasonRequest2) : ApiResponse<CreateBrandingEventCancelResponse?> {
+        val localVariableConfig = createBrandingEventCancelRequestConfig(id = id, reasonRequest2 = reasonRequest2)
 
-        return request<ReasonRequest, CreateBrandingEventCancelResponse>(
+        return request<ReasonRequest2, CreateBrandingEventCancelResponse>(
             localVariableConfig
         )
     }
@@ -498,11 +498,11 @@ class BrandingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * To obtain the request config of the operation createBrandingEventCancel
     *
     * @param id  
-    * @param reasonRequest  
+    * @param reasonRequest2  
     * @return RequestConfig
     */
-    fun createBrandingEventCancelRequestConfig(id: java.util.UUID, reasonRequest: ReasonRequest) : RequestConfig<ReasonRequest> {
-        val localVariableBody = reasonRequest
+    fun createBrandingEventCancelRequestConfig(id: java.util.UUID, reasonRequest2: ReasonRequest2) : RequestConfig<ReasonRequest2> {
+        val localVariableBody = reasonRequest2
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"

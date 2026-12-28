@@ -26,15 +26,15 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param config 
+ * @param status 
+ * @param format 
  * @param id 
  * @param name 
  * @param createdAt 
  * @param updatedAt 
- * @param status 
  * @param published 
  * @param sellerUserId 
- * @param format 
- * @param config 
  * @param dropAt 
  * @param buyerApiEnabled 
  * @param placements 
@@ -42,15 +42,15 @@ import com.squareup.moshi.Json
  * @param dropKind 
  * @param listingCount 
  * @param description 
+ * @param partnerId 
  * @param releasedAt 
  * @param storefrontId 
  * @param endsAt 
- * @param supplierName 
  * @param coverImageUrl 
  * @param platformListingIds 
- * @param partnerId 
  * @param wholesaleUnitCostCents 
  * @param unitsPurchased 
+ * @param supplierName 
  * @param poReference 
  * @param retailUnitPriceCents 
  * @param perCustomerLimit 
@@ -74,6 +74,15 @@ import com.squareup.moshi.Json
 
 data class ListBrandDropsItem (
 
+    @Json(name = "config")
+    val config: kotlin.collections.Map<kotlin.String, kotlin.Any>,
+
+    @Json(name = "status")
+    val status: kotlin.String,
+
+    @Json(name = "format")
+    val format: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -86,20 +95,11 @@ data class ListBrandDropsItem (
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
 
-    @Json(name = "status")
-    val status: kotlin.String,
-
     @Json(name = "published")
     val published: kotlin.Boolean,
 
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String,
-
-    @Json(name = "format")
-    val format: kotlin.String,
-
-    @Json(name = "config")
-    val config: kotlin.collections.Map<kotlin.String, kotlin.Any>,
 
     @Json(name = "dropAt")
     val dropAt: java.time.OffsetDateTime,
@@ -122,6 +122,9 @@ data class ListBrandDropsItem (
     @Json(name = "description")
     val description: kotlin.String? = null,
 
+    @Json(name = "partnerId")
+    val partnerId: kotlin.String? = null,
+
     @Json(name = "releasedAt")
     val releasedAt: java.time.OffsetDateTime? = null,
 
@@ -131,23 +134,20 @@ data class ListBrandDropsItem (
     @Json(name = "endsAt")
     val endsAt: java.time.OffsetDateTime? = null,
 
-    @Json(name = "supplierName")
-    val supplierName: kotlin.String? = null,
-
     @Json(name = "coverImageUrl")
     val coverImageUrl: kotlin.String? = null,
 
     @Json(name = "platformListingIds")
     val platformListingIds: kotlin.collections.List<kotlin.String>? = null,
 
-    @Json(name = "partnerId")
-    val partnerId: kotlin.String? = null,
-
     @Json(name = "wholesaleUnitCostCents")
     val wholesaleUnitCostCents: java.math.BigDecimal? = null,
 
     @Json(name = "unitsPurchased")
     val unitsPurchased: java.math.BigDecimal? = null,
+
+    @Json(name = "supplierName")
+    val supplierName: kotlin.String? = null,
 
     @Json(name = "poReference")
     val poReference: kotlin.String? = null,

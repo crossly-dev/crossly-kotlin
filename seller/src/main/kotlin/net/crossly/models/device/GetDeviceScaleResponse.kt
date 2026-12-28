@@ -60,11 +60,11 @@ data class GetDeviceScaleResponse (
     /**
      * 
      *
-     * Values: FAILED,TIMEOUT,NO_AGENT,OFFLINE,NOT_CAPABLE
+     * Values: TIMEOUT,FAILED,NO_AGENT,OFFLINE,NOT_CAPABLE
      */
     enum class Reason(val value: kotlin.String) {
-        @Json(name = "failed") FAILED("failed"),
         @Json(name = "timeout") TIMEOUT("timeout"),
+        @Json(name = "failed") FAILED("failed"),
         @Json(name = "no_agent") NO_AGENT("no_agent"),
         @Json(name = "offline") OFFLINE("offline"),
         @Json(name = "not_capable") NOT_CAPABLE("not_capable");

@@ -92,13 +92,13 @@ data class ListWorkflowApprovalsItem (
     /**
      * 
      *
-     * Values: EXPIRED,PENDING,REJECTED,APPROVED
+     * Values: EXPIRED,PENDING,APPROVED,REJECTED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "pending") PENDING("pending"),
-        @Json(name = "rejected") REJECTED("rejected"),
-        @Json(name = "approved") APPROVED("approved");
+        @Json(name = "approved") APPROVED("approved"),
+        @Json(name = "rejected") REJECTED("rejected");
     }
 }
 

@@ -26,34 +26,34 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
+ * @param kind 
  * @param createdAt 
  * @param userId 
- * @param status 
- * @param kind 
  * @param amount 
  * @param place 
  * @param contestId 
- * @param ref 
  * @param note 
+ * @param ref 
  */
 
 data class GetWorldContestMineResponseDataPrizes (
 
+    @Json(name = "status")
+    val status: GetWorldContestMineResponseDataPrizes.Status,
+
     @Json(name = "id")
     val id: kotlin.String,
+
+    @Json(name = "kind")
+    val kind: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "status")
-    val status: GetWorldContestMineResponseDataPrizes.Status,
-
-    @Json(name = "kind")
-    val kind: kotlin.String,
 
     @Json(name = "amount")
     val amount: java.math.BigDecimal,
@@ -64,11 +64,11 @@ data class GetWorldContestMineResponseDataPrizes (
     @Json(name = "contestId")
     val contestId: kotlin.String,
 
-    @Json(name = "ref")
-    val ref: kotlin.String? = null,
-
     @Json(name = "note")
-    val note: kotlin.String? = null
+    val note: kotlin.String? = null,
+
+    @Json(name = "ref")
+    val ref: kotlin.String? = null
 
 ) {
 

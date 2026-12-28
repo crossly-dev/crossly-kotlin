@@ -91,12 +91,12 @@ data class UpdateWorldExperienceGalleryRoleItem (
     /**
      * 
      *
-     * Values: PENDING,REJECTED,APPROVED
+     * Values: PENDING,APPROVED,REJECTED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "pending") PENDING("pending"),
-        @Json(name = "rejected") REJECTED("rejected"),
-        @Json(name = "approved") APPROVED("approved");
+        @Json(name = "approved") APPROVED("approved"),
+        @Json(name = "rejected") REJECTED("rejected");
     }
     /**
      * 

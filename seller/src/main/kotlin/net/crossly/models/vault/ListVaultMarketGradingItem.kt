@@ -91,11 +91,11 @@ data class ListVaultMarketGradingItem (
     /**
      * 
      *
-     * Values: ACTIVE,GRADED,RETURNED
+     * Values: GRADED,ACTIVE,RETURNED
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "active") ACTIVE("active"),
         @Json(name = "graded") GRADED("graded"),
+        @Json(name = "active") ACTIVE("active"),
         @Json(name = "returned") RETURNED("returned");
     }
 }

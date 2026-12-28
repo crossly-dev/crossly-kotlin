@@ -60,13 +60,13 @@ data class GetCreatorCollectionResponseDataSteps (
     /**
      * 
      *
-     * Values: SKIPPED,CURRENT,FAILED,UPCOMING,DONE
+     * Values: SKIPPED,UPCOMING,CURRENT,FAILED,DONE
      */
     enum class State(val value: kotlin.String) {
         @Json(name = "skipped") SKIPPED("skipped"),
+        @Json(name = "upcoming") UPCOMING("upcoming"),
         @Json(name = "current") CURRENT("current"),
         @Json(name = "failed") FAILED("failed"),
-        @Json(name = "upcoming") UPCOMING("upcoming"),
         @Json(name = "done") DONE("done");
     }
 }

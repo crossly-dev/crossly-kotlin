@@ -26,12 +26,12 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
- * @param status 
- * @param sellerUserId 
  * @param subject 
  * @param skippedCount 
+ * @param sellerUserId 
  * @param scheduledAt 
  * @param designVersion 
  * @param collectionId 
@@ -55,23 +55,23 @@ import com.squareup.moshi.Json
 
 data class ListLookbookCampaignsItem (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
-    @Json(name = "status")
-    val status: kotlin.String,
-
-    @Json(name = "sellerUserId")
-    val sellerUserId: kotlin.String,
-
     @Json(name = "subject")
     val subject: kotlin.String,
 
     @Json(name = "skippedCount")
     val skippedCount: java.math.BigDecimal,
+
+    @Json(name = "sellerUserId")
+    val sellerUserId: kotlin.String,
 
     @Json(name = "scheduledAt")
     val scheduledAt: java.time.OffsetDateTime,

@@ -29,8 +29,8 @@ import com.squareup.moshi.Json
  * @param id 
  * @param createdAt 
  * @param expiresAt 
- * @param sellerUserId 
  * @param position 
+ * @param sellerUserId 
  * @param viewCount 
  * @param audience 
  * @param mediaUrl 
@@ -54,11 +54,11 @@ data class CreateStoryItem (
     @Json(name = "expiresAt")
     val expiresAt: java.time.OffsetDateTime,
 
-    @Json(name = "sellerUserId")
-    val sellerUserId: kotlin.String,
-
     @Json(name = "position")
     val position: java.math.BigDecimal,
+
+    @Json(name = "sellerUserId")
+    val sellerUserId: kotlin.String,
 
     @Json(name = "viewCount")
     val viewCount: java.math.BigDecimal,

@@ -806,7 +806,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **status** | **kotlin.String**|  | [optional] [enum: draft, grading, cancelled, paid, received, graded, returned, shipped_to_grader]
+ **status** | **kotlin.String**|  | [optional] [enum: graded, draft, grading, cancelled, paid, received, returned, shipped_to_grader]
  **active** | **kotlin.String**|  | [optional] [enum: 0, 1, true, false]
  **grader** | **kotlin.String**|  | [optional]
  **tier** | **kotlin.String**|  | [optional]

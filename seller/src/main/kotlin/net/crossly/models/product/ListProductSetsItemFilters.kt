@@ -105,11 +105,11 @@ data class ListProductSetsItemFilters (
     /**
      * 
      *
-     * Values: IN_STOCK,OUT_OF_STOCK
+     * Values: OUT_OF_STOCK,IN_STOCK
      */
     enum class Stock(val value: kotlin.String) {
-        @Json(name = "in_stock") IN_STOCK("in_stock"),
-        @Json(name = "out_of_stock") OUT_OF_STOCK("out_of_stock");
+        @Json(name = "out_of_stock") OUT_OF_STOCK("out_of_stock"),
+        @Json(name = "in_stock") IN_STOCK("in_stock");
     }
 }
 

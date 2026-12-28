@@ -67,11 +67,11 @@ data class CreateMagicScanResponsePossibleDuplicates (
     /**
      * 
      *
-     * Values: TITLE,IMAGE
+     * Values: IMAGE,TITLE
      */
     enum class MatchType(val value: kotlin.String) {
-        @Json(name = "title") TITLE("title"),
-        @Json(name = "image") IMAGE("image");
+        @Json(name = "image") IMAGE("image"),
+        @Json(name = "title") TITLE("title");
     }
 }
 

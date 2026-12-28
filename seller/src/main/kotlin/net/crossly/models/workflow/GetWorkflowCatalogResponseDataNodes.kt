@@ -131,7 +131,7 @@ data class GetWorkflowCatalogResponseDataNodes (
     /**
      * 
      *
-     * Values: DATA,SALES,LISTINGS,STOREFRONT,INVENTORY,ORDERS,SHIPPING,ACCOUNT,OFFERS,INBOX,NOTIFY,INTEGRATIONS,FLOW,TRIGGERS,PRICING,SOCIAL,AI,MONEY,LOOKUP
+     * Values: DATA,SALES,LISTINGS,STOREFRONT,INVENTORY,ORDERS,SHIPPING,ACCOUNT,OFFERS,INBOX,NOTIFY,INTEGRATIONS,AI,PRICING,FLOW,TRIGGERS,SOCIAL,MONEY,LOOKUP
      */
     enum class Group(val value: kotlin.String) {
         @Json(name = "data") DATA("data"),
@@ -146,11 +146,11 @@ data class GetWorkflowCatalogResponseDataNodes (
         @Json(name = "inbox") INBOX("inbox"),
         @Json(name = "notify") NOTIFY("notify"),
         @Json(name = "integrations") INTEGRATIONS("integrations"),
+        @Json(name = "ai") AI("ai"),
+        @Json(name = "pricing") PRICING("pricing"),
         @Json(name = "flow") FLOW("flow"),
         @Json(name = "triggers") TRIGGERS("triggers"),
-        @Json(name = "pricing") PRICING("pricing"),
         @Json(name = "social") SOCIAL("social"),
-        @Json(name = "ai") AI("ai"),
         @Json(name = "money") MONEY("money"),
         @Json(name = "lookup") LOOKUP("lookup");
     }

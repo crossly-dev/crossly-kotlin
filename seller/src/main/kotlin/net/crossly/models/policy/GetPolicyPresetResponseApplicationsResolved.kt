@@ -52,12 +52,12 @@ data class GetPolicyPresetResponseApplicationsResolved (
     /**
      * 
      *
-     * Values: PUSH,OFF,MARKETPLACE
+     * Values: MARKETPLACE,PUSH,OFF
      */
     enum class Mode(val value: kotlin.String) {
+        @Json(name = "marketplace") MARKETPLACE("marketplace"),
         @Json(name = "push") PUSH("push"),
-        @Json(name = "off") OFF("off"),
-        @Json(name = "marketplace") MARKETPLACE("marketplace");
+        @Json(name = "off") OFF("off");
     }
     /**
      * Which rule decided: the preset's own row, the account fallback, or none (the built-in answer).

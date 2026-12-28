@@ -64,21 +64,21 @@ data class GetEventPolicyResponseDataRules (
     /**
      * 
      *
-     * Values: APP,PLATFORM,GLOBAL
+     * Values: PLATFORM,APP,GLOBAL
      */
     enum class Scope(val value: kotlin.String) {
-        @Json(name = "app") APP("app"),
         @Json(name = "platform") PLATFORM("platform"),
+        @Json(name = "app") APP("app"),
         @Json(name = "global") GLOBAL("global");
     }
     /**
      * 
      *
-     * Values: SALE,MESSAGE,REFUNDED,OFFER,ORDER_CANCELLED,RETURN_OPENED,LABEL_READY,SHIPPED,DELIVERED,PAYOUT_SENT,LISTING_ENDED
+     * Values: MESSAGE,SALE,REFUNDED,OFFER,ORDER_CANCELLED,RETURN_OPENED,LABEL_READY,SHIPPED,DELIVERED,PAYOUT_SENT,LISTING_ENDED
      */
     enum class Event(val value: kotlin.String) {
-        @Json(name = "sale") SALE("sale"),
         @Json(name = "message") MESSAGE("message"),
+        @Json(name = "sale") SALE("sale"),
         @Json(name = "refunded") REFUNDED("refunded"),
         @Json(name = "offer") OFFER("offer"),
         @Json(name = "order_cancelled") ORDER_CANCELLED("order_cancelled"),
@@ -92,11 +92,11 @@ data class GetEventPolicyResponseDataRules (
     /**
      * 
      *
-     * Values: CROSSLY,IMPORTED,OTHER_TOOL,APP_MANAGED,UNTRACKED
+     * Values: IMPORTED,CROSSLY,OTHER_TOOL,APP_MANAGED,UNTRACKED
      */
     enum class Ownership(val value: kotlin.String) {
-        @Json(name = "crossly") CROSSLY("crossly"),
         @Json(name = "imported") IMPORTED("imported"),
+        @Json(name = "crossly") CROSSLY("crossly"),
         @Json(name = "other_tool") OTHER_TOOL("other_tool"),
         @Json(name = "app_managed") APP_MANAGED("app_managed"),
         @Json(name = "untracked") UNTRACKED("untracked");
@@ -104,11 +104,11 @@ data class GetEventPolicyResponseDataRules (
     /**
      * 
      *
-     * Values: RECORD,IGNORE,NOTIFY,REVIEW,MARK_ENDED,IMPORT,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,APPLY,APPLY_AND_RESTOCK
+     * Values: IGNORE,RECORD,NOTIFY,REVIEW,MARK_ENDED,IMPORT,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,APPLY,APPLY_AND_RESTOCK
      */
     enum class Action(val value: kotlin.String) {
-        @Json(name = "record") RECORD("record"),
         @Json(name = "ignore") IGNORE("ignore"),
+        @Json(name = "record") RECORD("record"),
         @Json(name = "notify") NOTIFY("notify"),
         @Json(name = "review") REVIEW("review"),
         @Json(name = "mark_ended") MARK_ENDED("mark_ended"),

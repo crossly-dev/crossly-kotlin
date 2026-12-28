@@ -43,14 +43,14 @@ data class CreateWorldHomeGuestbookReportRequest (
     /**
      * 
      *
-     * Values: OTHER,SCAM,HARASSMENT,SEXUAL,SPAM,HATE,IMPERSONATION
+     * Values: OTHER,SCAM,HARASSMENT,SPAM,SEXUAL,HATE,IMPERSONATION
      */
     enum class Reason(val value: kotlin.String) {
         @Json(name = "other") OTHER("other"),
         @Json(name = "scam") SCAM("scam"),
         @Json(name = "harassment") HARASSMENT("harassment"),
-        @Json(name = "sexual") SEXUAL("sexual"),
         @Json(name = "spam") SPAM("spam"),
+        @Json(name = "sexual") SEXUAL("sexual"),
         @Json(name = "hate") HATE("hate"),
         @Json(name = "impersonation") IMPERSONATION("impersonation");
     }

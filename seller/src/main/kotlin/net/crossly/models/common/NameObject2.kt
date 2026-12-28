@@ -24,7 +24,7 @@ package net.crossly.models.common
 import com.squareup.moshi.Json
 
 /**
- * 
+ * A card → its set; any creation → a launch that uses it.
  *
  * @param name 
  */
@@ -32,7 +32,7 @@ import com.squareup.moshi.Json
 data class NameObject2 (
 
     @Json(name = "name")
-    val name: kotlin.String? = null
+    val name: kotlin.String
 
 )
 

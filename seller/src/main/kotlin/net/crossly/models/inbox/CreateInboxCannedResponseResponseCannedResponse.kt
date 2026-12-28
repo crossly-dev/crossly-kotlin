@@ -26,17 +26,20 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param body 
  * @param id 
  * @param name 
  * @param createdAt 
  * @param userId 
  * @param sortOrder 
- * @param body 
  * @param surface 
  * @param title 
  */
 
 data class CreateInboxCannedResponseResponseCannedResponse (
+
+    @Json(name = "body")
+    val body: kotlin.String,
 
     @Json(name = "id")
     val id: kotlin.String,
@@ -52,9 +55,6 @@ data class CreateInboxCannedResponseResponseCannedResponse (
 
     @Json(name = "sortOrder")
     val sortOrder: java.math.BigDecimal,
-
-    @Json(name = "body")
-    val body: kotlin.String,
 
     @Json(name = "surface")
     val surface: kotlin.String,

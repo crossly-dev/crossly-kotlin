@@ -112,13 +112,13 @@ data class UpdateGroupBuyRequest (
     /**
      * 
      *
-     * Values: LINK,PUBLIC,FOLLOWERS,LOYALTY_TIER
+     * Values: LINK,PUBLIC,LOYALTY_TIER,FOLLOWERS
      */
     enum class Visibility(val value: kotlin.String) {
         @Json(name = "link") LINK("link"),
         @Json(name = "public") PUBLIC("public"),
-        @Json(name = "followers") FOLLOWERS("followers"),
-        @Json(name = "loyalty_tier") LOYALTY_TIER("loyalty_tier");
+        @Json(name = "loyalty_tier") LOYALTY_TIER("loyalty_tier"),
+        @Json(name = "followers") FOLLOWERS("followers");
     }
 }
 

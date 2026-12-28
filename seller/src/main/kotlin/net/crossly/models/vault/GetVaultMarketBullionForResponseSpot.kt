@@ -76,11 +76,11 @@ data class GetVaultMarketBullionForResponseSpot (
     /**
      * fresh | stale | none: pegged quotes rest only on fresh spot.
      *
-     * Values: NONE,STALE,FRESH
+     * Values: STALE,NONE,FRESH
      */
     enum class State(val value: kotlin.String) {
-        @Json(name = "none") NONE("none"),
         @Json(name = "stale") STALE("stale"),
+        @Json(name = "none") NONE("none"),
         @Json(name = "fresh") FRESH("fresh");
     }
 }

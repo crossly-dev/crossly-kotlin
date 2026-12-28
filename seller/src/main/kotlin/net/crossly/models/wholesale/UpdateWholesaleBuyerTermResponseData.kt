@@ -29,8 +29,8 @@ import com.squareup.moshi.Json
  * @param id 
  * @param active 
  * @param createdAt 
- * @param sellerUserId 
  * @param buyerUserId 
+ * @param sellerUserId 
  * @param netDays 
  * @param discountPercentBps 
  * @param creditLimitCents 
@@ -47,11 +47,11 @@ data class UpdateWholesaleBuyerTermResponseData (
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
-    @Json(name = "sellerUserId")
-    val sellerUserId: kotlin.String,
-
     @Json(name = "buyerUserId")
     val buyerUserId: kotlin.String,
+
+    @Json(name = "sellerUserId")
+    val sellerUserId: kotlin.String,
 
     @Json(name = "netDays")
     val netDays: java.math.BigDecimal,

@@ -26,10 +26,10 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
  * @param expiresAt 
- * @param status 
  * @param side 
  * @param qtyMilli 
  * @param filledMilli 
@@ -41,6 +41,9 @@ import com.squareup.moshi.Json
 
 data class ListVaultMarketOptionRfqItem (
 
+    @Json(name = "status")
+    val status: ListVaultMarketOptionRfqItem.Status,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -49,9 +52,6 @@ data class ListVaultMarketOptionRfqItem (
 
     @Json(name = "expiresAt")
     val expiresAt: java.time.OffsetDateTime,
-
-    @Json(name = "status")
-    val status: ListVaultMarketOptionRfqItem.Status,
 
     @Json(name = "side")
     val side: ListVaultMarketOptionRfqItem.Side,
@@ -79,12 +79,12 @@ data class ListVaultMarketOptionRfqItem (
     /**
      * 
      *
-     * Values: EXPIRED,CANCELLED,OPEN,FILLED
+     * Values: EXPIRED,OPEN,CANCELLED,FILLED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "expired") EXPIRED("expired"),
-        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
+        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "filled") FILLED("filled");
     }
     /**

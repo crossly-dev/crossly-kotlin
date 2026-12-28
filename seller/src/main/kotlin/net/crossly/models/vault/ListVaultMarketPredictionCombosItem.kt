@@ -126,11 +126,11 @@ data class ListVaultMarketPredictionCombosItem (
     /**
      * 
      *
-     * Values: OPEN,VOID,WON,LOST
+     * Values: VOID,OPEN,WON,LOST
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "open") OPEN("open"),
         @Json(name = "void") VOID("void"),
+        @Json(name = "open") OPEN("open"),
         @Json(name = "won") WON("won"),
         @Json(name = "lost") LOST("lost");
     }

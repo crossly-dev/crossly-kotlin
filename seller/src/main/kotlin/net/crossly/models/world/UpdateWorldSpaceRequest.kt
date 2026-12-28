@@ -47,11 +47,11 @@ data class UpdateWorldSpaceRequest (
     /**
      * 
      *
-     * Values: OPEN,REQUEST,INVITE
+     * Values: REQUEST,OPEN,INVITE
      */
     enum class Membership(val value: kotlin.String) {
-        @Json(name = "open") OPEN("open"),
         @Json(name = "request") REQUEST("request"),
+        @Json(name = "open") OPEN("open"),
         @Json(name = "invite") INVITE("invite");
     }
 }

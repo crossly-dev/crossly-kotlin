@@ -4,11 +4,61 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createSourcingLink**](SourcingApi.md#createSourcingLink) | **POST** /v1/sourcing/link | Price a retail product link: the product, its resale comps and the profit per marketplace.
 [**createSourcingReceipt**](SourcingApi.md#createSourcingReceipt) | **POST** /v1/sourcing/receipts | Append a parsed receipt to the sourcing ledger.
 [**getSourcingReceipt**](SourcingApi.md#getSourcingReceipt) | **GET** /v1/sourcing/receipts | List parsed sourcing receipts in this user&#39;s ledger.
 [**listSourcingDemand**](SourcingApi.md#listSourcingDemand) | **GET** /v1/sourcing/demand | Items buyers looked for on other sites that Crossly did not have.
 [**listSourcingDemandMine**](SourcingApi.md#listSourcingDemandMine) | **GET** /v1/sourcing/demand/mine | Unmet buyer demand for items you hold or have sold before.
 
+
+<a name="createSourcingLink"></a>
+# **createSourcingLink**
+> CreateSourcingLinkResponse createSourcingLink(createSourcingLinkRequest)
+
+Price a retail product link: the product, its resale comps and the profit per marketplace.
+
+Reads the product behind a store link (Amazon, Walmart, Target, Best Buy, any Shopify store, and ~190 more; other sites through their own product tags), searches the resale marketplaces for it, and returns per marketplace the median resale price, its selling fees, what you keep, and the profit against the store price. Errors use the standard envelope with error.code one of invalid_link, not_a_product_page, unsupported_store, product_not_found, store_unavailable.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = SourcingApi()
+val createSourcingLinkRequest : CreateSourcingLinkRequest =  // CreateSourcingLinkRequest | 
+try {
+    val result : CreateSourcingLinkResponse = apiInstance.createSourcingLink(createSourcingLinkRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling SourcingApi#createSourcingLink")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling SourcingApi#createSourcingLink")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createSourcingLinkRequest** | **CreateSourcingLinkRequest**|  |
+
+### Return type
+
+**CreateSourcingLinkResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
 
 <a name="createSourcingReceipt"></a>
 # **createSourcingReceipt**

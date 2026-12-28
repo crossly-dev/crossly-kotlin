@@ -7444,8 +7444,8 @@ class InventoryApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
      * enum for parameter status
      */
      enum class Status_listInventoryStockCounts(val value: kotlin.String) {
-         @Json(name = "cancelled") CANCELLED("cancelled"),
          @Json(name = "open") OPEN("open"),
+         @Json(name = "cancelled") CANCELLED("cancelled"),
          @Json(name = "applied") APPLIED("applied"),
          @Json(name = "reviewing") REVIEWING("reviewing"),
          ;

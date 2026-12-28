@@ -26,21 +26,21 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
- * @param status 
- * @param sellerUserId 
  * @param buyerUserId 
  * @param reason 
+ * @param sellerUserId 
  * @param purchaseId 
  * @param feeCents 
  * @param refundCents 
  * @param prepaidLabel 
  * @param orderId 
+ * @param note 
  * @param carrier 
  * @param shippedAt 
  * @param refundedAt 
- * @param note 
  * @param receivedAt 
  * @param labelUrl 
  * @param refundStripeId 
@@ -51,23 +51,23 @@ import com.squareup.moshi.Json
 
 data class ListPolicyReturnsItem (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
-    @Json(name = "status")
-    val status: kotlin.String,
-
-    @Json(name = "sellerUserId")
-    val sellerUserId: kotlin.String,
-
     @Json(name = "buyerUserId")
     val buyerUserId: kotlin.String,
 
     @Json(name = "reason")
     val reason: kotlin.String,
+
+    @Json(name = "sellerUserId")
+    val sellerUserId: kotlin.String,
 
     @Json(name = "purchaseId")
     val purchaseId: kotlin.String,
@@ -84,6 +84,9 @@ data class ListPolicyReturnsItem (
     @Json(name = "orderId")
     val orderId: kotlin.String? = null,
 
+    @Json(name = "note")
+    val note: kotlin.String? = null,
+
     @Json(name = "carrier")
     val carrier: kotlin.String? = null,
 
@@ -92,9 +95,6 @@ data class ListPolicyReturnsItem (
 
     @Json(name = "refundedAt")
     val refundedAt: java.time.OffsetDateTime? = null,
-
-    @Json(name = "note")
-    val note: kotlin.String? = null,
 
     @Json(name = "receivedAt")
     val receivedAt: java.time.OffsetDateTime? = null,

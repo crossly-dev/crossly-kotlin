@@ -68,13 +68,13 @@ data class GetWeb3CollectionInsightResponseTransfers (
     /**
      * 
      *
-     * Values: SALE,LISTING,TRANSFER,MINT,BURN
+     * Values: SALE,LISTING,MINT,TRANSFER,BURN
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "sale") SALE("sale"),
         @Json(name = "listing") LISTING("listing"),
-        @Json(name = "transfer") TRANSFER("transfer"),
         @Json(name = "mint") MINT("mint"),
+        @Json(name = "transfer") TRANSFER("transfer"),
         @Json(name = "burn") BURN("burn");
     }
 }

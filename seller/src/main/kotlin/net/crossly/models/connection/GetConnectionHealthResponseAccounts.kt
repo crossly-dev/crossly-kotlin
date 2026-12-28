@@ -105,14 +105,14 @@ data class GetConnectionHealthResponseAccounts (
     /**
      * 
      *
-     * Values: UNKNOWN,UNMONITORED,DISCONNECTED,HEALTHY,STALE,PARTIAL_BLANK,BLANK_CREDENTIAL,SIGNED_OUT,ANCHOR_DRIFT,NO_COOKIES
+     * Values: UNKNOWN,STALE,UNMONITORED,DISCONNECTED,HEALTHY,PARTIAL_BLANK,BLANK_CREDENTIAL,SIGNED_OUT,ANCHOR_DRIFT,NO_COOKIES
      */
     enum class State(val value: kotlin.String) {
         @Json(name = "unknown") UNKNOWN("unknown"),
+        @Json(name = "stale") STALE("stale"),
         @Json(name = "unmonitored") UNMONITORED("unmonitored"),
         @Json(name = "disconnected") DISCONNECTED("disconnected"),
         @Json(name = "healthy") HEALTHY("healthy"),
-        @Json(name = "stale") STALE("stale"),
         @Json(name = "partial_blank") PARTIAL_BLANK("partial_blank"),
         @Json(name = "blank_credential") BLANK_CREDENTIAL("blank_credential"),
         @Json(name = "signed_out") SIGNED_OUT("signed_out"),
@@ -122,23 +122,23 @@ data class GetConnectionHealthResponseAccounts (
     /**
      * 
      *
-     * Values: UNKNOWN,INFO,OK,ERROR,WARN
+     * Values: UNKNOWN,OK,ERROR,WARN,INFO
      */
     enum class Severity(val value: kotlin.String) {
         @Json(name = "unknown") UNKNOWN("unknown"),
-        @Json(name = "info") INFO("info"),
         @Json(name = "ok") OK("ok"),
         @Json(name = "error") ERROR("error"),
-        @Json(name = "warn") WARN("warn");
+        @Json(name = "warn") WARN("warn"),
+        @Json(name = "info") INFO("info");
     }
     /**
      * 
      *
-     * Values: CROSSLY,SELLER,NOBODY
+     * Values: SELLER,CROSSLY,NOBODY
      */
     enum class Audience(val value: kotlin.String) {
-        @Json(name = "crossly") CROSSLY("crossly"),
         @Json(name = "seller") SELLER("seller"),
+        @Json(name = "crossly") CROSSLY("crossly"),
         @Json(name = "nobody") NOBODY("nobody");
     }
     /**

@@ -87,14 +87,14 @@ data class ListCreatorReviewsItem (
     /**
      * 
      *
-     * Values: SUPERSEDED,IN_REVIEW,REJECTED,APPROVED,WITHDRAWN
+     * Values: APPROVED,REJECTED,IN_REVIEW,WITHDRAWN,SUPERSEDED
      */
     enum class State(val value: kotlin.String) {
-        @Json(name = "superseded") SUPERSEDED("superseded"),
-        @Json(name = "in_review") IN_REVIEW("in_review"),
-        @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "approved") APPROVED("approved"),
-        @Json(name = "withdrawn") WITHDRAWN("withdrawn");
+        @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "in_review") IN_REVIEW("in_review"),
+        @Json(name = "withdrawn") WITHDRAWN("withdrawn"),
+        @Json(name = "superseded") SUPERSEDED("superseded");
     }
 }
 

@@ -257,12 +257,12 @@ data class ListVaultMarketShareSeriesItem (
     /**
      * 
      *
-     * Values: TRADING,PROPOSED,FAILED,QUALIFYING,OFFERING,CLOSING,LOCKUP,EXIT_PENDING,WOUND_UP
+     * Values: TRADING,FAILED,PROPOSED,QUALIFYING,OFFERING,CLOSING,LOCKUP,EXIT_PENDING,WOUND_UP
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "trading") TRADING("trading"),
-        @Json(name = "proposed") PROPOSED("proposed"),
         @Json(name = "failed") FAILED("failed"),
+        @Json(name = "proposed") PROPOSED("proposed"),
         @Json(name = "qualifying") QUALIFYING("qualifying"),
         @Json(name = "offering") OFFERING("offering"),
         @Json(name = "closing") CLOSING("closing"),

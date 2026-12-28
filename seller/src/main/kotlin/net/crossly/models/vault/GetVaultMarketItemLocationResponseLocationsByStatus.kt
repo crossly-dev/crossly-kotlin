@@ -26,9 +26,9 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param graded 
  * @param listed 
  * @param received 
- * @param graded 
  * @param authenticated 
  * @param inTransit 
  * @param shippingOut 
@@ -36,14 +36,14 @@ import com.squareup.moshi.Json
 
 data class GetVaultMarketItemLocationResponseLocationsByStatus (
 
+    @Json(name = "graded")
+    val graded: java.math.BigDecimal? = null,
+
     @Json(name = "listed")
     val listed: java.math.BigDecimal? = null,
 
     @Json(name = "received")
     val received: java.math.BigDecimal? = null,
-
-    @Json(name = "graded")
-    val graded: java.math.BigDecimal? = null,
 
     @Json(name = "authenticated")
     val authenticated: java.math.BigDecimal? = null,

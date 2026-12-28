@@ -27,14 +27,14 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
- * @param status 
  * @param days 
  * @param platformListingId 
- * @param shippingCents 
  * @param sellerUserId 
  * @param crosslyFeeCents 
+ * @param shippingCents 
  * @param terms 
  * @param depositCents 
  * @param fulfilment 
@@ -64,12 +64,12 @@ import com.squareup.moshi.Json
  * @param deliveredAt 
  * @param cancelledAt 
  * @param orderId 
- * @param approvedAt 
- * @param closedAt 
  * @param inspectedAt 
  * @param returnLabelUrl 
  * @param stripePaymentIntentId 
  * @param payoutAccountId 
+ * @param closedAt 
+ * @param approvedAt 
  * @param outboundLabelUrl 
  * @param claimedAt 
  * @param shipFrom 
@@ -87,14 +87,14 @@ import com.squareup.moshi.Json
 
 data class RentalResponseData (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "days")
     val days: java.math.BigDecimal,
@@ -102,14 +102,14 @@ data class RentalResponseData (
     @Json(name = "platformListingId")
     val platformListingId: kotlin.String,
 
-    @Json(name = "shippingCents")
-    val shippingCents: java.math.BigDecimal,
-
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String,
 
     @Json(name = "crosslyFeeCents")
     val crosslyFeeCents: java.math.BigDecimal,
+
+    @Json(name = "shippingCents")
+    val shippingCents: java.math.BigDecimal,
 
     @Json(name = "terms")
     val terms: kotlin.collections.Map<kotlin.String, kotlin.Any>,
@@ -198,12 +198,6 @@ data class RentalResponseData (
     @Json(name = "orderId")
     val orderId: kotlin.String? = null,
 
-    @Json(name = "approvedAt")
-    val approvedAt: java.time.OffsetDateTime? = null,
-
-    @Json(name = "closedAt")
-    val closedAt: java.time.OffsetDateTime? = null,
-
     @Json(name = "inspectedAt")
     val inspectedAt: java.time.OffsetDateTime? = null,
 
@@ -215,6 +209,12 @@ data class RentalResponseData (
 
     @Json(name = "payoutAccountId")
     val payoutAccountId: kotlin.String? = null,
+
+    @Json(name = "closedAt")
+    val closedAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "approvedAt")
+    val approvedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "outboundLabelUrl")
     val outboundLabelUrl: kotlin.String? = null,

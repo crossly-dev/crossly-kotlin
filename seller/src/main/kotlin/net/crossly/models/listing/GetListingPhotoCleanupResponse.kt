@@ -80,14 +80,14 @@ data class GetListingPhotoCleanupResponse (
     /**
      * 
      *
-     * Values: PARTIAL,COMPLETED,FAILED,QUEUED,RUNNING
+     * Values: PARTIAL,RUNNING,COMPLETED,FAILED,QUEUED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "partial") PARTIAL("partial"),
+        @Json(name = "running") RUNNING("running"),
         @Json(name = "completed") COMPLETED("completed"),
         @Json(name = "failed") FAILED("failed"),
-        @Json(name = "queued") QUEUED("queued"),
-        @Json(name = "running") RUNNING("running");
+        @Json(name = "queued") QUEUED("queued");
     }
     /**
      * 

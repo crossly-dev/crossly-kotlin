@@ -35,22 +35,22 @@ import com.squareup.moshi.Json
  * @param sortOrder 
  * @param scope 
  * @param defaultForAll 
- * @param brand 
- * @param description 
- * @param notes 
  * @param condition 
+ * @param tags 
+ * @param description 
+ * @param pattern 
+ * @param brand 
+ * @param notes 
+ * @param title 
  * @param propertySize 
+ * @param department 
  * @param material 
  * @param style 
- * @param pattern 
- * @param department 
  * @param gender 
  * @param itemType 
  * @param sizeSystem 
  * @param color 
- * @param tags 
  * @param weightOz 
- * @param title 
  * @param descriptionVariants 
  * @param titleVariants 
  * @param defaultForCategory 
@@ -86,32 +86,38 @@ data class ListMeTemplatesItem (
     @Json(name = "defaultForAll")
     val defaultForAll: kotlin.Boolean,
 
-    @Json(name = "brand")
-    val brand: kotlin.String? = null,
+    @Json(name = "condition")
+    val condition: kotlin.String? = null,
+
+    @Json(name = "tags")
+    val tags: kotlin.collections.List<kotlin.String>? = null,
 
     @Json(name = "description")
     val description: kotlin.String? = null,
 
+    @Json(name = "pattern")
+    val pattern: kotlin.String? = null,
+
+    @Json(name = "brand")
+    val brand: kotlin.String? = null,
+
     @Json(name = "notes")
     val notes: kotlin.String? = null,
 
-    @Json(name = "condition")
-    val condition: kotlin.String? = null,
+    @Json(name = "title")
+    val title: kotlin.String? = null,
 
     @Json(name = "size")
     val propertySize: kotlin.String? = null,
+
+    @Json(name = "department")
+    val department: kotlin.String? = null,
 
     @Json(name = "material")
     val material: kotlin.String? = null,
 
     @Json(name = "style")
     val style: kotlin.String? = null,
-
-    @Json(name = "pattern")
-    val pattern: kotlin.String? = null,
-
-    @Json(name = "department")
-    val department: kotlin.String? = null,
 
     @Json(name = "gender")
     val gender: kotlin.String? = null,
@@ -125,14 +131,8 @@ data class ListMeTemplatesItem (
     @Json(name = "color")
     val color: kotlin.String? = null,
 
-    @Json(name = "tags")
-    val tags: kotlin.collections.List<kotlin.String>? = null,
-
     @Json(name = "weightOz")
     val weightOz: java.math.BigDecimal? = null,
-
-    @Json(name = "title")
-    val title: kotlin.String? = null,
 
     @Json(name = "descriptionVariants")
     val descriptionVariants: kotlin.collections.List<kotlin.String>? = null,

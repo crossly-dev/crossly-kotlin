@@ -1724,7 +1724,7 @@ Name | Type | Description  | Notes
  **q** | **kotlin.String**|  | [optional]
  **platform** | **kotlin.String**|  | [optional]
  **status** | **kotlin.String**|  | [optional] [enum: paused, running, other, ended]
- **sort** | **kotlin.String**|  | [optional] [enum: name, sales, listings, platform]
+ **sort** | **kotlin.String**|  | [optional] [enum: platform, name, sales, listings]
  **days** | **java.math.BigDecimal**| Attribution window for sales while promoted, in days. | [optional]
  **refresh** | **kotlin.String**|  | [optional] [enum: 0, 1, true, false]
  **page** | **java.math.BigDecimal**|  | [optional]

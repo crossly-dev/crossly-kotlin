@@ -43,18 +43,18 @@ data class ColourPattern (
     /**
      * 
      *
-     * Values: YELLOW,BLUE,GREEN,PINK,PURPLE,CHARCOAL,RED,ORANGE,TEAL,CREAM
+     * Values: CHARCOAL,RED,ORANGE,YELLOW,GREEN,TEAL,BLUE,PURPLE,PINK,CREAM
      */
     enum class Colour(val value: kotlin.String) {
-        @Json(name = "yellow") YELLOW("yellow"),
-        @Json(name = "blue") BLUE("blue"),
-        @Json(name = "green") GREEN("green"),
-        @Json(name = "pink") PINK("pink"),
-        @Json(name = "purple") PURPLE("purple"),
         @Json(name = "charcoal") CHARCOAL("charcoal"),
         @Json(name = "red") RED("red"),
         @Json(name = "orange") ORANGE("orange"),
+        @Json(name = "yellow") YELLOW("yellow"),
+        @Json(name = "green") GREEN("green"),
         @Json(name = "teal") TEAL("teal"),
+        @Json(name = "blue") BLUE("blue"),
+        @Json(name = "purple") PURPLE("purple"),
+        @Json(name = "pink") PINK("pink"),
         @Json(name = "cream") CREAM("cream");
     }
     /**

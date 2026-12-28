@@ -67,11 +67,11 @@ data class GetWorldGameMineAssetsUsedResponseDataItems (
     /**
      * 
      *
-     * Values: FILE,IMAGE,TOOLBOX,SCRIPT,SOUND,MESH
+     * Values: IMAGE,FILE,TOOLBOX,SCRIPT,SOUND,MESH
      */
     enum class Kind(val value: kotlin.String) {
-        @Json(name = "file") FILE("file"),
         @Json(name = "image") IMAGE("image"),
+        @Json(name = "file") FILE("file"),
         @Json(name = "toolbox") TOOLBOX("toolbox"),
         @Json(name = "script") SCRIPT("script"),
         @Json(name = "sound") SOUND("sound"),

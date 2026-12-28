@@ -53,13 +53,13 @@ data class UpdateShowroom2ResponseResults (
     /**
      * 
      *
-     * Values: SORT,FILL,MOVE,REMOVE,PLACE,CLEAR,ADD_FIXTURE,UPDATE_FIXTURE,REMOVE_FIXTURE,SET_ROOM,SET_SETTINGS
+     * Values: MOVE,REMOVE,SORT,FILL,PLACE,CLEAR,ADD_FIXTURE,UPDATE_FIXTURE,REMOVE_FIXTURE,SET_ROOM,SET_SETTINGS
      */
     enum class Op(val value: kotlin.String) {
-        @Json(name = "sort") SORT("sort"),
-        @Json(name = "fill") FILL("fill"),
         @Json(name = "move") MOVE("move"),
         @Json(name = "remove") REMOVE("remove"),
+        @Json(name = "sort") SORT("sort"),
+        @Json(name = "fill") FILL("fill"),
         @Json(name = "place") PLACE("place"),
         @Json(name = "clear") CLEAR("clear"),
         @Json(name = "add_fixture") ADD_FIXTURE("add_fixture"),

@@ -123,9 +123,10 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
 
     /**
     * List sales (each unique sale event).
-    * 
+    * Each sale carries &#x60;clientReferenceId&#x60;: YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings (null when you gave none; another app’s id is never shown). Filter with ?clientReferenceId&#x3D;.
     * @param page  (optional, default to 1)
     * @param limit  (optional, default to 25)
+    * @param clientReferenceId Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). (optional)
     * @return ListSalesResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -135,8 +136,8 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listSales(page: kotlin.Int? = null, limit: kotlin.Int? = null) : ListSalesResponse {
-        val localVarResponse = listSalesWithHttpInfo(page = page, limit = limit)
+    fun listSales(page: kotlin.Int? = null, limit: kotlin.Int? = null, clientReferenceId: kotlin.String? = null) : ListSalesResponse {
+        val localVarResponse = listSalesWithHttpInfo(page = page, limit = limit, clientReferenceId = clientReferenceId)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListSalesResponse
@@ -155,17 +156,18 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
 
     /**
     * List sales (each unique sale event).
-    * 
+    * Each sale carries &#x60;clientReferenceId&#x60;: YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings (null when you gave none; another app’s id is never shown). Filter with ?clientReferenceId&#x3D;.
     * @param page  (optional, default to 1)
     * @param limit  (optional, default to 25)
+    * @param clientReferenceId Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). (optional)
     * @return ApiResponse<ListSalesResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listSalesWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null) : ApiResponse<ListSalesResponse?> {
-        val localVariableConfig = listSalesRequestConfig(page = page, limit = limit)
+    fun listSalesWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null, clientReferenceId: kotlin.String? = null) : ApiResponse<ListSalesResponse?> {
+        val localVariableConfig = listSalesRequestConfig(page = page, limit = limit, clientReferenceId = clientReferenceId)
 
         return request<Unit, ListSalesResponse>(
             localVariableConfig
@@ -177,9 +179,10 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     *
     * @param page  (optional, default to 1)
     * @param limit  (optional, default to 25)
+    * @param clientReferenceId Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). (optional)
     * @return RequestConfig
     */
-    fun listSalesRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null) : RequestConfig<Unit> {
+    fun listSalesRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null, clientReferenceId: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -188,6 +191,9 @@ class SalesApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
                 }
                 if (limit != null) {
                     put("limit", listOf(limit.toString()))
+                }
+                if (clientReferenceId != null) {
+                    put("clientReferenceId", listOf(clientReferenceId.toString()))
                 }
             }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()

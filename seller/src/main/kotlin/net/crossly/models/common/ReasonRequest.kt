@@ -32,7 +32,7 @@ import com.squareup.moshi.Json
 data class ReasonRequest (
 
     @Json(name = "reason")
-    val reason: kotlin.String
+    val reason: kotlin.String? = null
 
 )
 

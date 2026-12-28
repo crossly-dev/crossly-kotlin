@@ -57,12 +57,12 @@ data class UpdateBulkBatchRequest (
     /**
      * 
      *
-     * Values: MAGIC,MARKET,AUTO
+     * Values: MAGIC,AUTO,MARKET
      */
     enum class IdentifyRoute(val value: kotlin.String) {
         @Json(name = "magic") MAGIC("magic"),
-        @Json(name = "market") MARKET("market"),
-        @Json(name = "auto") AUTO("auto");
+        @Json(name = "auto") AUTO("auto"),
+        @Json(name = "market") MARKET("market");
     }
     /**
      * 'identify' = capture is done. Going back to 'capture' adds more items.

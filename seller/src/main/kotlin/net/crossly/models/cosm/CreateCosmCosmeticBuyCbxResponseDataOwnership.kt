@@ -28,16 +28,16 @@ import com.squareup.moshi.Json
  *
  * @param id 
  * @param acquiredAt 
+ * @param cosmeticId 
  * @param merchantId 
  * @param subjectId 
- * @param cosmeticId 
  * @param acquiredVia 
  * @param bound 
- * @param paymentRef 
  * @param retiredAt 
  * @param paidCents 
  * @param ledgerId 
  * @param editionNumber 
+ * @param paymentRef 
  * @param retiredReason 
  * @param requestRef 
  */
@@ -50,23 +50,20 @@ data class CreateCosmCosmeticBuyCbxResponseDataOwnership (
     @Json(name = "acquiredAt")
     val acquiredAt: java.time.OffsetDateTime,
 
+    @Json(name = "cosmeticId")
+    val cosmeticId: kotlin.String,
+
     @Json(name = "merchantId")
     val merchantId: kotlin.String,
 
     @Json(name = "subjectId")
     val subjectId: kotlin.String,
 
-    @Json(name = "cosmeticId")
-    val cosmeticId: kotlin.String,
-
     @Json(name = "acquiredVia")
     val acquiredVia: kotlin.String,
 
     @Json(name = "bound")
     val bound: kotlin.Boolean,
-
-    @Json(name = "paymentRef")
-    val paymentRef: kotlin.String? = null,
 
     @Json(name = "retiredAt")
     val retiredAt: java.time.OffsetDateTime? = null,
@@ -79,6 +76,9 @@ data class CreateCosmCosmeticBuyCbxResponseDataOwnership (
 
     @Json(name = "editionNumber")
     val editionNumber: java.math.BigDecimal? = null,
+
+    @Json(name = "paymentRef")
+    val paymentRef: kotlin.String? = null,
 
     @Json(name = "retiredReason")
     val retiredReason: kotlin.String? = null,

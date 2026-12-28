@@ -28,9 +28,9 @@ import com.squareup.moshi.Json
  * 
  *
  * @param createdAt 
+ * @param status 
  * @param id 
  * @param userId 
- * @param status 
  * @param bookKey 
  * @param quotedCents 
  * @param key 
@@ -45,14 +45,14 @@ data class ListVaultMarketInstantExitHistoryItem (
     @Json(name = "createdAt")
     val createdAt: kotlin.String,
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "bookKey")
     val bookKey: kotlin.String,

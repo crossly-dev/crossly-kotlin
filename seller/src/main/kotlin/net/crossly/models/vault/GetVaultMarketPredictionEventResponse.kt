@@ -86,11 +86,11 @@ data class GetVaultMarketPredictionEventResponse (
     /**
      * 
      *
-     * Values: CENTS,POINTS
+     * Values: POINTS,CENTS
      */
     enum class Unit(val value: kotlin.String) {
-        @Json(name = "cents") CENTS("cents"),
-        @Json(name = "points") POINTS("points");
+        @Json(name = "points") POINTS("points"),
+        @Json(name = "cents") CENTS("cents");
     }
     /**
      * 

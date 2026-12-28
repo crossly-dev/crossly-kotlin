@@ -83,11 +83,11 @@ data class ListShowroomsItem (
     /**
      * 
      *
-     * Values: PRIVATE,UNLISTED,PUBLIC
+     * Values: UNLISTED,PRIVATE,PUBLIC
      */
     enum class Visibility(val value: kotlin.String) {
-        @Json(name = "private") PRIVATE("private"),
         @Json(name = "unlisted") UNLISTED("unlisted"),
+        @Json(name = "private") PRIVATE("private"),
         @Json(name = "public") PUBLIC("public");
     }
 }

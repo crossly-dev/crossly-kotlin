@@ -36,6 +36,7 @@ import net.crossly.buyer.models.common.BuyerWholesaleOrderSheetResponse
 import net.crossly.buyer.models.common.BuyerWholesaleQuoteResponse
 import net.crossly.buyer.models.activity.CreateBuyerActivityRequest
 import net.crossly.buyer.models.activity.CreateBuyerActivityResponse
+import net.crossly.buyer.models.common.CreateBuyerAppointmentCancelRequest
 import net.crossly.buyer.models.auction.CreateBuyerAuctionBidRequest
 import net.crossly.buyer.models.auction.CreateBuyerAuctionBidResponse
 import net.crossly.buyer.models.auction.CreateBuyerAuctionPayResponse
@@ -132,6 +133,7 @@ import net.crossly.buyer.models.common.DeleteBuyerTryOnResponse
 import net.crossly.buyer.models.wholesale.DeleteBuyerWholesaleOrderSheetResponse
 import net.crossly.buyer.models.wishlist.DeleteBuyerWishlistItemResponse
 import net.crossly.buyer.models.common.Error
+import net.crossly.buyer.models.common.GetBuyerAppointmentResponse
 import net.crossly.buyer.models.auction.GetBuyerAuctionMeResponse
 import net.crossly.buyer.models.common.GetBuyerBadgeResponse
 import net.crossly.buyer.models.breaks.GetBuyerBreakResponse
@@ -387,6 +389,80 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/buyer/activity",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Cancel one of your upcoming appointments.
+    * 
+    * @param id  
+    * @param createBuyerAppointmentCancelRequest  (optional)
+    * @return BuyerResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createBuyerAppointmentCancel(id: kotlin.String, createBuyerAppointmentCancelRequest: CreateBuyerAppointmentCancelRequest? = null) : BuyerResponse {
+        val localVarResponse = createBuyerAppointmentCancelWithHttpInfo(id = id, createBuyerAppointmentCancelRequest = createBuyerAppointmentCancelRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Cancel one of your upcoming appointments.
+    * 
+    * @param id  
+    * @param createBuyerAppointmentCancelRequest  (optional)
+    * @return ApiResponse<BuyerResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createBuyerAppointmentCancelWithHttpInfo(id: kotlin.String, createBuyerAppointmentCancelRequest: CreateBuyerAppointmentCancelRequest? = null) : ApiResponse<BuyerResponse?> {
+        val localVariableConfig = createBuyerAppointmentCancelRequestConfig(id = id, createBuyerAppointmentCancelRequest = createBuyerAppointmentCancelRequest)
+
+        return request<CreateBuyerAppointmentCancelRequest, BuyerResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createBuyerAppointmentCancel
+    *
+    * @param id  
+    * @param createBuyerAppointmentCancelRequest  (optional)
+    * @return RequestConfig
+    */
+    fun createBuyerAppointmentCancelRequestConfig(id: kotlin.String, createBuyerAppointmentCancelRequest: CreateBuyerAppointmentCancelRequest? = null) : RequestConfig<CreateBuyerAppointmentCancelRequest> {
+        val localVariableBody = createBuyerAppointmentCancelRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/buyer/appointments/{id}/cancel".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -2248,7 +2324,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * RSVP to an event: going (counts against its capacity) or interested.
+    * RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
     * 
     * @param slug  
     * @param createBuyerEventRsvpRequest  (optional)
@@ -2280,7 +2356,7 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * RSVP to an event: going (counts against its capacity) or interested.
+    * RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
     * 
     * @param slug  
     * @param createBuyerEventRsvpRequest  (optional)
@@ -8009,9 +8085,10 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * Take back your RSVP.
+    * Take back your RSVP: for one date (?occurrence&#x3D;), or every date still ahead.
     * 
     * @param slug  
+    * @param occurrence  (optional)
     * @return BuyerResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8021,8 +8098,8 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun deleteBuyerEventRsvp(slug: kotlin.String) : BuyerResponse {
-        val localVarResponse = deleteBuyerEventRsvpWithHttpInfo(slug = slug)
+    fun deleteBuyerEventRsvp(slug: kotlin.String, occurrence: kotlin.String? = null) : BuyerResponse {
+        val localVarResponse = deleteBuyerEventRsvpWithHttpInfo(slug = slug, occurrence = occurrence)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as BuyerResponse
@@ -8040,17 +8117,18 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     }
 
     /**
-    * Take back your RSVP.
+    * Take back your RSVP: for one date (?occurrence&#x3D;), or every date still ahead.
     * 
     * @param slug  
+    * @param occurrence  (optional)
     * @return ApiResponse<BuyerResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun deleteBuyerEventRsvpWithHttpInfo(slug: kotlin.String) : ApiResponse<BuyerResponse?> {
-        val localVariableConfig = deleteBuyerEventRsvpRequestConfig(slug = slug)
+    fun deleteBuyerEventRsvpWithHttpInfo(slug: kotlin.String, occurrence: kotlin.String? = null) : ApiResponse<BuyerResponse?> {
+        val localVariableConfig = deleteBuyerEventRsvpRequestConfig(slug = slug, occurrence = occurrence)
 
         return request<Unit, BuyerResponse>(
             localVariableConfig
@@ -8061,11 +8139,17 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
     * To obtain the request config of the operation deleteBuyerEventRsvp
     *
     * @param slug  
+    * @param occurrence  (optional)
     * @return RequestConfig
     */
-    fun deleteBuyerEventRsvpRequestConfig(slug: kotlin.String) : RequestConfig<Unit> {
+    fun deleteBuyerEventRsvpRequestConfig(slug: kotlin.String, occurrence: kotlin.String? = null) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (occurrence != null) {
+                    put("occurrence", listOf(occurrence.toString()))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -9266,6 +9350,73 @@ class BuyerApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
         return RequestConfig(
             method = RequestMethod.DELETE,
             path = "/v1/buyer/wishlists/{id}/members/{userId}".replace("{"+"id"+"}", "$id").replace("{"+"userId"+"}", "$userId"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Your appointments with stores: upcoming (soonest first) and past (latest first).
+    * 
+    * @return GetBuyerAppointmentResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getBuyerAppointment() : GetBuyerAppointmentResponse {
+        val localVarResponse = getBuyerAppointmentWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetBuyerAppointmentResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Your appointments with stores: upcoming (soonest first) and past (latest first).
+    * 
+    * @return ApiResponse<GetBuyerAppointmentResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getBuyerAppointmentWithHttpInfo() : ApiResponse<GetBuyerAppointmentResponse?> {
+        val localVariableConfig = getBuyerAppointmentRequestConfig()
+
+        return request<Unit, GetBuyerAppointmentResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getBuyerAppointment
+    *
+    * @return RequestConfig
+    */
+    fun getBuyerAppointmentRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/buyer/appointments",
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

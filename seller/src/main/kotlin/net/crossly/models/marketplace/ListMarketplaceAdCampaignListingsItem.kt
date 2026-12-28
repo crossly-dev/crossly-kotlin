@@ -77,15 +77,15 @@ data class ListMarketplaceAdCampaignListingsItem (
     /**
      * 
      *
-     * Values: LIVE,PAUSED,PENDING,FAILED,ENDED,REJECTED,REMOVED
+     * Values: LIVE,PAUSED,PENDING,FAILED,REJECTED,ENDED,REMOVED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "live") LIVE("live"),
         @Json(name = "paused") PAUSED("paused"),
         @Json(name = "pending") PENDING("pending"),
         @Json(name = "failed") FAILED("failed"),
-        @Json(name = "ended") ENDED("ended"),
         @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "ended") ENDED("ended"),
         @Json(name = "removed") REMOVED("removed");
     }
 }

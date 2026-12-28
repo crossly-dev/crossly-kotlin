@@ -107,17 +107,17 @@ data class DetectedEventEventResponseDataEvent (
     /**
      * 
      *
-     * Values: CONFIRMED,DISMISSED,FAILED,ACTED,HELD,ASKED,IGNORED,UNDONE
+     * Values: FAILED,ACTED,HELD,ASKED,CONFIRMED,IGNORED,UNDONE,DISMISSED
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "confirmed") CONFIRMED("confirmed"),
-        @Json(name = "dismissed") DISMISSED("dismissed"),
         @Json(name = "failed") FAILED("failed"),
         @Json(name = "acted") ACTED("acted"),
         @Json(name = "held") HELD("held"),
         @Json(name = "asked") ASKED("asked"),
+        @Json(name = "confirmed") CONFIRMED("confirmed"),
         @Json(name = "ignored") IGNORED("ignored"),
-        @Json(name = "undone") UNDONE("undone");
+        @Json(name = "undone") UNDONE("undone"),
+        @Json(name = "dismissed") DISMISSED("dismissed");
     }
 }
 

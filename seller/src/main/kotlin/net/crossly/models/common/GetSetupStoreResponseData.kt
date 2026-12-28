@@ -32,6 +32,7 @@ import com.squareup.moshi.Json
  * @param requiredTotal 
  * @param complete Every required step is done or dismissed: the block is not drawn.
  * @param storefrontId The store the checklist describes; null for an account with no store yet.
+ * @param hidden The seller hid the checklist for this store (it can be shown again). Absent from an older api = false.
  */
 
 data class GetSetupStoreResponseData (
@@ -52,7 +53,11 @@ data class GetSetupStoreResponseData (
 
     /* The store the checklist describes; null for an account with no store yet. */
     @Json(name = "storefrontId")
-    val storefrontId: kotlin.String? = null
+    val storefrontId: kotlin.String? = null,
+
+    /* The seller hid the checklist for this store (it can be shown again). Absent from an older api = false. */
+    @Json(name = "hidden")
+    val hidden: kotlin.Boolean? = null
 
 )
 

@@ -774,7 +774,7 @@ Name | Type | Description  | Notes
  **placeId** | **kotlin.String**|  |
  **since** | **java.math.BigDecimal**|  | [optional]
  **serverId** | **kotlin.String**|  | [optional]
- **level** | **kotlin.String**|  | [optional] [enum: info, error, warn]
+ **level** | **kotlin.String**|  | [optional] [enum: error, warn, info]
  **scope** | **kotlin.String**|  | [optional] [enum: all, test]
  **limit** | **java.math.BigDecimal**|  | [optional]
 

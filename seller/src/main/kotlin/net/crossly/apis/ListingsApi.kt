@@ -64,6 +64,8 @@ import net.crossly.models.listing.CreateListingImportByUrlRequest
 import net.crossly.models.listing.CreateListingImportByUrlResponse
 import net.crossly.models.listing.CreateListingIssueDismissRequest
 import net.crossly.models.listing.CreateListingIssueDismissResponse
+import net.crossly.models.listing.CreateListingIssueEbayVariationRequest
+import net.crossly.models.listing.CreateListingIssueEbayVariationResponse
 import net.crossly.models.listing.CreateListingIssueFixResponse
 import net.crossly.models.listing.CreateListingMagicFillRequest
 import net.crossly.models.listing.CreateListingMagicFillResponse
@@ -138,6 +140,7 @@ import net.crossly.models.listing.GetListingChangeSetResponse
 import net.crossly.models.listing.GetListingCsvColumnResponse
 import net.crossly.models.listing.GetListingDefaultResponse
 import net.crossly.models.listing.GetListingFacetResponse
+import net.crossly.models.listing.GetListingIssueEbayVariationResponse
 import net.crossly.models.listing.GetListingPhotoCleanupResponse
 import net.crossly.models.listing.GetListingReadinessResponse
 import net.crossly.models.listing.GetListingResponse
@@ -460,7 +463,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
 
     /**
     * Create a listing and fan out crosspost jobs across platforms.
-    * Listing fields go in &#x60;data&#x60;. Channel apps can also send &#x60;categoryId&#x60; (GET /v1/categories/search), &#x60;itemSpecifics&#x60; (validated against GET /v1/categories/:id/aspects; &#x60;warnings&#x60; lists soft problems), &#x60;condition&#x60;, &#x60;brand&#x60;, per-marketplace &#x60;overrides&#x60; and &#x60;policies&#x60; (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks.
+    * Listing fields go in &#x60;data&#x60;. Channel apps can also send &#x60;categoryId&#x60; (GET /v1/categories/search), &#x60;itemSpecifics&#x60; (validated against GET /v1/categories/:id/aspects; &#x60;warnings&#x60; lists soft problems), &#x60;condition&#x60;, &#x60;brand&#x60;, per-marketplace &#x60;overrides&#x60; and &#x60;policies&#x60; (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks. Omit &#x60;platforms&#x60; (or send []) to save a draft and dispatch nothing: the only create a &#x60;listings:draft&#x60; token may make (it also may not schedule or set status active; 403 insufficient_scope otherwise). &#x60;clientReferenceId&#x60; is your own id for the item: a repeat returns the listing already made, and it comes back on listings, orders, sales and webhooks.
     * @param createListingRequest  
     * @return CreateListingResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -491,7 +494,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
 
     /**
     * Create a listing and fan out crosspost jobs across platforms.
-    * Listing fields go in &#x60;data&#x60;. Channel apps can also send &#x60;categoryId&#x60; (GET /v1/categories/search), &#x60;itemSpecifics&#x60; (validated against GET /v1/categories/:id/aspects; &#x60;warnings&#x60; lists soft problems), &#x60;condition&#x60;, &#x60;brand&#x60;, per-marketplace &#x60;overrides&#x60; and &#x60;policies&#x60; (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks.
+    * Listing fields go in &#x60;data&#x60;. Channel apps can also send &#x60;categoryId&#x60; (GET /v1/categories/search), &#x60;itemSpecifics&#x60; (validated against GET /v1/categories/:id/aspects; &#x60;warnings&#x60; lists soft problems), &#x60;condition&#x60;, &#x60;brand&#x60;, per-marketplace &#x60;overrides&#x60; and &#x60;policies&#x60; (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks. Omit &#x60;platforms&#x60; (or send []) to save a draft and dispatch nothing: the only create a &#x60;listings:draft&#x60; token may make (it also may not schedule or set status active; 403 insufficient_scope otherwise). &#x60;clientReferenceId&#x60; is your own id for the item: a repeat returns the listing already made, and it comes back on listings, orders, sales and webhooks.
     * @param createListingRequest  
     * @return ApiResponse<CreateListingResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -531,7 +534,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
 
     /**
     * Create up to 50 listings in one call, with a result per item.
-    * Each item is a POST /v1/listings body plus a required &#x60;clientReferenceId&#x60; (your id for it). Items run in order and independently: &#x60;data[i].status&#x60; is &#x60;created&#x60;, &#x60;existing&#x60; (that reference was already used — the listing is returned, nothing is created) or &#x60;error&#x60; with the code the single route would give. &#x60;error&#x60; means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is &#x60;created&#x60;, with that platform in &#x60;skipped&#x60; (reason, code, details). &#x60;meta&#x60; counts each. Retrying a batch only creates what is missing.
+    * Each item is a POST /v1/listings body plus a required &#x60;clientReferenceId&#x60; (your id for it). Items run in order and independently: &#x60;data[i].status&#x60; is &#x60;created&#x60;, &#x60;existing&#x60; (that reference was already used — the listing is returned, nothing is created) or &#x60;error&#x60; with the code the single route would give. &#x60;error&#x60; means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is &#x60;created&#x60;, with that platform in &#x60;skipped&#x60; (reason, code, details). &#x60;meta&#x60; counts each. Retrying a batch only creates what is missing. With a &#x60;listings:draft&#x60; token every item must have no &#x60;platforms&#x60; (a draft); an item that would publish is that item’s 403 insufficient_scope.
     * @param createListingBulkRequest  
     * @return CreateListingBulkResponse
     * @throws IllegalStateException If the request is not correctly configured
@@ -562,7 +565,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
 
     /**
     * Create up to 50 listings in one call, with a result per item.
-    * Each item is a POST /v1/listings body plus a required &#x60;clientReferenceId&#x60; (your id for it). Items run in order and independently: &#x60;data[i].status&#x60; is &#x60;created&#x60;, &#x60;existing&#x60; (that reference was already used — the listing is returned, nothing is created) or &#x60;error&#x60; with the code the single route would give. &#x60;error&#x60; means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is &#x60;created&#x60;, with that platform in &#x60;skipped&#x60; (reason, code, details). &#x60;meta&#x60; counts each. Retrying a batch only creates what is missing.
+    * Each item is a POST /v1/listings body plus a required &#x60;clientReferenceId&#x60; (your id for it). Items run in order and independently: &#x60;data[i].status&#x60; is &#x60;created&#x60;, &#x60;existing&#x60; (that reference was already used — the listing is returned, nothing is created) or &#x60;error&#x60; with the code the single route would give. &#x60;error&#x60; means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is &#x60;created&#x60;, with that platform in &#x60;skipped&#x60; (reason, code, details). &#x60;meta&#x60; counts each. Retrying a batch only creates what is missing. With a &#x60;listings:draft&#x60; token every item must have no &#x60;platforms&#x60; (a draft); an item that would publish is that item’s 403 insufficient_scope.
     * @param createListingBulkRequest  
     * @return ApiResponse<CreateListingBulkResponse?>
     * @throws IllegalStateException If the request is not correctly configured
@@ -2441,6 +2444,80 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/listings/issues/{key}/dismiss".replace("{"+"key"+"}", "$key"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Resolve an ebay_multi_variation issue: split into variations, or pick the one variation.
+    * &#x60;split&#x60;: the listing becomes a variation group with one option per eBay variation (the listing itself is the first option; prices and available quantities come from eBay), so each variation syncs on its own. &#x60;pick&#x60; with &#x60;sku&#x60;: the listing is that one eBay variation; its SKU is sent with every price/stock update. Returns { key, action, message, groupListingId?, sku? }. 409 when the issue has cleared or the listing is already split / picked; 400 when a split is refused (e.g. a variation without a SKU on eBay).
+    * @param key The issue key (from GET /api/v1/listings/issues). 
+    * @param createListingIssueEbayVariationRequest  
+    * @return CreateListingIssueEbayVariationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createListingIssueEbayVariation(key: kotlin.String, createListingIssueEbayVariationRequest: CreateListingIssueEbayVariationRequest) : CreateListingIssueEbayVariationResponse {
+        val localVarResponse = createListingIssueEbayVariationWithHttpInfo(key = key, createListingIssueEbayVariationRequest = createListingIssueEbayVariationRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateListingIssueEbayVariationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Resolve an ebay_multi_variation issue: split into variations, or pick the one variation.
+    * &#x60;split&#x60;: the listing becomes a variation group with one option per eBay variation (the listing itself is the first option; prices and available quantities come from eBay), so each variation syncs on its own. &#x60;pick&#x60; with &#x60;sku&#x60;: the listing is that one eBay variation; its SKU is sent with every price/stock update. Returns { key, action, message, groupListingId?, sku? }. 409 when the issue has cleared or the listing is already split / picked; 400 when a split is refused (e.g. a variation without a SKU on eBay).
+    * @param key The issue key (from GET /api/v1/listings/issues). 
+    * @param createListingIssueEbayVariationRequest  
+    * @return ApiResponse<CreateListingIssueEbayVariationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createListingIssueEbayVariationWithHttpInfo(key: kotlin.String, createListingIssueEbayVariationRequest: CreateListingIssueEbayVariationRequest) : ApiResponse<CreateListingIssueEbayVariationResponse?> {
+        val localVariableConfig = createListingIssueEbayVariationRequestConfig(key = key, createListingIssueEbayVariationRequest = createListingIssueEbayVariationRequest)
+
+        return request<CreateListingIssueEbayVariationRequest, CreateListingIssueEbayVariationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createListingIssueEbayVariation
+    *
+    * @param key The issue key (from GET /api/v1/listings/issues). 
+    * @param createListingIssueEbayVariationRequest  
+    * @return RequestConfig
+    */
+    fun createListingIssueEbayVariationRequestConfig(key: kotlin.String, createListingIssueEbayVariationRequest: CreateListingIssueEbayVariationRequest) : RequestConfig<CreateListingIssueEbayVariationRequest> {
+        val localVariableBody = createListingIssueEbayVariationRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/listings/issues/{key}/ebay-variations".replace("{"+"key"+"}", "$key"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -6911,6 +6988,76 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     }
 
     /**
+    * An ebay_multi_variation issue&#39;s eBay variations, read live from eBay.
+    * For an &#x60;ebay_multi_variation&#x60; issue (an eBay listing with variations that Crossly holds as one listing, so eBay refuses its price and stock updates). Returns { data: { key, itemId, title, url, axes, variations: [{ sku, specifics, label, price, currency, available, pictureUrl }], splitBlockedReason } }. Resolve it with POST /api/v1/listings/issues/:key/ebay-variations.
+    * @param key The issue key (from GET /api/v1/listings/issues). 
+    * @return GetListingIssueEbayVariationResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun getListingIssueEbayVariation(key: kotlin.String) : GetListingIssueEbayVariationResponse {
+        val localVarResponse = getListingIssueEbayVariationWithHttpInfo(key = key)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as GetListingIssueEbayVariationResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * An ebay_multi_variation issue&#39;s eBay variations, read live from eBay.
+    * For an &#x60;ebay_multi_variation&#x60; issue (an eBay listing with variations that Crossly holds as one listing, so eBay refuses its price and stock updates). Returns { data: { key, itemId, title, url, axes, variations: [{ sku, specifics, label, price, currency, available, pictureUrl }], splitBlockedReason } }. Resolve it with POST /api/v1/listings/issues/:key/ebay-variations.
+    * @param key The issue key (from GET /api/v1/listings/issues). 
+    * @return ApiResponse<GetListingIssueEbayVariationResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun getListingIssueEbayVariationWithHttpInfo(key: kotlin.String) : ApiResponse<GetListingIssueEbayVariationResponse?> {
+        val localVariableConfig = getListingIssueEbayVariationRequestConfig(key = key)
+
+        return request<Unit, GetListingIssueEbayVariationResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation getListingIssueEbayVariation
+    *
+    * @param key The issue key (from GET /api/v1/listings/issues). 
+    * @return RequestConfig
+    */
+    fun getListingIssueEbayVariationRequestConfig(key: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/listings/issues/{key}/ebay-variations".replace("{"+"key"+"}", "$key"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
     * A photo cleanup&#39;s progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
     * 
     * @param jobId  
@@ -8638,7 +8785,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Soonest first. Each entry: &#x60;kind&#x60;, &#x60;source&#x60; (the exact feature, e.g. brand_drop or auction), &#x60;title&#x60;, &#x60;startsAt&#x60; / &#x60;endsAt&#x60; (ISO 8601; an all-day entry runs 00:00Z to 00:00Z the day after its last), &#x60;href&#x60; (the dashboard page that manages it) and &#x60;conflict&#x60; with &#x60;conflicts[]&#x60; ({ id, reason }) when it clashes with another entry: a drop during a live show, a timed sale while you are on vacation. Default window: a week back to 60 days ahead; at most 186 days. &#x60;meta.partial&#x60; is true when a source could not be read.
     * @param from Start: YYYY-MM-DD or an ISO 8601 date-time. (optional)
     * @param to End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. (optional)
-    * @param kinds Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. (optional)
+    * @param kinds Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end, appointment. Default: every kind. (optional)
     * @return ListCalendarResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8671,7 +8818,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * Soonest first. Each entry: &#x60;kind&#x60;, &#x60;source&#x60; (the exact feature, e.g. brand_drop or auction), &#x60;title&#x60;, &#x60;startsAt&#x60; / &#x60;endsAt&#x60; (ISO 8601; an all-day entry runs 00:00Z to 00:00Z the day after its last), &#x60;href&#x60; (the dashboard page that manages it) and &#x60;conflict&#x60; with &#x60;conflicts[]&#x60; ({ id, reason }) when it clashes with another entry: a drop during a live show, a timed sale while you are on vacation. Default window: a week back to 60 days ahead; at most 186 days. &#x60;meta.partial&#x60; is true when a source could not be read.
     * @param from Start: YYYY-MM-DD or an ISO 8601 date-time. (optional)
     * @param to End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. (optional)
-    * @param kinds Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. (optional)
+    * @param kinds Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end, appointment. Default: every kind. (optional)
     * @return ApiResponse<ListCalendarResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -8691,7 +8838,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     *
     * @param from Start: YYYY-MM-DD or an ISO 8601 date-time. (optional)
     * @param to End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. (optional)
-    * @param kinds Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. (optional)
+    * @param kinds Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end, appointment. Default: every kind. (optional)
     * @return RequestConfig
     */
     fun listCalendarRequestConfig(from: kotlin.String? = null, to: kotlin.String? = null, kinds: kotlin.String? = null) : RequestConfig<Unit> {
@@ -8934,9 +9081,9 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
          @Json(name = "api") API("api"),
          @Json(name = "workflow") WORKFLOW("workflow"),
          @Json(name = "mcp") MCP("mcp"),
-         @Json(name = "grid") GRID("grid"),
          @Json(name = "editor") EDITOR("editor"),
          @Json(name = "bulk_edit") BULK_EDIT("bulk_edit"),
+         @Json(name = "grid") GRID("grid"),
          @Json(name = "ai_improve") AI_IMPROVE("ai_improve"),
          @Json(name = "repricer") REPRICER("repricer"),
          @Json(name = "restore") RESTORE("restore"),
@@ -9291,12 +9438,14 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
          @Json(name = "publish_failed") PUBLISH_FAILED("publish_failed"),
          @Json(name = "stale_sync") STALE_SYNC("stale_sync"),
          @Json(name = "unlinked_live") UNLINKED_LIVE("unlinked_live"),
+         @Json(name = "platform_hidden") PLATFORM_HIDDEN("platform_hidden"),
+         @Json(name = "ebay_multi_variation") EBAY_MULTI_VARIATION("ebay_multi_variation"),
          ;
      }
 
     /**
     * List listing issues: what needs attention across the inventory, each with a one-click fix.
-    * Open (not dismissed) issues, most severe first. Each: &#x60;key&#x60;, &#x60;type&#x60; (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), &#x60;severity&#x60;, &#x60;listingId&#x60;, &#x60;listingTitle&#x60;, &#x60;platform&#x60;, &#x60;accountSlot&#x60;, &#x60;reason&#x60;, &#x60;fix&#x60; ({ verb, label }), and for qty_mismatch &#x60;listedQuantity&#x60; / &#x60;expectedQuantity&#x60;, for price_drift &#x60;listedPrice&#x60; / &#x60;suggestedPrice&#x60; / &#x60;currency&#x60;. &#x60;meta.counts&#x60; holds the open issues per type whatever &#x60;type&#x60; filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+    * Open (not dismissed) issues, most severe first. Each: &#x60;key&#x60;, &#x60;type&#x60; (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live, platform_hidden, ebay_multi_variation), &#x60;severity&#x60;, &#x60;listingId&#x60;, &#x60;listingTitle&#x60;, &#x60;platform&#x60;, &#x60;accountSlot&#x60;, &#x60;reason&#x60;, &#x60;fix&#x60; ({ verb, label }), and for qty_mismatch &#x60;listedQuantity&#x60; / &#x60;expectedQuantity&#x60;, for price_drift &#x60;listedPrice&#x60; / &#x60;suggestedPrice&#x60; / &#x60;currency&#x60;. &#x60;meta.counts&#x60; holds the open issues per type whatever &#x60;type&#x60; filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
     * @param type  (optional)
     * @param listingId Only this listing&#39;s issues. (optional)
     * @param page  (optional)
@@ -9330,7 +9479,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
 
     /**
     * List listing issues: what needs attention across the inventory, each with a one-click fix.
-    * Open (not dismissed) issues, most severe first. Each: &#x60;key&#x60;, &#x60;type&#x60; (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), &#x60;severity&#x60;, &#x60;listingId&#x60;, &#x60;listingTitle&#x60;, &#x60;platform&#x60;, &#x60;accountSlot&#x60;, &#x60;reason&#x60;, &#x60;fix&#x60; ({ verb, label }), and for qty_mismatch &#x60;listedQuantity&#x60; / &#x60;expectedQuantity&#x60;, for price_drift &#x60;listedPrice&#x60; / &#x60;suggestedPrice&#x60; / &#x60;currency&#x60;. &#x60;meta.counts&#x60; holds the open issues per type whatever &#x60;type&#x60; filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+    * Open (not dismissed) issues, most severe first. Each: &#x60;key&#x60;, &#x60;type&#x60; (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live, platform_hidden, ebay_multi_variation), &#x60;severity&#x60;, &#x60;listingId&#x60;, &#x60;listingTitle&#x60;, &#x60;platform&#x60;, &#x60;accountSlot&#x60;, &#x60;reason&#x60;, &#x60;fix&#x60; ({ verb, label }), and for qty_mismatch &#x60;listedQuantity&#x60; / &#x60;expectedQuantity&#x60;, for price_drift &#x60;listedPrice&#x60; / &#x60;suggestedPrice&#x60; / &#x60;currency&#x60;. &#x60;meta.counts&#x60; holds the open issues per type whatever &#x60;type&#x60; filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
     * @param type  (optional)
     * @param listingId Only this listing&#39;s issues. (optional)
     * @param page  (optional)
@@ -9982,11 +10131,12 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
 
     /**
     * List active platform listings.
-    * Each row carries &#x60;pricing&#x60;: &#x60;avgAsking&#x60; (average price across its active marketplace rows, per-platform overrides and price rules applied) and &#x60;avgSale&#x60; (average price per unit sold, refunds netted), each &#x60;{ amount, currency, count }&#x60; or null. Never averaged across currencies.
+    * Each row carries &#x60;pricing&#x60;: &#x60;avgAsking&#x60; (average price across its active marketplace rows, per-platform overrides and price rules applied) and &#x60;avgSale&#x60; (average price per unit sold, refunds netted), each &#x60;{ amount, currency, count }&#x60; or null. Never averaged across currencies. &#x60;clientReferenceId&#x60; is your own id for the listing (set on create or PATCH), null when you gave none; another app’s reference is never shown. &#x60;dashboardUrl&#x60; is the listing’s page in the seller dashboard (https://crossly.net/listings/&lt;id&gt;/edit): link a seller there.
     * @param page  (optional, default to 1)
     * @param limit  (optional, default to 25)
     * @param platform  (optional)
     * @param status  (optional)
+    * @param clientReferenceId Only the listing carrying this clientReferenceId of yours (exact match; reaches chain children). (optional)
     * @param sku Exact SKU match: look up the row a supplier product maps to. (optional)
     * @param updatedSince Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
     * @param kind Physical goods or Web3 assets (NFT listings). Omit for both. (optional)
@@ -10008,8 +10158,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun listListings(page: kotlin.Int? = null, limit: kotlin.Int? = null, platform: kotlin.String? = null, status: kotlin.String? = null, sku: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, kind: Kind_listListings? = null, tag: kotlin.collections.List<kotlin.String>? = null, stillLive: kotlin.Boolean? = null, assignee: kotlin.String? = null, sortBy: SortBy_listListings? = null, sortOrder: SortOrder_listListings? = null, listedDaysMin: kotlin.Int? = null, listedDaysMax: kotlin.Int? = null, noPriceChangeDays: kotlin.Int? = null, engagementMin: kotlin.Int? = null) : ListListingsResponse {
-        val localVarResponse = listListingsWithHttpInfo(page = page, limit = limit, platform = platform, status = status, sku = sku, updatedSince = updatedSince, kind = kind, tag = tag, stillLive = stillLive, assignee = assignee, sortBy = sortBy, sortOrder = sortOrder, listedDaysMin = listedDaysMin, listedDaysMax = listedDaysMax, noPriceChangeDays = noPriceChangeDays, engagementMin = engagementMin)
+    fun listListings(page: kotlin.Int? = null, limit: kotlin.Int? = null, platform: kotlin.String? = null, status: kotlin.String? = null, clientReferenceId: kotlin.String? = null, sku: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, kind: Kind_listListings? = null, tag: kotlin.collections.List<kotlin.String>? = null, stillLive: kotlin.Boolean? = null, assignee: kotlin.String? = null, sortBy: SortBy_listListings? = null, sortOrder: SortOrder_listListings? = null, listedDaysMin: kotlin.Int? = null, listedDaysMax: kotlin.Int? = null, noPriceChangeDays: kotlin.Int? = null, engagementMin: kotlin.Int? = null) : ListListingsResponse {
+        val localVarResponse = listListingsWithHttpInfo(page = page, limit = limit, platform = platform, status = status, clientReferenceId = clientReferenceId, sku = sku, updatedSince = updatedSince, kind = kind, tag = tag, stillLive = stillLive, assignee = assignee, sortBy = sortBy, sortOrder = sortOrder, listedDaysMin = listedDaysMin, listedDaysMax = listedDaysMax, noPriceChangeDays = noPriceChangeDays, engagementMin = engagementMin)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ListListingsResponse
@@ -10028,11 +10178,12 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
 
     /**
     * List active platform listings.
-    * Each row carries &#x60;pricing&#x60;: &#x60;avgAsking&#x60; (average price across its active marketplace rows, per-platform overrides and price rules applied) and &#x60;avgSale&#x60; (average price per unit sold, refunds netted), each &#x60;{ amount, currency, count }&#x60; or null. Never averaged across currencies.
+    * Each row carries &#x60;pricing&#x60;: &#x60;avgAsking&#x60; (average price across its active marketplace rows, per-platform overrides and price rules applied) and &#x60;avgSale&#x60; (average price per unit sold, refunds netted), each &#x60;{ amount, currency, count }&#x60; or null. Never averaged across currencies. &#x60;clientReferenceId&#x60; is your own id for the listing (set on create or PATCH), null when you gave none; another app’s reference is never shown. &#x60;dashboardUrl&#x60; is the listing’s page in the seller dashboard (https://crossly.net/listings/&lt;id&gt;/edit): link a seller there.
     * @param page  (optional, default to 1)
     * @param limit  (optional, default to 25)
     * @param platform  (optional)
     * @param status  (optional)
+    * @param clientReferenceId Only the listing carrying this clientReferenceId of yours (exact match; reaches chain children). (optional)
     * @param sku Exact SKU match: look up the row a supplier product maps to. (optional)
     * @param updatedSince Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
     * @param kind Physical goods or Web3 assets (NFT listings). Omit for both. (optional)
@@ -10051,8 +10202,8 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun listListingsWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null, platform: kotlin.String? = null, status: kotlin.String? = null, sku: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, kind: Kind_listListings? = null, tag: kotlin.collections.List<kotlin.String>? = null, stillLive: kotlin.Boolean? = null, assignee: kotlin.String? = null, sortBy: SortBy_listListings? = null, sortOrder: SortOrder_listListings? = null, listedDaysMin: kotlin.Int? = null, listedDaysMax: kotlin.Int? = null, noPriceChangeDays: kotlin.Int? = null, engagementMin: kotlin.Int? = null) : ApiResponse<ListListingsResponse?> {
-        val localVariableConfig = listListingsRequestConfig(page = page, limit = limit, platform = platform, status = status, sku = sku, updatedSince = updatedSince, kind = kind, tag = tag, stillLive = stillLive, assignee = assignee, sortBy = sortBy, sortOrder = sortOrder, listedDaysMin = listedDaysMin, listedDaysMax = listedDaysMax, noPriceChangeDays = noPriceChangeDays, engagementMin = engagementMin)
+    fun listListingsWithHttpInfo(page: kotlin.Int? = null, limit: kotlin.Int? = null, platform: kotlin.String? = null, status: kotlin.String? = null, clientReferenceId: kotlin.String? = null, sku: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, kind: Kind_listListings? = null, tag: kotlin.collections.List<kotlin.String>? = null, stillLive: kotlin.Boolean? = null, assignee: kotlin.String? = null, sortBy: SortBy_listListings? = null, sortOrder: SortOrder_listListings? = null, listedDaysMin: kotlin.Int? = null, listedDaysMax: kotlin.Int? = null, noPriceChangeDays: kotlin.Int? = null, engagementMin: kotlin.Int? = null) : ApiResponse<ListListingsResponse?> {
+        val localVariableConfig = listListingsRequestConfig(page = page, limit = limit, platform = platform, status = status, clientReferenceId = clientReferenceId, sku = sku, updatedSince = updatedSince, kind = kind, tag = tag, stillLive = stillLive, assignee = assignee, sortBy = sortBy, sortOrder = sortOrder, listedDaysMin = listedDaysMin, listedDaysMax = listedDaysMax, noPriceChangeDays = noPriceChangeDays, engagementMin = engagementMin)
 
         return request<Unit, ListListingsResponse>(
             localVariableConfig
@@ -10066,6 +10217,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param limit  (optional, default to 25)
     * @param platform  (optional)
     * @param status  (optional)
+    * @param clientReferenceId Only the listing carrying this clientReferenceId of yours (exact match; reaches chain children). (optional)
     * @param sku Exact SKU match: look up the row a supplier product maps to. (optional)
     * @param updatedSince Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. (optional)
     * @param kind Physical goods or Web3 assets (NFT listings). Omit for both. (optional)
@@ -10080,7 +10232,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
     * @param engagementMin At least this many likes + watchers across the listing&#39;s marketplaces. (optional)
     * @return RequestConfig
     */
-    fun listListingsRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null, platform: kotlin.String? = null, status: kotlin.String? = null, sku: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, kind: Kind_listListings? = null, tag: kotlin.collections.List<kotlin.String>? = null, stillLive: kotlin.Boolean? = null, assignee: kotlin.String? = null, sortBy: SortBy_listListings? = null, sortOrder: SortOrder_listListings? = null, listedDaysMin: kotlin.Int? = null, listedDaysMax: kotlin.Int? = null, noPriceChangeDays: kotlin.Int? = null, engagementMin: kotlin.Int? = null) : RequestConfig<Unit> {
+    fun listListingsRequestConfig(page: kotlin.Int? = null, limit: kotlin.Int? = null, platform: kotlin.String? = null, status: kotlin.String? = null, clientReferenceId: kotlin.String? = null, sku: kotlin.String? = null, updatedSince: java.time.OffsetDateTime? = null, kind: Kind_listListings? = null, tag: kotlin.collections.List<kotlin.String>? = null, stillLive: kotlin.Boolean? = null, assignee: kotlin.String? = null, sortBy: SortBy_listListings? = null, sortOrder: SortOrder_listListings? = null, listedDaysMin: kotlin.Int? = null, listedDaysMax: kotlin.Int? = null, noPriceChangeDays: kotlin.Int? = null, engagementMin: kotlin.Int? = null) : RequestConfig<Unit> {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
             .apply {
@@ -10095,6 +10247,9 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
                 }
                 if (status != null) {
                     put("status", listOf(status.toString()))
+                }
+                if (clientReferenceId != null) {
+                    put("clientReferenceId", listOf(clientReferenceId.toString()))
                 }
                 if (sku != null) {
                     put("sku", listOf(sku.toString()))
@@ -10999,7 +11154,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
 
     /**
     * Edit a listing and fan out update jobs to existing platform listings.
-    * The fields to change go in &#x60;changes&#x60; (a sparse object, e.g. &#x60;{ \&quot;changes\&quot;: { \&quot;price\&quot;: 24.99 } }&#x60;). &#x60;data&#x60; is accepted as an alias of &#x60;changes&#x60; (the name create and bulk create use); sending both is a 400. Omit &#x60;platforms&#x60; to push the edit everywhere the listing is live.
+    * The fields to change go in &#x60;changes&#x60; (a sparse object, e.g. &#x60;{ \&quot;changes\&quot;: { \&quot;price\&quot;: 24.99 } }&#x60;). &#x60;data&#x60; is accepted as an alias of &#x60;changes&#x60; (the name create and bulk create use); sending both is a 400. Omit &#x60;platforms&#x60; to push the edit everywhere the listing is live. &#x60;clientReferenceId&#x60; sets (null clears) your own id for the listing; a body with only it needs no &#x60;changes&#x60;. A &#x60;listings:draft&#x60; token may edit draft listings only (403 insufficient_scope otherwise), except a clientReferenceId-only body.
     * @param id  
     * @param updateListingRequest  
     * @return UpdateListingResponse
@@ -11031,7 +11186,7 @@ class ListingsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
 
     /**
     * Edit a listing and fan out update jobs to existing platform listings.
-    * The fields to change go in &#x60;changes&#x60; (a sparse object, e.g. &#x60;{ \&quot;changes\&quot;: { \&quot;price\&quot;: 24.99 } }&#x60;). &#x60;data&#x60; is accepted as an alias of &#x60;changes&#x60; (the name create and bulk create use); sending both is a 400. Omit &#x60;platforms&#x60; to push the edit everywhere the listing is live.
+    * The fields to change go in &#x60;changes&#x60; (a sparse object, e.g. &#x60;{ \&quot;changes\&quot;: { \&quot;price\&quot;: 24.99 } }&#x60;). &#x60;data&#x60; is accepted as an alias of &#x60;changes&#x60; (the name create and bulk create use); sending both is a 400. Omit &#x60;platforms&#x60; to push the edit everywhere the listing is live. &#x60;clientReferenceId&#x60; sets (null clears) your own id for the listing; a body with only it needs no &#x60;changes&#x60;. A &#x60;listings:draft&#x60; token may edit draft listings only (403 insufficient_scope otherwise), except a clientReferenceId-only body.
     * @param id  
     * @param updateListingRequest  
     * @return ApiResponse<UpdateListingResponse?>

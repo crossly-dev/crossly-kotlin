@@ -63,12 +63,12 @@ data class GetWorldExperiencePlaceStudioOutputResponseDataLines (
     /**
      * 
      *
-     * Values: INFO,ERROR,WARN
+     * Values: ERROR,WARN,INFO
      */
     enum class Level(val value: kotlin.String) {
-        @Json(name = "info") INFO("info"),
         @Json(name = "error") ERROR("error"),
-        @Json(name = "warn") WARN("warn");
+        @Json(name = "warn") WARN("warn"),
+        @Json(name = "info") INFO("info");
     }
 }
 

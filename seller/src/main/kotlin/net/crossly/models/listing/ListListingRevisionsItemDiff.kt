@@ -26,27 +26,33 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param brand 
+ * @param condition 
+ * @param tags 
  * @param description 
+ * @param brand 
  * @param category 
  * @param images 
- * @param sku 
- * @param quantity 
- * @param condition 
- * @param propertySize 
- * @param color 
- * @param tags 
  * @param title 
  * @param price 
+ * @param propertySize 
+ * @param sku 
+ * @param quantity 
+ * @param color 
  */
 
 data class ListListingRevisionsItemDiff (
 
-    @Json(name = "brand")
-    val brand: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
+    @Json(name = "condition")
+    val condition: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
+
+    @Json(name = "tags")
+    val tags: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
     @Json(name = "description")
     val description: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
+
+    @Json(name = "brand")
+    val brand: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
     @Json(name = "category")
     val category: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
@@ -54,29 +60,23 @@ data class ListListingRevisionsItemDiff (
     @Json(name = "images")
     val images: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
+    @Json(name = "title")
+    val title: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
+
+    @Json(name = "price")
+    val price: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
+
+    @Json(name = "size")
+    val propertySize: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
+
     @Json(name = "sku")
     val sku: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
     @Json(name = "quantity")
     val quantity: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
-    @Json(name = "condition")
-    val condition: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
-
-    @Json(name = "size")
-    val propertySize: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
-
     @Json(name = "color")
-    val color: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
-
-    @Json(name = "tags")
-    val tags: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
-
-    @Json(name = "title")
-    val title: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
-
-    @Json(name = "price")
-    val price: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null
+    val color: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null
 
 )
 

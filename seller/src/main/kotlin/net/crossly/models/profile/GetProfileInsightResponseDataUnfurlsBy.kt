@@ -43,16 +43,16 @@ data class GetProfileInsightResponseDataUnfurlsBy (
     /**
      * 
      *
-     * Values: FACEBOOK,OTHER,DISCORD,X,SLACK,IMESSAGE,TELEGRAM,WHATSAPP
+     * Values: OTHER,X,FACEBOOK,TELEGRAM,DISCORD,SLACK,IMESSAGE,WHATSAPP
      */
     enum class Family(val value: kotlin.String) {
-        @Json(name = "facebook") FACEBOOK("facebook"),
         @Json(name = "other") OTHER("other"),
-        @Json(name = "discord") DISCORD("discord"),
         @Json(name = "x") X("x"),
+        @Json(name = "facebook") FACEBOOK("facebook"),
+        @Json(name = "telegram") TELEGRAM("telegram"),
+        @Json(name = "discord") DISCORD("discord"),
         @Json(name = "slack") SLACK("slack"),
         @Json(name = "imessage") IMESSAGE("imessage"),
-        @Json(name = "telegram") TELEGRAM("telegram"),
         @Json(name = "whatsapp") WHATSAPP("whatsapp");
     }
 }

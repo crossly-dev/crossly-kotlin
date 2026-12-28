@@ -140,13 +140,13 @@ data class CreateVaultMarketAgentDraftCancelResponseDraft (
     /**
      * 
      *
-     * Values: EXPIRED,CANCELLED,DRAFTED,REJECTED,PLACING,PLACED
+     * Values: EXPIRED,CANCELLED,REJECTED,DRAFTED,PLACING,PLACED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "cancelled") CANCELLED("cancelled"),
-        @Json(name = "drafted") DRAFTED("drafted"),
         @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "drafted") DRAFTED("drafted"),
         @Json(name = "placing") PLACING("placing"),
         @Json(name = "placed") PLACED("placed");
     }

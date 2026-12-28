@@ -35,6 +35,7 @@ Method | HTTP request | Description
 [**createListingDuplicate**](ListingsApi.md#createListingDuplicate) | **POST** /v1/listings/{id}/duplicate | Copy a listing into 1-50 new drafts titled like the original (no \&quot;[COPY]\&quot; suffix; &#x60;duplicatedFromId&#x60; links back). Content, photos and overrides are copied; marketplace state, stats and sale state never are. Works on sold and archived listings too (list similar).
 [**createListingImportByUrl**](ListingsApi.md#createListingImportByUrl) | **POST** /v1/listings/{id}/import-by-url | Attach a real platform listing to this listing by pasting its live URL.
 [**createListingIssueDismiss**](ListingsApi.md#createListingIssueDismiss) | **POST** /v1/listings/issues/{key}/dismiss | Dismiss a listing issue for 7 or 30 days, or for good.
+[**createListingIssueEbayVariation**](ListingsApi.md#createListingIssueEbayVariation) | **POST** /v1/listings/issues/{key}/ebay-variations | Resolve an ebay_multi_variation issue: split into variations, or pick the one variation.
 [**createListingIssueFix**](ListingsApi.md#createListingIssueFix) | **POST** /v1/listings/issues/{key}/fix | Run a listing issue&#39;s one-click fix.
 [**createListingMagicFill**](ListingsApi.md#createListingMagicFill) | **POST** /v1/listings/{id}/magic-fill | Auto-fill empty fields on one platform tab from the master listing + AI/deterministic taxonomy resolution.
 [**createListingMarketplaceFit**](ListingsApi.md#createListingMarketplaceFit) | **POST** /v1/listings/marketplace-fit | Rank your marketplaces for an item: est. net after fees and price rules, days to sell, sell-through.
@@ -98,6 +99,7 @@ Method | HTTP request | Description
 [**getListingCsvColumn**](ListingsApi.md#getListingCsvColumn) | **GET** /v1/listings/csv/columns | The columns a listings CSV export can carry (master fields + each connected marketplace) and the saved presets.
 [**getListingDefault**](ListingsApi.md#getListingDefault) | **GET** /v1/listing-defaults | Get the store&#39;s listing defaults.
 [**getListingFacet**](ListingsApi.md#getListingFacet) | **GET** /v1/listings/facets | Distinct brands + categories across listings + inventory.
+[**getListingIssueEbayVariation**](ListingsApi.md#getListingIssueEbayVariation) | **GET** /v1/listings/issues/{key}/ebay-variations | An ebay_multi_variation issue&#39;s eBay variations, read live from eBay.
 [**getListingPhotoCleanup**](ListingsApi.md#getListingPhotoCleanup) | **GET** /v1/listings/photos/cleanup/{jobId} | A photo cleanup&#39;s progress and every photo it replaced (sourceUrl → url, with the variant id to revert).
 [**getListingProposal**](ListingsApi.md#getListingProposal) | **GET** /v1/listings/proposals/{id} | Get a proposal with its items.
 [**getListingReadiness**](ListingsApi.md#getListingReadiness) | **GET** /v1/listings/{id}/readiness | Check whether a listing has everything each marketplace requires before publishing.
@@ -320,7 +322,7 @@ Configure PersonalAccessToken:
 
 Create a listing and fan out crosspost jobs across platforms.
 
-Listing fields go in &#x60;data&#x60;. Channel apps can also send &#x60;categoryId&#x60; (GET /v1/categories/search), &#x60;itemSpecifics&#x60; (validated against GET /v1/categories/:id/aspects; &#x60;warnings&#x60; lists soft problems), &#x60;condition&#x60;, &#x60;brand&#x60;, per-marketplace &#x60;overrides&#x60; and &#x60;policies&#x60; (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks.
+Listing fields go in &#x60;data&#x60;. Channel apps can also send &#x60;categoryId&#x60; (GET /v1/categories/search), &#x60;itemSpecifics&#x60; (validated against GET /v1/categories/:id/aspects; &#x60;warnings&#x60; lists soft problems), &#x60;condition&#x60;, &#x60;brand&#x60;, per-marketplace &#x60;overrides&#x60; and &#x60;policies&#x60; (preset ids from GET /v1/policies), folded in the way the web form does: an override replaces the master value on that marketplace, anything derived only fills blanks. Omit &#x60;platforms&#x60; (or send []) to save a draft and dispatch nothing: the only create a &#x60;listings:draft&#x60; token may make (it also may not schedule or set status active; 403 insufficient_scope otherwise). &#x60;clientReferenceId&#x60; is your own id for the item: a repeat returns the listing already made, and it comes back on listings, orders, sales and webhooks.
 
 ### Example
 ```kotlin
@@ -369,7 +371,7 @@ Configure PersonalAccessToken:
 
 Create up to 50 listings in one call, with a result per item.
 
-Each item is a POST /v1/listings body plus a required &#x60;clientReferenceId&#x60; (your id for it). Items run in order and independently: &#x60;data[i].status&#x60; is &#x60;created&#x60;, &#x60;existing&#x60; (that reference was already used — the listing is returned, nothing is created) or &#x60;error&#x60; with the code the single route would give. &#x60;error&#x60; means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is &#x60;created&#x60;, with that platform in &#x60;skipped&#x60; (reason, code, details). &#x60;meta&#x60; counts each. Retrying a batch only creates what is missing.
+Each item is a POST /v1/listings body plus a required &#x60;clientReferenceId&#x60; (your id for it). Items run in order and independently: &#x60;data[i].status&#x60; is &#x60;created&#x60;, &#x60;existing&#x60; (that reference was already used — the listing is returned, nothing is created) or &#x60;error&#x60; with the code the single route would give. &#x60;error&#x60; means no listing exists for the item. A listing that was saved but could not be sent to a platform (e.g. no weight) is &#x60;created&#x60;, with that platform in &#x60;skipped&#x60; (reason, code, details). &#x60;meta&#x60; counts each. Retrying a batch only creates what is missing. With a &#x60;listings:draft&#x60; token every item must have no &#x60;platforms&#x60; (a draft); an item that would publish is that item’s 403 insufficient_scope.
 
 ### Example
 ```kotlin
@@ -1628,6 +1630,57 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateListingIssueDismissResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createListingIssueEbayVariation"></a>
+# **createListingIssueEbayVariation**
+> CreateListingIssueEbayVariationResponse createListingIssueEbayVariation(key, createListingIssueEbayVariationRequest)
+
+Resolve an ebay_multi_variation issue: split into variations, or pick the one variation.
+
+&#x60;split&#x60;: the listing becomes a variation group with one option per eBay variation (the listing itself is the first option; prices and available quantities come from eBay), so each variation syncs on its own. &#x60;pick&#x60; with &#x60;sku&#x60;: the listing is that one eBay variation; its SKU is sent with every price/stock update. Returns { key, action, message, groupListingId?, sku? }. 409 when the issue has cleared or the listing is already split / picked; 400 when a split is refused (e.g. a variation without a SKU on eBay).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = ListingsApi()
+val key : kotlin.String = key_example // kotlin.String | The issue key (from GET /api/v1/listings/issues).
+val createListingIssueEbayVariationRequest : CreateListingIssueEbayVariationRequest =  // CreateListingIssueEbayVariationRequest | 
+try {
+    val result : CreateListingIssueEbayVariationResponse = apiInstance.createListingIssueEbayVariation(key, createListingIssueEbayVariationRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling ListingsApi#createListingIssueEbayVariation")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling ListingsApi#createListingIssueEbayVariation")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key** | **kotlin.String**| The issue key (from GET /api/v1/listings/issues). |
+ **createListingIssueEbayVariationRequest** | **CreateListingIssueEbayVariationRequest**|  |
+
+### Return type
+
+**CreateListingIssueEbayVariationResponse**
 
 ### Authorization
 
@@ -4633,6 +4686,55 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getListingIssueEbayVariation"></a>
+# **getListingIssueEbayVariation**
+> GetListingIssueEbayVariationResponse getListingIssueEbayVariation(key)
+
+An ebay_multi_variation issue&#39;s eBay variations, read live from eBay.
+
+For an &#x60;ebay_multi_variation&#x60; issue (an eBay listing with variations that Crossly holds as one listing, so eBay refuses its price and stock updates). Returns { data: { key, itemId, title, url, axes, variations: [{ sku, specifics, label, price, currency, available, pictureUrl }], splitBlockedReason } }. Resolve it with POST /api/v1/listings/issues/:key/ebay-variations.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = ListingsApi()
+val key : kotlin.String = key_example // kotlin.String | The issue key (from GET /api/v1/listings/issues).
+try {
+    val result : GetListingIssueEbayVariationResponse = apiInstance.getListingIssueEbayVariation(key)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling ListingsApi#getListingIssueEbayVariation")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling ListingsApi#getListingIssueEbayVariation")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key** | **kotlin.String**| The issue key (from GET /api/v1/listings/issues). |
+
+### Return type
+
+**GetListingIssueEbayVariationResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getListingPhotoCleanup"></a>
 # **getListingPhotoCleanup**
 > GetListingPhotoCleanupResponse getListingPhotoCleanup(jobId)
@@ -5770,7 +5872,7 @@ Soonest first. Each entry: &#x60;kind&#x60;, &#x60;source&#x60; (the exact featu
 val apiInstance = ListingsApi()
 val from : kotlin.String = from_example // kotlin.String | Start: YYYY-MM-DD or an ISO 8601 date-time.
 val to : kotlin.String = to_example // kotlin.String | End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time.
-val kinds : kotlin.String = kinds_example // kotlin.String | Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind.
+val kinds : kotlin.String = kinds_example // kotlin.String | Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end, appointment. Default: every kind.
 try {
     val result : ListCalendarResponse = apiInstance.listCalendar(from, to, kinds)
     println(result)
@@ -5789,7 +5891,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **from** | **kotlin.String**| Start: YYYY-MM-DD or an ISO 8601 date-time. | [optional]
  **to** | **kotlin.String**| End: YYYY-MM-DD (that whole day) or an ISO 8601 date-time. | [optional]
- **kinds** | **kotlin.String**| Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end. Default: every kind. | [optional]
+ **kinds** | **kotlin.String**| Comma list of kinds: scheduled_publish, drop, live_show, sale, event, rental, workflow_run, vacation, tax_deadline, goal_period_end, appointment. Default: every kind. | [optional]
 
 ### Return type
 
@@ -5979,7 +6081,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **limit** | **java.math.BigDecimal**|  | [optional]
  **before** | **kotlin.String**|  | [optional]
- **source** | **kotlin.String**|  | [optional] [enum: api, workflow, mcp, grid, editor, bulk_edit, ai_improve, repricer, restore, revert]
+ **source** | **kotlin.String**|  | [optional] [enum: api, workflow, mcp, editor, bulk_edit, grid, ai_improve, repricer, restore, revert]
 
 ### Return type
 
@@ -6149,7 +6251,7 @@ Configure PersonalAccessToken:
 
 List listing issues: what needs attention across the inventory, each with a one-click fix.
 
-Open (not dismissed) issues, most severe first. Each: &#x60;key&#x60;, &#x60;type&#x60; (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live), &#x60;severity&#x60;, &#x60;listingId&#x60;, &#x60;listingTitle&#x60;, &#x60;platform&#x60;, &#x60;accountSlot&#x60;, &#x60;reason&#x60;, &#x60;fix&#x60; ({ verb, label }), and for qty_mismatch &#x60;listedQuantity&#x60; / &#x60;expectedQuantity&#x60;, for price_drift &#x60;listedPrice&#x60; / &#x60;suggestedPrice&#x60; / &#x60;currency&#x60;. &#x60;meta.counts&#x60; holds the open issues per type whatever &#x60;type&#x60; filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
+Open (not dismissed) issues, most severe first. Each: &#x60;key&#x60;, &#x60;type&#x60; (one of sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live, platform_hidden, ebay_multi_variation), &#x60;severity&#x60;, &#x60;listingId&#x60;, &#x60;listingTitle&#x60;, &#x60;platform&#x60;, &#x60;accountSlot&#x60;, &#x60;reason&#x60;, &#x60;fix&#x60; ({ verb, label }), and for qty_mismatch &#x60;listedQuantity&#x60; / &#x60;expectedQuantity&#x60;, for price_drift &#x60;listedPrice&#x60; / &#x60;suggestedPrice&#x60; / &#x60;currency&#x60;. &#x60;meta.counts&#x60; holds the open issues per type whatever &#x60;type&#x60; filter is on. Fix one with POST /api/v1/listings/issues/:key/fix, set one aside with POST /api/v1/listings/issues/:key/dismiss.
 
 ### Example
 ```kotlin
@@ -6178,7 +6280,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **type** | **kotlin.String**|  | [optional] [enum: all, sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live]
+ **type** | **kotlin.String**|  | [optional] [enum: all, sold_but_live, partially_delisted, qty_mismatch, price_drift, missing_sku, publish_failed, stale_sync, unlinked_live, platform_hidden, ebay_multi_variation]
  **listingId** | **java.util.UUID**| Only this listing&#39;s issues. | [optional]
  **page** | **kotlin.Int**|  | [optional]
  **limit** | **kotlin.Int**|  | [optional]
@@ -6514,11 +6616,11 @@ Configure PersonalAccessToken:
 
 <a name="listListings"></a>
 # **listListings**
-> ListListingsResponse listListings(page, limit, platform, status, sku, updatedSince, kind, tag, stillLive, assignee, sortBy, sortOrder, listedDaysMin, listedDaysMax, noPriceChangeDays, engagementMin)
+> ListListingsResponse listListings(page, limit, platform, status, clientReferenceId, sku, updatedSince, kind, tag, stillLive, assignee, sortBy, sortOrder, listedDaysMin, listedDaysMax, noPriceChangeDays, engagementMin)
 
 List active platform listings.
 
-Each row carries &#x60;pricing&#x60;: &#x60;avgAsking&#x60; (average price across its active marketplace rows, per-platform overrides and price rules applied) and &#x60;avgSale&#x60; (average price per unit sold, refunds netted), each &#x60;{ amount, currency, count }&#x60; or null. Never averaged across currencies.
+Each row carries &#x60;pricing&#x60;: &#x60;avgAsking&#x60; (average price across its active marketplace rows, per-platform overrides and price rules applied) and &#x60;avgSale&#x60; (average price per unit sold, refunds netted), each &#x60;{ amount, currency, count }&#x60; or null. Never averaged across currencies. &#x60;clientReferenceId&#x60; is your own id for the listing (set on create or PATCH), null when you gave none; another app’s reference is never shown. &#x60;dashboardUrl&#x60; is the listing’s page in the seller dashboard (https://crossly.net/listings/&lt;id&gt;/edit): link a seller there.
 
 ### Example
 ```kotlin
@@ -6531,6 +6633,7 @@ val page : kotlin.Int = 56 // kotlin.Int |
 val limit : kotlin.Int = 56 // kotlin.Int | 
 val platform : kotlin.String = platform_example // kotlin.String | 
 val status : kotlin.String = status_example // kotlin.String | 
+val clientReferenceId : kotlin.String = clientReferenceId_example // kotlin.String | Only the listing carrying this clientReferenceId of yours (exact match; reaches chain children).
 val sku : kotlin.String = sku_example // kotlin.String | Exact SKU match: look up the row a supplier product maps to.
 val updatedSince : java.time.OffsetDateTime = 2013-10-20T19:20:30+01:00 // java.time.OffsetDateTime | Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
 val kind : kotlin.String = kind_example // kotlin.String | Physical goods or Web3 assets (NFT listings). Omit for both.
@@ -6544,7 +6647,7 @@ val listedDaysMax : kotlin.Int = 56 // kotlin.Int | Listed at most this many day
 val noPriceChangeDays : kotlin.Int = 56 // kotlin.Int | The price has not changed for at least this many days.
 val engagementMin : kotlin.Int = 56 // kotlin.Int | At least this many likes + watchers across the listing's marketplaces.
 try {
-    val result : ListListingsResponse = apiInstance.listListings(page, limit, platform, status, sku, updatedSince, kind, tag, stillLive, assignee, sortBy, sortOrder, listedDaysMin, listedDaysMax, noPriceChangeDays, engagementMin)
+    val result : ListListingsResponse = apiInstance.listListings(page, limit, platform, status, clientReferenceId, sku, updatedSince, kind, tag, stillLive, assignee, sortBy, sortOrder, listedDaysMin, listedDaysMax, noPriceChangeDays, engagementMin)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ListingsApi#listListings")
@@ -6563,6 +6666,7 @@ Name | Type | Description  | Notes
  **limit** | **kotlin.Int**|  | [optional] [default to 25]
  **platform** | **kotlin.String**|  | [optional]
  **status** | **kotlin.String**|  | [optional]
+ **clientReferenceId** | **kotlin.String**| Only the listing carrying this clientReferenceId of yours (exact match; reaches chain children). | [optional]
  **sku** | **kotlin.String**| Exact SKU match: look up the row a supplier product maps to. | [optional]
  **updatedSince** | **java.time.OffsetDateTime**| Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw. | [optional]
  **kind** | **kotlin.String**| Physical goods or Web3 assets (NFT listings). Omit for both. | [optional] [enum: physical, web3]
@@ -7112,7 +7216,7 @@ Configure PersonalAccessToken:
 
 Edit a listing and fan out update jobs to existing platform listings.
 
-The fields to change go in &#x60;changes&#x60; (a sparse object, e.g. &#x60;{ \&quot;changes\&quot;: { \&quot;price\&quot;: 24.99 } }&#x60;). &#x60;data&#x60; is accepted as an alias of &#x60;changes&#x60; (the name create and bulk create use); sending both is a 400. Omit &#x60;platforms&#x60; to push the edit everywhere the listing is live.
+The fields to change go in &#x60;changes&#x60; (a sparse object, e.g. &#x60;{ \&quot;changes\&quot;: { \&quot;price\&quot;: 24.99 } }&#x60;). &#x60;data&#x60; is accepted as an alias of &#x60;changes&#x60; (the name create and bulk create use); sending both is a 400. Omit &#x60;platforms&#x60; to push the edit everywhere the listing is live. &#x60;clientReferenceId&#x60; sets (null clears) your own id for the listing; a body with only it needs no &#x60;changes&#x60;. A &#x60;listings:draft&#x60; token may edit draft listings only (403 insufficient_scope otherwise), except a clientReferenceId-only body.
 
 ### Example
 ```kotlin

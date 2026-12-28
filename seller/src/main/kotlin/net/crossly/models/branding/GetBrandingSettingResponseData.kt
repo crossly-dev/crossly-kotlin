@@ -60,11 +60,11 @@ data class GetBrandingSettingResponseData (
     /**
      * 
      *
-     * Values: RELIST,CLOSE,WAITLIST_NEXT
+     * Values: CLOSE,RELIST,WAITLIST_NEXT
      */
     enum class Leftovers(val value: kotlin.String) {
-        @Json(name = "relist") RELIST("relist"),
         @Json(name = "close") CLOSE("close"),
+        @Json(name = "relist") RELIST("relist"),
         @Json(name = "waitlist_next") WAITLIST_NEXT("waitlist_next");
     }
 }

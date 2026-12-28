@@ -79,13 +79,13 @@ data class GetVaultMarketCreatorRoomResponseRoom (
     /**
      * 
      *
-     * Values: PAUSED,VERIFIED,APPLIED,REJECTED
+     * Values: PAUSED,VERIFIED,REJECTED,APPLIED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "paused") PAUSED("paused"),
         @Json(name = "verified") VERIFIED("verified"),
-        @Json(name = "applied") APPLIED("applied"),
-        @Json(name = "rejected") REJECTED("rejected");
+        @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "applied") APPLIED("applied");
     }
 }
 

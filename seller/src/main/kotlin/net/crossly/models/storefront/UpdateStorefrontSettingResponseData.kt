@@ -84,6 +84,8 @@ import com.squareup.moshi.Json
  * @param siteDraftUpdatedAt 
  * @param tradeSitePublishedAt 
  * @param tradeSiteDraftUpdatedAt 
+ * @param hermeticaSubaccountId 
+ * @param hermeticaSubaccountAt 
  */
 
 data class UpdateStorefrontSettingResponseData (
@@ -251,7 +253,13 @@ data class UpdateStorefrontSettingResponseData (
     val tradeSitePublishedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "tradeSiteDraftUpdatedAt")
-    val tradeSiteDraftUpdatedAt: java.time.OffsetDateTime? = null
+    val tradeSiteDraftUpdatedAt: java.time.OffsetDateTime? = null,
+
+    @Json(name = "hermeticaSubaccountId")
+    val hermeticaSubaccountId: kotlin.String? = null,
+
+    @Json(name = "hermeticaSubaccountAt")
+    val hermeticaSubaccountAt: java.time.OffsetDateTime? = null
 
 ) {
 

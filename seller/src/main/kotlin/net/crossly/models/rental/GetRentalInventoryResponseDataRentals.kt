@@ -64,14 +64,14 @@ data class GetRentalInventoryResponseDataRentals (
     /**
      * 
      *
-     * Values: EXPIRED,CANCELLED,DECLINED,REQUESTED,OUT,PENDING_PAYMENT,CLOSED,LOST,DELIVERED,CLAIMED,RESERVED,RETURNED,RETURN_SHIPPED,BOUGHT_OUT
+     * Values: OUT,EXPIRED,CANCELLED,DECLINED,REQUESTED,PENDING_PAYMENT,CLOSED,LOST,DELIVERED,CLAIMED,RESERVED,RETURNED,RETURN_SHIPPED,BOUGHT_OUT
      */
     enum class Status(val value: kotlin.String) {
+        @Json(name = "out") OUT("out"),
         @Json(name = "expired") EXPIRED("expired"),
         @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "declined") DECLINED("declined"),
         @Json(name = "requested") REQUESTED("requested"),
-        @Json(name = "out") OUT("out"),
         @Json(name = "pending_payment") PENDING_PAYMENT("pending_payment"),
         @Json(name = "closed") CLOSED("closed"),
         @Json(name = "lost") LOST("lost"),

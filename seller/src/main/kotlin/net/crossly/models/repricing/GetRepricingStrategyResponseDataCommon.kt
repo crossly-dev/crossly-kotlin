@@ -63,14 +63,14 @@ data class GetRepricingStrategyResponseDataCommon (
     /**
      * 
      *
-     * Values: NUMBER,SELECT,CENTS,INTEGER,PERCENT
+     * Values: NUMBER,SELECT,INTEGER,PERCENT,CENTS
      */
     enum class Type(val value: kotlin.String) {
         @Json(name = "number") NUMBER("number"),
         @Json(name = "select") SELECT("select"),
-        @Json(name = "cents") CENTS("cents"),
         @Json(name = "integer") INTEGER("integer"),
-        @Json(name = "percent") PERCENT("percent");
+        @Json(name = "percent") PERCENT("percent"),
+        @Json(name = "cents") CENTS("cents");
     }
 }
 

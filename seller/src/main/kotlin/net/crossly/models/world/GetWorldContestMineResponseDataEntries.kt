@@ -71,14 +71,14 @@ data class GetWorldContestMineResponseDataEntries (
     /**
      * 
      *
-     * Values: PENDING,NONE,FAILED,REFUNDED,PAID
+     * Values: PENDING,NONE,FAILED,PAID,REFUNDED
      */
     enum class PaymentState(val value: kotlin.String) {
         @Json(name = "pending") PENDING("pending"),
         @Json(name = "none") NONE("none"),
         @Json(name = "failed") FAILED("failed"),
-        @Json(name = "refunded") REFUNDED("refunded"),
-        @Json(name = "paid") PAID("paid");
+        @Json(name = "paid") PAID("paid"),
+        @Json(name = "refunded") REFUNDED("refunded");
     }
 }
 

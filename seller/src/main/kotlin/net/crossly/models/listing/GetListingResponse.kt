@@ -30,17 +30,18 @@ import com.squareup.moshi.Json
  *
  * @param aiMedia 
  * @param aiMediaDetected 
+ * @param dashboardUrl 
  * @param platformListings 
+ * @param tags 
+ * @param status 
  * @param id 
  * @param createdAt 
  * @param updatedAt 
  * @param userId 
- * @param status 
  * @param source 
  * @param quantity 
  * @param quantityAvailable 
  * @param color 
- * @param tags 
  * @param floorIsNet 
  * @param aiMediaUrls 
  * @param aiMediaDeclared 
@@ -53,19 +54,21 @@ import com.squareup.moshi.Json
  * @param automationBlockedChainIds 
  * @param workflowBlockedIds 
  * @param workflowAssignedIds 
+ * @param condition 
+ * @param description 
+ * @param pattern 
  * @param brand 
  * @param name 
- * @param description 
  * @param currency 
  * @param storefrontId 
  * @param images 
- * @param sku 
- * @param condition 
+ * @param title 
+ * @param price 
  * @param propertySize 
+ * @param department 
+ * @param sku 
  * @param material 
  * @param style 
- * @param pattern 
- * @param department 
  * @param gender 
  * @param itemType 
  * @param sizeSystem 
@@ -80,9 +83,7 @@ import com.squareup.moshi.Json
  * @param dimensionWIn 
  * @param dimensionHIn 
  * @param assigneeMemberId 
- * @param title 
  * @param descriptionHtml 
- * @param price 
  * @param publishAt 
  * @param scheduledPlatforms 
  * @param parentListingId 
@@ -92,14 +93,15 @@ import com.squareup.moshi.Json
  * @param delistedAt 
  * @param soldAt 
  * @param ebayAttributesEnrichedAt 
+ * @param ebaySpecificsReadAt 
  * @param duplicateOfListingId 
  * @param duplicatedFromId 
- * @param clientDraftId 
  * @param attributedOauthAppId 
  * @param attributedGrantId 
  * @param quotaBucket 
  * @param lastPriceChangeAt 
  * @param qualityScore 
+ * @param clientReferenceId 
  */
 
 data class GetListingResponse (
@@ -110,8 +112,17 @@ data class GetListingResponse (
     @Json(name = "aiMediaDetected")
     val aiMediaDetected: kotlin.Boolean,
 
+    @Json(name = "dashboardUrl")
+    val dashboardUrl: kotlin.String,
+
     @Json(name = "platformListings")
     val platformListings: kotlin.collections.List<GetListingResponsePlatformListings>,
+
+    @Json(name = "tags")
+    val tags: kotlin.collections.List<kotlin.String>,
+
+    @Json(name = "status")
+    val status: kotlin.String,
 
     @Json(name = "id")
     val id: kotlin.String,
@@ -125,9 +136,6 @@ data class GetListingResponse (
     @Json(name = "userId")
     val userId: kotlin.String,
 
-    @Json(name = "status")
-    val status: kotlin.String,
-
     @Json(name = "source")
     val source: kotlin.String,
 
@@ -139,9 +147,6 @@ data class GetListingResponse (
 
     @Json(name = "color")
     val color: kotlin.collections.List<kotlin.String>,
-
-    @Json(name = "tags")
-    val tags: kotlin.collections.List<kotlin.String>,
 
     @Json(name = "floorIsNet")
     val floorIsNet: kotlin.Boolean,
@@ -179,14 +184,20 @@ data class GetListingResponse (
     @Json(name = "workflowAssignedIds")
     val workflowAssignedIds: kotlin.collections.List<kotlin.String>,
 
+    @Json(name = "condition")
+    val condition: kotlin.String? = null,
+
+    @Json(name = "description")
+    val description: kotlin.String? = null,
+
+    @Json(name = "pattern")
+    val pattern: kotlin.String? = null,
+
     @Json(name = "brand")
     val brand: kotlin.String? = null,
 
     @Json(name = "name")
     val name: kotlin.String? = null,
-
-    @Json(name = "description")
-    val description: kotlin.String? = null,
 
     @Json(name = "currency")
     val currency: kotlin.String? = null,
@@ -197,26 +208,26 @@ data class GetListingResponse (
     @Json(name = "images")
     val images: kotlin.collections.List<kotlin.String>? = null,
 
-    @Json(name = "sku")
-    val sku: kotlin.String? = null,
+    @Json(name = "title")
+    val title: kotlin.String? = null,
 
-    @Json(name = "condition")
-    val condition: kotlin.String? = null,
+    @Json(name = "price")
+    val price: kotlin.String? = null,
 
     @Json(name = "size")
     val propertySize: kotlin.String? = null,
+
+    @Json(name = "department")
+    val department: kotlin.String? = null,
+
+    @Json(name = "sku")
+    val sku: kotlin.String? = null,
 
     @Json(name = "material")
     val material: kotlin.String? = null,
 
     @Json(name = "style")
     val style: kotlin.String? = null,
-
-    @Json(name = "pattern")
-    val pattern: kotlin.String? = null,
-
-    @Json(name = "department")
-    val department: kotlin.String? = null,
 
     @Json(name = "gender")
     val gender: kotlin.String? = null,
@@ -260,14 +271,8 @@ data class GetListingResponse (
     @Json(name = "assigneeMemberId")
     val assigneeMemberId: kotlin.String? = null,
 
-    @Json(name = "title")
-    val title: kotlin.String? = null,
-
     @Json(name = "descriptionHtml")
     val descriptionHtml: kotlin.String? = null,
-
-    @Json(name = "price")
-    val price: kotlin.String? = null,
 
     @Json(name = "publishAt")
     val publishAt: java.time.OffsetDateTime? = null,
@@ -296,14 +301,14 @@ data class GetListingResponse (
     @Json(name = "ebayAttributesEnrichedAt")
     val ebayAttributesEnrichedAt: java.time.OffsetDateTime? = null,
 
+    @Json(name = "ebaySpecificsReadAt")
+    val ebaySpecificsReadAt: java.time.OffsetDateTime? = null,
+
     @Json(name = "duplicateOfListingId")
     val duplicateOfListingId: kotlin.String? = null,
 
     @Json(name = "duplicatedFromId")
     val duplicatedFromId: kotlin.String? = null,
-
-    @Json(name = "clientDraftId")
-    val clientDraftId: kotlin.String? = null,
 
     @Json(name = "attributedOauthAppId")
     val attributedOauthAppId: kotlin.String? = null,
@@ -318,7 +323,10 @@ data class GetListingResponse (
     val lastPriceChangeAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "qualityScore")
-    val qualityScore: java.math.BigDecimal? = null
+    val qualityScore: java.math.BigDecimal? = null,
+
+    @Json(name = "clientReferenceId")
+    val clientReferenceId: kotlin.String? = null
 
 ) {
 

@@ -36,7 +36,7 @@ import net.crossly.models.toolbox.ListToolboxAssetsResponse
 import net.crossly.models.toolbox.ListToolboxLibraryResponse
 import net.crossly.models.toolbox.ListToolboxMineResponse
 import net.crossly.models.toolbox.ListToolboxSalesResponse
-import net.crossly.models.common.ReasonRequest2
+import net.crossly.models.common.ReasonRequest
 import net.crossly.models.common.ToolboxAssetResponse
 import net.crossly.models.toolbox.UpdateToolboxAssetRatingMineRequest
 import net.crossly.models.toolbox.UpdateToolboxAssetRatingMineResponse
@@ -428,7 +428,7 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
     * 
     * @param purchaseId  
-    * @param reasonRequest2  (optional)
+    * @param reasonRequest  (optional)
     * @return CreateWorldMeReceiptRefundResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -438,8 +438,8 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createToolboxPurchaseRefund(purchaseId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : CreateWorldMeReceiptRefundResponse {
-        val localVarResponse = createToolboxPurchaseRefundWithHttpInfo(purchaseId = purchaseId, reasonRequest2 = reasonRequest2)
+    fun createToolboxPurchaseRefund(purchaseId: kotlin.String, reasonRequest: ReasonRequest? = null) : CreateWorldMeReceiptRefundResponse {
+        val localVarResponse = createToolboxPurchaseRefundWithHttpInfo(purchaseId = purchaseId, reasonRequest = reasonRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateWorldMeReceiptRefundResponse
@@ -460,17 +460,17 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
     * 
     * @param purchaseId  
-    * @param reasonRequest2  (optional)
+    * @param reasonRequest  (optional)
     * @return ApiResponse<CreateWorldMeReceiptRefundResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createToolboxPurchaseRefundWithHttpInfo(purchaseId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : ApiResponse<CreateWorldMeReceiptRefundResponse?> {
-        val localVariableConfig = createToolboxPurchaseRefundRequestConfig(purchaseId = purchaseId, reasonRequest2 = reasonRequest2)
+    fun createToolboxPurchaseRefundWithHttpInfo(purchaseId: kotlin.String, reasonRequest: ReasonRequest? = null) : ApiResponse<CreateWorldMeReceiptRefundResponse?> {
+        val localVariableConfig = createToolboxPurchaseRefundRequestConfig(purchaseId = purchaseId, reasonRequest = reasonRequest)
 
-        return request<ReasonRequest2, CreateWorldMeReceiptRefundResponse>(
+        return request<ReasonRequest, CreateWorldMeReceiptRefundResponse>(
             localVariableConfig
         )
     }
@@ -479,11 +479,11 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
     * To obtain the request config of the operation createToolboxPurchaseRefund
     *
     * @param purchaseId  
-    * @param reasonRequest2  (optional)
+    * @param reasonRequest  (optional)
     * @return RequestConfig
     */
-    fun createToolboxPurchaseRefundRequestConfig(purchaseId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : RequestConfig<ReasonRequest2> {
-        val localVariableBody = reasonRequest2
+    fun createToolboxPurchaseRefundRequestConfig(purchaseId: kotlin.String, reasonRequest: ReasonRequest? = null) : RequestConfig<ReasonRequest> {
+        val localVariableBody = reasonRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
@@ -782,10 +782,10 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
      * enum for parameter kind
      */
      enum class Kind_listToolboxAssets(val value: kotlin.String) {
-         @Json(name = "package") PACKAGE("package"),
          @Json(name = "image") IMAGE("image"),
          @Json(name = "model") MODEL("model"),
          @Json(name = "script") SCRIPT("script"),
+         @Json(name = "package") PACKAGE("package"),
          @Json(name = "sound") SOUND("sound"),
          @Json(name = "animation") ANIMATION("animation"),
          @Json(name = "plugin") PLUGIN("plugin"),
@@ -806,8 +806,8 @@ class ToolboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath
      * enum for parameter sort
      */
      enum class Sort_listToolboxAssets(val value: kotlin.String) {
-         @Json(name = "price") PRICE("price"),
          @Json(name = "new") NEW("new"),
+         @Json(name = "price") PRICE("price"),
          @Json(name = "top_rated") TOP_RATED("top_rated"),
          @Json(name = "popular") POPULAR("popular"),
          ;

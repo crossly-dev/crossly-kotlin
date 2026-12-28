@@ -68,28 +68,28 @@ data class ListingProposalResponseDataItems (
     /**
      * 
      *
-     * Values: BRAND,DESCRIPTION,CONDITION,SIZE,TAGS,TITLE,PRICE,COLORS
+     * Values: CONDITION,TAGS,DESCRIPTION,BRAND,TITLE,PRICE,SIZE,COLORS
      */
     enum class `Field`(val value: kotlin.String) {
-        @Json(name = "brand") BRAND("brand"),
-        @Json(name = "description") DESCRIPTION("description"),
         @Json(name = "condition") CONDITION("condition"),
-        @Json(name = "size") SIZE("size"),
         @Json(name = "tags") TAGS("tags"),
+        @Json(name = "description") DESCRIPTION("description"),
+        @Json(name = "brand") BRAND("brand"),
         @Json(name = "title") TITLE("title"),
         @Json(name = "price") PRICE("price"),
+        @Json(name = "size") SIZE("size"),
         @Json(name = "colors") COLORS("colors");
     }
     /**
      * 
      *
-     * Values: PENDING,FAILED,APPLIED,REJECTED,BLOCKED
+     * Values: PENDING,FAILED,REJECTED,APPLIED,BLOCKED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "pending") PENDING("pending"),
         @Json(name = "failed") FAILED("failed"),
-        @Json(name = "applied") APPLIED("applied"),
         @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "applied") APPLIED("applied"),
         @Json(name = "blocked") BLOCKED("blocked");
     }
 }

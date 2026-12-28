@@ -117,12 +117,12 @@ data class CreateApprovalDecideResponseData (
     /**
      * Null while pending.
      *
-     * Values: EXPIRED,REJECTED,APPROVED
+     * Values: EXPIRED,APPROVED,REJECTED
      */
     enum class Outcome(val value: kotlin.String) {
         @Json(name = "expired") EXPIRED("expired"),
-        @Json(name = "rejected") REJECTED("rejected"),
-        @Json(name = "approved") APPROVED("approved");
+        @Json(name = "approved") APPROVED("approved"),
+        @Json(name = "rejected") REJECTED("rejected");
     }
 }
 

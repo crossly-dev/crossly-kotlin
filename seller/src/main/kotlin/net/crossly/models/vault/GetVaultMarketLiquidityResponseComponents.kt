@@ -71,11 +71,11 @@ data class GetVaultMarketLiquidityResponseComponents (
     /**
      * 
      *
-     * Values: LOW,HIGH
+     * Values: HIGH,LOW
      */
     enum class Better(val value: kotlin.String) {
-        @Json(name = "low") LOW("low"),
-        @Json(name = "high") HIGH("high");
+        @Json(name = "high") HIGH("high"),
+        @Json(name = "low") LOW("low");
     }
 }
 

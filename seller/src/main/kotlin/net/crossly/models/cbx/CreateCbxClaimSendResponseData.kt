@@ -47,11 +47,11 @@ data class CreateCbxClaimSendResponseData (
     /**
      * 
      *
-     * Values: CONFIRMED,FAILED,UNCONFIRMED
+     * Values: FAILED,CONFIRMED,UNCONFIRMED
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "confirmed") CONFIRMED("confirmed"),
         @Json(name = "failed") FAILED("failed"),
+        @Json(name = "confirmed") CONFIRMED("confirmed"),
         @Json(name = "unconfirmed") UNCONFIRMED("unconfirmed");
     }
 }

@@ -27,8 +27,8 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param name 
  * @param description 
+ * @param name 
  * @param maxSupply 
  * @param colourways 
  * @param priceCosm Whole COSM.
@@ -36,11 +36,11 @@ import com.squareup.moshi.Json
 
 data class UpdateCreatorItemWearableRequest (
 
-    @Json(name = "name")
-    val name: kotlin.String? = null,
-
     @Json(name = "description")
     val description: kotlin.String? = null,
+
+    @Json(name = "name")
+    val name: kotlin.String? = null,
 
     @Json(name = "maxSupply")
     val maxSupply: java.math.BigDecimal? = null,

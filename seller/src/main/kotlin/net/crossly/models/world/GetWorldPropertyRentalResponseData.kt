@@ -25,7 +25,7 @@ import net.crossly.models.world.GetWorldPropertyRentalResponseDataPhoto
 import net.crossly.models.world.GetWorldPropertyRentalResponseDataRender
 import net.crossly.models.world.GetWorldPropertyRentalResponseDataTerms
 import net.crossly.models.common.IdName
-import net.crossly.models.common.NameObject3
+import net.crossly.models.common.NameObject2
 
 import com.squareup.moshi.Json
 
@@ -109,7 +109,7 @@ data class GetWorldPropertyRentalResponseData (
     val nextPaymentCents: java.math.BigDecimal? = null,
 
     @Json(name = "standing")
-    val standing: NameObject3? = null,
+    val standing: NameObject2? = null,
 
     @Json(name = "paidThrough")
     val paidThrough: kotlin.String? = null,

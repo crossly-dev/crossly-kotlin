@@ -859,7 +859,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **store** | **kotlin.String**|  | [optional]
  **status** | **kotlin.String**|  | [optional] [enum: all, expired, pending, accepted, revoked]
- **sort** | **kotlin.String**|  | [optional] [enum: email, expires, newest, oldest]
+ **sort** | **kotlin.String**|  | [optional] [enum: expires, email, newest, oldest]
  **q** | **kotlin.String**|  | [optional]
  **page** | **java.math.BigDecimal**|  | [optional]
  **pageSize** | **java.math.BigDecimal**|  | [optional]

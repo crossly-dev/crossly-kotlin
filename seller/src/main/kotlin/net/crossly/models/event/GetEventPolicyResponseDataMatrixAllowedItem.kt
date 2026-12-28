@@ -26,16 +26,16 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: RECORD,IGNORE,NOTIFY,REVIEW,MARK_ENDED,IMPORT,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,APPLY,APPLY_AND_RESTOCK
+ * Values: IGNORE,RECORD,NOTIFY,REVIEW,MARK_ENDED,IMPORT,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,APPLY,APPLY_AND_RESTOCK
  */
 
 enum class GetEventPolicyResponseDataMatrixAllowedItem(val value: kotlin.String) {
 
-    @Json(name = "record")
-    RECORD("record"),
-
     @Json(name = "ignore")
     IGNORE("ignore"),
+
+    @Json(name = "record")
+    RECORD("record"),
 
     @Json(name = "notify")
     NOTIFY("notify"),

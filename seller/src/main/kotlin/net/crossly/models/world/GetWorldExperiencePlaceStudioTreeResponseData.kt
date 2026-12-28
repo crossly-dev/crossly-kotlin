@@ -65,11 +65,11 @@ data class GetWorldExperiencePlaceStudioTreeResponseData (
     /**
      * 
      *
-     * Values: OWNER,EDITOR,ADMIN,SCRIPTER,BUILDER,TESTER,ANALYST
+     * Values: EDITOR,OWNER,ADMIN,SCRIPTER,BUILDER,TESTER,ANALYST
      */
     enum class Role(val value: kotlin.String) {
-        @Json(name = "owner") OWNER("owner"),
         @Json(name = "editor") EDITOR("editor"),
+        @Json(name = "owner") OWNER("owner"),
         @Json(name = "admin") ADMIN("admin"),
         @Json(name = "scripter") SCRIPTER("scripter"),
         @Json(name = "builder") BUILDER("builder"),

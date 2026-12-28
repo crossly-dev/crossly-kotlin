@@ -83,11 +83,11 @@ data class CreateStallBookResponseBookingQuote (
     /**
      * 
      *
-     * Values: SHARE,BOTH,RENT
+     * Values: BOTH,SHARE,RENT
      */
     enum class Mode(val value: kotlin.String) {
-        @Json(name = "share") SHARE("share"),
         @Json(name = "both") BOTH("both"),
+        @Json(name = "share") SHARE("share"),
         @Json(name = "rent") RENT("rent");
     }
 }

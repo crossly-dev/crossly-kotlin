@@ -75,15 +75,15 @@ data class GetListingAdListingItem (
     /**
      * 
      *
-     * Values: LIVE,PAUSED,PENDING,FAILED,ENDED,REJECTED,REMOVED,NOT_PROMOTED,NEEDS_CAPTURE
+     * Values: LIVE,PAUSED,PENDING,FAILED,REJECTED,ENDED,REMOVED,NOT_PROMOTED,NEEDS_CAPTURE
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "live") LIVE("live"),
         @Json(name = "paused") PAUSED("paused"),
         @Json(name = "pending") PENDING("pending"),
         @Json(name = "failed") FAILED("failed"),
-        @Json(name = "ended") ENDED("ended"),
         @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "ended") ENDED("ended"),
         @Json(name = "removed") REMOVED("removed"),
         @Json(name = "not_promoted") NOT_PROMOTED("not_promoted"),
         @Json(name = "needs_capture") NEEDS_CAPTURE("needs_capture");

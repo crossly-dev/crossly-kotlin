@@ -43,7 +43,7 @@ data class KindId (
     /**
      * 
      *
-     * Values: USER,API,SYSTEM,WORKFLOW,MCP,AI,MEMBER
+     * Values: USER,API,SYSTEM,WORKFLOW,MCP,MEMBER,AI
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "user") USER("user"),
@@ -51,8 +51,8 @@ data class KindId (
         @Json(name = "system") SYSTEM("system"),
         @Json(name = "workflow") WORKFLOW("workflow"),
         @Json(name = "mcp") MCP("mcp"),
-        @Json(name = "ai") AI("ai"),
-        @Json(name = "member") MEMBER("member");
+        @Json(name = "member") MEMBER("member"),
+        @Json(name = "ai") AI("ai");
     }
 }
 

@@ -63,13 +63,13 @@ data class GetBuyerCatalogListingPriceResponseDataPriceCheck (
     /**
      * 
      *
-     * Values: GOOD,FAIR,HIGH,GREAT
+     * Values: GREAT,FAIR,HIGH,GOOD
      */
     enum class Verdict(val value: kotlin.String) {
-        @Json(name = "good") GOOD("good"),
+        @Json(name = "great") GREAT("great"),
         @Json(name = "fair") FAIR("fair"),
         @Json(name = "high") HIGH("high"),
-        @Json(name = "great") GREAT("great");
+        @Json(name = "good") GOOD("good");
     }
 }
 

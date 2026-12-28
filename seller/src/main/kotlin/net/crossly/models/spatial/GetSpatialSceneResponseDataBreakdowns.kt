@@ -43,22 +43,22 @@ data class GetSpatialSceneResponseDataBreakdowns (
     /**
      * 
      *
-     * Values: brand,label,status,age,condition,size,title,valueOption,set,year,team,grade,game,franchise,era,genre,colour,exhibitor
+     * Values: condition,age,status,valueOption,brand,label,title,size,set,year,grade,game,team,franchise,era,genre,colour,exhibitor
      */
     enum class Facet(val value: kotlin.String) {
+        @Json(name = "condition") condition("condition"),
+        @Json(name = "age") age("age"),
+        @Json(name = "status") status("status"),
+        @Json(name = "value") valueOption("value"),
         @Json(name = "brand") brand("brand"),
         @Json(name = "label") label("label"),
-        @Json(name = "status") status("status"),
-        @Json(name = "age") age("age"),
-        @Json(name = "condition") condition("condition"),
-        @Json(name = "size") size("size"),
         @Json(name = "title") title("title"),
-        @Json(name = "value") valueOption("value"),
+        @Json(name = "size") size("size"),
         @Json(name = "set") set("set"),
         @Json(name = "year") year("year"),
-        @Json(name = "team") team("team"),
         @Json(name = "grade") grade("grade"),
         @Json(name = "game") game("game"),
+        @Json(name = "team") team("team"),
         @Json(name = "franchise") franchise("franchise"),
         @Json(name = "era") era("era"),
         @Json(name = "genre") genre("genre"),

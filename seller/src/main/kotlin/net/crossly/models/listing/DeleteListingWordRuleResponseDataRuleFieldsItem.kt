@@ -26,19 +26,19 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: BRAND,DESCRIPTION,TAGS,TITLE
+ * Values: TAGS,DESCRIPTION,BRAND,TITLE
  */
 
 enum class DeleteListingWordRuleResponseDataRuleFieldsItem(val value: kotlin.String) {
 
-    @Json(name = "brand")
-    BRAND("brand"),
+    @Json(name = "tags")
+    TAGS("tags"),
 
     @Json(name = "description")
     DESCRIPTION("description"),
 
-    @Json(name = "tags")
-    TAGS("tags"),
+    @Json(name = "brand")
+    BRAND("brand"),
 
     @Json(name = "title")
     TITLE("title");

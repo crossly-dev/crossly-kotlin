@@ -116,7 +116,7 @@ import net.crossly.models.cbx.ListCbxStakeTiersResponse
 import net.crossly.models.cbx.ListCbxSubjectGrantsResponse
 import net.crossly.models.cbx.ListCbxSubjectLedgerResponse
 import net.crossly.models.cbx.ListCbxWalletPaymentReviewResponse
-import net.crossly.models.common.ReasonRequest
+import net.crossly.models.common.ReasonRequest2
 
 import com.squareup.moshi.Json
 
@@ -287,7 +287,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Claw back a pending accrual — a refund, a cancellation, fraud.
     * Only works while the accrual is still pending. Once it has converted, the value is tokens in somebody&#39;s balance and this is the wrong operation: reversing then is a debit against that balance, which is a different act with different consequences and is not something an integration key can do. This is why the maturation window has to be at least as long as your refund window.
     * @param accrualId  
-    * @param reasonRequest  
+    * @param reasonRequest2  
     * @return CreateCbxSpendReverseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -297,8 +297,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxAccrualReverse(accrualId: kotlin.String, reasonRequest: ReasonRequest) : CreateCbxSpendReverseResponse {
-        val localVarResponse = createCbxAccrualReverseWithHttpInfo(accrualId = accrualId, reasonRequest = reasonRequest)
+    fun createCbxAccrualReverse(accrualId: kotlin.String, reasonRequest2: ReasonRequest2) : CreateCbxSpendReverseResponse {
+        val localVarResponse = createCbxAccrualReverseWithHttpInfo(accrualId = accrualId, reasonRequest2 = reasonRequest2)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxSpendReverseResponse
@@ -319,17 +319,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Claw back a pending accrual — a refund, a cancellation, fraud.
     * Only works while the accrual is still pending. Once it has converted, the value is tokens in somebody&#39;s balance and this is the wrong operation: reversing then is a debit against that balance, which is a different act with different consequences and is not something an integration key can do. This is why the maturation window has to be at least as long as your refund window.
     * @param accrualId  
-    * @param reasonRequest  
+    * @param reasonRequest2  
     * @return ApiResponse<CreateCbxSpendReverseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxAccrualReverseWithHttpInfo(accrualId: kotlin.String, reasonRequest: ReasonRequest) : ApiResponse<CreateCbxSpendReverseResponse?> {
-        val localVariableConfig = createCbxAccrualReverseRequestConfig(accrualId = accrualId, reasonRequest = reasonRequest)
+    fun createCbxAccrualReverseWithHttpInfo(accrualId: kotlin.String, reasonRequest2: ReasonRequest2) : ApiResponse<CreateCbxSpendReverseResponse?> {
+        val localVariableConfig = createCbxAccrualReverseRequestConfig(accrualId = accrualId, reasonRequest2 = reasonRequest2)
 
-        return request<ReasonRequest, CreateCbxSpendReverseResponse>(
+        return request<ReasonRequest2, CreateCbxSpendReverseResponse>(
             localVariableConfig
         )
     }
@@ -338,11 +338,11 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCbxAccrualReverse
     *
     * @param accrualId  
-    * @param reasonRequest  
+    * @param reasonRequest2  
     * @return RequestConfig
     */
-    fun createCbxAccrualReverseRequestConfig(accrualId: kotlin.String, reasonRequest: ReasonRequest) : RequestConfig<ReasonRequest> {
-        val localVariableBody = reasonRequest
+    fun createCbxAccrualReverseRequestConfig(accrualId: kotlin.String, reasonRequest2: ReasonRequest2) : RequestConfig<ReasonRequest2> {
+        val localVariableBody = reasonRequest2
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
@@ -2200,7 +2200,7 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Refund a spend — give the tokens back and claw the skim back.
     * Returns the user&#39;s tokens AND reverses the skim out of both the community pool and operator revenue. All three move together: returning the tokens while the pool and operator kept their shares would count the same tokens twice against one reserve. The spend also stops counting as activity for campaign weighting, so buy-then-refund cannot farm distributions.
     * @param externalId  
-    * @param reasonRequest  
+    * @param reasonRequest2  
     * @return CreateCbxSpendReverseResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -2210,8 +2210,8 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCbxSpendReverse(externalId: kotlin.String, reasonRequest: ReasonRequest) : CreateCbxSpendReverseResponse {
-        val localVarResponse = createCbxSpendReverseWithHttpInfo(externalId = externalId, reasonRequest = reasonRequest)
+    fun createCbxSpendReverse(externalId: kotlin.String, reasonRequest2: ReasonRequest2) : CreateCbxSpendReverseResponse {
+        val localVarResponse = createCbxSpendReverseWithHttpInfo(externalId = externalId, reasonRequest2 = reasonRequest2)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreateCbxSpendReverseResponse
@@ -2232,17 +2232,17 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * Refund a spend — give the tokens back and claw the skim back.
     * Returns the user&#39;s tokens AND reverses the skim out of both the community pool and operator revenue. All three move together: returning the tokens while the pool and operator kept their shares would count the same tokens twice against one reserve. The spend also stops counting as activity for campaign weighting, so buy-then-refund cannot farm distributions.
     * @param externalId  
-    * @param reasonRequest  
+    * @param reasonRequest2  
     * @return ApiResponse<CreateCbxSpendReverseResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCbxSpendReverseWithHttpInfo(externalId: kotlin.String, reasonRequest: ReasonRequest) : ApiResponse<CreateCbxSpendReverseResponse?> {
-        val localVariableConfig = createCbxSpendReverseRequestConfig(externalId = externalId, reasonRequest = reasonRequest)
+    fun createCbxSpendReverseWithHttpInfo(externalId: kotlin.String, reasonRequest2: ReasonRequest2) : ApiResponse<CreateCbxSpendReverseResponse?> {
+        val localVariableConfig = createCbxSpendReverseRequestConfig(externalId = externalId, reasonRequest2 = reasonRequest2)
 
-        return request<ReasonRequest, CreateCbxSpendReverseResponse>(
+        return request<ReasonRequest2, CreateCbxSpendReverseResponse>(
             localVariableConfig
         )
     }
@@ -2251,11 +2251,11 @@ class CBXApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
     * To obtain the request config of the operation createCbxSpendReverse
     *
     * @param externalId  
-    * @param reasonRequest  
+    * @param reasonRequest2  
     * @return RequestConfig
     */
-    fun createCbxSpendReverseRequestConfig(externalId: kotlin.String, reasonRequest: ReasonRequest) : RequestConfig<ReasonRequest> {
-        val localVariableBody = reasonRequest
+    fun createCbxSpendReverseRequestConfig(externalId: kotlin.String, reasonRequest2: ReasonRequest2) : RequestConfig<ReasonRequest2> {
+        val localVariableBody = reasonRequest2
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"

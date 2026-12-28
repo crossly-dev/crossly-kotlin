@@ -928,7 +928,7 @@ Configure PersonalAccessToken:
 
 <a name="createWholesaleQuoteDecline"></a>
 # **createWholesaleQuoteDecline**
-> WholesaleQuoteResponse createWholesaleQuoteDecline(id, reasonRequest2)
+> WholesaleQuoteResponse createWholesaleQuoteDecline(id, reasonRequest)
 
 Decline a quote request, with an optional reason the buyer sees.
 
@@ -940,9 +940,9 @@ Decline a quote request, with an optional reason the buyer sees.
 
 val apiInstance = WholesaleApi()
 val id : kotlin.String = id_example // kotlin.String | 
-val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
+val reasonRequest : ReasonRequest =  // ReasonRequest | 
 try {
-    val result : WholesaleQuoteResponse = apiInstance.createWholesaleQuoteDecline(id, reasonRequest2)
+    val result : WholesaleQuoteResponse = apiInstance.createWholesaleQuoteDecline(id, reasonRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WholesaleApi#createWholesaleQuoteDecline")
@@ -958,7 +958,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **kotlin.String**|  |
- **reasonRequest2** | **ReasonRequest2**|  | [optional]
+ **reasonRequest** | **ReasonRequest**|  | [optional]
 
 ### Return type
 
@@ -2119,7 +2119,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **status** | **kotlin.String**|  | [optional] [enum: partial, open, void, paid, written_off, overdue, unpaid]
+ **status** | **kotlin.String**|  | [optional] [enum: partial, void, open, paid, overdue, written_off, unpaid]
  **buyerUserId** | **kotlin.String**|  | [optional]
  **limit** | **java.math.BigDecimal**|  | [optional]
 

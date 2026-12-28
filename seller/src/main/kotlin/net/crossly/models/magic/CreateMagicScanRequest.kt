@@ -20,6 +20,7 @@
 
 package net.crossly.models.magic
 
+import net.crossly.models.magic.CreateMagicScanRequestOneOfPhotos
 
 import com.squareup.moshi.Json
 
@@ -29,7 +30,10 @@ import com.squareup.moshi.Json
  * @param imageUrls 
  * @param hint 
  * @param matchMode 
+ * @param photos 
+ * @param condition 
  * @param imageUrl 
+ * @param retailUrl 
  */
 
 data class CreateMagicScanRequest (
@@ -43,8 +47,17 @@ data class CreateMagicScanRequest (
     @Json(name = "matchMode")
     val matchMode: CreateMagicScanRequest.MatchMode? = null,
 
+    @Json(name = "photos")
+    val photos: kotlin.collections.List<CreateMagicScanRequestOneOfPhotos>? = null,
+
+    @Json(name = "condition")
+    val condition: CreateMagicScanRequest.Condition? = null,
+
     @Json(name = "imageUrl")
-    val imageUrl: kotlin.String? = null
+    val imageUrl: kotlin.String? = null,
+
+    @Json(name = "retailUrl")
+    val retailUrl: kotlin.String? = null
 
 ) {
 
@@ -57,6 +70,18 @@ data class CreateMagicScanRequest (
         @Json(name = "off") OFF("off"),
         @Json(name = "auto") AUTO("auto"),
         @Json(name = "review_all") REVIEW_ALL("review_all");
+    }
+    /**
+     * 
+     *
+     * Values: NEW,FAIR,GOOD,LIKE_NEW,POOR
+     */
+    enum class Condition(val value: kotlin.String) {
+        @Json(name = "new") NEW("new"),
+        @Json(name = "fair") FAIR("fair"),
+        @Json(name = "good") GOOD("good"),
+        @Json(name = "like_new") LIKE_NEW("like_new"),
+        @Json(name = "poor") POOR("poor");
     }
 }
 

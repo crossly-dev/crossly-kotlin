@@ -103,14 +103,14 @@ data class ListCreatorItemWearablesItem (
     /**
      * 
      *
-     * Values: DRAFT,LIVE,IN_REVIEW,CHANGES_REQUESTED,REJECTED
+     * Values: DRAFT,LIVE,REJECTED,IN_REVIEW,CHANGES_REQUESTED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "draft") DRAFT("draft"),
         @Json(name = "live") LIVE("live"),
+        @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "in_review") IN_REVIEW("in_review"),
-        @Json(name = "changes_requested") CHANGES_REQUESTED("changes_requested"),
-        @Json(name = "rejected") REJECTED("rejected");
+        @Json(name = "changes_requested") CHANGES_REQUESTED("changes_requested");
     }
 }
 

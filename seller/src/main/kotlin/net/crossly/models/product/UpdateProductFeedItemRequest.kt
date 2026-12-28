@@ -83,12 +83,12 @@ data class UpdateProductFeedItemRequest (
     /**
      * 
      *
-     * Values: NEW,REFURBISHED,USED
+     * Values: NEW,USED,REFURBISHED
      */
     enum class Condition(val value: kotlin.String) {
         @Json(name = "new") NEW("new"),
-        @Json(name = "refurbished") REFURBISHED("refurbished"),
-        @Json(name = "used") USED("used");
+        @Json(name = "used") USED("used"),
+        @Json(name = "refurbished") REFURBISHED("refurbished");
     }
 }
 

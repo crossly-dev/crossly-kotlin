@@ -64,12 +64,12 @@ data class ListCreatorItemModelsItemReportLines (
     /**
      * 'any' = a per-file limit that applies everywhere.
      *
-     * Values: DESKTOP,PHONE,ANY
+     * Values: DESKTOP,ANY,PHONE
      */
     enum class Tier(val value: kotlin.String) {
         @Json(name = "desktop") DESKTOP("desktop"),
-        @Json(name = "phone") PHONE("phone"),
-        @Json(name = "any") ANY("any");
+        @Json(name = "any") ANY("any"),
+        @Json(name = "phone") PHONE("phone");
     }
     /**
      * 

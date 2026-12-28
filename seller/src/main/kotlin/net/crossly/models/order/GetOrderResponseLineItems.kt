@@ -31,10 +31,12 @@ import com.squareup.moshi.Json
  * @param quantity 
  * @param unitPrice DOLLARS per unit (salePrice / quantity, rounded to the cent).
  * @param total DOLLARS for the line: the sale price.
+ * @param dashboardUrl 
  * @param lineKey 
  * @param inventoryItemId 
  * @param sku The variant SKU the marketplace reported, else the listing's SKU.
  * @param variantId 
+ * @param clientReferenceId 
  */
 
 data class GetOrderResponseLineItems (
@@ -57,6 +59,9 @@ data class GetOrderResponseLineItems (
     @Json(name = "total")
     val total: java.math.BigDecimal,
 
+    @Json(name = "dashboardUrl")
+    val dashboardUrl: kotlin.String,
+
     @Json(name = "lineKey")
     val lineKey: kotlin.String? = null,
 
@@ -68,7 +73,10 @@ data class GetOrderResponseLineItems (
     val sku: kotlin.String? = null,
 
     @Json(name = "variantId")
-    val variantId: kotlin.String? = null
+    val variantId: kotlin.String? = null,
+
+    @Json(name = "clientReferenceId")
+    val clientReferenceId: kotlin.String? = null
 
 )
 

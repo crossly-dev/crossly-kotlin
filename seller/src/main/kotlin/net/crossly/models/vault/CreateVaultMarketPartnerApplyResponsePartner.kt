@@ -103,12 +103,12 @@ data class CreateVaultMarketPartnerApplyResponsePartner (
     /**
      * 
      *
-     * Values: APPLIED,REJECTED,APPROVED,SUSPENDED
+     * Values: APPROVED,REJECTED,APPLIED,SUSPENDED
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "applied") APPLIED("applied"),
-        @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "approved") APPROVED("approved"),
+        @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "applied") APPLIED("applied"),
         @Json(name = "suspended") SUSPENDED("suspended");
     }
 }

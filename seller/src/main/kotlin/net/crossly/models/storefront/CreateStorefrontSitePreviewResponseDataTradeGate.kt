@@ -50,11 +50,11 @@ data class CreateStorefrontSitePreviewResponseDataTradeGate (
     /**
      * Why the apply page shows, for its copy.
      *
-     * Values: PENDING,OK,APPLY,SIGN_IN
+     * Values: OK,PENDING,APPLY,SIGN_IN
      */
     enum class Reason(val value: kotlin.String) {
-        @Json(name = "pending") PENDING("pending"),
         @Json(name = "ok") OK("ok"),
+        @Json(name = "pending") PENDING("pending"),
         @Json(name = "apply") APPLY("apply"),
         @Json(name = "sign_in") SIGN_IN("sign_in");
     }

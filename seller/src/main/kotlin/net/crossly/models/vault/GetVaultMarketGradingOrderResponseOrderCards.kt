@@ -101,9 +101,10 @@ data class GetVaultMarketGradingOrderResponseOrderCards (
     /**
      * 
      *
-     * Values: REFUNDED,RECEIVED,RELEASED,RESERVED,CHARGED,SHIPPED_TO_HUB,PRESCREEN_FAILED,AT_GRADER,GRADED,RETURNING,RETURNED,VAULTED
+     * Values: GRADED,REFUNDED,RECEIVED,RELEASED,RESERVED,CHARGED,SHIPPED_TO_HUB,PRESCREEN_FAILED,AT_GRADER,RETURNING,RETURNED,VAULTED
      */
     enum class Status(val value: kotlin.String) {
+        @Json(name = "graded") GRADED("graded"),
         @Json(name = "refunded") REFUNDED("refunded"),
         @Json(name = "received") RECEIVED("received"),
         @Json(name = "released") RELEASED("released"),
@@ -112,7 +113,6 @@ data class GetVaultMarketGradingOrderResponseOrderCards (
         @Json(name = "shipped_to_hub") SHIPPED_TO_HUB("shipped_to_hub"),
         @Json(name = "prescreen_failed") PRESCREEN_FAILED("prescreen_failed"),
         @Json(name = "at_grader") AT_GRADER("at_grader"),
-        @Json(name = "graded") GRADED("graded"),
         @Json(name = "returning") RETURNING("returning"),
         @Json(name = "returned") RETURNED("returned"),
         @Json(name = "vaulted") VAULTED("vaulted");

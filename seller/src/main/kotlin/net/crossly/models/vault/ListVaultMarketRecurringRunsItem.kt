@@ -28,9 +28,9 @@ import com.squareup.moshi.Json
  *
  * @param dueAt 
  * @param createdAt 
+ * @param status 
  * @param id 
  * @param userId 
- * @param status 
  * @param scheduleId 
  * @param usedBackup 
  * @param orderId 
@@ -48,14 +48,14 @@ data class ListVaultMarketRecurringRunsItem (
     @Json(name = "createdAt")
     val createdAt: kotlin.String,
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "scheduleId")
     val scheduleId: kotlin.String,

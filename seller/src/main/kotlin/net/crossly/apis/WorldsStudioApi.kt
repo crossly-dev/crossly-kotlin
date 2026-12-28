@@ -1170,9 +1170,9 @@ class WorldsStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
      * enum for parameter level
      */
      enum class Level_getWorldExperiencePlaceStudioOutput(val value: kotlin.String) {
-         @Json(name = "info") INFO("info"),
          @Json(name = "error") ERROR("error"),
          @Json(name = "warn") WARN("warn"),
+         @Json(name = "info") INFO("info"),
          ;
      }
 

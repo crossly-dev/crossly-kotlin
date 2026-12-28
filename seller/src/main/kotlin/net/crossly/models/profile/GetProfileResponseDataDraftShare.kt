@@ -67,12 +67,12 @@ data class GetProfileResponseDataDraftShare (
     /**
      * 
      *
-     * Values: MINIMAL,SPOTLIGHT,GRID,LEADERBOARD
+     * Values: GRID,MINIMAL,SPOTLIGHT,LEADERBOARD
      */
     enum class Template(val value: kotlin.String) {
+        @Json(name = "grid") GRID("grid"),
         @Json(name = "minimal") MINIMAL("minimal"),
         @Json(name = "spotlight") SPOTLIGHT("spotlight"),
-        @Json(name = "grid") GRID("grid"),
         @Json(name = "leaderboard") LEADERBOARD("leaderboard");
     }
 }

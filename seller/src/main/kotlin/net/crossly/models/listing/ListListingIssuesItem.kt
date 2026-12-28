@@ -114,7 +114,7 @@ data class ListListingIssuesItem (
     /**
      * 
      *
-     * Values: SOLD_BUT_LIVE,PARTIALLY_DELISTED,QTY_MISMATCH,PRICE_DRIFT,MISSING_SKU,PUBLISH_FAILED,STALE_SYNC,UNLINKED_LIVE
+     * Values: SOLD_BUT_LIVE,PARTIALLY_DELISTED,QTY_MISMATCH,PRICE_DRIFT,MISSING_SKU,PUBLISH_FAILED,STALE_SYNC,UNLINKED_LIVE,PLATFORM_HIDDEN,EBAY_MULTI_VARIATION
      */
     enum class Type(val value: kotlin.String) {
         @Json(name = "sold_but_live") SOLD_BUT_LIVE("sold_but_live"),
@@ -124,16 +124,18 @@ data class ListListingIssuesItem (
         @Json(name = "missing_sku") MISSING_SKU("missing_sku"),
         @Json(name = "publish_failed") PUBLISH_FAILED("publish_failed"),
         @Json(name = "stale_sync") STALE_SYNC("stale_sync"),
-        @Json(name = "unlinked_live") UNLINKED_LIVE("unlinked_live");
+        @Json(name = "unlinked_live") UNLINKED_LIVE("unlinked_live"),
+        @Json(name = "platform_hidden") PLATFORM_HIDDEN("platform_hidden"),
+        @Json(name = "ebay_multi_variation") EBAY_MULTI_VARIATION("ebay_multi_variation");
     }
     /**
      * 
      *
-     * Values: INFO,WARNING,DANGER
+     * Values: WARNING,INFO,DANGER
      */
     enum class Severity(val value: kotlin.String) {
-        @Json(name = "info") INFO("info"),
         @Json(name = "warning") WARNING("warning"),
+        @Json(name = "info") INFO("info"),
         @Json(name = "danger") DANGER("danger");
     }
 }

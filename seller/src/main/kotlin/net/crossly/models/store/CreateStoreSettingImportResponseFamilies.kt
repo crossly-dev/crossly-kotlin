@@ -60,14 +60,14 @@ data class CreateStoreSettingImportResponseFamilies (
     /**
      * 
      *
-     * Values: CURRENCY,SHIPPING,AUTOMATION,VACATION,RESTOCK,LISTING_MINUS_DEFAULTS,PACKING_MINUS_SLIP,SHIPPING_MINUS_PROTECTION,CHANNEL_MINUS_INVENTORY,PRICE_MINUS_RULES,FIELD_MINUS_RULES,POLICIES,DETECTED_MINUS_EVENTS,AI_MINUS_CONFIG,PRODUCT_MINUS_FEEDS,SMART_MINUS_ACTIONS,EXTERNAL_MINUS_SALES,INVENTORY_MINUS_LABELS
+     * Values: CURRENCY,SHIPPING,AUTOMATION,RESTOCK,VACATION,LISTING_MINUS_DEFAULTS,PACKING_MINUS_SLIP,SHIPPING_MINUS_PROTECTION,CHANNEL_MINUS_INVENTORY,PRICE_MINUS_RULES,FIELD_MINUS_RULES,POLICIES,DETECTED_MINUS_EVENTS,AI_MINUS_CONFIG,PRODUCT_MINUS_FEEDS,SMART_MINUS_ACTIONS,EXTERNAL_MINUS_SALES,INVENTORY_MINUS_LABELS
      */
     enum class Family(val value: kotlin.String) {
         @Json(name = "currency") CURRENCY("currency"),
         @Json(name = "shipping") SHIPPING("shipping"),
         @Json(name = "automation") AUTOMATION("automation"),
-        @Json(name = "vacation") VACATION("vacation"),
         @Json(name = "restock") RESTOCK("restock"),
+        @Json(name = "vacation") VACATION("vacation"),
         @Json(name = "listing-defaults") LISTING_MINUS_DEFAULTS("listing-defaults"),
         @Json(name = "packing-slip") PACKING_MINUS_SLIP("packing-slip"),
         @Json(name = "shipping-protection") SHIPPING_MINUS_PROTECTION("shipping-protection"),

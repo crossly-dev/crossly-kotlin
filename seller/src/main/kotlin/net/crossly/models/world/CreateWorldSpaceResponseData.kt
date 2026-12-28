@@ -26,11 +26,11 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param name 
  * @param createdAt 
  * @param updatedAt 
- * @param status 
  * @param slug 
  * @param venue 
  * @param hostUserId 
@@ -43,6 +43,9 @@ import com.squareup.moshi.Json
 
 data class CreateWorldSpaceResponseData (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -54,9 +57,6 @@ data class CreateWorldSpaceResponseData (
 
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "slug")
     val slug: kotlin.String,

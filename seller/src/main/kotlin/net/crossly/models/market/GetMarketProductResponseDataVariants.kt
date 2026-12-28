@@ -28,9 +28,9 @@ import com.squareup.moshi.Json
  *
  * @param id 
  * @param label 
- * @param sortKey 
  * @param skuId 
  * @param tradesCount 
+ * @param sortKey 
  * @param externalId 
  * @param externalSource 
  * @param externalSyncedAt 
@@ -48,14 +48,14 @@ data class GetMarketProductResponseDataVariants (
     @Json(name = "label")
     val label: kotlin.String,
 
-    @Json(name = "sortKey")
-    val sortKey: java.math.BigDecimal,
-
     @Json(name = "skuId")
     val skuId: kotlin.String,
 
     @Json(name = "tradesCount")
     val tradesCount: java.math.BigDecimal,
+
+    @Json(name = "sortKey")
+    val sortKey: java.math.BigDecimal,
 
     @Json(name = "externalId")
     val externalId: kotlin.String? = null,

@@ -53,13 +53,13 @@ data class UpdateInboxConversationRequest (
     /**
      * 
      *
-     * Values: OPEN,CLOSED,REPLIED,SPAM
+     * Values: OPEN,CLOSED,SPAM,REPLIED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "open") OPEN("open"),
         @Json(name = "closed") CLOSED("closed"),
-        @Json(name = "replied") REPLIED("replied"),
-        @Json(name = "spam") SPAM("spam");
+        @Json(name = "spam") SPAM("spam"),
+        @Json(name = "replied") REPLIED("replied");
     }
 }
 

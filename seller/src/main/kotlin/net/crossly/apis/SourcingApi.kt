@@ -22,6 +22,8 @@ package net.crossly.apis
 
 import java.io.IOException
 
+import net.crossly.models.sourcing.CreateSourcingLinkRequest
+import net.crossly.models.sourcing.CreateSourcingLinkResponse
 import net.crossly.models.sourcing.CreateSourcingReceiptRequest
 import net.crossly.models.sourcing.CreateSourcingReceiptResponse
 import net.crossly.models.common.Error
@@ -50,6 +52,77 @@ class SourcingApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePat
         val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.baseUrlKey, "https://crossly.net/api")
         }
+    }
+
+    /**
+    * Price a retail product link: the product, its resale comps and the profit per marketplace.
+    * Reads the product behind a store link (Amazon, Walmart, Target, Best Buy, any Shopify store, and ~190 more; other sites through their own product tags), searches the resale marketplaces for it, and returns per marketplace the median resale price, its selling fees, what you keep, and the profit against the store price. Errors use the standard envelope with error.code one of invalid_link, not_a_product_page, unsupported_store, product_not_found, store_unavailable.
+    * @param createSourcingLinkRequest  
+    * @return CreateSourcingLinkResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createSourcingLink(createSourcingLinkRequest: CreateSourcingLinkRequest) : CreateSourcingLinkResponse {
+        val localVarResponse = createSourcingLinkWithHttpInfo(createSourcingLinkRequest = createSourcingLinkRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateSourcingLinkResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Price a retail product link: the product, its resale comps and the profit per marketplace.
+    * Reads the product behind a store link (Amazon, Walmart, Target, Best Buy, any Shopify store, and ~190 more; other sites through their own product tags), searches the resale marketplaces for it, and returns per marketplace the median resale price, its selling fees, what you keep, and the profit against the store price. Errors use the standard envelope with error.code one of invalid_link, not_a_product_page, unsupported_store, product_not_found, store_unavailable.
+    * @param createSourcingLinkRequest  
+    * @return ApiResponse<CreateSourcingLinkResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createSourcingLinkWithHttpInfo(createSourcingLinkRequest: CreateSourcingLinkRequest) : ApiResponse<CreateSourcingLinkResponse?> {
+        val localVariableConfig = createSourcingLinkRequestConfig(createSourcingLinkRequest = createSourcingLinkRequest)
+
+        return request<CreateSourcingLinkRequest, CreateSourcingLinkResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createSourcingLink
+    *
+    * @param createSourcingLinkRequest  
+    * @return RequestConfig
+    */
+    fun createSourcingLinkRequestConfig(createSourcingLinkRequest: CreateSourcingLinkRequest) : RequestConfig<CreateSourcingLinkRequest> {
+        val localVariableBody = createSourcingLinkRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/sourcing/link",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
     }
 
     /**

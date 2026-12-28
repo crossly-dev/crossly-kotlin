@@ -28,23 +28,23 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
  * @param updatedAt 
- * @param status 
- * @param merchantId 
  * @param cosmeticId 
+ * @param merchantId 
  * @param creatorSubjectId 
  * @param designerRoyaltyBps 
  * @param fundingAtEligibleCents 
  * @param distinctHoldersAtEligible 
  * @param holderPriority 
  * @param retailPriceCents 
- * @param unitCostCents 
  * @param acceptedAt 
  * @param completedAt 
  * @param creatorUserId 
  * @param editionSize 
+ * @param unitCostCents 
  * @param runCostCents 
  * @param holderPriceCents 
  * @param designBrief 
@@ -56,6 +56,9 @@ import com.squareup.moshi.Json
 
 data class GetProductionCandidateResponseCandidates (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -65,14 +68,11 @@ data class GetProductionCandidateResponseCandidates (
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
 
-    @Json(name = "status")
-    val status: kotlin.String,
+    @Json(name = "cosmeticId")
+    val cosmeticId: kotlin.String,
 
     @Json(name = "merchantId")
     val merchantId: kotlin.String,
-
-    @Json(name = "cosmeticId")
-    val cosmeticId: kotlin.String,
 
     @Json(name = "creatorSubjectId")
     val creatorSubjectId: kotlin.String,
@@ -92,9 +92,6 @@ data class GetProductionCandidateResponseCandidates (
     @Json(name = "retailPriceCents")
     val retailPriceCents: java.math.BigDecimal? = null,
 
-    @Json(name = "unitCostCents")
-    val unitCostCents: java.math.BigDecimal? = null,
-
     @Json(name = "acceptedAt")
     val acceptedAt: java.time.OffsetDateTime? = null,
 
@@ -106,6 +103,9 @@ data class GetProductionCandidateResponseCandidates (
 
     @Json(name = "editionSize")
     val editionSize: java.math.BigDecimal? = null,
+
+    @Json(name = "unitCostCents")
+    val unitCostCents: java.math.BigDecimal? = null,
 
     @Json(name = "runCostCents")
     val runCostCents: java.math.BigDecimal? = null,

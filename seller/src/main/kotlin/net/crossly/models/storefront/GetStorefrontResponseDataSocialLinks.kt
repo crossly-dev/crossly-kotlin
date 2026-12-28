@@ -26,9 +26,9 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param facebook 
  * @param website 
  * @param x 
+ * @param facebook 
  * @param instagram 
  * @param tiktok 
  * @param youtube 
@@ -37,14 +37,14 @@ import com.squareup.moshi.Json
 
 data class GetStorefrontResponseDataSocialLinks (
 
-    @Json(name = "facebook")
-    val facebook: kotlin.String? = null,
-
     @Json(name = "website")
     val website: kotlin.String? = null,
 
     @Json(name = "x")
     val x: kotlin.String? = null,
+
+    @Json(name = "facebook")
+    val facebook: kotlin.String? = null,
 
     @Json(name = "instagram")
     val instagram: kotlin.String? = null,

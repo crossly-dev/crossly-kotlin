@@ -35,12 +35,12 @@ import com.squareup.moshi.Json
  * @param sellThroughRate 
  * @param medianDaysToSell 
  * @param takeRate 
+ * @param favoriteRate 
  * @param shippingSubsidy 
  * @param cancelRate 
  * @param returnRate 
  * @param offerAcceptRate 
  * @param avgOfferPctOfAsk 
- * @param favoriteRate 
  * @param viewsPerListingDay 
  */
 
@@ -70,6 +70,9 @@ data class GetAnalyticMarketplaceByPlatformResponseDataRowMetrics (
     @Json(name = "takeRate")
     val takeRate: GetAnalyticMarketplaceByPlatformResponseDataRowMetricsNetSales,
 
+    @Json(name = "favoriteRate")
+    val favoriteRate: GetAnalyticMarketplaceByPlatformResponseDataRowMetricsNetSales,
+
     @Json(name = "shippingSubsidy")
     val shippingSubsidy: GetAnalyticMarketplaceByPlatformResponseDataRowMetricsNetSales,
 
@@ -84,9 +87,6 @@ data class GetAnalyticMarketplaceByPlatformResponseDataRowMetrics (
 
     @Json(name = "avgOfferPctOfAsk")
     val avgOfferPctOfAsk: GetAnalyticMarketplaceByPlatformResponseDataRowMetricsNetSales,
-
-    @Json(name = "favoriteRate")
-    val favoriteRate: GetAnalyticMarketplaceByPlatformResponseDataRowMetricsNetSales,
 
     @Json(name = "viewsPerListingDay")
     val viewsPerListingDay: GetAnalyticMarketplaceByPlatformResponseDataRowMetricsNetSales

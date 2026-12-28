@@ -275,7 +275,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **status** | **kotlin.String**| open &#x3D; pending + approved (default), all, or one status. | [optional] [enum: all, expired, pending, cancelled, open, failed, applied, rejected, approved]
+ **status** | **kotlin.String**| open &#x3D; pending + approved (default), all, or one status. | [optional] [enum: all, expired, pending, open, cancelled, failed, approved, rejected, applied]
  **page** | **java.math.BigDecimal**|  | [optional]
  **pageSize** | **java.math.BigDecimal**|  | [optional]
 

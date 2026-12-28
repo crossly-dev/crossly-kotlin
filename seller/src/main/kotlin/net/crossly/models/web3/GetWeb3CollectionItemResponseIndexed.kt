@@ -43,11 +43,11 @@ data class GetWeb3CollectionItemResponseIndexed (
     /**
      * 
      *
-     * Values: NONE,RUNNING,DONE
+     * Values: RUNNING,NONE,DONE
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "none") NONE("none"),
         @Json(name = "running") RUNNING("running"),
+        @Json(name = "none") NONE("none"),
         @Json(name = "done") DONE("done");
     }
 }

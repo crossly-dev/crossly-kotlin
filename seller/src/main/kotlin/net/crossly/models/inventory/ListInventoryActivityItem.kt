@@ -26,24 +26,27 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param type 
  * @param id 
  * @param createdAt 
  * @param userId 
- * @param type 
+ * @param note 
  * @param platform 
  * @param actorUserId 
  * @param inventoryItemId 
  * @param orderId 
- * @param costCents 
- * @param note 
  * @param reason 
  * @param delta 
  * @param quantityBefore 
  * @param quantityAfter 
  * @param saleId 
+ * @param costCents 
  */
 
 data class ListInventoryActivityItem (
+
+    @Json(name = "type")
+    val type: kotlin.String,
 
     @Json(name = "id")
     val id: kotlin.String,
@@ -54,8 +57,8 @@ data class ListInventoryActivityItem (
     @Json(name = "userId")
     val userId: kotlin.String,
 
-    @Json(name = "type")
-    val type: kotlin.String,
+    @Json(name = "note")
+    val note: kotlin.String? = null,
 
     @Json(name = "platform")
     val platform: kotlin.String? = null,
@@ -68,12 +71,6 @@ data class ListInventoryActivityItem (
 
     @Json(name = "orderId")
     val orderId: kotlin.String? = null,
-
-    @Json(name = "costCents")
-    val costCents: java.math.BigDecimal? = null,
-
-    @Json(name = "note")
-    val note: kotlin.String? = null,
 
     @Json(name = "reason")
     val reason: kotlin.String? = null,
@@ -88,7 +85,10 @@ data class ListInventoryActivityItem (
     val quantityAfter: java.math.BigDecimal? = null,
 
     @Json(name = "saleId")
-    val saleId: kotlin.String? = null
+    val saleId: kotlin.String? = null,
+
+    @Json(name = "costCents")
+    val costCents: java.math.BigDecimal? = null
 
 )
 

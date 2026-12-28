@@ -110,18 +110,18 @@ data class GetSearchResponseTop (
     /**
      * 
      *
-     * Values: ID,BRAND,EMAIL,TEXT,SKU,LISTING_ID,TITLE,ORDER_ID,URL,BUYER,BARCODE,TRACKING
+     * Values: URL,ID,BRAND,EMAIL,TEXT,TITLE,SKU,LISTING_ID,ORDER_ID,BUYER,BARCODE,TRACKING
      */
     enum class Matched(val value: kotlin.String) {
+        @Json(name = "url") URL("url"),
         @Json(name = "id") ID("id"),
         @Json(name = "brand") BRAND("brand"),
         @Json(name = "email") EMAIL("email"),
         @Json(name = "text") TEXT("text"),
+        @Json(name = "title") TITLE("title"),
         @Json(name = "sku") SKU("sku"),
         @Json(name = "listing_id") LISTING_ID("listing_id"),
-        @Json(name = "title") TITLE("title"),
         @Json(name = "order_id") ORDER_ID("order_id"),
-        @Json(name = "url") URL("url"),
         @Json(name = "buyer") BUYER("buyer"),
         @Json(name = "barcode") BARCODE("barcode"),
         @Json(name = "tracking") TRACKING("tracking");

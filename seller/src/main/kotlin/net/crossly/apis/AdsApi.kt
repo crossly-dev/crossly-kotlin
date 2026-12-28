@@ -2652,10 +2652,10 @@ class AdsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
      * enum for parameter sort
      */
      enum class Sort_listMarketplaceAds(val value: kotlin.String) {
+         @Json(name = "platform") PLATFORM("platform"),
          @Json(name = "name") NAME("name"),
          @Json(name = "sales") SALES("sales"),
          @Json(name = "listings") LISTINGS("listings"),
-         @Json(name = "platform") PLATFORM("platform"),
          ;
      }
 

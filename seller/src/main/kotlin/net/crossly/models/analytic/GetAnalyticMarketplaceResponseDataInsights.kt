@@ -65,17 +65,17 @@ data class GetAnalyticMarketplaceResponseDataInsights (
     /**
      * 
      *
-     * Values: INFO,WARN,OPPORTUNITY
+     * Values: WARN,INFO,OPPORTUNITY
      */
     enum class Severity(val value: kotlin.String) {
-        @Json(name = "info") INFO("info"),
         @Json(name = "warn") WARN("warn"),
+        @Json(name = "info") INFO("info"),
         @Json(name = "opportunity") OPPORTUNITY("opportunity");
     }
     /**
      * 
      *
-     * Values: ORDERS,NET_SALES,NET_PROFIT,UNITS_SOLD,ASP,MARGIN_RATE,SELL_THROUGH_RATE,MEDIAN_DAYS_TO_SELL,ACTIVE_LISTINGS,TAKE_RATE,GROSS_SALES,REFUNDS,FEES,SHIPPING_COST,SHIPPING_CHARGED,SHIPPING_SUBSIDY,COGS,ROI,LISTED_COUNT,P75_DAYS_TO_SELL,CANCEL_RATE,RETURN_RATE,OFFERS,OFFER_ACCEPT_RATE,AVG_OFFER_PCT_OF_ASK,OFFERS_SENT,OFFER_CONVERT_RATE,OFFER_GROSS_SALES,OFFER_NET_PROFIT,OFFER_DISCOUNT_GIVEN,VIEWS,FAVORITES,FAVORITE_RATE,VIEW_TO_OFFER_RATE,VIEWS_PER_LISTING_DAY,CROSSPOST_COVERAGE,STALE_SHARE,COST_COVERAGE
+     * Values: ORDERS,NET_SALES,NET_PROFIT,UNITS_SOLD,ASP,MARGIN_RATE,SELL_THROUGH_RATE,MEDIAN_DAYS_TO_SELL,ACTIVE_LISTINGS,TAKE_RATE,FAVORITE_RATE,VIEW_TO_OFFER_RATE,SHIPPING_SUBSIDY,CANCEL_RATE,RETURN_RATE,OFFER_ACCEPT_RATE,AVG_OFFER_PCT_OF_ASK,VIEWS_PER_LISTING_DAY,GROSS_SALES,REFUNDS,FEES,SHIPPING_COST,SHIPPING_CHARGED,COGS,ROI,LISTED_COUNT,P75_DAYS_TO_SELL,OFFERS,OFFERS_SENT,OFFER_CONVERT_RATE,OFFER_GROSS_SALES,OFFER_NET_PROFIT,OFFER_DISCOUNT_GIVEN,VIEWS,FAVORITES,CROSSPOST_COVERAGE,STALE_SHARE,COST_COVERAGE
      */
     enum class MetricId(val value: kotlin.String) {
         @Json(name = "orders") ORDERS("orders"),
@@ -88,21 +88,24 @@ data class GetAnalyticMarketplaceResponseDataInsights (
         @Json(name = "medianDaysToSell") MEDIAN_DAYS_TO_SELL("medianDaysToSell"),
         @Json(name = "activeListings") ACTIVE_LISTINGS("activeListings"),
         @Json(name = "takeRate") TAKE_RATE("takeRate"),
+        @Json(name = "favoriteRate") FAVORITE_RATE("favoriteRate"),
+        @Json(name = "viewToOfferRate") VIEW_TO_OFFER_RATE("viewToOfferRate"),
+        @Json(name = "shippingSubsidy") SHIPPING_SUBSIDY("shippingSubsidy"),
+        @Json(name = "cancelRate") CANCEL_RATE("cancelRate"),
+        @Json(name = "returnRate") RETURN_RATE("returnRate"),
+        @Json(name = "offerAcceptRate") OFFER_ACCEPT_RATE("offerAcceptRate"),
+        @Json(name = "avgOfferPctOfAsk") AVG_OFFER_PCT_OF_ASK("avgOfferPctOfAsk"),
+        @Json(name = "viewsPerListingDay") VIEWS_PER_LISTING_DAY("viewsPerListingDay"),
         @Json(name = "grossSales") GROSS_SALES("grossSales"),
         @Json(name = "refunds") REFUNDS("refunds"),
         @Json(name = "fees") FEES("fees"),
         @Json(name = "shippingCost") SHIPPING_COST("shippingCost"),
         @Json(name = "shippingCharged") SHIPPING_CHARGED("shippingCharged"),
-        @Json(name = "shippingSubsidy") SHIPPING_SUBSIDY("shippingSubsidy"),
         @Json(name = "cogs") COGS("cogs"),
         @Json(name = "roi") ROI("roi"),
         @Json(name = "listedCount") LISTED_COUNT("listedCount"),
         @Json(name = "p75DaysToSell") P75_DAYS_TO_SELL("p75DaysToSell"),
-        @Json(name = "cancelRate") CANCEL_RATE("cancelRate"),
-        @Json(name = "returnRate") RETURN_RATE("returnRate"),
         @Json(name = "offers") OFFERS("offers"),
-        @Json(name = "offerAcceptRate") OFFER_ACCEPT_RATE("offerAcceptRate"),
-        @Json(name = "avgOfferPctOfAsk") AVG_OFFER_PCT_OF_ASK("avgOfferPctOfAsk"),
         @Json(name = "offersSent") OFFERS_SENT("offersSent"),
         @Json(name = "offerConvertRate") OFFER_CONVERT_RATE("offerConvertRate"),
         @Json(name = "offerGrossSales") OFFER_GROSS_SALES("offerGrossSales"),
@@ -110,9 +113,6 @@ data class GetAnalyticMarketplaceResponseDataInsights (
         @Json(name = "offerDiscountGiven") OFFER_DISCOUNT_GIVEN("offerDiscountGiven"),
         @Json(name = "views") VIEWS("views"),
         @Json(name = "favorites") FAVORITES("favorites"),
-        @Json(name = "favoriteRate") FAVORITE_RATE("favoriteRate"),
-        @Json(name = "viewToOfferRate") VIEW_TO_OFFER_RATE("viewToOfferRate"),
-        @Json(name = "viewsPerListingDay") VIEWS_PER_LISTING_DAY("viewsPerListingDay"),
         @Json(name = "crosspostCoverage") CROSSPOST_COVERAGE("crosspostCoverage"),
         @Json(name = "staleShare") STALE_SHARE("staleShare"),
         @Json(name = "costCoverage") COST_COVERAGE("costCoverage");

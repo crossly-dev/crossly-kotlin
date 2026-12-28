@@ -6885,8 +6885,8 @@ class Web3Api(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) {
      * enum for parameter sort
      */
      enum class Sort_listWeb3BrowseCollections(val value: kotlin.String) {
-         @Json(name = "name") NAME("name"),
          @Json(name = "new") NEW("new"),
+         @Json(name = "name") NAME("name"),
          @Json(name = "hot") HOT("hot"),
          @Json(name = "floor") FLOOR("floor"),
          @Json(name = "volume") VOLUME("volume"),

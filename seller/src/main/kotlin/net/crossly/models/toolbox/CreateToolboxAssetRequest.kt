@@ -68,13 +68,13 @@ data class CreateToolboxAssetRequest (
     /**
      * 
      *
-     * Values: PACKAGE,IMAGE,MODEL,SCRIPT,SOUND,ANIMATION,PLUGIN
+     * Values: IMAGE,MODEL,SCRIPT,PACKAGE,SOUND,ANIMATION,PLUGIN
      */
     enum class Kind(val value: kotlin.String) {
-        @Json(name = "package") PACKAGE("package"),
         @Json(name = "image") IMAGE("image"),
         @Json(name = "model") MODEL("model"),
         @Json(name = "script") SCRIPT("script"),
+        @Json(name = "package") PACKAGE("package"),
         @Json(name = "sound") SOUND("sound"),
         @Json(name = "animation") ANIMATION("animation"),
         @Json(name = "plugin") PLUGIN("plugin");

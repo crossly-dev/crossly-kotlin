@@ -57,12 +57,12 @@ data class CreateOrderEventResponseData (
     /**
      * 
      *
-     * Values: APPLIED,REJECTED,STALE,DUPLICATE
+     * Values: STALE,REJECTED,APPLIED,DUPLICATE
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "applied") APPLIED("applied"),
-        @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "stale") STALE("stale"),
+        @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "applied") APPLIED("applied"),
         @Json(name = "duplicate") DUPLICATE("duplicate");
     }
 }

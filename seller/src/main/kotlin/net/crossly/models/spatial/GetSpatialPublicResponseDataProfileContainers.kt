@@ -69,11 +69,11 @@ data class GetSpatialPublicResponseDataProfileContainers (
     /**
      * Which face is open. Defaults to `front` where omitted.
      *
-     * Values: SURFACE,TOP,FRONT
+     * Values: TOP,SURFACE,FRONT
      */
     enum class Access(val value: kotlin.String) {
-        @Json(name = "surface") SURFACE("surface"),
         @Json(name = "top") TOP("top"),
+        @Json(name = "surface") SURFACE("surface"),
         @Json(name = "front") FRONT("front");
     }
 }

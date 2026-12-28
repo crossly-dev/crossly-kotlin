@@ -26,25 +26,25 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: UPDATED_AT,SKU,QUANTITY,TAGS,LABELS,DAYS_LISTED,QUALITY,ENGAGEMENT
+ * Values: TAGS,UPDATED_AT,LABELS,SKU,QUANTITY,DAYS_LISTED,QUALITY,ENGAGEMENT
  */
 
 enum class CreateSavedViewRequestLayoutMobileMetaItem(val value: kotlin.String) {
 
+    @Json(name = "tags")
+    TAGS("tags"),
+
     @Json(name = "updated_at")
     UPDATED_AT("updated_at"),
+
+    @Json(name = "labels")
+    LABELS("labels"),
 
     @Json(name = "sku")
     SKU("sku"),
 
     @Json(name = "quantity")
     QUANTITY("quantity"),
-
-    @Json(name = "tags")
-    TAGS("tags"),
-
-    @Json(name = "labels")
-    LABELS("labels"),
 
     @Json(name = "days_listed")
     DAYS_LISTED("days_listed"),

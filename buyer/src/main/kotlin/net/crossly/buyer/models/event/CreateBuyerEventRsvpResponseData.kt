@@ -27,12 +27,16 @@ import com.squareup.moshi.Json
  * 
  *
  * @param status 
+ * @param occurrenceAt 
  */
 
 data class CreateBuyerEventRsvpResponseData (
 
     @Json(name = "status")
-    val status: CreateBuyerEventRsvpResponseData.Status
+    val status: CreateBuyerEventRsvpResponseData.Status,
+
+    @Json(name = "occurrenceAt")
+    val occurrenceAt: kotlin.String
 
 ) {
 

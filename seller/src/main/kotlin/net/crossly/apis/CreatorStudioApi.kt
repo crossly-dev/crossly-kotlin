@@ -1236,7 +1236,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Hide a buyer review from your public page (it is kept, and its rating still counts).
     * 
     * @param reviewId  
-    * @param reasonRequest2  (optional)
+    * @param reasonRequest  (optional)
     * @return CreatorReviewResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1246,8 +1246,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorReviewHide(reviewId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : CreatorReviewResponse {
-        val localVarResponse = createCreatorReviewHideWithHttpInfo(reviewId = reviewId, reasonRequest2 = reasonRequest2)
+    fun createCreatorReviewHide(reviewId: kotlin.String, reasonRequest: ReasonRequest? = null) : CreatorReviewResponse {
+        val localVarResponse = createCreatorReviewHideWithHttpInfo(reviewId = reviewId, reasonRequest = reasonRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorReviewResponse
@@ -1268,17 +1268,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Hide a buyer review from your public page (it is kept, and its rating still counts).
     * 
     * @param reviewId  
-    * @param reasonRequest2  (optional)
+    * @param reasonRequest  (optional)
     * @return ApiResponse<CreatorReviewResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorReviewHideWithHttpInfo(reviewId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : ApiResponse<CreatorReviewResponse?> {
-        val localVariableConfig = createCreatorReviewHideRequestConfig(reviewId = reviewId, reasonRequest2 = reasonRequest2)
+    fun createCreatorReviewHideWithHttpInfo(reviewId: kotlin.String, reasonRequest: ReasonRequest? = null) : ApiResponse<CreatorReviewResponse?> {
+        val localVariableConfig = createCreatorReviewHideRequestConfig(reviewId = reviewId, reasonRequest = reasonRequest)
 
-        return request<ReasonRequest2, CreatorReviewResponse>(
+        return request<ReasonRequest, CreatorReviewResponse>(
             localVariableConfig
         )
     }
@@ -1287,11 +1287,11 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation createCreatorReviewHide
     *
     * @param reviewId  
-    * @param reasonRequest2  (optional)
+    * @param reasonRequest  (optional)
     * @return RequestConfig
     */
-    fun createCreatorReviewHideRequestConfig(reviewId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : RequestConfig<ReasonRequest2> {
-        val localVariableBody = reasonRequest2
+    fun createCreatorReviewHideRequestConfig(reviewId: kotlin.String, reasonRequest: ReasonRequest? = null) : RequestConfig<ReasonRequest> {
+        val localVariableBody = reasonRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
@@ -1384,7 +1384,7 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Report a buyer review to Crossly (abuse, spam, not a real buyer).
     * 
     * @param reviewId  
-    * @param reasonRequest  (optional)
+    * @param reasonRequest2  (optional)
     * @return CreatorReviewResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1394,8 +1394,8 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createCreatorReviewReport(reviewId: kotlin.String, reasonRequest: ReasonRequest? = null) : CreatorReviewResponse {
-        val localVarResponse = createCreatorReviewReportWithHttpInfo(reviewId = reviewId, reasonRequest = reasonRequest)
+    fun createCreatorReviewReport(reviewId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : CreatorReviewResponse {
+        val localVarResponse = createCreatorReviewReportWithHttpInfo(reviewId = reviewId, reasonRequest2 = reasonRequest2)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as CreatorReviewResponse
@@ -1416,17 +1416,17 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * Report a buyer review to Crossly (abuse, spam, not a real buyer).
     * 
     * @param reviewId  
-    * @param reasonRequest  (optional)
+    * @param reasonRequest2  (optional)
     * @return ApiResponse<CreatorReviewResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createCreatorReviewReportWithHttpInfo(reviewId: kotlin.String, reasonRequest: ReasonRequest? = null) : ApiResponse<CreatorReviewResponse?> {
-        val localVariableConfig = createCreatorReviewReportRequestConfig(reviewId = reviewId, reasonRequest = reasonRequest)
+    fun createCreatorReviewReportWithHttpInfo(reviewId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : ApiResponse<CreatorReviewResponse?> {
+        val localVariableConfig = createCreatorReviewReportRequestConfig(reviewId = reviewId, reasonRequest2 = reasonRequest2)
 
-        return request<ReasonRequest, CreatorReviewResponse>(
+        return request<ReasonRequest2, CreatorReviewResponse>(
             localVariableConfig
         )
     }
@@ -1435,11 +1435,11 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
     * To obtain the request config of the operation createCreatorReviewReport
     *
     * @param reviewId  
-    * @param reasonRequest  (optional)
+    * @param reasonRequest2  (optional)
     * @return RequestConfig
     */
-    fun createCreatorReviewReportRequestConfig(reviewId: kotlin.String, reasonRequest: ReasonRequest? = null) : RequestConfig<ReasonRequest> {
-        val localVariableBody = reasonRequest
+    fun createCreatorReviewReportRequestConfig(reviewId: kotlin.String, reasonRequest2: ReasonRequest2? = null) : RequestConfig<ReasonRequest2> {
+        val localVariableBody = reasonRequest2
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
@@ -3349,9 +3349,9 @@ class CreatorStudioApi(basePath: kotlin.String = defaultBasePath) : ApiClient(ba
          @Json(name = "draft") DRAFT("draft"),
          @Json(name = "live") LIVE("live"),
          @Json(name = "paused") PAUSED("paused"),
+         @Json(name = "rejected") REJECTED("rejected"),
          @Json(name = "in_review") IN_REVIEW("in_review"),
          @Json(name = "changes_requested") CHANGES_REQUESTED("changes_requested"),
-         @Json(name = "rejected") REJECTED("rejected"),
          @Json(name = "retired") RETIRED("retired"),
          ;
      }

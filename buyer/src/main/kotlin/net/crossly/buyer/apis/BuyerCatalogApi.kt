@@ -578,11 +578,11 @@ class BuyerCatalogApi(basePath: kotlin.String = defaultBasePath) : ApiClient(bas
      * enum for parameter ns
      */
      enum class Ns_getBuyerAnywhere(val value: kotlin.String) {
-         @Json(name = "discogs") DISCOGS("discogs"),
-         @Json(name = "tcgplayer") TCGPLAYER("tcgplayer"),
          @Json(name = "gtin") GTIN("gtin"),
          @Json(name = "style_code") STYLE_CODE("style_code"),
          @Json(name = "lego_set") LEGO_SET("lego_set"),
+         @Json(name = "tcgplayer") TCGPLAYER("tcgplayer"),
+         @Json(name = "discogs") DISCOGS("discogs"),
          @Json(name = "asin") ASIN("asin"),
          ;
      }

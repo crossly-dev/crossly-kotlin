@@ -4484,7 +4484,7 @@ Name | Type | Description  | Notes
  **chain** | **kotlin.String**|  | [optional] [enum: ethereum, base, polygon, arbitrum, optimism, solana]
  **category** | **kotlin.String**|  | [optional] [enum: pfps, art, gaming, memberships, music, photography, sports-collectibles, physical-collectibles, virtual-worlds, domains]
  **q** | **kotlin.String**|  | [optional]
- **sort** | **kotlin.String**|  | [optional] [enum: name, new, hot, floor, volume]
+ **sort** | **kotlin.String**|  | [optional] [enum: new, name, hot, floor, volume]
  **listed** | **kotlin.Boolean**|  | [optional]
  **verified** | **kotlin.Boolean**|  | [optional]
  **floorMin** | **kotlin.String**| Floor range in the chosen chain&#39;s native coin, e.g. 0.5 (ETH); ignored without a chain. | [optional]

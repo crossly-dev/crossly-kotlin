@@ -26,16 +26,16 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: SALE,MESSAGE,OTHER,SHIP_BY,OFFER,DISCONNECTED,PUBLISH_FAILED,DELIST_FAILED,STALE_LISTING
+ * Values: MESSAGE,SALE,OTHER,SHIP_BY,OFFER,DISCONNECTED,PUBLISH_FAILED,DELIST_FAILED,STALE_LISTING
  */
 
 enum class UpdateDiscordAlertRequestMutedItem(val value: kotlin.String) {
 
-    @Json(name = "sale")
-    SALE("sale"),
-
     @Json(name = "message")
     MESSAGE("message"),
+
+    @Json(name = "sale")
+    SALE("sale"),
 
     @Json(name = "other")
     OTHER("other"),

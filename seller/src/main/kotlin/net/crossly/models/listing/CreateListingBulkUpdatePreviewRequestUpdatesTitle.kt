@@ -51,11 +51,11 @@ data class CreateListingBulkUpdatePreviewRequestUpdatesTitle (
     /**
      * 
      *
-     * Values: SET,REMOVE,INSERT_START,INSERT_END,FIND_REPLACE
+     * Values: REMOVE,SET,INSERT_START,INSERT_END,FIND_REPLACE
      */
     enum class Action(val value: kotlin.String) {
-        @Json(name = "set") SET("set"),
         @Json(name = "remove") REMOVE("remove"),
+        @Json(name = "set") SET("set"),
         @Json(name = "insert_start") INSERT_START("insert_start"),
         @Json(name = "insert_end") INSERT_END("insert_end"),
         @Json(name = "find_replace") FIND_REPLACE("find_replace");

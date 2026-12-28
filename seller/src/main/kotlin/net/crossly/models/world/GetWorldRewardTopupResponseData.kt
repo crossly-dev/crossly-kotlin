@@ -96,12 +96,12 @@ data class GetWorldRewardTopupResponseData (
     /**
      * 
      *
-     * Values: EXPIRED,CANCELLED,OPEN,PAID,REFUSED,PAYING
+     * Values: EXPIRED,OPEN,CANCELLED,PAID,REFUSED,PAYING
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "expired") EXPIRED("expired"),
-        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
+        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "paid") PAID("paid"),
         @Json(name = "refused") REFUSED("refused"),
         @Json(name = "paying") PAYING("paying");

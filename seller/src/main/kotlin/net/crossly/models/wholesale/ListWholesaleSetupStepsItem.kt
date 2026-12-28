@@ -72,12 +72,12 @@ data class ListWholesaleSetupStepsItem (
     /**
      * The Hub page that completes it (W2: the trade profile replaced Setup).
      *
-     * Values: INVOICES,PROFILE,BUYERS,CATALOGS
+     * Values: INVOICES,BUYERS,PROFILE,CATALOGS
      */
     enum class Tab(val value: kotlin.String) {
         @Json(name = "invoices") INVOICES("invoices"),
-        @Json(name = "profile") PROFILE("profile"),
         @Json(name = "buyers") BUYERS("buyers"),
+        @Json(name = "profile") PROFILE("profile"),
         @Json(name = "catalogs") CATALOGS("catalogs");
     }
 }

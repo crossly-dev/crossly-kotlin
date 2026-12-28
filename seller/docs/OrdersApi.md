@@ -4,6 +4,11 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createAppointmentBooking**](OrdersApi.md#createAppointmentBooking) | **POST** /v1/appointments/bookings | Book an open time for someone: typeId, startAt (one of the slots), timeZone, name, email, note. 409 when the time was taken.
+[**createAppointmentBookingCancel**](OrdersApi.md#createAppointmentBookingCancel) | **POST** /v1/appointments/bookings/{id}/cancel | Cancel a booked appointment (&#x60;reason&#x60; is sent to the buyer).
+[**createAppointmentBookingNoShow**](OrdersApi.md#createAppointmentBookingNoShow) | **POST** /v1/appointments/bookings/{id}/no-show | Mark that the buyer did not come to a booked appointment.
+[**createAppointmentBookingReschedule**](OrdersApi.md#createAppointmentBookingReschedule) | **POST** /v1/appointments/bookings/{id}/reschedule | Move a booked appointment to another open time (&#x60;startAt&#x60;).
+[**createAppointmentType**](OrdersApi.md#createAppointmentType) | **POST** /v1/appointments/types | Create an appointment type buyers can book on your store page: title, purpose, durationMinutes, location and limits.
 [**createLiveShipmentLabel**](OrdersApi.md#createLiveShipmentLabel) | **POST** /v1/live-shipments/{id}/label | Buy ONE label for a show box, rated for all its orders packed together; every order takes its tracking and the buyer’s extra postage is refunded.
 [**createLiveShipmentShip**](OrdersApi.md#createLiveShipmentShip) | **POST** /v1/live-shipments/{id}/ship | Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
 [**createOrderBulkCancel**](OrdersApi.md#createOrderBulkCancel) | **POST** /v1/orders/bulk-cancel | Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
@@ -35,6 +40,7 @@ Method | HTTP request | Description
 [**createOrderPlatformLabelPull**](OrdersApi.md#createOrderPlatformLabelPull) | **POST** /v1/orders/{id}/platform-label/pull | Pull the marketplace&#39;s prepaid label into Crossly (every platform with a label descriptor).
 [**createOrderPlatformLabelPurchase**](OrdersApi.md#createOrderPlatformLabelPurchase) | **POST** /v1/orders/{id}/platform-label/purchase | Buy a replacement / extra marketplace label, or have the marketplace generate it, and record it.
 [**createOrderPlatformLabelQuote**](OrdersApi.md#createOrderPlatformLabelQuote) | **POST** /v1/orders/{id}/platform-label/quote | Quote what buying a marketplace label costs, before you are charged.
+[**createOrderPrintQueuePrint**](OrdersApi.md#createOrderPrintQueuePrint) | **POST** /v1/orders/print-queue/print | Print the queue on your print agent: results per order (printed | already_printed | no_label | pull_failed | no_agent | failed, reason). Each parcel prints once; with no agent online it stops and queues nothing.
 [**createOrderPullPlatformLabel**](OrdersApi.md#createOrderPullPlatformLabel) | **POST** /v1/orders/{id}/pull-platform-label | Pull a pre-paid label from cookie platforms (Poshmark/Mercari).
 [**createOrderRate**](OrdersApi.md#createOrderRate) | **POST** /v1/orders/{id}/rates | Crossly Shipping rate quote for an order.
 [**createOrderRefund**](OrdersApi.md#createOrderRefund) | **POST** /v1/orders/{id}/refund | DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
@@ -58,6 +64,8 @@ Method | HTTP request | Description
 [**createRentalReleaseDeposit**](OrdersApi.md#createRentalReleaseDeposit) | **POST** /v1/rentals/{id}/release-deposit | Release the deposit now, without a claim.
 [**createRentalReturned**](OrdersApi.md#createRentalReturned) | **POST** /v1/rentals/{id}/returned | Mark a rental back with you. You then have 3 days to claim damage before the deposit goes back.
 [**createRentalShipped**](OrdersApi.md#createRentalShipped) | **POST** /v1/rentals/{id}/shipped | Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
+[**getAppointmentAvailability**](OrdersApi.md#getAppointmentAvailability) | **GET** /v1/appointments/availability | Your weekly appointment hours: timeZone, weekly ranges per ISO weekday (1 &#x3D; Monday) and date overrides.
+[**getAppointmentTypeSlot**](OrdersApi.md#getAppointmentTypeSlot) | **GET** /v1/appointments/types/{id}/slots | Open times of an appointment type between two dates (&#x60;start&#x60;, &#x60;end&#x60;: YYYY-MM-DD; &#x60;timeZone&#x60;: IANA).
 [**getDeviceScale**](OrdersApi.md#getDeviceScale) | **GET** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
 [**getOrder**](OrdersApi.md#getOrder) | **GET** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items.
 [**getOrderCancelEligibility**](OrdersApi.md#getOrderCancelEligibility) | **GET** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts.
@@ -73,6 +81,7 @@ Method | HTTP request | Description
 [**getOrderPlatformLabelPackingSlip**](OrdersApi.md#getOrderPlatformLabelPackingSlip) | **GET** /v1/orders/{id}/platform-label/packing-slip | A fresh link to the marketplace&#39;s own packing slip PDF.
 [**getOrderPlatformLabelState**](OrdersApi.md#getOrderPlatformLabelState) | **GET** /v1/orders/{id}/platform-label/state | The marketplace&#39;s shipment for an order (package, label, tracking). Records a label found on it.
 [**getOrderPlatformLabelUrl**](OrdersApi.md#getOrderPlatformLabelUrl) | **GET** /v1/orders/{id}/platform-label/url | A fresh, short-lived link to the marketplace&#39;s label sheet. Never stored.
+[**getOrderPrintQueue**](OrdersApi.md#getOrderPrintQueue) | **GET** /v1/orders/print-queue | The labels waiting to print: items (orderId, parcelId, platform, buyerName, itemTitle, labelReady, canPull, weightOz, ageMinutes) and agent (online, agentId, printerName, media; null when none is paired).
 [**getOrderProofOfDelivery**](OrdersApi.md#getOrderProofOfDelivery) | **GET** /v1/orders/{id}/proof-of-delivery | Proof-of-delivery evidence from the carrier&#39;s scan record (PDF, or JSON).
 [**getOrderRefundOption**](OrdersApi.md#getOrderRefundOption) | **GET** /v1/orders/{id}/refund-options | What a refund on this order may be, from the platform&#39;s declared capability: whether Crossly can refund it at all, full and/or partial, what a partial is measured against (total &#x3D; what the buyer paid, item &#x3D; the item price only), whether it may precede shipment, the platform&#39;s own reason keys (when listed, a refund&#39;s reason must be one of them), whether a comment is sent, whether the refund IS cancelling the sale (cancelsSale: Mercari, full only), whether the window closes when the order completes (untilCompleted; windowClosed &#x3D; it has) and a one-line note on what the platform does not allow.
 [**getOrderSalesTax**](OrdersApi.md#getOrderSalesTax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
@@ -86,6 +95,8 @@ Method | HTTP request | Description
 [**getRental**](OrdersApi.md#getRental) | **GET** /v1/rentals/{id} | One rental: its timeline, both sides’ condition photos, payments, extensions and what can be done next.
 [**getRentalCalendar**](OrdersApi.md#getRentalCalendar) | **GET** /v1/rentals/calendar | Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
 [**getRentalInventory**](OrdersApi.md#getRentalInventory) | **GET** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+[**listAppointmentBookings**](OrdersApi.md#listAppointmentBookings) | **GET** /v1/appointments/bookings | Booked appointments: &#x60;when&#x3D;upcoming&#x60; (default, soonest first) or &#x60;past&#x60; (latest first); page with &#x60;cursor&#x60;.
+[**listAppointmentTypes**](OrdersApi.md#listAppointmentTypes) | **GET** /v1/appointments/types | Your appointment types (viewings, consignment intake, authentication checks, calls), disabled ones too.
 [**listLayaways**](OrdersApi.md#listLayaways) | **GET** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 [**listLiveShipments**](OrdersApi.md#listLiveShipments) | **GET** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together.
 [**listLiveStreamVaultFulfilment**](OrdersApi.md#listLiveStreamVaultFulfilment) | **GET** /v1/live-streams/{id}/vault-fulfilment | A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
@@ -99,10 +110,251 @@ Method | HTTP request | Description
 [**listOrders**](OrdersApi.md#listOrders) | **GET** /v1/orders | List orders, each with its sale price, fees, SKU and line items.
 [**listRentalHistory**](OrdersApi.md#listRentalHistory) | **GET** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search.
 [**listRentals**](OrdersApi.md#listRentals) | **GET** /v1/rentals | Rentals of your items, with the ship-to and the outbound label.
+[**updateAppointmentAvailability**](OrdersApi.md#updateAppointmentAvailability) | **PUT** /v1/appointments/availability | Replace your weekly appointment hours (a missing or empty day is closed).
+[**updateAppointmentType**](OrdersApi.md#updateAppointmentType) | **PATCH** /v1/appointments/types/{id} | Change an appointment type; &#x60;active: false&#x60; disables it (booked appointments stand).
 [**updateOrder**](OrdersApi.md#updateOrder) | **PATCH** /v1/orders/{id} | Update order (status, notes, tracking).
 [**updateOrderAssignee**](OrdersApi.md#updateOrderAssignee) | **PATCH** /v1/orders/assignee | Assign many orders to a teammate, round robin across several, or unassign them (null).
 [**updateOrderAssigneeById**](OrdersApi.md#updateOrderAssigneeById) | **PATCH** /v1/orders/{id}/assignee | Assign one order to a teammate, or unassign it (null).
 
+
+<a name="createAppointmentBooking"></a>
+# **createAppointmentBooking**
+> AppointmentBookingResponse createAppointmentBooking(createAppointmentBookingRequest)
+
+Book an open time for someone: typeId, startAt (one of the slots), timeZone, name, email, note. 409 when the time was taken.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val createAppointmentBookingRequest : CreateAppointmentBookingRequest =  // CreateAppointmentBookingRequest | 
+try {
+    val result : AppointmentBookingResponse = apiInstance.createAppointmentBooking(createAppointmentBookingRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createAppointmentBooking")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createAppointmentBooking")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAppointmentBookingRequest** | **CreateAppointmentBookingRequest**|  | [optional]
+
+### Return type
+
+**AppointmentBookingResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createAppointmentBookingCancel"></a>
+# **createAppointmentBookingCancel**
+> AppointmentBookingResponse createAppointmentBookingCancel(id, reasonRequest)
+
+Cancel a booked appointment (&#x60;reason&#x60; is sent to the buyer).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val reasonRequest : ReasonRequest =  // ReasonRequest | 
+try {
+    val result : AppointmentBookingResponse = apiInstance.createAppointmentBookingCancel(id, reasonRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createAppointmentBookingCancel")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createAppointmentBookingCancel")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **reasonRequest** | **ReasonRequest**|  | [optional]
+
+### Return type
+
+**AppointmentBookingResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createAppointmentBookingNoShow"></a>
+# **createAppointmentBookingNoShow**
+> AppointmentBookingResponse createAppointmentBookingNoShow(id)
+
+Mark that the buyer did not come to a booked appointment.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : AppointmentBookingResponse = apiInstance.createAppointmentBookingNoShow(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createAppointmentBookingNoShow")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createAppointmentBookingNoShow")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+
+### Return type
+
+**AppointmentBookingResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="createAppointmentBookingReschedule"></a>
+# **createAppointmentBookingReschedule**
+> AppointmentBookingResponse createAppointmentBookingReschedule(id, createAppointmentBookingRescheduleRequest)
+
+Move a booked appointment to another open time (&#x60;startAt&#x60;).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val createAppointmentBookingRescheduleRequest : CreateAppointmentBookingRescheduleRequest =  // CreateAppointmentBookingRescheduleRequest | 
+try {
+    val result : AppointmentBookingResponse = apiInstance.createAppointmentBookingReschedule(id, createAppointmentBookingRescheduleRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createAppointmentBookingReschedule")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createAppointmentBookingReschedule")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **createAppointmentBookingRescheduleRequest** | **CreateAppointmentBookingRescheduleRequest**|  | [optional]
+
+### Return type
+
+**AppointmentBookingResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createAppointmentType"></a>
+# **createAppointmentType**
+> CreateAppointmentTypeResponse createAppointmentType(createAppointmentTypeRequest)
+
+Create an appointment type buyers can book on your store page: title, purpose, durationMinutes, location and limits.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val createAppointmentTypeRequest : CreateAppointmentTypeRequest =  // CreateAppointmentTypeRequest | 
+try {
+    val result : CreateAppointmentTypeResponse = apiInstance.createAppointmentType(createAppointmentTypeRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createAppointmentType")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createAppointmentType")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAppointmentTypeRequest** | **CreateAppointmentTypeRequest**|  | [optional]
+
+### Return type
+
+**CreateAppointmentTypeResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
 
 <a name="createLiveShipmentLabel"></a>
 # **createLiveShipmentLabel**
@@ -1591,6 +1843,53 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="createOrderPrintQueuePrint"></a>
+# **createOrderPrintQueuePrint**
+> CreateOrderPrintQueuePrintResponse createOrderPrintQueuePrint(createOrderPrintQueuePrintRequest)
+
+Print the queue on your print agent: results per order (printed | already_printed | no_label | pull_failed | no_agent | failed, reason). Each parcel prints once; with no agent online it stops and queues nothing.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val createOrderPrintQueuePrintRequest : CreateOrderPrintQueuePrintRequest =  // CreateOrderPrintQueuePrintRequest | 
+try {
+    val result : CreateOrderPrintQueuePrintResponse = apiInstance.createOrderPrintQueuePrint(createOrderPrintQueuePrintRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#createOrderPrintQueuePrint")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#createOrderPrintQueuePrint")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderPrintQueuePrintRequest** | **CreateOrderPrintQueuePrintRequest**|  | [optional]
+
+### Return type
+
+**CreateOrderPrintQueuePrintResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
 <a name="createOrderPullPlatformLabel"></a>
 # **createOrderPullPlatformLabel**
 > CreateOrderPullPlatformLabelResponse createOrderPullPlatformLabel(id)
@@ -2704,6 +3003,102 @@ Configure PersonalAccessToken:
  - **Content-Type**: application/json
  - **Accept**: application/json
 
+<a name="getAppointmentAvailability"></a>
+# **getAppointmentAvailability**
+> GetAppointmentAvailabilityResponse getAppointmentAvailability()
+
+Your weekly appointment hours: timeZone, weekly ranges per ISO weekday (1 &#x3D; Monday) and date overrides.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+try {
+    val result : GetAppointmentAvailabilityResponse = apiInstance.getAppointmentAvailability()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#getAppointmentAvailability")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#getAppointmentAvailability")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAppointmentAvailabilityResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getAppointmentTypeSlot"></a>
+# **getAppointmentTypeSlot**
+> GetAppointmentTypeSlotResponse getAppointmentTypeSlot(id, start, end, timeZone)
+
+Open times of an appointment type between two dates (&#x60;start&#x60;, &#x60;end&#x60;: YYYY-MM-DD; &#x60;timeZone&#x60;: IANA).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val start : kotlin.String = start_example // kotlin.String | 
+val end : kotlin.String = end_example // kotlin.String | 
+val timeZone : kotlin.String = timeZone_example // kotlin.String | 
+try {
+    val result : GetAppointmentTypeSlotResponse = apiInstance.getAppointmentTypeSlot(id, start, end, timeZone)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#getAppointmentTypeSlot")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#getAppointmentTypeSlot")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **start** | **kotlin.String**|  |
+ **end** | **kotlin.String**|  |
+ **timeZone** | **kotlin.String**|  |
+
+### Return type
+
+**GetAppointmentTypeSlotResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getDeviceScale"></a>
 # **getDeviceScale**
 > GetDeviceScaleResponse getDeviceScale(agentId, timeoutMs)
@@ -2759,7 +3154,7 @@ Configure PersonalAccessToken:
 
 Get one order, with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale. clientReferenceId (on the order and on each line item) is YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings; null when you gave none. Match sales by it rather than by SKU. Each line item also carries dashboardUrl, the sold listing&#39;s page in the seller dashboard (https://crossly.net/listings/&lt;id&gt;/edit).
 
 ### Example
 ```kotlin
@@ -3423,6 +3818,49 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getOrderPrintQueue"></a>
+# **getOrderPrintQueue**
+> GetOrderPrintQueueResponse getOrderPrintQueue()
+
+The labels waiting to print: items (orderId, parcelId, platform, buyerName, itemTitle, labelReady, canPull, weightOz, ageMinutes) and agent (online, agentId, printerName, media; null when none is paired).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+try {
+    val result : GetOrderPrintQueueResponse = apiInstance.getOrderPrintQueue()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#getOrderPrintQueue")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#getOrderPrintQueue")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetOrderPrintQueueResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getOrderProofOfDelivery"></a>
 # **getOrderProofOfDelivery**
 > GetOrderProofOfDeliveryResponse getOrderProofOfDelivery(id)
@@ -4042,6 +4480,104 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="listAppointmentBookings"></a>
+# **listAppointmentBookings**
+> ListAppointmentBookingsResponse listAppointmentBookings(`when`, cursor, limit)
+
+Booked appointments: &#x60;when&#x3D;upcoming&#x60; (default, soonest first) or &#x60;past&#x60; (latest first); page with &#x60;cursor&#x60;.
+
+Each: id, typeId, typeTitle, startsAt, endsAt, timeZone, status (confirmed | pending | cancelled | no_show | completed), invitee { name, email }, buyerUserId, location. Appointments are booked on Calendoro, one account per store; &#x60;meta.enabled&#x60; is false when Calendoro is not switched on for Crossly.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val `when` : kotlin.String = `when`_example // kotlin.String | upcoming (default): from now on, soonest first; past: before now, latest first.
+val cursor : kotlin.String = cursor_example // kotlin.String | 
+val limit : java.math.BigDecimal = 8.14 // java.math.BigDecimal | 
+try {
+    val result : ListAppointmentBookingsResponse = apiInstance.listAppointmentBookings(`when`, cursor, limit)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#listAppointmentBookings")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#listAppointmentBookings")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **&#x60;when&#x60;** | **kotlin.String**| upcoming (default): from now on, soonest first; past: before now, latest first. | [optional] [enum: upcoming, past]
+ **cursor** | **kotlin.String**|  | [optional]
+ **limit** | **java.math.BigDecimal**|  | [optional]
+
+### Return type
+
+**ListAppointmentBookingsResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="listAppointmentTypes"></a>
+# **listAppointmentTypes**
+> ListAppointmentTypesResponse listAppointmentTypes()
+
+Your appointment types (viewings, consignment intake, authentication checks, calls), disabled ones too.
+
+Each: id, title, purpose, durationMinutes, location { kind: in_person | phone | video, value }, buffers, minimumNoticeMinutes, maxHorizonDays, active. Appointments are booked on Calendoro, one account per store; &#x60;meta.enabled&#x60; is false when Calendoro is not switched on for Crossly.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+try {
+    val result : ListAppointmentTypesResponse = apiInstance.listAppointmentTypes()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#listAppointmentTypes")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#listAppointmentTypes")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListAppointmentTypesResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="listLayaways"></a>
 # **listLayaways**
 > ListLayawaysResponse listLayaways()
@@ -4494,11 +5030,11 @@ Configure PersonalAccessToken:
 
 <a name="listOrders"></a>
 # **listOrders**
-> ListOrdersResponse listOrders(page, limit, status, platform, channel, details, unlinked, orderNumber, updatedSince, assignee)
+> ListOrdersResponse listOrders(page, limit, status, platform, channel, details, unlinked, orderNumber, updatedSince, assignee, clientReferenceId)
 
 List orders, each with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\&quot;exact\&quot; &#x3D; the fee the marketplace charged, \&quot;estimated\&quot;), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer&#39;s PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer&#39;s business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale. clientReferenceId (on the order and on each line item) is YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings; null when you gave none. Match sales by it rather than by SKU. Each line item also carries dashboardUrl, the sold listing&#39;s page in the seller dashboard (https://crossly.net/listings/&lt;id&gt;/edit).
 
 ### Example
 ```kotlin
@@ -4517,8 +5053,9 @@ val unlinked : kotlin.String = unlinked_example // kotlin.String | 1 or true = o
 val orderNumber : kotlin.String = orderNumber_example // kotlin.String | Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId).
 val updatedSince : java.time.OffsetDateTime = 2013-10-20T19:20:30+01:00 // java.time.OffsetDateTime | Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes.
 val assignee : kotlin.String = assignee_example // kotlin.String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+val clientReferenceId : kotlin.String = clientReferenceId_example // kotlin.String | Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings).
 try {
-    val result : ListOrdersResponse = apiInstance.listOrders(page, limit, status, platform, channel, details, unlinked, orderNumber, updatedSince, assignee)
+    val result : ListOrdersResponse = apiInstance.listOrders(page, limit, status, platform, channel, details, unlinked, orderNumber, updatedSince, assignee, clientReferenceId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling OrdersApi#listOrders")
@@ -4543,6 +5080,7 @@ Name | Type | Description  | Notes
  **orderNumber** | **kotlin.String**| Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). | [optional]
  **updatedSince** | **java.time.OffsetDateTime**| Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. | [optional]
  **assignee** | **kotlin.String**| Work assignment: &#39;me&#39; (your own seat), &#39;none&#39; (unassigned), &#39;any&#39; (assigned to someone) or a team member id. | [optional]
+ **clientReferenceId** | **kotlin.String**| Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). | [optional]
 
 ### Return type
 
@@ -4661,6 +5199,102 @@ Configure PersonalAccessToken:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="updateAppointmentAvailability"></a>
+# **updateAppointmentAvailability**
+> UpdateAppointmentAvailabilityResponse updateAppointmentAvailability(updateAppointmentAvailabilityRequest)
+
+Replace your weekly appointment hours (a missing or empty day is closed).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val updateAppointmentAvailabilityRequest : UpdateAppointmentAvailabilityRequest =  // UpdateAppointmentAvailabilityRequest | 
+try {
+    val result : UpdateAppointmentAvailabilityResponse = apiInstance.updateAppointmentAvailability(updateAppointmentAvailabilityRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#updateAppointmentAvailability")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#updateAppointmentAvailability")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAppointmentAvailabilityRequest** | **UpdateAppointmentAvailabilityRequest**|  | [optional]
+
+### Return type
+
+**UpdateAppointmentAvailabilityResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="updateAppointmentType"></a>
+# **updateAppointmentType**
+> CreateAppointmentTypeResponse updateAppointmentType(id, updateAppointmentTypeRequest)
+
+Change an appointment type; &#x60;active: false&#x60; disables it (booked appointments stand).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = OrdersApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val updateAppointmentTypeRequest : UpdateAppointmentTypeRequest =  // UpdateAppointmentTypeRequest | 
+try {
+    val result : CreateAppointmentTypeResponse = apiInstance.updateAppointmentType(id, updateAppointmentTypeRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling OrdersApi#updateAppointmentType")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling OrdersApi#updateAppointmentType")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **updateAppointmentTypeRequest** | **UpdateAppointmentTypeRequest**|  | [optional]
+
+### Return type
+
+**CreateAppointmentTypeResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateOrder"></a>

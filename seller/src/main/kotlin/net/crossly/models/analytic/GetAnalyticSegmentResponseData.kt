@@ -64,17 +64,17 @@ data class GetAnalyticSegmentResponseData (
     /**
      * 
      *
-     * Values: BRAND,LABEL,CATEGORY,SOURCE,CONDITION,SIZE,DEPARTMENT,SUBCATEGORY,PRICE_BAND,AGE_BAND,TAG,BUYER_REGION
+     * Values: CONDITION,BRAND,LABEL,CATEGORY,SOURCE,SIZE,SUBCATEGORY,DEPARTMENT,PRICE_BAND,AGE_BAND,TAG,BUYER_REGION
      */
     enum class Dim(val value: kotlin.String) {
+        @Json(name = "condition") CONDITION("condition"),
         @Json(name = "brand") BRAND("brand"),
         @Json(name = "label") LABEL("label"),
         @Json(name = "category") CATEGORY("category"),
         @Json(name = "source") SOURCE("source"),
-        @Json(name = "condition") CONDITION("condition"),
         @Json(name = "size") SIZE("size"),
-        @Json(name = "department") DEPARTMENT("department"),
         @Json(name = "subcategory") SUBCATEGORY("subcategory"),
+        @Json(name = "department") DEPARTMENT("department"),
         @Json(name = "priceBand") PRICE_BAND("priceBand"),
         @Json(name = "ageBand") AGE_BAND("ageBand"),
         @Json(name = "tag") TAG("tag"),

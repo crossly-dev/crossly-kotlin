@@ -96,16 +96,16 @@ data class GetAnalyticExperimentResponseDataRows (
     /**
      * 
      *
-     * Values: DESCRIPTION,CATEGORY,SHIPPING,TITLE,PRICE,PHOTOS,MARKETPLACE,OTHER
+     * Values: MARKETPLACE,DESCRIPTION,CATEGORY,SHIPPING,TITLE,PRICE,PHOTOS,OTHER
      */
     enum class `Field`(val value: kotlin.String) {
+        @Json(name = "marketplace") MARKETPLACE("marketplace"),
         @Json(name = "description") DESCRIPTION("description"),
         @Json(name = "category") CATEGORY("category"),
         @Json(name = "shipping") SHIPPING("shipping"),
         @Json(name = "title") TITLE("title"),
         @Json(name = "price") PRICE("price"),
         @Json(name = "photos") PHOTOS("photos"),
-        @Json(name = "marketplace") MARKETPLACE("marketplace"),
         @Json(name = "other") OTHER("other");
     }
     /**

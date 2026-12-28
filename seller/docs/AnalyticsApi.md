@@ -681,7 +681,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **range** | **kotlin.String**|  | [optional] [enum: custom, 7d, 30d, 90d, 1y]
+ **range** | **kotlin.String**|  | [optional] [enum: custom, 7d, 30d, 1y, 90d]
  **startDate** | **kotlin.String**|  | [optional]
  **endDate** | **kotlin.String**|  | [optional]
  **labels** | **kotlin.String**|  | [optional]

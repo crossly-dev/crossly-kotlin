@@ -61,12 +61,12 @@ data class GetAnalyticInventoryResponseDataAging (
     /**
      * 
      *
-     * Values: valueOption,units,cost
+     * Values: valueOption,cost,units
      */
     enum class SizeBy(val value: kotlin.String) {
         @Json(name = "value") valueOption("value"),
-        @Json(name = "units") units("units"),
-        @Json(name = "cost") cost("cost");
+        @Json(name = "cost") cost("cost"),
+        @Json(name = "units") units("units");
     }
 }
 

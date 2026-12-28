@@ -105,13 +105,13 @@ data class GetOrderCancelRequestResponseData (
     /**
      * 
      *
-     * Values: OPEN,DECLINED,CLOSED,APPROVED
+     * Values: OPEN,DECLINED,APPROVED,CLOSED
      */
     enum class State(val value: kotlin.String) {
         @Json(name = "open") OPEN("open"),
         @Json(name = "declined") DECLINED("declined"),
-        @Json(name = "closed") CLOSED("closed"),
-        @Json(name = "approved") APPROVED("approved");
+        @Json(name = "approved") APPROVED("approved"),
+        @Json(name = "closed") CLOSED("closed");
     }
 }
 

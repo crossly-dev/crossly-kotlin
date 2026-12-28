@@ -71,11 +71,11 @@ data class GetVaultMarketPredictionRulebookResponseOneOf1Current (
     /**
      * 
      *
-     * Values: VENUE,SERIES
+     * Values: SERIES,VENUE
      */
     enum class Scope(val value: kotlin.String) {
-        @Json(name = "venue") VENUE("venue"),
-        @Json(name = "series") SERIES("series");
+        @Json(name = "series") SERIES("series"),
+        @Json(name = "venue") VENUE("venue");
     }
 }
 

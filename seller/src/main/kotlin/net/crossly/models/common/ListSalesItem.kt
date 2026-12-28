@@ -29,15 +29,16 @@ import com.squareup.moshi.Json
  * 
  *
  * @param id 
- * @param userId 
  * @param platform 
+ * @param userId 
  * @param detectedBy 
  * @param detectedAt 
  * @param detailsPending 
+ * @param clientReferenceId 
+ * @param listingDashboardUrl 
  * @param appShare 
  * @param currency 
  * @param storefrontId 
- * @param variantId 
  * @param netProfit 
  * @param shippingCost 
  * @param shippingCharged 
@@ -56,6 +57,8 @@ import com.squareup.moshi.Json
  * @param documents 
  * @param refundedAmount 
  * @param variantSku 
+ * @param variantId 
+ * @param saleKind 
  */
 
 data class ListSalesItem (
@@ -63,11 +66,11 @@ data class ListSalesItem (
     @Json(name = "id")
     val id: kotlin.String,
 
-    @Json(name = "userId")
-    val userId: kotlin.String,
-
     @Json(name = "platform")
     val platform: kotlin.String,
+
+    @Json(name = "userId")
+    val userId: kotlin.String,
 
     @Json(name = "detectedBy")
     val detectedBy: kotlin.String,
@@ -78,6 +81,12 @@ data class ListSalesItem (
     @Json(name = "detailsPending")
     val detailsPending: kotlin.Boolean,
 
+    @Json(name = "clientReferenceId")
+    val clientReferenceId: kotlin.String? = null,
+
+    @Json(name = "listingDashboardUrl")
+    val listingDashboardUrl: kotlin.String? = null,
+
     @Json(name = "appShare")
     val appShare: GetOrderResponseAppShare? = null,
 
@@ -86,9 +95,6 @@ data class ListSalesItem (
 
     @Json(name = "storefrontId")
     val storefrontId: kotlin.String? = null,
-
-    @Json(name = "variantId")
-    val variantId: kotlin.String? = null,
 
     @Json(name = "netProfit")
     val netProfit: kotlin.String? = null,
@@ -142,7 +148,23 @@ data class ListSalesItem (
     val refundedAmount: kotlin.String? = null,
 
     @Json(name = "variantSku")
-    val variantSku: kotlin.String? = null
+    val variantSku: kotlin.String? = null,
 
-)
+    @Json(name = "variantId")
+    val variantId: kotlin.String? = null,
+
+    @Json(name = "saleKind")
+    val saleKind: ListSalesItem.SaleKind? = null
+
+) {
+
+    /**
+     * 
+     *
+     * Values: GIVEAWAY
+     */
+    enum class SaleKind(val value: kotlin.String) {
+        @Json(name = "giveaway") GIVEAWAY("giveaway");
+    }
+}
 

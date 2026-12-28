@@ -64,11 +64,11 @@ data class ListWorldPropertyTrespassedItem (
     /**
      * 
      *
-     * Values: OWNER,PLACE
+     * Values: PLACE,OWNER
      */
     enum class Scope(val value: kotlin.String) {
-        @Json(name = "owner") OWNER("owner"),
-        @Json(name = "place") PLACE("place");
+        @Json(name = "place") PLACE("place"),
+        @Json(name = "owner") OWNER("owner");
     }
 }
 

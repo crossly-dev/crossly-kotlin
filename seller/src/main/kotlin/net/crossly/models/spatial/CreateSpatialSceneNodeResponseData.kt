@@ -27,8 +27,8 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param transform 
  * @param id 
+ * @param transform 
  * @param createdAt 
  * @param updatedAt 
  * @param sort 
@@ -41,11 +41,11 @@ import com.squareup.moshi.Json
 
 data class CreateSpatialSceneNodeResponseData (
 
-    @Json(name = "transform")
-    val transform: CreateSpatialSceneNodeResponseDataTransform,
-
     @Json(name = "id")
     val id: kotlin.String,
+
+    @Json(name = "transform")
+    val transform: CreateSpatialSceneNodeResponseDataTransform,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,

@@ -53,20 +53,20 @@ data class CreateFieldRuleRequestConditionsItems (
     /**
      * 
      *
-     * Values: BRAND,DESCRIPTION,CATEGORY,SKU,CONDITION,SIZE,MATERIAL,COLOR,TITLE,PRICE,TAG
+     * Values: CONDITION,DESCRIPTION,BRAND,CATEGORY,TITLE,PRICE,SIZE,TAG,SKU,MATERIAL,COLOR
      */
     enum class `Field`(val value: kotlin.String) {
-        @Json(name = "brand") BRAND("brand"),
-        @Json(name = "description") DESCRIPTION("description"),
-        @Json(name = "category") CATEGORY("category"),
-        @Json(name = "sku") SKU("sku"),
         @Json(name = "condition") CONDITION("condition"),
-        @Json(name = "size") SIZE("size"),
-        @Json(name = "material") MATERIAL("material"),
-        @Json(name = "color") COLOR("color"),
+        @Json(name = "description") DESCRIPTION("description"),
+        @Json(name = "brand") BRAND("brand"),
+        @Json(name = "category") CATEGORY("category"),
         @Json(name = "title") TITLE("title"),
         @Json(name = "price") PRICE("price"),
-        @Json(name = "tag") TAG("tag");
+        @Json(name = "size") SIZE("size"),
+        @Json(name = "tag") TAG("tag"),
+        @Json(name = "sku") SKU("sku"),
+        @Json(name = "material") MATERIAL("material"),
+        @Json(name = "color") COLOR("color");
     }
     /**
      * 

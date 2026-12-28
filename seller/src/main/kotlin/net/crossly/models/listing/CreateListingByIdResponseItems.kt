@@ -27,22 +27,27 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param dashboardUrl 
  * @param effectiveTitle 
  * @param effectiveImages 
  * @param effectiveColor 
  * @param effectiveTags 
  * @param platformListings 
+ * @param tags 
+ * @param status 
  * @param id 
+ * @param createdAt 
+ * @param updatedAt 
  * @param userId 
+ * @param source Mirrors inventory_items.source. 'manual' for every seller-created listing; external-stub.ts sets 'external_sale' on the synthetic listing it fabricates for a sale detected on a platform id Crossly never listed — those rows have no real photos/description of their own (everything is lifted from the platform's sale payload) and are otherwise indistinguishable from a real listing in the UI.
+ * @param quantity 
+ * @param quantityAvailable 
+ * @param color 
+ * @param floorIsNet When true the floor is a TAKE-HOME target, converted to a per-platform gross at reprice time. A gross floor is four different promises across four platforms; this is the one number a seller actually cares about.
  * @param aiMediaUrls URLs among images/videoUrl that a generative model made (0495). The shop's AI tag fires while any of them is still on the listing.
  * @param aiMediaDeclared Seller's own declaration that the listing uses AI images/video (0495).
  * @param aiMediaDetectedUrls Images Crossly's AI-image detector flagged (0507; ai_media_detections, kept in step by services/ai-images/detected.ts). Never client-written.
- * @param status 
- * @param color 
- * @param tags 
  * @param isDigital Physical good (false, the default) or digital one. Migration 0314.  The discriminator the whole physical/digital boundary is evaluated against: physical items are CBX/cash only and NEVER reach the COSM auction house, digital items may use either rail. Before this the rule existed only as prose — nothing in schema/ could ask whether an item was physical, so `docs/METAVERSE-ECONOMY-PLAN.md` §1 was unenforceable by construction.  Why it is a fact about the LISTING: a listing is what gets sold (`crossly_auctions` keys on a platform listing, the shop cart sells listings), while inventory is what is owned, and the two are M:N — so an inventory-side flag could not answer \"is this sale digital\" for a multi-item listing, nor at all for the listings that have no inventory row (external-sale stubs, bundle parents).  Why the default is false: fail closed. A row nobody classified is barred from the auction house rather than admitted to it.  `scripts/check-auction-physical.mjs` (in `pnpm typecheck`) fails the build on any code path that can carry a listing into COSM's cosmetics/auction tables without gating on this column. Migration 0314 also adds UNIQUE (id, is_digital) so a future COSM-side table can make the refusal a composite FK rather than a convention.
- * @param quantity 
- * @param quantityAvailable 
  * @param isBundle 
  * @param automationAssignedRuleIds Per-listing automation overrides. See migration 0098.   automationAssignedRuleIds  — force-include for these rules  automationBlockedRuleIds   — exempt from these rules  automationAssignedChainIds — force-include for these workflow chains  automationBlockedChainIds  — exempt from these workflow chains
  * @param automationBlockedRuleIds 
@@ -50,67 +55,67 @@ import com.squareup.moshi.Json
  * @param automationBlockedChainIds 
  * @param workflowBlockedIds Per-listing workflow overrides (migration 1099, docs/WORKFLOWS.md §10): the automation_* rule/chain ids above map here on conversion; `find.listings` and listing action nodes honour them.   workflowBlockedIds  — workflows (workflows.id) this listing is exempt from  workflowAssignedIds — workflows this listing is force-included in
  * @param workflowAssignedIds 
- * @param floorIsNet When true the floor is a TAKE-HOME target, converted to a per-platform gross at reprice time. A gross floor is four different promises across four platforms; this is the one number a seller actually cares about.
- * @param source Mirrors inventory_items.source. 'manual' for every seller-created listing; external-stub.ts sets 'external_sale' on the synthetic listing it fabricates for a sale detected on a platform id Crossly never listed — those rows have no real photos/description of their own (everything is lifted from the platform's sale payload) and are otherwise indistinguishable from a real listing in the UI.
- * @param createdAt 
- * @param updatedAt 
  * @param effectivePrice 
  * @param effectiveDescription 
  * @param effectiveBrand 
  * @param effectiveCondition 
  * @param effectiveSize 
  * @param effectiveSku 
- * @param inventoryItemId 
- * @param name 
- * @param title 
- * @param description 
- * @param descriptionHtml 
- * @param price 
- * @param currency ISO display currency for `price` (GBP for a UK-eBay store). NULL = USD.
- * @param images 
- * @param videoUrl Optional single product video (R2/CDN URL). Shown on the Crossly buyer page.
  * @param condition 
- * @param gradeKey Third-party grading, when the item is slabbed. Migration 0277.  Separate from `condition` on purpose and never derived from it: a grade is a claim about what a GRADING COMPANY certified, and inferring \"PSA 10\" from a coarse condition would be a false authenticity claim. It is also never filled from our own AI estimate (`bulk_market_items.grade`), which carries an explicit \"not a professional grade\" disclaimer.  `gradeKey` is the canonical form from `gradeKey()` in shared/constants/graders.ts; `grading` holds the full GradingInfo including the cert number and whether a cert lookup verified it.
- * @param grading 
+ * @param description 
+ * @param pattern 
  * @param brand 
+ * @param name 
+ * @param currency ISO display currency for `price` (GBP for a UK-eBay store). NULL = USD.
+ * @param storefrontId The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.
+ * @param images 
+ * @param title 
+ * @param price 
  * @param propertySize 
+ * @param department 
+ * @param sku 
  * @param material Migration 0179 — see the matching fields on inventory_items above.
  * @param style 
- * @param pattern 
- * @param department 
  * @param gender 
  * @param itemType 
  * @param sizeSystem 
- * @param sku 
+ * @param videoUrl Optional single product video (R2/CDN URL). Shown on the Crossly buyer page.
+ * @param gradeKey Third-party grading, when the item is slabbed. Migration 0277.  Separate from `condition` on purpose and never derived from it: a grade is a claim about what a GRADING COMPANY certified, and inferring \"PSA 10\" from a coarse condition would be a false authenticity claim. It is also never filled from our own AI estimate (`bulk_market_items.grade`), which carries an explicit \"not a professional grade\" disclaimer.  `gradeKey` is the canonical form from `gradeKey()` in shared/constants/graders.ts; `grading` holds the full GradingInfo including the cert number and whether a cert lookup verified it.
+ * @param grading 
+ * @param firstListedAt When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here.
+ * @param priceFloorCents Never let a repricing rule go below this. On the ITEM because it is a fact about the thing owned, not about any one rule — \"this jacket never goes below $45\" should apply to every rule, and before this it was expressible only as one rule per jacket. Listings inherit when null.
  * @param weightLb 
  * @param weightOz 
  * @param dimensionLIn 
  * @param dimensionWIn 
  * @param dimensionHIn 
+ * @param assigneeMemberId The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.
+ * @param inventoryItemId 
+ * @param descriptionHtml 
  * @param publishAt Scheduled go-live time. When set on a draft, the listing-scheduler worker waits until this passes then dispatches the crosspost to scheduledPlatforms and flips status from 'draft' to 'active'.
  * @param scheduledPlatforms Which platforms to publish to when publishAt fires. JSON array of platform ids. Null/empty = scheduler skips (listing won't auto- publish, even after publishAt — gives the seller an escape hatch).
  * @param parentListingId Parent listing when this row is a CHILD in a listing chain. Null = standalone. What being a child means depends on the parent's `groupKind` — see it.
  * @param groupKind What kind of chain this listing is the PARENT of. Null = not a parent.  `parentListingId` alone models \"N listings chained under one\" and that shape is not bundle-specific — three features want it, differing only in what happens when something sells:    'bundle'     buy the whole thing as one unit. Children never publish                on their own; the parent is what goes to marketplaces;                selling the parent marks every child sold.   'variation'  buy one of N (sizes, card conditions, vinyl pressings).                Children DO publish — individually on single-axis                platforms like Depop/Poshmark, as one group on                eBay/Shopify/Etsy. Selling one child must NOT touch its                siblings.   'group'      buy N of these together under a purchase rule (\"three                $1 cards, or pair it with something\") so shipping does                not eat the margin.  A boolean could not express three, and the dangerous direction is specific: `sale/detect/bundle-cascade.ts` reading `isBundle` on a variation parent would mark every other size sold when one size sold. That is why the cascade gates on this column, not on isBundle.  Chains are depth-1, enforced by a DB trigger (migration 0238) — every consumer assumes two levels and discovering otherwise inside the sale cascade costs a wrongly-delisted inventory.
  * @param hsCode Harmonised System customs code — international shipping declarations.
  * @param countryOfOrigin Customs country of origin. Distinct from the seller's location.
- * @param priceFloorCents Never let a repricing rule go below this. On the ITEM because it is a fact about the thing owned, not about any one rule — \"this jacket never goes below $45\" should apply to every rule, and before this it was expressible only as one rule per jacket. Listings inherit when null.
  * @param delistedAt 
  * @param soldAt 
  * @param ebayAttributesEnrichedAt When the eBay per-item attribute back-fill (GetItem → condition/ category/item-specifics/…) last RAN for this listing — set whether or not it found anything, so the background enrichment pass (services/import-listings/ebay-attribute-enrich.ts) terminates and resumes cleanly: it only picks up eBay listings where this is null. The bulk import leaves it null (it only reads GetMyeBaySelling, which carries none of those fields); null on a non-eBay listing is just \"n/a\". See quota.ts for why this is decoupled from the import.
+ * @param ebaySpecificsReadAt When that back-fill actually READ the item specifics from eBay (Inventory API record or the Browse gap-fill), found or not. A listing with empty specifics and no read stays pending even once attempted (migration 1789).
  * @param duplicateOfListingId Set when import's bin-packing (see _import-one.ts) created THIS listing to hold a same-platform straggler it couldn't fit onto an existing candidate listing for the same physical item — points at the primary/first candidate. Purely informational: this listing is a real, independently listable/delistable row, not a shadow. Null for every ordinarily-created listing.
  * @param duplicatedFromId The listing this draft was copied from (Duplicate / List similar, migration 1700; api-listings services/listings/duplicate.ts). Informational, not FK'd: the copy is a fully independent listing and the original may be deleted. Null for every listing that was not made as a copy.
- * @param clientDraftId UUID minted on a seller's machine for a draft written offline.  The idempotency key for desktop sync. The failure it guards is a POST that succeeds server-side whose reply is lost — the client cannot tell that from a failure, retries, and one item becomes two live listings against one piece of stock. Unique per user (partial index, migration 0268); null for every listing that did not come from an offline draft.
  * @param attributedOauthAppId The third-party OAuth app that created this listing (via its access token), if any — the anchor for developer revenue-share: the app that created the item earns a cut of its sales. Stamped once at create time (first writer wins, never overwritten); null for the web app, a PAT, or anything first-party. `attributedGrantId` pins the specific install whose agreed terms apply. See services/developer-earnings/.
  * @param attributedGrantId 
  * @param quotaBucket Which quota this listing is counted in (migration 1064): 'app_allowance' = the attributed app's per-seller allowance (services/app-allowance/), 'plan' = the seller's plan, null = created before allowances / by no app (plan rules). Stays 'app_allowance' after an unlink (grandfathered, no longer counted).
- * @param storefrontId The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343.
- * @param assigneeMemberId The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613.
- * @param firstListedAt When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here.
  * @param lastPriceChangeAt When `price` last changed (1696, same trigger). NULL = never changed: readers fall back to firstListedAt.
  * @param qualityScore scoreListing() stored (1696) so the health sort is an ORDER BY. NULL = not scored yet: the trigger nulls it when a field the score reads changes; api-commerce-core services/listing-quality/stored-score.ts fills it.
+ * @param clientReferenceId 
  */
 
 data class CreateListingByIdResponseItems (
+
+    @Json(name = "dashboardUrl")
+    val dashboardUrl: kotlin.String,
 
     @Json(name = "effectiveTitle")
     val effectiveTitle: kotlin.String,
@@ -127,11 +132,40 @@ data class CreateListingByIdResponseItems (
     @Json(name = "platformListings")
     val platformListings: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>,
 
+    @Json(name = "tags")
+    val tags: kotlin.collections.List<kotlin.String>,
+
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
+    @Json(name = "createdAt")
+    val createdAt: java.time.OffsetDateTime,
+
+    @Json(name = "updatedAt")
+    val updatedAt: java.time.OffsetDateTime,
+
     @Json(name = "userId")
     val userId: kotlin.String,
+
+    /* Mirrors inventory_items.source. 'manual' for every seller-created listing; external-stub.ts sets 'external_sale' on the synthetic listing it fabricates for a sale detected on a platform id Crossly never listed — those rows have no real photos/description of their own (everything is lifted from the platform's sale payload) and are otherwise indistinguishable from a real listing in the UI. */
+    @Json(name = "source")
+    val source: kotlin.String,
+
+    @Json(name = "quantity")
+    val quantity: java.math.BigDecimal,
+
+    @Json(name = "quantityAvailable")
+    val quantityAvailable: java.math.BigDecimal,
+
+    @Json(name = "color")
+    val color: kotlin.collections.List<kotlin.String>,
+
+    /* When true the floor is a TAKE-HOME target, converted to a per-platform gross at reprice time. A gross floor is four different promises across four platforms; this is the one number a seller actually cares about. */
+    @Json(name = "floorIsNet")
+    val floorIsNet: kotlin.Boolean,
 
     /* URLs among images/videoUrl that a generative model made (0495). The shop's AI tag fires while any of them is still on the listing. */
     @Json(name = "aiMediaUrls")
@@ -145,24 +179,9 @@ data class CreateListingByIdResponseItems (
     @Json(name = "aiMediaDetectedUrls")
     val aiMediaDetectedUrls: kotlin.collections.List<kotlin.String>,
 
-    @Json(name = "status")
-    val status: kotlin.String,
-
-    @Json(name = "color")
-    val color: kotlin.collections.List<kotlin.String>,
-
-    @Json(name = "tags")
-    val tags: kotlin.collections.List<kotlin.String>,
-
     /* Physical good (false, the default) or digital one. Migration 0314.  The discriminator the whole physical/digital boundary is evaluated against: physical items are CBX/cash only and NEVER reach the COSM auction house, digital items may use either rail. Before this the rule existed only as prose — nothing in schema/ could ask whether an item was physical, so `docs/METAVERSE-ECONOMY-PLAN.md` §1 was unenforceable by construction.  Why it is a fact about the LISTING: a listing is what gets sold (`crossly_auctions` keys on a platform listing, the shop cart sells listings), while inventory is what is owned, and the two are M:N — so an inventory-side flag could not answer \"is this sale digital\" for a multi-item listing, nor at all for the listings that have no inventory row (external-sale stubs, bundle parents).  Why the default is false: fail closed. A row nobody classified is barred from the auction house rather than admitted to it.  `scripts/check-auction-physical.mjs` (in `pnpm typecheck`) fails the build on any code path that can carry a listing into COSM's cosmetics/auction tables without gating on this column. Migration 0314 also adds UNIQUE (id, is_digital) so a future COSM-side table can make the refusal a composite FK rather than a convention. */
     @Json(name = "isDigital")
     val isDigital: kotlin.Boolean,
-
-    @Json(name = "quantity")
-    val quantity: java.math.BigDecimal,
-
-    @Json(name = "quantityAvailable")
-    val quantityAvailable: java.math.BigDecimal,
 
     @Json(name = "isBundle")
     val isBundle: kotlin.Boolean,
@@ -187,20 +206,6 @@ data class CreateListingByIdResponseItems (
     @Json(name = "workflowAssignedIds")
     val workflowAssignedIds: kotlin.collections.List<kotlin.String>,
 
-    /* When true the floor is a TAKE-HOME target, converted to a per-platform gross at reprice time. A gross floor is four different promises across four platforms; this is the one number a seller actually cares about. */
-    @Json(name = "floorIsNet")
-    val floorIsNet: kotlin.Boolean,
-
-    /* Mirrors inventory_items.source. 'manual' for every seller-created listing; external-stub.ts sets 'external_sale' on the synthetic listing it fabricates for a sale detected on a platform id Crossly never listed — those rows have no real photos/description of their own (everything is lifted from the platform's sale payload) and are otherwise indistinguishable from a real listing in the UI. */
-    @Json(name = "source")
-    val source: kotlin.String,
-
-    @Json(name = "createdAt")
-    val createdAt: java.time.OffsetDateTime,
-
-    @Json(name = "updatedAt")
-    val updatedAt: java.time.OffsetDateTime,
-
     @Json(name = "effectivePrice")
     val effectivePrice: kotlin.String? = null,
 
@@ -219,50 +224,46 @@ data class CreateListingByIdResponseItems (
     @Json(name = "effectiveSku")
     val effectiveSku: kotlin.String? = null,
 
-    @Json(name = "inventoryItemId")
-    val inventoryItemId: kotlin.String? = null,
-
-    @Json(name = "name")
-    val name: kotlin.String? = null,
-
-    @Json(name = "title")
-    val title: kotlin.String? = null,
+    @Json(name = "condition")
+    val condition: kotlin.String? = null,
 
     @Json(name = "description")
     val description: kotlin.String? = null,
 
-    @Json(name = "descriptionHtml")
-    val descriptionHtml: kotlin.String? = null,
+    @Json(name = "pattern")
+    val pattern: kotlin.String? = null,
 
-    @Json(name = "price")
-    val price: kotlin.String? = null,
+    @Json(name = "brand")
+    val brand: kotlin.String? = null,
+
+    @Json(name = "name")
+    val name: kotlin.String? = null,
 
     /* ISO display currency for `price` (GBP for a UK-eBay store). NULL = USD. */
     @Json(name = "currency")
     val currency: kotlin.String? = null,
 
+    /* The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343. */
+    @Json(name = "storefrontId")
+    val storefrontId: kotlin.String? = null,
+
     @Json(name = "images")
     val images: kotlin.collections.List<kotlin.String>? = null,
 
-    /* Optional single product video (R2/CDN URL). Shown on the Crossly buyer page. */
-    @Json(name = "videoUrl")
-    val videoUrl: kotlin.String? = null,
+    @Json(name = "title")
+    val title: kotlin.String? = null,
 
-    @Json(name = "condition")
-    val condition: kotlin.String? = null,
-
-    /* Third-party grading, when the item is slabbed. Migration 0277.  Separate from `condition` on purpose and never derived from it: a grade is a claim about what a GRADING COMPANY certified, and inferring \"PSA 10\" from a coarse condition would be a false authenticity claim. It is also never filled from our own AI estimate (`bulk_market_items.grade`), which carries an explicit \"not a professional grade\" disclaimer.  `gradeKey` is the canonical form from `gradeKey()` in shared/constants/graders.ts; `grading` holds the full GradingInfo including the cert number and whether a cert lookup verified it. */
-    @Json(name = "gradeKey")
-    val gradeKey: kotlin.String? = null,
-
-    @Json(name = "grading")
-    val grading: CreateBulkBatchItemResponseGrading? = null,
-
-    @Json(name = "brand")
-    val brand: kotlin.String? = null,
+    @Json(name = "price")
+    val price: kotlin.String? = null,
 
     @Json(name = "size")
     val propertySize: kotlin.String? = null,
+
+    @Json(name = "department")
+    val department: kotlin.String? = null,
+
+    @Json(name = "sku")
+    val sku: kotlin.String? = null,
 
     /* Migration 0179 — see the matching fields on inventory_items above. */
     @Json(name = "material")
@@ -270,12 +271,6 @@ data class CreateListingByIdResponseItems (
 
     @Json(name = "style")
     val style: kotlin.String? = null,
-
-    @Json(name = "pattern")
-    val pattern: kotlin.String? = null,
-
-    @Json(name = "department")
-    val department: kotlin.String? = null,
 
     @Json(name = "gender")
     val gender: kotlin.String? = null,
@@ -286,8 +281,24 @@ data class CreateListingByIdResponseItems (
     @Json(name = "sizeSystem")
     val sizeSystem: kotlin.String? = null,
 
-    @Json(name = "sku")
-    val sku: kotlin.String? = null,
+    /* Optional single product video (R2/CDN URL). Shown on the Crossly buyer page. */
+    @Json(name = "videoUrl")
+    val videoUrl: kotlin.String? = null,
+
+    /* Third-party grading, when the item is slabbed. Migration 0277.  Separate from `condition` on purpose and never derived from it: a grade is a claim about what a GRADING COMPANY certified, and inferring \"PSA 10\" from a coarse condition would be a false authenticity claim. It is also never filled from our own AI estimate (`bulk_market_items.grade`), which carries an explicit \"not a professional grade\" disclaimer.  `gradeKey` is the canonical form from `gradeKey()` in shared/constants/graders.ts; `grading` holds the full GradingInfo including the cert number and whether a cert lookup verified it. */
+    @Json(name = "gradeKey")
+    val gradeKey: kotlin.String? = null,
+
+    @Json(name = "grading")
+    val grading: CreateBulkBatchItemResponseGrading? = null,
+
+    /* When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here. */
+    @Json(name = "firstListedAt")
+    val firstListedAt: java.time.OffsetDateTime? = null,
+
+    /* Never let a repricing rule go below this. On the ITEM because it is a fact about the thing owned, not about any one rule — \"this jacket never goes below $45\" should apply to every rule, and before this it was expressible only as one rule per jacket. Listings inherit when null. */
+    @Json(name = "priceFloorCents")
+    val priceFloorCents: java.math.BigDecimal? = null,
 
     @Json(name = "weightLb")
     val weightLb: kotlin.String? = null,
@@ -303,6 +314,16 @@ data class CreateListingByIdResponseItems (
 
     @Json(name = "dimensionHIn")
     val dimensionHIn: kotlin.String? = null,
+
+    /* The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613. */
+    @Json(name = "assigneeMemberId")
+    val assigneeMemberId: kotlin.String? = null,
+
+    @Json(name = "inventoryItemId")
+    val inventoryItemId: kotlin.String? = null,
+
+    @Json(name = "descriptionHtml")
+    val descriptionHtml: kotlin.String? = null,
 
     /* Scheduled go-live time. When set on a draft, the listing-scheduler worker waits until this passes then dispatches the crosspost to scheduledPlatforms and flips status from 'draft' to 'active'. */
     @Json(name = "publishAt")
@@ -328,10 +349,6 @@ data class CreateListingByIdResponseItems (
     @Json(name = "countryOfOrigin")
     val countryOfOrigin: kotlin.String? = null,
 
-    /* Never let a repricing rule go below this. On the ITEM because it is a fact about the thing owned, not about any one rule — \"this jacket never goes below $45\" should apply to every rule, and before this it was expressible only as one rule per jacket. Listings inherit when null. */
-    @Json(name = "priceFloorCents")
-    val priceFloorCents: java.math.BigDecimal? = null,
-
     @Json(name = "delistedAt")
     val delistedAt: java.time.OffsetDateTime? = null,
 
@@ -342,6 +359,10 @@ data class CreateListingByIdResponseItems (
     @Json(name = "ebayAttributesEnrichedAt")
     val ebayAttributesEnrichedAt: java.time.OffsetDateTime? = null,
 
+    /* When that back-fill actually READ the item specifics from eBay (Inventory API record or the Browse gap-fill), found or not. A listing with empty specifics and no read stays pending even once attempted (migration 1789). */
+    @Json(name = "ebaySpecificsReadAt")
+    val ebaySpecificsReadAt: java.time.OffsetDateTime? = null,
+
     /* Set when import's bin-packing (see _import-one.ts) created THIS listing to hold a same-platform straggler it couldn't fit onto an existing candidate listing for the same physical item — points at the primary/first candidate. Purely informational: this listing is a real, independently listable/delistable row, not a shadow. Null for every ordinarily-created listing. */
     @Json(name = "duplicateOfListingId")
     val duplicateOfListingId: kotlin.String? = null,
@@ -349,10 +370,6 @@ data class CreateListingByIdResponseItems (
     /* The listing this draft was copied from (Duplicate / List similar, migration 1700; api-listings services/listings/duplicate.ts). Informational, not FK'd: the copy is a fully independent listing and the original may be deleted. Null for every listing that was not made as a copy. */
     @Json(name = "duplicatedFromId")
     val duplicatedFromId: kotlin.String? = null,
-
-    /* UUID minted on a seller's machine for a draft written offline.  The idempotency key for desktop sync. The failure it guards is a POST that succeeds server-side whose reply is lost — the client cannot tell that from a failure, retries, and one item becomes two live listings against one piece of stock. Unique per user (partial index, migration 0268); null for every listing that did not come from an offline draft. */
-    @Json(name = "clientDraftId")
-    val clientDraftId: kotlin.String? = null,
 
     /* The third-party OAuth app that created this listing (via its access token), if any — the anchor for developer revenue-share: the app that created the item earns a cut of its sales. Stamped once at create time (first writer wins, never overwritten); null for the web app, a PAT, or anything first-party. `attributedGrantId` pins the specific install whose agreed terms apply. See services/developer-earnings/. */
     @Json(name = "attributedOauthAppId")
@@ -365,25 +382,16 @@ data class CreateListingByIdResponseItems (
     @Json(name = "quotaBucket")
     val quotaBucket: kotlin.String? = null,
 
-    /* The store this listing belongs to (STORE-SCOPE-PLAN D7, migration 1342): stamped at write time from the request store, the connection's home store or the default store. NULL = not stamped yet, which belongs to the owner's DEFAULT store (services/storefronts/scope.ts inStore) until backfill-store-usage.ts stamps it. Hot table: nullable, no default; the index is built CONCURRENTLY in 1343. */
-    @Json(name = "storefrontId")
-    val storefrontId: kotlin.String? = null,
-
-    /* The teammate this listing (or draft) is assigned to (team_members.id, migration 1613); NULL = unassigned. Written only through the work-assignment service (api-orders services/work-assignment). Hot table: nullable, no default; the partial index is built CONCURRENTLY in 1613. */
-    @Json(name = "assigneeMemberId")
-    val assigneeMemberId: kotlin.String? = null,
-
-    /* When the listing first went live (migration 1696): stamped by the listings_age_quality_stamp trigger on the first write that leaves it 'active', never cleared (a relist keeps the age). NULL = never listed. Days listed (GET /listings sortBy=days_listed, listedDaysMin/Max, the stale badge) counts from here. */
-    @Json(name = "firstListedAt")
-    val firstListedAt: java.time.OffsetDateTime? = null,
-
     /* When `price` last changed (1696, same trigger). NULL = never changed: readers fall back to firstListedAt. */
     @Json(name = "lastPriceChangeAt")
     val lastPriceChangeAt: java.time.OffsetDateTime? = null,
 
     /* scoreListing() stored (1696) so the health sort is an ORDER BY. NULL = not scored yet: the trigger nulls it when a field the score reads changes; api-commerce-core services/listing-quality/stored-score.ts fills it. */
     @Json(name = "qualityScore")
-    val qualityScore: java.math.BigDecimal? = null
+    val qualityScore: java.math.BigDecimal? = null,
+
+    @Json(name = "clientReferenceId")
+    val clientReferenceId: kotlin.String? = null
 
 ) {
 

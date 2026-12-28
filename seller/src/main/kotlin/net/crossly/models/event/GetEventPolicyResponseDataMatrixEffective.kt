@@ -57,11 +57,11 @@ data class GetEventPolicyResponseDataMatrixEffective (
     /**
      * After capability fallback (import_and_record → record when !canImportSingle).
      *
-     * Values: RECORD,IGNORE,NOTIFY,REVIEW,MARK_ENDED,IMPORT,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,APPLY,APPLY_AND_RESTOCK
+     * Values: IGNORE,RECORD,NOTIFY,REVIEW,MARK_ENDED,IMPORT,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,APPLY,APPLY_AND_RESTOCK
      */
     enum class Action(val value: kotlin.String) {
-        @Json(name = "record") RECORD("record"),
         @Json(name = "ignore") IGNORE("ignore"),
+        @Json(name = "record") RECORD("record"),
         @Json(name = "notify") NOTIFY("notify"),
         @Json(name = "review") REVIEW("review"),
         @Json(name = "mark_ended") MARK_ENDED("mark_ended"),
@@ -75,11 +75,11 @@ data class GetEventPolicyResponseDataMatrixEffective (
     /**
      * What the rule / default said.
      *
-     * Values: RECORD,IGNORE,NOTIFY,REVIEW,MARK_ENDED,IMPORT,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,APPLY,APPLY_AND_RESTOCK
+     * Values: IGNORE,RECORD,NOTIFY,REVIEW,MARK_ENDED,IMPORT,RECORD_AND_DELIST,IMPORT_AND_RECORD,MARK_ENDED_AND_DELIST,APPLY,APPLY_AND_RESTOCK
      */
     enum class Requested(val value: kotlin.String) {
-        @Json(name = "record") RECORD("record"),
         @Json(name = "ignore") IGNORE("ignore"),
+        @Json(name = "record") RECORD("record"),
         @Json(name = "notify") NOTIFY("notify"),
         @Json(name = "review") REVIEW("review"),
         @Json(name = "mark_ended") MARK_ENDED("mark_ended"),
@@ -93,12 +93,12 @@ data class GetEventPolicyResponseDataMatrixEffective (
     /**
      * 
      *
-     * Values: DEFAULT,APP,PLATFORM,GLOBAL
+     * Values: DEFAULT,PLATFORM,APP,GLOBAL
      */
     enum class Scope(val value: kotlin.String) {
         @Json(name = "default") DEFAULT("default"),
-        @Json(name = "app") APP("app"),
         @Json(name = "platform") PLATFORM("platform"),
+        @Json(name = "app") APP("app"),
         @Json(name = "global") GLOBAL("global");
     }
 }

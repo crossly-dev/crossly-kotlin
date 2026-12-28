@@ -27,12 +27,12 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param options 
  * @param active 
  * @param createdAt 
  * @param updatedAt 
  * @param quantity 
  * @param platformListingId 
- * @param options 
  * @param sellerUserId 
  * @param depositCents 
  * @param minDays 
@@ -49,6 +49,9 @@ import com.squareup.moshi.Json
 
 data class UpdateRentalOfferResponseData (
 
+    @Json(name = "options")
+    val options: kotlin.collections.Map<kotlin.String, kotlin.Any>,
+
     @Json(name = "active")
     val active: kotlin.Boolean,
 
@@ -63,9 +66,6 @@ data class UpdateRentalOfferResponseData (
 
     @Json(name = "platformListingId")
     val platformListingId: kotlin.String,
-
-    @Json(name = "options")
-    val options: kotlin.collections.Map<kotlin.String, kotlin.Any>,
 
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String,

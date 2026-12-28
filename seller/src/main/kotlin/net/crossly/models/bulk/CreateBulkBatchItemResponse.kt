@@ -28,21 +28,21 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
- * @param status 
  * @param quantity 
- * @param position 
  * @param batchId 
+ * @param position 
  * @param sourceImageUrl 
  * @param imageUrls 
- * @param variantId 
  * @param condition 
+ * @param error 
+ * @param title 
  * @param grading 
  * @param costBasisCents 
- * @param title 
  * @param listingId 
- * @param error 
+ * @param variantId 
  * @param identifyRoute 
  * @param cellRegion 
  * @param cropUrl 
@@ -64,23 +64,23 @@ import com.squareup.moshi.Json
 
 data class CreateBulkBatchItemResponse (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
-    @Json(name = "status")
-    val status: kotlin.String,
-
     @Json(name = "quantity")
     val quantity: java.math.BigDecimal,
 
-    @Json(name = "position")
-    val position: java.math.BigDecimal,
-
     @Json(name = "batchId")
     val batchId: kotlin.String,
+
+    @Json(name = "position")
+    val position: java.math.BigDecimal,
 
     @Json(name = "sourceImageUrl")
     val sourceImageUrl: kotlin.String,
@@ -88,11 +88,14 @@ data class CreateBulkBatchItemResponse (
     @Json(name = "imageUrls")
     val imageUrls: kotlin.collections.List<kotlin.String>,
 
-    @Json(name = "variantId")
-    val variantId: kotlin.String? = null,
-
     @Json(name = "condition")
     val condition: kotlin.String? = null,
+
+    @Json(name = "error")
+    val error: kotlin.String? = null,
+
+    @Json(name = "title")
+    val title: kotlin.String? = null,
 
     @Json(name = "grading")
     val grading: CreateBulkBatchItemResponseGrading? = null,
@@ -100,14 +103,11 @@ data class CreateBulkBatchItemResponse (
     @Json(name = "costBasisCents")
     val costBasisCents: java.math.BigDecimal? = null,
 
-    @Json(name = "title")
-    val title: kotlin.String? = null,
-
     @Json(name = "listingId")
     val listingId: kotlin.String? = null,
 
-    @Json(name = "error")
-    val error: kotlin.String? = null,
+    @Json(name = "variantId")
+    val variantId: kotlin.String? = null,
 
     @Json(name = "identifyRoute")
     val identifyRoute: kotlin.String? = null,

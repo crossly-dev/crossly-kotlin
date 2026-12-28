@@ -51,11 +51,11 @@ data class GetEventPolicyResponseDataPlatforms (
     /**
      * 
      *
-     * Values: API,COOKIE,CROSSLY
+     * Values: COOKIE,API,CROSSLY
      */
     enum class Kind(val value: kotlin.String) {
-        @Json(name = "api") API("api"),
         @Json(name = "cookie") COOKIE("cookie"),
+        @Json(name = "api") API("api"),
         @Json(name = "crossly") CROSSLY("crossly");
     }
 }

@@ -26,16 +26,16 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: IN_STOCK,OUT_OF_STOCK,ON_SALE
+ * Values: OUT_OF_STOCK,IN_STOCK,ON_SALE
  */
 
 enum class ListProductFeedsItemFiltersStatusesItem(val value: kotlin.String) {
 
-    @Json(name = "in_stock")
-    IN_STOCK("in_stock"),
-
     @Json(name = "out_of_stock")
     OUT_OF_STOCK("out_of_stock"),
+
+    @Json(name = "in_stock")
+    IN_STOCK("in_stock"),
 
     @Json(name = "on_sale")
     ON_SALE("on_sale");

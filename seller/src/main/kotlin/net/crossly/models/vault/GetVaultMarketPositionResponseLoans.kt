@@ -26,9 +26,8 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param id 
  * @param status 
- * @param aprBps 
+ * @param id 
  * @param openedAt 
  * @param vaultItemId 
  * @param positionId 
@@ -36,6 +35,7 @@ import com.squareup.moshi.Json
  * @param feesPaidCents 
  * @param latePenaltyPaidCents 
  * @param lenderUserId 
+ * @param aprBps 
  * @param markCentsAtOpen 
  * @param feesAccruedCents 
  * @param lenderStorageCents 
@@ -49,14 +49,11 @@ import com.squareup.moshi.Json
 
 data class GetVaultMarketPositionResponseLoans (
 
-    @Json(name = "id")
-    val id: kotlin.String,
-
     @Json(name = "status")
     val status: kotlin.String,
 
-    @Json(name = "aprBps")
-    val aprBps: java.math.BigDecimal,
+    @Json(name = "id")
+    val id: kotlin.String,
 
     @Json(name = "openedAt")
     val openedAt: java.time.OffsetDateTime,
@@ -78,6 +75,9 @@ data class GetVaultMarketPositionResponseLoans (
 
     @Json(name = "lenderUserId")
     val lenderUserId: kotlin.String,
+
+    @Json(name = "aprBps")
+    val aprBps: java.math.BigDecimal,
 
     @Json(name = "markCentsAtOpen")
     val markCentsAtOpen: java.math.BigDecimal,

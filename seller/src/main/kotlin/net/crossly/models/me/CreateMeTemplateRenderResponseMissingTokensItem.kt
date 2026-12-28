@@ -26,10 +26,13 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: DATE,BRAND,CATEGORY,MONTH,SKU,CONDITION,SIZE,MATERIAL,STYLE,COLOR,PRICE,YEAR,MODEL,ITEM_NAME
+ * Values: CONDITION,DATE,BRAND,CATEGORY,MONTH,PRICE,SIZE,YEAR,SKU,MATERIAL,STYLE,COLOR,MODEL,ITEM_NAME
  */
 
 enum class CreateMeTemplateRenderResponseMissingTokensItem(val value: kotlin.String) {
+
+    @Json(name = "condition")
+    CONDITION("condition"),
 
     @Json(name = "date")
     DATE("date"),
@@ -43,14 +46,17 @@ enum class CreateMeTemplateRenderResponseMissingTokensItem(val value: kotlin.Str
     @Json(name = "month")
     MONTH("month"),
 
-    @Json(name = "sku")
-    SKU("sku"),
-
-    @Json(name = "condition")
-    CONDITION("condition"),
+    @Json(name = "price")
+    PRICE("price"),
 
     @Json(name = "size")
     SIZE("size"),
+
+    @Json(name = "year")
+    YEAR("year"),
+
+    @Json(name = "sku")
+    SKU("sku"),
 
     @Json(name = "material")
     MATERIAL("material"),
@@ -60,12 +66,6 @@ enum class CreateMeTemplateRenderResponseMissingTokensItem(val value: kotlin.Str
 
     @Json(name = "color")
     COLOR("color"),
-
-    @Json(name = "price")
-    PRICE("price"),
-
-    @Json(name = "year")
-    YEAR("year"),
 
     @Json(name = "model")
     MODEL("model"),

@@ -95,21 +95,21 @@ data class ListInventoryStockCountsItem (
     /**
      * 
      *
-     * Values: ALL,LABEL,LOCATION
+     * Values: LOCATION,ALL,LABEL
      */
     enum class Scope(val value: kotlin.String) {
+        @Json(name = "location") LOCATION("location"),
         @Json(name = "all") ALL("all"),
-        @Json(name = "label") LABEL("label"),
-        @Json(name = "location") LOCATION("location");
+        @Json(name = "label") LABEL("label");
     }
     /**
      * 
      *
-     * Values: CANCELLED,OPEN,APPLIED,REVIEWING
+     * Values: OPEN,CANCELLED,APPLIED,REVIEWING
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
+        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "applied") APPLIED("applied"),
         @Json(name = "reviewing") REVIEWING("reviewing");
     }

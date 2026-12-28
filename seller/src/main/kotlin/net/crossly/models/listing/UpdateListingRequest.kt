@@ -51,6 +51,7 @@ import com.squareup.moshi.Json
  * @param shippingDetails 
  * @param dispatchTimeMax 
  * @param shippingPackageDetails 
+ * @param clientReferenceId 
  * @param `data` 
  */
 
@@ -124,6 +125,9 @@ data class UpdateListingRequest (
 
     @Json(name = "shippingPackageDetails")
     val shippingPackageDetails: kotlin.Any? = null,
+
+    @Json(name = "clientReferenceId")
+    val clientReferenceId: kotlin.String? = null,
 
     @Json(name = "data")
     val `data`: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null

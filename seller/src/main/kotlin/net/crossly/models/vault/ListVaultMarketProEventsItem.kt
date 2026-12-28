@@ -26,9 +26,9 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param kind 
  * @param createdAt 
  * @param userId 
- * @param kind 
  * @param orderId 
  * @param seq 
  * @param quantity 
@@ -39,14 +39,14 @@ import com.squareup.moshi.Json
 
 data class ListVaultMarketProEventsItem (
 
+    @Json(name = "kind")
+    val kind: kotlin.String,
+
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "kind")
-    val kind: kotlin.String,
 
     @Json(name = "orderId")
     val orderId: kotlin.String,

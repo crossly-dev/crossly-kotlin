@@ -56,12 +56,12 @@ data class ListStorefrontSiteVersionsItem (
     /**
      * 'publish' | 'autosave' | 'restore' | 'template'.
      *
-     * Values: TEMPLATE,PUBLISH,RESTORE,AUTOSAVE
+     * Values: TEMPLATE,RESTORE,PUBLISH,AUTOSAVE
      */
     enum class Reason(val value: kotlin.String) {
         @Json(name = "template") TEMPLATE("template"),
-        @Json(name = "publish") PUBLISH("publish"),
         @Json(name = "restore") RESTORE("restore"),
+        @Json(name = "publish") PUBLISH("publish"),
         @Json(name = "autosave") AUTOSAVE("autosave");
     }
 }

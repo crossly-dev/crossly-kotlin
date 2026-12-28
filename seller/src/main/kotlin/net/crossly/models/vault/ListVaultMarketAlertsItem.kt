@@ -27,9 +27,9 @@ import com.squareup.moshi.Json
  * 
  *
  * @param id 
+ * @param thresholdCents 
  * @param createdAt 
  * @param userId 
- * @param thresholdCents 
  * @param bookKey 
  * @param direction 
  * @param firedAt 
@@ -40,14 +40,14 @@ data class ListVaultMarketAlertsItem (
     @Json(name = "id")
     val id: kotlin.String,
 
+    @Json(name = "thresholdCents")
+    val thresholdCents: java.math.BigDecimal,
+
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "thresholdCents")
-    val thresholdCents: java.math.BigDecimal,
 
     @Json(name = "bookKey")
     val bookKey: kotlin.String,

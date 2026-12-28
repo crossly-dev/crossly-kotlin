@@ -63,12 +63,12 @@ data class GetCreatorCollectionResponseDataLaunchStatsTimeline (
     /**
      * 
      *
-     * Values: SKIPPED,CURRENT,UPCOMING,DONE
+     * Values: SKIPPED,UPCOMING,CURRENT,DONE
      */
     enum class State(val value: kotlin.String) {
         @Json(name = "skipped") SKIPPED("skipped"),
-        @Json(name = "current") CURRENT("current"),
         @Json(name = "upcoming") UPCOMING("upcoming"),
+        @Json(name = "current") CURRENT("current"),
         @Json(name = "done") DONE("done");
     }
 }

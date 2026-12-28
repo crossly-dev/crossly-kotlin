@@ -108,6 +108,7 @@ src/main/kotlin/net/crossly/buyer/models/CreateBuyerAgentSessionTurnResponseActi
 src/main/kotlin/net/crossly/buyer/models/CreateBuyerAgentSessionTurnResponseActionQuote.kt
 src/main/kotlin/net/crossly/buyer/models/CreateBuyerAgentSessionTurnResponseBrief.kt
 src/main/kotlin/net/crossly/buyer/models/CreateBuyerAgentSessionTurnResponseOptions.kt
+src/main/kotlin/net/crossly/buyer/models/CreateBuyerAppointmentCancelRequest.kt
 src/main/kotlin/net/crossly/buyer/models/CreateBuyerAuctionBidRequest.kt
 src/main/kotlin/net/crossly/buyer/models/CreateBuyerAuctionBidResponse.kt
 src/main/kotlin/net/crossly/buyer/models/CreateBuyerAuctionBidResponseData.kt
@@ -321,6 +322,10 @@ src/main/kotlin/net/crossly/buyer/models/ForOccasion.kt
 src/main/kotlin/net/crossly/buyer/models/GetBuyerAgentSessionResponse.kt
 src/main/kotlin/net/crossly/buyer/models/GetBuyerAgentSessionResponseTurns.kt
 src/main/kotlin/net/crossly/buyer/models/GetBuyerAnywhereResponse.kt
+src/main/kotlin/net/crossly/buyer/models/GetBuyerAppointmentResponse.kt
+src/main/kotlin/net/crossly/buyer/models/GetBuyerAppointmentResponseData.kt
+src/main/kotlin/net/crossly/buyer/models/GetBuyerAppointmentResponseDataUpcoming.kt
+src/main/kotlin/net/crossly/buyer/models/GetBuyerAppointmentResponseDataUpcomingLocation.kt
 src/main/kotlin/net/crossly/buyer/models/GetBuyerAuctionMeResponse.kt
 src/main/kotlin/net/crossly/buyer/models/GetBuyerAuctionMeResponseData.kt
 src/main/kotlin/net/crossly/buyer/models/GetBuyerBadgeResponse.kt
@@ -400,6 +405,7 @@ src/main/kotlin/net/crossly/buyer/models/GetBuyerEventResponseDataHost.kt
 src/main/kotlin/net/crossly/buyer/models/GetBuyerEventResponseDataHostStore.kt
 src/main/kotlin/net/crossly/buyer/models/GetBuyerEventResponseDataListings.kt
 src/main/kotlin/net/crossly/buyer/models/GetBuyerEventResponseDataLiveShow.kt
+src/main/kotlin/net/crossly/buyer/models/GetBuyerEventResponseDataOccurrences.kt
 src/main/kotlin/net/crossly/buyer/models/GetBuyerEventResponseDataPromo.kt
 src/main/kotlin/net/crossly/buyer/models/GetBuyerFitVocabularyResponse.kt
 src/main/kotlin/net/crossly/buyer/models/GetBuyerFitVocabularyResponseData.kt

@@ -85,12 +85,12 @@ data class GetVaultMarketOptionRfqResponse (
     /**
      * 
      *
-     * Values: EXPIRED,CANCELLED,OPEN,FILLED
+     * Values: EXPIRED,OPEN,CANCELLED,FILLED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "expired") EXPIRED("expired"),
-        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
+        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "filled") FILLED("filled");
     }
 }

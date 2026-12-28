@@ -75,11 +75,11 @@ data class GetVaultMarketShareSeryResponsePerksViewingDays (
     /**
      * 
      *
-     * Values: CANCELLED,OPEN,CLOSED
+     * Values: OPEN,CANCELLED,CLOSED
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
+        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "closed") CLOSED("closed");
     }
 }

@@ -821,7 +821,7 @@ Configure PersonalAccessToken:
 
 <a name="createCreatorReviewHide"></a>
 # **createCreatorReviewHide**
-> CreatorReviewResponse createCreatorReviewHide(reviewId, reasonRequest2)
+> CreatorReviewResponse createCreatorReviewHide(reviewId, reasonRequest)
 
 Hide a buyer review from your public page (it is kept, and its rating still counts).
 
@@ -833,9 +833,9 @@ Hide a buyer review from your public page (it is kept, and its rating still coun
 
 val apiInstance = CreatorStudioApi()
 val reviewId : kotlin.String = reviewId_example // kotlin.String | 
-val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
+val reasonRequest : ReasonRequest =  // ReasonRequest | 
 try {
-    val result : CreatorReviewResponse = apiInstance.createCreatorReviewHide(reviewId, reasonRequest2)
+    val result : CreatorReviewResponse = apiInstance.createCreatorReviewHide(reviewId, reasonRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorReviewHide")
@@ -851,7 +851,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **kotlin.String**|  |
- **reasonRequest2** | **ReasonRequest2**|  | [optional]
+ **reasonRequest** | **ReasonRequest**|  | [optional]
 
 ### Return type
 
@@ -919,7 +919,7 @@ Configure PersonalAccessToken:
 
 <a name="createCreatorReviewReport"></a>
 # **createCreatorReviewReport**
-> CreatorReviewResponse createCreatorReviewReport(reviewId, reasonRequest)
+> CreatorReviewResponse createCreatorReviewReport(reviewId, reasonRequest2)
 
 Report a buyer review to Crossly (abuse, spam, not a real buyer).
 
@@ -931,9 +931,9 @@ Report a buyer review to Crossly (abuse, spam, not a real buyer).
 
 val apiInstance = CreatorStudioApi()
 val reviewId : kotlin.String = reviewId_example // kotlin.String | 
-val reasonRequest : ReasonRequest =  // ReasonRequest | 
+val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
 try {
-    val result : CreatorReviewResponse = apiInstance.createCreatorReviewReport(reviewId, reasonRequest)
+    val result : CreatorReviewResponse = apiInstance.createCreatorReviewReport(reviewId, reasonRequest2)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling CreatorStudioApi#createCreatorReviewReport")
@@ -949,7 +949,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **kotlin.String**|  |
- **reasonRequest** | **ReasonRequest**|  | [optional]
+ **reasonRequest2** | **ReasonRequest2**|  | [optional]
 
 ### Return type
 
@@ -2173,7 +2173,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **kind** | **kotlin.String**|  | [optional] [enum: item, decor, interactive, card, game]
  **format** | **kotlin.String**|  | [optional] [enum: wearable, model, decor, interactive, card, classic_game, card_game]
- **status** | **kotlin.String**|  | [optional] [enum: draft, live, paused, in_review, changes_requested, rejected, retired]
+ **status** | **kotlin.String**|  | [optional] [enum: draft, live, paused, rejected, in_review, changes_requested, retired]
  **collection** | **kotlin.String**|  | [optional]
  **q** | **kotlin.String**|  | [optional]
 

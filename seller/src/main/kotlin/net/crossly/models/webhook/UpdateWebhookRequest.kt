@@ -80,14 +80,14 @@ data class UpdateWebhookRequest (
     /**
      * 
      *
-     * Values: JSON,TEAMS,DISCORD,SLACK,TELEGRAM,GOOGLE_CHAT,MATTERMOST,BASECAMP,ZAPIER
+     * Values: JSON,TEAMS,TELEGRAM,DISCORD,SLACK,GOOGLE_CHAT,MATTERMOST,BASECAMP,ZAPIER
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "json") JSON("json"),
         @Json(name = "teams") TEAMS("teams"),
+        @Json(name = "telegram") TELEGRAM("telegram"),
         @Json(name = "discord") DISCORD("discord"),
         @Json(name = "slack") SLACK("slack"),
-        @Json(name = "telegram") TELEGRAM("telegram"),
         @Json(name = "google_chat") GOOGLE_CHAT("google_chat"),
         @Json(name = "mattermost") MATTERMOST("mattermost"),
         @Json(name = "basecamp") BASECAMP("basecamp"),

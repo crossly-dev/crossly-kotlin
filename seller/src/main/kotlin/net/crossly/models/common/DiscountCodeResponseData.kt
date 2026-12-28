@@ -26,23 +26,23 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param active 
  * @param createdAt 
  * @param updatedAt 
- * @param status 
  * @param code 
  * @param discountType 
  * @param minOrderCents 
  * @param redemptionCount 
  * @param givenCents 
  * @param autoApply 
+ * @param kind 
  * @param name 
  * @param expiresAt 
  * @param storefrontId 
- * @param kind 
- * @param sellerUserId 
  * @param batchId 
+ * @param sellerUserId 
  * @param startsAt 
  * @param percentOffBps 
  * @param fixedOffCents 
@@ -53,6 +53,9 @@ import com.squareup.moshi.Json
  */
 
 data class DiscountCodeResponseData (
+
+    @Json(name = "status")
+    val status: kotlin.String,
 
     @Json(name = "id")
     val id: kotlin.String,
@@ -65,9 +68,6 @@ data class DiscountCodeResponseData (
 
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "code")
     val code: kotlin.String,
@@ -87,6 +87,9 @@ data class DiscountCodeResponseData (
     @Json(name = "autoApply")
     val autoApply: kotlin.Boolean,
 
+    @Json(name = "kind")
+    val kind: kotlin.String? = null,
+
     @Json(name = "name")
     val name: kotlin.String? = null,
 
@@ -96,14 +99,11 @@ data class DiscountCodeResponseData (
     @Json(name = "storefrontId")
     val storefrontId: kotlin.String? = null,
 
-    @Json(name = "kind")
-    val kind: kotlin.String? = null,
+    @Json(name = "batchId")
+    val batchId: kotlin.String? = null,
 
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String? = null,
-
-    @Json(name = "batchId")
-    val batchId: kotlin.String? = null,
 
     @Json(name = "startsAt")
     val startsAt: java.time.OffsetDateTime? = null,

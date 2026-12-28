@@ -75,14 +75,14 @@ data class GetWorldGamePackageVersionResponseDataVersions (
     /**
      * 
      *
-     * Values: DRAFT,PENDING,CANCELLED,REJECTED,APPROVED,WITHDRAWN
+     * Values: DRAFT,PENDING,CANCELLED,APPROVED,REJECTED,WITHDRAWN
      */
     enum class State(val value: kotlin.String) {
         @Json(name = "draft") DRAFT("draft"),
         @Json(name = "pending") PENDING("pending"),
         @Json(name = "cancelled") CANCELLED("cancelled"),
-        @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "approved") APPROVED("approved"),
+        @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "withdrawn") WITHDRAWN("withdrawn");
     }
 }

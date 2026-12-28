@@ -55,15 +55,15 @@ data class CreateStorefrontSectionRequest (
     /**
      * 
      *
-     * Values: LISTINGS,COLLECTIONS,ABOUT,FAQ,SOCIAL,POLICIES,HERO,ANNOUNCEMENT,CREATIONS
+     * Values: LISTINGS,COLLECTIONS,POLICIES,ABOUT,FAQ,SOCIAL,HERO,ANNOUNCEMENT,CREATIONS
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "listings") LISTINGS("listings"),
         @Json(name = "collections") COLLECTIONS("collections"),
+        @Json(name = "policies") POLICIES("policies"),
         @Json(name = "about") ABOUT("about"),
         @Json(name = "faq") FAQ("faq"),
         @Json(name = "social") SOCIAL("social"),
-        @Json(name = "policies") POLICIES("policies"),
         @Json(name = "hero") HERO("hero"),
         @Json(name = "announcement") ANNOUNCEMENT("announcement"),
         @Json(name = "creations") CREATIONS("creations");

@@ -61,12 +61,12 @@ data class ListWebhookTypesItemFields (
     /**
      * 
      *
-     * Values: USERNAME,CHANNEL,URL,CHAT_ID,BOT_TOKEN
+     * Values: URL,USERNAME,CHANNEL,CHAT_ID,BOT_TOKEN
      */
     enum class Key(val value: kotlin.String) {
+        @Json(name = "url") URL("url"),
         @Json(name = "username") USERNAME("username"),
         @Json(name = "channel") CHANNEL("channel"),
-        @Json(name = "url") URL("url"),
         @Json(name = "chatId") CHAT_ID("chatId"),
         @Json(name = "botToken") BOT_TOKEN("botToken");
     }

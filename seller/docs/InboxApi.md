@@ -6,9 +6,11 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createInboxAiSuggest**](InboxApi.md#createInboxAiSuggest) | **POST** /v1/inbox/ai-suggest | AI reply suggestion for a conversation.
 [**createInboxCannedResponse**](InboxApi.md#createInboxCannedResponse) | **POST** /v1/inbox/canned-responses | Create a canned response (added to the end of the list).
+[**createInboxConversationBlock**](InboxApi.md#createInboxConversationBlock) | **POST** /v1/inbox/conversations/{id}/block | Hide a conversation and, on a Crossly thread, block its buyer from messaging or buying from this seller again. &#x60;blocked: false&#x60; means a marketplace thread (eBay, Poshmark…): it is hidden, but only the marketplace can block its own member.
 [**createInboxConversationBulk**](InboxApi.md#createInboxConversationBulk) | **POST** /v1/inbox/conversations/bulk | Bulk mark read / mark unread / soft-delete / assign / unassign / snooze / unsnooze conversations.
 [**createInboxConversationBulkAiRespond**](InboxApi.md#createInboxConversationBulkAiRespond) | **POST** /v1/inbox/conversations/bulk-ai-respond | AI reply suggestion for multiple conversations — draft or send.
 [**createInboxConversationOfferAction**](InboxApi.md#createInboxConversationOfferAction) | **POST** /v1/inbox/conversations/{id}/offer-action | Accept / counter / decline an active offer on a conversation.
+[**createInboxConversationReport**](InboxApi.md#createInboxConversationReport) | **POST** /v1/inbox/conversations/{id}/report | Report a conversation&#39;s buyer (or one of their messages, &#x60;messageId&#x60;) to Crossly&#39;s trust team. Any platform&#39;s thread can be reported; on a Crossly thread the buyer is the reported member, on a marketplace thread the trust team reads the thread. Nothing is sent to the buyer.
 [**createInboxMessageTriage**](InboxApi.md#createInboxMessageTriage) | **POST** /v1/inbox/messages/{id}/triage | Manually re-triage a buyer message.
 [**createInboxOffer**](InboxApi.md#createInboxOffer) | **POST** /v1/inbox/{id}/offer | Accept, counter, or decline an offer on a conversation.
 [**createInboxReply**](InboxApi.md#createInboxReply) | **POST** /v1/inbox/{id}/reply | Send a reply to a conversation thread.
@@ -124,6 +126,53 @@ Configure PersonalAccessToken:
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createInboxConversationBlock"></a>
+# **createInboxConversationBlock**
+> CreateInboxConversationBlockResponse createInboxConversationBlock(id)
+
+Hide a conversation and, on a Crossly thread, block its buyer from messaging or buying from this seller again. &#x60;blocked: false&#x60; means a marketplace thread (eBay, Poshmark…): it is hidden, but only the marketplace can block its own member.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InboxApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+try {
+    val result : CreateInboxConversationBlockResponse = apiInstance.createInboxConversationBlock(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InboxApi#createInboxConversationBlock")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InboxApi#createInboxConversationBlock")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+
+### Return type
+
+**CreateInboxConversationBlockResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 <a name="createInboxConversationBulk"></a>
@@ -257,6 +306,55 @@ Name | Type | Description  | Notes
 ### Return type
 
 **UpdateInboxConversationResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createInboxConversationReport"></a>
+# **createInboxConversationReport**
+> CreateInboxConversationReportResponse createInboxConversationReport(id, createInboxConversationReportRequest)
+
+Report a conversation&#39;s buyer (or one of their messages, &#x60;messageId&#x60;) to Crossly&#39;s trust team. Any platform&#39;s thread can be reported; on a Crossly thread the buyer is the reported member, on a marketplace thread the trust team reads the thread. Nothing is sent to the buyer.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = InboxApi()
+val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
+val createInboxConversationReportRequest : CreateInboxConversationReportRequest =  // CreateInboxConversationReportRequest | 
+try {
+    val result : CreateInboxConversationReportResponse = apiInstance.createInboxConversationReport(id, createInboxConversationReportRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling InboxApi#createInboxConversationReport")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling InboxApi#createInboxConversationReport")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **java.util.UUID**|  |
+ **createInboxConversationReportRequest** | **CreateInboxConversationReportRequest**|  |
+
+### Return type
+
+**CreateInboxConversationReportResponse**
 
 ### Authorization
 

@@ -90,19 +90,20 @@ data class ListCalendarItem (
     /**
      * 
      *
-     * Values: SALE,SCHEDULED_PUBLISH,DROP,LIVE_SHOW,EVENT,RENTAL,WORKFLOW_RUN,VACATION,TAX_DEADLINE,GOAL_PERIOD_END
+     * Values: SALE,EVENT,SCHEDULED_PUBLISH,DROP,LIVE_SHOW,RENTAL,WORKFLOW_RUN,VACATION,TAX_DEADLINE,GOAL_PERIOD_END,APPOINTMENT
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "sale") SALE("sale"),
+        @Json(name = "event") EVENT("event"),
         @Json(name = "scheduled_publish") SCHEDULED_PUBLISH("scheduled_publish"),
         @Json(name = "drop") DROP("drop"),
         @Json(name = "live_show") LIVE_SHOW("live_show"),
-        @Json(name = "event") EVENT("event"),
         @Json(name = "rental") RENTAL("rental"),
         @Json(name = "workflow_run") WORKFLOW_RUN("workflow_run"),
         @Json(name = "vacation") VACATION("vacation"),
         @Json(name = "tax_deadline") TAX_DEADLINE("tax_deadline"),
-        @Json(name = "goal_period_end") GOAL_PERIOD_END("goal_period_end");
+        @Json(name = "goal_period_end") GOAL_PERIOD_END("goal_period_end"),
+        @Json(name = "appointment") APPOINTMENT("appointment");
     }
 }
 

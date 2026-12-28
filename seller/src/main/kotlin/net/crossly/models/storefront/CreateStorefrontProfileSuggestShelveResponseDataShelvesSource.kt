@@ -100,23 +100,23 @@ data class CreateStorefrontProfileSuggestShelveResponseDataShelvesSource (
     /**
      * 
      *
-     * Values: ALL,CATEGORY,TAGS,MANUAL,SMART
+     * Values: TAGS,ALL,CATEGORY,MANUAL,SMART
      */
     enum class Mode(val value: kotlin.String) {
+        @Json(name = "tags") TAGS("tags"),
         @Json(name = "all") ALL("all"),
         @Json(name = "category") CATEGORY("category"),
-        @Json(name = "tags") TAGS("tags"),
         @Json(name = "manual") MANUAL("manual"),
         @Json(name = "smart") SMART("smart");
     }
     /**
      * 
      *
-     * Values: MANUAL,TITLE,NEWEST,POPULAR,PRICE_ASC,PRICE_DESC
+     * Values: TITLE,MANUAL,NEWEST,POPULAR,PRICE_ASC,PRICE_DESC
      */
     enum class Sort(val value: kotlin.String) {
-        @Json(name = "manual") MANUAL("manual"),
         @Json(name = "title") TITLE("title"),
+        @Json(name = "manual") MANUAL("manual"),
         @Json(name = "newest") NEWEST("newest"),
         @Json(name = "popular") POPULAR("popular"),
         @Json(name = "price_asc") PRICE_ASC("price_asc"),
@@ -134,12 +134,12 @@ data class CreateStorefrontProfileSuggestShelveResponseDataShelvesSource (
     /**
      * mode 'smart': the rule. 'under_price' uses priceMaxCents.
      *
-     * Values: NEWEST,ENDING_SOON,BACK_IN_STOCK,ON_SALE,PRICE_DROPS,BEST_SELLERS,MOST_VIEWED,MOST_SAVED,UNDER_PRICE
+     * Values: BACK_IN_STOCK,NEWEST,ENDING_SOON,ON_SALE,PRICE_DROPS,BEST_SELLERS,MOST_VIEWED,MOST_SAVED,UNDER_PRICE
      */
     enum class Smart(val value: kotlin.String) {
+        @Json(name = "back_in_stock") BACK_IN_STOCK("back_in_stock"),
         @Json(name = "newest") NEWEST("newest"),
         @Json(name = "ending_soon") ENDING_SOON("ending_soon"),
-        @Json(name = "back_in_stock") BACK_IN_STOCK("back_in_stock"),
         @Json(name = "on_sale") ON_SALE("on_sale"),
         @Json(name = "price_drops") PRICE_DROPS("price_drops"),
         @Json(name = "best_sellers") BEST_SELLERS("best_sellers"),

@@ -406,7 +406,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **ns** | **kotlin.String**| An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. | [enum: discogs, tcgplayer, gtin, style_code, lego_set, asin]
+ **ns** | **kotlin.String**| An identifier the item actually carries. No free-text fallback, ever — see docs/IDENTIFIER-FIRST.md. A title-matched \&quot;cheaper elsewhere\&quot; is a claim about a different product.  The ALLOW-LIST, not a free string. &#x60;compare.ts&#x60; explains why: the namespace goes straight into a query, and an open passthrough lets a caller enumerate every namespace we hold — a map of the catalogue&#39;s provenance. Reusing the same list here keeps the two from drifting. | [enum: gtin, style_code, lego_set, tcgplayer, discogs, asin]
  **&#x60;value&#x60;** | **kotlin.String**|  |
  **pagePriceCents** | **java.math.BigDecimal**| What the buyer is looking at, so \&quot;cheaper\&quot; means cheaper than THAT. | [optional]
  **currency** | **kotlin.String**|  | [optional]

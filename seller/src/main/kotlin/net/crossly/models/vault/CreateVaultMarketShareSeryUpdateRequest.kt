@@ -55,12 +55,12 @@ data class CreateVaultMarketShareSeryUpdateRequest (
     /**
      * 
      *
-     * Values: CONDITION,EVENT,STORY,PROVENANCE,APPRAISAL,EXHIBITION
+     * Values: CONDITION,STORY,EVENT,PROVENANCE,APPRAISAL,EXHIBITION
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "condition") CONDITION("condition"),
-        @Json(name = "event") EVENT("event"),
         @Json(name = "story") STORY("story"),
+        @Json(name = "event") EVENT("event"),
         @Json(name = "provenance") PROVENANCE("provenance"),
         @Json(name = "appraisal") APPRAISAL("appraisal"),
         @Json(name = "exhibition") EXHIBITION("exhibition");

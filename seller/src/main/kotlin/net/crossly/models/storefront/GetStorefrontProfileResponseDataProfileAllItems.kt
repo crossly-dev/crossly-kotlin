@@ -52,11 +52,11 @@ data class GetStorefrontProfileResponseDataProfileAllItems (
     /**
      * 
      *
-     * Values: MANUAL,TITLE,NEWEST,POPULAR,PRICE_ASC,PRICE_DESC
+     * Values: TITLE,MANUAL,NEWEST,POPULAR,PRICE_ASC,PRICE_DESC
      */
     enum class Sort(val value: kotlin.String) {
-        @Json(name = "manual") MANUAL("manual"),
         @Json(name = "title") TITLE("title"),
+        @Json(name = "manual") MANUAL("manual"),
         @Json(name = "newest") NEWEST("newest"),
         @Json(name = "popular") POPULAR("popular"),
         @Json(name = "price_asc") PRICE_ASC("price_asc"),

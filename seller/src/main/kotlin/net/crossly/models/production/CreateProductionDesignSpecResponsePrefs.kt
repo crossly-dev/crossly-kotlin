@@ -31,8 +31,8 @@ import com.squareup.moshi.Json
  * @param id 
  * @param createdAt 
  * @param updatedAt 
- * @param merchantId 
  * @param cosmeticId 
+ * @param merchantId 
  * @param creatorSubjectId 
  * @param physicalOptOut 
  * @param spec 
@@ -51,11 +51,11 @@ data class CreateProductionDesignSpecResponsePrefs (
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
 
-    @Json(name = "merchantId")
-    val merchantId: kotlin.String,
-
     @Json(name = "cosmeticId")
     val cosmeticId: kotlin.String,
+
+    @Json(name = "merchantId")
+    val merchantId: kotlin.String,
 
     @Json(name = "creatorSubjectId")
     val creatorSubjectId: kotlin.String,

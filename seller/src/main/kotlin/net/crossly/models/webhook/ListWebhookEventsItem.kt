@@ -333,18 +333,18 @@ data class ListWebhookEventsItem (
     /**
      * The picker group: the event family in the ONE event catalog (shared/events/catalog.ts).
      *
-     * Values: LISTINGS,WHOLESALE,ADS,BRANDING,MARKET,ACCOUNT,SALES,OFFERS,MESSAGES,INVENTORY,WORLD,BUILDERS,SYSTEM
+     * Values: LISTINGS,ACCOUNT,SALES,OFFERS,MESSAGES,WHOLESALE,ADS,BRANDING,MARKET,INVENTORY,WORLD,BUILDERS,SYSTEM
      */
     enum class Group(val value: kotlin.String) {
         @Json(name = "Listings") LISTINGS("Listings"),
-        @Json(name = "Wholesale") WHOLESALE("Wholesale"),
-        @Json(name = "Ads") ADS("Ads"),
-        @Json(name = "Branding") BRANDING("Branding"),
-        @Json(name = "Market") MARKET("Market"),
         @Json(name = "Account") ACCOUNT("Account"),
         @Json(name = "Sales") SALES("Sales"),
         @Json(name = "Offers") OFFERS("Offers"),
         @Json(name = "Messages") MESSAGES("Messages"),
+        @Json(name = "Wholesale") WHOLESALE("Wholesale"),
+        @Json(name = "Ads") ADS("Ads"),
+        @Json(name = "Branding") BRANDING("Branding"),
+        @Json(name = "Market") MARKET("Market"),
         @Json(name = "Inventory") INVENTORY("Inventory"),
         @Json(name = "World") WORLD("World"),
         @Json(name = "Builders") BUILDERS("Builders"),

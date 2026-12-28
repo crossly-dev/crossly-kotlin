@@ -68,14 +68,14 @@ data class GetRentalPolicyResponseDataPayment (
     /**
      * Where in the cascade it came from (listing, store, seller default, …).
      *
-     * Values: DEFAULT,OVERRIDE,LEGACY,LISTING,STORE,SELLER_DEFAULT
+     * Values: STORE,DEFAULT,OVERRIDE,LEGACY,LISTING,SELLER_DEFAULT
      */
     enum class Level(val value: kotlin.String) {
+        @Json(name = "store") STORE("store"),
         @Json(name = "default") DEFAULT("default"),
         @Json(name = "override") OVERRIDE("override"),
         @Json(name = "legacy") LEGACY("legacy"),
         @Json(name = "listing") LISTING("listing"),
-        @Json(name = "store") STORE("store"),
         @Json(name = "seller_default") SELLER_DEFAULT("seller_default");
     }
 }

@@ -39,12 +39,12 @@ data class UpdateWorldConventionStatusRequest (
     /**
      * 
      *
-     * Values: LIVE,CANCELLED,OPEN,ENDED
+     * Values: LIVE,OPEN,CANCELLED,ENDED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "live") LIVE("live"),
-        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
+        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "ended") ENDED("ended");
     }
 }

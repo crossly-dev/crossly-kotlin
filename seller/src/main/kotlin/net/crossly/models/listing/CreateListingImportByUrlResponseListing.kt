@@ -20,6 +20,7 @@
 
 package net.crossly.models.listing
 
+import net.crossly.models.listing.CreateListingImportByUrlResponseListingEbayVariations
 
 import com.squareup.moshi.Json
 
@@ -67,6 +68,7 @@ import com.squareup.moshi.Json
  * @param itemLocationCountry 
  * @param declaredShippingCost What the platform's OWN listing declares shipping costs — reference only, distinct from a realized post-sale shipping cost.
  * @param returnPolicyText 
+ * @param ebayVariations 
  */
 
 data class CreateListingImportByUrlResponseListing (
@@ -208,7 +210,10 @@ data class CreateListingImportByUrlResponseListing (
     val declaredShippingCost: java.math.BigDecimal? = null,
 
     @Json(name = "returnPolicyText")
-    val returnPolicyText: kotlin.String? = null
+    val returnPolicyText: kotlin.String? = null,
+
+    @Json(name = "ebayVariations")
+    val ebayVariations: CreateListingImportByUrlResponseListingEbayVariations? = null
 
 ) {
 

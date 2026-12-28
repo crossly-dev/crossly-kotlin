@@ -771,7 +771,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperienceExperimentStop"></a>
 # **createWorldExperienceExperimentStop**
-> WorldExperienceExperimentResponse createWorldExperienceExperimentStop(experienceId, experimentId, reasonRequest2)
+> WorldExperienceExperimentResponse createWorldExperienceExperimentStop(experienceId, experimentId, reasonRequest)
 
 Stop: every player sees the base config again.
 
@@ -784,9 +784,9 @@ Stop: every player sees the base config again.
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val experimentId : kotlin.String = experimentId_example // kotlin.String | 
-val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
+val reasonRequest : ReasonRequest =  // ReasonRequest | 
 try {
-    val result : WorldExperienceExperimentResponse = apiInstance.createWorldExperienceExperimentStop(experienceId, experimentId, reasonRequest2)
+    val result : WorldExperienceExperimentResponse = apiInstance.createWorldExperienceExperimentStop(experienceId, experimentId, reasonRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperienceExperimentStop")
@@ -803,7 +803,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **experimentId** | **kotlin.String**|  |
- **reasonRequest2** | **ReasonRequest2**|  | [optional]
+ **reasonRequest** | **ReasonRequest**|  | [optional]
 
 ### Return type
 
@@ -1514,7 +1514,7 @@ Configure PersonalAccessToken:
 
 <a name="createWorldExperiencePublishHalt"></a>
 # **createWorldExperiencePublishHalt**
-> WorldExperienceResponse2 createWorldExperiencePublishHalt(experienceId, requestId, reasonRequest2)
+> WorldExperienceResponse2 createWorldExperiencePublishHalt(experienceId, requestId, reasonRequest)
 
 Stop a rollout: new joins go back to the current version.
 
@@ -1527,9 +1527,9 @@ Stop a rollout: new joins go back to the current version.
 val apiInstance = WorldsApi()
 val experienceId : kotlin.String = experienceId_example // kotlin.String | 
 val requestId : kotlin.String = requestId_example // kotlin.String | 
-val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
+val reasonRequest : ReasonRequest =  // ReasonRequest | 
 try {
-    val result : WorldExperienceResponse2 = apiInstance.createWorldExperiencePublishHalt(experienceId, requestId, reasonRequest2)
+    val result : WorldExperienceResponse2 = apiInstance.createWorldExperiencePublishHalt(experienceId, requestId, reasonRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling WorldsApi#createWorldExperiencePublishHalt")
@@ -1546,7 +1546,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **kotlin.String**|  |
  **requestId** | **kotlin.String**|  |
- **reasonRequest2** | **ReasonRequest2**|  | [optional]
+ **reasonRequest** | **ReasonRequest**|  | [optional]
 
 ### Return type
 
@@ -5123,7 +5123,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **kotlin.String**|  | [optional]
- **status** | **kotlin.String**|  | [optional] [enum: active, all, draft, archived, private, unlisted, public, in_review, changes_requested, friends, deleted]
+ **status** | **kotlin.String**|  | [optional] [enum: active, all, draft, archived, unlisted, private, public, in_review, changes_requested, friends, deleted]
  **engine** | **kotlin.String**|  | [optional] [enum: all, world, classic]
  **genre** | **kotlin.String**|  | [optional]
  **template** | **kotlin.String**|  | [optional]

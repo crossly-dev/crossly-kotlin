@@ -71,11 +71,11 @@ data class ListListingAdPlatformsItem (
     /**
      * `native` = Crossly's own engine (/api/sponsored-ads), never the dispatcher.
      *
-     * Values: API,COOKIE,NATIVE
+     * Values: COOKIE,API,NATIVE
      */
     enum class Track(val value: kotlin.String) {
-        @Json(name = "api") API("api"),
         @Json(name = "cookie") COOKIE("cookie"),
+        @Json(name = "api") API("api"),
         @Json(name = "native") NATIVE("native");
     }
 }

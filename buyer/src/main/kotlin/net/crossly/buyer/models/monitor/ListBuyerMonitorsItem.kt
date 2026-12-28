@@ -83,12 +83,12 @@ data class ListBuyerMonitorsItem (
     /**
      * 
      *
-     * Values: NEW_LISTING,PRICE_DROP,BACK_IN_STOCK
+     * Values: BACK_IN_STOCK,NEW_LISTING,PRICE_DROP
      */
     enum class Kind(val value: kotlin.String) {
+        @Json(name = "back_in_stock") BACK_IN_STOCK("back_in_stock"),
         @Json(name = "new_listing") NEW_LISTING("new_listing"),
-        @Json(name = "price_drop") PRICE_DROP("price_drop"),
-        @Json(name = "back_in_stock") BACK_IN_STOCK("back_in_stock");
+        @Json(name = "price_drop") PRICE_DROP("price_drop");
     }
     /**
      * 

@@ -26,7 +26,7 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: nameOption,scopes,audience
+ * Values: nameOption,scopes,audience,developerName
  */
 
 enum class UpdateDeveloperAppResponseDataReReviewItem(val value: kotlin.String) {
@@ -38,7 +38,10 @@ enum class UpdateDeveloperAppResponseDataReReviewItem(val value: kotlin.String) 
     scopes("scopes"),
 
     @Json(name = "audience")
-    audience("audience");
+    audience("audience"),
+
+    @Json(name = "developerName")
+    developerName("developerName");
 
     /**
      * Override toString() to avoid using the enum variable name as the value, and instead use

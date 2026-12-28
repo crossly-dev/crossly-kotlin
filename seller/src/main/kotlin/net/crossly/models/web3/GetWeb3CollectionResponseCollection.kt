@@ -33,14 +33,14 @@ import com.squareup.moshi.Json
  * @param firstSeenAt 
  * @param collectors 
  * @param symbol 
- * @param name 
  * @param description 
+ * @param name 
  * @param slug 
  * @param category 
  * @param imageUrl 
  * @param hiddenAt 
- * @param discord 
  * @param externalUrl 
+ * @param discord 
  * @param tokenType 
  * @param totalSupply 
  * @param featuredRank 
@@ -81,11 +81,11 @@ data class GetWeb3CollectionResponseCollection (
     @Json(name = "symbol")
     val symbol: kotlin.String? = null,
 
-    @Json(name = "name")
-    val name: kotlin.String? = null,
-
     @Json(name = "description")
     val description: kotlin.String? = null,
+
+    @Json(name = "name")
+    val name: kotlin.String? = null,
 
     @Json(name = "slug")
     val slug: kotlin.String? = null,
@@ -99,11 +99,11 @@ data class GetWeb3CollectionResponseCollection (
     @Json(name = "hiddenAt")
     val hiddenAt: java.time.OffsetDateTime? = null,
 
-    @Json(name = "discord")
-    val discord: kotlin.String? = null,
-
     @Json(name = "externalUrl")
     val externalUrl: kotlin.String? = null,
+
+    @Json(name = "discord")
+    val discord: kotlin.String? = null,
 
     @Json(name = "tokenType")
     val tokenType: kotlin.String? = null,

@@ -28,8 +28,8 @@ import com.squareup.moshi.Json
  *
  * @param email 
  * @param push 
- * @param telegram 
  * @param webhook 
+ * @param telegram 
  * @param terminal 
  */
 
@@ -41,11 +41,11 @@ data class CreateVaultMarketAlertPrefTestResponsePlan (
     @Json(name = "push")
     val push: CreateVaultMarketAlertPrefTestResponsePlan.Push,
 
-    @Json(name = "telegram")
-    val telegram: CreateVaultMarketAlertPrefTestResponsePlan.Telegram,
-
     @Json(name = "webhook")
     val webhook: CreateVaultMarketAlertPrefTestResponsePlan.Webhook,
+
+    @Json(name = "telegram")
+    val telegram: CreateVaultMarketAlertPrefTestResponsePlan.Telegram,
 
     @Json(name = "terminal")
     val terminal: CreateVaultMarketAlertPrefTestResponsePlan.Terminal
@@ -79,7 +79,7 @@ data class CreateVaultMarketAlertPrefTestResponsePlan (
      *
      * Values: OFF,UNAVAILABLE,SEND,QUIET
      */
-    enum class Telegram(val value: kotlin.String) {
+    enum class Webhook(val value: kotlin.String) {
         @Json(name = "off") OFF("off"),
         @Json(name = "unavailable") UNAVAILABLE("unavailable"),
         @Json(name = "send") SEND("send"),
@@ -90,7 +90,7 @@ data class CreateVaultMarketAlertPrefTestResponsePlan (
      *
      * Values: OFF,UNAVAILABLE,SEND,QUIET
      */
-    enum class Webhook(val value: kotlin.String) {
+    enum class Telegram(val value: kotlin.String) {
         @Json(name = "off") OFF("off"),
         @Json(name = "unavailable") UNAVAILABLE("unavailable"),
         @Json(name = "send") SEND("send"),

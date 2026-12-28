@@ -20,7 +20,7 @@
 
 package net.crossly.models.inventory
 
-import net.crossly.models.analytic.GetAnalyticOfferResponseDataKpisOffersDelta
+import net.crossly.models.analytic.GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta
 
 import com.squareup.moshi.Json
 
@@ -44,7 +44,7 @@ data class GetInventorySellThroughResponseDataComparison (
     val comparable: kotlin.Boolean,
 
     @Json(name = "delta")
-    val delta: GetAnalyticOfferResponseDataKpisOffersDelta,
+    val delta: GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta,
 
     /* Percentage points, null when not comparable. */
     @Json(name = "pp")

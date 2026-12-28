@@ -26,16 +26,16 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: UNAVAILABLE,OUT_OF_STOCK,SHORT_STOCK,PRICE_HIDDEN,NEEDS_OPTION
+ * Values: OUT_OF_STOCK,UNAVAILABLE,SHORT_STOCK,PRICE_HIDDEN,NEEDS_OPTION
  */
 
 enum class CreateBuyerWholesaleUploadValidateResponseDataLinesFlagsItem(val value: kotlin.String) {
 
-    @Json(name = "unavailable")
-    UNAVAILABLE("unavailable"),
-
     @Json(name = "out_of_stock")
     OUT_OF_STOCK("out_of_stock"),
+
+    @Json(name = "unavailable")
+    UNAVAILABLE("unavailable"),
 
     @Json(name = "short_stock")
     SHORT_STOCK("short_stock"),

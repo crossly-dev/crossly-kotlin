@@ -28,8 +28,8 @@ import com.squareup.moshi.Json
  *
  * @param email 
  * @param push 
- * @param telegram 
  * @param webhook 
+ * @param telegram 
  * @param terminal 
  */
 
@@ -41,11 +41,11 @@ data class GetVaultMarketAlertPrefResponseMatrixFill (
     @Json(name = "push")
     val push: kotlin.Boolean,
 
-    @Json(name = "telegram")
-    val telegram: kotlin.Boolean,
-
     @Json(name = "webhook")
     val webhook: kotlin.Boolean,
+
+    @Json(name = "telegram")
+    val telegram: kotlin.Boolean,
 
     @Json(name = "terminal")
     val terminal: kotlin.Boolean

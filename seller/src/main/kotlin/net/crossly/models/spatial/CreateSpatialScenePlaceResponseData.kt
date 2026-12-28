@@ -31,8 +31,8 @@ import com.squareup.moshi.Json
  * @param updatedAt 
  * @param inventoryItemId 
  * @param pinned 
- * @param nodeId 
  * @param sceneId 
+ * @param nodeId 
  * @param slotIndex 
  * @param inventoryUnitId 
  */
@@ -54,11 +54,11 @@ data class CreateSpatialScenePlaceResponseData (
     @Json(name = "pinned")
     val pinned: kotlin.Boolean,
 
-    @Json(name = "nodeId")
-    val nodeId: kotlin.String,
-
     @Json(name = "sceneId")
     val sceneId: kotlin.String,
+
+    @Json(name = "nodeId")
+    val nodeId: kotlin.String,
 
     @Json(name = "slotIndex")
     val slotIndex: java.math.BigDecimal,

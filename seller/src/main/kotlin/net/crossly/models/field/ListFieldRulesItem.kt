@@ -27,14 +27,14 @@ import com.squareup.moshi.Json
  * 
  *
  * @param id 
+ * @param platform 
  * @param name 
  * @param createdAt 
  * @param updatedAt 
  * @param userId 
- * @param platform 
  * @param enabled 
- * @param position 
  * @param target 
+ * @param position 
  * @param stopAfter 
  * @param accountSlot 
  * @param targetKey 
@@ -44,6 +44,9 @@ data class ListFieldRulesItem (
 
     @Json(name = "id")
     val id: kotlin.String,
+
+    @Json(name = "platform")
+    val platform: kotlin.String,
 
     @Json(name = "name")
     val name: kotlin.String,
@@ -57,17 +60,14 @@ data class ListFieldRulesItem (
     @Json(name = "userId")
     val userId: kotlin.String,
 
-    @Json(name = "platform")
-    val platform: kotlin.String,
-
     @Json(name = "enabled")
     val enabled: kotlin.Boolean,
 
-    @Json(name = "position")
-    val position: java.math.BigDecimal,
-
     @Json(name = "target")
     val target: kotlin.String,
+
+    @Json(name = "position")
+    val position: java.math.BigDecimal,
 
     @Json(name = "stopAfter")
     val stopAfter: kotlin.Boolean,

@@ -120,13 +120,13 @@ data class GetDeveloperAppReviewResponseDataVerification (
     /**
      * 
      *
-     * Values: DRAFT,SUBMITTED,REJECTED,APPROVED,REVOKED
+     * Values: DRAFT,APPROVED,REJECTED,SUBMITTED,REVOKED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "draft") DRAFT("draft"),
-        @Json(name = "submitted") SUBMITTED("submitted"),
-        @Json(name = "rejected") REJECTED("rejected"),
         @Json(name = "approved") APPROVED("approved"),
+        @Json(name = "rejected") REJECTED("rejected"),
+        @Json(name = "submitted") SUBMITTED("submitted"),
         @Json(name = "revoked") REVOKED("revoked");
     }
 }

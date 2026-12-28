@@ -26,10 +26,10 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
  * @param updatedAt 
- * @param status 
  * @param merchantId 
  * @param candidateId 
  * @param sampleRounds 
@@ -53,6 +53,9 @@ import com.squareup.moshi.Json
 
 data class UpdateProductionPoResponsePo (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -61,9 +64,6 @@ data class UpdateProductionPoResponsePo (
 
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "merchantId")
     val merchantId: kotlin.String,

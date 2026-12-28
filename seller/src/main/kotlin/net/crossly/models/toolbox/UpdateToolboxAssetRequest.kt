@@ -26,23 +26,23 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param name 
- * @param description 
  * @param tags 
+ * @param description 
+ * @param name 
  * @param priceCents 
  * @param thumbnailUrl 
  */
 
 data class UpdateToolboxAssetRequest (
 
-    @Json(name = "name")
-    val name: kotlin.String? = null,
+    @Json(name = "tags")
+    val tags: kotlin.collections.List<kotlin.String>? = null,
 
     @Json(name = "description")
     val description: kotlin.String? = null,
 
-    @Json(name = "tags")
-    val tags: kotlin.collections.List<kotlin.String>? = null,
+    @Json(name = "name")
+    val name: kotlin.String? = null,
 
     @Json(name = "priceCents")
     val priceCents: java.math.BigDecimal? = null,

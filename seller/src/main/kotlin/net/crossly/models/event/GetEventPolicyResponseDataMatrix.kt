@@ -53,11 +53,11 @@ data class GetEventPolicyResponseDataMatrix (
     /**
      * 
      *
-     * Values: SALE,MESSAGE,REFUNDED,OFFER,ORDER_CANCELLED,RETURN_OPENED,LABEL_READY,SHIPPED,DELIVERED,PAYOUT_SENT,LISTING_ENDED
+     * Values: MESSAGE,SALE,REFUNDED,OFFER,ORDER_CANCELLED,RETURN_OPENED,LABEL_READY,SHIPPED,DELIVERED,PAYOUT_SENT,LISTING_ENDED
      */
     enum class Event(val value: kotlin.String) {
-        @Json(name = "sale") SALE("sale"),
         @Json(name = "message") MESSAGE("message"),
+        @Json(name = "sale") SALE("sale"),
         @Json(name = "refunded") REFUNDED("refunded"),
         @Json(name = "offer") OFFER("offer"),
         @Json(name = "order_cancelled") ORDER_CANCELLED("order_cancelled"),
@@ -71,11 +71,11 @@ data class GetEventPolicyResponseDataMatrix (
     /**
      * 
      *
-     * Values: CROSSLY,IMPORTED,OTHER_TOOL,APP_MANAGED,UNTRACKED
+     * Values: IMPORTED,CROSSLY,OTHER_TOOL,APP_MANAGED,UNTRACKED
      */
     enum class Ownership(val value: kotlin.String) {
-        @Json(name = "crossly") CROSSLY("crossly"),
         @Json(name = "imported") IMPORTED("imported"),
+        @Json(name = "crossly") CROSSLY("crossly"),
         @Json(name = "other_tool") OTHER_TOOL("other_tool"),
         @Json(name = "app_managed") APP_MANAGED("app_managed"),
         @Json(name = "untracked") UNTRACKED("untracked");

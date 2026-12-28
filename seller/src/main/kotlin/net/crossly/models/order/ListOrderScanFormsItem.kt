@@ -26,10 +26,10 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
  * @param userId 
- * @param status 
  * @param carrier 
  * @param orderIds 
  * @param warnings 
@@ -40,6 +40,9 @@ import com.squareup.moshi.Json
 
 data class ListOrderScanFormsItem (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -48,9 +51,6 @@ data class ListOrderScanFormsItem (
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "carrier")
     val carrier: kotlin.String,

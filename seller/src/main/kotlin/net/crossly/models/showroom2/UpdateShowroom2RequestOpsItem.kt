@@ -108,13 +108,13 @@ data class UpdateShowroom2RequestOpsItem (
     /**
      * 
      *
-     * Values: age,title,price,valueOption
+     * Values: age,valueOption,title,price
      */
     enum class By(val value: kotlin.String) {
         @Json(name = "age") age("age"),
+        @Json(name = "value") valueOption("value"),
         @Json(name = "title") title("title"),
-        @Json(name = "price") price("price"),
-        @Json(name = "value") valueOption("value");
+        @Json(name = "price") price("price");
     }
     /**
      * 

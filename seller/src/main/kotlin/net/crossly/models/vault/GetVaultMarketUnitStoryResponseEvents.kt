@@ -89,15 +89,15 @@ data class GetVaultMarketUnitStoryResponseEvents (
     /**
      * 
      *
-     * Values: SALE,RECEIPT,RECEIVED,EVIDENCE,RELEASED,GRADED,TRANSFER,PLEDGED,LENT,FORECLOSED,RECALLED,SENT_IN,VAULTED_FROM_GRADING,BOUGHT_IN,GRADING_SENT,GRADING_RETURNED,LOAN_RETURNED,HALL_ON_SHOW,HALL_ENDED,TOKEN_EXPORTED,TOKEN_REDEEMED,SHIPPED_OUT
+     * Values: GRADED,SALE,RECEIPT,RECEIVED,EVIDENCE,RELEASED,TRANSFER,PLEDGED,LENT,FORECLOSED,RECALLED,SENT_IN,VAULTED_FROM_GRADING,BOUGHT_IN,GRADING_SENT,GRADING_RETURNED,LOAN_RETURNED,HALL_ON_SHOW,HALL_ENDED,TOKEN_EXPORTED,TOKEN_REDEEMED,SHIPPED_OUT
      */
     enum class Kind(val value: kotlin.String) {
+        @Json(name = "graded") GRADED("graded"),
         @Json(name = "sale") SALE("sale"),
         @Json(name = "receipt") RECEIPT("receipt"),
         @Json(name = "received") RECEIVED("received"),
         @Json(name = "evidence") EVIDENCE("evidence"),
         @Json(name = "released") RELEASED("released"),
-        @Json(name = "graded") GRADED("graded"),
         @Json(name = "transfer") TRANSFER("transfer"),
         @Json(name = "pledged") PLEDGED("pledged"),
         @Json(name = "lent") LENT("lent"),

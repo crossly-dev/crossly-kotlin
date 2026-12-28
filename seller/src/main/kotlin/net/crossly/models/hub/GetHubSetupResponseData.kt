@@ -49,21 +49,21 @@ data class GetHubSetupResponseData (
     /**
      * 
      *
-     * Values: VAULT,RENTALS,STOREFRONT,LIVE,WHOLESALE,ADS,FUNDING,WORLD,DISCOUNTS,BRANDING,DROPS,EVENTS,MARKET,PAYOUTS
+     * Values: VAULT,RENTALS,STOREFRONT,LIVE,ADS,WHOLESALE,EVENTS,FUNDING,BRANDING,WORLD,DISCOUNTS,DROPS,MARKET,PAYOUTS
      */
     enum class Section(val value: kotlin.String) {
         @Json(name = "vault") VAULT("vault"),
         @Json(name = "rentals") RENTALS("rentals"),
         @Json(name = "storefront") STOREFRONT("storefront"),
         @Json(name = "live") LIVE("live"),
-        @Json(name = "wholesale") WHOLESALE("wholesale"),
         @Json(name = "ads") ADS("ads"),
+        @Json(name = "wholesale") WHOLESALE("wholesale"),
+        @Json(name = "events") EVENTS("events"),
         @Json(name = "funding") FUNDING("funding"),
+        @Json(name = "branding") BRANDING("branding"),
         @Json(name = "world") WORLD("world"),
         @Json(name = "discounts") DISCOUNTS("discounts"),
-        @Json(name = "branding") BRANDING("branding"),
         @Json(name = "drops") DROPS("drops"),
-        @Json(name = "events") EVENTS("events"),
         @Json(name = "market") MARKET("market"),
         @Json(name = "payouts") PAYOUTS("payouts");
     }

@@ -131,13 +131,13 @@ data class GetWorldGameMineResponseData (
     /**
      * 
      *
-     * Values: DRAFT,ARCHIVED,PRIVATE,UNLISTED,PUBLIC,IN_REVIEW,CHANGES_REQUESTED,FRIENDS,DELETED
+     * Values: DRAFT,ARCHIVED,UNLISTED,PRIVATE,PUBLIC,IN_REVIEW,CHANGES_REQUESTED,FRIENDS,DELETED
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "draft") DRAFT("draft"),
         @Json(name = "archived") ARCHIVED("archived"),
-        @Json(name = "private") PRIVATE("private"),
         @Json(name = "unlisted") UNLISTED("unlisted"),
+        @Json(name = "private") PRIVATE("private"),
         @Json(name = "public") PUBLIC("public"),
         @Json(name = "in_review") IN_REVIEW("in_review"),
         @Json(name = "changes_requested") CHANGES_REQUESTED("changes_requested"),
@@ -147,11 +147,11 @@ data class GetWorldGameMineResponseData (
     /**
      * 
      *
-     * Values: OWNER,EDITOR,ADMIN,SCRIPTER,BUILDER,TESTER,ANALYST
+     * Values: EDITOR,OWNER,ADMIN,SCRIPTER,BUILDER,TESTER,ANALYST
      */
     enum class Role(val value: kotlin.String) {
-        @Json(name = "owner") OWNER("owner"),
         @Json(name = "editor") EDITOR("editor"),
+        @Json(name = "owner") OWNER("owner"),
         @Json(name = "admin") ADMIN("admin"),
         @Json(name = "scripter") SCRIPTER("scripter"),
         @Json(name = "builder") BUILDER("builder"),

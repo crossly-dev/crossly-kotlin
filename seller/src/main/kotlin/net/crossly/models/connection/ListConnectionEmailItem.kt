@@ -122,11 +122,11 @@ data class ListConnectionEmailItem (
     /**
      * 
      *
-     * Values: PAUSED,OK,TROUBLE,NEEDS_RECONNECT
+     * Values: OK,PAUSED,TROUBLE,NEEDS_RECONNECT
      */
     enum class Health(val value: kotlin.String) {
-        @Json(name = "paused") PAUSED("paused"),
         @Json(name = "ok") OK("ok"),
+        @Json(name = "paused") PAUSED("paused"),
         @Json(name = "trouble") TROUBLE("trouble"),
         @Json(name = "needs_reconnect") NEEDS_RECONNECT("needs_reconnect");
     }

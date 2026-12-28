@@ -32,7 +32,7 @@ import com.squareup.moshi.Json
 data class NameObject (
 
     @Json(name = "name")
-    val name: kotlin.String
+    val name: kotlin.String? = null
 
 )
 

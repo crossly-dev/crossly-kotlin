@@ -65,11 +65,11 @@ data class GetWorldExperiencePlaceDraftResponseData (
     /**
      * Where this draft came from when it was never saved: the current version, or nothing yet.
      *
-     * Values: DRAFT,VERSION,EMPTY
+     * Values: VERSION,DRAFT,EMPTY
      */
     enum class Source(val value: kotlin.String) {
-        @Json(name = "draft") DRAFT("draft"),
         @Json(name = "version") VERSION("version"),
+        @Json(name = "draft") DRAFT("draft"),
         @Json(name = "empty") EMPTY("empty");
     }
 }

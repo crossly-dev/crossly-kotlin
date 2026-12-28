@@ -21,6 +21,7 @@ Method | HTTP request | Description
 [**deleteRepricingAssignment**](AutomationApi.md#deleteRepricingAssignment) | **DELETE** /v1/repricing/assignments/{id} | Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
 [**getAutomationActivity**](AutomationApi.md#getAutomationActivity) | **GET** /v1/automation/activity | What your sharing and engagement bots did, what runs next, and today&#39;s cap usage.
 [**getAutomationActivityOutcome**](AutomationApi.md#getAutomationActivityOutcome) | **GET** /v1/automation/activity/outcomes | What sharing and relisting earned: likes, offers and sales in the 72 hours after.
+[**getAutomationAutoPrint**](AutomationApi.md#getAutomationAutoPrint) | **GET** /v1/automation/auto-print | Whether labels print automatically: enabled, workflowId, lastPrintedAt, printedToday.
 [**getAutomationCatalog**](AutomationApi.md#getAutomationCatalog) | **GET** /v1/automation/catalog | Supported triggerType / actionType / conditionType values for automation rules.
 [**getAutomationGuardrail**](AutomationApi.md#getAutomationGuardrail) | **GET** /v1/automation/guardrails | Get the store&#39;s automation guardrails.
 [**getAutomationGuardrailUsage**](AutomationApi.md#getAutomationGuardrailUsage) | **GET** /v1/automation/guardrails/usage | Get today&#39;s automation usage against the daily limits.
@@ -36,6 +37,7 @@ Method | HTTP request | Description
 [**listAutomationSharingSchedules**](AutomationApi.md#listAutomationSharingSchedules) | **GET** /v1/automation/sharing-schedules | Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
 [**listRepriceEvents**](AutomationApi.md#listRepriceEvents) | **GET** /v1/reprice-events | Reprice decisions, newest first: applied, held at a floor, or pending approval (pending&#x3D;true for only those waiting).
 [**listRepricingAssignments**](AutomationApi.md#listRepricingAssignments) | **GET** /v1/repricing/assignments | Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
+[**updateAutomationAutoPrint**](AutomationApi.md#updateAutomationAutoPrint) | **PUT** /v1/automation/auto-print | Turn auto-print labels on or off. On creates the one \&quot;Auto-print labels\&quot; workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
 [**updateAutomationGuardrail**](AutomationApi.md#updateAutomationGuardrail) | **PUT** /v1/automation/guardrails | Update the store&#39;s automation guardrails.
 [**updateAutomationRule**](AutomationApi.md#updateAutomationRule) | **PUT** /v1/automation/rules/{id} | Update an automation rule (full replace).
 [**updateAutomationSharingSchedule**](AutomationApi.md#updateAutomationSharingSchedule) | **PATCH** /v1/automation/sharing-schedules/{id} | Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
@@ -855,6 +857,49 @@ Configure PersonalAccessToken:
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a name="getAutomationAutoPrint"></a>
+# **getAutomationAutoPrint**
+> GetAutomationAutoPrintResponse getAutomationAutoPrint()
+
+Whether labels print automatically: enabled, workflowId, lastPrintedAt, printedToday.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AutomationApi()
+try {
+    val result : GetAutomationAutoPrintResponse = apiInstance.getAutomationAutoPrint()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AutomationApi#getAutomationAutoPrint")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AutomationApi#getAutomationAutoPrint")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAutomationAutoPrintResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a name="getAutomationCatalog"></a>
 # **getAutomationCatalog**
 > GetAutomationCatalogResponse getAutomationCatalog()
@@ -949,7 +994,7 @@ Configure PersonalAccessToken:
 
 Get today&#39;s automation usage against the daily limits.
 
-One row per marketplace and action (&#x60;shares&#x60;, &#x60;follows&#x60;, &#x60;relists&#x60;, &#x60;offers&#x60;, &#x60;price_changes&#x60;) with &#x60;used&#x60; today, the &#x60;cap&#x60; in force and the &#x60;recommended&#x60; value. &#x60;day&#x60; is the local day in &#x60;timezone&#x60;; counters reset at local midnight.
+One row per marketplace and action (&#x60;shares&#x60;, &#x60;follows&#x60;, &#x60;relists&#x60;, &#x60;offers&#x60;, &#x60;price_changes&#x60;, &#x60;likes&#x60;) with &#x60;used&#x60; today, the &#x60;cap&#x60; in force and the &#x60;recommended&#x60; value. &#x60;day&#x60; is the local day in &#x60;timezone&#x60;; counters reset at local midnight.
 
 ### Example
 ```kotlin
@@ -1560,6 +1605,53 @@ Configure PersonalAccessToken:
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="updateAutomationAutoPrint"></a>
+# **updateAutomationAutoPrint**
+> GetAutomationAutoPrintResponse updateAutomationAutoPrint(enabledRequest)
+
+Turn auto-print labels on or off. On creates the one \&quot;Auto-print labels\&quot; workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.infrastructure.*
+//import net.crossly.models.*
+
+val apiInstance = AutomationApi()
+val enabledRequest : EnabledRequest =  // EnabledRequest | 
+try {
+    val result : GetAutomationAutoPrintResponse = apiInstance.updateAutomationAutoPrint(enabledRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling AutomationApi#updateAutomationAutoPrint")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling AutomationApi#updateAutomationAutoPrint")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **enabledRequest** | **EnabledRequest**|  | [optional]
+
+### Return type
+
+**GetAutomationAutoPrintResponse**
+
+### Authorization
+
+
+Configure PersonalAccessToken:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a name="updateAutomationGuardrail"></a>

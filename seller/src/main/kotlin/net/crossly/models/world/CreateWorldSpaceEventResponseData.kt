@@ -27,8 +27,8 @@ import com.squareup.moshi.Json
  * 
  *
  * @param id 
- * @param createdAt 
  * @param kind 
+ * @param createdAt 
  * @param title 
  * @param endsAt 
  * @param startsAt 
@@ -45,11 +45,11 @@ data class CreateWorldSpaceEventResponseData (
     @Json(name = "id")
     val id: kotlin.String,
 
-    @Json(name = "createdAt")
-    val createdAt: java.time.OffsetDateTime,
-
     @Json(name = "kind")
     val kind: kotlin.String,
+
+    @Json(name = "createdAt")
+    val createdAt: java.time.OffsetDateTime,
 
     @Json(name = "title")
     val title: kotlin.String,

@@ -20,7 +20,7 @@
 
 package net.crossly.models.book
 
-import net.crossly.models.analytic.GetAnalyticOfferResponseDataKpisOffers
+import net.crossly.models.analytic.GetAnalyticOfferResponseDataKpisOfferAcceptRate
 
 import com.squareup.moshi.Json
 
@@ -39,25 +39,25 @@ import com.squareup.moshi.Json
 data class GetBookResponseDataKpis (
 
     @Json(name = "netSales")
-    val netSales: GetAnalyticOfferResponseDataKpisOffers,
+    val netSales: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "netProfit")
-    val netProfit: GetAnalyticOfferResponseDataKpisOffers,
+    val netProfit: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "marginRate")
-    val marginRate: GetAnalyticOfferResponseDataKpisOffers,
+    val marginRate: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "grossSales")
-    val grossSales: GetAnalyticOfferResponseDataKpisOffers,
+    val grossSales: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "refunds")
-    val refunds: GetAnalyticOfferResponseDataKpisOffers,
+    val refunds: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "grossProfit")
-    val grossProfit: GetAnalyticOfferResponseDataKpisOffers,
+    val grossProfit: GetAnalyticOfferResponseDataKpisOfferAcceptRate,
 
     @Json(name = "setAside")
-    val setAside: GetAnalyticOfferResponseDataKpisOffers
+    val setAside: GetAnalyticOfferResponseDataKpisOfferAcceptRate
 
 )
 

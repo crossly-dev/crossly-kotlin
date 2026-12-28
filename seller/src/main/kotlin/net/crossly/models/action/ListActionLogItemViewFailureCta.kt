@@ -47,14 +47,14 @@ data class ListActionLogItemViewFailureCta (
     /**
      * 
      *
-     * Values: RECONNECT,RETRY,EDIT_LISTING,OPEN_JOB,UPGRADE,OPEN_SETTINGS,OPEN_LINK
+     * Values: UPGRADE,RECONNECT,RETRY,EDIT_LISTING,OPEN_JOB,OPEN_SETTINGS,OPEN_LINK
      */
     enum class Kind(val value: kotlin.String) {
+        @Json(name = "upgrade") UPGRADE("upgrade"),
         @Json(name = "reconnect") RECONNECT("reconnect"),
         @Json(name = "retry") RETRY("retry"),
         @Json(name = "edit_listing") EDIT_LISTING("edit_listing"),
         @Json(name = "open_job") OPEN_JOB("open_job"),
-        @Json(name = "upgrade") UPGRADE("upgrade"),
         @Json(name = "open_settings") OPEN_SETTINGS("open_settings"),
         @Json(name = "open_link") OPEN_LINK("open_link");
     }

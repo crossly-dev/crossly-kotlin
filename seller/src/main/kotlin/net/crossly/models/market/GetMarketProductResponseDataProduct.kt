@@ -30,44 +30,44 @@ import com.squareup.moshi.Json
  *
  * @param images 
  * @param id 
- * @param name 
- * @param createdAt 
- * @param status 
- * @param featured 
  * @param categorySlug 
- * @param proposedVariants 
- * @param verification 
+ * @param name 
+ * @param status 
+ * @param proposedVariants Variants the SUBMITTER proposed, e.g. the sizes a shoe comes in.  This used to be smuggled through `rejectionReason` as a JSON blob, and the approve path then nulled that column and inserted variants from the admin's own request body — so the seller's proposal was collected and discarded. Its own column, so the round trip is real.
+ * @param verification What the identifier lookup found at submission time — the evidence a reviewer needs, including a CONTRADICTION, which is the useful case.
  * @param allowPreBid 
- * @param gradedGradeKeys 
+ * @param featured 
+ * @param gradedGradeKeys Grade tiers this SKU has open asks in. Migration 0283.  A ROLLUP for the same reason the price columns are: browse must answer \"graded only\" from one table. Joining variants back in is the 42-second query 0239 removed, and `market-browse-shape.test.ts` guards against it.
  * @param tradesCount 
- * @param popularity 
- * @param colorFamily 
+ * @param popularity The browse ranking. Higher is more prominent; 0 means unranked.  Exists because the default sort had nothing to sort on: `trades_count` is 0 on all 14,380,403 approved rows, and the trades, asks, bids, variants and watches tables are all empty, so the \"trending\" order was heap order. Written by services/crossly-market/popularity.ts, which seeds it from a curated list and then adds real activity on top as it arrives — one column, so no second ordering path has to be built later.
+ * @param colorFamily Colour families named in this row's name, e.g. `{black,white}`.  DERIVED, not imported: the catalog has no colour, and `colorway` holds the model line rather than a colour. See packages/shared/src/constants/market-colors.ts for the measured coverage and why this is materialised instead of matched per request.
+ * @param createdAt 
  * @param brand 
- * @param retailCents 
- * @param externalId 
- * @param approvedAt 
- * @param imageUrl 
- * @param approvedByUserId 
  * @param model 
  * @param colorway 
  * @param styleCode 
+ * @param retailCents 
  * @param releaseDate 
+ * @param imageUrl 
  * @param submittedByUserId 
+ * @param approvedByUserId 
+ * @param approvedAt 
  * @param rejectionReason 
- * @param aiVerdict 
- * @param submissionSource 
- * @param duplicateOfSkuId 
+ * @param aiVerdict The screening verdict. Advisory: it never approves on its own.
+ * @param submissionSource Which surface it came from — listing_form | bulk_market | quick_list | …
+ * @param duplicateOfSkuId Set when the submission turned out to duplicate an existing product. Closing it as a DUPLICATE rather than a rejection is what lets the UI offer \"propose this as an edit instead\", which is the more useful outcome and keeps the contributor contributing.
  * @param preferredProviderSlug 
  * @param preBidOpensAt 
- * @param externalSource 
+ * @param externalSource Identity for catalog rows imported from an outside source, e.g. ('discogs', '<master id>'). NULL for hand-created / seller-submitted rows. `UNIQUE(external_source, external_id) WHERE external_source IS NOT NULL` is what makes a scheduled re-import idempotent — the pre-existing `UNIQUE(style_code)` cannot do that job, because it is global across categories and a label's catalogue number is only unique within that label. See migration 0231.
+ * @param externalId 
  * @param externalSyncedAt 
  * @param lowestAskCents 
  * @param highestBidCents 
  * @param lastSaleCents 
- * @param metal 
+ * @param metal 0441 — precious metal content (docs/PRECIOUS-METALS.md §2). All four NULL on a product that is not metal. `fineness_ppm` may be NULL with a `metal` set: the coin says \"Silver\" but not its purity, and no melt is shown for it rather than a guessed one.
  * @param grossWeightMg 
  * @param finenessPpm 
- * @param metalForm 
+ * @param metalForm bullion_coin | bar | round | numismatic
  */
 
 data class GetMarketProductResponseDataProduct (
@@ -78,59 +78,49 @@ data class GetMarketProductResponseDataProduct (
     @Json(name = "id")
     val id: kotlin.String,
 
+    @Json(name = "categorySlug")
+    val categorySlug: kotlin.String,
+
     @Json(name = "name")
     val name: kotlin.String,
-
-    @Json(name = "createdAt")
-    val createdAt: java.time.OffsetDateTime,
 
     @Json(name = "status")
     val status: kotlin.String,
 
-    @Json(name = "featured")
-    val featured: kotlin.Boolean,
-
-    @Json(name = "categorySlug")
-    val categorySlug: kotlin.String,
-
+    /* Variants the SUBMITTER proposed, e.g. the sizes a shoe comes in.  This used to be smuggled through `rejectionReason` as a JSON blob, and the approve path then nulled that column and inserted variants from the admin's own request body — so the seller's proposal was collected and discarded. Its own column, so the round trip is real. */
     @Json(name = "proposedVariants")
     val proposedVariants: kotlin.collections.List<GetMarketProductResponseDataProductProposedVariants>,
 
+    /* What the identifier lookup found at submission time — the evidence a reviewer needs, including a CONTRADICTION, which is the useful case. */
     @Json(name = "verification")
     val verification: kotlin.collections.Map<kotlin.String, kotlin.Any>,
 
     @Json(name = "allowPreBid")
     val allowPreBid: kotlin.Boolean,
 
+    @Json(name = "featured")
+    val featured: kotlin.Boolean,
+
+    /* Grade tiers this SKU has open asks in. Migration 0283.  A ROLLUP for the same reason the price columns are: browse must answer \"graded only\" from one table. Joining variants back in is the 42-second query 0239 removed, and `market-browse-shape.test.ts` guards against it. */
     @Json(name = "gradedGradeKeys")
     val gradedGradeKeys: kotlin.collections.List<kotlin.String>,
 
     @Json(name = "tradesCount")
     val tradesCount: java.math.BigDecimal,
 
+    /* The browse ranking. Higher is more prominent; 0 means unranked.  Exists because the default sort had nothing to sort on: `trades_count` is 0 on all 14,380,403 approved rows, and the trades, asks, bids, variants and watches tables are all empty, so the \"trending\" order was heap order. Written by services/crossly-market/popularity.ts, which seeds it from a curated list and then adds real activity on top as it arrives — one column, so no second ordering path has to be built later. */
     @Json(name = "popularity")
     val popularity: java.math.BigDecimal,
 
+    /* Colour families named in this row's name, e.g. `{black,white}`.  DERIVED, not imported: the catalog has no colour, and `colorway` holds the model line rather than a colour. See packages/shared/src/constants/market-colors.ts for the measured coverage and why this is materialised instead of matched per request. */
     @Json(name = "colorFamily")
     val colorFamily: kotlin.collections.List<kotlin.String>,
 
+    @Json(name = "createdAt")
+    val createdAt: java.time.OffsetDateTime,
+
     @Json(name = "brand")
     val brand: kotlin.String? = null,
-
-    @Json(name = "retailCents")
-    val retailCents: java.math.BigDecimal? = null,
-
-    @Json(name = "externalId")
-    val externalId: kotlin.String? = null,
-
-    @Json(name = "approvedAt")
-    val approvedAt: java.time.OffsetDateTime? = null,
-
-    @Json(name = "imageUrl")
-    val imageUrl: kotlin.String? = null,
-
-    @Json(name = "approvedByUserId")
-    val approvedByUserId: kotlin.String? = null,
 
     @Json(name = "model")
     val model: kotlin.String? = null,
@@ -141,21 +131,36 @@ data class GetMarketProductResponseDataProduct (
     @Json(name = "styleCode")
     val styleCode: kotlin.String? = null,
 
+    @Json(name = "retailCents")
+    val retailCents: java.math.BigDecimal? = null,
+
     @Json(name = "releaseDate")
     val releaseDate: kotlin.String? = null,
+
+    @Json(name = "imageUrl")
+    val imageUrl: kotlin.String? = null,
 
     @Json(name = "submittedByUserId")
     val submittedByUserId: kotlin.String? = null,
 
+    @Json(name = "approvedByUserId")
+    val approvedByUserId: kotlin.String? = null,
+
+    @Json(name = "approvedAt")
+    val approvedAt: java.time.OffsetDateTime? = null,
+
     @Json(name = "rejectionReason")
     val rejectionReason: kotlin.String? = null,
 
+    /* The screening verdict. Advisory: it never approves on its own. */
     @Json(name = "aiVerdict")
     val aiVerdict: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
+    /* Which surface it came from — listing_form | bulk_market | quick_list | … */
     @Json(name = "submissionSource")
     val submissionSource: kotlin.String? = null,
 
+    /* Set when the submission turned out to duplicate an existing product. Closing it as a DUPLICATE rather than a rejection is what lets the UI offer \"propose this as an edit instead\", which is the more useful outcome and keeps the contributor contributing. */
     @Json(name = "duplicateOfSkuId")
     val duplicateOfSkuId: kotlin.String? = null,
 
@@ -165,8 +170,12 @@ data class GetMarketProductResponseDataProduct (
     @Json(name = "preBidOpensAt")
     val preBidOpensAt: java.time.OffsetDateTime? = null,
 
+    /* Identity for catalog rows imported from an outside source, e.g. ('discogs', '<master id>'). NULL for hand-created / seller-submitted rows. `UNIQUE(external_source, external_id) WHERE external_source IS NOT NULL` is what makes a scheduled re-import idempotent — the pre-existing `UNIQUE(style_code)` cannot do that job, because it is global across categories and a label's catalogue number is only unique within that label. See migration 0231. */
     @Json(name = "externalSource")
     val externalSource: kotlin.String? = null,
+
+    @Json(name = "externalId")
+    val externalId: kotlin.String? = null,
 
     @Json(name = "externalSyncedAt")
     val externalSyncedAt: java.time.OffsetDateTime? = null,
@@ -180,6 +189,7 @@ data class GetMarketProductResponseDataProduct (
     @Json(name = "lastSaleCents")
     val lastSaleCents: java.math.BigDecimal? = null,
 
+    /* 0441 — precious metal content (docs/PRECIOUS-METALS.md §2). All four NULL on a product that is not metal. `fineness_ppm` may be NULL with a `metal` set: the coin says \"Silver\" but not its purity, and no melt is shown for it rather than a guessed one. */
     @Json(name = "metal")
     val metal: kotlin.String? = null,
 
@@ -189,6 +199,7 @@ data class GetMarketProductResponseDataProduct (
     @Json(name = "finenessPpm")
     val finenessPpm: java.math.BigDecimal? = null,
 
+    /* bullion_coin | bar | round | numismatic */
     @Json(name = "metalForm")
     val metalForm: kotlin.String? = null
 

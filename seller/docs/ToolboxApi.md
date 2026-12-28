@@ -263,7 +263,7 @@ Configure PersonalAccessToken:
 
 <a name="createToolboxPurchaseRefund"></a>
 # **createToolboxPurchaseRefund**
-> CreateWorldMeReceiptRefundResponse createToolboxPurchaseRefund(purchaseId, reasonRequest2)
+> CreateWorldMeReceiptRefundResponse createToolboxPurchaseRefund(purchaseId, reasonRequest)
 
 Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author&#39;s share is reversed.
 
@@ -275,9 +275,9 @@ Refund a licence within 14 days while no published version of yours uses the ass
 
 val apiInstance = ToolboxApi()
 val purchaseId : kotlin.String = purchaseId_example // kotlin.String | 
-val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
+val reasonRequest : ReasonRequest =  // ReasonRequest | 
 try {
-    val result : CreateWorldMeReceiptRefundResponse = apiInstance.createToolboxPurchaseRefund(purchaseId, reasonRequest2)
+    val result : CreateWorldMeReceiptRefundResponse = apiInstance.createToolboxPurchaseRefund(purchaseId, reasonRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ToolboxApi#createToolboxPurchaseRefund")
@@ -293,7 +293,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **purchaseId** | **kotlin.String**|  |
- **reasonRequest2** | **ReasonRequest2**|  | [optional]
+ **reasonRequest** | **ReasonRequest**|  | [optional]
 
 ### Return type
 
@@ -535,9 +535,9 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **kotlin.String**|  | [optional]
- **kind** | **kotlin.String**|  | [optional] [enum: package, image, model, script, sound, animation, plugin]
+ **kind** | **kotlin.String**|  | [optional] [enum: image, model, script, package, sound, animation, plugin]
  **price** | **kotlin.String**|  | [optional] [enum: free, all, paid]
- **sort** | **kotlin.String**|  | [optional] [enum: price, new, top_rated, popular]
+ **sort** | **kotlin.String**|  | [optional] [enum: new, price, top_rated, popular]
  **minRating** | **java.math.BigDecimal**|  | [optional]
  **cursor** | **kotlin.String**|  | [optional]
  **limit** | **java.math.BigDecimal**|  | [optional]

@@ -26,8 +26,8 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param sale 
  * @param message 
+ * @param sale 
  * @param offer 
  * @param disconnected 
  * @param publishFailed 
@@ -38,11 +38,11 @@ import com.squareup.moshi.Json
 
 data class GetIntegrationSlackResponseInstallationsNotify (
 
-    @Json(name = "sale")
-    val sale: kotlin.Boolean,
-
     @Json(name = "message")
     val message: kotlin.Boolean,
+
+    @Json(name = "sale")
+    val sale: kotlin.Boolean,
 
     @Json(name = "offer")
     val offer: kotlin.Boolean,

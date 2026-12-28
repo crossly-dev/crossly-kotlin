@@ -26,7 +26,7 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: SETTINGS,VIEW,PUBLISH,MONETIZE,EDIT_INSTANCES,EDIT_SCRIPTS,DATA_LIVE_READ,DATA_LIVE_WRITE,ANALYTICS,PLAYTEST,MANAGE_COLLABORATORS,PAYOUT_SPLITS,UPLOAD,ARCHIVE
+ * Values: SETTINGS,PUBLISH,VIEW,MONETIZE,EDIT_INSTANCES,EDIT_SCRIPTS,DATA_LIVE_READ,DATA_LIVE_WRITE,ANALYTICS,PLAYTEST,MANAGE_COLLABORATORS,PAYOUT_SPLITS,UPLOAD,ARCHIVE
  */
 
 enum class GetWorldExperienceTeamResponseDataYouPermissionsItem(val value: kotlin.String) {
@@ -34,11 +34,11 @@ enum class GetWorldExperienceTeamResponseDataYouPermissionsItem(val value: kotli
     @Json(name = "settings")
     SETTINGS("settings"),
 
-    @Json(name = "view")
-    VIEW("view"),
-
     @Json(name = "publish")
     PUBLISH("publish"),
+
+    @Json(name = "view")
+    VIEW("view"),
 
     @Json(name = "monetize")
     MONETIZE("monetize"),

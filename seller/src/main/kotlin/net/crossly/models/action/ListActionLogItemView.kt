@@ -188,13 +188,13 @@ data class ListActionLogItemView (
     /**
      * 
      *
-     * Values: SUCCESS,NEUTRAL,INFO,WARNING,DANGER
+     * Values: WARNING,INFO,SUCCESS,NEUTRAL,DANGER
      */
     enum class Tone(val value: kotlin.String) {
+        @Json(name = "warning") WARNING("warning"),
+        @Json(name = "info") INFO("info"),
         @Json(name = "success") SUCCESS("success"),
         @Json(name = "neutral") NEUTRAL("neutral"),
-        @Json(name = "info") INFO("info"),
-        @Json(name = "warning") WARNING("warning"),
         @Json(name = "danger") DANGER("danger");
     }
 }

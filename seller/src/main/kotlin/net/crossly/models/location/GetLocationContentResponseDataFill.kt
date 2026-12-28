@@ -61,11 +61,11 @@ data class GetLocationContentResponseDataFill (
     /**
      * 
      *
-     * Values: FULL,OK,OVER,NEAR
+     * Values: OK,FULL,OVER,NEAR
      */
     enum class State(val value: kotlin.String) {
-        @Json(name = "full") FULL("full"),
         @Json(name = "ok") OK("ok"),
+        @Json(name = "full") FULL("full"),
         @Json(name = "over") OVER("over"),
         @Json(name = "near") NEAR("near");
     }

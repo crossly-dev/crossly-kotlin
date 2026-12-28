@@ -26,38 +26,41 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param url 
  * @param id 
- * @param createdAt 
  * @param kind 
+ * @param createdAt 
  * @param enabled 
  * @param consecutiveFailures 
  * @param events 
- * @param url 
  * @param destination 
  * @param eventDelivery 
  * @param hasBotToken 
  * @param headerNames json: the custom header NAMES (values are credentials and never leave the api).
- * @param name 
  * @param description 
+ * @param name 
  * @param storefrontId The store it belongs to (1500); null = the default store, hearing every store's events for one release.
  * @param lastError 
  * @param lastErrorAt 
  * @param appName 
+ * @param oauthAppId 
  * @param secretRotatedAt When the signing secret was last rotated (json; null = never). The secrets themselves never leave the api.
  * @param lastDeliveryAt 
- * @param oauthAppId 
  */
 
 data class ListWebhooksItem (
 
+    @Json(name = "url")
+    val url: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
-    @Json(name = "createdAt")
-    val createdAt: java.time.OffsetDateTime,
-
     @Json(name = "kind")
     val kind: ListWebhooksItem.Kind,
+
+    @Json(name = "createdAt")
+    val createdAt: java.time.OffsetDateTime,
 
     @Json(name = "enabled")
     val enabled: kotlin.Boolean,
@@ -67,9 +70,6 @@ data class ListWebhooksItem (
 
     @Json(name = "events")
     val events: kotlin.collections.List<kotlin.String>,
-
-    @Json(name = "url")
-    val url: kotlin.String,
 
     @Json(name = "destination")
     val destination: kotlin.collections.Map<kotlin.String, kotlin.Any>,
@@ -84,11 +84,11 @@ data class ListWebhooksItem (
     @Json(name = "headerNames")
     val headerNames: kotlin.collections.List<kotlin.String>,
 
-    @Json(name = "name")
-    val name: kotlin.String? = null,
-
     @Json(name = "description")
     val description: kotlin.String? = null,
+
+    @Json(name = "name")
+    val name: kotlin.String? = null,
 
     /* The store it belongs to (1500); null = the default store, hearing every store's events for one release. */
     @Json(name = "storefrontId")
@@ -103,29 +103,29 @@ data class ListWebhooksItem (
     @Json(name = "appName")
     val appName: kotlin.String? = null,
 
+    @Json(name = "oauthAppId")
+    val oauthAppId: kotlin.String? = null,
+
     /* When the signing secret was last rotated (json; null = never). The secrets themselves never leave the api. */
     @Json(name = "secretRotatedAt")
     val secretRotatedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "lastDeliveryAt")
-    val lastDeliveryAt: java.time.OffsetDateTime? = null,
-
-    @Json(name = "oauthAppId")
-    val oauthAppId: kotlin.String? = null
+    val lastDeliveryAt: java.time.OffsetDateTime? = null
 
 ) {
 
     /**
      * 
      *
-     * Values: JSON,TEAMS,DISCORD,SLACK,TELEGRAM,GOOGLE_CHAT,MATTERMOST,BASECAMP,ZAPIER
+     * Values: JSON,TEAMS,TELEGRAM,DISCORD,SLACK,GOOGLE_CHAT,MATTERMOST,BASECAMP,ZAPIER
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "json") JSON("json"),
         @Json(name = "teams") TEAMS("teams"),
+        @Json(name = "telegram") TELEGRAM("telegram"),
         @Json(name = "discord") DISCORD("discord"),
         @Json(name = "slack") SLACK("slack"),
-        @Json(name = "telegram") TELEGRAM("telegram"),
         @Json(name = "google_chat") GOOGLE_CHAT("google_chat"),
         @Json(name = "mattermost") MATTERMOST("mattermost"),
         @Json(name = "basecamp") BASECAMP("basecamp"),

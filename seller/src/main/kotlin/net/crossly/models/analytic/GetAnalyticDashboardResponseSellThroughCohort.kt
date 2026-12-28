@@ -22,7 +22,7 @@ package net.crossly.models.analytic
 
 import net.crossly.models.listing.CreateListingTagRenameRequest
 import net.crossly.models.analytic.GetAnalyticDashboardResponseSellThroughCohortPrev
-import net.crossly.models.analytic.GetAnalyticOfferResponseDataKpisOffersDelta
+import net.crossly.models.analytic.GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta
 
 import com.squareup.moshi.Json
 
@@ -57,7 +57,7 @@ data class GetAnalyticDashboardResponseSellThroughCohort (
     val immature: java.math.BigDecimal,
 
     @Json(name = "delta")
-    val delta: GetAnalyticOfferResponseDataKpisOffersDelta,
+    val delta: GetAnalyticOfferResponseDataKpisOfferAcceptRateDelta,
 
     @Json(name = "rate")
     val rate: java.math.BigDecimal? = null,

@@ -83,13 +83,13 @@ data class CreateAnalyticGoalResponseData (
     /**
      * 
      *
-     * Values: LISTINGS_CREATED,PROFIT,REVENUE,UNITS_SOLD,SELL_THROUGH
+     * Values: PROFIT,REVENUE,UNITS_SOLD,LISTINGS_CREATED,SELL_THROUGH
      */
     enum class Metric(val value: kotlin.String) {
-        @Json(name = "listings_created") LISTINGS_CREATED("listings_created"),
         @Json(name = "profit") PROFIT("profit"),
         @Json(name = "revenue") REVENUE("revenue"),
         @Json(name = "units_sold") UNITS_SOLD("units_sold"),
+        @Json(name = "listings_created") LISTINGS_CREATED("listings_created"),
         @Json(name = "sell_through") SELL_THROUGH("sell_through");
     }
     /**

@@ -1037,8 +1037,8 @@ class AnalyticsApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
          @Json(name = "custom") CUSTOM("custom"),
          @Json(name = "7d") _7D("7d"),
          @Json(name = "30d") _30D("30d"),
-         @Json(name = "90d") _90D("90d"),
          @Json(name = "1y") _1Y("1y"),
+         @Json(name = "90d") _90D("90d"),
          ;
      }
 

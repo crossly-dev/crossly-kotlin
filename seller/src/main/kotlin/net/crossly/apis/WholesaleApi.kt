@@ -74,7 +74,7 @@ import net.crossly.models.wholesale.ListWholesaleQuotesResponse
 import net.crossly.models.wholesale.ListWholesaleRequestsResponse
 import net.crossly.models.wholesale.ListWholesaleSetupStepsResponse
 import net.crossly.models.common.NoteRequest
-import net.crossly.models.common.ReasonRequest2
+import net.crossly.models.common.ReasonRequest
 import net.crossly.models.wholesale.UpdateWholesaleBuyerTermRequest
 import net.crossly.models.wholesale.UpdateWholesaleBuyerTermResponse
 import net.crossly.models.wholesale.UpdateWholesaleCatalogItemByPlatformListingIdRequest
@@ -1415,7 +1415,7 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Decline a quote request, with an optional reason the buyer sees.
     * 
     * @param id  
-    * @param reasonRequest2  (optional)
+    * @param reasonRequest  (optional)
     * @return WholesaleQuoteResponse
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
@@ -1425,8 +1425,8 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createWholesaleQuoteDecline(id: kotlin.String, reasonRequest2: ReasonRequest2? = null) : WholesaleQuoteResponse {
-        val localVarResponse = createWholesaleQuoteDeclineWithHttpInfo(id = id, reasonRequest2 = reasonRequest2)
+    fun createWholesaleQuoteDecline(id: kotlin.String, reasonRequest: ReasonRequest? = null) : WholesaleQuoteResponse {
+        val localVarResponse = createWholesaleQuoteDeclineWithHttpInfo(id = id, reasonRequest = reasonRequest)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as WholesaleQuoteResponse
@@ -1447,17 +1447,17 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * Decline a quote request, with an optional reason the buyer sees.
     * 
     * @param id  
-    * @param reasonRequest2  (optional)
+    * @param reasonRequest  (optional)
     * @return ApiResponse<WholesaleQuoteResponse?>
     * @throws IllegalStateException If the request is not correctly configured
     * @throws IOException Rethrows the OkHttp execute method exception
     */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createWholesaleQuoteDeclineWithHttpInfo(id: kotlin.String, reasonRequest2: ReasonRequest2? = null) : ApiResponse<WholesaleQuoteResponse?> {
-        val localVariableConfig = createWholesaleQuoteDeclineRequestConfig(id = id, reasonRequest2 = reasonRequest2)
+    fun createWholesaleQuoteDeclineWithHttpInfo(id: kotlin.String, reasonRequest: ReasonRequest? = null) : ApiResponse<WholesaleQuoteResponse?> {
+        val localVariableConfig = createWholesaleQuoteDeclineRequestConfig(id = id, reasonRequest = reasonRequest)
 
-        return request<ReasonRequest2, WholesaleQuoteResponse>(
+        return request<ReasonRequest, WholesaleQuoteResponse>(
             localVariableConfig
         )
     }
@@ -1466,11 +1466,11 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
     * To obtain the request config of the operation createWholesaleQuoteDecline
     *
     * @param id  
-    * @param reasonRequest2  (optional)
+    * @param reasonRequest  (optional)
     * @return RequestConfig
     */
-    fun createWholesaleQuoteDeclineRequestConfig(id: kotlin.String, reasonRequest2: ReasonRequest2? = null) : RequestConfig<ReasonRequest2> {
-        val localVariableBody = reasonRequest2
+    fun createWholesaleQuoteDeclineRequestConfig(id: kotlin.String, reasonRequest: ReasonRequest? = null) : RequestConfig<ReasonRequest> {
+        val localVariableBody = reasonRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
@@ -3198,11 +3198,11 @@ class WholesaleApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePa
      */
      enum class Status_listWholesaleInvoices(val value: kotlin.String) {
          @Json(name = "partial") PARTIAL("partial"),
-         @Json(name = "open") OPEN("open"),
          @Json(name = "void") VOID("void"),
+         @Json(name = "open") OPEN("open"),
          @Json(name = "paid") PAID("paid"),
-         @Json(name = "written_off") WRITTEN_OFF("written_off"),
          @Json(name = "overdue") OVERDUE("overdue"),
+         @Json(name = "written_off") WRITTEN_OFF("written_off"),
          @Json(name = "unpaid") UNPAID("unpaid"),
          ;
      }

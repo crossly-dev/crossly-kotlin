@@ -26,12 +26,12 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
+ * @param platform 
  * @param createdAt 
  * @param userId 
- * @param platform 
  * @param accountSlot 
- * @param status 
  * @param labels 
  * @param platformConversationId 
  * @param isRead 
@@ -59,8 +59,14 @@ import com.squareup.moshi.Json
 
 data class ListConversationsItem (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
+
+    @Json(name = "platform")
+    val platform: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
@@ -68,14 +74,8 @@ data class ListConversationsItem (
     @Json(name = "userId")
     val userId: kotlin.String,
 
-    @Json(name = "platform")
-    val platform: kotlin.String,
-
     @Json(name = "accountSlot")
     val accountSlot: java.math.BigDecimal,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "labels")
     val labels: kotlin.collections.List<kotlin.String>,

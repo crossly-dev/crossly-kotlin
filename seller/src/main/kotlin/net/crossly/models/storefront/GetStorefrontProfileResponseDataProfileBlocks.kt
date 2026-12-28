@@ -43,14 +43,14 @@ data class GetStorefrontProfileResponseDataProfileBlocks (
     /**
      * 
      *
-     * Values: EVENTS,SHELVES,ABOUT,REVIEWS,POLICIES,CLUB,LOOKBOOKS,HIGHLIGHTS,CLIPS,CATALOGS
+     * Values: EVENTS,SHELVES,POLICIES,ABOUT,REVIEWS,CLUB,LOOKBOOKS,HIGHLIGHTS,CLIPS,CATALOGS
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "events") EVENTS("events"),
         @Json(name = "shelves") SHELVES("shelves"),
+        @Json(name = "policies") POLICIES("policies"),
         @Json(name = "about") ABOUT("about"),
         @Json(name = "reviews") REVIEWS("reviews"),
-        @Json(name = "policies") POLICIES("policies"),
         @Json(name = "club") CLUB("club"),
         @Json(name = "lookbooks") LOOKBOOKS("lookbooks"),
         @Json(name = "highlights") HIGHLIGHTS("highlights"),

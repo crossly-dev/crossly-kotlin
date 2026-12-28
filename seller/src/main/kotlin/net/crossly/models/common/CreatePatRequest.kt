@@ -28,7 +28,7 @@ import com.squareup.moshi.Json
  *
  * @param name 
  * @param scopes 
- * @param environment Omitted → this server's own environment (live on production, test in the sandbox; lib/crossly-env.ts).
+ * @param environment Omitted → live. `test` on a live account is 403 credential_environment_mismatch: a test token is minted for a sandbox seller from the developer sandbox (lib/crossly-env.ts).
  * @param expiresAt Optional expiry in ISO format. NULL = never expires (until revoked).
  */
 
@@ -40,7 +40,7 @@ data class CreatePatRequest (
     @Json(name = "scopes")
     val scopes: kotlin.collections.List<kotlin.String>,
 
-    /* Omitted → this server's own environment (live on production, test in the sandbox; lib/crossly-env.ts). */
+    /* Omitted → live. `test` on a live account is 403 credential_environment_mismatch: a test token is minted for a sandbox seller from the developer sandbox (lib/crossly-env.ts). */
     @Json(name = "environment")
     val environment: CreatePatRequest.Environment? = null,
 
@@ -51,7 +51,7 @@ data class CreatePatRequest (
 ) {
 
     /**
-     * Omitted → this server's own environment (live on production, test in the sandbox; lib/crossly-env.ts).
+     * Omitted → live. `test` on a live account is 403 credential_environment_mismatch: a test token is minted for a sandbox seller from the developer sandbox (lib/crossly-env.ts).
      *
      * Values: LIVE,TEST
      */

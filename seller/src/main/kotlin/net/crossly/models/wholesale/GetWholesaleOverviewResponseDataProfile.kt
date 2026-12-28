@@ -46,8 +46,8 @@ import com.squareup.moshi.Json
  * @param invoiceSettingsResolved 
  * @param storefrontId 
  * @param minOrderQuantity 
- * @param contactEmail 
  * @param minOrderCents 
+ * @param contactEmail 
  * @param tagline 
  * @param logoUrl 
  * @param bannerUrl 
@@ -122,11 +122,11 @@ data class GetWholesaleOverviewResponseDataProfile (
     @Json(name = "minOrderQuantity")
     val minOrderQuantity: java.math.BigDecimal? = null,
 
-    @Json(name = "contactEmail")
-    val contactEmail: kotlin.String? = null,
-
     @Json(name = "minOrderCents")
     val minOrderCents: java.math.BigDecimal? = null,
+
+    @Json(name = "contactEmail")
+    val contactEmail: kotlin.String? = null,
 
     @Json(name = "tagline")
     val tagline: kotlin.String? = null,

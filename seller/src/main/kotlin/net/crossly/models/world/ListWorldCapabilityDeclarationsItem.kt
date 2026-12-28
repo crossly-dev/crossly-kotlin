@@ -79,11 +79,11 @@ data class ListWorldCapabilityDeclarationsItem (
     /**
      * 
      *
-     * Values: CROSSLY,CREATOR,COMMUNITY
+     * Values: CREATOR,CROSSLY,COMMUNITY
      */
     enum class Declarer(val value: kotlin.String) {
-        @Json(name = "crossly") CROSSLY("crossly"),
         @Json(name = "creator") CREATOR("creator"),
+        @Json(name = "crossly") CROSSLY("crossly"),
         @Json(name = "community") COMMUNITY("community");
     }
     /**

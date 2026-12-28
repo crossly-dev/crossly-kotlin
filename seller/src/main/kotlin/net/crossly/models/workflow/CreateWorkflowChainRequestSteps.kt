@@ -51,11 +51,11 @@ data class CreateWorkflowChainRequestSteps (
     /**
      * 
      *
-     * Values: ACTION,CONDITION,WAIT
+     * Values: CONDITION,ACTION,WAIT
      */
     enum class StepType(val value: kotlin.String) {
-        @Json(name = "action") ACTION("action"),
         @Json(name = "condition") CONDITION("condition"),
+        @Json(name = "action") ACTION("action"),
         @Json(name = "wait") WAIT("wait");
     }
 }

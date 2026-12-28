@@ -276,7 +276,7 @@ Configure PersonalAccessToken:
 
 <a name="createBrandingEventCancel"></a>
 # **createBrandingEventCancel**
-> CreateBrandingEventCancelResponse createBrandingEventCancel(id, reasonRequest)
+> CreateBrandingEventCancelResponse createBrandingEventCancel(id, reasonRequest2)
 
 Cancel a published event with the reason attendees see.
 
@@ -288,9 +288,9 @@ Cancel a published event with the reason attendees see.
 
 val apiInstance = BrandingApi()
 val id : java.util.UUID = 38400000-8cf0-11bd-b23e-10b96e4ef00d // java.util.UUID | 
-val reasonRequest : ReasonRequest =  // ReasonRequest | 
+val reasonRequest2 : ReasonRequest2 =  // ReasonRequest2 | 
 try {
-    val result : CreateBrandingEventCancelResponse = apiInstance.createBrandingEventCancel(id, reasonRequest)
+    val result : CreateBrandingEventCancelResponse = apiInstance.createBrandingEventCancel(id, reasonRequest2)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BrandingApi#createBrandingEventCancel")
@@ -306,7 +306,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **java.util.UUID**|  |
- **reasonRequest** | **ReasonRequest**|  |
+ **reasonRequest2** | **ReasonRequest2**|  |
 
 ### Return type
 

@@ -26,22 +26,22 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param `2xx` 
- * @param `3xx` 
  * @param `5xx` 
+ * @param `3xx` 
+ * @param `2xx` 
  * @param `4xx` 
  */
 
 data class GetDeveloperAppHealthResponseDataLast24hByClass (
 
-    @Json(name = "2xx")
-    val `2xx`: java.math.BigDecimal,
+    @Json(name = "5xx")
+    val `5xx`: java.math.BigDecimal,
 
     @Json(name = "3xx")
     val `3xx`: java.math.BigDecimal,
 
-    @Json(name = "5xx")
-    val `5xx`: java.math.BigDecimal,
+    @Json(name = "2xx")
+    val `2xx`: java.math.BigDecimal,
 
     @Json(name = "4xx")
     val `4xx`: java.math.BigDecimal

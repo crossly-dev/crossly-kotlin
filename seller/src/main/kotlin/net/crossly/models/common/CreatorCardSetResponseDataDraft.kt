@@ -30,8 +30,8 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param name 
  * @param description 
+ * @param name 
  * @param rating 
  * @param cosm 
  * @param print 
@@ -46,11 +46,11 @@ import com.squareup.moshi.Json
 
 data class CreatorCardSetResponseDataDraft (
 
-    @Json(name = "name")
-    val name: kotlin.String,
-
     @Json(name = "description")
     val description: kotlin.String,
+
+    @Json(name = "name")
+    val name: kotlin.String,
 
     @Json(name = "rating")
     val rating: CreatorCardSetResponseDataDraft.Rating,

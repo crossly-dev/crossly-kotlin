@@ -39,15 +39,15 @@ data class CreateListingBulkUpdatePreviewRequestUpdatesCondition (
     /**
      * 
      *
-     * Values: NEW,GOOD,LIKE_NEW,FAIR,POOR,REFURBISHED
+     * Values: NEW,FAIR,GOOD,REFURBISHED,LIKE_NEW,POOR
      */
     enum class Set(val value: kotlin.String) {
         @Json(name = "new") NEW("new"),
-        @Json(name = "good") GOOD("good"),
-        @Json(name = "like_new") LIKE_NEW("like_new"),
         @Json(name = "fair") FAIR("fair"),
-        @Json(name = "poor") POOR("poor"),
-        @Json(name = "refurbished") REFURBISHED("refurbished");
+        @Json(name = "good") GOOD("good"),
+        @Json(name = "refurbished") REFURBISHED("refurbished"),
+        @Json(name = "like_new") LIKE_NEW("like_new"),
+        @Json(name = "poor") POOR("poor");
     }
 }
 

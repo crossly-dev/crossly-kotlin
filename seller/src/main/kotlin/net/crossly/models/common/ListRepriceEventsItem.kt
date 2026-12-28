@@ -34,9 +34,9 @@ import com.squareup.moshi.Json
  * @param changed 
  * @param floorWasNet 
  * @param platform 
+ * @param ruleId 
  * @param listingId 
  * @param platformListingId 
- * @param ruleId 
  * @param floorCents 
  * @param decidedAt 
  * @param newPriceCents 
@@ -70,14 +70,14 @@ data class ListRepriceEventsItem (
     @Json(name = "platform")
     val platform: kotlin.String? = null,
 
+    @Json(name = "ruleId")
+    val ruleId: kotlin.String? = null,
+
     @Json(name = "listingId")
     val listingId: kotlin.String? = null,
 
     @Json(name = "platformListingId")
     val platformListingId: kotlin.String? = null,
-
-    @Json(name = "ruleId")
-    val ruleId: kotlin.String? = null,
 
     @Json(name = "floorCents")
     val floorCents: java.math.BigDecimal? = null,

@@ -29,10 +29,10 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param check 
  * @param id 
  * @param name 
  * @param updatedAt 
- * @param check 
  * @param submitted 
  * @param gameId 
  * @param setCode 
@@ -44,6 +44,9 @@ import com.squareup.moshi.Json
 
 data class CreateCreatorCardSetPublishResponseData (
 
+    @Json(name = "check")
+    val check: CreatorCardSetResponseDataCheck,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -52,9 +55,6 @@ data class CreateCreatorCardSetPublishResponseData (
 
     @Json(name = "updatedAt")
     val updatedAt: kotlin.String,
-
-    @Json(name = "check")
-    val check: CreatorCardSetResponseDataCheck,
 
     @Json(name = "submitted")
     val submitted: CreateCreatorCardGamePublishResponseDataSubmitted,

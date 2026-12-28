@@ -68,12 +68,12 @@ data class UpdatePolicyPresetApplicationRequestApplications (
     /**
      * push = \"Use this policy\"; marketplace = \"Use the marketplace's own setting\"; off = pricing not applied.
      *
-     * Values: PUSH,OFF,MARKETPLACE
+     * Values: MARKETPLACE,PUSH,OFF
      */
     enum class Mode(val value: kotlin.String) {
+        @Json(name = "marketplace") MARKETPLACE("marketplace"),
         @Json(name = "push") PUSH("push"),
-        @Json(name = "off") OFF("off"),
-        @Json(name = "marketplace") MARKETPLACE("marketplace");
+        @Json(name = "off") OFF("off");
     }
 }
 

@@ -26,11 +26,11 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param name 
  * @param createdAt 
  * @param updatedAt 
- * @param status 
  * @param isDefault 
  * @param ownerUserId 
  * @param slug 
@@ -40,6 +40,9 @@ import com.squareup.moshi.Json
  */
 
 data class GetStorefrontOnboardingResponseStorefront (
+
+    @Json(name = "status")
+    val status: GetStorefrontOnboardingResponseStorefront.Status,
 
     @Json(name = "id")
     val id: kotlin.String,
@@ -52,9 +55,6 @@ data class GetStorefrontOnboardingResponseStorefront (
 
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
-
-    @Json(name = "status")
-    val status: GetStorefrontOnboardingResponseStorefront.Status,
 
     @Json(name = "isDefault")
     val isDefault: kotlin.Boolean,

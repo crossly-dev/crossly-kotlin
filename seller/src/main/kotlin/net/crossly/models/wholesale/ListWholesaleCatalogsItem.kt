@@ -30,13 +30,13 @@ import com.squareup.moshi.Json
  * @param grantCount 
  * @param pendingRequests 
  * @param id 
- * @param name 
  * @param active 
+ * @param name 
  * @param createdAt 
  * @param updatedAt 
  * @param slug 
- * @param sellerUserId 
  * @param visibility 
+ * @param sellerUserId 
  * @param listed 
  * @param autoApprove 
  * @param requiresBusinessVerification 
@@ -76,11 +76,11 @@ data class ListWholesaleCatalogsItem (
     @Json(name = "id")
     val id: kotlin.String,
 
-    @Json(name = "name")
-    val name: kotlin.String,
-
     @Json(name = "active")
     val active: kotlin.Boolean,
+
+    @Json(name = "name")
+    val name: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
@@ -91,11 +91,11 @@ data class ListWholesaleCatalogsItem (
     @Json(name = "slug")
     val slug: kotlin.String,
 
-    @Json(name = "sellerUserId")
-    val sellerUserId: kotlin.String,
-
     @Json(name = "visibility")
     val visibility: kotlin.String,
+
+    @Json(name = "sellerUserId")
+    val sellerUserId: kotlin.String,
 
     @Json(name = "listed")
     val listed: kotlin.Boolean,

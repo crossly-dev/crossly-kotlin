@@ -47,12 +47,12 @@ data class GetVaultMarketItemLocationResponseUnits (
     /**
      * 
      *
-     * Values: LISTED,RECEIVED,GRADED,AUTHENTICATED,IN_TRANSIT,SHIPPING_OUT
+     * Values: GRADED,LISTED,RECEIVED,AUTHENTICATED,IN_TRANSIT,SHIPPING_OUT
      */
     enum class Status(val value: kotlin.String) {
+        @Json(name = "graded") GRADED("graded"),
         @Json(name = "listed") LISTED("listed"),
         @Json(name = "received") RECEIVED("received"),
-        @Json(name = "graded") GRADED("graded"),
         @Json(name = "authenticated") AUTHENTICATED("authenticated"),
         @Json(name = "in_transit") IN_TRANSIT("in_transit"),
         @Json(name = "shipping_out") SHIPPING_OUT("shipping_out");

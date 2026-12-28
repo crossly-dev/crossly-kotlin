@@ -5,6 +5,7 @@ All URIs are relative to *https://crossly.net/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createBuyerActivity**](BuyerApi.md#createBuyerActivity) | **POST** /v1/buyer/activity | Report an item your user is looking at, and get our answer.
+[**createBuyerAppointmentCancel**](BuyerApi.md#createBuyerAppointmentCancel) | **POST** /v1/buyer/appointments/{id}/cancel | Cancel one of your upcoming appointments.
 [**createBuyerAuctionBid**](BuyerApi.md#createBuyerAuctionBid) | **POST** /v1/buyer/auctions/{slug}/bids | Place a bid, optionally with a proxy maximum. A WINNING BID IS CHARGED AUTOMATICALLY.
 [**createBuyerAuctionPay**](BuyerApi.md#createBuyerAuctionPay) | **POST** /v1/buyer/auctions/{slug}/pay | Pay for an auction you won whose automatic charge did not go through.
 [**createBuyerAuctionRetract**](BuyerApi.md#createBuyerAuctionRetract) | **POST** /v1/buyer/auctions/{slug}/retract | Retract your bids under eBay’s rules — a typo, a changed listing, or an unreachable seller.
@@ -31,7 +32,7 @@ Method | HTTP request | Description
 [**createBuyerCompanyMember**](BuyerApi.md#createBuyerCompanyMember) | **POST** /v1/buyer/company/members | Invite a teammate by email (owner): role owner | buyer | accounts_payable | viewer, approvalLimitCents for a buyer (orders above it need an approval).
 [**createBuyerConversationInvite**](BuyerApi.md#createBuyerConversationInvite) | **POST** /v1/buyer/conversations/{id}/invite | Invite a friend into a chat with a seller: a single-use link (7 days) that makes whoever opens it a guest who can read and post. Only the thread’s buyer can invite; at most 5 guests.
 [**createBuyerConversationJoin**](BuyerApi.md#createBuyerConversationJoin) | **POST** /v1/buyer/conversations/join/{token} | Join a chat you were invited into, as a guest.
-[**createBuyerEventRsvp**](BuyerApi.md#createBuyerEventRsvp) | **POST** /v1/buyer/events/{slug}/rsvp | RSVP to an event: going (counts against its capacity) or interested.
+[**createBuyerEventRsvp**](BuyerApi.md#createBuyerEventRsvp) | **POST** /v1/buyer/events/{slug}/rsvp | RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
 [**createBuyerFeedback**](BuyerApi.md#createBuyerFeedback) | **POST** /v1/buyer/feedback | Leave feedback on up to 25 orders at once, with optional detailed seller ratings.
 [**createBuyerFitRef**](BuyerApi.md#createBuyerFitRef) | **POST** /v1/buyer/fit/refs | Save a reference garment (flat measurements, inches) to compare listings against.
 [**createBuyerFollowingSellerSeen**](BuyerApi.md#createBuyerFollowingSellerSeen) | **POST** /v1/buyer/following/sellers/seen | Clear the \&quot;new listings\&quot; count on a followed seller, or on all of them.
@@ -112,7 +113,7 @@ Method | HTTP request | Description
 [**deleteBuyerCompanyMember**](BuyerApi.md#deleteBuyerCompanyMember) | **DELETE** /v1/buyer/company/members/{id} | Remove a member or cancel an invite (owner), or leave the company (your own member id).
 [**deleteBuyerConversationGuest**](BuyerApi.md#deleteBuyerConversationGuest) | **DELETE** /v1/buyer/conversations/{id}/guests/{userId} | Remove a guest (the thread’s buyer), or leave (a guest, with your own user id).
 [**deleteBuyerCreationReview**](BuyerApi.md#deleteBuyerCreationReview) | **DELETE** /v1/buyer/creations/{format}/{id}/review | Remove your review of a creation (its vote leaves the rating with it).
-[**deleteBuyerEventRsvp**](BuyerApi.md#deleteBuyerEventRsvp) | **DELETE** /v1/buyer/events/{slug}/rsvp | Take back your RSVP.
+[**deleteBuyerEventRsvp**](BuyerApi.md#deleteBuyerEventRsvp) | **DELETE** /v1/buyer/events/{slug}/rsvp | Take back your RSVP: for one date (?occurrence&#x3D;), or every date still ahead.
 [**deleteBuyerFitRef**](BuyerApi.md#deleteBuyerFitRef) | **DELETE** /v1/buyer/fit/refs/{id} | Delete a reference garment.
 [**deleteBuyerHomeGuestbook**](BuyerApi.md#deleteBuyerHomeGuestbook) | **DELETE** /v1/buyer/home/guestbook/{id} | Hide a line from your home’s guestbook.
 [**deleteBuyerMarketBid**](BuyerApi.md#deleteBuyerMarketBid) | **DELETE** /v1/buyer/market/bids/{id} | Cancel a resting market bid.
@@ -130,6 +131,7 @@ Method | HTTP request | Description
 [**deleteBuyerWishlist**](BuyerApi.md#deleteBuyerWishlist) | **DELETE** /v1/buyer/wishlists/{id} | Delete a wishlist and everything on it.
 [**deleteBuyerWishlistItem**](BuyerApi.md#deleteBuyerWishlistItem) | **DELETE** /v1/buyer/wishlists/{id}/items/{slug} | Take a listing off a wishlist.
 [**deleteBuyerWishlistMember**](BuyerApi.md#deleteBuyerWishlistMember) | **DELETE** /v1/buyer/wishlists/{id}/members/{userId} | Remove a co-editor (the owner), or leave a list shared with you (your own user id).
+[**getBuyerAppointment**](BuyerApi.md#getBuyerAppointment) | **GET** /v1/buyer/appointments | Your appointments with stores: upcoming (soonest first) and past (latest first).
 [**getBuyerAuctionMe**](BuyerApi.md#getBuyerAuctionMe) | **GET** /v1/buyer/auctions/{slug}/me | Where you stand in one auction — your max, leading, won, must you pay.
 [**getBuyerBadge**](BuyerApi.md#getBuyerBadge) | **GET** /v1/buyer/badges | The counts behind the account badge — unread messages, offers waiting, orders to review.
 [**getBuyerBoard**](BuyerApi.md#getBuyerBoard) | **GET** /v1/buyer/boards/{id} | One of your boards with its layout: each item’s x, y and width as fractions of the board, and stacking order.
@@ -367,6 +369,55 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateBuyerActivityResponse**
+
+### Authorization
+
+
+Configure BuyerOAuth:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a name="createBuyerAppointmentCancel"></a>
+# **createBuyerAppointmentCancel**
+> BuyerResponse createBuyerAppointmentCancel(id, createBuyerAppointmentCancelRequest)
+
+Cancel one of your upcoming appointments.
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.buyer.infrastructure.*
+//import net.crossly.buyer.models.*
+
+val apiInstance = BuyerApi()
+val id : kotlin.String = id_example // kotlin.String | 
+val createBuyerAppointmentCancelRequest : CreateBuyerAppointmentCancelRequest =  // CreateBuyerAppointmentCancelRequest | 
+try {
+    val result : BuyerResponse = apiInstance.createBuyerAppointmentCancel(id, createBuyerAppointmentCancelRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling BuyerApi#createBuyerAppointmentCancel")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling BuyerApi#createBuyerAppointmentCancel")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **kotlin.String**|  |
+ **createBuyerAppointmentCancelRequest** | **CreateBuyerAppointmentCancelRequest**|  | [optional]
+
+### Return type
+
+**BuyerResponse**
 
 ### Authorization
 
@@ -1633,7 +1684,7 @@ Configure BuyerOAuth:
 # **createBuyerEventRsvp**
 > CreateBuyerEventRsvpResponse createBuyerEventRsvp(slug, createBuyerEventRsvpRequest)
 
-RSVP to an event: going (counts against its capacity) or interested.
+RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
 
 ### Example
 ```kotlin
@@ -5477,9 +5528,9 @@ Configure BuyerOAuth:
 
 <a name="deleteBuyerEventRsvp"></a>
 # **deleteBuyerEventRsvp**
-> BuyerResponse deleteBuyerEventRsvp(slug)
+> BuyerResponse deleteBuyerEventRsvp(slug, occurrence)
 
-Take back your RSVP.
+Take back your RSVP: for one date (?occurrence&#x3D;), or every date still ahead.
 
 ### Example
 ```kotlin
@@ -5489,8 +5540,9 @@ Take back your RSVP.
 
 val apiInstance = BuyerApi()
 val slug : kotlin.String = slug_example // kotlin.String | 
+val occurrence : kotlin.String = occurrence_example // kotlin.String | 
 try {
-    val result : BuyerResponse = apiInstance.deleteBuyerEventRsvp(slug)
+    val result : BuyerResponse = apiInstance.deleteBuyerEventRsvp(slug, occurrence)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BuyerApi#deleteBuyerEventRsvp")
@@ -5506,6 +5558,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **kotlin.String**|  |
+ **occurrence** | **kotlin.String**|  | [optional]
 
 ### Return type
 
@@ -6314,6 +6367,49 @@ Name | Type | Description  | Notes
 ### Return type
 
 **BuyerResponse**
+
+### Authorization
+
+
+Configure BuyerOAuth:
+    ApiClient.accessToken = ""
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a name="getBuyerAppointment"></a>
+# **getBuyerAppointment**
+> GetBuyerAppointmentResponse getBuyerAppointment()
+
+Your appointments with stores: upcoming (soonest first) and past (latest first).
+
+### Example
+```kotlin
+// Import classes:
+//import net.crossly.buyer.infrastructure.*
+//import net.crossly.buyer.models.*
+
+val apiInstance = BuyerApi()
+try {
+    val result : GetBuyerAppointmentResponse = apiInstance.getBuyerAppointment()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling BuyerApi#getBuyerAppointment")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling BuyerApi#getBuyerAppointment")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetBuyerAppointmentResponse**
 
 ### Authorization
 

@@ -26,11 +26,11 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
+ * @param kind 
  * @param createdAt 
  * @param userId 
- * @param status 
- * @param kind 
  * @param sceneId 
  * @param streetId 
  * @param decidedAt 
@@ -38,20 +38,20 @@ import com.squareup.moshi.Json
 
 data class CreateSpatialStreetApplyResponseData (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
+
+    @Json(name = "kind")
+    val kind: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
     @Json(name = "userId")
     val userId: kotlin.String,
-
-    @Json(name = "status")
-    val status: kotlin.String,
-
-    @Json(name = "kind")
-    val kind: kotlin.String,
 
     @Json(name = "sceneId")
     val sceneId: kotlin.String,

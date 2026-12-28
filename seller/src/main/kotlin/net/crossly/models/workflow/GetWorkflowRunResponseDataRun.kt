@@ -113,13 +113,13 @@ data class GetWorkflowRunResponseDataRun (
     /**
      * 
      *
-     * Values: CANCELLED,FAILED,QUEUED,RUNNING,WAITING,SUCCEEDED
+     * Values: RUNNING,CANCELLED,FAILED,QUEUED,WAITING,SUCCEEDED
      */
     enum class Status(val value: kotlin.String) {
+        @Json(name = "running") RUNNING("running"),
         @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "failed") FAILED("failed"),
         @Json(name = "queued") QUEUED("queued"),
-        @Json(name = "running") RUNNING("running"),
         @Json(name = "waiting") WAITING("waiting"),
         @Json(name = "succeeded") SUCCEEDED("succeeded");
     }

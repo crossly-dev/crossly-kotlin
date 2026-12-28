@@ -28,14 +28,14 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param marketplace 
+ * @param status 
  * @param id 
+ * @param kind 
  * @param createdAt 
  * @param updatedAt 
- * @param status 
  * @param currency 
- * @param kind 
  * @param quantity 
- * @param marketplace 
  * @param chain 
  * @param contract 
  * @param orderHash 
@@ -66,8 +66,17 @@ import com.squareup.moshi.Json
 
 data class CreateWeb3OrderResponseOrder (
 
+    @Json(name = "marketplace")
+    val marketplace: kotlin.String,
+
+    @Json(name = "status")
+    val status: CreateWeb3OrderResponseOrder.Status,
+
     @Json(name = "id")
     val id: kotlin.String,
+
+    @Json(name = "kind")
+    val kind: CreateWeb3OrderResponseOrder.Kind,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
@@ -75,20 +84,11 @@ data class CreateWeb3OrderResponseOrder (
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
 
-    @Json(name = "status")
-    val status: CreateWeb3OrderResponseOrder.Status,
-
     @Json(name = "currency")
     val currency: kotlin.String,
 
-    @Json(name = "kind")
-    val kind: CreateWeb3OrderResponseOrder.Kind,
-
     @Json(name = "quantity")
     val quantity: java.math.BigDecimal,
-
-    @Json(name = "marketplace")
-    val marketplace: kotlin.String,
 
     @Json(name = "chain")
     val chain: kotlin.String,
@@ -173,12 +173,12 @@ data class CreateWeb3OrderResponseOrder (
     /**
      * 
      *
-     * Values: EXPIRED,CANCELLED,OPEN,FILLED,INVALID
+     * Values: EXPIRED,OPEN,CANCELLED,FILLED,INVALID
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "expired") EXPIRED("expired"),
-        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
+        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "filled") FILLED("filled"),
         @Json(name = "invalid") INVALID("invalid");
     }

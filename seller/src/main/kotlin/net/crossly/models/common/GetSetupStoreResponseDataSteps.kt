@@ -65,12 +65,12 @@ data class GetSetupStoreResponseDataSteps (
     /**
      * 
      *
-     * Values: EMAIL,DESKTOP,MARKETPLACE,PLAN,EXTENSION,POLICIES,DETECTED_MINUS_EVENTS,SHIP_MINUS_FROM,TEAMMATE
+     * Values: MARKETPLACE,EMAIL,DESKTOP,PLAN,EXTENSION,POLICIES,DETECTED_MINUS_EVENTS,SHIP_MINUS_FROM,TEAMMATE
      */
     enum class Id(val value: kotlin.String) {
+        @Json(name = "marketplace") MARKETPLACE("marketplace"),
         @Json(name = "email") EMAIL("email"),
         @Json(name = "desktop") DESKTOP("desktop"),
-        @Json(name = "marketplace") MARKETPLACE("marketplace"),
         @Json(name = "plan") PLAN("plan"),
         @Json(name = "extension") EXTENSION("extension"),
         @Json(name = "policies") POLICIES("policies"),

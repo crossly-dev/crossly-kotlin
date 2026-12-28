@@ -66,7 +66,7 @@ data class CreateListingIssueFixResponseData (
     /**
      * 
      *
-     * Values: DELIST,PUSH_QUANTITY,APPLY_PRICE,ADD_SKU,RETRY_PUBLISH,CHECK_STATUS,LINK_INVENTORY
+     * Values: DELIST,PUSH_QUANTITY,APPLY_PRICE,ADD_SKU,RETRY_PUBLISH,CHECK_STATUS,LINK_INVENTORY,RESOLVE_VARIATIONS
      */
     enum class Verb(val value: kotlin.String) {
         @Json(name = "delist") DELIST("delist"),
@@ -75,7 +75,8 @@ data class CreateListingIssueFixResponseData (
         @Json(name = "add_sku") ADD_SKU("add_sku"),
         @Json(name = "retry_publish") RETRY_PUBLISH("retry_publish"),
         @Json(name = "check_status") CHECK_STATUS("check_status"),
-        @Json(name = "link_inventory") LINK_INVENTORY("link_inventory");
+        @Json(name = "link_inventory") LINK_INVENTORY("link_inventory"),
+        @Json(name = "resolve_variations") RESOLVE_VARIATIONS("resolve_variations");
     }
 }
 

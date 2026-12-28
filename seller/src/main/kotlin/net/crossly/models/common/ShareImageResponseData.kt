@@ -61,12 +61,12 @@ data class ShareImageResponseData (
     /**
      * 
      *
-     * Values: DROP,LIVE_SHOW,EVENT,GROUP_BUY
+     * Values: EVENT,DROP,LIVE_SHOW,GROUP_BUY
      */
     enum class Kind(val value: kotlin.String) {
+        @Json(name = "event") EVENT("event"),
         @Json(name = "drop") DROP("drop"),
         @Json(name = "live_show") LIVE_SHOW("live_show"),
-        @Json(name = "event") EVENT("event"),
         @Json(name = "group_buy") GROUP_BUY("group_buy");
     }
 }

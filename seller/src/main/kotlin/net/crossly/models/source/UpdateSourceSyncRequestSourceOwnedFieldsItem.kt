@@ -26,34 +26,34 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: BRAND,DESCRIPTION,IMAGES,SKU,QUANTITY,TAGS,TITLE,PRICE
+ * Values: TAGS,DESCRIPTION,BRAND,IMAGES,TITLE,PRICE,SKU,QUANTITY
  */
 
 enum class UpdateSourceSyncRequestSourceOwnedFieldsItem(val value: kotlin.String) {
 
-    @Json(name = "brand")
-    BRAND("brand"),
+    @Json(name = "tags")
+    TAGS("tags"),
 
     @Json(name = "description")
     DESCRIPTION("description"),
 
+    @Json(name = "brand")
+    BRAND("brand"),
+
     @Json(name = "images")
     IMAGES("images"),
-
-    @Json(name = "sku")
-    SKU("sku"),
-
-    @Json(name = "quantity")
-    QUANTITY("quantity"),
-
-    @Json(name = "tags")
-    TAGS("tags"),
 
     @Json(name = "title")
     TITLE("title"),
 
     @Json(name = "price")
-    PRICE("price");
+    PRICE("price"),
+
+    @Json(name = "sku")
+    SKU("sku"),
+
+    @Json(name = "quantity")
+    QUANTITY("quantity");
 
     /**
      * Override toString() to avoid using the enum variable name as the value, and instead use

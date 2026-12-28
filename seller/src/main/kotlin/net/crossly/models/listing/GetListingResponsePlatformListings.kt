@@ -30,12 +30,12 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * @param id 
- * @param userId 
- * @param platform 
- * @param accountSlot 
- * @param status 
  * @param origin 
+ * @param status 
+ * @param id 
+ * @param platform 
+ * @param userId 
+ * @param accountSlot 
  * @param views 
  * @param favorites 
  * @param quantity 
@@ -133,23 +133,23 @@ import com.squareup.moshi.Json
 
 data class GetListingResponsePlatformListings (
 
-    @Json(name = "id")
-    val id: kotlin.String,
-
-    @Json(name = "userId")
-    val userId: kotlin.String,
-
-    @Json(name = "platform")
-    val platform: kotlin.String,
-
-    @Json(name = "accountSlot")
-    val accountSlot: java.math.BigDecimal,
+    @Json(name = "origin")
+    val origin: GetListingResponsePlatformListings.Origin,
 
     @Json(name = "status")
     val status: kotlin.String,
 
-    @Json(name = "origin")
-    val origin: GetListingResponsePlatformListings.Origin,
+    @Json(name = "id")
+    val id: kotlin.String,
+
+    @Json(name = "platform")
+    val platform: kotlin.String,
+
+    @Json(name = "userId")
+    val userId: kotlin.String,
+
+    @Json(name = "accountSlot")
+    val accountSlot: java.math.BigDecimal,
 
     @Json(name = "views")
     val views: java.math.BigDecimal,

@@ -26,18 +26,21 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
- * @param status 
- * @param sellerUserId 
  * @param priceCents 
+ * @param sellerUserId 
  * @param deedId 
  * @param storefrontId 
- * @param closedAt 
  * @param buyerUserId 
+ * @param closedAt 
  */
 
 data class CreateSpatialPropertyDeedListResponseData (
+
+    @Json(name = "status")
+    val status: kotlin.String,
 
     @Json(name = "id")
     val id: kotlin.String,
@@ -45,14 +48,11 @@ data class CreateSpatialPropertyDeedListResponseData (
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
 
-    @Json(name = "status")
-    val status: kotlin.String,
+    @Json(name = "priceCents")
+    val priceCents: java.math.BigDecimal,
 
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String,
-
-    @Json(name = "priceCents")
-    val priceCents: java.math.BigDecimal,
 
     @Json(name = "deedId")
     val deedId: kotlin.String,
@@ -60,11 +60,11 @@ data class CreateSpatialPropertyDeedListResponseData (
     @Json(name = "storefrontId")
     val storefrontId: kotlin.String? = null,
 
-    @Json(name = "closedAt")
-    val closedAt: java.time.OffsetDateTime? = null,
-
     @Json(name = "buyerUserId")
-    val buyerUserId: kotlin.String? = null
+    val buyerUserId: kotlin.String? = null,
+
+    @Json(name = "closedAt")
+    val closedAt: java.time.OffsetDateTime? = null
 
 )
 

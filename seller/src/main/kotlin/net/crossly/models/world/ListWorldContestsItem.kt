@@ -26,9 +26,9 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
- * @param status 
  * @param ownerUserId 
  * @param endsAt 
  * @param startsAt 
@@ -42,14 +42,14 @@ import com.squareup.moshi.Json
 
 data class ListWorldContestsItem (
 
+    @Json(name = "status")
+    val status: ListWorldContestsItem.Status,
+
     @Json(name = "id")
     val id: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
-
-    @Json(name = "status")
-    val status: ListWorldContestsItem.Status,
 
     @Json(name = "ownerUserId")
     val ownerUserId: kotlin.String,
@@ -83,11 +83,11 @@ data class ListWorldContestsItem (
     /**
      * 
      *
-     * Values: CANCELLED,OPEN,SETTLED
+     * Values: OPEN,CANCELLED,SETTLED
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
+        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "settled") SETTLED("settled");
     }
     /**

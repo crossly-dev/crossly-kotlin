@@ -64,14 +64,14 @@ data class ListToolboxSalesItem (
     /**
      * 
      *
-     * Values: EXPIRED,CANCELLED,OPEN,REFUNDED,PAID,REVOKED,PAYING
+     * Values: EXPIRED,OPEN,CANCELLED,PAID,REFUNDED,REVOKED,PAYING
      */
     enum class Status(val value: kotlin.String) {
         @Json(name = "expired") EXPIRED("expired"),
-        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "open") OPEN("open"),
-        @Json(name = "refunded") REFUNDED("refunded"),
+        @Json(name = "cancelled") CANCELLED("cancelled"),
         @Json(name = "paid") PAID("paid"),
+        @Json(name = "refunded") REFUNDED("refunded"),
         @Json(name = "revoked") REVOKED("revoked"),
         @Json(name = "paying") PAYING("paying");
     }

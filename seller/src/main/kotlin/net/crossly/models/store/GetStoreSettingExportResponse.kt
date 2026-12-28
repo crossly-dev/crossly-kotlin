@@ -20,8 +20,8 @@
 
 package net.crossly.models.store
 
+import net.crossly.models.price.CreatePriceListRequest
 import net.crossly.models.store.GetStoreSettingExportResponseFamilies
-import net.crossly.models.common.NameObject
 
 import com.squareup.moshi.Json
 
@@ -48,7 +48,7 @@ data class GetStoreSettingExportResponse (
     val exportedAt: kotlin.String,
 
     @Json(name = "store")
-    val store: NameObject,
+    val store: CreatePriceListRequest,
 
     @Json(name = "families")
     val families: GetStoreSettingExportResponseFamilies

@@ -26,7 +26,7 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: LOCATION,SKU,SIZE,TITLE,PRICE
+ * Values: LOCATION,TITLE,PRICE,SIZE,SKU
  */
 
 enum class CreateInventoryLabelPrintRequestFieldsItem(val value: kotlin.String) {
@@ -34,17 +34,17 @@ enum class CreateInventoryLabelPrintRequestFieldsItem(val value: kotlin.String) 
     @Json(name = "location")
     LOCATION("location"),
 
-    @Json(name = "sku")
-    SKU("sku"),
-
-    @Json(name = "size")
-    SIZE("size"),
-
     @Json(name = "title")
     TITLE("title"),
 
     @Json(name = "price")
-    PRICE("price");
+    PRICE("price"),
+
+    @Json(name = "size")
+    SIZE("size"),
+
+    @Json(name = "sku")
+    SKU("sku");
 
     /**
      * Override toString() to avoid using the enum variable name as the value, and instead use

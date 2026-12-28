@@ -29,10 +29,10 @@ import com.squareup.moshi.Json
  * @param id 
  * @param createdAt 
  * @param userId 
+ * @param costCents 
  * @param snapshotDate 
  * @param itemCount 
  * @param unitCount 
- * @param costCents 
  * @param retailCents 
  * @param stuckCostCents 
  * @param reconstructed 
@@ -52,6 +52,9 @@ data class GetInventoryValueHistoryResponseDataPoints (
     @Json(name = "userId")
     val userId: kotlin.String,
 
+    @Json(name = "costCents")
+    val costCents: java.math.BigDecimal,
+
     @Json(name = "snapshotDate")
     val snapshotDate: kotlin.String,
 
@@ -60,9 +63,6 @@ data class GetInventoryValueHistoryResponseDataPoints (
 
     @Json(name = "unitCount")
     val unitCount: java.math.BigDecimal,
-
-    @Json(name = "costCents")
-    val costCents: java.math.BigDecimal,
 
     @Json(name = "retailCents")
     val retailCents: java.math.BigDecimal,

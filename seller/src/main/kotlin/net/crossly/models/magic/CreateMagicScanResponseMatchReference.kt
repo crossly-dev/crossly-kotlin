@@ -34,6 +34,10 @@ import com.squareup.moshi.Json
  * @param hint 
  * @param identifier 
  * @param catalog 
+ * @param basis An 'ebay' reference only (scan/consensus.ts): the words the verified look-alikes share, or one listing's title.
+ * @param confidence An 'ebay' reference only: 'strong' = several confirmed look-alikes agree; 'weak' = a resemblance, not an identity.
+ * @param supporters How many verified look-alikes the title was drawn from.
+ * @param anchorSim The verified look-alikes' median similarity to the photo: the visual bar every comp is held to.
  */
 
 data class CreateMagicScanResponseMatchReference (
@@ -55,7 +59,23 @@ data class CreateMagicScanResponseMatchReference (
     val identifier: CreateMagicScanResponseMatchReferenceIdentifier? = null,
 
     @Json(name = "catalog")
-    val catalog: CreateMagicScanResponseMatchReferenceCatalog? = null
+    val catalog: CreateMagicScanResponseMatchReferenceCatalog? = null,
+
+    /* An 'ebay' reference only (scan/consensus.ts): the words the verified look-alikes share, or one listing's title. */
+    @Json(name = "basis")
+    val basis: CreateMagicScanResponseMatchReference.Basis? = null,
+
+    /* An 'ebay' reference only: 'strong' = several confirmed look-alikes agree; 'weak' = a resemblance, not an identity. */
+    @Json(name = "confidence")
+    val confidence: CreateMagicScanResponseMatchReference.Confidence? = null,
+
+    /* How many verified look-alikes the title was drawn from. */
+    @Json(name = "supporters")
+    val supporters: java.math.BigDecimal? = null,
+
+    /* The verified look-alikes' median similarity to the photo: the visual bar every comp is held to. */
+    @Json(name = "anchorSim")
+    val anchorSim: java.math.BigDecimal? = null
 
 ) {
 
@@ -69,6 +89,24 @@ data class CreateMagicScanResponseMatchReference (
         @Json(name = "none") NONE("none"),
         @Json(name = "catalog") CATALOG("catalog"),
         @Json(name = "hint") HINT("hint");
+    }
+    /**
+     * An 'ebay' reference only (scan/consensus.ts): the words the verified look-alikes share, or one listing's title.
+     *
+     * Values: CONSENSUS,TOP_HIT
+     */
+    enum class Basis(val value: kotlin.String) {
+        @Json(name = "consensus") CONSENSUS("consensus"),
+        @Json(name = "top_hit") TOP_HIT("top_hit");
+    }
+    /**
+     * An 'ebay' reference only: 'strong' = several confirmed look-alikes agree; 'weak' = a resemblance, not an identity.
+     *
+     * Values: STRONG,WEAK
+     */
+    enum class Confidence(val value: kotlin.String) {
+        @Json(name = "strong") STRONG("strong"),
+        @Json(name = "weak") WEAK("weak");
     }
 }
 

@@ -28,8 +28,8 @@ import com.squareup.moshi.Json
  *
  * @param id 
  * @param userId 
- * @param joinedAt 
  * @param platforms 
+ * @param joinedAt 
  * @param shareEnabled 
  * @param followEnabled 
  * @param likeEnabled 
@@ -47,11 +47,11 @@ data class GetNetworkPoolResponseMember (
     @Json(name = "userId")
     val userId: kotlin.String,
 
-    @Json(name = "joinedAt")
-    val joinedAt: java.time.OffsetDateTime,
-
     @Json(name = "platforms")
     val platforms: kotlin.String,
+
+    @Json(name = "joinedAt")
+    val joinedAt: java.time.OffsetDateTime,
 
     @Json(name = "shareEnabled")
     val shareEnabled: kotlin.Boolean,

@@ -78,23 +78,23 @@ data class GetPolicyPresetResponseApplicationsRow (
     /**
      * 
      *
-     * Values: SHIPPING,PRICING,RETURN,PAYMENT
+     * Values: SHIPPING,RETURN,PAYMENT,PRICING
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "shipping") SHIPPING("shipping"),
-        @Json(name = "pricing") PRICING("pricing"),
         @Json(name = "return") RETURN("return"),
-        @Json(name = "payment") PAYMENT("payment");
+        @Json(name = "payment") PAYMENT("payment"),
+        @Json(name = "pricing") PRICING("pricing");
     }
     /**
      * 
      *
-     * Values: PUSH,OFF,MARKETPLACE
+     * Values: MARKETPLACE,PUSH,OFF
      */
     enum class Mode(val value: kotlin.String) {
+        @Json(name = "marketplace") MARKETPLACE("marketplace"),
         @Json(name = "push") PUSH("push"),
-        @Json(name = "off") OFF("off"),
-        @Json(name = "marketplace") MARKETPLACE("marketplace");
+        @Json(name = "off") OFF("off");
     }
 }
 

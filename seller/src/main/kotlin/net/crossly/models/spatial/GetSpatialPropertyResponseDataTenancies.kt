@@ -26,9 +26,9 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
- * @param status 
  * @param ownerUserId 
  * @param plotId 
  * @param deedId 
@@ -48,14 +48,14 @@ import com.squareup.moshi.Json
 
 data class GetSpatialPropertyResponseDataTenancies (
 
+    @Json(name = "status")
+    val status: kotlin.String,
+
     @Json(name = "id")
     val id: kotlin.String,
 
     @Json(name = "createdAt")
     val createdAt: java.time.OffsetDateTime,
-
-    @Json(name = "status")
-    val status: kotlin.String,
 
     @Json(name = "ownerUserId")
     val ownerUserId: kotlin.String,

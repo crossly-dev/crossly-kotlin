@@ -69,22 +69,22 @@ data class UpdateShowroom2ResponseDataSettings (
     /**
      * 
      *
-     * Values: PRIVATE,UNLISTED,PUBLIC
+     * Values: UNLISTED,PRIVATE,PUBLIC
      */
     enum class Visibility(val value: kotlin.String) {
-        @Json(name = "private") PRIVATE("private"),
         @Json(name = "unlisted") UNLISTED("unlisted"),
+        @Json(name = "private") PRIVATE("private"),
         @Json(name = "public") PUBLIC("public");
     }
     /**
      * The owner's default overlay in the 3D room (aging stock, capital held, listing status).
      *
-     * Values: status,none,valueOption,aging
+     * Values: status,valueOption,none,aging
      */
     enum class Overlay(val value: kotlin.String) {
         @Json(name = "status") status("status"),
-        @Json(name = "none") none("none"),
         @Json(name = "value") valueOption("value"),
+        @Json(name = "none") none("none"),
         @Json(name = "aging") aging("aging");
     }
 }

@@ -30,12 +30,12 @@ import com.squareup.moshi.Json
  * @param incomplete 
  * @param listingCount 
  * @param id 
+ * @param kind 
  * @param name 
  * @param createdAt 
  * @param updatedAt 
  * @param userId 
  * @param isDefault 
- * @param kind 
  * @param revision 
  * @param hasDomesticRules 
  * @param storefrontId 
@@ -56,6 +56,9 @@ data class GetPolicyResponseShippingPresets (
     @Json(name = "id")
     val id: kotlin.String,
 
+    @Json(name = "kind")
+    val kind: kotlin.String,
+
     @Json(name = "name")
     val name: kotlin.String,
 
@@ -70,9 +73,6 @@ data class GetPolicyResponseShippingPresets (
 
     @Json(name = "isDefault")
     val isDefault: kotlin.Boolean,
-
-    @Json(name = "kind")
-    val kind: kotlin.String,
 
     @Json(name = "revision")
     val revision: java.math.BigDecimal,

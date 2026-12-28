@@ -83,13 +83,13 @@ data class ListWorldExperienceNotificationTemplatesItem (
     /**
      * 
      *
-     * Values: IN_REVIEW,REJECTED,RETIRED,APPROVED
+     * Values: APPROVED,REJECTED,IN_REVIEW,RETIRED
      */
     enum class Status(val value: kotlin.String) {
-        @Json(name = "in_review") IN_REVIEW("in_review"),
+        @Json(name = "approved") APPROVED("approved"),
         @Json(name = "rejected") REJECTED("rejected"),
-        @Json(name = "retired") RETIRED("retired"),
-        @Json(name = "approved") APPROVED("approved");
+        @Json(name = "in_review") IN_REVIEW("in_review"),
+        @Json(name = "retired") RETIRED("retired");
     }
     /**
      * 

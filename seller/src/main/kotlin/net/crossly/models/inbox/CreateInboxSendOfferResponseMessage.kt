@@ -30,14 +30,14 @@ import com.squareup.moshi.Json
  * @param conversationId 
  * @param sender 
  * @param sentAt 
+ * @param body 
  * @param videoUrl 
- * @param syncedAt 
  * @param offerAmount 
  * @param offerStatus 
  * @param platformMessageId 
- * @param body 
  * @param authorUserId 
  * @param attachments 
+ * @param syncedAt 
  * @param aiIntent 
  * @param aiUrgency 
  * @param aiScamScore 
@@ -70,11 +70,11 @@ data class CreateInboxSendOfferResponseMessage (
     @Json(name = "sentAt")
     val sentAt: java.time.OffsetDateTime,
 
+    @Json(name = "body")
+    val body: kotlin.String? = null,
+
     @Json(name = "videoUrl")
     val videoUrl: kotlin.String? = null,
-
-    @Json(name = "syncedAt")
-    val syncedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "offerAmount")
     val offerAmount: kotlin.String? = null,
@@ -85,14 +85,14 @@ data class CreateInboxSendOfferResponseMessage (
     @Json(name = "platformMessageId")
     val platformMessageId: kotlin.String? = null,
 
-    @Json(name = "body")
-    val body: kotlin.String? = null,
-
     @Json(name = "authorUserId")
     val authorUserId: kotlin.String? = null,
 
     @Json(name = "attachments")
     val attachments: kotlin.collections.List<kotlin.String>? = null,
+
+    @Json(name = "syncedAt")
+    val syncedAt: java.time.OffsetDateTime? = null,
 
     @Json(name = "aiIntent")
     val aiIntent: kotlin.String? = null,

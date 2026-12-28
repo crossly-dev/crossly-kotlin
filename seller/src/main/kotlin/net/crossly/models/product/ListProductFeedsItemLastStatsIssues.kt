@@ -26,6 +26,7 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param invalidLink 
  * @param missingImage 
  * @param missingTitle 
  * @param missingPrice 
@@ -35,12 +36,14 @@ import com.squareup.moshi.Json
  * @param missingCategory 
  * @param invalidGtin 
  * @param missingLink 
- * @param invalidLink 
  * @param titleTooLong 
  * @param descriptionTooLong 
  */
 
 data class ListProductFeedsItemLastStatsIssues (
+
+    @Json(name = "invalid_link")
+    val invalidLink: java.math.BigDecimal? = null,
 
     @Json(name = "missing_image")
     val missingImage: java.math.BigDecimal? = null,
@@ -68,9 +71,6 @@ data class ListProductFeedsItemLastStatsIssues (
 
     @Json(name = "missing_link")
     val missingLink: java.math.BigDecimal? = null,
-
-    @Json(name = "invalid_link")
-    val invalidLink: java.math.BigDecimal? = null,
 
     @Json(name = "title_too_long")
     val titleTooLong: java.math.BigDecimal? = null,

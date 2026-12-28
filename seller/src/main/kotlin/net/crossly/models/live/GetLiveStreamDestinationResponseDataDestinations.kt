@@ -93,13 +93,13 @@ data class GetLiveStreamDestinationResponseDataDestinations (
     /**
      * 
      *
-     * Values: OFF,LIVE,PENDING,ERROR,ENDED,UNSUPPORTED,WAITING
+     * Values: ERROR,OFF,LIVE,PENDING,ENDED,UNSUPPORTED,WAITING
      */
     enum class Status(val value: kotlin.String) {
+        @Json(name = "error") ERROR("error"),
         @Json(name = "off") OFF("off"),
         @Json(name = "live") LIVE("live"),
         @Json(name = "pending") PENDING("pending"),
-        @Json(name = "error") ERROR("error"),
         @Json(name = "ended") ENDED("ended"),
         @Json(name = "unsupported") UNSUPPORTED("unsupported"),
         @Json(name = "waiting") WAITING("waiting");

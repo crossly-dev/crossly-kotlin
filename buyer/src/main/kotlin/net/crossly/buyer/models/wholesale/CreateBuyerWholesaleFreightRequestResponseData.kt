@@ -27,13 +27,13 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param status 
  * @param id 
  * @param createdAt 
  * @param updatedAt 
- * @param status 
+ * @param buyerUserId 
  * @param sellerUserId 
  * @param lines 
- * @param buyerUserId 
  * @param note 
  * @param shipTo 
  * @param sellerNote 
@@ -42,6 +42,9 @@ import com.squareup.moshi.Json
  */
 
 data class CreateBuyerWholesaleFreightRequestResponseData (
+
+    @Json(name = "status")
+    val status: kotlin.String,
 
     @Json(name = "id")
     val id: kotlin.String,
@@ -52,17 +55,14 @@ data class CreateBuyerWholesaleFreightRequestResponseData (
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
 
-    @Json(name = "status")
-    val status: kotlin.String,
+    @Json(name = "buyerUserId")
+    val buyerUserId: kotlin.String,
 
     @Json(name = "sellerUserId")
     val sellerUserId: kotlin.String,
 
     @Json(name = "lines")
     val lines: kotlin.collections.List<CreateBuyerWholesaleFreightRequestResponseDataLines>,
-
-    @Json(name = "buyerUserId")
-    val buyerUserId: kotlin.String,
 
     @Json(name = "note")
     val note: kotlin.String? = null,

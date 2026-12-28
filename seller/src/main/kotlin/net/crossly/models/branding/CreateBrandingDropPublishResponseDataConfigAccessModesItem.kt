@@ -26,7 +26,7 @@ import com.squareup.moshi.Json
 /**
  * 
  *
- * Values: PUBLIC,FOLLOWERS,LOYALTY_TIER,WHOLESALE_BUYERS,TOKEN_HOLDERS,INVITE,VERIFIED_BUYERS
+ * Values: PUBLIC,LOYALTY_TIER,FOLLOWERS,WHOLESALE_BUYERS,TOKEN_HOLDERS,INVITE,VERIFIED_BUYERS
  */
 
 enum class CreateBrandingDropPublishResponseDataConfigAccessModesItem(val value: kotlin.String) {
@@ -34,11 +34,11 @@ enum class CreateBrandingDropPublishResponseDataConfigAccessModesItem(val value:
     @Json(name = "public")
     PUBLIC("public"),
 
-    @Json(name = "followers")
-    FOLLOWERS("followers"),
-
     @Json(name = "loyalty_tier")
     LOYALTY_TIER("loyalty_tier"),
+
+    @Json(name = "followers")
+    FOLLOWERS("followers"),
 
     @Json(name = "wholesale_buyers")
     WHOLESALE_BUYERS("wholesale_buyers"),

@@ -29,6 +29,7 @@ import com.squareup.moshi.Json
  * @param itemId 
  * @param title 
  * @param itemUrl 
+ * @param platform The marketplace the look-alike is listed on. Absent = the leading image-search platform (eBay).
  * @param legacyItemId 
  * @param brand 
  * @param priceCents Integer cents.
@@ -50,6 +51,10 @@ data class CreateMagicScanResponseEbayMatch (
 
     @Json(name = "itemUrl")
     val itemUrl: kotlin.String,
+
+    /* The marketplace the look-alike is listed on. Absent = the leading image-search platform (eBay). */
+    @Json(name = "platform")
+    val platform: kotlin.String? = null,
 
     @Json(name = "legacyItemId")
     val legacyItemId: kotlin.String? = null,

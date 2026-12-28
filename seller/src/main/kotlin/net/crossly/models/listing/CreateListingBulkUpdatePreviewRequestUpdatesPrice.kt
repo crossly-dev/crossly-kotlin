@@ -59,12 +59,12 @@ data class CreateListingBulkUpdatePreviewRequestUpdatesPrice (
     /**
      * 
      *
-     * Values: NONE,UP,DOWN
+     * Values: UP,DOWN,NONE
      */
     enum class Rounding(val value: kotlin.String) {
-        @Json(name = "none") NONE("none"),
         @Json(name = "up") UP("up"),
-        @Json(name = "down") DOWN("down");
+        @Json(name = "down") DOWN("down"),
+        @Json(name = "none") NONE("none");
     }
 }
 

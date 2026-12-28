@@ -62,13 +62,13 @@ data class ListWorldProvenanceItem (
     /**
      * 
      *
-     * Values: WINDOW,DROP,AUCTION,ROOM,AGENT,STALL,WORN,SPACE
+     * Values: WINDOW,AUCTION,ROOM,DROP,AGENT,STALL,WORN,SPACE
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "window") WINDOW("window"),
-        @Json(name = "drop") DROP("drop"),
         @Json(name = "auction") AUCTION("auction"),
         @Json(name = "room") ROOM("room"),
+        @Json(name = "drop") DROP("drop"),
         @Json(name = "agent") AGENT("agent"),
         @Json(name = "stall") STALL("stall"),
         @Json(name = "worn") WORN("worn"),

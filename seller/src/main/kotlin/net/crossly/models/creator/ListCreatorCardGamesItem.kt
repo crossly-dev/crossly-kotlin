@@ -30,10 +30,10 @@ import com.squareup.moshi.Json
 /**
  * 
  *
+ * @param check 
  * @param id 
  * @param name 
  * @param updatedAt 
- * @param check 
  * @param gameId 
  * @param sets The picked sets, as the creator knows them (missing ones dropped; the check names them).
  * @param setCode 
@@ -46,6 +46,9 @@ import com.squareup.moshi.Json
 
 data class ListCreatorCardGamesItem (
 
+    @Json(name = "check")
+    val check: ListCreatorCardGamesItemCheck,
+
     @Json(name = "id")
     val id: kotlin.String,
 
@@ -54,9 +57,6 @@ data class ListCreatorCardGamesItem (
 
     @Json(name = "updatedAt")
     val updatedAt: kotlin.String,
-
-    @Json(name = "check")
-    val check: ListCreatorCardGamesItemCheck,
 
     @Json(name = "gameId")
     val gameId: kotlin.String,

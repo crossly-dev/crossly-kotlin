@@ -28,11 +28,14 @@ import net.crossly.models.inbox.CreateInboxAiSuggestRequest
 import net.crossly.models.inbox.CreateInboxAiSuggestResponse
 import net.crossly.models.inbox.CreateInboxCannedResponseRequest
 import net.crossly.models.inbox.CreateInboxCannedResponseResponse
+import net.crossly.models.inbox.CreateInboxConversationBlockResponse
 import net.crossly.models.inbox.CreateInboxConversationBulkAiRespondRequest
 import net.crossly.models.inbox.CreateInboxConversationBulkAiRespondResponse
 import net.crossly.models.inbox.CreateInboxConversationBulkRequest
 import net.crossly.models.inbox.CreateInboxConversationBulkResponse
 import net.crossly.models.inbox.CreateInboxConversationOfferActionRequest
+import net.crossly.models.inbox.CreateInboxConversationReportRequest
+import net.crossly.models.inbox.CreateInboxConversationReportResponse
 import net.crossly.models.inbox.CreateInboxMessageTriageResponse
 import net.crossly.models.inbox.CreateInboxOfferRequest
 import net.crossly.models.inbox.CreateInboxOfferResponse
@@ -218,6 +221,76 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/inbox/canned-responses",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Hide a conversation and, on a Crossly thread, block its buyer from messaging or buying from this seller again. &#x60;blocked: false&#x60; means a marketplace thread (eBay, Poshmark…): it is hidden, but only the marketplace can block its own member.
+    * 
+    * @param id  
+    * @return CreateInboxConversationBlockResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createInboxConversationBlock(id: java.util.UUID) : CreateInboxConversationBlockResponse {
+        val localVarResponse = createInboxConversationBlockWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInboxConversationBlockResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Hide a conversation and, on a Crossly thread, block its buyer from messaging or buying from this seller again. &#x60;blocked: false&#x60; means a marketplace thread (eBay, Poshmark…): it is hidden, but only the marketplace can block its own member.
+    * 
+    * @param id  
+    * @return ApiResponse<CreateInboxConversationBlockResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createInboxConversationBlockWithHttpInfo(id: java.util.UUID) : ApiResponse<CreateInboxConversationBlockResponse?> {
+        val localVariableConfig = createInboxConversationBlockRequestConfig(id = id)
+
+        return request<Unit, CreateInboxConversationBlockResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createInboxConversationBlock
+    *
+    * @param id  
+    * @return RequestConfig
+    */
+    fun createInboxConversationBlockRequestConfig(id: java.util.UUID) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/inbox/conversations/{id}/block".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody
@@ -434,6 +507,80 @@ class InboxApi(basePath: kotlin.String = defaultBasePath) : ApiClient(basePath) 
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/inbox/conversations/{id}/offer-action".replace("{"+"id"+"}", "$id"),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            body = localVariableBody
+        )
+    }
+
+    /**
+    * Report a conversation&#39;s buyer (or one of their messages, &#x60;messageId&#x60;) to Crossly&#39;s trust team. Any platform&#39;s thread can be reported; on a Crossly thread the buyer is the reported member, on a marketplace thread the trust team reads the thread. Nothing is sent to the buyer.
+    * 
+    * @param id  
+    * @param createInboxConversationReportRequest  
+    * @return CreateInboxConversationReportResponse
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    * @throws UnsupportedOperationException If the API returns an informational or redirection response
+    * @throws ClientException If the API returns a client error response
+    * @throws ServerException If the API returns a server error response
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun createInboxConversationReport(id: java.util.UUID, createInboxConversationReportRequest: CreateInboxConversationReportRequest) : CreateInboxConversationReportResponse {
+        val localVarResponse = createInboxConversationReportWithHttpInfo(id = id, createInboxConversationReportRequest = createInboxConversationReportRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CreateInboxConversationReportResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+    * Report a conversation&#39;s buyer (or one of their messages, &#x60;messageId&#x60;) to Crossly&#39;s trust team. Any platform&#39;s thread can be reported; on a Crossly thread the buyer is the reported member, on a marketplace thread the trust team reads the thread. Nothing is sent to the buyer.
+    * 
+    * @param id  
+    * @param createInboxConversationReportRequest  
+    * @return ApiResponse<CreateInboxConversationReportResponse?>
+    * @throws IllegalStateException If the request is not correctly configured
+    * @throws IOException Rethrows the OkHttp execute method exception
+    */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun createInboxConversationReportWithHttpInfo(id: java.util.UUID, createInboxConversationReportRequest: CreateInboxConversationReportRequest) : ApiResponse<CreateInboxConversationReportResponse?> {
+        val localVariableConfig = createInboxConversationReportRequestConfig(id = id, createInboxConversationReportRequest = createInboxConversationReportRequest)
+
+        return request<CreateInboxConversationReportRequest, CreateInboxConversationReportResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+    * To obtain the request config of the operation createInboxConversationReport
+    *
+    * @param id  
+    * @param createInboxConversationReportRequest  
+    * @return RequestConfig
+    */
+    fun createInboxConversationReportRequestConfig(id: java.util.UUID, createInboxConversationReportRequest: CreateInboxConversationReportRequest) : RequestConfig<CreateInboxConversationReportRequest> {
+        val localVariableBody = createInboxConversationReportRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/inbox/conversations/{id}/report".replace("{"+"id"+"}", "$id"),
             query = localVariableQuery,
             headers = localVariableHeaders,
             body = localVariableBody

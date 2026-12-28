@@ -113,14 +113,14 @@ data class CreateEventRequest (
     /**
      * 
      *
-     * Values: SALE,OTHER,DROP,LIVE_SHOW,PARTY,LAUNCH,PACK_BREAK,SCAVENGER_HUNT,CONVENTION,MEETUP,POP_UP,WORKSHOP
+     * Values: SALE,OTHER,PARTY,DROP,LIVE_SHOW,LAUNCH,PACK_BREAK,SCAVENGER_HUNT,CONVENTION,MEETUP,POP_UP,WORKSHOP
      */
     enum class Kind(val value: kotlin.String) {
         @Json(name = "sale") SALE("sale"),
         @Json(name = "other") OTHER("other"),
+        @Json(name = "party") PARTY("party"),
         @Json(name = "drop") DROP("drop"),
         @Json(name = "live_show") LIVE_SHOW("live_show"),
-        @Json(name = "party") PARTY("party"),
         @Json(name = "launch") LAUNCH("launch"),
         @Json(name = "pack_break") PACK_BREAK("pack_break"),
         @Json(name = "scavenger_hunt") SCAVENGER_HUNT("scavenger_hunt"),

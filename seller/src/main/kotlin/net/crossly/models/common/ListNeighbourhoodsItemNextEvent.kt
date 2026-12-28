@@ -27,8 +27,8 @@ import com.squareup.moshi.Json
  * 
  *
  * @param id 
- * @param live 
  * @param kind 
+ * @param live 
  * @param title 
  * @param endsAt 
  * @param startsAt 
@@ -39,11 +39,11 @@ data class ListNeighbourhoodsItemNextEvent (
     @Json(name = "id")
     val id: kotlin.String,
 
-    @Json(name = "live")
-    val live: kotlin.Boolean,
-
     @Json(name = "kind")
     val kind: ListNeighbourhoodsItemNextEvent.Kind,
+
+    @Json(name = "live")
+    val live: kotlin.Boolean,
 
     @Json(name = "title")
     val title: kotlin.String,
