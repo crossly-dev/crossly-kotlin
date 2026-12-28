@@ -211,10 +211,21 @@ for (const f of sources) {
   for (const m of readFileSync(f, 'utf8').matchAll(/\b(?:class|enum|interface|object)\s+(AnyOf\w+)/g))
     definedAnyOf.add(m[1]);
 }
+// A query parameter named like a Kotlin keyword and holding an enum (listAppointmentBookings' `when`: upcoming |
+// past) gets the enum type name `When`ListAppointmentBookings: the 5.4.0 template escapes the keyword, then appends
+// the operation name outside the backticks, which does not parse. A backticked name followed directly by more name
+// characters is never valid Kotlin, so the backticks are dropped (WhenListAppointmentBookings needs none). The
+// parameter itself stays `when`. Comment lines are left alone.
+let keywordEnums = 0;
+const fixKeywordEnums = (text) =>
+  text.replace(/^(?![ \t]*(?:\*|\/\/|\/\*)).*$/gm, (line) =>
+    // The template writes the type name HTML-escaped, so its backticks arrive as &#x60;.
+    line.replace(/(?:`|&#x60;)(\w+)(?:`|&#x60;)(?=\w)/g, (_all, name) => (keywordEnums++, name)),
+  );
 let anyOf = 0;
 for (const f of sources) {
   const text = readFileSync(f, 'utf8');
-  const next = text
+  const next = fixKeywordEnums(text)
     .replace(/^import\s+[\w.]+\.(AnyOf\w+);?[ \t]*\r?\n/gm, (line, name) => (definedAnyOf.has(name) ? line : ''))
     .replace(/\bAnyOf\w+\b/g, (name) => (definedAnyOf.has(name) ? name : (anyOf++, 'kotlin.String')));
   if (next !== text) writeFileSync(f, next);
@@ -246,7 +257,7 @@ for (const f of sources.filter((p) => p.includes(`${sep}apis${sep}`))) {
   const next = text.replace(/^([ \t]*(?:suspend\s+)?fun\s+\w+\()([^()\r\n]*)(\)\s*:)/gm, (all, head, params, tail) => {
     if (!params.trim()) return all;
     const parts = splitParams(params).map((p) => {
-      if (p.includes('=') || !/^\s*\w+\s*:\s*\S.*\?\s*$/.test(p)) return p;
+      if (p.includes('=') || !/^\s*(?:\w+|`\w+`)\s*:\s*\S.*\?\s*$/.test(p)) return p;
       defaulted++;
       return `${p.trimEnd()} = null`;
     });
@@ -255,5 +266,5 @@ for (const f of sources.filter((p) => p.includes(`${sep}apis${sep}`))) {
   if (next !== text) writeFileSync(f, next);
 }
 console.log(
-  `finish ${side}: ${artifactId}, build.gradle ${state}, ${moved} vendored file(s) moved, ${anyOf} AnyOf type(s) -> kotlin.String, ${defaulted} optional parameter(s) defaulted to null`,
+  `finish ${side}: ${artifactId}, build.gradle ${state}, ${moved} vendored file(s) moved, ${anyOf} AnyOf type(s) -> kotlin.String, ${keywordEnums} keyword enum name(s) unescaped, ${defaulted} optional parameter(s) defaulted to null`,
 );
